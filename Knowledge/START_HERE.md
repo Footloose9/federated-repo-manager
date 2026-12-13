@@ -6,7 +6,7 @@ Owner-local reconstruction workspace, 2026-12-13. This note routes work; it is n
 
 Clean successor workspace: C:/Users/iamhu/FabricaUltima
 Knowledge/ is the local Obsidian vault for readable project knowledge and native projections.
-The existing Root Brain and OpenClaw installations remain working donor sources until their consumers have migrated. The current target is historical reference custody on F:/FabricaUltima, with R: reserved for independent encrypted recovery of perfected Fabrica Ultima. Preserve existing R quarantine objects and receipts until verified migration and reference closure; do not weaken protected custody. Prioritize estate inventory, deduplication, consolidation and identity reconciliation as specified in the master design. Do not bulk-copy the old work tree into the clean workspace.
+The historical Root Brain and OpenClaw implementations are quarantined, paused reference material under the latest Human Principal direction. Their operational continuity and internal consumer compatibility are not reconstruction requirements. Recover useful components into the clean architecture; temporary copies are permitted only for extraction, verified transfer and recovery. Preserve genuine external resources and current authorized access separately. The current target is historical reference custody on F:/FabricaUltima, with R: reserved for independent encrypted recovery of perfected Fabrica Ultima. Preserve existing R quarantine objects and receipts until verified migration and reference closure; do not weaken protected custody. Prioritize estate inventory, deduplication, consolidation and identity reconciliation as specified in the master design. Do not bulk-copy the old work tree into the clean workspace.
 
 ## Read first, every session
 
@@ -26,9 +26,9 @@ Keep source under version control and durable runtime state distinct from source
 
 Every worker reads this same entrypoint, uses the existing native work identity and ownership, returns actual evidence and remaining work through native retention, and updates the current frontier projection from that evidence. No chat is the permanent coordinator.
 
-Promote the clean build only after actual local operation, independent readback, recovery and fresh-worker continuation are demonstrated. Archive superseded working sources after their active references have migrated. This is a clean staging workspace, not a second selected runtime.
+Promote the clean build only after actual local operation, independent readback, recovery and fresh-worker continuation are demonstrated. Consolidate historical sources after unique information, provenance and recoverability are verified; legacy internal consumer migration is not a prerequisite. This is a clean staging workspace, not a second selected runtime.
 
-First operation: reconcile the current kernel, daemon and earlier clean source pack against the actual live core and begin the minimal working successor using existing authorized native facilities. Preserve current working transport and live state until qualified migration. Existing source-owner admission, scope and collision rules apply.
+First operation: inventory and deduplicate the historical reference estate, reconcile identity and provenance, and consolidate verified archival material. Recover useful kernel, daemon and source-pack capabilities into independent clean contracts. Preserve actual authorized external access and secure custody; do not inherit legacy internal dependencies.
 
 EXCELSIOR.
 
@@ -38,6 +38,6 @@ New reconstruction belongs in C:/Users/iamhu/FabricaUltima. The clean AGENTS.md,
 
 The existing Blueprint Genesis Root Connector remains at 0.3.18: the 0.3.19 routing-only update was rejected by the plugin service (CONFLICT: Scoped plugin data is missing or incomplete). Keep its existing App binding and working MCP service. Ordinary Chat native tool exposure remains unavailable in the examined host; Desktop Commander is the permitted fallback. The actual native check-in must return this destination through the incumbent source/release mechanism; this is not yet integrated. Do not claim native acceptance, change the currently pinned governing source, or restart the working transport merely to make the route appear complete.
 
-The owner authorized up to USD 40 of OpenAI API usage for this reconstruction interaction. Secure API setup was opened; no usable OPENAI_API_KEY was configured in the examined executor and no API inference was charged by this worker. Use the correct grant project through supported credential setup, not historical credentials or a new standing spending authority.
+The owner authorized up to USD 40 aggregate OpenAI API usage for this reconstruction interaction. The existing source-verified local API executor now authenticates, and the existing exclusive ledger has retained actual provider responses. Use that established route, verify cumulative usage and allow models to complete without arbitrary per-request output caps. See the master design for current evidence; do not introduce another credential store or executor.
 
 Next work: consume this entrypoint, reconcile the actual current work frontier, and prioritize comprehensive historical estate inventory, exact-content deduplication, archive consolidation and scoped identity reconciliation. Recover the useful unique corpus before discretionary faculty reconstruction. Follow the latest estate priority section in the master design. Recover and assimilate incumbent capabilities; retire dependencies only after actual migration and recovery. Keep the host/plugin issue scoped and continue independent authorized work.
