@@ -1,0 +1,43 @@
+# Fabrica Ultima — Start Here
+
+Owner-local reconstruction workspace, 2026-12-13. This note routes work; it is not a new grant, registry, runtime, or authority. Original Root M001 and its governing Human Principal remain unchanged. No operational cutover has occurred.
+
+## One destination
+
+Clean successor workspace: C:/Users/iamhu/FabricaUltima
+Knowledge/ is the local Obsidian vault for readable project knowledge and native projections.
+The existing Root Brain and OpenClaw installations remain working donor sources until their consumers have migrated. Retired material belongs in the existing encrypted R:/FabricaUltima quarantine, with verified recovery. Do not bulk-copy the old work tree into the clean workspace.
+
+## Read first, every session
+
+1. Read the current governing SPARTAN_300_AGENTS.md at C:/Users/iamhu/Documents/ChatGPT/Root Brain/SPARTAN_300_AGENTS.md until its actual successor is adopted.
+2. Recover actual native status, active work and collision scope through the incumbent Root interface; Desktop Commander is the current ordinary-Chat fallback. Use the existing Ariadne/Librarian/Baton/PPD mechanisms to recover work and retain results, not this note as a task database.
+3. Read [[FABRICA_ULTIMA_MASTER_DESIGN]] for the consolidated reconstruction, Obsidian, Brain Hub, Git/GitHub, reciprocal research and learning lifecycle. Use actual current native state and consumer receipts. Historical source plans remain accessible through its source references.
+
+## Build
+
+Use last night's SPARTAN_UNIFIED_R002.py and the incumbent daemon, plus the earlier 17-file clean source pack, as donors to compare with actual current implementations. Keep only the strongest necessary capabilities, with clear interfaces and one coherent state lifecycle. Research external projects for useful patterns; do not install them as independent brains, stores, or work systems.
+
+Reconstruct the minimum working core first: identity and governing instructions, semantic and durable state access, causal events, capability discovery, and actual Windows operations. Then assimilate the existing reasoning, knowledge, prioritization, coordination, execution and learning capabilities as clean modules. Reconcile consumers as each successor becomes functional. Retain authorized operational boundaries; remove obsolete, redundant or misapplied restrictions through the existing lifecycle. No new Genesis or competing production authority.
+
+Keep source under version control and durable runtime state distinct from source. Do not sync credentials, raw private runtime state or archive material into Obsidian. Knowledge is a human-readable interface to native state and research; Obsidian must not be a dependency of the running core.
+
+## Finish and continue
+
+Every worker reads this same entrypoint, uses the existing native work identity and ownership, returns actual evidence and remaining work through native retention, and updates the current frontier projection from that evidence. No chat is the permanent coordinator.
+
+Promote the clean build only after actual local operation, independent readback, recovery and fresh-worker continuation are demonstrated. Archive superseded working sources after their active references have migrated. This is a clean staging workspace, not a second selected runtime.
+
+First operation: reconcile the current kernel, daemon and earlier clean source pack against the actual live core and begin the minimal working successor using existing authorized native facilities. Preserve current working transport and live state until qualified migration. Existing source-owner admission, scope and collision rules apply.
+
+EXCELSIOR.
+
+## Current ingress implementation (2026-12-13)
+
+New reconstruction belongs in C:/Users/iamhu/FabricaUltima. The clean AGENTS.md, two legacy README redirects, two legacy START_HERE pointers, global Codex AGENTS.md, default Hermes SOUL.md, and the historical greenfield worktree's AGENTS.override.md now point here. Exact predecessor bytes and recovery information are retained in R:/FabricaUltima/quarantine/WorkerIngress_20261213. This is installed owner-local routing configuration, not proof of fresh-session consumption.
+
+The existing Blueprint Genesis Root Connector remains at 0.3.18: the 0.3.19 routing-only update was rejected by the plugin service (CONFLICT: Scoped plugin data is missing or incomplete). Keep its existing App binding and working MCP service. Ordinary Chat native tool exposure remains unavailable in the examined host; Desktop Commander is the permitted fallback. The actual native check-in must return this destination through the incumbent source/release mechanism; this is not yet integrated. Do not claim native acceptance, change the currently pinned governing source, or restart the working transport merely to make the route appear complete.
+
+The owner authorized up to USD 40 of OpenAI API usage for this reconstruction interaction. Secure API setup was opened; no usable OPENAI_API_KEY was configured in the examined executor and no API inference was charged by this worker. Use the correct grant project through supported credential setup, not historical credentials or a new standing spending authority.
+
+Next work: consume this entrypoint from a fresh native worker, reconcile the actual current work frontier, then build the minimum functioning core in the clean workspace. Recover and assimilate incumbent capabilities; retire dependencies only after actual migration and recovery. Keep the host/plugin issue scoped and continue independent authorized work.

@@ -1,0 +1,22 @@
+# Local private source history; ignore rules are not confidentiality enforcement.
+State/
+Archive/
+Recovery/
+Quarantine/
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.sqlite
+*.sqlite3
+*.db
+*.log
+__pycache__/
+.venv/
+node_modules/
+.obsidian/
+Knowledge/*
+!Knowledge/START_HERE.md
+!Knowledge/FABRICA_ULTIMA_MASTER_DESIGN.md
