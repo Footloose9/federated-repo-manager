@@ -1,5 +1,9 @@
 # Original Root M001 / Fabrica Ultima — Dynamic, Recursive Learning, and Human Operator Adaptable Project Intention
 
+### Reuse-first research and evidence reconciliation
+
+Before commissioning new research, census, indexing, graph construction, fingerprinting, audits or qualification, recover the relevant existing observations, sources, algorithms, tests and prior learning. Reuse existing content identity, provenance, scope and recorded evidence; reconcile distinct occurrences, conflicting assertions, supersession and actual changed or missing coverage. Commission only necessary new investigation or independent verification justified by a concrete gap, changed material, uncertainty or defect. Prior evidence is neither authority nor proof of present state. Preserve original observations and correct their interpretation through the shared clean semantic foundation. Librarian, SEM/SCM and Ariadne are complementary capabilities of one operating system, not new stores. Apply the same reuse-first reasoning to paid API work: recover completed research and submit concrete remaining questions rather than repeat generic methodology. No global approval or review barrier is created.
+
 ## Governing clean reconstruction scope (Human Principal, 2026-12-13)
 
 The historical operating system is quarantined and paused. Original Root M001 is the historical genesis record, not an operating approval authority for this clean reconstruction. Historical Root acceptance, native admission, incumbent runtime compatibility, historical work identity, leases, release adoption and connector currentness are not prerequisites, completion criteria or routine status fields for estate cleanup or clean development. Preserve historical evidence without importing its authority. This clarification controls inconsistent legacy-derived procedural language below in the clean workspace only.

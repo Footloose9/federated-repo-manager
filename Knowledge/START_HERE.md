@@ -14,6 +14,10 @@ The historical Root Brain and OpenClaw implementations are quarantined, paused r
 2. Recover the current clean frontier from actual source, Git state, archive evidence, execution receipts and running processes through authorized interfaces. No historical Root check-in, native acceptance or incumbent approval is required. Recover useful Ariadne/Librarian/Baton/PPD functionality as reference only.
 3. Read [[FABRICA_ULTIMA_MASTER_DESIGN]] for the consolidated reconstruction, Obsidian, Brain Hub, Git/GitHub, reciprocal research and learning lifecycle. Use actual clean state and relevant operation receipts. Historical source plans remain accessible through its source references.
 
+### Reuse-first research and evidence reconciliation
+
+Before commissioning new research, census, indexing, graph construction, fingerprinting, audits or qualification, recover the relevant existing observations, sources, algorithms, tests and prior learning. Reuse existing content identity, provenance, scope and recorded evidence; reconcile distinct occurrences, conflicting assertions, supersession and actual changed or missing coverage. Commission only necessary new investigation or independent verification justified by a concrete gap, changed material, uncertainty or defect. Prior evidence is neither authority nor proof of present state. Preserve original observations and correct their interpretation through the shared clean semantic foundation. Librarian, SEM/SCM and Ariadne are complementary capabilities of one operating system, not new stores. Apply the same reuse-first reasoning to paid API work: recover completed research and submit concrete remaining questions rather than repeat generic methodology. No global approval or review barrier is created.
+
 ## Build
 
 Use last night's SPARTAN_UNIFIED_R002.py and the incumbent daemon, plus the earlier 17-file clean source pack, as donors to compare with actual current implementations. Keep only the strongest necessary capabilities, with clear interfaces and one coherent state lifecycle. Research external projects for useful patterns; do not install them as independent brains, stores, or work systems.
