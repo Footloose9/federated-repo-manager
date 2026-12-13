@@ -6,7 +6,7 @@ Owner-local reconstruction workspace, 2026-12-13. This note routes work; it is n
 
 Clean successor workspace: C:/Users/iamhu/FabricaUltima
 Knowledge/ is the local Obsidian vault for readable project knowledge and native projections.
-The existing Root Brain and OpenClaw installations remain working donor sources until their consumers have migrated. Retired material belongs in the existing encrypted R:/FabricaUltima quarantine, with verified recovery. Do not bulk-copy the old work tree into the clean workspace.
+The existing Root Brain and OpenClaw installations remain working donor sources until their consumers have migrated. The current target is historical reference custody on F:/FabricaUltima, with R: reserved for independent encrypted recovery of perfected Fabrica Ultima. Preserve existing R quarantine objects and receipts until verified migration and reference closure; do not weaken protected custody. Prioritize estate inventory, deduplication, consolidation and identity reconciliation as specified in the master design. Do not bulk-copy the old work tree into the clean workspace.
 
 ## Read first, every session
 
@@ -40,4 +40,4 @@ The existing Blueprint Genesis Root Connector remains at 0.3.18: the 0.3.19 rout
 
 The owner authorized up to USD 40 of OpenAI API usage for this reconstruction interaction. Secure API setup was opened; no usable OPENAI_API_KEY was configured in the examined executor and no API inference was charged by this worker. Use the correct grant project through supported credential setup, not historical credentials or a new standing spending authority.
 
-Next work: consume this entrypoint from a fresh native worker, reconcile the actual current work frontier, then build the minimum functioning core in the clean workspace. Recover and assimilate incumbent capabilities; retire dependencies only after actual migration and recovery. Keep the host/plugin issue scoped and continue independent authorized work.
+Next work: consume this entrypoint, reconcile the actual current work frontier, and prioritize comprehensive historical estate inventory, exact-content deduplication, archive consolidation and scoped identity reconciliation. Recover the useful unique corpus before discretionary faculty reconstruction. Follow the latest estate priority section in the master design. Recover and assimilate incumbent capabilities; retire dependencies only after actual migration and recovery. Keep the host/plugin issue scoped and continue independent authorized work.
