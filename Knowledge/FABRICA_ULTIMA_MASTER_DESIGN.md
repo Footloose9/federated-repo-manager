@@ -92,6 +92,14 @@ Live storage readback: C free 39955705856 bytes, F free 314682507264 bytes, R fr
 
 Exact predecessor retained in Git e10a25f8a71d14f554136e29926f453271fdefc5 and content store 67483e4c5a118bf9c093e5c12265cbda425e7d6cdc363a848caf170bf979bbdf. Native acceptance and executable faculty integration remain unverified.
 
+### Owner clarification: F archival encryption optional; prioritized comparison complete
+
+The Human Principal clarified that additional F encryption is not essential. Ordinary historical material may be consolidated on existing F exFAT without requiring a new container, Windows upgrade, password or partition operation. This supersedes earlier language making general private archival consolidation contingent on encryption. Preserve existing protected credential/key custody, existing encrypted recovery and genuinely sensitive restricted material; do not silently lower specific custody protections. Windows 11 Home and F fully decrypted were directly observed; BitLocker manual enablement is not supported by the edition, and a VeraCrypt NTFS container remains optional. No encryption settings changed.
+
+The initial prioritized comparison completed all 871 size groups: 140029 files fingerprinted, 5862 exact-content groups, 104206 candidate redundant occurrences, 4076665447 logical candidate bytes, zero comparison errors. These are acquisition-era candidates, including material subsequently retired, not current allocated-space savings. Evidence historical_priority_content_comparison_20261213_R001.jsonl. A separate remaining-scope comparison was started against all four inventory projections and latest retirement receipts, excluding protected credential paths, with re-comparison of earlier sizes affected by directory recovery. Evidence historical_remaining_content_comparison_20261213_R001.jsonl, process 4308 at dispatch. Do not add overlapping group totals; reconcile superseded observations. The previous prioritization threshold is not a permanent limit. No additional retirement claimed.
+
+Predecessor master retained in Git 4b1d6ee397d7d2346b68fc8b9c1cb00d2cd2ce4f and content store 44de56e80283767c68664908c494378b6c18b88728004bf568926aa2e6d4ddd9. Native acceptance and executable faculty adoption unverified.
+
 ## 0. Clean reconstruction boundary
 
 **Recover functionality, not dysfunction.** This is a clean reconstruction of the existing Fabrica Ultima identity, not a repair campaign for the historical estate.
