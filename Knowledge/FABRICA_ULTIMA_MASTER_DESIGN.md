@@ -87,7 +87,24 @@ Preserve SCM R006 research protocol: Professor defines question, corpus/unit, hy
 
 Use native exact retrieval/deterministic computation first, then eligible local/Hermes/Nemotron models; use paid models for material unresolved synthesis, implementation or independent adversarial review. Current general-purpose local context floor 65,536 tokens; use incumbent adaptive Hermes context policy, actual architecture and resource readback, not historical 4096 benchmark as governing default. No invented timeout/output ceiling. Actual resource limitations are scoped, not blanket veto.
 
-Owner authorized up to USD 40 of OpenAI API credits for this reconstruction; verify project, credential, model, current prices, permitted inputs and total spend before use. Minimize transferred data; don't send private estate unless specifically permitted. Provisional allocations $12 design challenge, $18 difficult implementation review, $10 regressions/contingency, dynamically adjust within the actual cap. Actual local executor reports OPENAI_API_KEY unconfigured and native billed_api_fallback=false. No paid call by this worker. Use supported secure credential setup; continue local work meanwhile. No standing new grant.
+Owner authorizes up to USD 40 of OpenAI API usage for this reconstruction and directs timely use, not arbitrary reserves. Verify project, model, current prices, allowed inputs and cumulative spend. No standing new grant or unauthorized private transfer. Continue independent eligible work if paid access is unavailable.
+
+### Existing local API capability and custody
+
+Local-only discovery pointer, not a credential store, second executor or grant. Existing regular OpenAI key is held in Windows current-user DPAPI at %LOCALAPPDATA%/BlueprintGenesis/api_custody/project_brain_api_key.dpapi. Preserve existing custody and ACL. Never copy, print, export, Git-track or sync credential material; only incumbent executor handles the key in-process. The separate tunnel credential is not the OpenAI key. These operational references are private; do not publish or mobile-sync without clearance.
+
+Under C:/Users/iamhu/Documents/ChatGPT/Root Brain (root):
+- work/CLOUD_INTAKE/BG_API_KEY_EXCHANGE_R006_LOCAL_ONLY.py: status-only probe. SHA256 A981C163DBDE5AECB7E787CFE45FD6BF0795E4960DC6E16BBCBA14A7FAEBDEC6.
+- work/CLOUD_INTAKE/BG_CLOUD_API_EXECUTOR_R006.py: in-process executor; nonmetered models check. SHA256 BD2AE9A66BB19B228483B4C55C11A4B85F9F46B97A5971709D021712ED9FED5E.
+- %LOCALAPPDATA%/RootBrainTunnel/releases/root-mcp-v041-r213a-37tool/src/root_api_route_discovery_r001.py (SHA256 C6152B414D324D7A0A4FF6373DE0B0C083E7346DA6C503655E9F705E792B26D2) and root_api_bounded_request_r001.py (SHA256 5C4F83BC0577D6100E10E689ECFD57230A4872315FE218568AF4A0DE01AF496D).
+- work/ROOT_API_LONG_RUNNING_ASTRA_TRANSPORT_R009_20261106/r009_background_response_ledger_r002_exclusive_candidate.py (SHA256 AC0F6FA9902D3C18F1B055E3259843FEFD0621F2DBD491A769548B5E7205142D).
+These fingerprints identify observed source, not perpetual authorization or selected runtime adoption. Recover current source/effect scope before use.
+
+Read existing operator handoffs under root/work: ROOT_API_CUSTODY_RECONCILIATION_R001_20261112_A1B2/ROOT_API_CUSTODY_HANDOFF.md; ROOT_API_R008_R177_COHERENT_CUTOVER_ASTRA_REVIEW_20261112_P8Q4/R008_DPAPI_OPENAI_OPERATOR_HANDOFF.md; ROOT_API_R011_GRANT_CONVERGENCE_ONESHOTS_20261124_H8K4/R011_API_EXECUTION_CONTINUITY.md. R011 records the same recurring discovery failure and prior actual execution. Use incumbent executor and stable exclusive job/response ledger; never duplicate POST after ambiguous submission. Historical allowlist gpt-6-astra and gpt-6.1-sol is not current model availability; qualify actual provider model, pricing and allowed transfer.
+
+Fresh observation 2026-12-13 16:52 Eastern: envelope present; custody probe KEY_CUSTODY=DPAPI_USER_LOCAL, KEY_PREFIX_VALID=PASS, exit 0. Nonmetered models check exited 1 with HTTP 401 and expired-key signal. No paid inference, credential creation, rotation or transfer. Environment-variable absence is not custody absence; local custody success is not provider authentication. Resolve genuine expiry through supported owner/project workflow, preserving existing local custody and executor. Do not bypass provider refusal. No global veto on local work.
+
+Corrective continuity invariant: recover every material existing capability through the incumbent dynamic capability registry and Librarian/Ariadne from the permanent entrance. Retain exact source, custody class (no secret), consumer, supported invocation, verified availability, failure and recovery. Use existing mechanisms, not another competing registry. Verify fresh-worker consumption before declaring the recurrence eliminated. This retained correction does not establish native recipient adoption.
 
 ## 7. Implementation order and acceptance
 
