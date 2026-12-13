@@ -1,12 +1,20 @@
 ---
 title: Fabrica Ultima Master Design
-status: owner-local working formalization; native acceptance unverified
+status: clean reconstruction under Human Principal direction
 date: 2026-12-13
 ---
 
 # Fabrica Ultima — Master design and operating lifecycle
 
 Enter through [[START_HERE]]. This is the consolidated working design, not a new grant, state store, scheduler, control plane, sovereign identity or backlog. The Human Principal's reconstruction direction of 2026-12-13 and current SPARTAN_300_AGENTS.md govern the design within actual applicable permissions. Historical implementation state is evidence and donor material, not the clean build's work-selection or architectural authority. The following reconstruction boundary resolves contradictory historical-development assumptions elsewhere in this note. It does not modify the governing instruction file, platform policies, permissions, credential custody or running services.
+
+## Governing clean reconstruction scope (Human Principal, 2026-12-13)
+
+The historical operating system is quarantined and paused. Original Root M001 is the historical genesis record, not an operating approval authority for this clean reconstruction. Historical Root acceptance, native admission, incumbent runtime compatibility, historical work identity, leases, release adoption and connector currentness are not prerequisites, completion criteria or routine status fields for estate cleanup or clean development. Preserve historical evidence without importing its authority. This clarification controls inconsistent legacy-derived procedural language below in the clean workspace only.
+
+The Human Principal directs the clean Fabrica Ultima on C:. Demonstrate its own actual functionality, correctness, recovery and continuity as it is built. Use available authorized tools, clean source and current evidence; recover historical functionality as reference. Preserve genuine external access, credentials, permissions and unrelated resources. Do not activate or repair the paused historical runtime to obtain approval. Proof establishes supported claims, not authority. One clean operating system and no competing authority.
+
+The former AGENTS.md symbolic link to the historical instruction file is superseded by a standalone clean instruction file. Its exact prior Git tree is 363ae1b41f5323ac103f6c54bfca4ef583159b78; historical target bytes remain preserved in the existing content store at 3e29ef7652a23e00a646d3c26a19dffcf721bf7bd5dabdb75b8519597d1cac16. Dated prior reports below remain historical observations, not active acceptance requirements.
 
 ## Estate reconciliation priority and custody architecture (2026-12-13)
 
