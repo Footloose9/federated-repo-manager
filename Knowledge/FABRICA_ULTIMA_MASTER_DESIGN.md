@@ -100,6 +100,16 @@ The initial prioritized comparison completed all 871 size groups: 140029 files f
 
 Predecessor master retained in Git 4b1d6ee397d7d2346b68fc8b9c1cb00d2cd2ce4f and content store 44de56e80283767c68664908c494378b6c18b88728004bf568926aa2e6d4ddd9. Native acceptance and executable faculty adoption unverified.
 
+### Parallel reasoning and faculty source preservation
+
+Human Principal directs concurrent substantive API reasoning and owner-local deterministic estate operations, within the existing authorized aggregate budget. Reconcile completed model receipts and available budget; avoid redundant requests or artificial caller output caps. Dispatch concrete independent unresolved work while local operations proceed, not paid activity merely to occupy resources. Provider constraints and actual expenditure remain distinct from arbitrary internal ceilings. No new scheduler, worker registry or controller is introduced.
+
+Faculty source preservation completed using the existing ContentStore: 728 occurrence-to-material references verified, 163 unique payloads restored and byte-verified, 2601861 unique payload bytes, 8993429 candidate duplicate bytes, zero errors and zero retirements. Evidence historical_faculty_reference_staging_20261213_R001.json. Existing R quarantine provides temporary custody, not a new permanent historical backup. Ordinary historical material ultimately belongs on F; separately protected custody remains undisturbed. No archived code executed or native adoption asserted.
+
+Remaining comparison PID 4308 observed 20419 groups in scope, 554312 candidate records, 42 earlier size groups touched by recovered directory deltas; 158 protected-path records and 1145 retired paths excluded. Earlier observations must be reconciled rather than summed with overlapping delta results.
+
+New API jobs accepted and observed in progress: FABRICA-ESTATE-RETIREMENT-SCALE-ASTRA-20261213-R001 (resp_0d9997b264387d9d006b1f2cbb720887d2933e28ae9d178331) and FABRICA-ESTATE-STRUCTURAL-RECONCILIATION-SOL-20261213-R001 (resp_0c7e59641d98ccac006b1f2cbb5ae087d289229ba88b4c8256). Research uses synthetic/aggregate information only. Completion and final usage not yet established. Exact predecessor retained in Git 3bc5ecb6c0bd6316e500ad3e5b32647999d56dfd and content store 3b6afb7fe8361e73a49b82b17612a5cbc1405e7ed5b992e04b641b69249c7b88. Native acceptance remains unverified.
+
 ## 0. Clean reconstruction boundary
 
 **Recover functionality, not dysfunction.** This is a clean reconstruction of the existing Fabrica Ultima identity, not a repair campaign for the historical estate.
