@@ -1,67 +1,21 @@
 {
-  "classification": "VERIFIED_CLEAN_CANDIDATE_NOT_NATIVE_ADOPTION",
-  "qualification": {
-    "status": "PASS_CLEAN_PNEUMA_SOURCE_QUALIFICATION",
-    "donor": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\pneuma_continuity.py",
-    "donor_sha256": "F1A3D6F1CF874ABD058A7702B6DD1B6F47883F3E90DE9740F3F38D9E0846C756",
-    "clean_successor": "C:\\Users\\iamhu\\FabricaUltima\\Faculties\\pneuma_continuity.py",
-    "successor_sha256": "C68F1A1DD9CB11FE4DBB8A859AF187EFF0FC878D22F47F42779E4ECB7CCE65B3",
-    "test_source": "C:\\Users\\iamhu\\FabricaUltima\\Tests\\test_pneuma_continuity.py",
-    "test_sha256": "8E824A79B35DFA55A99598FD24DBC84B2F1BFE2481024FC74D1B1401987D1455",
-    "predecessor": {
-      "tests": 17,
-      "failures": [
-        "test_all_declared_reporting_keys_are_ignored_in_legacy_mode (qualification_tests.PneumaRegressionTests.test_all_declared_reporting_keys_are_ignored_in_legacy_mode) (key='reporting_digest')",
-        "test_all_declared_reporting_keys_are_ignored_in_legacy_mode (qualification_tests.PneumaRegressionTests.test_all_declared_reporting_keys_are_ignored_in_legacy_mode) (key='proof_accounting_digest')",
-        "test_all_declared_reporting_keys_are_ignored_in_legacy_mode (qualification_tests.PneumaRegressionTests.test_all_declared_reporting_keys_are_ignored_in_legacy_mode) (key='monster_lifecycle_digest')",
-        "test_all_declared_reporting_keys_are_ignored_in_legacy_mode (qualification_tests.PneumaRegressionTests.test_all_declared_reporting_keys_are_ignored_in_legacy_mode) (key='causal_cycle_readback_sha256')",
-        "test_all_declared_reporting_keys_are_ignored_in_legacy_mode (qualification_tests.PneumaRegressionTests.test_all_declared_reporting_keys_are_ignored_in_legacy_mode) (key='lineage_accounting_readback_sha256')",
-        "test_all_declared_reporting_keys_are_ignored_in_legacy_mode (qualification_tests.PneumaRegressionTests.test_all_declared_reporting_keys_are_ignored_in_legacy_mode) (key='frame_sha256')",
-        "test_report_add_and_remove_not_material (qualification_tests.PneumaRegressionTests.test_report_add_and_remove_not_material)",
-        "test_report_only_legacy_cycle_closes (qualification_tests.PneumaRegressionTests.test_report_only_legacy_cycle_closes)",
-        "test_report_only_without_typed_keys_is_stable (qualification_tests.PneumaRegressionTests.test_report_only_without_typed_keys_is_stable)"
-      ],
-      "errors": [
-        "test_first_legacy_frame_no_previous (qualification_tests.PneumaRegressionTests.test_first_legacy_frame_no_previous)"
-      ],
-      "passed": false
-    },
-    "successor": {
-      "tests": 17,
-      "failures": [],
-      "errors": [],
-      "passed": true
-    },
-    "predecessor_preserved": true,
-    "rollback": "Remove only exact new clean candidate after reference check; original live source unchanged. Preimages in R:\\FabricaUltima\\quarantine\\PneumaContinuity_20261213",
-    "actual_consumer_adoption": "NOT_ESTABLISHED",
-    "native_acceptance": false,
-    "authority_effect": "NONE"
+  "status": "PASS_CLEAN_SEMANTIC_CORE_AND_PNEUMA_INTEGRATION",
+  "source_files": {
+    "Core/semantics.py": "D91FF0CDD65B93ED2827E71F02C2A2B99EE185349CBBBE270FBB8F1F264A5AD1",
+    "Faculties/pneuma_continuity.py": "A595848801BC7049467D7264A57E777385B1F8300C2DF3C876A86BBEDCA737BD",
+    "Tests/test_pneuma_continuity.py": "9B89FFF855D7DF2DBCB6D4F2FA50B047D22F4A8E79CADAAD960AD15A3A839BE2"
   },
-  "cold_readback": {
-    "tests_passed": 17,
-    "ledger_snapshot_sha256": "FC5896B034C3953746873ECFBAA76490D4E50D07F4AFD96B9568F3A09FA09CE1",
-    "snapshot_bytes": 4555346,
-    "materialized_records": 139,
-    "malformed_lines": 0,
-    "event_pairs": 138,
-    "material": 49,
-    "stable": 89,
-    "old_new_signal_disagreements": 0,
-    "frame_generation_disagreements": 0,
-    "self_healing_breath_disagreements": 0,
-    "candidate_oracle_disagreements": 0
+  "test_count": 16,
+  "isolated_tests_passed": true,
+  "installed_cold_tests_passed": true,
+  "historical_imports_required": false,
+  "contract": "Observation is an assertion; subject identity, material content, provenance and reporting are distinct; baseline is not prior change; comparison conveys no authority.",
+  "historical_qualification_sha256": "15A113F4F88B99EB192863C53A77EAB91D31886A079BAB4FB490901762F00845",
+  "historical_qualification_archive": "R:\\FabricaUltima\\quarantine\\CleanSemanticCore_20261213\\pneuma_continuity_qualification.preimage.json",
+  "predecessor_files": {
+    "Faculties/pneuma_continuity.py": "CA8E7C1D79A5FEF21761A70735103F744A7DE7C5BB77ABDAED66F12F1F70D2C4",
+    "Tests/test_pneuma_continuity.py": "8E824A79B35DFA55A99598FD24DBC84B2F1BFE2481024FC74D1B1401987D1455"
   },
-  "consumer_source_sha256": "84DDFE19068C7BE1E10F34992C8801915EBD903435B5A22091923E30CD77B009",
-  "actual_consumer_dependency": "Existing R069 source-qualified trigger consumer pins original Pneuma source. Reconcile actual dependency generation and recipient before activation; do not overwrite historical proof or assume cold replay is deployment.",
-  "native_acceptance": false,
-  "authority_effect": "NONE",
-  "final_source": {
-    "sha256": "CA8E7C1D79A5FEF21761A70735103F744A7DE7C5BB77ABDAED66F12F1F70D2C4",
-    "predecessor_candidate_sha256": "C68F1A1DD9CB11FE4DBB8A859AF187EFF0FC878D22F47F42779E4ECB7CCE65B3",
-    "formatting_only": true,
-    "blank_lines_cleaned": 2,
-    "ast_identical": true,
-    "cold_tests_passed": 17
-  }
+  "native_runtime_deployed": false,
+  "limitations": "Exact JSON comparison within a producer-defined subject; domain semantics, evidence adjudication, persistence and other faculties are not implemented by this increment."
 }

@@ -1,84 +1,100 @@
+"""Clean core and Pneuma integration tests; no donor imports or fixtures."""
 import unittest
-from Faculties.pneuma_continuity import build_continuity_frame,material_change
-class PneumaTests(unittest.TestCase):
- def test_frame_preserves_resume_anchor_without_authority(self):
-  f=build_continuity_frame('E1','G1',{'next_frontier':'C1','status':'PASS'})
-  self.assertEqual(f['continuity_status'],'RESUME_ANCHOR_BOUND');self.assertEqual(f['resume_anchor'],'E1');self.assertFalse(f['native_root_accepted']);self.assertEqual(f['authority_effect'],'NONE')
- def test_stable_replay_is_not_material_change(self):
-  a=build_continuity_frame('E1','G1',{'next_frontier':'C1'});b=build_continuity_frame('E2','G1',{'next_frontier':'C1'});self.assertFalse(material_change(a,b))
- def test_new_generation_is_material_change(self):
-  a=build_continuity_frame('E1','G1',{'next_frontier':'C1'});b=build_continuity_frame('E2','G2',{'next_frontier':'C1'});self.assertTrue(material_change(a,b))
-from Faculties import pneuma_continuity as p
-import copy
+from Core.semantics import Change, Observation, compare
+from Faculties.pneuma_continuity import observe
 
-class PneumaRegressionTests(unittest.TestCase):
- def frame(self, frontier, event="A", source="S1"):
-  return p.build_continuity_frame(event, source, frontier)
- def test_report_only_without_typed_keys_is_stable(self):
-  a=self.frame({"operational_generation_digest":"G","reporting_digest":"r1"})
-  b=self.frame({"operational_generation_digest":"G","reporting_digest":"r2"},"B","S2")
-  self.assertFalse(p.material_change(a,b))
- def test_report_only_legacy_cycle_closes(self):
-  a=self.frame({"reporting_digest":"a","next_frontier":"C"})
-  b=self.frame({"reporting_digest":"b","next_frontier":"C"})
-  c=p.close_cycle(a,b)
-  self.assertEqual(c["continuity_status"],"STABLE_REPLAY_CLOSED")
-  self.assertTrue(c["reporting_only_change_ignored"])
- def test_all_declared_reporting_keys_are_ignored_in_legacy_mode(self):
-  for key in p.REPORTING_ONLY_KEYS:
-   with self.subTest(key=key):
-    a=self.frame({"next_frontier":"C",key:"r1"})
-    b=self.frame({"next_frontier":"C",key:"r2"})
-    self.assertFalse(p.material_change(a,b))
- def test_report_add_and_remove_not_material(self):
-  a=self.frame({"next_frontier":"C"})
-  b=self.frame({"next_frontier":"C","reporting_digest":"r"})
-  self.assertFalse(p.material_change(a,b))
-  self.assertFalse(p.material_change(b,a))
- def test_first_legacy_frame_no_previous(self):
-  a=self.frame({"next_frontier":"C"})
-  c=p.close_cycle(None,a)
-  self.assertEqual(c["continuity_status"],"CONTINUE_ELIGIBLE")
-  self.assertEqual(c["authority_effect"],"NONE")
- def test_first_typed_frame_no_previous(self):
-  a=self.frame({"consumer_ack_digest":"A"})
-  self.assertEqual(p.close_cycle(None,a)["material_change_signal"],"MATERIAL_CHANGE")
- def test_legacy_operational_change_preserved(self):
-  a=self.frame({"next_frontier":"C1","reporting_digest":"r"})
-  b=self.frame({"next_frontier":"C2","reporting_digest":"r2"})
-  self.assertTrue(p.material_change(a,b))
- def test_legacy_decision_change_preserved(self):
-  a=self.frame({"decision_action":{"action":"X"}})
-  b=self.frame({"decision_action":{"action":"Y"}})
-  self.assertTrue(p.material_change(a,b))
- def test_typed_reporting_change_stable(self):
-  a=self.frame({"consumer_ack_digest":"A","reporting_digest":"r1"})
-  b=self.frame({"consumer_ack_digest":"A","reporting_digest":"r2"})
-  c=p.close_cycle(a,b)
-  self.assertEqual(c["continuity_status"],"STABLE_REPLAY_CLOSED")
-  self.assertTrue(c["reporting_only_change_ignored"])
- def test_each_typed_material_key_changes_eligibility(self):
-  for key in p.MATERIAL_FRONTIER_KEYS:
-   with self.subTest(key=key):
-    self.assertTrue(p.material_change(self.frame({key:"a"}),self.frame({key:"b"})))
- def test_operational_generation_change_material(self):
-  a=self.frame({"operational_generation_digest":"G1","reporting_digest":"r"})
-  b=self.frame({"operational_generation_digest":"G2","reporting_digest":"r"})
-  self.assertTrue(p.material_change(a,b))
- def test_exact_replay_stable_and_inputs_unchanged(self):
-  a=self.frame({"consumer_ack_digest":"A"})
-  original=copy.deepcopy(a)
-  self.assertEqual(p.close_cycle(a,a)["continuity_status"],"STABLE_REPLAY_CLOSED")
-  self.assertEqual(a,original)
- def test_legacy_to_typed_transition_material(self):
-  a=self.frame({"next_frontier":"C"})
-  b=self.frame({"consumer_ack_digest":"A"})
-  self.assertTrue(p.material_change(a,b))
- def test_materializer_frame_retains_actual_contract(self):
-  a=p.build_materializer_acceptance_frame("CAP",{"status":"PASS","materialization_performed":True,"execution_locality":"OWNER_LOCAL","privacy_classification":"PROJECT_PRIVATE","item_count":2,"total_bytes":10},["A","B"],"GEN")
-  self.assertEqual(a["material_frontier"],{"consumer_ack_digest":"CAP","adjudication_digest":"PASS"})
-  self.assertEqual(a["frontier"]["context_refs_materialized"],["A","B"])
-  self.assertFalse(a["native_root_accepted"])
-  self.assertEqual(a["authority_effect"],"NONE")
 
-if __name__=='__main__':unittest.main()
+class CleanSemantics(unittest.TestCase):
+    def test_baseline_is_not_prior_change(self):
+        o = Observation("work", {"state": "ready"})
+        self.assertIs(compare(None, o), Change.BASELINE)
+        self.assertTrue(observe(None, o).evaluation_needed)
+
+    def test_material_change(self):
+        a = Observation("work", {"state": "ready"})
+        b = Observation("work", {"state": "complete"})
+        self.assertIs(observe(a, b).change, Change.CHANGED)
+        self.assertTrue(observe(a, b).evaluation_needed)
+
+    def test_replay(self):
+        o = Observation("work", {"state": "ready"})
+        self.assertFalse(observe(o, o).evaluation_needed)
+
+    def test_reporting_and_provenance_are_not_material_change(self):
+        a = Observation("work", {"ready": True}, source="one", reporting={"time": 1})
+        b = Observation("work", {"ready": True}, source="two", reporting={"time": 2})
+        self.assertIs(observe(a, b).change, Change.UNCHANGED)
+        self.assertEqual(a.material_fingerprint, b.material_fingerprint)
+        self.assertNotEqual(a.source, b.source)
+
+    def test_reordered_object_keys(self):
+        a = Observation("work", {"a": 1, "b": {"x": 2, "y": 3}})
+        b = Observation("work", {"b": {"y": 3, "x": 2}, "a": 1})
+        self.assertIs(compare(a, b), Change.UNCHANGED)
+        self.assertEqual(a.material_fingerprint, b.material_fingerprint)
+
+    def test_array_order_retained(self):
+        a = Observation("work", {"items": [1, 2]})
+        b = Observation("work", {"items": [2, 1]})
+        self.assertIs(compare(a, b), Change.CHANGED)
+
+    def test_boolean_distinct_from_integer(self):
+        a = Observation("work", {"value": True})
+        b = Observation("work", {"value": 1})
+        self.assertIs(compare(a, b), Change.CHANGED)
+
+    def test_null_false_missing_distinct(self):
+        values = [Observation("work", v) for v in ({}, {"value": None}, {"value": False})]
+        for index, a in enumerate(values):
+            for b in values[index + 1:]:
+                self.assertIs(compare(a, b), Change.CHANGED)
+
+    def test_unknown_source_is_not_missing_observation(self):
+        o = Observation("work", {})
+        self.assertIsNone(o.source)
+        self.assertIs(compare(None, o), Change.BASELINE)
+
+    def test_subject_separation(self):
+        a = Observation("a", {"ready": True})
+        b = Observation("b", {"ready": True})
+        self.assertNotEqual(a.material_fingerprint, b.material_fingerprint)
+        with self.assertRaises(ValueError):
+            compare(a, b)
+
+    def test_immutable_snapshot(self):
+        data = {"values": [1]}
+        o = Observation("work", data)
+        fingerprint = o.material_fingerprint
+        data["values"].append(2)
+        o.material["values"].append(3)
+        self.assertEqual(o.material, {"values": [1]})
+        self.assertEqual(fingerprint, o.material_fingerprint)
+
+    def test_nonfinite_values_rejected(self):
+        for value in (float("nan"), float("inf"), float("-inf")):
+            with self.assertRaises(TypeError):
+                Observation("work", {"value": value})
+
+    def test_no_implicit_key_coercion(self):
+        with self.assertRaises(TypeError):
+            Observation("work", {1: "value"})
+
+    def test_no_implicit_object_coercion(self):
+        with self.assertRaises(TypeError):
+            Observation("work", {"value": object()})
+
+    def test_consumer_uses_core_contract(self):
+        result = observe(None, Observation("work", {"state": "ready"}))
+        self.assertEqual(result.material_fingerprint,
+                         Observation("work", {"state": "ready"}).material_fingerprint)
+        self.assertFalse(hasattr(result, "authority"))
+        self.assertFalse(hasattr(result, "permission"))
+
+    def test_report_can_be_material_when_producer_says_so(self):
+        a = Observation("work", {"time_sensitive_value": 1})
+        b = Observation("work", {"time_sensitive_value": 2})
+        self.assertIs(observe(a, b).change, Change.CHANGED)
+
+
+if __name__ == "__main__":
+    unittest.main()
