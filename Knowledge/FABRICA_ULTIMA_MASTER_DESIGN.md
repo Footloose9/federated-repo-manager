@@ -80,6 +80,18 @@ GitHub subscriptions verified 40 total, including 10 active owned repositories a
 
 Predecessor master retained in Git 14079d058edb07a0d854a1e7dd3166c9cd2ab259 and content store 6818644f19de659382fb7fe98ea894b91b249b2500321de7b6f1671f3e39a70b. Knowledge formalization only; native acceptance and executable faculty adoption unverified.
 
+### First faculty-source structural reconciliation and custody readiness
+
+Completed semantic API analysis FABRICA-ESTATE-IDENTITY-APPLICATION-SOL-20261213-R001: 9784 output tokens, verified provider result SHA-256 268D4D44B792F65E4CA92A24B47F916C5D6597033BA4722527C88036D8C49457. Together with the completed custody Astra analysis, 14362 output tokens, no artificial caller output cap. Apply local extraction once per unique material, retain separate occurrence contexts, compare supported relationships instead of all-pairs filename comparisons, and preserve unresolved observations. Advisory model output is not authority.
+
+Actual local static extraction: 728 Python occurrences in 39 candidate faculty-related basename groups reduced to 163 unique byte materials; 159 parsed successfully, four unresolved, zero observation errors. 34 candidate groups have multiple AST representations. Evidence historical_faculty_source_material_projection_20261213_R001.json. AST fingerprints are structural observations only, not proof of functional equivalence or semantic identity. No archived source was executed, no private source was transferred to the API. Shared content and observation semantics serve all faculties; no additional registry or intelligence introduced.
+
+Third vendor cohort: three signed speech-library occurrences retired, 8077272 bytes removed from C, one 2692424-byte payload retained on F, 5384848 net logical bytes reduced; zero cold verification errors. Cumulative completed vendor retirement 1145 occurrences, four unique payloads, 361926632 net logical bytes reduced. The additional staged adb payload and its two source occurrences are retained pending reconciliation of any actual external Android toolchain references, not for legacy operational compatibility. A current process and PATH check did not identify those executables in use; this is not proof of no configured explicit reference.
+
+Live storage readback: C free 39955705856 bytes, F free 314682507264 bytes, R free 208834920448 bytes; C and F distinct physical disk numbers 0 and 2. VeraCrypt executable version 1.26.29 observed. R backing failure domain not established. Recommend owner-controlled fixed-size encrypted NTFS file container on F without changing the existing F partition. Final size and secret custody must be established locally by the owner; no credentials in scripts/chat. No encryption configuration changed. Comparison snapshot 525 of 871 priority size groups, 85814 fingerprinted, 3594 exact groups, 64984 candidate redundant occurrences, 3671407078 logical candidate bytes, zero recorded errors. Includes retired paths; not additional storage savings.
+
+Exact predecessor retained in Git e10a25f8a71d14f554136e29926f453271fdefc5 and content store 67483e4c5a118bf9c093e5c12265cbda425e7d6cdc363a848caf170bf979bbdf. Native acceptance and executable faculty integration remain unverified.
+
 ## 0. Clean reconstruction boundary
 
 **Recover functionality, not dysfunction.** This is a clean reconstruction of the existing Fabrica Ultima identity, not a repair campaign for the historical estate.
