@@ -160,6 +160,10 @@ Operational application: retrieve prior relevant claims before a new investigati
 
 Remaining comparison observed 1250 groups, 110352 occurrences, 105798 fingerprints, 4554 identity reuses, 7240 exact groups, 64992 candidate redundant occurrences and 656661215 logical candidate bytes, zero recorded comparison errors. Scope overlaps earlier delta groups. No new source removal in this learning increment. Predecessor Git c473d13856677a894cee35f1e1f26c074f6b9156 and content store e26d287c028d4805abf5a8c953d1c6b58e328222dc0042d2bdac8c386eb45684.
 
+### Deferred connector interaction lesson
+
+Desktop Commander demonstrated exact-operation human review, Run/Cancel, execution result retrieval and continuation after a host-blocked operation. The existing Fabrica Ultima interface should assimilate this optional interaction pattern through its existing Executor and Ariadne continuity, preserving platform permissions, exact operation binding, idempotency, results and cancellation. Do not build a second executor or mandatory gate. The existing Original Root Brain MCP plugin version 1.2.2 already contains a Fabrica Ultima skill, but its display name and stale historical routing instructions remain to be reconciled. Retain the current App binding and working fallback; investigate MCP Apps UI and tool-result lifecycle when interface work resumes. Custom parity with Desktop Commander's exact host review mechanism is unverified. Detailed observed evidence and public references retained in Knowledge/CONNECTOR_MCP_CONSOLIDATION_20261213.md, content store SHA-256 a09572ed61c9e0ab2d05cd051c23ed65a76142ce8bbf76501f9cc71b91d29ef4. No connector changes or interruption to the estate work. This note is not a new work prerequisite.
+
 ## 0. Clean reconstruction boundary
 
 **Recover functionality, not dysfunction.** This is a clean reconstruction of the existing Fabrica Ultima identity, not a repair campaign for the historical estate.
