@@ -163,3 +163,30 @@ def evidence_observation(claim: Observation, scope, *, supporting=(), opposing=(
         **identity, 'claim_subject': claim.subject, 'supporting': pos,
         'opposing': neg, 'evidence_state': state.value,
     }, source=source, reporting=reporting)
+
+
+def interpretation_observation(claim, definitions, context, *, source=None, reporting=None):
+    # Pin exact meaning snapshots by role; this is not proof or adoption.
+    if not isinstance(claim, Observation):
+        raise TypeError('Claim observation required')
+    if type(definitions) is not dict or not definitions:
+        raise ValueError('Explicit definition roles required')
+    if type(context) is not dict or not context:
+        raise ValueError('Explicit interpretation context required')
+    bindings = {}
+    for role, definition in definitions.items():
+        if type(role) is not str or not role.strip():
+            raise ValueError('Explicit definition role required')
+        if not isinstance(definition, Observation):
+            raise TypeError('Definition observation required')
+        bindings[role] = {
+            'concept': definition.subject,
+            'material': definition.material,
+            'fingerprint': definition.material_fingerprint,
+        }
+    return Observation('interpretation:' + claim.subject, {
+        'kind': 'interpretation',
+        'claim': {'subject': claim.subject, 'material': claim.material,
+                  'fingerprint': claim.material_fingerprint},
+        'definitions': bindings, 'context': context,
+    }, source=source, reporting=reporting)

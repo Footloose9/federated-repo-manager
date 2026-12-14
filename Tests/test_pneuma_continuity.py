@@ -225,5 +225,76 @@ class BoundEvidenceTransfer(unittest.TestCase):
         self.assertIs(observe(a, b).change, Change.UNCHANGED)
 
 
+
+
+class InterpretationTransfer(unittest.TestCase):
+    def bind(self, definition, context=None):
+        from Core.semantics import interpretation_observation
+        return interpretation_observation(
+            Observation('recovery:file', {'predicate': 'recovered'}),
+            {'recovered': definition},
+            context or {'domain': 'archive', 'scope': 'fixture'})
+
+    def test_definition_change_preserves_claim_and_old_binding(self):
+        d1 = Observation('concept:recovered', {'definition': 'some bytes'})
+        d2 = Observation('concept:recovered', {'definition': 'all bytes verified'})
+        a, b = self.bind(d1), self.bind(d2)
+        self.assertIs(observe(a, b).change, Change.CHANGED)
+        self.assertEqual(a.material['claim'], b.material['claim'])
+        self.assertEqual(a.material['definitions']['recovered']['material'],
+                         {'definition': 'some bytes'})
+        self.assertIs(observe(a, self.bind(d1)).change, Change.UNCHANGED)
+        self.assertNotEqual(evidence_observation(a, {'scope': 'fixture'}, supporting=['partial']).subject,
+                            evidence_observation(b, {'scope': 'fixture'}).subject)
+
+    def test_reporting_and_context(self):
+        d = Observation('concept:recovered', {'definition': 'bytes'})
+        e = Observation(d.subject, d.material, reporting={'title': 'other'})
+        self.assertIs(observe(self.bind(d), self.bind(e)).change, Change.UNCHANGED)
+        self.assertIs(observe(self.bind(d), self.bind(d, {'domain': 'other'})).change,
+                      Change.CHANGED)
+
+    def test_unrelated_definition(self):
+        d = Observation('concept:recovered', {'definition': 'bytes'})
+        a = self.bind(d)
+        other = Observation('concept:issuer', {'definition': 'account'})
+        self.assertIs(observe(a, self.bind(d)).change, Change.UNCHANGED)
+        self.assertNotEqual(a.material['definitions']['recovered']['concept'], other.subject)
+
+    def test_proof_context(self):
+        from Core.semantics import interpretation_observation
+        c = Observation('proof:p', {'conclusion': 'x=1'})
+        defs = {'domain': Observation('concept:real', {'definition': 'real numbers'})}
+        a = interpretation_observation(c, defs, {'premises': ['x^2=1', 'x>=0']})
+        b = interpretation_observation(c, defs, {'premises': ['x^2=1']})
+        self.assertIs(observe(a, b).change, Change.CHANGED)
+        self.assertNotEqual(evidence_observation(a, {'domain': 'math'}).subject,
+                            evidence_observation(b, {'domain': 'math'}).subject)
+        self.assertEqual((-1)**2, 1)
+        self.assertNotEqual(-1, 1)
+
+    def test_market_exact_identity(self):
+        from Core.semantics import interpretation_observation
+        d = Observation('concept:ask', {'definition': 'displayed ask, not execution'})
+        c = Observation('market:ask', {'price': {'numerator': 5, 'denominator': 4}})
+        scope = {'network': 'fixture', 'base': {'currency': 'USD', 'issuer': 'A'},
+                 'quote': {'currency': 'EUR', 'issuer': 'B'}, 'ledger': 120}
+        a = interpretation_observation(c, {'ask': d}, scope)
+        scope['base']['issuer'] = 'C'
+        b = interpretation_observation(c, {'ask': d}, scope)
+        self.assertIs(observe(a, b).change, Change.CHANGED)
+        self.assertEqual(a.material['context']['base']['issuer'], 'A')
+        self.assertNotEqual(evidence_observation(a, {'kind': 'market'}).subject,
+                            evidence_observation(b, {'kind': 'market'}).subject)
+
+    def test_invalid_or_missing_bindings(self):
+        from Core.semantics import interpretation_observation
+        c = Observation('claim', {'text': 'p'})
+        d = Observation('definition', {'text': 'meaning'})
+        for defs, scope in [({}, {'x': 1}), ({'x': d}, {}), ({'x': 'latest'}, {'x': 1})]:
+            with self.assertRaises((TypeError, ValueError)):
+                interpretation_observation(c, defs, scope)
+
+
 if __name__ == "__main__":
     unittest.main()
