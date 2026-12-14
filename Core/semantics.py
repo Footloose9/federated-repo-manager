@@ -10,6 +10,7 @@ from enum import Enum
 import hashlib
 import json
 import math
+from Core.content_store import ContentKey
 
 
 def _validate_json(value):
@@ -102,6 +103,31 @@ class EvidenceState(Enum):
     CONFLICT = 'conflict'
 
 
+
+@dataclass(frozen=True, slots=True, init=False)
+class EvidenceReference:
+    # Content-bound attachment, not an authentication or truth certificate.
+    locator: str
+    content: ContentKey
+    _qualification: str
+
+    def __init__(self, locator, content, *, qualification=None):
+        if type(locator) is not str or not locator.strip():
+            raise ValueError('Explicit evidence locator required')
+        if not isinstance(content, ContentKey):
+            raise TypeError('ContentKey required')
+        object.__setattr__(self, 'locator', locator)
+        object.__setattr__(self, 'content', content)
+        object.__setattr__(self, '_qualification',
+                           _snapshot({} if qualification is None else qualification))
+
+    @property
+    def material(self):
+        return {'locator': self.locator, 'sha256': self.content.sha256,
+                'bytes': self.content.size,
+                'qualification': json.loads(self._qualification)}
+
+
 def evidence_observation(claim: Observation, scope, *, supporting=(), opposing=(),
                          source=None, reporting=None) -> Observation:
     # References are supplied by the caller, not validated as adequate proof.
@@ -115,9 +141,16 @@ def evidence_observation(claim: Observation, scope, *, supporting=(), opposing=(
     def refs(values):
         if type(values) not in (tuple, list):
             raise TypeError('References must be a tuple or list')
-        if any(type(v) is not str or not v.strip() for v in values):
-            raise ValueError('Each reference must be an explicit string')
-        return sorted(set(values))
+        plain, bound = set(), {}
+        for v in values:
+            if isinstance(v, EvidenceReference):
+                m = v.material
+                bound[_snapshot(m)] = m
+            elif type(v) is str and v.strip():
+                plain.add(v)
+            else:
+                raise ValueError('Expected an explicit string or EvidenceReference')
+        return sorted(plain) + [bound[k] for k in sorted(bound)]
 
     pos, neg = refs(supporting), refs(opposing)
     state = {(False, False): EvidenceState.UNKNOWN,

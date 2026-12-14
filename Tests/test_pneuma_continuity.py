@@ -1,6 +1,6 @@
 """Clean core and Pneuma integration tests; no donor imports or fixtures."""
 import unittest
-from Core.semantics import Change, Observation, compare, evidence_observation
+from Core.semantics import Change, Observation, compare, evidence_observation, EvidenceReference
 from Faculties.pneuma_continuity import observe
 
 
@@ -162,6 +162,67 @@ class ScopedEvidenceTransfer(unittest.TestCase):
 
     def test_conflicting_reference_retained(self):
         self.assertEqual(self.assess(('r',), ('r',)).material['evidence_state'], 'conflict')
+
+
+
+
+class BoundEvidenceTransfer(unittest.TestCase):
+    def test_changed_content_same_locator_and_size(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from Core.content_store import ContentStore, fingerprint
+        with TemporaryDirectory() as td:
+            p = Path(td) / 'report'
+            store = ContentStore(Path(td) / 'objects')
+            claim = Observation('sample', {'predicate': 'detected'})
+            scope = {'sample': 'a'}
+            p.write_bytes(b'yes')
+            k1 = store.put(p)
+            r1 = EvidenceReference(str(p), k1)
+            a = evidence_observation(claim, scope, supporting=[r1])
+            old_a = evidence_observation(claim, scope, supporting=[str(p)])
+            p.write_bytes(b'not')
+            k2 = store.put(p)
+            r2 = EvidenceReference(str(p), k2)
+            b = evidence_observation(claim, scope, supporting=[r2])
+            old_b = evidence_observation(claim, scope, supporting=[str(p)])
+            self.assertEqual(k1.size, k2.size)
+            self.assertIs(observe(old_a, old_b).change, Change.UNCHANGED)
+            self.assertIs(observe(a, b).change, Change.CHANGED)
+            self.assertEqual(a.material['claim'], b.material['claim'])
+            self.assertEqual(a.material['evidence_state'], b.material['evidence_state'])
+            self.assertEqual(a.material['supporting'][0]['sha256'], k1.sha256)
+            restored = store.restore(k1, Path(td) / 'restored')
+            self.assertEqual(restored.read_bytes(), b'yes')
+            self.assertEqual(fingerprint(restored), k1)
+            self.assertIs(observe(b, b).change, Change.UNCHANGED)
+
+    def test_attachment_qualification_is_material(self):
+        from Core.content_store import ContentKey
+        key = ContentKey('a' * 64, 3)
+        claim = Observation('sample', {'predicate': 'detected'})
+        scope = {'sample': 'a'}
+        q = {'sample': 'a', 'method': 'direct'}
+        r = EvidenceReference('report', key, qualification=q)
+        a = evidence_observation(claim, scope, supporting=[r])
+        q['sample'] = 'b'
+        s = EvidenceReference('report', key, qualification=q)
+        b = evidence_observation(claim, scope, supporting=[s])
+        self.assertEqual(r.material['qualification']['sample'], 'a')
+        self.assertIs(observe(a, b).change, Change.CHANGED)
+        c = evidence_observation(claim, scope, supporting=[r, r],
+                                 reporting={'title': 'renamed'})
+        self.assertIs(observe(a, c).change, Change.UNCHANGED)
+
+    def test_mixed_reference_identity_no_coercion(self):
+        from Core.content_store import ContentKey
+        r = EvidenceReference('report', ContentKey('b' * 64, 2))
+        claim = Observation('subject', {'p': True})
+        scope = {'context': 'fixture'}
+        a = evidence_observation(claim, scope, supporting=[r, 'report', r])
+        b = evidence_observation(claim, scope, supporting=['report', r])
+        self.assertEqual(len(a.material['supporting']), 2)
+        self.assertIs(observe(a, b).change, Change.UNCHANGED)
 
 
 if __name__ == "__main__":
