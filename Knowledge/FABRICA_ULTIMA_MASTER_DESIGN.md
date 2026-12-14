@@ -178,6 +178,12 @@ The shared evidence fingerprint 47aab1f5b97c9b73c5aaa3cff104e98f6c69ac805deb97ea
 
 Remaining comparison last observed at 2750 groups: 180300 observed occurrences, 165085 fingerprints, 15215 identity reuses, 18481 exact groups, 106443 candidate redundant occurrences, 926067573 logical candidate bytes, zero errors. No new source retirement or F placement in this increment. Exact master predecessor retained in Git c75a0de1611bf2f7ac0ec44af92e5cb94d945b13 and content store 613356ef935df7d75907789ec0d52670304bb4671886500df68d680eabfe2e55.
 
+### Foundational Truth and authority source recovery
+
+Ten historical payloads (156371 bytes) independently restored, zero errors. See historical_truth_authority_definition_recovery_20261213_R001.json in existing R evidence for source paths, exact content identities and verified archive locations. Sources include original Spartan 300 AGENTS, retained OWNER_STATEMENTS, ARIADNE_TRUTH_ACTOR_RECONCILIATION, December 2/3 Truth Anchor research, historical software value ordering, November 30 hierarchy and Principle drafts, UD-R004 and Unified Duality mathematical specification. Original sources unchanged.
+
+The retained October 19/20 owner excerpt places integrity first. The December 2 retained statement and current clarification distinguish unknowable Truth from knowable particular truths. Original conversation bytes were not independently recovered. Historical software ordering places sovereignty before truth and integrity; reconcile authority origin separately from value ranking. Full personal hierarchy not established. Preserve the two complementary Truth and sovereignty anchors. UD-R004 separates actuality, representations, formal proof, empirical warrant and four evidence states (unknown, support only, opposition only, conflict). These are epistemic states, not four external realities. Philosophical premises are not proved mathematical theorems. No automatic historical adoption. Recover remaining definitive definitions and human values from actual sources; do not invent ranks or promote census placeholders. Assimilate useful formal methods under explicit scope and premises. No historical approval or global gate.
+
 ## 0. Clean reconstruction boundary
 
 **Recover functionality, not dysfunction.** This is a clean reconstruction of the existing Fabrica Ultima identity, not a repair campaign for the historical estate.
