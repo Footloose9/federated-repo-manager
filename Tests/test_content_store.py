@@ -66,6 +66,39 @@ class ContentStoreTests(unittest.TestCase):
         self.assertEqual(len(self.blobs()), 1)
         self.assertFalse(list(self.store.root.rglob(".pending-*")))
 
+    @unittest.skipUnless(__import__('os').name == 'nt', 'Windows sharing semantics')
+    def test_exclusive_destination_handle_preserves_verified_object(self):
+        # Controlled sharing conflict, not attribution of a production error.
+        import ctypes
+        from ctypes import wintypes
+        kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+        acquire = kernel.CreateFileW
+        acquire.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                            ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD,
+                            wintypes.HANDLE]
+        acquire.restype = wintypes.HANDLE
+        release = kernel.CloseHandle
+        release.argtypes = [wintypes.HANDLE]
+        release.restype = wintypes.BOOL
+        source = self.make('sharing-source', b'immutable')
+        key = self.store.put(source)
+        target = self.store.path_for(key)
+        # GENERIC_READ, no sharing, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL.
+        handle = acquire(str(target), 0x80000000, 0, None, 3, 0x80, None)
+        if handle == ctypes.c_void_p(-1).value:
+            raise ctypes.WinError(ctypes.get_last_error())
+        try:
+            with self.assertRaises(PermissionError):
+                self.store.put(source)
+        finally:
+            if not release(handle):
+                raise ctypes.WinError(ctypes.get_last_error())
+        # Verify again only after a known state change: our own handle closed.
+        self.assertEqual(self.store.put(source), key)
+        self.assertTrue(same_bytes(source, self.store.verify(key)))
+        self.assertEqual(len(self.blobs()), 1)
+        self.assertFalse(list(self.store.root.rglob('.pending-*')))
+
     def test_restore_exact_bytes(self):
         p = self.make("a", b"historical\x00data")
         key = self.store.put(p)
