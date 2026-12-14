@@ -92,3 +92,41 @@ def compare(previous: Observation | None, current: Observation) -> Change:
     if previous.subject != current.subject:
         raise ValueError("Observations describe different subjects")
     return Change.UNCHANGED if previous._material == current._material else Change.CHANGED
+
+
+class EvidenceState(Enum):
+    # Reported evidence polarity, not a truth verdict.
+    UNKNOWN = 'unknown'
+    SUPPORT_ONLY = 'support_only'
+    OPPOSITION_ONLY = 'opposition_only'
+    CONFLICT = 'conflict'
+
+
+def evidence_observation(claim: Observation, scope, *, supporting=(), opposing=(),
+                         source=None, reporting=None) -> Observation:
+    # References are supplied by the caller, not validated as adequate proof.
+    # A reference-set change is material even if polarity does not change.
+    if not isinstance(claim, Observation):
+        raise TypeError('Explicit claim observation required')
+    if type(scope) is not dict or not scope:
+        raise ValueError('Explicit nonempty scope required')
+    scope = json.loads(_snapshot(scope))
+
+    def refs(values):
+        if type(values) not in (tuple, list):
+            raise TypeError('References must be a tuple or list')
+        if any(type(v) is not str or not v.strip() for v in values):
+            raise ValueError('Each reference must be an explicit string')
+        return sorted(set(values))
+
+    pos, neg = refs(supporting), refs(opposing)
+    state = {(False, False): EvidenceState.UNKNOWN,
+             (True, False): EvidenceState.SUPPORT_ONLY,
+             (False, True): EvidenceState.OPPOSITION_ONLY,
+             (True, True): EvidenceState.CONFLICT}[(bool(pos), bool(neg))]
+    identity = {'claim': claim.material_fingerprint, 'scope': scope}
+    subject = 'evidence:' + hashlib.sha256(_snapshot(identity).encode('utf-8')).hexdigest()
+    return Observation(subject, {
+        **identity, 'claim_subject': claim.subject, 'supporting': pos,
+        'opposing': neg, 'evidence_state': state.value,
+    }, source=source, reporting=reporting)
