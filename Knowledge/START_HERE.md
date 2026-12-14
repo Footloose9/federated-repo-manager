@@ -10,13 +10,13 @@ The historical Root Brain and OpenClaw implementations are quarantined, paused r
 
 ## Read first, every session
 
-1. Read the standalone clean AGENTS.md in C:/Users/iamhu/FabricaUltima, including its governing reconstruction scope. The historical SPARTAN_300_AGENTS.md is preserved as reference and provenance.
+1. Read C:/Users/iamhu/FabricaUltima/SPARTAN_300_AGENTS.md, the sole clean governing instruction document. AGENTS.md is only an auto-discovery redirect to that file. Historical instruction copies are reference material only.
 2. Recover the current clean frontier from actual source, Git state, archive evidence, execution receipts and running processes through authorized interfaces. No historical Root check-in, native acceptance or incumbent approval is required. Recover useful Ariadne/Librarian/Baton/PPD functionality as reference only.
 3. Read [[FABRICA_ULTIMA_MASTER_DESIGN]] for the consolidated reconstruction, Obsidian, Brain Hub, Git/GitHub, reciprocal research and learning lifecycle. Use actual clean state and relevant operation receipts. Historical source plans remain accessible through its source references.
 
 ## Native-first continuation
 
-Read this local entrypoint and the clean AGENTS.md through the available authorized native access route. Desktop Commander is the preferred interim remote interface until the clean MCP transport is demonstrated. Use the existing local knowledge, capabilities, tests, and evidence. ChatGPT skills are not prerequisites; do not make a plugin prompt or historical Project Brain check-in the source of work selection. Recover portable useful skill knowledge into existing native consumers as applicable, without another skill platform. The Work worker continues the MCP transport independently.
+Read this local entrypoint and the clean SPARTAN_300_AGENTS.md through the available authorized native access route. Desktop Commander is the preferred interim remote interface until the clean MCP transport is demonstrated. Use the existing local knowledge, capabilities, tests, and evidence. ChatGPT skills are not prerequisites; do not make a plugin prompt or historical Project Brain check-in the source of work selection. Recover portable useful skill knowledge into existing native consumers as applicable, without another skill platform. The Work worker continues the MCP transport independently.
 
 ## Native domain methods
 
@@ -46,7 +46,7 @@ EXCELSIOR.
 
 ## Current ingress implementation (2026-12-13)
 
-New reconstruction belongs in C:/Users/iamhu/FabricaUltima. The clean AGENTS.md, two legacy README redirects, two legacy START_HERE pointers, global Codex AGENTS.md, default Hermes SOUL.md, and the historical greenfield worktree's AGENTS.override.md now point here. Exact predecessor bytes and recovery information are retained in R:/FabricaUltima/quarantine/WorkerIngress_20261213. This is installed owner-local routing configuration, not proof of fresh-session consumption.
+New reconstruction belongs in C:/Users/iamhu/FabricaUltima. The clean SPARTAN_300_AGENTS.md (via its AGENTS.md compatibility redirect), two legacy README redirects, two legacy START_HERE pointers, global Codex AGENTS.md, default Hermes SOUL.md, and the historical greenfield worktree's AGENTS.override.md now point here. Exact predecessor bytes and recovery information are retained in R:/FabricaUltima/quarantine/WorkerIngress_20261213. This is installed owner-local routing configuration, not proof of fresh-session consumption.
 
 Historical connector observations are preserved in CONNECTOR_MCP_CONSOLIDATION_20261213.md and Git history. They do not govern clean reconstruction. Use available authorized interfaces; preserve genuine external access without restarting the paused historical runtime for approval.
 
