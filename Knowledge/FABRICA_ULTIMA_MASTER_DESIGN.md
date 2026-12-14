@@ -6,7 +6,7 @@ date: 2026-12-13
 
 # Fabrica Ultima — Master design and operating lifecycle
 
-Enter through [[START_HERE]]. This is the consolidated working design, not a new grant, state store, scheduler, control plane, sovereign identity or backlog. The Human Principal's reconstruction direction of 2026-12-13 and current clean C:/Users/iamhu/FabricaUltima/SPARTAN_300_AGENTS.md govern the design within actual applicable permissions. Historical implementation state is evidence and donor material, not the clean build's work-selection or architectural authority. The following reconstruction boundary resolves contradictory historical-development assumptions elsewhere in this note. It does not modify the governing instruction file, platform policies, permissions, credential custody or running services.
+Begin directly with C:/Users/iamhu/FabricaUltima/SPARTAN_300_AGENTS.md; [[START_HERE]] is downstream context. This is the consolidated working design, not a new grant, state store, scheduler, control plane, sovereign identity or backlog. The Human Principal's reconstruction direction of 2026-12-13 and current clean C:/Users/iamhu/FabricaUltima/SPARTAN_300_AGENTS.md govern the design within actual applicable permissions. Historical implementation state is evidence and donor material, not the clean build's work-selection or architectural authority. The following reconstruction boundary resolves contradictory historical-development assumptions elsewhere in this note. It does not modify the governing instruction file, platform policies, permissions, credential custody or running services.
 
 ## Governing clean reconstruction scope (Human Principal, 2026-12-13)
 
@@ -214,6 +214,10 @@ Recovered 32 readable source resources in six content-store-preserved captures; 
 
 The sole governing instruction document is C:/Users/iamhu/FabricaUltima/SPARTAN_300_AGENTS.md. The existing clean governing content was placed under its designated name without changing its bytes (SHA-256 d0f68f872eb99dab4fa88c65ab0b00844c6135c7feabff24c344733924009c9a). AGENTS.md contains only a compatibility redirect for automatic worker discovery; it has no competing instructions. No historical source or external worker configuration modified. Prior dated filename observations remain historical. No historical ChatGPT directory is the governing ingress.
 
+### Sole entrypoint correction
+
+The Human Principal requires every worker to begin directly with clean SPARTAN_300_AGENTS.md. All other instruction sources are downstream. The previous AGENTS.md compatibility redirect has been retired with recoverable preimage; START_HERE is downstream knowledge, not a worker entrypoint. The default Hermes project-routing instruction points directly to the canonical file. Prior routing descriptions are retained as historical evidence, not current instructions. No historical workspace, MCP configuration or unrelated worker configuration is modified. Fresh-session consumption remains to be verified.
+
 ## 0. Clean reconstruction boundary
 
 **Recover functionality, not dysfunction.** This is a clean reconstruction of the existing Fabrica Ultima identity, not a repair campaign for the historical estate.
@@ -264,7 +268,7 @@ Every integration increment retains identity, source/preimage/successor, causal 
 
 ## 3. Obsidian and knowledge
 
-Open C:/Users/iamhu/FabricaUltima/Knowledge as the local Obsidian vault. START_HERE is the permanent entrance; this note is the master design. Create topical notes only for actual material. Markdown, links, Bases or Canvas may provide human-readable views; never duplicate native ready work, authority or durable operational state in a manually maintained vault.
+Open C:/Users/iamhu/FabricaUltima/Knowledge as the local Obsidian vault. SPARTAN_300_AGENTS.md is the sole governing entrypoint; START_HERE and this master design are downstream knowledge. Create topical notes only for actual material. Markdown, links, Bases or Canvas may provide human-readable views; never duplicate native ready work, authority or durable operational state in a manually maintained vault.
 
 Owner input and clipped research are untrusted intake: original source and revision, retrieval date, scope, privacy, claim versus evidence. Librarian verifies/fingerprints/indexes/retrieves; SCM relates claims and definitions; Ariadne links exact objects and causal history. Spartan and PPD consume qualified knowledge. Export selected projections with source/generation and stale/unknown state. Notes cannot grant permission or overwrite native state. Corrections flow through the same verified learning lifecycle. Actual consumer ACK and changed subsequent behavior establish learning.
 
