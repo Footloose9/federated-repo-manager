@@ -28,6 +28,33 @@ Read [[NATIVE_DOMAIN_METHODS]] when the task concerns native operational reasoni
 
 Before commissioning new research, census, indexing, graph construction, fingerprinting, audits or qualification, recover the relevant existing observations, sources, algorithms, tests and prior learning. Reuse existing content identity, provenance, scope and recorded evidence; reconcile distinct occurrences, conflicting assertions, supersession and actual changed or missing coverage. Commission only necessary new investigation or independent verification justified by a concrete gap, changed material, uncertainty or defect. Prior evidence is neither authority nor proof of present state. Preserve original observations and correct their interpretation through the shared clean semantic foundation. Librarian, SEM/SCM and Ariadne are complementary capabilities of one operating system, not new stores. Apply the same reuse-first reasoning to paid API work: recover completed research and submit concrete remaining questions rather than repeat generic methodology. No global approval or review barrier is created.
 
+## Compact recovered-evidence navigation (2026-12-13)
+
+Use this downstream index only after the sole governing SPARTAN_300_AGENTS.md. Read the relevant section of [[FABRICA_ULTIMA_MASTER_DESIGN]] and retrieve the necessary evidence, not the entire historical estate. This is a human-readable navigation projection, not a new registry or entrypoint. All rows point to existing receipts, not fresh implementation requirements.
+
+Base: R:/FabricaUltima/quarantine/HistoricalAgents_20261213/. Exact receipt keys below identify SHA-256 and byte length. Each listed receipt was re-read and verified against the existing R content store. Use Core/content_store.py and ContentKey(sha256, size) to resolve the immutable copy if the named receipt is unavailable. Receipt custody is not a claim of full historical source closure or current native behavior. Preserve private material locally.
+
+| Need | Receipt filename | SHA-256 | Bytes |
+|---|---|---|---:|
+| Foundational owner definitions and source receipts | historical_truth_authority_definition_recovery_20261213_R001.json | 2981268a3a6a2486cd8b507852f7f17df9b83dd561bdd876e38b4ba189a44b9b | 6157 |
+| Exact definition revisions and unresolved historical digest method | historical_definition_content_projection_20261213_R001.json | aa35336b681c4734be077cc777eff07a84edf71c7086996331a3ebbb4f9915ba | 11986 |
+| SCM original design, retrieval, evidence and model experiments | historical_small_concept_model_source_recovery_20261213_R001.json | 60d5e23205a7c928c9601825657523cc1f8ef051fb9a5493415a319bbac1d2db | 2141 |
+| Additional SCM census and model research; cross-model naming collision | historical_model_identity_additional_donor_recovery_20261213_R002.json | 11851d97b5e59ea365e58fdea4cd93236b963847ceabb6a67ca7f7c4db8d9604 | 5295 |
+| Recursive differentiation and corrected interpretation examples | historical_identity_collision_native_learning_20261213_R001.json | 7033e25e4ef296379219c54dc3a14e9c4ab3fe2aed9dcc87291e74f5cc773609 | 10641 |
+| Faculty source variants, static AST observations, original occurrences | historical_faculty_source_material_projection_20261213_R001.json | fcfc3d4fe0894d1a9ec75dd4d5feacbb71387cfb50b7de88f6f3695112428085 | 285060 |
+| Merged exact-content comparison and original journal locators | historical_estate_merged_custody_projection_20261213_R002.jsonl | a922fecca540fb4de3d06b74f32e1ac4b3708610ab9c439ae0071cdd2b9903f8 | 44709931 |
+| First priority cohort, 670 verified payloads and nine later resolved | historical_estate_priority_payload_custody_20261213_R003.jsonl | ecfcd702975c2b936796b7dbe273a0d569df3663d0808d8a78bde19197bdad16 | 422273 |
+| Nine extended-path recoveries completing 679 of 679 | historical_estate_priority_payload_exception_recovery_20261213_R004.json | 2a02704f5d2adc393cc90a2e47013f519f276a5af54d4a498058d66ba43dc386 | 12014 |
+| All comparison generations; no omitted historical content keys | historical_estate_superseded_payload_reconciliation_20261213_R001.json | 3c33dd0850af8fee75421a5bb37f776838f203312cfe93b42d729804f2037022 | 621 |
+| 526 receipt-referenced regular payloads verified; link/incomplete exceptions distinct | historical_retirement_receipt_payload_closure_20261213_R001.jsonl | cdfd691243659ba03166fda2bb9021792b4d2b50bae455c8028b442b1f1a37e3 | 219693 |
+| Six mislabeled TAR/GZIP containers, eight unique recovered regular payloads | historical_mislabeled_gzip_archive_recovery_20261213_R004.json | 43ce580b457defa8dfeb1588ff582d9f4831634e725dbbe9a8950b12654278eb | 20321 |
+
+Identity caution: two SCMs, two SLMs, and SEM are distinct owner-declared identities. Small Concept Model and Small Language Model are established expansions of one each; remaining exact definitions are unresolved. Recover their roles before integration; do not rename or collapse active code based on labels. Historical release holds are evidence, not inherited clean-development gates.
+
+Estate readback: 125408 distinct historical comparison payload keys; 512072 selected occurrence observations; 526246 observations across all compared generations. The complete first priority cohort has 679 verified distinct payloads, 1551228880 bytes, representing 3341500140 historical redundant logical bytes. A further acquisition cohort is being processed separately; use its completed native receipt when available, not an assumed final count. Physical retirement, current file identity and archive migration are separate operations. No original files were retired by these acquisition increments.
+
+For current work, inspect actual Git/source and the available native consumers; preserve concurrent changes. Consult the compact evidence here according to need, not as a mandatory full reading list.
+
 ## Build
 
 Use last night's SPARTAN_UNIFIED_R002.py and the incumbent daemon, plus the earlier 17-file clean source pack, as donors to compare with actual current implementations. Keep only the strongest necessary capabilities, with clear interfaces and one coherent state lifecycle. Research external projects for useful patterns; do not install them as independent brains, stores, or work systems.
