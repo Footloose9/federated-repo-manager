@@ -922,13 +922,51 @@ class GodModeContinuous:
                      capabilities_extracted, capabilities_new)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""", (
                     comp.id, comp.path, comp.name, comp.category, comp.subcategory, comp.file_type,
-                    comp.size, comp.sha256, json.dumps(comp.metadata), comp.status.value, comp.value_score,
+                    comp.size, comp.sha256, json.dumps(comp.metadata), comp.status.value, comp.metadata.get('value_score', comp.value_score),
                     comp.assimilated_at, comp.retired_at, json.dumps(comp.supersedes), json.dumps(comp.superseded_by),
                     comp.drive, comp.scan_time, comp.last_change,
                     comp.change_type.value if comp.change_type else None,
                     comp.capabilities_extracted, comp.capabilities_new))
                 conn.commit(); conn.close()
         except Exception as e: print(f"DB persist error: {e}")
+    def sync_morphisms_to_db(self, morphisms_path: str = None) -> int:
+        """Bridge engine_state/morphisms.json (Core.persistence_manager) into the
+        canonical capability_morphisms table. Reuses existing capability lineage
+        rather than inventing a parallel store; idempotent via INSERT OR REPLACE
+        keyed by source|target|direction. Returns rows synced (0 if absent)."""
+        import hashlib
+        import datetime as _dt
+        if morphisms_path is None:
+            morphisms_path = os.path.join(os.path.dirname(self.db_path), 'engine_state', 'morphisms.json')
+        if not os.path.exists(morphisms_path):
+            return 0
+        try:
+            data = json.load(open(morphisms_path, encoding='utf-8'))
+        except Exception as e:
+            print(f"Morphisms sync read error: {e}"); return 0
+        if isinstance(data, dict):
+            data = data.get('morphisms', list(data.values()))
+        now = _dt.datetime.now().isoformat(); rows = []
+        for m in data:
+            if not isinstance(m, dict):
+                continue
+            src = m.get('source') or m.get('source_capability_id')
+            tgt = m.get('target') or m.get('target_capability_id')
+            if not src or not tgt:
+                continue
+            direction = m.get('direction') or m.get('morphism_type') or 'forward'
+            strength = m.get('fidelity', m.get('strength', 0.0))
+            mid = hashlib.sha1(f"{src}|{tgt}|{direction}".encode('utf-8')).hexdigest()
+            created = (m.get('metadata') or {}).get('created_at') or m.get('created_at') or now
+            rows.append((mid, src, tgt, direction, float(strength), created))
+        with self.db_lock:
+            conn = sqlite3.connect(self.db_path, check_same_thread=False)
+            conn.executemany(
+                "INSERT OR REPLACE INTO capability_morphisms "
+                "(id, source_capability_id, target_capability_id, morphism_type, strength, created_at) "
+                "VALUES (?,?,?,?,?,?)", rows)
+            conn.commit(); conn.close()
+        return len(rows)
     def _persist_change(self, event: ChangeEvent):
         try:
             conn = sqlite3.connect(self.db_path)

@@ -1,0 +1,83 @@
+"""Regression: value/lineage signals must cross into the canonical SQLite store.
+
+Causal defect (Grand Synthesis 2026-12-18, R052 global_review principle 1 & 3):
+ActorValueHierarchy.score_component writes the computed score to
+``comp.metadata['value_score']`` but ``GodModeContinuous._persist_component``
+persisted the never-assigned ``comp.value_score`` attribute (default 0.0), so the
+SQLite ``components.value_score`` column was structurally always zero even though
+the live JSON catalog carried 8,531 non-zero scores. Likewise the
+``capability_morphisms`` table was created but never populated from
+``engine_state/morphisms.json`` (owned by Core.persistence_manager).
+
+These tests exercise an ISOLATED scratch database (never the live production DB)
+and assert cold readback: computed value, populated lineage, synced morphisms.
+"""
+import json
+import sqlite3
+
+import pytest
+
+from god_mode_continuous import (
+    GodModeContinuous, EstateComponent, ComponentStatus,
+)
+
+
+def _component(cid="c1", name="alpha.py", score=0.87):
+    c = EstateComponent(
+        id=cid, path="C:/estate/alpha.py", name=name, category="faculty",
+        subcategory="", file_type=".py", size=10, sha256="deadbeef",
+    )
+    c.metadata["value_score"] = score
+    return c
+
+
+@pytest.fixture()
+def gm(tmp_path):
+    db = str(tmp_path / "isolated_state.db")
+    engine = GodModeContinuous(roots=[], db_path=db)
+    yield engine
+
+
+def _read(db, sql):
+    con = sqlite3.connect(db)
+    try:
+        return con.execute(sql).fetchall()
+    finally:
+        con.close()
+
+
+def test_computed_value_score_persists_nonzero(gm):
+    comp = _component(score=0.87)
+    gm._persist_component(comp)
+    rows = _read(gm.db_path, "SELECT value_score FROM components WHERE id='c1'")
+    assert rows, "component row missing"
+    assert rows[0][0] == pytest.approx(0.87), (
+        "computed metadata value_score must reach the DB column, not the "
+        "never-assigned attribute (was structurally 0.0)"
+    )
+
+
+def test_supersedes_lineage_persists(gm):
+    comp = _component(cid="canon")
+    comp.supersedes = ["dup1", "dup2"]
+    comp.superseded_by = []
+    gm._persist_component(comp)
+    rows = _read(gm.db_path, "SELECT supersedes FROM components WHERE id='canon'")
+    assert json.loads(rows[0][0]) == ["dup1", "dup2"]
+
+
+def test_morphisms_sync_populates_table(gm, tmp_path):
+    fixture = tmp_path / "morphisms.json"
+    fixture.write_text(json.dumps([
+        {"source": "A", "target": "B", "direction": "forward", "fidelity": 0.75,
+         "metadata": {"auto_generated": True}},
+        {"source": "B", "target": "C", "direction": "reverse", "fidelity": 0.5,
+         "metadata": {}},
+    ]), encoding="utf-8")
+    n = gm.sync_morphisms_to_db(str(fixture))
+    assert n == 2
+    rows = _read(gm.db_path, "SELECT source_capability_id,target_capability_id,morphism_type,strength FROM capability_morphisms ORDER BY source_capability_id")
+    assert rows == [("A", "B", "forward", 0.75), ("B", "C", "reverse", 0.5)]
+    gm.sync_morphisms_to_db(str(fixture))
+    cnt = _read(gm.db_path, "SELECT COUNT(*) FROM capability_morphisms")[0][0]
+    assert cnt == 2
