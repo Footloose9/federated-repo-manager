@@ -190,3 +190,58 @@ def interpretation_observation(claim, definitions, context, *, source=None, repo
                   'fingerprint': claim.material_fingerprint},
         'definitions': bindings, 'context': context,
     }, source=source, reporting=reporting)
+
+
+def language_tokens(text):
+    """Unicode lexical discovery view, never identity or semantic equivalence."""
+    import re, unicodedata
+    return re.findall(r"[^\W_]+",unicodedata.normalize("NFKC",text).casefold())
+
+
+def language_translation(text, candidates, *, channel, source_context):
+    """Preserve human language and source-bound candidate interpretations."""
+    import unicodedata
+    if type(text) is not str or not text.strip():
+        raise ValueError("Nonempty source language required")
+    if type(channel) is not str or not channel:
+        raise ValueError("Explicit communication channel required")
+    normalized=unicodedata.normalize("NFKC",text)
+    return Observation("semantic_language:"+hashlib.sha256(text.encode()).hexdigest(),{
+        "contract":"MSL/clean-1","direction":"human_or_faculty_to_machine",
+        "original_text":text,"normalized_text":normalized,"channel":channel,
+        "candidates":candidates,"source_context":source_context,
+        "semantic_equivalence":"NOT_INFERRED","intent_status":"INTERPRETATION_CANDIDATE",
+        "action_executed":False},source="Native semantic translation and Librarian discovery")
+
+
+def validate_language_proposal(raw):
+    """Typed proposal readback. Invalid output stays available, never executed."""
+    required={"proposition","premises","uncertainties","suggested_next_step","action_class"}
+    try:
+        def pairs(items):
+            d={}
+            for k,v in items:
+                if k in d:raise ValueError("Duplicate field")
+                d[k]=v
+            return d
+        obj=json.loads(raw,object_pairs_hook=pairs,parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Nonfinite")))
+        if type(obj) is not dict or set(obj)!=required:raise ValueError("Unexpected proposal fields")
+        if not all(type(obj[k]) is str for k in ("proposition","suggested_next_step","action_class")):
+            raise ValueError("Unexpected scalar type")
+        if not all(type(obj[k]) is list and all(type(v) is str for v in obj[k]) for k in ("premises","uncertainties")):
+            raise ValueError("Unexpected list type")
+        if obj["action_class"] not in ("NO_ACTION","CLARIFY","PROPOSE"):
+            raise ValueError("Unsupported proposal action class")
+        return {"status":"STRUCTURED_PROPOSAL","proposal":obj,"action_executed":False}
+    except (TypeError,ValueError) as exc:
+        return {"status":"UNRESOLVED_FORMAT","raw":raw,"reason":str(exc),"action_executed":False}
+
+
+def render_language_proposal(result):
+    """Machine-to-human view, retaining uncertainty and candidate status."""
+    if result["status"]!="STRUCTURED_PROPOSAL":
+        return "Unvalidated model response:\n"+str(result.get("raw",""))+"\nFormat issue: "+result.get("reason","unknown")
+    p=result["proposal"]
+    return ("Candidate interpretation: "+p["proposition"]+"\nPremises: "+
+            "; ".join(p["premises"])+"\nUncertainties: "+"; ".join(p["uncertainties"])+
+            "\nSuggested next step: "+p["suggested_next_step"]+"\nNo action has been executed.")
