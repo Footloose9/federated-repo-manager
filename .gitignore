@@ -20,3 +20,20 @@ node_modules/
 Knowledge/*
 !Knowledge/START_HERE.md
 !Knowledge/FABRICA_ULTIMA_MASTER_DESIGN.md
+
+# Runtime state / transient — consolidation hygiene 2026-12-18
+*.lock
+*.db-shm
+*.db-wal
+*.db-journal
+.hermes-tmp.*
+checkpoints/
+engine_state/
+test_qualified_dedup/
+test_qualified_dedup2/
+god_mode_state.json
+god_mode_faculty_state.json
+gadfly_challenge_results.json
+treasure_monster_ledger.jsonl
+god_mode_test_canonical*.py
+god_mode_test_realtime2.py
