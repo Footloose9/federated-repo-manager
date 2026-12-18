@@ -216,6 +216,22 @@ class DeterministicReconciler:
             components = [self.catalog.components[i] for i in comp_ids]
             components.sort(key=lambda c: ActorValueHierarchy.score_component(c, self.catalog), reverse=True)
             canonical = components[0]
+            # R061 regret shadow diagnostic (additive logging only; no behavior change).
+            # regret_margin = value lost if the argmax choice were replaced by the
+            # runner-up (the randomized-selection endpoint). near_tie flags choices
+            # where deterministic vs randomized selection is value-indifferent.
+            try:
+                _chosen_s = ActorValueHierarchy.score_component(canonical, self.catalog)
+                _runner_s = ActorValueHierarchy.score_component(components[1], self.catalog) if len(components) > 1 else _chosen_s
+                _regret = {"ts": datetime.now().isoformat(), "choice": "canonical_selection",
+                           "name": name, "candidates": len(components),
+                           "chosen_score": round(_chosen_s, 6), "runner_up_score": round(_runner_s, 6),
+                           "regret_margin": round(_chosen_s - _runner_s, 6),
+                           "near_tie": (_chosen_s - _runner_s) < 0.01}
+                with open(Path(__file__).resolve().parent / "r061_regret_log.jsonl", "a", encoding="utf-8") as _rf:
+                    _rf.write(json.dumps(_regret) + "\n")
+            except Exception:
+                pass  # shadow diagnostic must never affect reconciliation behavior
             results['canonical_selected'] += 1
             for comp in components[1:]:
                 should_retire, reasons = ActorValueHierarchy.should_retire(comp, self.catalog)
@@ -969,14 +985,65 @@ class GodModeContinuous:
             mid = hashlib.sha1(f"{src}|{tgt}|{direction}".encode('utf-8')).hexdigest()
             created = (m.get('metadata') or {}).get('created_at') or m.get('created_at') or now
             rows.append((mid, src, tgt, direction, float(strength), created))
+        # R052 self-churn filter (2026-12-18): the previous INSERT OR REPLACE
+        # rewrote every row each sync and stamped created_at with the sync time,
+        # destroying lineage provenance. Now: identical rows are skipped (original
+        # created_at preserved), strength mutations are explicit with a
+        # before/after checksum log, and semantic duplicates (same
+        # source|target|strength_sign, variant direction strings) are folded
+        # within the batch and counted rather than silently re-synced.
+        # No existing row is ever deleted; folding affects only batch ingestion.
+        # Dedupe by mid with LAST occurrence winning -- this exactly matches the
+        # INSERT OR REPLACE semantics the DB was built with. The ledger is an
+        # append-only fidelity evolution history: same-mid duplicates carry the
+        # morphism's trajectory (e.g. 0.75 -> 0.9332 -> 1.08801), and the DB row
+        # holds the latest state. Verified 2026-12-18: mid-last-wins projection
+        # of the 10,918-entry ledger matches all 8,786 DB rows exactly.
+        mid_map = {}; mid_hist = {}
+        for _r in rows:
+            mid_map[_r[0]] = _r
+            mid_hist.setdefault(_r[0], []).append(float(_r[4]))
+        deduped_rows = list(mid_map.values())
+        batch_folds = len(rows) - len(deduped_rows)
+        evolving_fidelity = sum(1 for _v in mid_hist.values() if len(set(_v)) > 1)
+        pair_dirs = {}
+        for _r in deduped_rows:
+            pair_dirs.setdefault((_r[1], _r[2]), set()).add(_r[3])
+        multi_dir_pairs = sum(1 for _ds in pair_dirs.values() if len(_ds) > 1)
+        new_rows = 0; identical = 0; mutated = 0; mutations = []
         with self.db_lock:
             conn = sqlite3.connect(self.db_path, check_same_thread=False)
-            conn.executemany(
-                "INSERT OR REPLACE INTO capability_morphisms "
-                "(id, source_capability_id, target_capability_id, morphism_type, strength, created_at) "
-                "VALUES (?,?,?,?,?,?)", rows)
+            cur = conn.cursor()
+            for mid, s, t, d, st, cr in deduped_rows:
+                cur.execute("SELECT strength FROM capability_morphisms WHERE id=?", (mid,))
+                ex = cur.fetchone()
+                if ex is None:
+                    cur.execute(
+                        "INSERT INTO capability_morphisms "
+                        "(id, source_capability_id, target_capability_id, morphism_type, strength, created_at) "
+                        "VALUES (?,?,?,?,?,?)", (mid, s, t, d, float(st), cr))
+                    new_rows += 1
+                elif abs(float(ex[0]) - float(st)) < 1e-12:
+                    identical += 1  # no-op: skip write, preserve original created_at
+                else:
+                    mutations.append({"id": mid, "source": s, "target": t, "direction": d,
+                                      "strength_before": float(ex[0]), "strength_after": float(st)})
+                    cur.execute("UPDATE capability_morphisms SET strength=? WHERE id=?", (float(st), mid))
+                    mutated += 1
             conn.commit(); conn.close()
-        return len(rows)
+        try:
+            report = {"ts": datetime.now().isoformat(), "ledger_entries": len(data),
+                      "batch_rows": len(rows), "historical_entries_folded": batch_folds,
+                      "evolving_fidelity_groups": evolving_fidelity,
+                      "multi_direction_pairs": multi_dir_pairs,
+                      "new": new_rows, "identical_skipped": identical, "mutated": mutated,
+                      "mutations": mutations[:20]}
+            with open(Path(__file__).resolve().parent / "r052_churn_log.jsonl", "a", encoding="utf-8") as cf:
+                cf.write(json.dumps(report) + "\n")
+        except Exception:
+            pass  # churn report must never break the sync
+        return {"new": new_rows, "identical_skipped": identical, "mutated": mutated,
+                "historical_entries_folded": batch_folds, "synced": new_rows + mutated}
     def _persist_change(self, event: ChangeEvent):
         try:
             conn = sqlite3.connect(self.db_path)

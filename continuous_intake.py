@@ -21,13 +21,21 @@ EXPANDED_ROOTS = [
     "F:/FabricaUltima",
     "C:/Users/iamhu/Documents/ChatGPT/Root Brain/work",
     "C:/Users/iamhu/Documents/ChatGPT/Root Brain/OwnerCheckpoints",
-    "C:/Users/iamhu/Documents/ChatGPT/Project Brain",
+    # Dead-root repair 2026-12-18 (R052 inc 6): was "Project Brain" (absent);
+    # real directory carries an em-dash suffix. Verified via os.path.isdir.
+    "C:/Users/iamhu/Documents/ChatGPT/Project Brain — Constituent Engineering",
     "C:/Users/iamhu/Documents/ChatGPT/Hyperfabric Evolution",
     "C:/Users/iamhu/Documents/ChatGPT/Ubiquity Forge",
-    "C:/Users/iamhu/Documents/ChatGPT/Fabrica Ultima",
-    "C:/Users/iamhu/Documents/ChatGPT/Codex R101",
+    # Dead-root repair 2026-12-18 (R052 inc 6): was "Fabrica Ultima" (absent);
+    # real directory carries an em-dash suffix. Verified via os.path.isdir.
+    "C:/Users/iamhu/Documents/ChatGPT/Fabrica Ultima — Private Root Convergence",
+    # RETIRED 2026-12-18 (dead-root repair): "C:/Users/iamhu/Documents/ChatGPT/Codex R101"
+    # was absent. R101-era material lives under Documents/Codex (Nov-era historical
+    # reference: custody inventory, not bulk assimilation; C: space is tight).
     "R:/ROOT_GENESIS_RECOVERY_STAGING_NONCANONICAL",
-    "R:/ROOT_M001_OWNERLOCAL_R_RECOVERY_20261126T175320Z",
+    # RETIRED 2026-12-18 (dead-root repair): "R:/ROOT_M001_OWNERLOCAL_R_RECOVERY_20261126T175320Z"
+    # was absent. R: recovery custody is covered by ROOT_GENESIS_RECOVERY_STAGING_NONCANONICAL
+    # and R:/FabricaUltima; protected capsules (founder keys, RecoveryCapsules) stay untouched.
 ]
 LOCK = ROOT / "continuous_intake.lock"
 
@@ -65,8 +73,12 @@ def main():
     if fh is None:
         print("SKIP: another intake run holds the lock", flush=True)
         return
+    roots = args.roots.split(",") if args.roots else EXPANDED_ROOTS
+    # R052 inc 6: dead roots must fail loudly, not silently shrink coverage.
+    for _r in roots:
+        if not Path(_r).is_dir():
+            print(f"[INTAKE-WARN] Root path does not exist (silently skipped downstream): {_r}", flush=True)
     try:
-        roots = args.roots.split(",") if args.roots else EXPANDED_ROOTS
         god = GodModeContinuous(roots=roots, db_path=args.db, enable_reconciliation_engine=False)
         if args.rescan or not Path(args.state).exists():
             god.scan_all()
