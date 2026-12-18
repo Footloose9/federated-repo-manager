@@ -817,6 +817,16 @@ class GodModeContinuous:
             conn.execute("CREATE INDEX IF NOT EXISTS idx_capabilities_fingerprint ON capabilities(fingerprint)")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_capabilities_source ON capabilities(source_component_id)")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_capabilities_type ON capabilities(type)")
+            # Schema migration: legacy databases lack columns added by later
+            # code generations; CREATE TABLE IF NOT EXISTS cannot add them, and
+            # every INSERT then fails silently, zeroing the lineage forever.
+            for _table, _col, _decl in (
+                ("components", "capabilities_extracted", "INTEGER DEFAULT 0"),
+                ("components", "capabilities_new", "INTEGER DEFAULT 0"),
+            ):
+                _cols = {r[1] for r in conn.execute("PRAGMA table_info(%s)" % _table)}
+                if _cols and _col not in _cols:
+                    conn.execute("ALTER TABLE %s ADD COLUMN %s %s" % (_table, _col, _decl))
             conn.execute("PRAGMA journal_mode=WAL")
             conn.commit(); conn.close()
     def _get_drive(self, path: str):
@@ -996,7 +1006,11 @@ class GodModeContinuous:
         print(f"\n=== RECONCILING NAME COLLISIONS ===")
         recon_results = self.reconciler.reconcile_name_collisions()
         print(f"Groups processed: {recon_results['groups_processed']} Canonical selected: {recon_results['canonical_selected']} Retired: {recon_results['retired']}")
-        self._persist_catalog(); return self.catalog
+        self._persist_catalog()
+        # Grand Synthesis R052 [09]: native adoption, not just publication.
+        # Bridge the capability-morphism ledger into the canonical DB each full scan.
+        self.sync_morphisms_to_db()
+        return self.catalog
     def _persist_catalog(self):
         for comp in self.catalog.components.values(): self._persist_component(comp)
     def start_observers(self):
@@ -1036,6 +1050,7 @@ class GodModeContinuous:
     def _run_maintenance_cycle(self):
         try:
             self._reconcile_duplicates(); self._sync_canonical_stores()
+            self.sync_morphisms_to_db()
             self._cleanup_change_log(); self._report_state()
             if self.reconciliation_engine:
                 try:

@@ -81,3 +81,71 @@ def test_morphisms_sync_populates_table(gm, tmp_path):
     gm.sync_morphisms_to_db(str(fixture))
     cnt = _read(gm.db_path, "SELECT COUNT(*) FROM capability_morphisms")[0][0]
     assert cnt == 2
+
+
+def test_production_paths_invoke_morphisms_bridge():
+    """Grand Synthesis adoption guard (R052 global_review [09]): the bridge must
+    be invoked by native production paths, not only by direct test calls.
+    Publication of a tested method is not native adoption."""
+    import inspect
+    from god_mode_continuous import GodModeContinuous
+    assert 'self.sync_morphisms_to_db()' in inspect.getsource(GodModeContinuous.scan_all)
+    assert 'self.sync_morphisms_to_db()' in inspect.getsource(GodModeContinuous._run_maintenance_cycle)
+
+
+def test_maintenance_cycle_calls_bridge(tmp_path, monkeypatch):
+    """Behavioral guard: _run_maintenance_cycle actually invokes the bridge."""
+    from god_mode_continuous import GodModeContinuous
+    gm = GodModeContinuous(db_path=str(tmp_path / 'm.db'))
+    calls = []
+    monkeypatch.setattr(gm, '_reconcile_duplicates', lambda: None)
+    monkeypatch.setattr(gm, '_sync_canonical_stores', lambda: None)
+    monkeypatch.setattr(gm, '_cleanup_change_log', lambda: None)
+    monkeypatch.setattr(gm, '_report_state', lambda: None)
+    monkeypatch.setattr(gm, 'sync_morphisms_to_db', lambda: calls.append(1) or 0)
+    gm.reconciliation_engine = None
+    gm._run_maintenance_cycle()
+    assert calls == [1]
+
+
+def test_legacy_db_schema_migration_and_persist(tmp_path):
+    """Legacy live DBs lack capabilities_extracted/_new. CREATE TABLE IF NOT EXISTS
+    cannot migrate them, so every INSERT failed silently and value lineage stayed
+    structurally zero. _init_db must ALTER TABLE the missing columns in, and
+    _persist_component must then actually persist a scored component."""
+    import sqlite3, dataclasses, typing
+    import god_mode_continuous as gmc
+    EstateComponent = gmc.EstateComponent
+    db = str(tmp_path / 'legacy.db')
+    conn = sqlite3.connect(db)
+    conn.execute("CREATE TABLE components (id TEXT PRIMARY KEY, path TEXT, name TEXT, "
+                 "category TEXT, subcategory TEXT, file_type TEXT, size INTEGER, sha256 TEXT, "
+                 "metadata TEXT, status TEXT, value_score REAL, assimilated_at TEXT, retired_at TEXT, "
+                 "supersedes TEXT, superseded_by TEXT, canonical_path TEXT, drive TEXT, "
+                 "scan_time TEXT, last_change TEXT, change_type TEXT)")
+    conn.commit(); conn.close()
+    GodModeContinuous(db_path=db)
+    cols = {r[1] for r in sqlite3.connect(db).execute('PRAGMA table_info(components)')}
+    assert 'capabilities_extracted' in cols and 'capabilities_new' in cols
+    hints = typing.get_type_hints(EstateComponent)
+    kwargs = {}
+    for f in dataclasses.fields(EstateComponent):
+        if f.default is not dataclasses.MISSING:
+            kwargs[f.name] = f.default
+        elif f.default_factory is not dataclasses.MISSING:
+            kwargs[f.name] = f.default_factory()
+    for req, val in (('id', 'legacy1'), ('path', 'x.py'), ('name', 'x.py'), ('category', 'code'),
+                     ('subcategory', ''), ('file_type', '.py'), ('size', 1), ('sha256', '0' * 64)):
+        if kwargs.get(req) in (None, ''):
+            kwargs[req] = val
+    if kwargs.get('status') is None:
+        status_enum = hints.get('status')
+        if status_enum is not None and hasattr(status_enum, 'ACTIVE'):
+            kwargs['status'] = status_enum.ACTIVE
+    kwargs['metadata'] = {'value_score': 0.75}
+    comp = EstateComponent(**kwargs)
+    gm2 = GodModeContinuous(db_path=db)
+    gm2._persist_component(comp)
+    row = sqlite3.connect(db).execute(
+        "SELECT value_score, capabilities_extracted FROM components WHERE id='legacy1'").fetchone()
+    assert row == (0.75, 0), row
