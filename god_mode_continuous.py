@@ -813,6 +813,16 @@ class GodModeContinuous:
                     ledger_path=r"C:/Users/iamhu/FabricaUltima/treasure_monster_ledger.jsonl"
                 )
                 self.engine.reconciliation_engine = self.reconciliation_engine
+                # Self-actualization core: bounded rotating assimilation of estate
+                # knowledge + deterministic concept layer (owner directive).
+                assim_roots = [r for r in [
+                    r"C:/Users/iamhu/FabricaUltima/Knowledge",
+                    r"C:/Users/iamhu/Documents/ChatGPT/Root Brain",
+                ] if os.path.exists(r)]
+                if assim_roots:
+                    self.reconciliation_engine.configure_assimilation(assim_roots)
+                    self.reconciliation_engine.configure_concept_model()
+                    print(f"[GodMode] Self-assimilation enabled on {len(assim_roots)} knowledge roots + concept layer")
                 print(f"[GodMode] AutonomousReconciliationEngine initialized with {len(recon_roots)} roots")
             except Exception as e:
                 print(f"[GodMode] Warning: Could not initialize reconciliation engine: {e}")

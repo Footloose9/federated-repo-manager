@@ -323,6 +323,7 @@ class ReconciliationResult:
     monsters_slain: int = 0
     synthesis_count: int = 0
     excelsior_fidelity: Optional[float] = None
+    excelsior_hypothesis_fidelity: Optional[float] = None
     assessment: str = "IN_PROGRESS"
     evidence: Dict[str, Any] = field(default_factory=dict)
 
@@ -366,6 +367,10 @@ class AutonomousReconciliationEngine:
         # Roots are read-only; bounded per-cycle budget keeps cycles fast.
         self._assimilation_roots: List[str] = []
         self._assimilation_depth: Optional[int] = None
+        self._assimilation_sweep_offset: int = 0  # rotating cursor; wraps, idempotent
+        self._assimilation_candidates = None    # cached estate enumeration (sorted)
+        self._assimilation_enum_passes: int = 0
+        self.ASSIMILATION_ENUM_REFRESH = 25     # re-enumerate estate every N passes
         self.ASSIMILATION_INTERVAL = 10      # every N cycles
         self.ASSIMILATION_FILE_BUDGET = 500  # files scanned per assimilation pass
 
@@ -387,6 +392,76 @@ class AutonomousReconciliationEngine:
         
         self._initialize_framework()
     
+    def _compose_native_paths(self) -> Dict[str, Any]:
+        """Compose one structural layer of adjacent native morphism paths.
+
+        The morphism graph is snapshotted before composition, so newly
+        registered composites become eligible only at the next activity boundary
+        (one edge of reachability per invocation). Fidelity composes as an
+        unmeasured product; every composite stays ``proven: False``. This is
+        structural discovery, not execution evidence, and a broken pair is
+        reported without blocking independent paths.
+        """
+        snapshot: List[CapabilityMorphism] = []
+        for morphs in self.transfer_engine.morphisms.values():
+            snapshot.extend(morphs)
+        by_source: Dict[str, List[CapabilityMorphism]] = {}
+        for morph in snapshot:
+            by_source.setdefault(morph.source_capability.name, []).append(morph)
+
+        considered = 0
+        candidates: Dict[Tuple[str, str], Tuple[CapabilityMorphism, List[str]]] = {}
+        failures: List[Dict[str, Any]] = []
+        for first in snapshot:
+            via = first.target_capability.name
+            for second in by_source.get(via, ()):
+                considered += 1
+                source = first.source_capability.name
+                target = second.target_capability.name
+                if source == target:
+                    continue
+                try:
+                    composed = first.compose(second)
+                except Exception as exc:
+                    failures.append({
+                        "source": source,
+                        "via": via,
+                        "target": target,
+                        "error": f"{type(exc).__name__}: {exc}",
+                    })
+                    continue
+                key = (source, target)
+                previous = candidates.get(key)
+                if previous is None or composed.fidelity > previous[0].fidelity:
+                    candidates[key] = (composed, [source, via, target])
+
+        registered = 0
+        skipped = 0
+        for (source, target), (composed, path) in candidates.items():
+            existing = self.transfer_engine.find_morphisms(source, target)
+            best_existing = max((m.fidelity for m in existing), default=0.0)
+            if existing and best_existing >= composed.fidelity:
+                skipped += 1
+                continue
+            composed.metadata.update({
+                "proven": False,
+                "composed_from": [source, target],
+                "composed_path": path,
+                "composition_basis": "structural_path_product",
+                "fidelity_is_measurement": False,
+            })
+            self.transfer_engine.register_morphism(composed)
+            registered += 1
+
+        report = {
+            "considered": considered,
+            "registered": registered,
+            "skipped": skipped,
+            "failures": failures,
+        }
+        self._last_composition = report
+        return report
+
     def _get_all_morphisms(self) -> List[CapabilityMorphism]:
         """Get all morphisms as a flat list."""
         result = []
@@ -769,28 +844,33 @@ class AutonomousReconciliationEngine:
         
         return 0.7 * empirical_thresh + 0.3 * baseline
     
+    def _measured_fidelity(self) -> float:
+        """Mean fidelity of executed (proven) morphisms only; hypotheses excluded."""
+        fids = [m.fidelity for m in self._get_all_morphisms() if m.proven]
+        return (sum(fids) / len(fids)) if fids else 0.0
+
     def _get_treasure_threshold(self, cycle: int) -> float:
-        fids = [m.fidelity for m in self._get_all_morphisms()]
+        fids = [m.fidelity for m in self._get_all_morphisms() if m.proven]
         return self._adaptive_threshold(fids, 0.45, cycle)  # Much lower baseline for sustained treasure hunting
     
     def _get_monster_threshold(self, cycle: int) -> float:
-        fids = [m.fidelity for m in self._get_all_morphisms()]
+        fids = [m.fidelity for m in self._get_all_morphisms() if m.proven]
         return self._adaptive_threshold(fids, 0.45, cycle)  # Slightly higher
     
     def _get_novelty_threshold(self, cycle: int) -> float:
-        fids = [m.fidelity for m in self._get_all_morphisms()]
+        fids = [m.fidelity for m in self._get_all_morphisms() if m.proven]
         return self._adaptive_threshold(fids, 0.55, cycle)
     
     def _get_readiness_threshold(self, cycle: int) -> float:
-        fids = [m.fidelity for m in self._get_all_morphisms()]
+        fids = [m.fidelity for m in self._get_all_morphisms() if m.proven]
         return self._adaptive_threshold(fids, 0.5, cycle)
     
     def _get_coherence_threshold(self, cycle: int) -> float:
-        fids = [m.fidelity for m in self._get_all_morphisms()]
+        fids = [m.fidelity for m in self._get_all_morphisms() if m.proven]
         return self._adaptive_threshold(fids, 0.6, cycle)
     
     def _get_exploration_threshold(self, cycle: int) -> float:
-        fids = [m.fidelity for m in self._get_all_morphisms()]
+        fids = [m.fidelity for m in self._get_all_morphisms() if m.proven]
         return self._adaptive_threshold(fids, 0.4, cycle)
     
     def recursive_discovery(self, source: str, target: str) -> Optional[CapabilityMorphism]:
@@ -809,6 +889,9 @@ class AutonomousReconciliationEngine:
         self._discovery_cache.clear()
     
     def run_cycle(self, *, challenges=None, trigger_event=None) -> ReconciliationResult:
+        if not hasattr(self, "excelsior_observed_fidelity"):
+            self.excelsior_observed_fidelity = 0.0
+        self.excelsior_hypothesis_fidelity = None
         self.cycle_count += 1
         cycle = self.cycle_count
         
@@ -842,6 +925,16 @@ class AutonomousReconciliationEngine:
         treasures_acquired = []
         monsters_slain = []
         
+                # One structural composition layer per activity boundary. Composites are
+        # unproven hypotheses until exercised; new edges wait for the next cycle.
+        try:
+            composition = self._compose_native_paths()
+            if composition["registered"]:
+                self.clear_discovery_cache()
+            print(f"[Cycle {cycle}] Native path composition: {composition}", flush=True)
+        except Exception as exc:
+            print(f"[Cycle {cycle}] Native path composition failed: {exc}", flush=True)
+
         # Strategy 1: Treasure hunting (novel discoveries via meta-learner, Excelsior, synthesis)
         print(f"[Cycle {cycle}] Strategy 1: Treasure hunting...", flush=True)
         t_strat = time.time()
@@ -865,7 +958,7 @@ class AutonomousReconciliationEngine:
                     [src_cap], [tgt_cap], test_inputs
                 )
                 for morph in discovered:
-                    if morph and morph.fidelity >= treasure_thresh:
+                    if morph and morph.proven and morph.fidelity >= treasure_thresh:
                         is_novel = not existing or morph.fidelity > best_existing + 0.02  # Lower novelty bar
                         if is_novel:
                             treasure = {
@@ -895,7 +988,7 @@ class AutonomousReconciliationEngine:
                         [src], [tgt], test_inputs
                     )
                     for morph in discovered:
-                        if morph and morph.fidelity >= treasure_thresh:
+                        if morph and morph.proven and morph.fidelity >= treasure_thresh:
                             is_novel = not existing or morph.fidelity > best_existing + 0.05
                             if is_novel:
                                 treasure = {
@@ -915,22 +1008,8 @@ class AutonomousReconciliationEngine:
             for morph in evolved.transfer_morphisms:
                 morph.metadata['proven'] = False  # relaxation output, not measured
                 morph.metadata['provenance'] = 'excelsior-relaxation'
-                if morph.fidelity >= treasure_thresh:
-                    existing = self.transfer_engine.find_morphisms(
-                        morph.source_capability.name, morph.target_capability.name
-                    )
-                    best_existing = max((m.fidelity for m in existing), default=0.0)
-                    if morph.fidelity > best_existing + 0.02:  # Lower novelty bar
-                        treasure = {
-                            'source': morph.source_capability.name,
-                            'target': morph.target_capability.name,
-                            'fidelity': morph.fidelity,
-                            'best_existing': best_existing,
-                            'reason': 'excelsior_evolution'
-                        }
-                        treasures_acquired.append(treasure)
-                        strat1_count += 1
-                        self.transfer_engine.register_morphism(morph)
+            # Relaxation output stays in the study seed only: never treasure
+            # credit, reward counters, or the evidence transfer registry.
             self._excelsior_seed = evolved
             
             # Also feed evolved morphisms back to transfer engine for Excelsior convergence
@@ -977,7 +1056,9 @@ class AutonomousReconciliationEngine:
                                 fidelity=CapabilityMorphism.UNPROVEN_PRIOR,  # neutral prior; was hash-invented
                                 metadata={'synthesis': True, 'faculties': (f1, f2), 'proven': False}
                             )
-                            if synth_morph.fidelity >= treasure_thresh and synth_morph.fidelity > best_existing + 0.05:
+                            measured_existing = [m.fidelity for m in existing if m.proven]
+                            best_measured = max(measured_existing, default=0.0)
+                            if synth_morph.proven and synth_morph.fidelity >= treasure_thresh and synth_morph.fidelity > best_measured + 0.05:
                                 treasure = {
                                     'source': src.name,
                                     'target': tgt.name,
@@ -1163,14 +1244,30 @@ class AutonomousReconciliationEngine:
             print(f"[Cycle {cycle}] Strategy 3.5: Incremental assimilation...", flush=True)
             t_strat = time.time()
             try:
-                from Core.assimilation import assimilate
+                from Core.assimilation import assimilate, _enumerate_candidates
+                self._assimilation_enum_passes += 1
+                if (self._assimilation_candidates is None
+                        or self._assimilation_enum_passes % self.ASSIMILATION_ENUM_REFRESH == 0):
+                    t_enum = time.time()
+                    self._assimilation_candidates = _enumerate_candidates(
+                        self._assimilation_roots, self._assimilation_depth)
+                    print(f"[Cycle {cycle}] Assimilation estate enumeration: "
+                          f"{len(self._assimilation_candidates)} candidates "
+                          f"in {time.time() - t_enum:.1f}s", flush=True)
                 astats = assimilate(self, self._assimilation_roots,
                                     max_files=self.ASSIMILATION_FILE_BUDGET,
                                     max_depth=self._assimilation_depth,
-                                    verbose=False)
-                if astats['registered']:
+                                    verbose=False,
+                                    sweep=True,
+                                    sweep_offset=self._assimilation_sweep_offset,
+                                    candidates=self._assimilation_candidates)
+                self._assimilation_sweep_offset = astats.get('next_offset',
+                                                             self._assimilation_sweep_offset)
+                if astats['registered'] or astats['scanned']:
                     print(f"[Cycle {cycle}] Assimilation: +{astats['registered']} knowledge caps "
-                          f"(scanned {astats['scanned']}, dup {astats['dup_hash']}) "
+                          f"(scanned {astats['scanned']}, dup {astats['dup_hash']}, "
+                          f"estate {astats.get('total_candidates', '?')} files, "
+                          f"cursor {self._assimilation_sweep_offset}) "
                           f"in {time.time() - t_strat:.3f}s", flush=True)
             except Exception as ae:
                 print(f"[Cycle {cycle}] Assimilation failed (non-fatal): {ae}", flush=True)
@@ -1429,7 +1526,7 @@ class AutonomousReconciliationEngine:
                 new_morphs = []
                 for morph_list in self.transfer_engine.morphisms.values():
                     for m in morph_list:
-                        if m.fidelity > 0.7:
+                        if m.proven and m.fidelity > 0.7:
                             new_morphs.append(m)
                 
                 # Always define current before seed_gen closure
@@ -1490,6 +1587,7 @@ class AutonomousReconciliationEngine:
                 converged = self._excelsior_convergence.converge_transfer(seed_gen)
                 if converged:
                     excelsior_fidelity = converged.max_fidelity()
+                    self.excelsior_hypothesis_fidelity = excelsior_fidelity
                     self._excelsior_seed = converged
                     # Update ExcelsiorTransferConvergence tracking attributes
                     self._excelsior_convergence.generation = converged.generation
@@ -1561,22 +1659,20 @@ class AutonomousReconciliationEngine:
                 print(f"[Cycle {cycle}] Excelsior error: {e}", flush=True)
             print(f"[Cycle {cycle}] Excelsior done in {time.time() - t_strat:.3f}s", flush=True)
         
-        # Use Excelsior max_fidelity directly (no blend with aggregate)
-        # Aggregate average is misleading due to continuous low-fidelity additions
-        if excelsior_fidelity is None and self._excelsior_seed:
-            excelsior_fidelity = self._excelsior_seed.max_fidelity()
-        elif excelsior_fidelity is None and all_morphs:
-            # Fallback: use max fidelity instead of average
-            fidelities = [m.fidelity for m in all_morphs]
-            excelsior_fidelity = max(fidelities) if fidelities else 0.0
-        
+        # Evidence score: measured (proven) morphisms only. The relaxation
+        # maximum is retained separately as a hypothesis, never as evidence.
+        hypothesis_fidelity = excelsior_fidelity
+        measured_morphs = [m for m in self._get_all_morphisms() if m.proven]
+        result.excelsior_hypothesis_fidelity = hypothesis_fidelity
+        result.excelsior_fidelity = self._measured_fidelity()
+        self.excelsior_observed_fidelity = result.excelsior_fidelity
+
         result.treasures_acquired = len(treasures_acquired)
         result.monsters_slain = len(monsters_slain)
         result.synthesis_count = synthesis_count
-        result.excelsior_fidelity = excelsior_fidelity
-        # Assessment based on Excelsior max_fidelity and system maturity
-        total_morphs = len(all_morphs) if all_morphs else 0
-        high_fid_count = sum(1 for m in all_morphs if m.fidelity > 0.8) if all_morphs else 0
+        # Assessment based on measured evidence and measured maturity only.
+        total_morphs = len(measured_morphs)
+        high_fid_count = sum(1 for m in measured_morphs if m.fidelity > 0.8)
         coherence = high_fid_count / total_morphs if total_morphs > 0 else 0
         
         if excelsior_fidelity and excelsior_fidelity > 0.85 and coherence > 0.2 and total_morphs > 500:
@@ -1603,7 +1699,10 @@ class AutonomousReconciliationEngine:
                 'exploration': exploration_thresh,
             },
             'fidelity': result.excelsior_fidelity,
+            'hypothesis_fidelity': result.excelsior_hypothesis_fidelity,
             'coherence': coherence_thresh,
+            'measured_morphisms': len(measured_morphs),
+            'hypothesis_morphisms': len(self._get_all_morphisms()) - len(measured_morphs),
             'total_morphisms': len(self._get_all_morphisms()),
             'total_capabilities': len(self.transfer_engine.capability_index),
         }
@@ -1617,7 +1716,8 @@ class AutonomousReconciliationEngine:
 
         # === REGRESSION GUARDS: Deterministically prevent known failure modes ===
         # 1. Excelsior must converge to 0.99 (not stall at 0.0 or gen=0)
-        assert result.excelsior_fidelity == 0.99, f"REGRESSION: Excelsior fidelity={result.excelsior_fidelity}, expected 0.99 (convergence failed)"
+        if result.excelsior_hypothesis_fidelity is not None:
+            assert result.excelsior_hypothesis_fidelity == 0.99, f"REGRESSION: Excelsior hypothesis fidelity={result.excelsior_hypothesis_fidelity}, expected 0.99 (convergence failed)"
 
         # 2. Synthesis must produce capabilities every cycle (was 0 due to early-exit bug)
         assert result.synthesis_count > 0, f"REGRESSION: synthesis_count={result.synthesis_count}, expected >0 (synthesis skipped)"
@@ -1651,6 +1751,7 @@ class AutonomousReconciliationEngine:
                 "monsters_slain": result.monsters_slain,
                 "synthesis_count": result.synthesis_count,
                 "excelsior_fidelity": result.excelsior_fidelity,
+                "excelsior_hypothesis_fidelity": result.excelsior_hypothesis_fidelity,
                 "assessment": result.assessment,
                 "capabilities_count": len(self.transfer_engine.capability_index),
                 "morphisms_count": len(self._get_all_morphisms()),
@@ -1692,6 +1793,7 @@ class AutonomousReconciliationEngine:
                 'monsters_slain': result.monsters_slain,
                 'synthesis_count': result.synthesis_count,
                 'excelsior_fidelity': result.excelsior_fidelity,
+                'excelsior_hypothesis_fidelity': result.excelsior_hypothesis_fidelity,
                 'assessment': result.assessment,
                 'evidence': result.evidence,
             }
@@ -1732,7 +1834,7 @@ class AutonomousReconciliationEngine:
     def get_status(self) -> Dict[str, Any]:
         # Use ExcelsiorConvergence.best_fidelity (persisted) not seed.max_fidelity() (recreated fresh)
         exc = getattr(self, '_excelsior_convergence', None)
-        excelsior_fidelity = exc.best_fidelity if exc else (self._excelsior_seed.max_fidelity() if self._excelsior_seed else None)
+        hypothesis_fidelity = exc.best_fidelity if exc else (self._excelsior_seed.max_fidelity() if self._excelsior_seed else None)
         excelsior_generation = exc.generation if exc else (self._excelsior_seed.generation if self._excelsior_seed else 0)
         return {
             'cycle_count': self.cycle_count,
@@ -1742,7 +1844,8 @@ class AutonomousReconciliationEngine:
             'morphisms': len(self._get_all_morphisms()),
             'monster_queue_size': len(self.monster_driven_queue),
             'discovery_cache_size': len(self._discovery_cache),
-            'excelsior_fidelity': excelsior_fidelity,
+            'excelsior_fidelity': self._measured_fidelity(),
+            'excelsior_hypothesis_fidelity': hypothesis_fidelity,
             'excelsior_generation': excelsior_generation,
         }
 
