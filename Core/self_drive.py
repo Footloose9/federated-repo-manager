@@ -308,6 +308,11 @@ def main(argv: Optional[list] = None) -> int:
                     engine.configure_concept_model()
                 chain = SelfDriveChain(engine, args.trend, interval=args.interval)
                 summary = chain.run(args.cycles)
+                # R236: one-shot driver must flush the full store/capabilities to disk;
+                # heavy save otherwise waits for the periodic interval and is lost at exit.
+                pers = getattr(engine, "_persistence", None)
+                if pers is not None:
+                    pers.save_engine_state(engine, force=True)
                 cycle_after = getattr(engine, "cycle_count", None)
             finally:
                 ai.PersistenceManager = original

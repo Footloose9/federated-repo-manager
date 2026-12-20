@@ -41,7 +41,7 @@
   <Actions Context="Author">
     <Exec>
       <Command>C:\Python312\pythonw.exe</Command>
-      <Arguments>-B -m Core.self_drive --estate-root "C:/Users/iamhu/FabricaUltima/Core" --estate-root "C:/Users/iamhu/Documents/ChatGPT/Root Brain" --assimilation-root "C:/Users/iamhu/FabricaUltima/Knowledge" --assimilation-root "C:/Users/iamhu/Documents/ChatGPT/Root Brain" --concept-model --skip-if-other-driver --log-file "C:/Users/iamhu/FabricaUltima/engine_state/self_drive_scheduler.log" --cycles 1 --interval 0 --ledger "C:/Users/iamhu/FabricaUltima/treasure_monster_ledger.jsonl" --trend "C:/Users/iamhu/FabricaUltima/engine_state/self_drive_trend.jsonl"</Arguments>
+      <Arguments>-B -m Core.self_drive --estate-root "C:/Users/iamhu/FabricaUltima/Core" --estate-root "C:/Users/iamhu/Documents/ChatGPT/Root Brain" --assimilation-root "C:/Users/iamhu/FabricaUltima/Core" --assimilation-root "C:/Users/iamhu/FabricaUltima/Scripts" --assimilation-root "C:/Users/iamhu/FabricaUltima/Tests" --assimilation-root "C:/Users/iamhu/FabricaUltima/Knowledge" --assimilation-root "C:/Users/iamhu/Documents/ChatGPT/Root Brain" --concept-model --skip-if-other-driver --log-file "C:/Users/iamhu/FabricaUltima/engine_state/self_drive_scheduler.log" --cycles 1 --interval 0 --ledger "C:/Users/iamhu/FabricaUltima/treasure_monster_ledger.jsonl" --trend "C:/Users/iamhu/FabricaUltima/engine_state/self_drive_trend.jsonl"</Arguments>
       <WorkingDirectory>C:\Users\iamhu\FabricaUltima</WorkingDirectory>
     </Exec>
   </Actions>
