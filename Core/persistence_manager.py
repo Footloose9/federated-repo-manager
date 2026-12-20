@@ -67,10 +67,13 @@ class PersistenceManager:
         candidates = getattr(engine, '_assimilation_candidates', None)
         if candidates is None:
             return
+        payload = {'schema': 'assimilation_enum_v1', 'candidates': candidates}
+        dir_cache = getattr(engine, '_assimilation_dir_cache', None)
+        if isinstance(dir_cache, dict) and dir_cache:
+            payload['dir_cache'] = dir_cache
         tmp = self.assimilation_enum_path + '.tmp'
         with open(tmp, 'w', encoding='utf-8') as f:
-            json.dump({'schema': 'assimilation_enum_v1', 'candidates': candidates}, f,
-                      ensure_ascii=False)
+            json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
         os.replace(tmp, self.assimilation_enum_path)
         engine._assimilation_enum_dirty = False
 
@@ -647,6 +650,9 @@ class PersistenceManager:
                     cands = enum_data.get('candidates')
                     if isinstance(cands, list):
                         engine._assimilation_candidates = [str(c) for c in cands]
+                    dir_cache = enum_data.get('dir_cache')
+                    if isinstance(dir_cache, dict):
+                        engine._assimilation_dir_cache = dir_cache
                     engine._assimilation_enum_dirty = False
                     print(f"[PERSIST] Restored assimilation candidates: {len(engine._assimilation_candidates or [])}")
                 except (OSError, ValueError, TypeError) as e:

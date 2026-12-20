@@ -73,6 +73,74 @@ def _enumerate_candidates(roots, max_depth=None):
     return paths
 
 
+def _scan_directory_direct(dirpath):
+    """Scan one directory level into (eligible file paths, non-skipped subdirs)."""
+    files = []
+    subdirs = []
+    with os.scandir(dirpath) as it:
+        for entry in it:
+            try:
+                if entry.is_dir(follow_symlinks=False):
+                    if not SKIP_DIR_PAT.search(entry.name):
+                        subdirs.append(entry.path)
+                elif entry.is_file(follow_symlinks=False):
+                    if os.path.splitext(entry.name)[1].lower() not in KNOWLEDGE_EXTS:
+                        continue
+                    if entry.stat(follow_symlinks=False).st_size > MAX_FILE_BYTES:
+                        continue
+                    files.append(entry.path)
+            except OSError:
+                continue
+    files.sort()
+    subdirs.sort()
+    return files, subdirs
+
+
+def enumerate_candidates_with_cache(roots, max_depth=None, dir_cache=None):
+    """R234: directory-mtime cache for estate enumeration.
+
+    Returns (sorted_candidates, new_cache). Each cache entry records the
+    directory's own mtime_ns plus the eligible files and non-skipped subdirs
+    found directly inside it. On refresh every directory is stat'ed (one call
+    per directory instead of scandir + per-file stat for ~230k files); an
+    unchanged directory reuses its cached files/subdirs, while any entry
+    add/remove/rename in a directory (or in any cached child) changes that
+    directory's mtime and rescans only that directory.
+    """
+    old = dir_cache if isinstance(dir_cache, dict) else {}
+    new_cache = {}
+    collected = []
+    stack = [(r.rstrip('\\/'), 0) for r in roots]
+    while stack:
+        dirpath, depth = stack.pop()
+        if max_depth is not None and depth > max_depth:
+            continue
+        key = os.path.normcase(os.path.abspath(dirpath))
+        try:
+            mtime_ns = os.stat(dirpath, follow_symlinks=False).st_mtime_ns
+        except (OSError, TypeError):
+            continue
+        entry = old.get(key)
+        if (isinstance(entry, dict)
+                and entry.get('mtime_ns') == mtime_ns
+                and isinstance(entry.get('files'), list)
+                and isinstance(entry.get('subdirs'), list)):
+            files = entry['files']
+            subdirs = entry['subdirs']
+        else:
+            try:
+                files, subdirs = _scan_directory_direct(dirpath)
+            except OSError:
+                continue
+        new_cache[key] = {'mtime_ns': mtime_ns, 'files': files, 'subdirs': subdirs}
+        collected.extend(files)
+        if max_depth is None or depth < max_depth:
+            for sub in subdirs:
+                stack.append((sub, depth + 1))
+    collected.sort()
+    return collected, new_cache
+
+
 def newly_discovered_paths(previous, current):
     """Return current candidates not present in the previous enumeration.
 

@@ -378,6 +378,7 @@ class AutonomousReconciliationEngine:
         self._assimilation_enum_passes: int = 0
         self._assimilation_enum_roots_key: str = ''  # binds cached candidates to config
         self._assimilation_enum_dirty: bool = False
+        self._assimilation_dir_cache: Optional[dict] = None  # R234 dir-mtime cache
         # R230: path -> [size, mtime_ns, hash] acceleration hint. Store is still
         # the authority; entries only skip reads when their hash is already known.
         self._assimilation_path_index = {}
@@ -549,6 +550,7 @@ class AutonomousReconciliationEngine:
             self._assimilation_enum_passes = 0
             self._assimilation_enum_roots_key = new_key
             self._assimilation_enum_dirty = True
+            self._assimilation_dir_cache = None
         self._assimilation_roots = new_roots
         self._assimilation_depth = max_depth
         if interval is not None:
@@ -1325,18 +1327,24 @@ class AutonomousReconciliationEngine:
             print(f"[Cycle {cycle}] Strategy 3.5: Incremental assimilation...", flush=True)
             t_strat = time.time()
             try:
-                from Core.assimilation import (assimilate, _enumerate_candidates,
+                from Core.assimilation import (assimilate,
                                                assimilation_roots_key,
+                                               enumerate_candidates_with_cache,
                                                newly_discovered_paths)
                 self._assimilation_enum_passes += 1
                 old_candidates = self._assimilation_candidates
                 if (old_candidates is None
                         or self._assimilation_enum_passes % self.ASSIMILATION_ENUM_REFRESH == 0):
                     t_enum = time.time()
-                    self._assimilation_candidates = _enumerate_candidates(
+                    current_key = assimilation_roots_key(
                         self._assimilation_roots, self._assimilation_depth)
-                    self._assimilation_enum_roots_key = assimilation_roots_key(
-                        self._assimilation_roots, self._assimilation_depth)
+                    cache_in = (self._assimilation_dir_cache
+                                if current_key == self._assimilation_enum_roots_key
+                                else None)
+                    (self._assimilation_candidates,
+                     self._assimilation_dir_cache) = enumerate_candidates_with_cache(
+                        self._assimilation_roots, self._assimilation_depth, cache_in)
+                    self._assimilation_enum_roots_key = current_key
                     self._assimilation_enum_dirty = True
                     print(f"[Cycle {cycle}] Assimilation estate enumeration: "
                           f"{len(self._assimilation_candidates)} candidates "

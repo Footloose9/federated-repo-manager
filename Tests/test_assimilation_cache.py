@@ -306,5 +306,76 @@ class AssimilationCachePersistenceTests(unittest.TestCase):
         self.assertEqual(newly_discovered_paths(['a'], ['z', 'a', 'c']), ['z', 'c'])
 
 
+    def test_directory_cache_reuses_unchanged_dirs_without_rescanning(self):
+        from Core.assimilation import enumerate_candidates_with_cache
+        root = tempfile.mkdtemp(prefix='r234_dirs_')
+        try:
+            sub = os.path.join(root, 'sub')
+            os.makedirs(sub)
+            for path, body in ((os.path.join(root, 'a.md'), '# A'),
+                               (os.path.join(sub, 'b.md'), '# B'),
+                               (os.path.join(root, 'skip.py'), 'x = 1')):
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write(body)
+            first, cache = enumerate_candidates_with_cache([root], None, None)
+            self.assertEqual([os.path.normcase(x) for x in first],
+                             sorted(os.path.normcase(os.path.join(root, n))
+                                    for n in ('a.md', os.path.join('sub', 'b.md'))))
+            self.assertGreaterEqual(len(cache), 2)
+
+            def poisoned(path):
+                raise AssertionError('rescanned unchanged directory: ' + str(path))
+
+            with mock.patch.object(assimilation.os, 'scandir', side_effect=poisoned):
+                second, cache2 = enumerate_candidates_with_cache([root], None, cache)
+            self.assertEqual(second, first)
+            self.assertEqual(set(cache2), set(cache))
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+    def test_directory_cache_rescans_only_changed_directory(self):
+        from Core.assimilation import enumerate_candidates_with_cache
+        root = tempfile.mkdtemp(prefix='r234_changed_')
+        try:
+            sub = os.path.join(root, 'sub')
+            os.makedirs(sub)
+            for path, body in ((os.path.join(root, 'a.md'), '# A'),
+                               (os.path.join(sub, 'b.md'), '# B')):
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write(body)
+            _, cache = enumerate_candidates_with_cache([root], None, None)
+            cpath = os.path.join(sub, 'c.md')
+            with open(cpath, 'w', encoding='utf-8') as f:
+                f.write('# C')
+            st = os.stat(sub)
+            os.utime(sub, ns=(st.st_atime_ns, st.st_mtime_ns + 1_000_000_000))
+            real_scandir = os.scandir
+            calls = []
+
+            def recording(path):
+                calls.append(os.path.normcase(os.path.abspath(path)))
+                return real_scandir(path)
+
+            with mock.patch.object(assimilation.os, 'scandir', side_effect=recording):
+                second, _ = enumerate_candidates_with_cache([root], None, cache)
+            self.assertIn(os.path.normcase(cpath), [os.path.normcase(x) for x in second])
+            self.assertEqual(calls, [os.path.normcase(os.path.abspath(sub))])
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+    def test_dir_cache_round_trips_with_candidates(self):
+        cache = {'R:\\fake': {'mtime_ns': 123, 'files': ['a.md'], 'subdirs': []}}
+        eng = self._engine()
+        eng._assimilation_dir_cache = cache
+        self.pm.save_engine_state(eng, allow_heavy=False)
+        with open(self.pm.assimilation_enum_path, encoding='utf-8') as f:
+            data = json.load(f)
+        self.assertEqual(data.get('dir_cache'), cache)
+        cold = SimpleNamespace(cycle_count=0)
+        self.pm.load_engine_state(cold)
+        self.assertEqual(cold._assimilation_dir_cache, cache)
+        self.assertEqual(cold._assimilation_candidates, ['a.md', 'b.md'])
+
+
 if __name__ == '__main__':
     unittest.main()
