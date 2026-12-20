@@ -7,6 +7,7 @@ that would make an end-to-end check vacuous.  All persistence is redirected to a
 per-test temporary base path, never to the live FabricaUltima engine_state.
 """
 
+import _test_state  # noqa: F401  R231: isolate engine_state in tests
 import json
 import os
 import shutil

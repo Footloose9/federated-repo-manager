@@ -1,4 +1,5 @@
 """Native capability distillation contract tests."""
+import _test_state  # noqa: F401  R231: isolate engine_state in tests
 from pathlib import Path
 import tempfile
 import unittest

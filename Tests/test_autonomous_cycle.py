@@ -14,6 +14,7 @@ Guard philosophy (evidence-accumulation, not a fixed constant):
 Run:  python tests/test_autonomous_cycle.py
 Exit code 0 = all guards pass.
 """
+import _test_state  # noqa: F401  R231: isolate engine_state in tests
 import os
 import sys
 import unittest

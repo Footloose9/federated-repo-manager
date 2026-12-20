@@ -46,3 +46,4 @@ god_mode_test_realtime2.py
 # Untracked credential helper — never commit
 Scripts/Get-OpenRouterHermesCredential.ps1
 !Knowledge/R230_ASSIMILATION_PATH_INDEX_CACHE_20261220.md
+!Knowledge/R231_TEST_STATE_ISOLATION_20261220.md

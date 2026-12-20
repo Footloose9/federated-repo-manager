@@ -6,6 +6,7 @@ Only proven (executed) morphisms may score the trend; the relaxation
 hypothesis is recorded separately and is barred from scoring.
 """
 
+import _test_state  # noqa: F401  R231: isolate engine_state in tests
 import io
 import json
 import shutil

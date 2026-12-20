@@ -1,4 +1,5 @@
 """Tests for Fabrica Ultima system facade."""
+import _test_state  # noqa: F401  R231: isolate engine_state in tests
 import unittest
 from Core.events import EventKind
 from Faculties import create_librarian, create_cyclops, create_gadfly

@@ -5,6 +5,7 @@ first pass, unchanged replay (no re-read), one controlled source change, and
 cold resume (persistence round-trip). All fixtures live under temp dirs; the
 live engine_state is never touched.
 """
+import _test_state  # noqa: F401  R231: isolate engine_state in tests
 import json
 import os
 import shutil

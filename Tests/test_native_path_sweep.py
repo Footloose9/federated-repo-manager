@@ -8,6 +8,7 @@ Covers the G6.3 core fixes:
   after in-place proven flips and direct morphisms mutations,
 - the composition cursor round-trips through PersistenceManager.
 """
+import _test_state  # noqa: F401  R231: isolate engine_state in tests
 import json
 import os
 import os

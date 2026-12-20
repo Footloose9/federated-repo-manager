@@ -1,4 +1,5 @@
 """Assimilation sweep-cursor persistence: convergence survives restarts."""
+import _test_state  # noqa: F401  R231: isolate engine_state in tests
 import json, os, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

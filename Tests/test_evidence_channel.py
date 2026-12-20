@@ -4,6 +4,7 @@ A relaxation-derived fidelity is a hypothesis, never a measurement. Only a
 proven (executed) morph may rank above a measured morph, earn treasure credit,
 or supply the persisted Excelsior score.
 """
+import _test_state  # noqa: F401  R231: isolate engine_state in tests
 import unittest
 from Core.autonomous_integration import AutonomousReconciliationEngine, ReconciliationResult
 from Core.mathematics.transfer_learning import (
