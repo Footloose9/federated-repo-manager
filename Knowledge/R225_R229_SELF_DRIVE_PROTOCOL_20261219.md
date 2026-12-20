@@ -145,3 +145,6 @@ The elevated promotion step is packaged in version control:
   budget and explains the larger proven-morphism population; those files remain
   untouched by R228. Cycle 227 was advanced by a non-scheduled cycle between
   23:40 and 23:54; no overlapping driver was present at the 23:54 start.
+- R229 review checkpoint is scheduled autonomously for 2026-12-20T02:10:00-05:00
+  (Hermes cron job `bbb3bbaf3cef`) after at least 8 S4U cycles; it will write
+  `Knowledge/R229_AUTONOMY_REVIEW_20261220.md` and commit only Knowledge files.
