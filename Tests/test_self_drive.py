@@ -6,17 +6,21 @@ Only proven (executed) morphisms may score the trend; the relaxation
 hypothesis is recorded separately and is barred from scoring.
 """
 
+import io
 import json
 import shutil
 import sys
 import tempfile
+import types
 import unittest
+import contextlib
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import Core.autonomous_integration as ai
+import Core.self_drive as self_drive
 from Core.self_drive import SelfDriveChain, summarize_trend
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -121,6 +125,93 @@ class SelfDriveChainSpecs(unittest.TestCase):
         self.assertAlmostEqual(summary["measured_fidelity_delta"], 0.20)
         self.assertAlmostEqual(summary["best_measured_fidelity"], 0.40)
         self.assertEqual(summary["latest_proven_morphisms"], 6)
+
+
+class _FakeEngine:
+    """Records configuration wiring without touching persistence or live state."""
+
+    last = None
+
+    def __init__(self, estate_roots=None, ledger_path=None, **kwargs):
+        self.estate_roots = list(estate_roots or [])
+        self.ledger_path = ledger_path
+        self.transfer_engine = types.SimpleNamespace(capability_index={})
+        self.assimilation_calls = []
+        self.concept_model_calls = 0
+        self._cycle = 0
+        type(self).last = self
+
+    def configure_assimilation(self, roots):
+        self.assimilation_calls.append(list(roots))
+
+    def configure_concept_model(self):
+        self.concept_model_calls += 1
+
+    def run_cycle(self):
+        self._cycle += 1
+        return types.SimpleNamespace(
+            cycle=self._cycle,
+            excelsior_fidelity=0.5,
+            excelsior_hypothesis_fidelity=0.99,
+            synthesis_count=0,
+            assessment="synthetic",
+        )
+
+    def _get_all_morphisms(self):
+        return []
+
+
+class ScheduledSelfDriveCliSpecs(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix=".r225_fixture_", dir=str(REPO_ROOT)))
+        self.estate = self.root / "estate"
+        self.estate.mkdir()
+        (self.estate / "alpha.py").write_text(_SOURCES["alpha.py"], encoding="utf-8")
+        self.trend = self.root / "cli_trend.jsonl"
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def test_cli_wires_assimilation_roots_and_concept_model_into_engine(self):
+        stream = io.StringIO()
+        with mock.patch.object(ai, "AutonomousReconciliationEngine", _FakeEngine):
+            with contextlib.redirect_stdout(stream):
+                rc = self_drive.main([
+                    "--estate-root", str(self.estate),
+                    "--assimilation-root", str(self.estate),
+                    "--assimilation-root", str(REPO_ROOT / "Knowledge"),
+                    "--concept-model",
+                    "--trend", str(self.trend),
+                    "--cycles", "1",
+                ])
+        self.assertEqual(rc, 0)
+        engine = _FakeEngine.last
+        self.assertEqual(engine.estate_roots, [str(self.estate)])
+        self.assertEqual(engine.assimilation_calls, [[str(self.estate), str(REPO_ROOT / "Knowledge")]])
+        self.assertEqual(engine.concept_model_calls, 1)
+        self.assertTrue(self.trend.exists())
+        self.assertEqual(json.loads(stream.getvalue())["cycles_run"], 1)
+
+    def test_cli_skips_without_building_engine_when_another_live_driver_is_active(self):
+        log = self.root / "scheduler.log"
+        stream = io.StringIO()
+        with mock.patch.object(
+            self_drive, "_other_live_drivers", return_value=["4242 python.exe g6_invivo_driver.py"]
+        ), mock.patch.object(
+            ai, "AutonomousReconciliationEngine", side_effect=AssertionError("engine must not be built")
+        ):
+            with contextlib.redirect_stdout(stream):
+                rc = self_drive.main([
+                    "--estate-root", str(self.estate),
+                    "--trend", str(self.trend),
+                    "--skip-if-other-driver",
+                    "--log-file", str(log),
+                ])
+        self.assertEqual(rc, 0)
+        self.assertFalse(self.trend.exists())
+        text = log.read_text(encoding="utf-8")
+        self.assertIn("skipped", text)
+        self.assertIn("g6_invivo_driver.py", text)
 
 
 if __name__ == "__main__":

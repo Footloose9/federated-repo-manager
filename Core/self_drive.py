@@ -10,7 +10,10 @@ from scoring by construction: summarize_trend never reads it.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
+import os
+import subprocess
 import time
 from pathlib import Path
 from typing import Callable, Optional
@@ -117,9 +120,50 @@ def summarize_trend(trend_path) -> dict:
     }
 
 
+def _other_live_drivers(own_pid: Optional[int] = None) -> list:
+    """Return other Python processes already driving a live Fabrica Ultima engine.
+
+    Scheduled self-drive must not race a foreground driver (for example the
+    G6.1 invivo driver or another self_drive invocation) against the same
+    canonical engine_state.  Fail closed if the process scan is unavailable.
+    """
+    own_pid = os.getpid() if own_pid is None else int(own_pid)
+    script = (
+        "Get-CimInstance Win32_Process | Where-Object { "
+        "($_.Name -eq 'python.exe' -or $_.Name -eq 'pythonw.exe') -and "
+        f"$_.ProcessId -ne {own_pid} -and $_.CommandLine -and ("
+        "$_.CommandLine -match 'g6_invivo_driver\\.py' -or "
+        "$_.CommandLine -match 'Core\\.self_drive') } | "
+        "ForEach-Object { \"$($_.ProcessId)|$($_.Name)|$($_.CommandLine)\" }"
+    )
+    creationflags = 0x08000000 if os.name == "nt" else 0
+    try:
+        completed = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            creationflags=creationflags,
+        )
+    except Exception as exc:  # fail closed: do not risk a concurrent live write
+        return [f"driver-scan-unavailable: {exc}"]
+    if completed.returncode != 0:
+        detail = (completed.stderr or completed.stdout or "").strip().splitlines()
+        return [f"driver-scan-failed({completed.returncode}): {detail[-1] if detail else 'unknown'}"]
+    return [line.strip() for line in completed.stdout.splitlines() if line.strip()]
+
+
+def _stamp() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%S")
+
+
 def main(argv: Optional[list] = None) -> int:
     parser = argparse.ArgumentParser(description="Run a scheduled Fabrica Ultima self-drive cycle chain.")
     parser.add_argument("--estate-root", action="append", required=True)
+    parser.add_argument("--assimilation-root", action="append", default=[])
+    parser.add_argument("--concept-model", action="store_true")
+    parser.add_argument("--skip-if-other-driver", action="store_true")
+    parser.add_argument("--log-file", default=None)
     parser.add_argument("--cycles", type=int, default=1)
     parser.add_argument("--interval", type=float, default=0.0)
     parser.add_argument("--ledger", default=None)
@@ -131,24 +175,53 @@ def main(argv: Optional[list] = None) -> int:
     if args.interval < 0:
         parser.error("--interval must be >= 0")
 
-    import Core.autonomous_integration as ai
-    from Core.persistence_manager import PersistenceManager as RealPersistenceManager
-
-    original = ai.PersistenceManager
-    if args.state_base:
-        base = Path(args.state_base)
-        base.mkdir(parents=True, exist_ok=True)
-        ai.PersistenceManager = lambda *a, **kw: RealPersistenceManager(str(base))
+    log_handle = None
+    if args.log_file:
+        log_path = Path(args.log_file)
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        log_handle = log_path.open("a", encoding="utf-8")
     try:
-        engine = ai.AutonomousReconciliationEngine(
-            estate_roots=args.estate_root, ledger_path=args.ledger
-        )
-        chain = SelfDriveChain(engine, args.trend, interval=args.interval)
-        summary = chain.run(args.cycles)
+        with contextlib.ExitStack() as stack:
+            if log_handle is not None:
+                stack.enter_context(contextlib.redirect_stdout(log_handle))
+                stack.enter_context(contextlib.redirect_stderr(log_handle))
+            if log_handle is not None:
+                print(f"[{_stamp()}] self_drive start pid={os.getpid()}", flush=True)
+            if args.skip_if_other_driver:
+                active = _other_live_drivers()
+                if active:
+                    print(f"[{_stamp()}] skipped: active live driver(s): {active}", flush=True)
+                    return 0
+
+            import Core.autonomous_integration as ai
+            from Core.persistence_manager import PersistenceManager as RealPersistenceManager
+
+            original = ai.PersistenceManager
+            if args.state_base:
+                base = Path(args.state_base)
+                base.mkdir(parents=True, exist_ok=True)
+                ai.PersistenceManager = lambda *a, **kw: RealPersistenceManager(str(base))
+            try:
+                engine = ai.AutonomousReconciliationEngine(
+                    estate_roots=args.estate_root, ledger_path=args.ledger
+                )
+                if args.assimilation_root:
+                    engine.configure_assimilation(args.assimilation_root)
+                    if args.concept_model:
+                        engine.configure_concept_model()
+                elif args.concept_model:
+                    engine.configure_concept_model()
+                chain = SelfDriveChain(engine, args.trend, interval=args.interval)
+                summary = chain.run(args.cycles)
+            finally:
+                ai.PersistenceManager = original
+            print(json.dumps(summary, indent=2, sort_keys=True))
+            if log_handle is not None:
+                print(f"[{_stamp()}] self_drive done cycles_run={summary.get('cycles_run')}", flush=True)
+            return 0
     finally:
-        ai.PersistenceManager = original
-    print(json.dumps(summary, indent=2, sort_keys=True))
-    return 0
+        if log_handle is not None:
+            log_handle.close()
 
 
 if __name__ == "__main__":
