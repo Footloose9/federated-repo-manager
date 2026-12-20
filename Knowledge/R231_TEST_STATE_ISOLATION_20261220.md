@@ -41,3 +41,9 @@ externally to keep tests isolated; that wrapper was a workaround, not a fix.
   before/after the suite (sha256/size match; cycle_count remained 240).
 - Explicit-base tests (`test_assimilation_cursor_persistence.py`,
   `test_self_drive.py`) continue to pass through the wrapper unchanged.
+
+## Closure (2026-12-20 ~04:13 ET)
+- Merged `r231-test-isolation` into `main` as `f846533` (`--no-ff`, branch commit `af07a5d`), on top of `522f60f`.
+- Main-checkout verification via direct `python -B -m unittest discover -s Tests -v` with no external wrapper: **255 tests, OK, 38.5 s** (0 failures/errors).
+- Live `engine_state` files (`cycle_count.json`, `self_drive_status.json`, `assimilation_cursor.json`, `self_drive_scheduler.log`) byte-identical before/after the suite.
+- No `Core/` files changed; rollback = `git revert -m 1 f846533`.
