@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -376,8 +377,12 @@ class AutonomousReconciliationEngine:
         self._assimilation_candidates = None    # cached estate enumeration (sorted)
         self._assimilation_enum_passes: int = 0
         self.ASSIMILATION_ENUM_REFRESH = 25     # re-enumerate estate every N passes
-        self.ASSIMILATION_INTERVAL = 10      # every N cycles
-        self.ASSIMILATION_FILE_BUDGET = 500  # files scanned per assimilation pass
+        # G6.4: with cycle cost down to 5-50s, one 500-file pass per 10 cycles left
+        # the 228k-file estate ~48 days away at the 15-min self-drive cadence. Sweep
+        # every cycle at a 5,000-file budget: ~25s per pass, full estate in ~46
+        # cycles (~12h at cadence), still bounded per cycle and idempotent.
+        self.ASSIMILATION_INTERVAL = 1       # every N cycles
+        self.ASSIMILATION_FILE_BUDGET = 5000  # files scanned per assimilation pass
 
         # Strategy 3.6: deterministic Small Concept Model (SCM) layer.
         # Consumes the quarantined assimilation store and maintains a versioned
@@ -518,18 +523,28 @@ class AutonomousReconciliationEngine:
         return result
     
     def configure_assimilation(self, roots: List[str], max_depth: Optional[int] = None,
-                               interval: int = 10, file_budget: int = 500):
-        """Enable standing incremental assimilation of past-work knowledge."""
+                               interval: Optional[int] = None, file_budget: Optional[int] = None):
+        """Enable standing incremental assimilation of past-work knowledge.
+
+        G6.4: pacing defaults to the engine's own ASSIMILATION_* settings. The old
+        hard-coded defaults (10 cycles / 500 files) silently overwrote them at every
+        caller (god_mode_continuous, system, self_drive), so tuned pacing never took
+        effect. Pass explicit values only to override.
+        """
         self._assimilation_roots = list(roots)
         self._assimilation_depth = max_depth
-        self.ASSIMILATION_INTERVAL = interval
-        self.ASSIMILATION_FILE_BUDGET = file_budget
+        if interval is not None:
+            self.ASSIMILATION_INTERVAL = interval
+        if file_budget is not None:
+            self.ASSIMILATION_FILE_BUDGET = file_budget
 
-    def configure_concept_model(self, interval: int = 10, record_budget: int = 2000):
+    def configure_concept_model(self, interval: Optional[int] = None, record_budget: Optional[int] = None):
         """Enable the deterministic SCM concept layer over the assimilation store."""
         self._concept_enabled = True
-        self.CONCEPT_INTERVAL = interval
-        self.CONCEPT_RECORD_BUDGET = record_budget
+        if interval is not None:
+            self.CONCEPT_INTERVAL = interval
+        if record_budget is not None:
+            self.CONCEPT_RECORD_BUDGET = record_budget
 
     def _initialize_framework(self):
         # Try loading persisted state first
@@ -1470,11 +1485,11 @@ class AutonomousReconciliationEngine:
                             m.metadata.get('provenance') == 'exercise-probe-contract-mismatch'):
                         queue.append((_key, _i, m.fidelity))
             backlog = len(queue)
-            MAX_EXERCISE = max(100, min(2000, backlog // 20))
+            # G6.5: no arbitrary per-cycle ceiling - probes are ~33us each, so the
+            # whole unproven backlog is exercised every cycle (44k -> ~1.5s);
+            # coverage converges in one pass instead of draining 5% at a time.
             queue.sort(key=lambda t: -t[2])
             for _key, _i, _f in queue:
-                if exercised >= MAX_EXERCISE:
-                    break
                 _ml = morphisms_map[_key]
                 m = _ml[_i]
                 if True:
@@ -1927,6 +1942,7 @@ class CloudGloryRunner:
         self.interval = interval
         self.running = False
         self.thread = None
+        self._stop_event = threading.Event()
         self.cycle_count = 0
         self.best_fidelity = 0.0
         self.total_treasures = 0
@@ -1935,16 +1951,19 @@ class CloudGloryRunner:
         self.augmenter = CloudGloryAugmenter(engine)
     
     def start(self):
-        import threading
+        self._stop_event.clear()
         self.running = True
         self.thread = threading.Thread(target=self._run_loop, daemon=False)
         self.thread.start()
         print(f"[GLORY] Cloud-augmented glory runner started", flush=True)
     
     def stop(self):
+        # Deterministic stop: wake the interval wait via the stop event and wait
+        # for actual completion (no arbitrary join timeout).
         self.running = False
+        self._stop_event.set()
         if self.thread:
-            self.thread.join(timeout=30)
+            self.thread.join()
         print(f"[GLORY] Cloud-augmented glory runner stopped after {self.cycle_count} cycles", flush=True)
     
     def _run_loop(self):
@@ -1975,10 +1994,10 @@ class CloudGloryRunner:
                           f"Morphisms: {len(self.engine._get_all_morphisms())}, "
                           f"Queue: {len(self.engine.monster_driven_queue)}", flush=True)
                 
-                time.sleep(self.interval)
+                self._stop_event.wait(self.interval)
             except Exception as e:
                 print(f"[GLORY] Cycle error: {e}", flush=True)
-                time.sleep(self.interval)
+                self._stop_event.wait(self.interval)
 
 
 # Backward compatibility

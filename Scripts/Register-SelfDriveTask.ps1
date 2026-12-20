@@ -64,7 +64,7 @@ $startAt = ([datetimeoffset]::Parse($startBoundary)).LocalDateTime
 $action = New-ScheduledTaskAction -Execute $PythonW -Argument $arguments -WorkingDirectory $RepoRoot
 $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType $LogonType -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew `
-    -ExecutionTimeLimit (New-TimeSpan -Minutes 45) `
+    -ExecutionTimeLimit ([TimeSpan]::Zero) `
     -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1)
 $trigger = New-ScheduledTaskTrigger -Once -At $startAt `
@@ -90,7 +90,7 @@ if ($CheckOnly) {
         Interval         = 'PT15M'
         Duration         = 'P3650D'
         MultipleInstances = 'IgnoreNew'
-        ExecutionTimeLimit = 'PT45M'
+        ExecutionTimeLimit = 'PT0S'
         RestartCount     = 3
         RestartInterval  = 'PT1M'
         XmlOut           = $XmlOut

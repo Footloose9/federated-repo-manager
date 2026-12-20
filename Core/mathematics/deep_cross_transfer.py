@@ -705,7 +705,8 @@ def create_recursive_transfer_discovery(
             # Sort by fidelity (highest first)
             target_incoming.sort(key=lambda e: -e.fidelity)
             # Check top intermediates
-            for edge_to_target in target_incoming[:20]:
+            # G6.5: no breadth ceiling - every inbound edge is a candidate.
+            for edge_to_target in target_incoming:
                 intermediate = edge_to_target.source_capability.name
                 # Check if source connects to this intermediate
                 path1 = transfer_engine.find_best_morphism(source, intermediate)
@@ -720,8 +721,8 @@ def create_recursive_transfer_discovery(
         seen = set()
         counter = 0
         
-        # Sort initial edges by fidelity (highest first), limit breadth
-        initial_edges = sorted(adjacency.get(source, ()), key=lambda e: -e.fidelity)[:30]
+        # G6.5: sort initial edges by fidelity (highest first); no breadth ceiling.
+        initial_edges = sorted(adjacency.get(source, ()), key=lambda e: -e.fidelity)
         for edge in initial_edges:
             endpoint = edge.target_capability
             if endpoint not in seen:
@@ -729,12 +730,9 @@ def create_recursive_transfer_discovery(
                 heapq.heappush(pending, (-edge.fidelity, counter, (edge,)))
                 counter += 1
 
-        max_nodes = 500  # Hard limit on nodes explored per search
-        nodes_explored = 0
-
+        # G6.5: finite graph exhaustion - `seen` guarantees each node is expanded
+        # once, so no arbitrary node ceiling is needed; the search runs to completion.
         while pending:
-            if nodes_explored >= max_nodes:
-                break
             neg_fid, _, path = heapq.heappop(pending)
             endpoint = path[-1].target_capability
             if endpoint.name == target:
@@ -745,8 +743,8 @@ def create_recursive_transfer_discovery(
             if max_depth is not None and len(path) >= max_depth:
                 continue
             
-            # Sort outgoing edges by fidelity, limit breadth
-            outgoing = sorted(adjacency.get(endpoint.name, ()), key=lambda e: -e.fidelity)[:20]
+            # G6.5: sort outgoing edges by fidelity; no breadth ceiling.
+            outgoing = sorted(adjacency.get(endpoint.name, ()), key=lambda e: -e.fidelity)
             for edge in outgoing:
                 if endpoint != edge.source_capability:
                     continue
@@ -754,9 +752,6 @@ def create_recursive_transfer_discovery(
                 if successor in seen:
                     continue
                 seen.add(successor)
-                nodes_explored += 1
-                if nodes_explored >= max_nodes:
-                    break
                 # Path fidelity is roughly min of edge fidelities
                 path_fid = min(-neg_fid, edge.fidelity)
                 heapq.heappush(pending, (-path_fid, counter, path + (edge,)))

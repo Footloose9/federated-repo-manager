@@ -144,7 +144,8 @@ def _other_live_drivers(own_pid: Optional[int] = None) -> list:
             ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
             capture_output=True,
             text=True,
-            timeout=20,
+            # G6.5: no arbitrary scan timeout - a hung scan blocks the driver (no write);
+            # the except below still fails closed.
             creationflags=creationflags,
         )
     except Exception as exc:  # fail closed: do not risk a concurrent live write

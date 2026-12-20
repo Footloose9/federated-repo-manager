@@ -145,7 +145,8 @@ class FabricaUltima:
         
         for name, cmd in commands_to_probe:
             try:
-                result = subprocess.run(cmd, capture_output=True, text=True, timeout=3)
+                # G6.5: local native probe exits on its own; no arbitrary timeout fence.
+                result = subprocess.run(cmd, capture_output=True, text=True)
                 tools["available_commands"][name] = {
                     "available": result.returncode == 0,
                     "version": result.stdout.strip() if result.returncode == 0 else result.stderr.strip()

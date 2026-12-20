@@ -738,7 +738,7 @@ class DeepEstateScanner:
                 full_path = os.path.join(dirpath, f)
                 try:
                     stat = os.stat(full_path)
-                    if stat.st_size > 100_000_000: continue
+                    # G6.5: no arbitrary size ceiling - the census covers the actual estate.
                     rel_path = os.path.relpath(full_path, root)
                     category, subcategory = self._categorize(rel_path, root)
                     file_hash = self._compute_sha256(full_path)
@@ -893,7 +893,7 @@ class GodModeContinuous:
         for attempt in range(max_retries):
             try:
                 stat = os.stat(path)
-                if stat.st_size > 100_000_000: return None
+                # G6.5: no arbitrary size ceiling - hashing is chunked; the census covers the estate.
                 rel_path = os.path.relpath(path, root)
                 category, subcategory = self._categorize(rel_path, root)
                 file_hash = self._compute_sha256(path)
@@ -1115,16 +1115,21 @@ class GodModeContinuous:
         self.observers.clear(); self.handlers.clear()
     def start_continuous_cycle(self, interval: int = 300):
         self.cycle_interval = interval; self.running = True
+        self._cycle_stop = threading.Event()
         self.cycle_thread = threading.Thread(target=self._continuous_cycle, daemon=True)
         self.cycle_thread.start()
         print(f"\n=== GOD MODE: CONTINUOUS CYCLE STARTED (interval={interval}s) ===")
     def stop_continuous_cycle(self):
+        # G6.5: deterministic stop - wake the interval wait, then join to actual
+        # completion (no arbitrary join fence).
         self.running = False
-        if self.cycle_thread: self.cycle_thread.join(timeout=10)
+        if getattr(self, '_cycle_stop', None) is not None: self._cycle_stop.set()
+        if self.cycle_thread: self.cycle_thread.join()
         print(f"\n=== GOD MODE: CONTINUOUS CYCLE STOPPED ===")
     def _continuous_cycle(self):
         while self.running:
-            time.sleep(self.cycle_interval)
+            if self._cycle_stop.wait(self.cycle_interval):
+                break
             if not self.running: break
             print(f"\n=== GOD MODE: CONTINUOUS CYCLE {datetime.now().isoformat()} ===")
             self._run_maintenance_cycle()

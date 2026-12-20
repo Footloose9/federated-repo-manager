@@ -314,7 +314,7 @@ class GodMode:
             
             self._shutdown_event.set()
             if self._daemon_thread and self._daemon_thread.is_alive():
-                self._daemon_thread.join(timeout=5.0)
+                self._daemon_thread.join()
             
             print("[GodMode] Shutdown complete")
     

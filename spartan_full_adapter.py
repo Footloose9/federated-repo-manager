@@ -104,7 +104,7 @@ def parse_result(stdout: str, stderr: str = "") -> dict[str, Any]:
     raise RuntimeError("SPARTAN_STRUCTURED_RESULT_MISSING:" + stderr[-400:])
 
 
-def run_route(module: str, action: str, timeout: int = 300, **kwargs) -> dict[str, Any]:
+def run_route(module: str, action: str, timeout=None, **kwargs) -> dict[str, Any]:
     """Execute a Spartan route and return structured result."""
     env = {k: v for k, v in os.environ.items() if k.upper() not in {"PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP"}}
     env["PATH"] = ";".join(GIT_DIRS + [env.get("PATH", "")])
