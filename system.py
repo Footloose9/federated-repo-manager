@@ -62,10 +62,10 @@ class FabricaUltima:
         # Self-actualization core: the OS consumes its own estate knowledge and
         # materializes a deterministic self-model. Read-only roots, bounded
         # rotating sweep per cycle, idempotent by content hash (owner directive).
-        _assim_roots = [r for r in [
-            "C:/Users/iamhu/FabricaUltima/Knowledge",
-            "C:/Users/iamhu/Documents/ChatGPT/Root Brain",
-        ] if __import__('os').path.exists(r)]
+        from Core.assimilation import assimilation_roots_for_estate
+        _assim_roots = assimilation_roots_for_estate(
+            __import__('os').path.dirname(__import__('os').path.abspath(__file__)),
+            extra_roots=["C:/Users/iamhu/Documents/ChatGPT/Root Brain"])
         if _assim_roots:
             autonomous_engine.configure_assimilation(_assim_roots)
             autonomous_engine.configure_concept_model()

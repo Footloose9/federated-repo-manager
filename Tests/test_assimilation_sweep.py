@@ -27,9 +27,9 @@ def _make_tree(root, n, sub="files"):
     os.makedirs(os.path.join(root, "node_modules"), exist_ok=True)
     with open(os.path.join(root, "node_modules", "junk.md"), "w") as f:
         f.write("junk")
-    # non-knowledge ext must be skipped
-    with open(os.path.join(d, "code.py"), "w") as f:
-        f.write("print('no')")
+    # non-knowledge ext must be skipped (R236: .py is now an eligible artifact)
+    with open(os.path.join(d, "code.log"), "w") as f:
+        f.write("no")
     return d
 
 

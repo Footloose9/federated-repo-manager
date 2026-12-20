@@ -4,23 +4,28 @@ Fabrica Ultima Assimilation — bounded ingestion of past-work knowledge.
 Owner directive: consume the past work, keep the meat and potatoes,
 inherit NO defects. Therefore this module:
   - NEVER executes, imports, or evals legacy code (quarantine by construction)
-  - reads only declarative knowledge artifacts: .md / .json / .jsonl / .txt
+  - reads declarative artifacts (.md/.json/.jsonl/.txt) plus Python source as
+    inert text (ast.parse only — never imported or executed); R236 extracts
+    modules, symbols, imports, tests, sections, chunks, and citations
   - skips vendored junk by extension and by path (node_modules, .git, venvs)
   - dedupes by content hash (idempotent: re-running adds nothing)
   - registers each distilled artifact as a Capability in the 'Assimilation'
     faculty with full provenance metadata, so the standard synthesis /
     exercise / consolidation machinery treats it as first-class evidence
 """
-import os, json, hashlib, re
+import os, json, hashlib, re, ast
 import bisect
 
-KNOWLEDGE_EXTS = {'.md', '.json', '.jsonl', '.txt'}
+KNOWLEDGE_EXTS = {'.md', '.json', '.jsonl', '.txt', '.py'}
 SKIP_DIR_PAT = re.compile(
     r'(node_modules|\.git|__pycache__|\.venv|venv|site-packages|'
     r'\.pytest_cache|dist|build|\.codex-remote-attachments)', re.I)
 MAX_FILE_BYTES = 2_000_000        # skip monster dumps; ledgers distill separately
 MAX_CHARS_PER_DOC = 4000          # head distillation window
 EMPTY_DOC_INDEX_HASH = ''          # sentinel: blank document already examined
+MAX_CHUNK_CHARS = 4000             # R236: source chunk size
+MAX_STORED_CHUNKS = 4              # R236: stored chunk budget (full count reported)
+MAX_EXTRACT_ITEMS = 200            # R236: bound extracted symbols/sections/claims
 
 
 def assimilation_roots_key(roots, max_depth=None):
@@ -164,6 +169,7 @@ _SECRET_TEXT_PATTERNS = (
     re.compile(r'(?i)\b(api[_-]?key|apikey|password|passwd|passphrase|secret|token|'
                r'authorization|credential|private[_-]?key|access[_-]?key|client[_-]?secret)'
                r'(\s*[:=]\s*)(["\']?)([^\s"\',;]{3,})(\3)'),
+    re.compile(r'(?i)(["\'])((?:[a-z0-9]+[_-])*(?:api[_-]?key|apikey|password|passwd|passphrase|secret|token|authorization|credential|private[_-]?key|access[_-]?key|client[_-]?secret)[a-z0-9_-]*)\1(\s*:\s*)(["\'])([^"\']*)(\4)'),
     re.compile(r'(?i)\bBearer\s+[A-Za-z0-9._\-]{8,}'),
     re.compile(r'\bsk-[A-Za-z0-9_\-]{8,}\b'),
     re.compile(r'\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{12,}\b'),
@@ -183,9 +189,14 @@ def redact_text(value):
         return value
     out = _SECRET_TEXT_PATTERNS[0].sub(
         lambda m: m.group(1) + m.group(2) + m.group(3) + '[REDACTED]' + m.group(5), value)
-    out = _SECRET_TEXT_PATTERNS[1].sub('Bearer [REDACTED]', out)
-    for pat in _SECRET_TEXT_PATTERNS[2:]:
-        out = pat.sub('[REDACTED]', out)
+    out = _SECRET_TEXT_PATTERNS[1].sub(
+        lambda m: m.group(1) + m.group(2) + m.group(1) + m.group(3) + m.group(4) + '[REDACTED]' + m.group(6), out)
+    out = _SECRET_TEXT_PATTERNS[2].sub('Bearer [REDACTED]', out)
+    for pat in _SECRET_TEXT_PATTERNS[3:]:
+        if pat.pattern.startswith('-----BEGIN'):
+            out = pat.sub(lambda m: '[REDACTED]' + ('\n' * m.group(0).count('\n')), out)
+        else:
+            out = pat.sub('[REDACTED]', out)
     return out
 
 
@@ -245,48 +256,233 @@ def reconcile_assimilation(engine):
     }
 
 
-def distill(path):
-    """Extract a clean knowledge record from a raw artifact. Pure read.
+def assimilation_roots_for_estate(repo_root, knowledge_dir=None, extra_roots=None):
+    """R236: default read-only assimilation roots.
 
-    Redaction is applied before persistence (R235): sensitive keys are dropped
-    recursively and credential-shaped strings are replaced in bodies, titles,
-    and paths. Returns DISTILL_UNREADABLE on read failure, None for blank.
+    Repository source directories are included so the OS consumes its own
+    code as inert text. Only existing directories are returned; order is
+    deterministic: Core, Scripts, Tests, Docs, Knowledge, then extra_roots.
+    """
+    repo_root = os.path.abspath(repo_root)
+    candidates = [os.path.join(repo_root, name) for name in ('Core', 'Scripts', 'Tests', 'Docs')]
+    candidates.append(knowledge_dir or os.path.join(repo_root, 'Knowledge'))
+    candidates.extend(extra_roots or [])
+    out, seen = [], set()
+    for root in candidates:
+        norm = os.path.normcase(os.path.abspath(root))
+        if norm not in seen and os.path.exists(root):
+            seen.add(norm)
+            out.append(root)
+    return out
+
+
+def _line_bounds(text):
+    starts = [0]
+    for m in re.finditer('\n', text):
+        starts.append(m.end())
+    return starts
+
+
+def _line_at(starts, offset):
+    return bisect.bisect_right(starts, offset)
+
+
+def _chunks_for(text, total_chunks):
+    starts = _line_bounds(text)
+    n = len(text)
+    chunks = []
+    for i in range(min(total_chunks, MAX_STORED_CHUNKS)):
+        a, b = i * MAX_CHUNK_CHARS, min(n, (i + 1) * MAX_CHUNK_CHARS)
+        if a >= b:
+            break
+        line_s = _line_at(starts, a)
+        line_e = _line_at(starts, max(a, b - 1))
+        chunks.append({'index': i, 'char_start': a, 'char_end': b,
+                       'line_start': line_s, 'line_end': line_e,
+                       'text': redact_text(text[a:b])})
+    return chunks
+
+
+def _python_structure(raw):
+    """Parse Python as data only (ast.parse, no import/exec)."""
+    info = {'docstring': '', 'symbols': [], 'imports': [], 'tests': [], 'parse_error': None}
+    try:
+        tree = ast.parse(raw)
+    except Exception as exc:
+        info['parse_error'] = type(exc).__name__
+        return info
+    info['docstring'] = redact_text((ast.get_docstring(tree, clean=False) or '')[:2000])
+    for node in tree.body:
+        if isinstance(node, ast.Import):
+            info['imports'].append(redact_text(ast.unparse(node)))
+        elif isinstance(node, ast.ImportFrom):
+            info['imports'].append(redact_text(ast.unparse(node)))
+    def walk(body, prefix=''):
+        for node in body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                q = prefix + node.name
+                doc = redact_text((ast.get_docstring(node, clean=False) or '')[:600])
+                info['symbols'].append({'kind': 'function', 'name': q,
+                                        'line': node.lineno, 'end_line': getattr(node, 'end_lineno', node.lineno),
+                                        'doc': doc})
+                if node.name.startswith('test_') and len(info['tests']) < MAX_EXTRACT_ITEMS:
+                    info['tests'].append(q)
+            elif isinstance(node, ast.ClassDef):
+                q = prefix + node.name
+                doc = redact_text((ast.get_docstring(node, clean=False) or '')[:600])
+                info['symbols'].append({'kind': 'class', 'name': q,
+                                        'line': node.lineno, 'end_line': getattr(node, 'end_lineno', node.lineno),
+                                        'doc': doc})
+                if node.name.startswith('Test') and len(info['tests']) < MAX_EXTRACT_ITEMS:
+                    info['tests'].append(q)
+                walk(node.body, q + '.')
+    walk(tree.body)
+    info['symbols'] = info['symbols'][:MAX_EXTRACT_ITEMS]
+    info['imports'] = info['imports'][:MAX_EXTRACT_ITEMS]
+    info['tests'] = info['tests'][:MAX_EXTRACT_ITEMS]
+    return info
+
+
+def _markdown_structure(text):
+    lines = text.splitlines()
+    sections = []
+    in_fence = False
+    for i, line in enumerate(lines, 1):
+        if line.lstrip().startswith('```'):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        m = re.match(r'^(#{1,6})\s+(.+?)\s*#*\s*$', line)
+        if m:
+            sections.append({'level': len(m.group(1)),
+                             'title': redact_text(m.group(2))[:240], 'line': i})
+    sections = sections[:MAX_EXTRACT_ITEMS]
+    claims = []
+    for j, sec in enumerate(sections):
+        end = (sections[j + 1]['line'] - 1) if j + 1 < len(sections) else len(lines)
+        body_line = None
+        for ln in range(sec['line'] + 1, end + 1):
+            if lines[ln - 1].strip():
+                body_line = ln
+                break
+        if body_line is not None:
+            text_line = redact_text(lines[body_line - 1].strip())[:300]
+            claims.append({'text': text_line,
+                           'citation': f"#L{sec['line']}-L{body_line}"})
+    if not sections:
+        for i, line in enumerate(lines, 1):
+            if line.strip():
+                claims.append({'text': redact_text(line.strip())[:300],
+                               'citation': f'#L{i}-L{i}'})
+                break
+    return sections, claims[:MAX_EXTRACT_ITEMS]
+
+
+def distill(path):
+    """Extract a structured knowledge record from a raw artifact. Pure read.
+
+    R236: reads the whole file (bounded by MAX_FILE_BYTES at enumeration),
+    hashes the complete raw bytes, and extracts structure with source
+    citations: Python symbols/imports/docstrings/tests via ast.parse (never
+    imports or executes), markdown sections, JSON keys and JSONL record
+    counts, plus line/character offset chunks. Redaction (R235) is applied to
+    every stored string before persistence. Returns DISTILL_UNREADABLE on read
+    failure and None for genuinely blank files.
     """
     try:
-        with open(path, encoding='utf-8', errors='replace') as f:
-            raw = f.read(MAX_CHARS_PER_DOC * 4)
+        with open(path, 'rb') as f:
+            raw_bytes = f.read()
     except OSError:
+        return DISTILL_UNREADABLE
+    try:
+        raw = raw_bytes.decode('utf-8', errors='replace')
+    except Exception:
         return DISTILL_UNREADABLE
     if not raw.strip():
         return None
-    h = hashlib.sha256(raw.encode('utf-8', errors='replace')).hexdigest()[:16]
     ext = os.path.splitext(path)[1].lower()
+    doc_type = {'.py': 'python', '.md': 'markdown', '.json': 'json', '.jsonl': 'jsonl'}.get(ext, 'text')
+    content_hash = hashlib.sha256(raw_bytes).hexdigest()
     title = redact_text(os.path.splitext(os.path.basename(path))[0])
-    if ext in ('.json', '.jsonl'):
-        # keep only semantic scalar keys; drop machine noise and secrets
-        try:
-            obj = json.loads(raw.splitlines()[0] if ext == '.jsonl' else raw)
-            obj = redact_structure(obj)
-            if isinstance(obj, dict):
-                keep = {k: v for k, v in obj.items()
-                        if isinstance(v, (str, int, float, bool))
-                        and not _is_sensitive_key(k)}
+    safe_path = redact_text(path)
+    rec = {'schema': 'assimilation_record_v2', 'hash': content_hash,
+           'content_sha256': content_hash, 'size_bytes': len(raw_bytes),
+           'line_count': len(raw.splitlines()), 'doc_type': doc_type,
+           'title': title, 'source_path': safe_path}
+    total_chunks = (len(raw) + MAX_CHUNK_CHARS - 1) // MAX_CHUNK_CHARS if raw else 0
+    rec['chunk_count'] = total_chunks
+    rec['chunks_truncated'] = total_chunks > MAX_STORED_CHUNKS
+    rec['chunks'] = _chunks_for(raw, total_chunks)
+    rec['symbols'], rec['imports'], rec['tests'] = [], [], []
+    rec['sections'], rec['claims'], rec['json_keys'], rec['jsonl_records'] = [], [], [], None
+    redacted = redact_text(raw)
+
+    if doc_type == 'python':
+        info = _python_structure(raw)
+        rec.update(info)
+        for s in rec['symbols']:
+            if s['doc']:
+                rec['claims'].append({'text': s['doc'][:300],
+                                      'citation': f"{safe_path}#L{s['line']}-L{s['end_line']}"})
+        if rec['docstring']:
+            rec['claims'].insert(0, {'text': rec['docstring'][:300], 'citation': f'{safe_path}#L1'})
+        rec['claims'] = rec['claims'][:MAX_EXTRACT_ITEMS]
+        body = redacted[:MAX_CHARS_PER_DOC]
+    elif doc_type in ('.json', '.jsonl', 'json', 'jsonl'):
+        if doc_type == 'json':
+            try:
+                obj = redact_structure(json.loads(raw))
+                if isinstance(obj, dict):
+                    rec['json_keys'] = sorted(str(k) for k in obj.keys() if not _is_sensitive_key(str(k)))[:MAX_EXTRACT_ITEMS]
+                    keep = {k: v for k, v in obj.items()
+                            if isinstance(v, (str, int, float, bool)) and not _is_sensitive_key(k)}
+                    body = json.dumps(keep, ensure_ascii=False)[:MAX_CHARS_PER_DOC]
+                else:
+                    body = json.dumps(obj, ensure_ascii=False)[:MAX_CHARS_PER_DOC]
+            except Exception:
+                body = redacted[:MAX_CHARS_PER_DOC]
+        else:
+            count, first = 0, None
+            for line in raw.splitlines():
+                if not line.strip():
+                    continue
+                try:
+                    obj = json.loads(line)
+                    count += 1
+                    if first is None:
+                        first = obj
+                except Exception:
+                    continue
+            rec['jsonl_records'] = count
+            if isinstance(first, dict):
+                rec['json_keys'] = sorted(str(k) for k in redact_structure(first).keys())[:MAX_EXTRACT_ITEMS]
+                keep = {k: v for k, v in redact_structure(first).items()
+                        if isinstance(v, (str, int, float, bool)) and not _is_sensitive_key(str(k))}
                 body = json.dumps(keep, ensure_ascii=False)[:MAX_CHARS_PER_DOC]
+            elif first is not None:
+                body = json.dumps(redact_structure(first), ensure_ascii=False)[:MAX_CHARS_PER_DOC]
             else:
-                body = json.dumps(obj, ensure_ascii=False)[:MAX_CHARS_PER_DOC]
-        except Exception:
-            body = redact_text(raw)[:MAX_CHARS_PER_DOC]
-        # fences inside JSON string values (e.g. provider docs) get elided too
+                body = redacted[:MAX_CHARS_PER_DOC]
+        for k in rec['json_keys']:
+            rec['claims'].append({'text': str(k), 'citation': f'{safe_path}#L1'})
         body = re.sub(r'```.*?```', '[code elided]', body, flags=re.S)
-        body = re.sub(r'```.*', '[code elided]', body, flags=re.S)  # unterminated
+        body = re.sub(r'```.*', '[code elided]', body, flags=re.S)
     else:
-        # markdown/txt: redact, strip code fences and heavy markup, keep prose+headers
-        raw = redact_text(raw)
-        body = re.sub(r'```.*?```', '[code elided]', raw, flags=re.S)
-        body = re.sub(r'```.*', '[code elided]', body, flags=re.S)  # unterminated
+        if doc_type == 'markdown':
+            rec['sections'], rec['claims'] = _markdown_structure(raw)
+            rec['claims'] = [dict(c, citation=safe_path + c['citation']) for c in rec['claims']]
+        else:
+            for i, line in enumerate(raw.splitlines(), 1):
+                if line.strip():
+                    rec['claims'].append({'text': redact_text(line.strip())[:300],
+                                          'citation': f'{safe_path}#L{i}-L{i}'})
+                    break
+        body = re.sub(r'```.*?```', '[code elided]', redacted, flags=re.S)
+        body = re.sub(r'```.*', '[code elided]', body, flags=re.S)
         body = re.sub(r'[ \t]+', ' ', body)[:MAX_CHARS_PER_DOC]
-    body = redact_text(body)
-    return {'hash': h, 'title': title, 'source_path': redact_text(path), 'body': body}
+    rec['body'] = redact_text(body)
+    return redact_structure(rec)
 
 
 def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,

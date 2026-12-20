@@ -314,7 +314,7 @@ class AssimilationCachePersistenceTests(unittest.TestCase):
             os.makedirs(sub)
             for path, body in ((os.path.join(root, 'a.md'), '# A'),
                                (os.path.join(sub, 'b.md'), '# B'),
-                               (os.path.join(root, 'skip.py'), 'x = 1')):
+                               (os.path.join(root, 'skip.log'), 'x = 1')):
                 with open(path, 'w', encoding='utf-8') as f:
                     f.write(body)
             first, cache = enumerate_candidates_with_cache([root], None, None)
