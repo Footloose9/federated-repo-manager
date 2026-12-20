@@ -447,6 +447,7 @@ class GodModeFaculty:
             "treasures": len(treasures),
             "monsters": len(monsters),
             "excelsior_fidelity": result.excelsior_fidelity,
+            "excelsior_hypothesis_fidelity": getattr(result, "excelsior_hypothesis_fidelity", None),
             "assessment": result.assessment,
             "synthesis_count": result.synthesis_count,
             # "capabilities": not available in ReconciliationResult,

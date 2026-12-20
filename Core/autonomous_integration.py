@@ -439,7 +439,7 @@ class AutonomousReconciliationEngine:
         skipped = 0
         for (source, target), (composed, path) in candidates.items():
             existing = self.transfer_engine.find_morphisms(source, target)
-            best_existing = max((m.fidelity for m in existing), default=0.0)
+            best_existing = max((m.fidelity for m in existing if m.proven), default=0.0)
             if existing and best_existing >= composed.fidelity:
                 skipped += 1
                 continue
@@ -952,7 +952,7 @@ class AutonomousReconciliationEngine:
                 if not src_cap or not tgt_cap:
                     continue
                 existing = self.transfer_engine.find_morphisms(src_name, tgt_name)
-                best_existing = max((m.fidelity for m in existing), default=0.0)
+                best_existing = max((m.fidelity for m in existing if m.proven), default=0.0)
                 
                 discovered = self._meta_learner.discover_transfer_pattern(
                     [src_cap], [tgt_cap], test_inputs
@@ -982,7 +982,7 @@ class AutonomousReconciliationEngine:
                     if src.name == tgt.name:
                         continue
                     existing = self.transfer_engine.find_morphisms(src.name, tgt.name)
-                    best_existing = max((m.fidelity for m in existing), default=0.0)
+                    best_existing = max((m.fidelity for m in existing if m.proven), default=0.0)
                     
                     discovered = self._meta_learner.discover_transfer_pattern(
                         [src], [tgt], test_inputs
@@ -1045,7 +1045,7 @@ class AutonomousReconciliationEngine:
                         tgt = caps2[0]
                         if src.name != tgt.name:
                             existing = self.transfer_engine.find_morphisms(src.name, tgt.name)
-                            best_existing = max((m.fidelity for m in existing), default=0.0)
+                            best_existing = max((m.fidelity for m in existing if m.proven), default=0.0)
                             
                             # Create synthesis morphism
                             synth_morph = CapabilityMorphism(

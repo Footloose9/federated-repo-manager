@@ -154,11 +154,15 @@ class TransferEngine:
         return results
     
     def find_best_morphism(self, source_name: str, target_name: str) -> Optional[CapabilityMorphism]:
-        """Find the highest-fidelity morphism between capabilities."""
+        """Find the best morphism, measured evidence outranking hypotheses.
+
+        A relaxation-derived or composed fidelity is a hypothesis. It may be
+        returned when no measured morph exists, but it never outranks one.
+        """
         morphisms = self.find_morphisms(source_name, target_name)
         if not morphisms:
             return None
-        return max(morphisms, key=lambda m: m.fidelity)
+        return max(morphisms, key=lambda m: (1 if m.proven else 0, m.fidelity))
     
     def execute_transfer(self, source_name: str, target_name: str, input_data: Any) -> CapabilityTransfer:
         """Execute a capability transfer."""

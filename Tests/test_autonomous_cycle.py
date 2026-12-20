@@ -52,8 +52,8 @@ def main():
         rubric = Counter(m.metadata.get('provenance') for m in prov)
 
         # Guard 1: relaxation convergence (Option A invariant)
-        if r.excelsior_fidelity != 0.99:
-            failures.append(f"cycle {r.cycle}: relaxation fid {r.excelsior_fidelity} != 0.99")
+        if r.excelsior_hypothesis_fidelity != 0.99:
+            failures.append(f"cycle {r.cycle}: relaxation hypothesis {r.excelsior_hypothesis_fidelity} != 0.99")
 
         # Guard 2: evidence accumulation
         if prev_proven is not None:
@@ -68,7 +68,7 @@ def main():
             if drop > OBSERVED_DROP_TOLERANCE:
                 failures.append(f"cycle {r.cycle}: observed fidelity cliff {prev_observed:.4f} -> {observed:.4f}")
 
-        print(f"cycle {r.cycle}: fid={r.excelsior_fidelity} proven={len(prov)} "
+        print(f"cycle {r.cycle}: evidence={r.excelsior_fidelity} hypothesis={r.excelsior_hypothesis_fidelity} proven={len(prov)} "
               f"unproven={unproven_left} observed={observed:.4f} "
               f"seed_morphs={len(engine._excelsior_seed.transfer_morphisms)} "
               f"wall={time.time() - t0:.2f}s rubric={dict(rubric)}", flush=True)
