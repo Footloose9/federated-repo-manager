@@ -8,7 +8,9 @@ Every bound must have a causal justification. These tests pin the reconciliation
 - composable-path discovery exhausts the finite graph without a node cap or
   breadth slices;
 - no arbitrary file-size ceiling in the estate scanner;
-- the scheduled task registration carries no arbitrary execution time limit.
+- the scheduled task registration carries a causally justified 45-minute
+  liveness limit (the task-level bound is the sole external guard after the
+  internal driver-scan timeout was removed).
 """
 import os
 import sys
@@ -39,12 +41,14 @@ class NoArbitraryTimeoutFences(unittest.TestCase):
         s = read("spartan_full_adapter.py")
         self.assertNotIn("timeout: int = 300", s)
 
-    def test_scheduled_task_has_no_execution_time_limit(self):
+    def test_scheduled_task_has_justified_execution_time_limit(self):
         s = read(os.path.join("Scripts", "Register-SelfDriveTask.ps1"))
-        self.assertIn("[TimeSpan]::Zero", s)
-        self.assertNotIn("New-TimeSpan -Minutes 45", s)
+        self.assertIn("[TimeSpan]::FromMinutes(45)", s)
+        self.assertNotIn("[TimeSpan]::Zero", s)
+        self.assertIn("ExecutionTimeLimit = 'PT45M'", s)
         x = read(os.path.join("Scripts", "BlueprintGenesis-M001-SelfDrive-Autonomous.xml"))
-        self.assertIn("<ExecutionTimeLimit>PT0S</ExecutionTimeLimit>", x)
+        self.assertIn("<ExecutionTimeLimit>PT45M</ExecutionTimeLimit>", x)
+        self.assertNotIn("<ExecutionTimeLimit>PT0S</ExecutionTimeLimit>", x)
 
     def test_no_arbitrary_thread_join_timeouts(self):
         for rel in ("god_mode.py", "god_mode_continuous.py", os.path.join("Core", "autonomous_integration.py")):

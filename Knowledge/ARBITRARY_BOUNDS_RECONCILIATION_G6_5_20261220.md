@@ -19,7 +19,7 @@ self-repairing autonomous system is a defect of this monster class. Disposition:
 | god_mode_continuous.py `DeepEstateScanner` / `_create_component` | `st_size > 100_000_000` skip (two sites) | SLAY | census covers the estate; hashing is chunked |
 | god_mode_continuous.py `_create_component` | `st_size > 100_000_000` | SLAY | removed |
 | spartan_full_adapter.py `run_route` | default `timeout=300` | RECONCILE | `timeout=None` default; explicit override still honoured |
-| Scripts/Register-SelfDriveTask.ps1 + exported XML | `ExecutionTimeLimit PT45M` | RECONCILE | `PT0S` (no execution fence). Live registered task still reports PT45M until the owner re-runs the script elevated (S4U human gate). |
+| Scripts/Register-SelfDriveTask.ps1 + exported XML | `ExecutionTimeLimit PT45M` | RETAIN (restored) | `PT45M` (45-minute liveness guard; restored by owner decision 2026-12-20 after G6.5 briefly set `PT0S`). With the internal PowerShell scan timeout removed, the task-level limit is the sole external bound that lets `RestartOnFailure` recover a wedged run; observed cycles are ~2 min. Pinned by `Tests/test_arbitrary_bounds_reconciliation.py`. |
 
 ## G6.4 — assimilation pacing (same monster family: arbitrary pacing constants)
 - `configure_assimilation(roots)`/`configure_concept_model()` had hard-coded defaults `interval=10, file_budget=500`

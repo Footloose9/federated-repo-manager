@@ -147,12 +147,14 @@ The elevated promotion step is packaged in version control:
   (cycle 228) must be read against that change, not as ordinary drift. R228 did
   not touch those files. Cycle 227 was advanced by a non-scheduled cycle between
   23:40 and 23:54; no overlapping driver was present at the 23:54 start.
-- Open configuration drift (found 23:58 ET): G6.5 changed
+- Configuration drift resolved (2026-12-20, owner-approved): G6.5 had changed
   `Scripts/Register-SelfDriveTask.ps1` and the exported XML to
-  `ExecutionTimeLimit PT0S`, while the live task registered at 23:45 remains
-  `ExecutionTimeLimit PT45M`. Resolve before the next elevated re-registration;
-  the task-level limit is the only external liveness bound on a driver whose
-  internal PowerShell scan timeout was just removed.
+  `ExecutionTimeLimit PT0S`, while the live task registered at 23:45 remained
+  `ExecutionTimeLimit PT45M`. Restored `PT45M` in the script, XML, and G6.5
+  regression test. Causal justification: the driver's internal PowerShell scan
+  timeout was removed, so the task-level limit is the only external liveness
+  bound; a wedged run must be terminated for `RestartOnFailure` to help. The
+  live task already had `PT45M`; no re-registration was needed.
 - R229 review checkpoint is scheduled autonomously for 2026-12-20T02:10:00-05:00
   (Hermes cron job `bbb3bbaf3cef`) after at least 8 S4U cycles; it will write
   `Knowledge/R229_AUTONOMY_REVIEW_20261220.md` and commit only Knowledge files.

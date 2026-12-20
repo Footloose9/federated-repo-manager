@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Register the Fabrica Ultima autonomous self-drive scheduled task.
@@ -63,8 +63,12 @@ $startAt = ([datetimeoffset]::Parse($startBoundary)).LocalDateTime
 
 $action = New-ScheduledTaskAction -Execute $PythonW -Argument $arguments -WorkingDirectory $RepoRoot
 $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType $LogonType -RunLevel Limited
+# Liveness guard, not a performance ceiling: Core.self_drive's driver scan has no
+# internal timeout (G6.5), so Task Scheduler must terminate a wedged run; observed
+# cycles take ~2 min, and 45 min gives ~20x headroom while still allowing the
+# RestartOnFailure path to run. Restoring this avoids an unbounded hang.
 $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew `
-    -ExecutionTimeLimit ([TimeSpan]::Zero) `
+    -ExecutionTimeLimit ([TimeSpan]::FromMinutes(45)) `
     -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1)
 $trigger = New-ScheduledTaskTrigger -Once -At $startAt `
@@ -90,7 +94,7 @@ if ($CheckOnly) {
         Interval         = 'PT15M'
         Duration         = 'P3650D'
         MultipleInstances = 'IgnoreNew'
-        ExecutionTimeLimit = 'PT0S'
+        ExecutionTimeLimit = 'PT45M'
         RestartCount     = 3
         RestartInterval  = 'PT1M'
         XmlOut           = $XmlOut
