@@ -44,4 +44,14 @@ and `_scan_directory_direct(dirpath)`:
 - ACL changes on a directory without an mtime change are not tracked until the next
   directory entry change.
 
-Status: worktree complete; live verification pending merge.
+## Closure (2026-12-20)
+- Merged to main as `8e660c3` (`Merge R234: cache estate enumeration by directory mtime`).
+- Main full suite on merged tree: `Ran 261 tests in 58.437s` — OK; live `engine_state`
+  hashes byte-identical before/after.
+- Live cycle 289 (first merged run, refresh pass 52): `Assimilation estate enumeration:
+  230119 candidates in 21.2s`; `dir_cache` persisted with 44,768 directories
+  (`assimilation_enum.json` 100.7 MB); cycle total 30.57 s (saves the 21.2 s refresh
+  cost for the next three passes). Warm replay against the persisted live cache in the
+  non-elevated probe token: 1.38 s for 44,170 reachable directories (the probe token
+  cannot stat 598 directories that the scheduled-task token captured). Next warm live
+  refresh is pass 56 (cycle 293).
