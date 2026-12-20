@@ -24,6 +24,7 @@ class PersistenceManager:
         self.excelsior_path = os.path.join(self.state_dir, "excelsior_seed.json")
         self.meta_learner_path = os.path.join(self.state_dir, "meta_learner.json")
         self.assimilation_path = os.path.join(self.state_dir, "assimilation_store.json")
+        self.assimilation_cursor_path = os.path.join(self.state_dir, "assimilation_cursor.json")
         self.concept_path = os.path.join(self.state_dir, "concept_store.json")
         self.recursive_programs_path = os.path.join(self.state_dir, "recursive_programs.json")
         self.cycle_count_path = os.path.join(self.state_dir, "cycle_count.json")
@@ -52,6 +53,11 @@ class PersistenceManager:
             # Light path: cycle count + GodMode only (small files)
             with open(self.cycle_count_path, 'w') as f:
                 json.dump({'cycle_count': engine.cycle_count}, f)
+            # Assimilation sweep cursor: estate-wide convergence must survive restarts.
+            if getattr(engine, '_assimilation_roots', None):
+                with open(self.assimilation_cursor_path, 'w') as f:
+                    json.dump({'sweep_offset': getattr(engine, '_assimilation_sweep_offset', 0),
+                               'cycle_count': engine.cycle_count}, f)
             god_mode = getattr(engine, '_god_mode', None)
             if god_mode and hasattr(god_mode, '_state'):
                 state = god_mode._state
@@ -554,6 +560,17 @@ class PersistenceManager:
                     print(f"[PERSIST] Loaded assimilation store: {len(engine._assimilation_store)} records")
                 except Exception as ae:
                     print(f"[PERSIST] Assimilation store load failed (non-fatal): {ae}")
+            # Restore sweep cursor so the rotating estate window resumes where it left off.
+            # Stale offsets are harmless: enumeration is deterministic and assimilation is
+            # idempotent by content hash, so a shifted window only re-scans known files.
+            if os.path.exists(self.assimilation_cursor_path):
+                try:
+                    with open(self.assimilation_cursor_path, 'r', encoding='utf-8') as f:
+                        cur = json.load(f)
+                    engine._assimilation_sweep_offset = int(cur.get('sweep_offset', 0))
+                    print(f"[PERSIST] Restored assimilation sweep cursor: {engine._assimilation_sweep_offset}")
+                except (OSError, ValueError, TypeError) as e:
+                    print(f"[PERSIST] Assimilation cursor restore skipped: {e}")
 
             # Restore concept dictionary (deterministic SCM layer)
             if os.path.exists(self.concept_path):
