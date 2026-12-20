@@ -10,11 +10,12 @@ Covers the G6.3 core fixes:
 """
 import json
 import os
+import os
 import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, r"C:\Users\iamhu\FabricaUltima")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from Core.autonomous_integration import AutonomousReconciliationEngine
 from Core.mathematics.transfer_learning import (

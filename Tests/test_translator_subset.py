@@ -2,7 +2,8 @@
 deterministic cold-QA classes (definition recall, relation lookup, identity
 same/distinct, fail-closed abstention, round-trip integrity)."""
 import sys
-sys.path.insert(0, r"C:\Users\iamhu\FabricaUltima")
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from Core.translator_subset import run_cold_qa
 
 

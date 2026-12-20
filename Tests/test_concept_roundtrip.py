@@ -3,7 +3,8 @@ UD-R010 round_trip_check holds for concepts with >5 relations.
 Found by live-store audit R016: 16/8,607 canonical concepts failed round trip
 solely because relations 6..n were dropped by the human renderer."""
 import sys
-sys.path.insert(0, r"C:\Users\iamhu\FabricaUltima")
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from Core.concept_model import ConceptDictionary
 
 

@@ -2,7 +2,8 @@
 
 import sys
 import unittest
-sys.path.insert(0, 'C:/Users/iamhu/FabricaUltima')
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from Core.mathematics import (
     Morphism, Category, faculty_category, FacultyMorphism, SemanticState,

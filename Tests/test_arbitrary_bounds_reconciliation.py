@@ -13,12 +13,13 @@ Every bound must have a causal justification. These tests pin the reconciliation
   internal driver-scan timeout was removed).
 """
 import os
+import os
 import sys
 import threading
 import time
 import unittest
 
-sys.path.insert(0, r"C:\Users\iamhu\FabricaUltima")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
