@@ -1,0 +1,32 @@
+{
+  "prepared": {
+    "scope": "Downstream knowledge only; verified unified-facade and direct-native-join findings. No active faculty edits or adopted runtime claim.",
+    "preimage": {
+      "sha256": "480d6285dee97e945e26c2e337832ef116f35dec9e04ea0b9d185b569ad7f662",
+      "bytes": 34205
+    },
+    "candidate": {
+      "sha256": "06365077333147ddd209948edcc02ff5410b6296af0a58ca4a028912a679dd7f",
+      "bytes": 36873
+    },
+    "anchors": [
+      {
+        "purpose": "Unified facade exact snapshot: seven constructor errors and capability metadata",
+        "filename": "unified_facade_convergence_native_cross_transfer_20261213_R001.json",
+        "sha256": "35d2fed5a7bd6a5b8f76a9d41179744a73ce38d5cfcefee15f02df323fcb3348",
+        "bytes": 10004
+      },
+      {
+        "purpose": "Native direct join: verified historical evidence, actual isolated effect and readback",
+        "filename": "unified_facade_native_direct_join_20261213_R002.json",
+        "sha256": "5b8376d1b1b9cfa7b8c99d0077a71b37f28653f652fad304531668577f886508",
+        "bytes": 10043
+      }
+    ],
+    "head": "a7f21bad48343bbcedc50c41a7122ec8f63e06ea"
+  },
+  "commit": "a87591bb116e1e22816469f50e43ab959cb1a0a5",
+  "installed_sha256": "06365077333147ddd209948edcc02ff5410b6296af0a58ca4a028912a679dd7f",
+  "canonical_unchanged": true,
+  "workspace_status": "M Faculties/pneuma_continuity.py\n?? Core/events.py\n?? Faculties/__init__.py\n?? Faculties/anima.py\n?? Faculties/ariadne.py\n?? Faculties/bestiary.py\n?? Faculties/coordination.py\n?? Faculties/cyclops.py\n?? Faculties/executor.py\n?? Faculties/gadfly.py\n?? Faculties/governor.py\n?? Faculties/librarian.py\n?? Faculties/mediator.py\n?? Faculties/ppd.py\n?? Faculties/registry.py\n?? Faculties/scheduler.py\n?? Faculties/scm_slm/\n?? Faculties/treasury.py\n?? Tests/test_anima.py\n?? Tests/test_ariadne.py\n?? Tests/test_bestiary.py\n?? Tests/test_coordination.py\n?? Tests/test_cyclops.py\n?? Tests/test_executor.py\n?? Tests/test_gadfly.py\n?? Tests/test_governor.py\n?? Tests/test_librarian.py\n?? Tests/test_mediator.py\n?? Tests/test_ppd.py\n?? Tests/test_registry.py\n?? Tests/test_scheduler.py\n?? Tests/test_scm_slm.py\n?? Tests/test_system.py\n?? Tests/test_treasury.py\n?? system.py"
+}

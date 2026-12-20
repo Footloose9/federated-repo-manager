@@ -1,0 +1,88 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_R001",
+  "checkpoint_id": "ROOT_PROJECT_CHECKPOINT_PRODUCT_RELEASE_QUALIFICATION_R004_20261029",
+  "generated_at_utc": "2026-10-29T06:28:00Z",
+  "predecessor_checkpoint": {
+    "path": "work/ROOT_PROJECT_CHECKPOINT_PRODUCT_RELEASE_QUALIFICATION_R003_20261029.json",
+    "sha256": "87619A6A2642D7AE8A94D47AF1D4C421FD469D57DCC3A67090E0BB71978F9396"
+  },
+  "disposition": "PB_I1_SECURITY_QUALIFICATION_HOLD_NOT_RELEASE_READY",
+  "candidate": {
+    "path": "work/PB_RELEASE_CANDIDATE_R003_CLEAN_PINNED_BUILDER.zip",
+    "sha256": "7E61C4CF9A1A40918DC1BDFFE7856E450B3AAD05249A3ECFC30E70F95B8F6B54",
+    "source_ref": "project-brain-control-plane@82268637e6dc9019b57dc48fa5e4f0faee6346ba-clean-pinned",
+    "immutable_preserved": true
+  },
+  "security_receipt": {
+    "path": "work/PB_I1_SECURITY_QUALIFICATION_RECEIPT_R001_20261029.json",
+    "sha256": "F91925FC8398F94EFC41DA23700B84072D392C58E2B8480E607EBCFB5725D512",
+    "harness": "work/PB_I1_SECURITY_QUALIFICATION_R001.py",
+    "harness_sha256": "45E5D3181803DB765D41A19E0A5BB455B85DAAB6553267D1826121E0E8C1E22D"
+  },
+  "feature_limitations_sheet": {
+    "path": "work/PB_I1_INVESTOR_DEMO_AND_LIMITATIONS_R001_20261029.md",
+    "sha256": "C360DE785FD8FC56CEE430B8CCDFB7CB0E510AEA3D0EA34D4F4CF07BFBCE8CEE"
+  },
+  "verified_security_behavior": {
+    "packaged_windows_launcher_count": 7,
+    "all_packaged_windows_launchers": "PASS",
+    "clean_first_run_dependency_handling": "PASS",
+    "fresh_instance_identity": "PASS; separate identities for isolated instances",
+    "cross_user_data_exposure": "NOT_OBSERVED",
+    "privacy_scan": "PASS; no Founder-state inheritance observed",
+    "disposable_acl_denial": "PASS; unreadable state caused application FAIL_CLOSED",
+    "synthetic_persistence_correction_backup_restore_rollback": "PASS by exact-byte prior receipt R002; preserved and not re-executed",
+    "candidate_source_and_manifest": "PASS",
+    "authority_effect": "NONE",
+    "control_plane_effect": "PRODUCT_SHELL_ONLY"
+  },
+  "demonstrated_open_security_gap": {
+    "test": "Application-level out-of-scope filesystem denial",
+    "result": "FAIL_OPEN_SCOPE_PARAMETER",
+    "evidence": "Generic package accepts caller-selected --root PATH and initialized a disposable target outside the profile root",
+    "impact": "No application-enforced filesystem confinement can be claimed for I1",
+    "required_fix": "Define and implement an explicit safe-root policy in a new isolated candidate, then rerun negative tests"
+  },
+  "environment_boundary": {
+    "desktop_commander_devices": "The_Launchpad only; device ID b2f7a8a2-2675-4d64-9779-3127cdcc4f95",
+    "distinct_or_separately_administered_windows_host": "NOT_AVAILABLE",
+    "local_host": "THE_LAUNCHPAD / Windows 11 Home / approximately 7.65 GB RAM",
+    "wsl": "Installed distributions stopped; not a Windows host",
+    "hyperv": "UNAVAILABLE",
+    "heavy_vm_provisioning": "NOT ATTEMPTED"
+  },
+  "roadmap": {
+    "I0": "LOCAL_SYNTHETIC_WORKFLOW_PASS; not external",
+    "I1": "HOLD_NOT_RELEASE_READY",
+    "M5": "PARTIAL; scope confinement and independent host remain open",
+    "M6": "FUTURE_NOT_ELIGIBLE",
+    "M7": "FUTURE_NOT_ELIGIBLE",
+    "future_independent_user_owned_sovereign_brain": "FUTURE_DESIGN_ONLY"
+  },
+  "owner_decision_package": {
+    "recommendation": "HOLD",
+    "release_approval_requested": false,
+    "public_distribution": false,
+    "signing": false,
+    "external_commitments": false,
+    "demo_allowed": "Owner-local synthetic demonstration only",
+    "next_conditions": [
+      "Implement and qualify application-level filesystem scope confinement",
+      "Test on a distinct or separately administered Windows host",
+      "Complete owner review and explicit release approval before distribution"
+    ]
+  },
+  "portfolio_boundaries": {
+    "original_root": "Private and unchanged; no Root authority, keys, private data or protected Store mutation",
+    "issuer_witness_h1": "Independent lanes preserved",
+    "pb_pr122": "Event-gated; R008 remains UNKNOWN and was not rerun",
+    "hyperfabric_personal_bot": "Paper-only delegation; no trading",
+    "provider_or_worker_integration": "NOT_INCLUDED; candidate not marketed as autonomous"
+  },
+  "human_gate": {
+    "currently_actionable": false,
+    "future_gate": "Explicit owner release approval before any investor download or external distribution"
+  },
+  "rollback": "Remove only R004 checkpoint, security fixtures/harness, and feature sheet; preserve R003 ZIP, prior receipts, canonical dirty PB tree, Root state and all independent lanes.",
+  "next_resume": "Develop a bounded isolated scope-confinement candidate or qualify a distinct Windows host; do not distribute."
+}

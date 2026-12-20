@@ -1,0 +1,40 @@
+{
+  "schema": "BG_ROOT_R088_C04_SELECTED_RECEIVER_ADMISSION_GATE_CHECKPOINT_V1",
+  "status": "OWNER_LOCAL_FAIL_CLOSED_REPAIR_QUALIFIED_SELECTED_RECEIVER_ABSENT",
+  "selected_source_commit": "79b32a9da0ae7f503a752eb59b56009f6e342b66",
+  "selected_receiver": {
+    "identity": "NOT_ESTABLISHED",
+    "effect_owner": "NOT_ESTABLISHED",
+    "method_surface_count": 0,
+    "m059_task_enabled": false,
+    "m060_shadow_selected": false
+  },
+  "consumed_evidence": {
+    "r013_final_checkpoint_sha256": "143E7027194AFE3E492BF68A54D9634F42F1ABFF44A4BDB868E883478088287E",
+    "r014_final_checkpoint_sha256": "A6DCD0E82D55D24AB8F45DD57D2EDE12B51A4A2BDA91528703204895E2A7E404",
+    "r013_additive_source_sha256": "535F98B1C9F3AB012CC7B11A89D2ED9D64E709292BEFE82D608988B2E08E805A",
+    "r013_binding_sha256": "81D4401B476D68D41DF4B8C2DAB9EE31FE81C916152EE8208A2CC20208CA67E3",
+    "r014_source_handoff_sha256": "50F9962BD64325AEA6D2AFC5C797CC235ED6A91B777D93926559b09f35ca3efa"
+  },
+  "repair": {
+    "source": "src/root_c04_selected_receiver_gate.py",
+    "behavior": "REQUIRES_SELECTED_EFFECT_OWNER_EVIDENCE_BEFORE_ANY_ACK_PATH",
+    "native_store_mutation": false,
+    "native_ack_issued": false,
+    "new_consumer_created": false,
+    "m059_enabled": false,
+    "protected_state_changed": false
+  },
+  "tests": {
+    "missing_receiver_refusal": "PASS",
+    "shadow_origin_refusal": "PASS",
+    "generation_source_registration_refusals": "PASS",
+    "complete_evidence_stops_before_ack": "PASS",
+    "cold_process_reopen": "PASS"
+  },
+  "actual_native_ack": false,
+  "authority_effect": "NONE",
+  "root_native_accepted": false,
+  "next_exact_predicate": "SELECTED_C04_EFFECT_OWNER_MUST_AUTHENTICATE_A_LIFECYCLE_OWNED_RECEIVER_AND_ISSUE_COLD_RETRIEVABLE_DURABLE_ACK",
+  "classification": "OWNER_LOCAL_REPAIR_VERIFIED_NOT_NATIVE_ACCEPTED"
+}

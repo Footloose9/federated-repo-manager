@@ -1,0 +1,37 @@
+{
+  "schema": "BG_ROOT_M001_LAUNCHPAD_HUMAN_PRINCIPAL_PROOF_RECONCILIATION_R001",
+  "status": "PASS_OWNER_LOCAL_CONTEXT_RECONCILED_NATIVE_AUTHORITY_NOT_INFERRED",
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "selected_source_modified": false,
+  "observed_facts": {
+    "platform": "WINDOWS",
+    "username": "iamhu",
+    "user_profile_exists": true,
+    "root_brain_path_exists": true,
+    "hermes_path_exists": true,
+    "pb_device_profile": "one Windows device, local-only bounded profile",
+    "brain_runtime": "PB Epoch 024 current as subordinate telemetry",
+    "brain_store_hash_match": true,
+    "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6"
+  },
+  "claims_disprovable_or_unproven": {
+    "same_local_host_context": "CORROBORATED",
+    "Human_Principal_is_the_governing_human": "DECLARED_BY_OWNER_POLICY_NOT_CRYPTOGRAPHICALLY_ATTESTED_BY_THIS_READ",
+    "sole_operator_identity": "NOT_PROVABLE_FROM_PATH_USERNAME_OR_CHAT_ALONE",
+    "Root_native_authority": "NOT_ESTABLISHED",
+    "native_lease_or_effect_owner": "NOT_ESTABLISHED"
+  },
+  "causal_reconciliation": "The Launchpad/C: drive/Hermes/Root Brain paths establish owner-local execution context and support reversible local development. They do not by themselves authenticate a human principal to protected Root effects. The proof engine therefore accepts the context for owner-local routing and preserves exact native effect-owner gates.",
+  "password_handling": "No password prompt was opened and no credential was requested or stored. Credential entry is unnecessary for the owner-local context classification and would not substitute for native issuer/effect-owner evidence.",
+  "root_first_result": {
+    "priority_gate": "PASS_OWNER_LOCAL_ROUTING_ONLY",
+    "corrective_learning": "PASS_OWNER_LOCAL_CORRECTIVE_LEARNING_GATE",
+    "protected_effect_authorized": false
+  },
+  "solution": "Use owner-local Launchpad context for reversible source-safe work; use existing task-owned/issuer/receiver routes for protected operations. Do not ask the software to infer or self-issue protected authority from local identity signals.",
+  "source_hashes": {
+    "proposal": "92A6BE7BAFB42F28135DFC9D10F689C59DF756D52174A62FA1CE145C6FB06542",
+    "effect_owner_matrix": "54779C08463DEE08DB8A79B6756CD91B26E419EBE3EA3D9EA60FA455C001BD95"
+  }
+}

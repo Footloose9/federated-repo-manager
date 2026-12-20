@@ -1,0 +1,32 @@
+{
+  "schema": "BG_ROOT_M001_EMERGENCY_ROOT_CAUSE_RECONCILIATION_RUN_R002_20261201",
+  "status": "PASS_SOURCE_SAFE_CONTINUATION_PIVOTED_ON_R013_R014_GENERATION_DRIFT",
+  "completed_since_R001": [
+    "C04_source_safe_candidate_diagnosis",
+    "R013_R014_pin_comparison",
+    "R018_retrieval_gap_preserved"
+  ],
+  "root_cause_found": "historical R013/R014 Librarian candidates pin stale R176/R177 bytes; current files have new hashes",
+  "candidate_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R013_R014_CURRENT_SOURCE_PIN_RECONCILIATION_CANDIDATE_R001_20261201.json",
+  "candidate_sha256": "827782C7E2B578E865B8865210BF7EBDF1DC0FD303DAE16B9DCA4CC4C805535E",
+  "current_hashes": {
+    "R176": "5A482D825CFA1B4886BAA9F495ACA8E0AE8756AD088695CF97B198E0BFC328D9",
+    "R177": "68A5C5D34A72AB895BDB47AA9567C4F7EA9291414095E497AA4B88ED7A95EB62"
+  },
+  "preserved_historical_hashes": {
+    "R176": "74B71467EEB444ED84830C5CEAC02CB1C5153021AE040365BC6F8B1B68B02A9C",
+    "R177": "ECCBE64E4EE9C6DF0D23986F560DDAE66C5C08BA9418FA2C8E4AB8FCD0F36D30"
+  },
+  "next_required": "source-owner review and new-generation R013/R014 rebuild through actual C04/M060 route",
+  "protected_boundary": "source-owner/native Librarian admission",
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "protected_effects": 0,
+  "selected_source_modified": false,
+  "prohibited": [
+    "silent repin",
+    "historical overwrite",
+    "native ACK claim",
+    "selected-source mutation"
+  ]
+}

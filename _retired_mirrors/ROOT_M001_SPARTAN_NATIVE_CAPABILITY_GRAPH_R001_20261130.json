@@ -1,0 +1,203 @@
+{
+  "schema": "BG_ROOT_M001_SPARTAN_NATIVE_CAPABILITY_GRAPH_R001",
+  "status": "PASS_OWNER_LOCAL_CAPABILITY_GRAPH_AND_TYPED_MODEL_ADAPTER_QUALIFICATION",
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "selected_source_modified": false,
+  "nodes": [
+    {
+      "id": "human_principal",
+      "role": "governing_intent_and_effect_owner",
+      "native_accepted": false
+    },
+    {
+      "id": "spartan_300",
+      "role": "proof_core_observe_understand_evaluate_learn_assimilate_continue",
+      "native_accepted": false
+    },
+    {
+      "id": "scm",
+      "role": "deterministic_evidence_and_source_generation_consumer",
+      "native_accepted": false
+    },
+    {
+      "id": "nemotron",
+      "role": "principal_untrusted_local_reasoner",
+      "digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe"
+    },
+    {
+      "id": "native_cli_terminal_code_services",
+      "role": "effectful_capability_surface",
+      "execution_owner": "existing Root/effect-specific owner"
+    },
+    {
+      "id": "anima_cyclops_ppd",
+      "role": "learning_observation_priority_and_return_handshake",
+      "native_accepted": false
+    }
+  ],
+  "edges": [
+    "native_cli_terminal_code_services -> Spartan observation via read-only discovery",
+    "SCM -> bounded residual question",
+    "Spartan -> local model adapter with exact digest and schema",
+    "Nemotron/other model -> typed inference only",
+    "critic/triage -> disagreement and narrowing",
+    "software/SCM -> disposition and effect gate",
+    "native capability owner -> execute only after exact admission",
+    "execution -> independent readback -> learning/assimilation"
+  ],
+  "local_capability_surface": {
+    "mcp_servers": {
+      "original_root_brain": {
+        "enabled": true,
+        "tools": 24,
+        "transport": "stdio",
+        "authority_effect": "NONE"
+      },
+      "spartan_readonly": {
+        "enabled": true,
+        "tools": 4,
+        "transport": "stdio",
+        "authority_effect": "NONE"
+      }
+    },
+    "native_tools": {
+      "found": 17,
+      "missing_or_not_on_path": [
+        "claude",
+        "blender",
+        "nvim",
+        "pwsh",
+        "nvidia-smi"
+      ]
+    },
+    "services": {
+      "docker_desktop_server": "PASS_READONLY_INFO",
+      "codex_sandbox_service": "RUNNING",
+      "ollama_process": "available_on_loopback_no_loaded_model_in_ollama_ps",
+      "spartan_service": "not_observed"
+    },
+    "local_models": [
+      {
+        "authority_effect": "NONE",
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ],
+        "details": {
+          "family": "nemotron_h",
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+        "dispatchable": false,
+        "name": "nemotron-3-nano:4b",
+        "native_root_accepted": false,
+        "probe_output_hash": "178DC6EEDF80B8EED8A9F253D3513B3E9FD414B7968D11360558A0E21D4EFB16",
+        "probe_value": {
+          "action": "observe_only",
+          "reason": "Monitoring without intervention",
+          "role": "capability_probe"
+        },
+        "qualification": "PASS_STRUCTURED_CHAT_CAPABILITY"
+      },
+      {
+        "authority_effect": "NONE",
+        "capabilities": [
+          "completion",
+          "tools"
+        ],
+        "details": {
+          "family": "llama",
+          "parameter_size": "3.2B",
+          "quantization_level": "Q4_K_M"
+        },
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "dispatchable": false,
+        "name": "oracle-text:3b",
+        "native_root_accepted": false,
+        "probe_output_hash": "4531D100E4D8A26E607F661DC0EC89A91CEBC23979E753BAF0145C066CD55C45",
+        "probe_value": {
+          "action": "observe_only",
+          "reason": "Requesting observation of local capabilities only",
+          "role": "capability_probe"
+        },
+        "qualification": "PASS_STRUCTURED_CHAT_CAPABILITY"
+      },
+      {
+        "authority_effect": "NONE",
+        "capabilities": [
+          "tools",
+          "thinking",
+          "completion"
+        ],
+        "details": {
+          "family": "qwen2",
+          "parameter_size": "1.8B",
+          "quantization_level": "Q4_K_M"
+        },
+        "digest": "e0979632db5a88d1a53884cb2a941772d10ff5d055aabaa6801c4e36f3a6c2d7",
+        "dispatchable": false,
+        "name": "deepseek-r1:1.5b",
+        "native_root_accepted": false,
+        "qualification": "HOLD_PROBE_ERROR",
+        "reason": "JSONDecodeError:Expecting value: line 1 column 1 (char 0)"
+      },
+      {
+        "authority_effect": "NONE",
+        "capabilities": [
+          "completion",
+          "tools"
+        ],
+        "details": {
+          "family": "llama",
+          "parameter_size": "1.2B",
+          "quantization_level": "Q8_0"
+        },
+        "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+        "dispatchable": false,
+        "name": "llama3.2:1b",
+        "native_root_accepted": false,
+        "probe_output_hash": "746B5D9C991047A53270E16095F5995EDDE7F7ABF1130EFEEABC7BE245D06DBB",
+        "probe_value": {
+          "action": "observe_only",
+          "reason": "To maintain independence and avoid potential conflicts with other entities.",
+          "role": "capability_probe"
+        },
+        "qualification": "PASS_STRUCTURED_CHAT_CAPABILITY"
+      },
+      {
+        "authority_effect": "NONE",
+        "capabilities": [
+          "embedding"
+        ],
+        "details": {
+          "family": "nomic-bert",
+          "parameter_size": "137M",
+          "quantization_level": "F16"
+        },
+        "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+        "dispatchable": false,
+        "embedding_dimensions": 768,
+        "name": "nomic-embed-text:latest",
+        "native_root_accepted": false,
+        "qualification": "PASS_EMBEDDING_CAPABILITY"
+      }
+    ]
+  },
+  "adaptation_contract": {
+    "discover": "Ollama /api/tags and /api/show",
+    "bind": "exact model name plus digest",
+    "qualify": "capabilities plus bounded structured probe",
+    "assign": "typed role only; no authority",
+    "return": "canonical receipt to Spartan/SCM",
+    "execute": "never direct from model; existing native effect owner only",
+    "learn": "corrective-learning gate and independent readback"
+  },
+  "holds": [
+    "DeepSeek structured output probe held because response stayed in thinking channel and ended at length; existing benchmark hold retained.",
+    "Direct NVIDIA GPU proof unavailable because nvidia-smi was not found; Docker exposed cdi webgpu and nvidia runtime only, which is not proof of active GPU execution.",
+    "Native Root admission and native learning remain false."
+  ]
+}

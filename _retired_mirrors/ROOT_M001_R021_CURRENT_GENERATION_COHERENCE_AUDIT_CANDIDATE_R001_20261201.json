@@ -1,0 +1,35 @@
+{
+  "schema": "BG_ROOT_M001_R021_CURRENT_GENERATION_COHERENCE_AUDIT_CANDIDATE_R001_20261201",
+  "status": "PASS_CURRENT_GENERATION_SOURCE_ONLY_COHERENCE_AUDIT_CANDIDATE",
+  "source_r176_sha256": "5A482D825CFA1B4886BAA9F495ACA8E0AE8756AD088695CF97B198E0BFC328D9",
+  "r008_field_audit": {
+    "workcards_original_bytes_independently_rehashed_and_json_decoded": 2879,
+    "workcards_with_nonempty_string_work_id": 0,
+    "workcards_with_top_level_work_id_key": 0,
+    "distinct_nonempty_string_work_ids": 0,
+    "distinct_source_card_schemas": 838,
+    "workcards_with_case_insensitive_JSON_key_aliases": 0,
+    "exact_dependency_named_fields_by_workcard": {},
+    "workcards_with_parent_key_not_prereq": 0,
+    "workcards_with_priority_key_not_authority": 0,
+    "qualified_hard_execution_work_dependencies_admitted_by_this_audit": 0,
+    "portfolio_hard_dependency_completeness": "UNKNOWN_NOT_EMPTY_NOT_ACCEPTED",
+    "root_work_admitted": false
+  },
+  "physical_census_at_2026_12_01": {
+    "published": 2879,
+    "source_verified": 2879,
+    "changed_historical_hashes": 0,
+    "source_only_not_admission": true
+  },
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "selected_source_modified": false,
+  "native_librarian_ack": false,
+  "physical_census_at_2026_11_24_101216Z": {
+    "published": 2879,
+    "source_verified": 2879,
+    "changed_historical_hashes": 0,
+    "source_only_not_admission": true
+  }
+}

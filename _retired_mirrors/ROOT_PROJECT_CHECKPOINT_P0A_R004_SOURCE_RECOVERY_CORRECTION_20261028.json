@@ -1,0 +1,147 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_R001",
+  "checkpoint_id": "ROOT_P0A_R004_SOURCE_RECOVERY_CORRECTION_20261028",
+  "classification": "NONCANONICAL_OWNER_LOCAL_SOURCE_CUSTODY_AND_DIAGNOSTIC_RECEIPT",
+  "created_at_utc": "2026-10-28T22:33:41.968575Z",
+  "objective": "Correct the R003 source-unavailable observation by independently acquiring the exact persistent-Library ZIP, verifying raw bytes and manifest payloads, recording Windows custody, and refreshing permitted PB evidence without protected mutation or P0-B dispatch.",
+  "historical_observation_preserved": {
+    "checkpoint_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_P0A_CURRENT_OPERATIONAL_STATE_R003_20261028.json",
+    "checkpoint_sha256": "86EF697F3348DCFD83D175C8B4FAE78AB0449456CA71D658D6136FD61E9B7A71",
+    "historical_source_integrity_disposition": "R003_PIN_NOT_REPRODUCED; available candidates are preserved and not promoted into the pinned handoff lineage.",
+    "historical_zip_finding": "NOT_FOUND_IN_BOUNDED_LOCAL_SEARCH",
+    "handling": "Historical bytes and finding were not rewritten; this receipt appends the later Library recovery evidence."
+  },
+  "library_discovery_and_transfer": {
+    "connector_surface": "ChatGPT Space/Pages Library reference tools were callable.",
+    "library_file_id": "libfile_c9711eb774ac81918a8a5b2f2b668d6f",
+    "backing_file_id": "file_000000000188820d8f6da7487450d6ef",
+    "exact_filename": "ROOT_BRAIN_GLOBAL_CONTINUITY_PACK_R003_2026-10-28.zip",
+    "metadata_readback": {
+      "byte_size": 98503,
+      "mime_type": "application/zip",
+      "metadata_available": true,
+      "reference": "library-file:file_000000000188820d8f6da7487450d6ef"
+    },
+    "connector_limitation": "The Page/Library binary reader can inspect ZIP metadata but rejects ordinary ZIP reads as unsupported. No direct Files/Library binary MCP transfer tool was exposed in the available tool surface.",
+    "authorized_transfer_route": "ChatGPT Library browser UI at https://chatgpt.com/library, exact unsuffixed filename selected, inbound Download file action.",
+    "destination_path": "C:\\Users\\iamhu\\Downloads\\ROOT_BRAIN_GLOBAL_CONTINUITY_PACK_R003_2026-10-28.zip"
+  },
+  "destination_custody_receipt": {
+    "status": "PASS",
+    "path": "C:\\Users\\iamhu\\Downloads\\ROOT_BRAIN_GLOBAL_CONTINUITY_PACK_R003_2026-10-28.zip",
+    "bytes": 98503,
+    "last_write_utc": "2026-10-28T22:33:11.4453653Z",
+    "expected_sha256": "3CD10E2F297CDBF1CAB8362C05A48475622C2A62882879824CFBAA54A44B5C73",
+    "actual_sha256": "3CD10E2F297CDBF1CAB8362C05A48475622C2A62882879824CFBAA54A44B5C73",
+    "sha256_match": true,
+    "raw_bytes_preserved": true,
+    "line_ending_normalization": false,
+    "independent_destination_readback": true
+  },
+  "archive_verification": {
+    "status": "PASS",
+    "archive_integrity": "PASS_ALL_ENTRIES_READABLE",
+    "entry_count": 8,
+    "manifest_entry": "ROOT_BRAIN_GLOBAL_HANDOFF_R003_MANIFEST.json",
+    "manifest_sha256": "34AC2230705ACDFF83AC91E644F6793F0AE76927FCE8F31AFD6965D5DBCB23AA",
+    "manifest_listed_file_count": 7,
+    "all_manifest_hashes_pass": true,
+    "files": [
+      {
+        "path": "GLOBAL_MILESTONE_MAP_R001.md",
+        "bytes": 22131,
+        "sha256": "A6B6603A6D18702F21CE42AA8FB6192D06A502928F1047B0CE85860B6F13935A"
+      },
+      {
+        "path": "GLOBAL_MILESTONE_MAP_R001.json",
+        "bytes": 32124,
+        "sha256": "06CF6A59701632747A28C44EB42D9BA07D358FC8475DE1C927FC73C626E6B1F0"
+      },
+      {
+        "path": "GLOBAL_MILESTONE_DELTA_R002.md",
+        "bytes": 9668,
+        "sha256": "60665B027743331CF9B09FB7D2A48DC61BEA1BBB099F3D2668F48273978E8D28"
+      },
+      {
+        "path": "GLOBAL_MILESTONE_MAP_R002.json",
+        "bytes": 42007,
+        "sha256": "B9D4E4D505B7BE72A2D354C71DE21B8F5CD39A70BFD7F00BC6D71022CB18E164"
+      },
+      {
+        "path": "guy_fawkes_openclaw_registry.xlsx",
+        "bytes": 52996,
+        "sha256": "8385F6A3EF7DE6C5E00C9A78C6D3726CF0BBD11E4E94079F98409AE5D6F706D4"
+      },
+      {
+        "path": "ROOT_BRAIN_GLOBAL_CONTINUITY_R003_2026-10-28.md",
+        "bytes": 24416,
+        "sha256": "E593C1DB6C2FEC8378B0C6A690E943D02B438ABCE0AB2C308EDA36ACEF31068D"
+      },
+      {
+        "path": "ROOT_BRAIN_GLOBAL_AUTOMATION_DELTA_R003_2026-10-28.json",
+        "bytes": 2570,
+        "sha256": "AB47BB68B9E562E4B1FC70D780C3D18FD6F4780C5E709E09659B6F31EE6ABCC9"
+      }
+    ],
+    "extraction": "None; entries were read and hashed in memory."
+  },
+  "original_root_readback": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "continuity_match": true,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "authority_granted": false,
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "protected_store_mutation": false,
+    "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS"
+  },
+  "project_brain_refresh": {
+    "observed_at_utc": "2026-10-28T22:33:41.968575Z",
+    "bridge_sha256": "1ACD33D146FFAD26A2F2D529F2D9707C8D1AD697F444B794E1B524A256D07E08",
+    "runtime_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "current_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+    "currentness": "CURRENT",
+    "authority_granted": false,
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "ready_work_count": 0,
+    "registered_workers": 266,
+    "live_workers": 0,
+    "expired_workers": 266,
+    "stale_workers": 266,
+    "foreman": "PASS_PERSISTENT_READY",
+    "execution_capacity": "UNOBSERVED",
+    "provider_execution_freshness": "UNAVAILABLE",
+    "brain_identity": false,
+    "active_intents": 0,
+    "provider_calls_performed": false,
+    "direct_human_gate_count": 0,
+    "composite_projection_human_gate_count": 2,
+    "projection_contradiction": "UNRESOLVED; neither projection authorizes P0-B or Root mutation."
+  },
+  "p0_b_disposition": {
+    "status": "BLOCKED_FAIL_CLOSED",
+    "dispatch_attempted": false,
+    "first_unmet_requirement": "PB-native eligible work plus valid execution principal, claim/lease, exact dispatch grant, observed execution capacity, and durable result admission/review.",
+    "protected_effect": false
+  },
+  "pending_work_ledger": {
+    "completed_task": "Recovered the exact original Library ZIP into owner-local custody, verified archive integrity and all seven manifest hashes, corrected source recovery, and refreshed PB read-only evidence.",
+    "next_eligible_task": "Reconcile the recovered R003 payloads against the current Root milestone/process register and preserve any resulting source-backed deltas; continue PB-local evidence review without authority promotion.",
+    "blocked_task": "P0-B PB-authorized Codex dispatch, durable receipt, independent verification and PB result readback.",
+    "independent_safe_tasks": [
+      "Compare recovered R003 milestone payloads with current noncanonical Root checkpoints",
+      "Continue PB-local regression/evidence review under existing owner gates",
+      "Reconcile the PB composite/direct human-gate projection contradiction without approving either gate"
+    ],
+    "exact_human_action": "None for source transfer; the exact ZIP is now in owner-local custody. Any future P0-B execution still requires independently verified native PB execution authority and remains separately gated."
+  },
+  "authority_boundary": {
+    "root": "Observation only; no Root currentness, issuer custody, witness, registrar adoption, delegation or protected Store mutation.",
+    "project_brain": "Constituent-local read-only evidence; no PB-native dispatch authority was observed.",
+    "transport": "ChatGPT Library, browser download, local filesystem, Codex, PB bridge and provider remain transports/evidence surfaces only."
+  },
+  "rollback": "No canonical or protected state changed. Retain the downloaded ZIP, parent checkpoints, manifest receipt and all historical source-unavailable evidence. Do not delete, overwrite or replace prior lineage.",
+  "next_resume": "Use the recovered ZIP and manifest as exact R003 source lineage for the next bounded reconciliation. Do not dispatch P0-B until every native PB execution-authority edge is independently verified."
+}

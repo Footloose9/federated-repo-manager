@@ -1,0 +1,101 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_R001",
+  "checkpoint_id": "ROOT_PROJECT_CHECKPOINT_BROWSER_EXTENSION_GUIDANCE_R002_AGENT_INSTALL_20261029",
+  "classification": "OWNER_LOCAL_NONCANONICAL_ADDENDUM_NO_ROOT_OR_PB_CONTROL_PLANE_AUTHORITY",
+  "predecessor": {
+    "path": "work/ROOT_PROJECT_CHECKPOINT_BROWSER_EXTENSION_GUIDANCE_R001_20261029.json",
+    "sha256": "C6AAAE19A85A4E9779D70F5FDEBCBD2D1DCFED05A7014BB687DE8B3D2C2CB190"
+  },
+  "owner_request": "Select the relevant local development agents from the interactive modern-web-guidance skills installer; do not select all 52 additional agent platforms.",
+  "recommendation": {
+    "select": [
+      "codex",
+      "openclaw"
+    ],
+    "omit_other_agent_destinations": true,
+    "reason": "Actual local developer/agent usage, avoid redundant unsupported agent installations and unexpected cross-domain propagation"
+  },
+  "source_package": {
+    "name": "modern-web-guidance",
+    "version": "0.0.196",
+    "origin": "Locally cached GoogleChrome npm package",
+    "package_cache": "C:\\Users\\iamhu\\AppData\\Local\\npm-cache\\_npx\\1a089ac50f181916\\node_modules\\modern-web-guidance",
+    "download_or_update_this_turn": false
+  },
+  "agents": [
+    {
+      "id": "codex",
+      "target_root": "C:\\Users\\iamhu\\.codex\\skills",
+      "installed": [
+        "modern-web-guidance",
+        "chrome-extensions"
+      ],
+      "verified_file_counts": [
+        206,
+        25
+      ],
+      "byte_by_byte_sha256_match": true,
+      "fresh_agent_skill_load": "NOT_TESTED"
+    },
+    {
+      "id": "openclaw",
+      "target_root": "C:\\Users\\iamhu\\.openclaw\\skills",
+      "installed": [
+        "modern-web-guidance",
+        "chrome-extensions"
+      ],
+      "verified_file_counts": [
+        206,
+        25
+      ],
+      "byte_by_byte_sha256_match": true,
+      "skill_discovery": "NOT_ESTABLISHED_MULTI_AGENT_SELECTION_REQUIRED"
+    }
+  ],
+  "skills": {
+    "modern-web-guidance": {
+      "skill_md_sha256": "11BE6F07942E9EE38B1E1C2C087DC04854E83A9B37F19C4E1907C3E359988AD9",
+      "file_count": 206
+    },
+    "chrome-extensions": {
+      "skill_md_sha256": "C67D9E4BA9DA93ED0DA8B0147235E5890AA24E659548F65B7765C5AF0A470C3F",
+      "file_count": 25
+    }
+  },
+  "wizard": {
+    "observed_command": "npx modern-web-guidance@latest install --choose",
+    "attached_to_original_interactive_terminal": false,
+    "original_terminal_input_modified": false,
+    "original_install_process_terminated": false,
+    "owner_ui_step": "Press Ctrl+C in the original wizard; both selected agents have independently installed guidance."
+  },
+  "openclaw_discovery": {
+    "command": "openclaw skills list",
+    "result": "REFUSED_WITHOUT_AGENT_SELECTION",
+    "diagnostic": "Multiple agents are configured; specify --agent <id>",
+    "effect": "NO_AGENT_EXECUTION_OR_RUNTIME_AUTHORITY"
+  },
+  "browser_extension_build": "NOT_CREATED",
+  "browser_extension_installed_to_browser": false,
+  "native_messaging": false,
+  "credentials_accessed": false,
+  "protected_root_mutation": false,
+  "project_brain_store_mutation": false,
+  "openclaw_settings_modified": false,
+  "original_codex_settings_modified": false,
+  "root_last_checkin": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control": "READ_ONLY",
+    "authority": "NONE",
+    "crypto_currentness": "NOT_ESTABLISHED",
+    "continuity_match": true
+  },
+  "product_context": {
+    "I1": "HOLD_NOT_RELEASE_READY",
+    "PB_PR122": "EVENT_GATED",
+    "R008": "UNKNOWN",
+    "hyperfabric": "PAPER_ONLY_NO_TRADING"
+  },
+  "next_action": "Main Work scope browser skills to an existing eligible development agent, verify skill discovery with explicit authorized OpenClaw agent ID if needed, build only synthetic browser-source companion B1, no browser account permission or Root action.",
+  "human_gate": "NONE_NOW"
+}

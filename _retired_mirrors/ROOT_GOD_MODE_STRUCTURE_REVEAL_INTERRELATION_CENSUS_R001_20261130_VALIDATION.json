@@ -1,0 +1,166 @@
+{
+  "authority_effect": "NONE",
+  "checks": [
+    {
+      "detail": "JSON parsed under utf-8-sig",
+      "name": "artifact_parses",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "direct_entries": 5920,
+        "nodes": 5920,
+        "summaries": 5920
+      },
+      "name": "top_level_accounting",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "actual": 107949,
+        "declared": 107949
+      },
+      "name": "error_accounting",
+      "status": "PASS"
+    },
+    {
+      "detail": "links/reparse points were not traversed",
+      "name": "root_scope_explicit",
+      "status": "PASS"
+    },
+    {
+      "detail": "read-only structural pass",
+      "name": "authority_boundary",
+      "status": "PASS"
+    },
+    {
+      "detail": "census family and graph discrepancies retained",
+      "name": "census_fork_visible",
+      "status": "PASS"
+    },
+    {
+      "detail": "summary/explicit graph mismatch retained",
+      "name": "graph_mismatch_visible",
+      "status": "PASS"
+    },
+    {
+      "detail": "live Blender readback not claimed",
+      "name": "blender_boundary_visible",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "actual": "9D9671578A10ED1CD10C36654ADEC42CD54C1B4E1E5F10E4DCFB2091410BAC73",
+        "expected": "9D9671578A10ED1CD10C36654ADEC42CD54C1B4E1E5F10E4DCFB2091410BAC73",
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_COMPREHENSIVE_CENSUS_R001_20261129.json"
+      },
+      "name": "hash_comprehensive_census",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "actual": "759B1B3059264374F49D45E7E0E034DDFC3D8BF77D1BD867EF6A8A157E67BD73",
+        "expected": "759B1B3059264374F49D45E7E0E034DDFC3D8BF77D1BD867EF6A8A157E67BD73",
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_GOD_MODE_MULTIDIMENSIONAL_CENSUS_R001_20261129.json"
+      },
+      "name": "hash_multidimensional_census",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "actual": "D21C3FCAA7F61B2778641DE44BD98C7014EAA0D47C807E1A377160083937D79F",
+        "expected": "D21C3FCAA7F61B2778641DE44BD98C7014EAA0D47C807E1A377160083937D79F",
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_GOD_MODE_UNIFIED_GRAPH_R001_20261129.json"
+      },
+      "name": "hash_unified_graph",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "actual": "D3D53503D4AFE0CCC356D80BAA89534CB689ED24AD9D974A6346C38E1528EB7D",
+        "expected": "D3D53503D4AFE0CCC356D80BAA89534CB689ED24AD9D974A6346C38E1528EB7D",
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_GOD_MODE_GLOBAL_SOLUTION_R001_20261130.json"
+      },
+      "name": "hash_global_solution",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "actual": "6FC03A6F043BCE60500799114E045F0BA24F402EF9AED427A124EF003ED200DB",
+        "expected": "6FC03A6F043BCE60500799114E045F0BA24F402EF9AED427A124EF003ED200DB",
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\GLOBAL_SYSTEM_CENSUS_R113_COMPLETE_20261129_V1.json"
+      },
+      "name": "hash_r113_disposition",
+      "status": "PASS"
+    }
+  ],
+  "observed_utc": "2026-11-30T03:09:24.861983+00:00",
+  "open_holes": [
+    {
+      "condition": "ACL/access or transient missing paths",
+      "evidence_count": 107949,
+      "id": "H001",
+      "rule": "Unreadable and missing nodes remain explicit; no completeness claim.",
+      "status": "OPEN"
+    },
+    {
+      "condition": "Census-family fork",
+      "evidence": "comprehensive census, multidimensional census, and R113 use different scopes/records",
+      "id": "H002",
+      "rule": "No single census is canonical until incumbent consumer and source custody select one generation.",
+      "status": "OPEN"
+    },
+    {
+      "condition": "Graph summary/explicit-array mismatch",
+      "evidence": {
+        "explicit_edges": 3,
+        "explicit_nodes": 14,
+        "summary_edges": 3842,
+        "summary_nodes": 1247
+      },
+      "id": "H003",
+      "rule": "Projection completeness withheld.",
+      "status": "OPEN"
+    },
+    {
+      "condition": "Concept-packet family mismatch",
+      "evidence": {
+        "declared_monitoring": 8,
+        "family7": 7,
+        "family9": 9
+      },
+      "id": "H004",
+      "rule": "Do not merge packets by name.",
+      "status": "OPEN"
+    },
+    {
+      "condition": "Historical/candidate/selected/active/authority layer collapse",
+      "evidence": "Existing global solution and R113 explicitly preserve multiple layers",
+      "id": "H005",
+      "rule": "Every edge needs layer and generation before semantic reliance.",
+      "status": "OPEN"
+    },
+    {
+      "condition": "Blender live scene not read",
+      "evidence": "Official bridge listening but MCP scene tools unavailable in this session",
+      "id": "H006",
+      "rule": "No Blender integration claim.",
+      "status": "OPEN"
+    },
+    {
+      "condition": "Native custody/Registrar/effect owner absent",
+      "evidence": "R176/R109/R186/triad readbacks",
+      "id": "H007",
+      "rule": "Protected effects remain zero.",
+      "status": "OPEN"
+    }
+  ],
+  "protected_effects": 0,
+  "record_id": "ROOT_GOD_MODE_STRUCTURE_REVEAL_INTERRELATION_CENSUS_R001_20261130_VALIDATION",
+  "schema": "BG_ROOT_GOD_MODE_STRUCTURE_REVEAL_VALIDATION_R001",
+  "source_artifact": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_GOD_MODE_STRUCTURE_REVEAL_INTERRELATION_CENSUS_R001_20261130.json",
+    "sha256": "36027F9582556AD5808E52DF317A528F5972D8E776B23DEDC626169F8C81C27D"
+  },
+  "status": "STRUCTURE_REVEAL_VALIDATION_PASS_WITH_OPEN_HOLES"
+}

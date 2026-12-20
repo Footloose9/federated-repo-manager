@@ -1,0 +1,21 @@
+{
+  "Root": "ORIGINAL_M001",
+  "Root_native_accepted": false,
+  "actual_selected_owner_sha256": "C892BB21FA9FC47A728537EEBB467188172F215E6EEF2109EBD53A6C901F04B0",
+  "authority_effect": "NONE",
+  "date": "2026-11-14",
+  "external_worker_delivery_ACKs": 0,
+  "final_custody_file": "R041_FINAL_ACTUAL_SELECTED_ROOT_HOME_L0_SOURCE_AND_ORIGINAL_M001_PUBLICATION_CUSTODY.json",
+  "final_custody_sha256": "D60D7BA9891EDE7AABB8115029DAF5CDD2A90ECCD9844B277CC447E89BE0CA53",
+  "model_resource_shared_lease": "NOT_ESTABLISHED",
+  "native_R042_event_admission": "HOLD",
+  "original_event_per_event_receipt_sha256": "7765673C9DC66AEE73F67790EC909B644145048F2D94874F440732CB2DBBEAAA",
+  "owner": "HUMAN_PRINCIPAL",
+  "real_original_M001_nonprotected_event_ordinal": 337,
+  "recovery": "Run python -I -S -B r041_finalize_actual_selected_root_home_custody.py verify; read R041_ACTUAL_SELECTED_ROOT_HOME_SOURCE_OWNER_HANDOFF.md; no model call and no original log append from verify.",
+  "schema": "BG_ORIGINAL_ROOT_M001_SCM_R041_SELECTED_SOURCE_RECOVERY_POINTER_V1",
+  "selected_L0_readonly_view": "PASS_TRUTHFUL_HOLD_VISIBLE",
+  "target_folder": "SCM_R041_R012_EXACT_PID_RECEIPT_REPAIR_20261114_T8N6",
+  "verifier_file": "r041_finalize_actual_selected_root_home_custody.py",
+  "verifier_sha256": "39A470F61B8C8FCF9A6FA397D507D6050352C7B6F654CDA6CE70103125BB5BCB"
+}

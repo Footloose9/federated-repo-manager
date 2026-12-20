@@ -1,0 +1,74 @@
+def render_human_response(text,output):
+    low=text.lower();m=output.get('model_output') or {};scm=(output.get('scm') or {}).get('disposition','');closure=output.get('closure') or {}
+    owner=output.get('owner_identity') or {}
+    canonical=output.get('canonical_human_owner_id') or owner.get('canonical_human_owner_id') or 'ACTOR:HUMAN_PRINCIPAL'
+    provenance=output.get('caller_provenance_status') or owner.get('transport_authentication') or 'NOT_INFERRED'
+    if any(x in low for x in ['who are you','what are you','identify yourself']):
+        return ('Governing authority origin: '+str(canonical)+' (single Human Principal / Human Owner Principal). '
+                'You are speaking through the composite Fabrica Ultima / Original Root system. '
+                'Ingress provenance: '+str(provenance)+'; this text does not authenticate the transport or grant technical authorization. '
+                'Relay faculty: Nemotron local thought and inference. Responder: Human Portal renderer. '
+                'Spartan is the proof, reasoning, reflection, and assimilation coordinator; GADFLY challenges propositions; SCM checks evidence and provenance; '
+                'effect-owning software acts only through its qualified gates. Machine evidence remains in the ledger.')
+    parts=[]
+    if canonical:
+        parts.append('Governing authority origin: '+str(canonical)+' is the single Human Owner Principal; relay and software faculties are not additional owners. Caller provenance remains '+str(provenance)+'.')
+    if 'authority' in low or 'authority_effect' in output:
+        delta=output.get('authority_effect','NONE');meaning=output.get('authority_effect_meaning','NO_AUTHORITY_DELTA' if delta=='NONE' else 'AUTHORITY_STATE_CHANGED');scope=output.get('system_operational_authority_status','FULL_WITHIN_GRANTED_COMPOSITE_SCOPE');native='accepted' if output.get('native_root_accepted') else 'not accepted'
+        parts.append('Authority interpretation: authority_effect='+str(delta)+' means no authority change from this operation ('+str(meaning)+'); it does not mean the composite system has no operational authority. Operational authority is '+str(scope)+'. The native control plane is '+native+'.')
+    intent=output.get('human_principal_intent') or {}
+    if intent.get('portal_binding_status')=='LOCAL_OPERATOR_INTENT_RECORDED':
+        parts.append('Human Principal intent: recorded through the local operator portal for scoped system reconciliation. This records intent and portal binding evidence; it does not itself grant technical or native authority.')
+        if intent.get('requested_effect_scope')=='PROTECTED_EFFECT':
+            parts.append('The exact protected effect remains subject to its Human Gate, effect owner, rollback, and independent readback.')
+    sr=output.get('semantic_reconciliation') or {}
+    if sr: parts.append('Scope fact: '+str(sr.get('development_scope'))+' permits eligible owner-local reversible work; safety hold applies only to the exact effect contract. Continue unrelated work='+str(sr.get('continue_unrelated_owner_local_work'))+'.')
+    if ('nemotron' in low or 'inference' in low) and ('used' in low or 'actively' in low):
+        parts.append('Runtime fact: Nemotron was '+('used for this turn' if output.get('model_called') else 'not called for this turn')+'. The local inference route is separate from native effect execution.')
+    da=(output.get('canonical_envelope') or {}).get('decision_action') or output.get('decision_action') or {}
+    if da: parts.append('Decision: '+str(da.get('decision_status','UNSPECIFIED'))+'. Action: '+str(da.get('action_status','UNSPECIFIED'))+'; executed='+str(da.get('action_executed',False))+'.')
+    c=output.get('canonical_envelope') or {}
+    computed=c.get('software_compute_result')
+    if isinstance(computed,dict) and computed.get('schema')=='BG_SPARTAN_SOFTWARE_COMPUTE_RESULT_V1':
+        import hashlib,json
+        payload={k:v for k,v in computed.items() if k!='result_sha256'}
+        pin=hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest().upper()
+        if pin==computed.get('result_sha256') and pin in c.get('evidence_refs',[]) and computed.get('source_generation')==c.get('source_generation'):
+            status=computed.get('status')
+            if status=='PASS_EXACT_MATRIX_CROSS_TRANSFER':
+                parts.append('Exact matrix product: '+json.dumps(computed['result'])+'. Native numerical computation and independent integer arithmetic agree.')
+            elif status=='EXACT_RESULT_NATIVE_BACKEND_UNRECONCILED':
+                parts.append('Independent integer result: '+json.dumps(computed['result'])+'. Native numerical backend remains unreconciled.')
+            elif status=='PASS_DECLARED_FINITE_WORLD_COMPUTATION':
+                packet=computed['result']
+                parts.append('Declared finite-world SCM conclusion: '+packet['derived_epistemic_status']+'. Supporting source IDs: '+json.dumps(packet['support_ids'])+'. This is limited to the declared formal model, not independent real-world proof.')
+            else:parts.append('Typed computation unresolved: '+str(computed.get('reason',status))+'.')
+            if c.get('model_called') is False:parts.append('Computed by existing software; no neural inference used.')
+        else:parts.append('Software computation result binding unresolved; result not rendered.')
+    gadfly=c.get('gadfly') or output.get('gadfly') or {}
+    software=gadfly.get('software_semantic_results')
+    if isinstance(software,dict) and software.get('schema')=='BG_SPARTAN_SOFTWARE_SEMANTIC_RESULTS_V1':
+        import hashlib,json
+        payload={k:v for k,v in software.items() if k!='result_sha256'}
+        pin=hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest().upper()
+        c=output.get('canonical_envelope') or {}
+        if pin==software.get('result_sha256') and pin in c.get('evidence_refs',[]) and software.get('source_generation')==c.get('source_generation'):
+            counts=software.get('relationship_counts',{}).get('RETRIEVED_RELATIONSHIP_SOURCE_ROWS',{})
+            if counts.get('RELATIONSHIP_ROW_COUNT',0)>0:
+                parts.append('Deterministic software observations: '+str(counts['RELATIONSHIP_ROW_COUNT'])+' retrieved relationship rows; '+str(counts['ROWS_MARKED_PROVEN'])+' marked proven; '+str(counts['ROWS_MARKED_UNKNOWN'])+' marked unknown; '+str(counts['DECLARED_NOT_OBSERVED_TRANSFER_ROW_COUNT'])+' declared but unobserved transfer rows, of which '+str(counts['DECLARED_NOT_OBSERVED_TRANSFER_ROWS_MARKED_PROVEN'])+' are marked proven. These are source representation counts, not proof of actual world execution.')
+            if software.get('definitions') and (low.strip().startswith('define ') or low.strip().startswith('definition of ')):
+                for row in software['definitions']:
+                    parts.append('Retained definition declaration: '+str(row['preferred_term'])+': '+str(row['definition'])+' (definition state '+str(row['definition_state'])+'; epistemic state '+str(row['epistemic_state'])+').')
+            if gadfly.get('semantic_count_binding',{}).get('status')=='NO_EXPLICIT_MODEL_COUNT_CLAIMS':
+                parts.append('The model did not supply a structured count claim. Its prose is unassessed and cannot replace the deterministic observations.')
+            elif gadfly.get('premise_truth') in ('CONTRADICTED_IN_DECLARED_SCOPE','CONFLICTING_TYPED_OBSERVATIONS','UNRESOLVED_TYPED_PREMISES'):
+                parts.append('Gadfly assessment: '+str(gadfly['premise_truth'])+'. Model prose is not a verified conclusion.')
+        else:parts.append('Software result binding unresolved; no verified semantic result is rendered.')
+    if m.get('proposition'):parts.append('Nemotron proposes (unverified candidate): '+str(m['proposition']))
+    if m.get('suggested_next_step'):parts.append('Suggested next step: '+str(m['suggested_next_step']))
+    if scm=='HOLD_SOURCE_BOUND_PROOF_REQUIRED':parts.append('Hold: this is a candidate thought, not a verified fact, because source-bound evidence is required before promotion.')
+    elif scm=='HOLD_EFFECT_OWNER_AND_ROLLBACK_REQUIRED':parts.append('Hold: an effect owner, rollback, and independent readback are required before any action.')
+    elif scm=='CANDIDATE_FOR_SCM_PROOF':parts.append('Status: candidate for SCM proof; it has not become authority or truth.')
+    if closure.get('anima_cyclops_ppd')=='HOLD_LIVE_CONSUMER_NOT_BOUND':parts.append('System status: the Anima/Cyclops/PPD live consumer is not yet bound.')
+    if closure.get('native_librarian')=='HOLD_NOT_ESTABLISHED':parts.append('System status: native Librarian acceptance is not yet established.')
+    return ' '.join(parts) if parts else 'The hybrid system has no human-readable conclusion yet; the proposition remains unresolved.'

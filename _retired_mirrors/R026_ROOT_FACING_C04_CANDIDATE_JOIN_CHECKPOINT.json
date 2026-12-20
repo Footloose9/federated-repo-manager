@@ -1,0 +1,63 @@
+{
+  "schema": "BLUEPRINT_GENESIS_R026_ROOT_FACING_C04_CANDIDATE_JOIN_CHECKPOINT_V1",
+  "classification": "OWNER_LOCAL_VERIFIED_NONAUTHORITATIVE",
+  "candidate_branch": "codex/r024-c04-effect-owner-resolver-candidate",
+  "base_selected_root_commit": "9cb3f145a666d185760c8770c5019eb6f8197ef1",
+  "candidate_commit": "259e418c61b0c20e792fec751aa375a12bbb4787",
+  "change": {
+    "source": "src/root_facing_c04_candidate_consumer.py",
+    "source_sha256": "258175AA22E87B3DF451AE3D17A93B0F2DEBFA0CA0732D8BC7E4D9F4EB4BAF0D",
+    "incumbent_base": "src/root_facing_consumer_adapter.py",
+    "incumbent_base_sha256": "58E369BC7DF31B869994F9704B27354C7AE5D546029120132F21A705B94DA656",
+    "test": "tests/test_r025_root_facing_c04_candidate_join.py",
+    "test_sha256": "290C84B69CD6B161442E02A8A5A614CDC56575EFD86F4A93D2ECB43B8DBCC6F4",
+    "description": "Added a thin executable JSONL wrapper over the unchanged Root-facing consumer. The wrapper exposes candidate submission and candidate-authorized execution while delegating incumbent methods, custody, causal projection, and cold readback to the existing consumer. It verifies the signed candidate snapshot and effect-owner attestation, reuses the existing C04 receiver and Root runtime database replay ledger, and cannot assert native registration or Root authority."
+  },
+  "reused_pins": {
+    "candidate_resolver": "C1886F2DCA074DED45F8CBE03B05982FD756E84382AD9E22AA6B08266D7E43D4",
+    "candidate_receiver_join": "B647F2C480F3C6B0ECFE2B3D957C99487518712920C07BB2BDC3165A0AF59EEE",
+    "existing_c04_receiver": "FF45274DAB71876C6E2C39026AFF4BF635997315436F1B766C0626CFA34CEEE1",
+    "fixture_closure": "6A02CBFDDEEC2C1F65A55209E128909FACC78CE8D06F4D0A693569DA495E9064"
+  },
+  "positive_effect": {
+    "route": "src/root_facing_c04_candidate_consumer.py JSONL subprocess over RootFacingConsumer",
+    "sequence": [
+      "initialize",
+      "root_local_c04_candidate_submit",
+      "root_local_c04_candidate_execute",
+      "fresh RootFacingConsumer.initialize",
+      "fresh RootFacingConsumer.root_local_c04_readback"
+    ],
+    "result": "OWNER_LOCAL_C04_CANDIDATE_EFFECT_ACCEPTED",
+    "receiver_ack": "RECEIVER_ACK_COMMITTED_OWNER_LOCAL",
+    "effect_path_relative": "c04-effect-workspace/root-cycle/c04-r012/D6EE611B35F84564930BEE2F.json",
+    "cold_readback": "COLD_OWNER_LOCAL_RECEIVER_ACK_PASS",
+    "native_registration": false,
+    "native_acceptance": false,
+    "native_librarian_ack": "NOT_ESTABLISHED",
+    "authority_effect": "NONE"
+  },
+  "verification": {
+    "r024_candidate_tests": "10/10 PASS",
+    "r025_consumer_join_tests": "2/2 PASS",
+    "r090_compatibility_tests": "4/4 PASS",
+    "r094_compatibility_tests": "11/11 PASS",
+    "focused_total": "27/27 PASS",
+    "full_selected_suite": "613/613 PASS",
+    "full_selected_suite_duration_seconds": 196.007,
+    "git_diff_check": "PASS",
+    "independent_effect_and_cold_readback": "PASS",
+    "provider_credentials_loaded": false,
+    "prior_shared-adapter_pin_failure": "A transient intermediate implementation modified the incumbent adapter and correctly triggered source-closure refusals; it was reverted. The final wrapper preserves the incumbent pin and the full suite passes."
+  },
+  "protected_state": {
+    "selected_root_source_modified": false,
+    "live_root_transport_modified": false,
+    "root_store_modified": false,
+    "pb_store_modified": false,
+    "m059_enabled": false,
+    "production_effect": false
+  },
+  "remaining_predicate": "C04_NATIVE_EFFECT_OWNER_RESOLVER_NOT_ESTABLISHED: candidate signatures and owner-local receipt do not establish registrar-controlled enrollment, authenticated lifecycle ownership, native scoped grant issuance, native effect-side acceptance, or native Librarian acknowledgment.",
+  "rollback": "Revert c5cdece or remove the isolated candidate worktree; selected Root source and protected services remain unchanged."
+}

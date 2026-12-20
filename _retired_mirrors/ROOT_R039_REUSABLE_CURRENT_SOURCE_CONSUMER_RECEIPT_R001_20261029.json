@@ -1,0 +1,144 @@
+{
+  "authority_effect": "NONE",
+  "consumer": {
+    "attachment_inspection": "PASS",
+    "attachment_projection": "PASS",
+    "caller_binding": {
+      "authority_effect": "NONE",
+      "reason": "CALLER_AUTHENTICATION_UNPROVEN",
+      "status": "UNVERIFIED"
+    },
+    "connected_components": [
+      "runtime_epoch_attachment_projection.project_runtime_epoch_to_attachment",
+      "current_state_runtime_attachment.inspect_runtime_attachment",
+      "current_source_state_bundle.build_current_source_state_bundle",
+      "local_runtime_currentness.evaluate_local_runtime_currentness"
+    ],
+    "privacy_scope": [
+      "PROJECT_PRIVATE",
+      "PRIVATE_ROOT",
+      "SHARED_EXPLICIT",
+      "PUBLIC"
+    ],
+    "source_bundle": {
+      "payload_returned": false,
+      "reason": "Existing PB code binds actor/grant scope but does not independently authenticate the invoking caller/device/session.",
+      "status": "DEFERRED_CALLER_AUTHENTICATION_UNPROVEN"
+    }
+  },
+  "control_plane_effect": "READ_ONLY",
+  "currentness": {
+    "cross_source_atomic": false,
+    "current_at_bounded_read": true,
+    "execution_authorized": "NONE",
+    "native_operationally_current": "NOT_ESTABLISHED",
+    "owner_authenticated": "NOT_ESTABLISHED",
+    "root_currentness": "NOT_ESTABLISHED",
+    "sqlite_atomic": true,
+    "structurally_valid": true
+  },
+  "pr122": {
+    "historical_link": "PRESERVED_NOT_USED_AS_CURRENT_ADMISSION",
+    "qualified_current_materialization_receipt": false,
+    "status": "NOT_REQUIRED_FOR_THIS_READ_ONLY_CONSUMER"
+  },
+  "protected_payloads_in_receipt": false,
+  "r008": {
+    "artifact_provenance": [
+      {
+        "age_seconds_at_read": 1669103.3049268723,
+        "artifact": "brain_store",
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\generations\\generation-0cc2f643ac4ade7ebae1\\project-brain.sqlite",
+        "sha256": "A85375FCB35B0ED6CDD1A3F854065E157902854D288DF99279AB7A8C55DD4BE3"
+      },
+      {
+        "age_seconds_at_read": 3272732.915027857,
+        "artifact": "claim_state",
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\generations\\generation-0cc2f643ac4ade7ebae1\\task-claims-v1.json",
+        "sha256": "A4C068FA876E1E098521F28D140677D1A51A88299575039E51194309AAFAAEA5"
+      },
+      {
+        "age_seconds_at_read": 2226893.6955177784,
+        "artifact": "scheduler_binding",
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\generations\\generation-0cc2f643ac4ade7ebae1\\schedule-results-current-r001.json",
+        "sha256": "E08E4E15E79B51B96F35B5A639F07634ED619EF1F4C33D3F015C8081D706A3F6"
+      }
+    ],
+    "consumer": "root_job_pending_list_r008.py",
+    "empty_queue_claim": false,
+    "producer_contract": "ProjectBrainStore LOCAL_EVIDENCE_JOB objects persisted by src/core/local_evidence_store.py and selected by list_runnable_local_evidence_jobs",
+    "r008_execution": "DEFERRED_NOT_RERUN",
+    "reason": "The existing R008 source contract is manifest-pinned and freshness-gated; no current owner-authoritative job producer was qualified in this cycle.",
+    "selected_store_local_evidence_job_count": "NOT_QUERIED_IN_UNQUALIFIED_CONSUMER",
+    "source_currentness": "UNPROVEN_STALE_INPUTS",
+    "stale_against_seconds": 3600
+  },
+  "rollback": "Remove this additive adapter and receipt only; no PB Store, selector, claim, scheduler or canonical checkout mutation occurred.",
+  "runtime": {
+    "activation_decision_ref": "PB_RUNTIME_EPOCH_SUCCESSOR_APPLY_DECISION:R001:c516741993194aacfd3276126cf89db21cadd819e341e545e5bc9329ab4a6f84",
+    "activation_evidence": "MANIFEST_DECLARATION_ONLY",
+    "artifact_provenance": {
+      "brain_store": {
+        "age_seconds_at_read": 1669103.3049268723,
+        "mtime_ns": 1791653204690002700,
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\generations\\generation-0cc2f643ac4ade7ebae1\\project-brain.sqlite",
+        "sha256": "A85375FCB35B0ED6CDD1A3F854065E157902854D288DF99279AB7A8C55DD4BE3",
+        "size_bytes": 3223552
+      },
+      "claim_state": {
+        "age_seconds_at_read": 3272732.915027857,
+        "mtime_ns": 1790049575081263500,
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\generations\\generation-0cc2f643ac4ade7ebae1\\task-claims-v1.json",
+        "sha256": "A4C068FA876E1E098521F28D140677D1A51A88299575039E51194309AAFAAEA5",
+        "size_bytes": 100
+      },
+      "scheduler_binding": {
+        "age_seconds_at_read": 2226893.6955177784,
+        "mtime_ns": 1791095414300773600,
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\generations\\generation-0cc2f643ac4ade7ebae1\\schedule-results-current-r001.json",
+        "sha256": "E08E4E15E79B51B96F35B5A639F07634ED619EF1F4C33D3F015C8081D706A3F6",
+        "size_bytes": 39232
+      }
+    },
+    "generation": {
+      "evidence_bound": true,
+      "generation_directory": "generation-0cc2f643ac4ade7ebae1",
+      "generation_ref": "PB_RUNTIME_GENERATION:0cc2f643ac4ade7ebae132ea56fc368115aab86d7a07957da71bad671e559a2f",
+      "status": "PASS"
+    },
+    "namespace": {
+      "domain_count": 8,
+      "status": "SCOPE_BOUND_NOT_NATIVE_NAMESPACE_ATTESTATION",
+      "subject_id": "SUBJECT:PROJECT_BRAIN_CONSCIOUSNESS:001"
+    },
+    "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "runtime_lineage_class": "FRESH_GENESIS",
+    "runtime_manifest_validation": "PASS",
+    "scheduler_binding": {
+      "binding_class": "CURRENT_OBSERVATION",
+      "relationship": "NONEMPTY_MANIFEST_BOUND_SOURCE_VERSION",
+      "source_version_ref": "PB_CURRENT_SCHEDULER_OBSERVATION:4704bb364ad740f687253534461a1869675f9612c04bb9f3588f8e03deeda133"
+    },
+    "scope": {
+      "actor_id": "ACTOR:PROJECT_BRAIN_CONTROL_PLANE:001",
+      "domains": [
+        "PROJECT_BRAIN_ARCHITECTURE",
+        "PROJECT_BRAIN_CONTROL_PLANE",
+        "PROJECT_BRAIN_EVIDENCE",
+        "PROJECT_BRAIN_ORCHESTRATION",
+        "PROJECT_BRAIN_PRODUCT_BLUEPRINT",
+        "PROJECT_BRAIN_RUNTIME",
+        "PROJECT_BRAIN_SELF_MODEL",
+        "PROJECT_BRAIN_WORKER_COORDINATION"
+      ],
+      "subject_id": "SUBJECT:PROJECT_BRAIN_CONSCIOUSNESS:001"
+    }
+  },
+  "schema": "BG_R039_REUSABLE_CURRENT_SOURCE_CONSUMER_R001",
+  "selector": {
+    "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\PB_RUNTIME_EPOCH_CURRENT.json",
+    "selector_ref": "PB_RUNTIME_SELECTOR_V1:b4e9c729874c2dfde002672ab764c68094b595806e18bc9292584907235b5a14",
+    "sha256": "0E659597483280C4437F9ECDFC32DD90BD004AF27BDDE7C137B5495D62DD5F79"
+  },
+  "status": "PASS_WITH_CALLER_AUTHENTICATION_GATE"
+}

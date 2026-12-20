@@ -1,0 +1,9 @@
+{
+  "summary": {
+    "verified_retired_occurrences": 3,
+    "retired_source_payload_bytes": 8077272,
+    "archived_payload_bytes": 2692424,
+    "net_payload_reduction_across_c_and_f": 5384848,
+    "errors": 0
+  }
+}

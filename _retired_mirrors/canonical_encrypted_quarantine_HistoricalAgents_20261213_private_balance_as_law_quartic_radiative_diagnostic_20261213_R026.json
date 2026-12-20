@@ -1,0 +1,32 @@
+{
+  "scope": "Private perturbative diagnostic for candidate canonical scalar theory in flat four-dimensional spacetime; not a calculation for the literal negative time kinetic sign, full quantum gravity or an adopted physical model.",
+  "sources": [
+    {
+      "label": "R025 axial action",
+      "sha256": "961b0b54aeeeffbf21c64b40bb437c8af935334b9cc0ef220a5962b2f97ba0a0",
+      "bytes": 3838
+    },
+    {
+      "label": "R007 source reconciliation",
+      "sha256": "f1e173c4de9ceceb3364e7421cba95023268d982f285eaeb244da9b9c84781bc",
+      "bytes": 5325
+    }
+  ],
+  "method": "Quartic part of standard one-loop scalar effective potential divergence proportional to trace[(Hessian V)^2]. Common regulator-dependent overall factor omitted; relative polynomial coefficients verified. No other interactions included.",
+  "identities": {
+    "beta_same_sector": "8 (G G^T)_ik",
+    "phi_same_sector": "8 (G^T G)_ik",
+    "cross": "12(lambda_beta_i+lambda_phi_j)G_ij+32 G_ij^2",
+    "coefficient_checks": 15
+  },
+  "neutral_candidate": {
+    "G": "gamma*(ones/3-I)",
+    "generated_same_sector_coefficient": "-8 gamma^2/3 per distinct pair in trace Hessian squared",
+    "cross_row_sum": "64 gamma^2/3 for equal self quartic within each sector",
+    "qualification": "Generic loop counterterm violates cross-only restriction and zero row sum for nonzero gamma in this truncated canonical theory. Not a proof that all UV completions fail; symmetries, extra interactions, renormalization conditions or different action may change conclusion."
+  },
+  "diagonal_candidate": {
+    "result": "No cross-axis terms generated in this diagnostic; three decoupled pairs remain factorized when no further interactions join them. Diagonal nonzero cross coupling is not row neutral."
+  },
+  "next": "Derive an actual symmetry or constraint that protects intended balance, or treat balance as a state condition rather than a coefficient identity. Original source and candidate actions remain distinct."
+}

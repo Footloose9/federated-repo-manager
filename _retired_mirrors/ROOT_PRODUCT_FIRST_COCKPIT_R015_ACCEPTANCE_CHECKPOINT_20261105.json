@@ -1,0 +1,72 @@
+{
+  "schema": "BLUEPRINT_GENESIS_R015_PRODUCT_FIRST_COCKPIT_ACCEPTANCE_CHECKPOINT_V1",
+  "revision": "R015-COCKPIT",
+  "source_lineage": {
+    "r044_adapter": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_COCKPIT_LIVE_ACTIVATION_R001\\root_owner_cockpit_activate_r044.py",
+      "sha256": "116EB8B903AD29281A473BADC5DF1D89E017C686578CF7CDA47340CA942C458F"
+    },
+    "r015_successor": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_COCKPIT_LIVE_ACTIVATION_R001\\root_owner_cockpit_activate_r015.py",
+      "sha256": "F18D82477A9A25377242C5860B2F8238D7ED7E09BD52B78323B96533945E5D3D"
+    },
+    "launcher": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_COCKPIT_LIVE_ACTIVATION_R001\\RUN_OWNER_COCKPIT_R015.cmd",
+      "sha256": "54457DA457F59288CAFA3B7120040D5FEAC8844AF947248638A81922E2E94BAD"
+    },
+    "live_root_mcp": {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\RootBrainTunnel\\releases\\root-mcp-v035-r043-discovery-compat\\server\\root_mcp_stdio.py",
+      "sha256": "C27635E36C97473E315F42F971F46C8B1C192C470FBCC4610D563CAD082B7387",
+      "version": "0.3.5-r043-discovery-compat",
+      "advertised_tool_count": 34
+    }
+  },
+  "source_pin_reconciliation": {
+    "historical_pin": "v0.3.0 / 8-tool cockpit",
+    "selected_pin": "v0.3.5-r043-discovery-compat / 34-tool Root MCP",
+    "integrity_checks_preserved": true,
+    "predecessor_preserved": true
+  },
+  "functional_acceptance": {
+    "classification": "OWNER_LOCAL_VERIFIED",
+    "workspace_create": "PASS",
+    "bounded_action": "PASS",
+    "artifact_filename": "cockpit_canary.json",
+    "artifact_sha256": "374B4BD946F37D94239D4C2A12CC476EE537F1D8C630F8B283E1E052FD27FE54",
+    "artifact_bytes": 450,
+    "action_receipt_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_COCKPIT_LIVE_ACTIVATION_R001\\ROOT_OWNER_COCKPIT_R015_ACTION_M054PortalMCP4d1e7bccbcbf4d70.json",
+    "action_receipt_sha256": "80FA7FF2C2FE2603AFF14100A4E04CC499DCA85DEBA25F8F55C9C4AAEE9BD664",
+    "positive_tests": ["revision_checked_write", "hash_verify", "cold_readback", "receipt_persistence"],
+    "negative_tests": {"wrong_hash": "REFUSED", "duplicate_create": "REFUSED"},
+    "cold_restart_reopen": "PASS",
+    "cockpit_html_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_COCKPIT_LIVE_ACTIVATION_R001\\ROOT_OWNER_COCKPIT_R015_ACTIVE.html",
+    "cockpit_html_sha256": "3C24E0B50A0A0C833AFAD9D149593A7EB651205E4436840035B3C56EB90AD3E6",
+    "observation_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_COCKPIT_LIVE_ACTIVATION_R001\\ROOT_OWNER_COCKPIT_R015_OBSERVATION_CURRENT.json",
+    "observation_sha256": "A80BF5CF2DF6E06EB4D9A192C87551CEF890318D846369A9D1168E431F2E5C87",
+    "offline_local_capability": "ONE_SHOT_LOCAL_MCP_NO_CLOUD_PROVIDER",
+    "new_service": false,
+    "protected_effects": false
+  },
+  "prior_r015_binding": {
+    "candidate_id": "M054PortalMCP3bdda05678964af0",
+    "artifact_sha256": "64B492EBCB1F0CFE0685DCFC6897C8692F6E3ADC37EFE3583AF4380CCAD9BEEA",
+    "receipt_sha256": "B7564F20DC5A4B3B85879D16E45AA02F642A1D4D67EBFBE131173B29536EB9F3"
+  },
+  "native_state": {
+    "root_m001_epoch": 1,
+    "root_m001_generation": 0,
+    "root_authority": "NONE",
+    "root_cryptographic_currentness": "NOT_ESTABLISHED",
+    "pb_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "pb_current": true,
+    "pb_store_hash_match": true,
+    "root_native_acceptance": false
+  },
+  "browser_boundary": {
+    "direct_file_url_cua_render": "BLOCKED_BY_BROWSER_SECURITY_POLICY",
+    "supported_local_launcher": "OWNER_BROWSER_OPEN_INVOKED",
+    "no_policy_bypass": true
+  },
+  "rollback": "Restore the preserved R044/R001 launcher and discard only additive R015 derived outputs; live Root MCP, PB runtime, Stores and protected M001 state are unchanged.",
+  "next_transition": "Add the next bounded owner-local capability through the same one-shot broker, then connect its receipt to the existing cockpit projection without promoting it to Root-native acceptance."
+}

@@ -1,0 +1,47 @@
+{
+  "contract_seam": "The source bundle snapshot carries LOCAL_FIRST in privacy_classes, while the selected Hive source guard treats privacy_classes as data/privacy categories and allows only PRIVATE_ROOT, PROJECT_PRIVATE, SHARED_EXPLICIT and PUBLIC. LOCAL_FIRST is used elsewhere as privacy_locality/execution locality. The owner-local Root ingress therefore fails before caller authentication or work discovery. This is a concrete source-bound privacy classification/locality integration mismatch to reconcile through the incumbent source owner; no guard was bypassed.",
+  "effects": {
+    "authority_effect": "NONE",
+    "caller_authenticated": false,
+    "native_root_accepted": false,
+    "protected_effects": 0,
+    "provider_execution": false,
+    "store_unchanged": true,
+    "worker_identity_authenticated": false
+  },
+  "guard_source": {
+    "LOCAL_FIRST_allowed_as_privacy_class": false,
+    "allowed_privacy_classes": [
+      "PRIVATE_ROOT",
+      "PROJECT_PRIVATE",
+      "SHARED_EXPLICIT",
+      "PUBLIC"
+    ],
+    "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-control-plane\\src\\core\\hive_catalog_source_guard.py",
+    "sha256": "0db22671fa98b0fcc2a1def08fc04f306311d32a020c2a356b1e9911b8f35f07"
+  },
+  "immutable_ingress_deployment": "bc584c11817194f9",
+  "native_reason": "HIVE_BOUND_CURRENT_SOURCE_UNQUALIFIED",
+  "native_status": "FAIL_CLOSED",
+  "next_native_requirement": "Reconcile the source-bundle privacy scope contract and Hive source guard without collapsing privacy classification into execution locality; then cold-read the immutable owner-local ingress again. This is a scoped Root ingress repair, not a global authority grant.",
+  "observed_at_utc": "2026-12-09T22:07:30.091343+00:00",
+  "observed_receipt": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_OWNER_LOCAL_NATIVE_CHECKINS\\c3528e99b7824cca89a2c56a8158ec4e\\owner-local-check-in-receipt.json",
+  "owner_local_entrypoint": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_OWNER_LOCAL_NATIVE_CHECK_IN_R002.ps1",
+  "schema": "PB_ROOT_NATIVE_INGRESS_GUARD_RECONCILIATION_R001",
+  "source_guard_reason": "HIVE_SOURCE_BUNDLE_PRIVACY_SCOPE_UNQUALIFIED",
+  "source_observation": {
+    "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+    "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\hive\\source-observations\\PB_CURRENT_SOURCE_STATE_F36AC4B689F224FD6EDFC4C73C615CCE6EA5CF94957D6AD430F70362E2CA0021.json",
+    "read_only": true,
+    "schema": "PB_CURRENT_SOURCE_STATE_BUNDLE_V1",
+    "sha256": "320e70c59c205a1beb37ba181c855e4c473d4f1886d6b60d787414baf3eeccc4",
+    "snapshot_privacy_classes": [
+      "LOCAL_FIRST",
+      "PRIVATE_ROOT",
+      "PROJECT_PRIVATE",
+      "PUBLIC",
+      "SHARED_EXPLICIT"
+    ],
+    "status": "PASS"
+  }
+}

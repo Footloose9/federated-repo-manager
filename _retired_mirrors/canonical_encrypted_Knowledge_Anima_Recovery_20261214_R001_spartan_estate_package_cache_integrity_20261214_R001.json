@@ -1,0 +1,36 @@
+{
+  "summary": {
+    "counts": {
+      "package_occurrences": 776,
+      "no_exact_pnpm_index_key": 566,
+      "CACHE_ABSENT": 664,
+      "exact_pnpm_index_key": 210,
+      "CACHE_SRI_AND_MEMBER_SCAN_COMPLETE": 112
+    },
+    "distinct_sri": 766,
+    "distinct_archive_statuses": {
+      "CACHE_ABSENT": 654,
+      "CACHE_SRI_AND_MEMBER_SCAN_COMPLETE": 112
+    },
+    "distinct_historical_groups": 89564,
+    "historical_groups_with_index_key": 6012,
+    "historical_groups_with_verified_archive": 2307,
+    "historical_groups_matching_archive_member": 2307,
+    "regular_member_occurrences": 3024,
+    "index_entries": 1611,
+    "scope": "Local actual cache-byte verification and historical SHA256+size member identity joins; no installed path validation, live consumer binding, unique modifications determination or retirement eligibility."
+  },
+  "journal": {
+    "sha256": "98ed711e0e121485a207c1318ac2b996ad644a8c67abddec9f1ad456610cb191",
+    "bytes": 1238329
+  },
+  "observation": {
+    "sha256": "36376778cd27f9616d04d06b539e84129e0d8c7f3b2da01c59c9a96f11b164ec",
+    "bytes": 1256
+  },
+  "checkpoint": {
+    "sha256": "15192e32bb08e14eaa61b4907b978fea0bc95ad5772ac4af3448ca07f5e2d7c9",
+    "bytes": 557692
+  },
+  "cold_readback": true
+}

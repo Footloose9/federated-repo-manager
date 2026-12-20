@@ -1,0 +1,48 @@
+{
+    "schema":  "ROOT_FABRICA_HOST_QWEN3_4B_LOCAL_INFERENCE_BENCHMARK_V1",
+    "observed_at_utc":  "2026-11-04T20:11:46.3361847Z",
+    "status":  "OWNER_LOCAL_VERIFIED_BOUNDED",
+    "source_baseline_sha256":  "095E289D441D048C740A80C7040EF7BB1A64F33E63DC33360E16743448CBFDDB",
+    "model":  "qwen3:4b",
+    "api":  "http://127.0.0.1:11434/api/generate",
+    "run_count":  2,
+    "options":  {
+                    "num_thread":  4,
+                    "num_ctx":  2048,
+                    "keep_alive":  "0s",
+                    "temperature":  0
+                },
+    "runs":  [
+                 {
+                     "type":  "cold_start_thinking_default",
+                     "status":  "PASS_API_GENERATION",
+                     "eval_tokens":  32,
+                     "eval_seconds":  4.23,
+                     "eval_tps":  7.56,
+                     "load_seconds":  10.85,
+                     "wall_seconds":  15.78,
+                     "done_reason":  "length",
+                     "answer_characters":  0,
+                     "semantic_quality":  "NOT_ESTABLISHED_NO_VISIBLE_ANSWER"
+                 },
+                 {
+                     "type":  "cold_start_think_disabled",
+                     "status":  "PASS_API_GENERATION",
+                     "eval_tokens":  64,
+                     "eval_tps":  6.74,
+                     "load_seconds":  5.16,
+                     "wall_seconds":  15.44,
+                     "done_reason":  "length",
+                     "answer_characters":  276,
+                     "semantic_quality":  "NOT_QUALIFIED_PROMPT_FORMATTING_AND_TOKEN_CAP"
+                 }
+             ],
+    "ollama_model_resident_after":  0,
+    "memory_available_gib_after":  18.55,
+    "interpretation":  "RAM bottleneck removed; measure CPU throughput, task quality and concurrent work before scaling model or workers",
+    "root_pb_authority_effect":  "NONE",
+    "root_pb_store_modified":  false,
+    "artifacts_modified":  [
+                               "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_FABRICA_HOST_QWEN3_4B_BENCHMARK_20261104.json"
+                           ]
+}

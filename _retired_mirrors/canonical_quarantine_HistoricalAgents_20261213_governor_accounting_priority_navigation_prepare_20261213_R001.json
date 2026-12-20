@@ -1,0 +1,33 @@
+{
+  "scope": "Downstream knowledge only; completed API outputs and exact governor observations. No concurrent source changes, governing-policy changes or native acceptance claim.",
+  "preimage": {
+    "sha256": "d8dc68acd03c1f0a0050d7bd54062a38f325465278242600d5f698ad6fda4423",
+    "bytes": 28195
+  },
+  "candidate": {
+    "sha256": "ccbdb40da45e2eb47a66944cabc680bde638be572403e94160193f06377e14b6",
+    "bytes": 30478
+  },
+  "evidence": {
+    "sha256": "a93892ca967521b7df0ca06e62c75b09f0d06d880658435aba30162eceb82cc5",
+    "bytes": 11806
+  },
+  "api_keys": [
+    [
+      "Astra Treasury accounting",
+      "178fda0655be6139e9ef5645ff8c3f913414d7cef23fcddd75084a9a130b68f6",
+      14127
+    ],
+    [
+      "Sol evidence priority",
+      "dfb3b2d5a0b2eae4d9ab2b9250e7b7a1bff50a68e976bd0584988394dac952fe",
+      14082
+    ],
+    [
+      "Astra semantic retrieval evaluation",
+      "925cc7abe27164f4ce5c85cfd8407ee1373cdca5c8f1bb1f1c21c90e5f909ca2",
+      14762
+    ]
+  ],
+  "head": "00e54057ba010075eaf77f1ee18a754c8d5b06bf"
+}

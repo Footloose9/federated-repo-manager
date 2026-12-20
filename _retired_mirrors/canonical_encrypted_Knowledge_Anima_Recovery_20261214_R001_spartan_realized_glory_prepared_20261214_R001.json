@@ -1,0 +1,36 @@
+{
+  "preimages": {
+    "Faculties/treasury.py": {
+      "sha256": "3a3e2d2d63dde2c265e7972c11cb47cd4de81c77df0fc2fcedd77b6d4c989d63",
+      "size": 10497
+    },
+    "system.py": {
+      "sha256": "34ec8842d80a93a29aaee28806acdb9a8e4fc041c7a848ff7ed7589f82c837cf",
+      "size": 89325
+    }
+  },
+  "successors": {
+    "Faculties/treasury.py": {
+      "sha256": "26ff6b793a430116a2181b3f582b81230ecf6efd25b92e59ecb4cdf7c7589156",
+      "size": 12947
+    },
+    "system.py": {
+      "sha256": "77953583e60fb083345b5690230fce382700f107f77dd5c7fe746b855df29d50",
+      "size": 97829
+    }
+  },
+  "governing": {
+    "sha256": "594f39e6f96fd7e293e410f2e632d88849a1f5a58c0e5e45ed581af192312c40",
+    "size": 16958
+  },
+  "recovery": {
+    "sha256": "104ff6db546f65d1514a791c3ae791fb491b084d7bfc6867a1b3a005491c7e5e",
+    "size": 2489
+  },
+  "prior": {
+    "sha256": "59435b402f790eed710b71f73d8b2e8baf5e8a7808969d494ff9132939ff1e25",
+    "size": 207654
+  },
+  "scope": "Original pure arithmetic; exact historical credit conservation; no new awards or ledger mutation",
+  "rollback": "Restore exact predecessor only if current source matches successor"
+}

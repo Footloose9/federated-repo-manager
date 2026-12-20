@@ -1,0 +1,142 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_GLOBAL_FABRICA_ULTIMA_LIVING_BLUEPRINT_R003_CONSUMER_CONVERGENCE_R001",
+  "created_utc": "2026-10-31T00:00:00Z",
+  "status": "PASS_OWNER_LOCAL_CONSUMER_CONVERGENCE",
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_FABRICA_ULTIMA_LIVING_BLUEPRINT_R002_CONSUMER_INTEGRATION_R001_20261031.json",
+    "sha256": "B6A7A27DD6E77BBB179C6DF071A30DDC3A5D855B2670C8F8A55CCEF4DEA67F71"
+  },
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "cryptographic_root_currentness": "NOT_ESTABLISHED",
+    "stage_a_public_signature": "VERIFIED",
+    "stage_b_detached_signature": "NOT_VERIFIED",
+    "issuer_custody": "NOT_ESTABLISHED",
+    "monotonic_witness": "NOT_ESTABLISHED",
+    "registrar_adoption": "NOT_ESTABLISHED",
+    "constituent_admission": "DISABLED",
+    "continuity": "MATCH",
+    "protected_store_mutation": false
+  },
+  "image_custody": {
+    "archive_name": "BG_ROOT_FABRICA_IMAGE_ASSETS_EXACT_R001.zip",
+    "expected_sha256": "B56E2FB858F8FEBCEF0B6AF89EC6E480A33FA51676E316B95A6D2BC65F30E570",
+    "bounded_search_candidates": 0,
+    "status": "PENDING_EXACT_ARCHIVE_BYTES",
+    "import_performed": false,
+    "image_members_verified": 0,
+    "originals_preserved": true,
+    "substitution_allowed": false
+  },
+  "consumer_integration": {
+    "semantic_digest": "A585EBE974A237E23487302AFD12ACDC3F4CF8D448416546A863548E0E1EA33E",
+    "event_id": "ROOT_FABRICA_R003:19400966bc36647a1c5e9a01d753ddc69d5fce5c6bcd7fe996710bfe7c141b4d",
+    "evidence_id": "PB_MILESTONE_EVIDENCE:8efe8a1f99ea565ec56e53d059c177a56a509db75c970a244cb4dd7ea6a7853e",
+    "hud": {
+      "status": "PASS_OWNER_LOCAL_CONSUMER_READBACK",
+      "existing_hud_baseline": "PASS",
+      "owner_definition_consumed": true,
+      "live_hud_registration": false,
+      "root_authority": "NONE",
+      "root_currentness": "NOT_ESTABLISHED"
+    },
+    "roadmap": {
+      "status": "PASS",
+      "consumer": "EXISTING_IMMUTABLE_ROADMAP_EVOLUTION_AUTOMATION",
+      "roadmap_changed": true,
+      "duplicate_replay": "PASS_NO_CHANGE",
+      "public_projection": "PUBLICATION_PROJECTION_READY_NO_EXTERNAL_PUBLICATION",
+      "ready_work_created": false,
+      "task_created": false,
+      "grant_created": false,
+      "worker_created": false,
+      "authority_effect": "NONE",
+      "mutation_performed": false
+    },
+    "learning_librarian": {
+      "status": "PASS",
+      "schema": "PB_DURABLE_LEARNING_CONTINUITY_V1",
+      "artifact_count": 2,
+      "consumer_kind": "PURE_CONTRACT_EVALUATION",
+      "native_store_adoption": false,
+      "authority_effect": "NONE"
+    },
+    "trace_gap": {
+      "status": "PASS_BOUNDED_SCOPE",
+      "scope": "OWNER_LOCAL_R003_ADAPTER_AND_EXISTING_PURE_CONSUMER_CONTRACTS",
+      "typed_edges": 3,
+      "owner_definition_covered": true,
+      "roadmap_consumer_covered": true,
+      "learning_consumer_covered": true,
+      "hud_adapter_covered": true,
+      "bounded_observed_missing": [
+        "LIVE_HUD_REGISTRATION_READBACK",
+        "PROTECTED_ROOT_OR_PB_STORE_ADOPTION",
+        "NATIVE_ROOT_ACCEPTANCE"
+      ],
+      "not_proven_global_absence": true,
+      "authority_effect": "NONE"
+    }
+  },
+  "verification": {
+    "test_source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_FABRICA_BLUEPRINT_R003_CONSUMER_CONVERGENCE_R001\\test_fabrica_ultima_r003_consumer_convergence.py",
+    "test_source_sha256": "C03DC54F80CF1423B8C5E04AF8EAD9931F34F74D791F3D45C36FF81A384FCC8F",
+    "candidate_source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_FABRICA_BLUEPRINT_R003_CONSUMER_CONVERGENCE_R001\\fabrica_ultima_r003_consumer_convergence.py",
+    "candidate_source_sha256": "4C15B1019959290BF61DEB444BF07B27C798AF303132D09DBF8C53B9357085BC",
+    "focused_tests": {"run_1": "11/11 PASS", "run_2": "11/11 PASS", "fresh_process": true},
+    "cold_recovery": {"run_1": "PASS", "run_2": "PASS", "semantic_digest_match": true, "digest": "A585EBE974A237E23487302AFD12ACDC3F4CF8D448416546A863548E0E1EA33E"},
+    "negative_coverage": [
+      "forged authority effect refused",
+      "cross-project scope substitution refused",
+      "stale owner source binding refused",
+      "malformed learning artifact refused",
+      "missing durable learning material refused",
+      "duplicate roadmap replay produces no change",
+      "private evidence fields excluded from public projection",
+      "missing exact image archive fails closed"
+    ],
+    "protected_effects": {
+      "root_store": false,
+      "pb_store": false,
+      "service_started": false,
+      "worker_created": false,
+      "external_publication": false
+    }
+  },
+  "source_manifest": [
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_FABRICA_ULTIMA_OWNER_DEFINITION_R001_20261031.md", "sha256": "BD3279C3791F75A61D24D77CFF536A1F26720F727521D210EA78BD4583A083EC"},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_ROOT_FABRICA_BLUEPRINT_R001_ISOLATED\\ontology_and_modules.json", "sha256": "109E276EE9A862226DFDC4C02A8C4725FBC163146CB17D177748BF95071B357D"},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_ROOT_FABRICA_BLUEPRINT_R001_ISOLATED\\image_asset_manifest.json", "sha256": "B02B463D565CD33641FD2E8BA9EC611C47F27F0A1D6625D18F29A0688C523FB4"},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_ROOT_FABRICA_BLUEPRINT_R001_ISOLATED\\ROOT_BLUEPRINT_EVIDENCE_CHECKPOINT_R001.json", "sha256": "2BA26DED91D668CB5B47CACE9A3716CF0B703BA638C35F47CC4A4431153D0933"},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_FABRICA_ULTIMA_LIVING_BLUEPRINT_R002_CONSUMER_INTEGRATION_R001_20261031.json", "sha256": "B6A7A27DD6E77BBB179C6DF071A30DDC3A5D855B2670C8F8A55CCEF4DEA67F71"},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_operational_self_awareness_projection_r001.py", "sha256": "DF21DB6A3EFB00D83C093A71CCE6FBAE8980A885EB0B62B4B5CDE7C07D8F73EA"},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_owned_evidence_projection_r001.py", "sha256": "22390D5EBDDE18C77C20E78A73CCD052ED37F2119921A29E866ADE03F112575B"},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_global_portfolio_r004_m056_propagation.py", "sha256": "ADE327CD2D06E56A83EBEC2CCECF33BA02AEE9C18BF74DD4FEF8B0A02B67B857"},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_global_portfolio_r004_m056_propagation.py", "sha256": "25BAF7C0BC9698AB7A59C32126FC91BDB8B91CAE3CC254253B8DFB57164C471F"},
+    {"path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\project-brain-mcp\\fa21b61730b54ce6\\src\\core\\roadmap_evolution.py", "sha256": "60BED1A5A6E2035BB1399BF79DD50DB66ECD91B8F712639DD3A8ED099A57E30F"},
+    {"path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\project-brain-mcp\\fa21b61730b54ce6\\src\\core\\roadmap_evolution_automation.py", "sha256": "F188B551246EEEC3BC7F75C9846FE36D0F2E38EF4E8F3FD746E5A9CA8E9A7088"},
+    {"path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\project-brain-mcp\\fa21b61730b54ce6\\src\\core\\project_evolution_model.py", "sha256": "217AECBD1CE93C3B12F28E778729A9C251C02398E186B2E17D4B34CF5CD89283"},
+    {"path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\project-brain-mcp\\fa21b61730b54ce6\\src\\core\\durable_learning_continuity.py", "sha256": "107C973C3AB0F8D6E766F797687D6EA2C60414E5EEA4152CF344CEC27560399A"},
+    {"path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\project-brain-mcp\\fa21b61730b54ce6\\src\\product\\public_roadmap_projection.py", "sha256": "71F411CDE4E302DEAFD4BEEAA7B1F47FBC86FD9B81C35E41A949042542C0E80E"},
+    {"path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\project-brain-mcp\\fa21b61730b54ce6\\src\\core\\trace_gap.py", "sha256": "A63AB754E3C80DAB13E08FBAF0B6A88FA303680521F74528BFD5C5682E875BAE"},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_FABRICA_BLUEPRINT_R003_CONSUMER_CONVERGENCE_R001\\fabrica_ultima_r003_consumer_convergence.py", "sha256": "4C15B1019959290BF61DEB444BF07B27C798AF303132D09DBF8C53B9357085BC"},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_FABRICA_BLUEPRINT_R003_CONSUMER_CONVERGENCE_R001\\test_fabrica_ultima_r003_consumer_convergence.py", "sha256": "C03DC54F80CF1423B8C5E04AF8EAD9931F34F74D791F3D45C36FF81A384FCC8F"}
+  ],
+  "global_portfolio_delta": {
+    "fabrica_ultima": "ADVANCED_FROM_R002_SHADOW_TO_OWNER_LOCAL_HUD_ROADMAP_LEARNING_CONSUMER_READBACK",
+    "root": "UNCHANGED_READ_ONLY_NONE_NOT_ESTABLISHED",
+    "project_brain": "PURE_EXISTING_CONSUMERS_REUSED; NO_STORE_ADOPTION",
+    "image_custody": "UNCHANGED_BLOCKED_ON_EXACT_ARCHIVE_BYTES",
+    "formal_desktop_commander_parity": "0/29",
+    "r062_staging_lane": "PRESERVED",
+    "protected_effects": "NONE"
+  },
+  "remaining_human_gates": [
+    "Provide or restore exact archive bytes with SHA-256 B56E2FB858F8FEBCEF0B6AF89EC6E480A33FA51676E316B95A6D2BC65F30E570 before image import.",
+    "If live HUD registration or protected Root/PB adoption is desired, authorize and independently qualify the exact existing consumer registration/effect-side path; this checkpoint does not request that effect.",
+    "M001 issuer custody, monotonic witness, registrar adoption and Root currentness remain independently unqualified."
+  ],
+  "next_eligible_work": "Recover_exact_image_archive_if_available; otherwise qualify the existing HUD registration consumer boundary with a bounded owner-local readback while preserving native Root acceptance gates."
+}

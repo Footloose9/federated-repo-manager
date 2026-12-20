@@ -305,8 +305,8 @@ class MorphismBuilder:
                 target_capability=tgt,
                 direction=direction,
                 transfer_function=lambda x: x,
-                fidelity=min(max(fidelity, 0.3), 0.95),  # Clamp
-                metadata={'auto_generated': True}
+                fidelity=min(max(fidelity, 0.3), 0.95),  # Clamp (prior, not evidence)
+                metadata={'auto_generated': True, 'proven': False}
             )
             self.engine.register_morphism(morph)
 
@@ -360,9 +360,30 @@ class AutonomousReconciliationEngine:
         
         self._discovery_cache: Dict[Tuple[str, str], Optional[CapabilityMorphism]] = {}
         self._threshold_cache: Dict[str, float] = {}
+
+        # Incremental assimilation of past-work knowledge (owner directive:
+        # consume the past work, keep the meat and potatoes, inherit no defects).
+        # Roots are read-only; bounded per-cycle budget keeps cycles fast.
+        self._assimilation_roots: List[str] = []
+        self._assimilation_depth: Optional[int] = None
+        self.ASSIMILATION_INTERVAL = 10      # every N cycles
+        self.ASSIMILATION_FILE_BUDGET = 500  # files scanned per assimilation pass
+
+        # Strategy 3.6: deterministic Small Concept Model (SCM) layer.
+        # Consumes the quarantined assimilation store and maintains a versioned
+        # concept dictionary (R006 ontology contract; UD-R010 dual-readable
+        # translator). Fully deterministic: same store -> same dictionary.
+        self._concept_dictionary = None          # ConceptDictionary or None
+        self._concept_enabled: bool = False
+        self.CONCEPT_INTERVAL = 10               # every N cycles
+        self.CONCEPT_RECORD_BUDGET = 2000        # assimilation records per pass
         
         # Persistence manager for continuity across restarts
         self._persistence = PersistenceManager()
+        # Once consolidation has pruned dead-end synthesis products, morphism
+        # "recovery" no longer applies - the archived morphisms were deliberately
+        # consolidated, not lost. Archive existence disables recovery permanently.
+        self._consolidation_active = self._persistence.consolidation_active
         
         self._initialize_framework()
     
@@ -373,6 +394,20 @@ class AutonomousReconciliationEngine:
             result.extend(morph_list)
         return result
     
+    def configure_assimilation(self, roots: List[str], max_depth: Optional[int] = None,
+                               interval: int = 10, file_budget: int = 500):
+        """Enable standing incremental assimilation of past-work knowledge."""
+        self._assimilation_roots = list(roots)
+        self._assimilation_depth = max_depth
+        self.ASSIMILATION_INTERVAL = interval
+        self.ASSIMILATION_FILE_BUDGET = file_budget
+
+    def configure_concept_model(self, interval: int = 10, record_budget: int = 2000):
+        """Enable the deterministic SCM concept layer over the assimilation store."""
+        self._concept_enabled = True
+        self.CONCEPT_INTERVAL = interval
+        self.CONCEPT_RECORD_BUDGET = record_budget
+
     def _initialize_framework(self):
         # Try loading persisted state first
         if self._persistence.load_engine_state(self):
@@ -407,15 +442,64 @@ class AutonomousReconciliationEngine:
             print(f"[INIT] Built {dep_count} dependency + {sem_count} semantic morphisms for new capabilities", flush=True)
             
             print("[INIT] Creating recursive discovery...", flush=True)
-            self._recursive_discovery = create_recursive_transfer_discovery(self.transfer_engine)
+            self._recursive_discovery = create_recursive_transfer_discovery(self.transfer_engine, max_depth=2)
             
             print("[INIT] Creating Excelsior system...", flush=True)
-            # Use top capabilities with best morphisms for Excelsior seed
-            high_fid_caps = self._get_high_fidelity_capabilities(list(self.transfer_engine.capability_index.values()))
-            if len(high_fid_caps) >= 2:
-                self._excelsior_seed, self._excelsior_convergence = create_excelsior_transfer_system(high_fid_caps[:10])
-                # Enhance seed with existing high-fidelity morphisms
+            # Sync seed generation from persisted convergence data BEFORE branch decision
+            if hasattr(self, '_persisted_excelsior_data') and self._persisted_excelsior_data:
+                exc_data = self._persisted_excelsior_data
+                persisted_gen = exc_data.get('generation', 0)
+                if self._excelsior_seed and self._excelsior_seed.generation == 0 and persisted_gen > 0:
+                    # Recreate seed with correct generation (frozen dataclass)
+                    self._excelsior_seed = self._excelsior_seed.__class__(
+                        essence=self._excelsior_seed.essence,
+                        transfer_morphisms=self._excelsior_seed.transfer_morphisms,
+                        sub_seeds=self._excelsior_seed.sub_seeds,
+                        generation=persisted_gen,
+                        fidelity_threshold=self._excelsior_seed.fidelity_threshold
+                    )
+                    print(f"[INIT] Synced seed generation from persisted data: {persisted_gen}")
+            
+            # Check if seed was already restored from persistence
+            if self._excelsior_seed and self._excelsior_seed.generation > 0:
+                print(f"[INIT] Using restored Excelsior seed: gen={self._excelsior_seed.generation}, morphs={len(self._excelsior_seed.transfer_morphisms)}")
+                # Still need convergence object for continued convergence
+                if not self._excelsior_convergence:
+                    from Core.mathematics.deep_cross_transfer import Excelsior, ExcelsiorTransferConvergence
+                    excelsior = Excelsior(limit=self._excelsior_seed, convergence_proof=None)
+                    self._excelsior_convergence = ExcelsiorTransferConvergence(
+                        excelsior=excelsior,
+                        tolerance=1e-3
+                    )
+                    # Restore convergence tracking from seed
+                    self._excelsior_convergence.generation = self._excelsior_seed.generation
+                    self._excelsior_convergence.seed_morphisms = list(self._excelsior_seed.transfer_morphisms)
+                    self._excelsior_convergence.best_fidelity = self._excelsior_seed.max_fidelity()
+                # Also apply any persisted excelsior data (for old format without seed)
+                if hasattr(self, '_persisted_excelsior_data') and self._persisted_excelsior_data:
+                    exc_data = self._persisted_excelsior_data
+                    self._excelsior_convergence.generation = exc_data.get('generation', self._excelsior_convergence.generation)
+                    self._excelsior_convergence.best_fidelity = exc_data.get('best_fidelity', self._excelsior_convergence.best_fidelity)
+                    # Sync seed generation from persisted convergence data
+                    if self._excelsior_seed.generation == 0 and exc_data.get('generation', 0) > 0:
+                        self._excelsior_seed.generation = exc_data['generation']
+                    delattr(self, '_persisted_excelsior_data')
+                # Enhance with any new high-fidelity morphisms
                 self._enhance_excelsior_seed()
+            else:
+                # Fresh creation (no persisted seed or gen=0)
+                high_fid_caps = self._get_high_fidelity_capabilities(list(self.transfer_engine.capability_index.values()))
+                if len(high_fid_caps) >= 2:
+                    self._excelsior_seed, self._excelsior_convergence = create_excelsior_transfer_system(high_fid_caps[:10])
+                    # Enhance seed with existing high-fidelity morphisms
+                    self._enhance_excelsior_seed()
+                # Apply persisted excelsior data if available (old format)
+                if hasattr(self, '_persisted_excelsior_data') and self._persisted_excelsior_data:
+                    exc_data = self._persisted_excelsior_data
+                    if self._excelsior_convergence:
+                        self._excelsior_convergence.generation = exc_data.get('generation', 0)
+                        self._excelsior_convergence.best_fidelity = exc_data.get('best_fidelity', 0.0)
+                    delattr(self, '_persisted_excelsior_data')
             
             print("[INIT] Creating synthesizer...", flush=True)
             self._meta_learner = MetaTransferLearner(self.transfer_engine)
@@ -434,6 +518,13 @@ class AutonomousReconciliationEngine:
             self._load_meta_learner_experiences()
             
             print("[INIT] Framework restored from persistence", flush=True)
+
+            # Register faculty capabilities from actual faculty modules
+            self._register_faculty_capabilities()
+            
+            # Initialize GodMode faculty
+            self._initialize_god_mode()
+            
         else:
             print("[INIT] No persisted state found, initializing fresh...", flush=True)
             print("[INIT] Scanning estate...", flush=True)
@@ -458,7 +549,7 @@ class AutonomousReconciliationEngine:
             print(f"[INIT] Built {dep_count} dependency + {sem_count} semantic morphisms", flush=True)
             
             print("[INIT] Creating recursive discovery...", flush=True)
-            self._recursive_discovery = create_recursive_transfer_discovery(self.transfer_engine)
+            self._recursive_discovery = create_recursive_transfer_discovery(self.transfer_engine, max_depth=2)
             
             print("[INIT] Creating Excelsior system...", flush=True)
             high_fid_caps = self._get_high_fidelity_capabilities(cap_list)
@@ -479,6 +570,92 @@ class AutonomousReconciliationEngine:
             self._prime_meta_learner()
             
             print("[INIT] Framework initialized", flush=True)
+
+            # Register faculty capabilities from actual faculty modules
+            self._register_faculty_capabilities()
+            
+            # Initialize GodMode faculty
+            self._initialize_god_mode()
+    
+    class _SystemFacade:
+        """Minimal system facade providing mathematics and librarian for GodMode."""
+        def __init__(self, engine):
+            self._engine = engine
+            # Create mathematics faculty
+            from Faculties.mathematics import create_mathematics
+            self.mathematics = create_mathematics(engine.event_bus)
+            # Create librarian faculty
+            from Faculties.librarian import create_librarian
+            from Core.content_store import ContentStore
+            import tempfile
+            self.content_store = ContentStore(tempfile.mkdtemp(prefix="engine_"))
+            self.librarian = create_librarian(self.content_store, engine.event_bus)
+    
+    def _initialize_god_mode(self):
+        """Create and attach GodMode faculty to engine."""
+        try:
+            from Faculties.god_mode_faculty import create_god_mode
+            # Create minimal system facade
+            system = self._SystemFacade(self)
+            self._god_mode = create_god_mode(
+                event_bus=self.event_bus,
+                system=system,
+                autonomous_engine=self,
+                estate_roots=self.estate_roots
+            )
+            # Start self-simulation (subscribes to engine events)
+            self._god_mode.start_self_simulation(max_cycles=0)  # continuous
+            
+            # Restore persisted state if available
+            self._restore_god_mode_state()
+            
+            print(f"[INIT] GodMode faculty initialized and connected")
+        except Exception as e:
+            print(f"[INIT] GodMode initialization failed: {e}", flush=True)
+            self._god_mode = None
+    
+    def _restore_god_mode_state(self):
+        """Apply persisted GodMode state if available."""
+        gm_data = getattr(self, '_persisted_god_mode_data', None)
+        if gm_data and hasattr(self, '_god_mode') and self._god_mode:
+            state = self._god_mode._state
+            state.cycles_completed = gm_data.get('cycles_completed', 0)
+            state.treasures_discovered = gm_data.get('treasures_discovered', 0)
+            state.monsters_resolved = gm_data.get('monsters_resolved', 0)
+            state.excelsior_fidelity = gm_data.get('excelsior_fidelity', 0.0)
+            last_cycle = gm_data.get('last_cycle_time')
+            if last_cycle:
+                from datetime import datetime
+                state.last_cycle_time = datetime.fromisoformat(last_cycle)
+            state.treasure_monster_lineage = gm_data.get('treasure_monster_lineage', [])
+            print(f"[INIT] Restored GodMode state: {state.cycles_completed} cycles, {len(state.treasure_monster_lineage)} lineage entries")
+    
+    def _register_faculty_capabilities(self):
+        """Register capabilities from actual faculty implementations.
+        
+        Each faculty module should expose a get_capabilities() function
+        returning a list of Capability objects.
+        """
+        faculty_modules = [
+            ("god_mode", "Faculties.god_mode_faculty"),
+            ("registry", "Faculties.registry"),
+            ("scm", "Core.scm_faculty"),
+        ]
+        
+        for faculty_name, module_path in faculty_modules:
+            try:
+                module = __import__(module_path, fromlist=["get_capabilities"])
+                if hasattr(module, "get_capabilities"):
+                    capabilities = module.get_capabilities()
+                    for cap in capabilities:
+                        self.transfer_engine.register_capability(cap)
+                else:
+                    print(f"[INIT] No get_capabilities() in {module_path}", flush=True)
+            except ImportError as e:
+                print(f"[INIT] Faculty module {module_path} not found: {e}", flush=True)
+            except Exception as e:
+                print(f"[INIT] Error registering {faculty_name} capabilities: {e}", flush=True)
+
     
     def _build_faculty_tree(self, capabilities):
         """Build FractalFaculty tree from extracted capabilities."""
@@ -554,6 +731,10 @@ class AutonomousReconciliationEngine:
                         'direction': str(m.direction)
                     })
         
+        buf = self._meta_learner.experience_buffer
+        max_exp = getattr(self._meta_learner, 'MAX_EXPERIENCES', 25000)
+        if len(buf) > max_exp:
+            del buf[:-max_exp]
         print(f"[INIT] Primed meta-learner with {len(self._meta_learner.experience_buffer)} experiences", flush=True)
  
     def _load_meta_learner_experiences(self):
@@ -563,8 +744,12 @@ class AutonomousReconciliationEngine:
             if os.path.exists(meta_path) and self._meta_learner:
                 with open(meta_path, 'r') as f:
                     ml_data = json.load(f)
+                buf = self._meta_learner.experience_buffer
+                max_exp = getattr(self._meta_learner, 'MAX_EXPERIENCES', 25000)
                 for exp in ml_data.get('experiences', []):
-                    self._meta_learner.experience_buffer.append(exp)
+                    buf.append(exp)
+                if len(buf) > max_exp:
+                    del buf[:-max_exp]
                 print(f"[INIT] Loaded {len(ml_data.get('experiences', []))} meta-learner experiences", flush=True)
         except Exception as e:
             print(f"[INIT] Could not load meta-learner experiences: {e}", flush=True)
@@ -728,6 +913,8 @@ class AutonomousReconciliationEngine:
         if self._excelsior_seed and strat1_count < 50:
             evolved = self._excelsior_seed.germinate_transfer()
             for morph in evolved.transfer_morphisms:
+                morph.metadata['proven'] = False  # relaxation output, not measured
+                morph.metadata['provenance'] = 'excelsior-relaxation'
                 if morph.fidelity >= treasure_thresh:
                     existing = self.transfer_engine.find_morphisms(
                         morph.source_capability.name, morph.target_capability.name
@@ -787,8 +974,8 @@ class AutonomousReconciliationEngine:
                                 target_capability=tgt,
                                 direction=TransferDirection.FORWARD,
                                 transfer_function=lambda x, s=src.name, t=tgt.name: f"{t}_synth({s}({x}))",
-                                fidelity=0.65 + 0.15 * (hash(src.name + tgt.name) % 100) / 100.0,
-                                metadata={'synthesis': True, 'faculties': (f1, f2)}
+                                fidelity=CapabilityMorphism.UNPROVEN_PRIOR,  # neutral prior; was hash-invented
+                                metadata={'synthesis': True, 'faculties': (f1, f2), 'proven': False}
                             )
                             if synth_morph.fidelity >= treasure_thresh and synth_morph.fidelity > best_existing + 0.05:
                                 treasure = {
@@ -804,45 +991,145 @@ class AutonomousReconciliationEngine:
         
         print(f"[Cycle {cycle}] Strategy 1 done: {strat1_count} treasures in {time.time() - t_strat:.3f}s", flush=True)
         
-        # Strategy 2: Monster slaying
-        print(f"[Cycle {cycle}] Strategy 2: Monster slaying...", flush=True)
+                # Strategy 2: Monster slaying - detect CAPABILITY GAPS (missing morphisms) - LIMITED
+        print(f"[Cycle {cycle}] Strategy 2: Monster slaying (gap detection)...", flush=True)
         t_strat = time.time()
         strat2_count = 0
+        MAX_MONSTERS_PER_CYCLE = 100
         
+        # Get all capability names
+        cap_names = [c.name for c in all_caps]
+        # Build set of existing morphism pairs
+        existing_pairs = set()
+        for m in all_morphs:
+            existing_pairs.add((m.source_capability.name, m.target_capability.name))
+        
+        # Find capability gaps: pairs with NO morphism (true monsters)
+        # Focus on cross-faculty gaps and high-connectivity capabilities
+        by_faculty = defaultdict(list)
+        for cap in all_caps:
+            by_faculty[cap.faculty].append(cap.name)
+        faculty_names = list(by_faculty.keys())
+        
+        # Priority 1: Cross-faculty gaps (high value) - LIMITED
+        for i, f1 in enumerate(faculty_names):
+            if strat2_count >= MAX_MONSTERS_PER_CYCLE:
+                break
+            for f2 in faculty_names[i+1:]:
+                if strat2_count >= MAX_MONSTERS_PER_CYCLE:
+                    break
+                caps1 = by_faculty[f1][:5]  # Top 5 per faculty
+                caps2 = by_faculty[f2][:5]
+                for src in caps1:
+                    for tgt in caps2:
+                        if strat2_count >= MAX_MONSTERS_PER_CYCLE:
+                            break
+                        if (src, tgt) not in existing_pairs and (tgt, src) not in existing_pairs:
+                            monster = {
+                                'source': src,
+                                'target': tgt,
+                                'fidelity': 0.0,
+                                'reason': f'cross_faculty_gap_{f1}_to_{f2}',
+                                'priority': 'high'
+                            }
+                            monsters_slain.append(monster)
+                            self.monster_driven_queue.append(monster)
+                            strat2_count += 1
+        
+        # Priority 2: Same-faculty gaps (medium value) - LIMITED
+        for f in faculty_names:
+            if strat2_count >= MAX_MONSTERS_PER_CYCLE:
+                break
+            caps = by_faculty[f][:10]
+            for i, src in enumerate(caps):
+                if strat2_count >= MAX_MONSTERS_PER_CYCLE:
+                    break
+                for tgt in caps[i+1:]:
+                    if strat2_count >= MAX_MONSTERS_PER_CYCLE:
+                        break
+                    if (src, tgt) not in existing_pairs and (tgt, src) not in existing_pairs:
+                        monster = {
+                            'source': src,
+                            'target': tgt,
+                            'fidelity': 0.0,
+                            'reason': f'same_faculty_gap_{f}',
+                            'priority': 'medium'
+                        }
+                        monsters_slain.append(monster)
+                        self.monster_driven_queue.append(monster)
+                        strat2_count += 1
+        
+        # Also include actual low-fidelity morphisms as monsters (legacy) - LIMITED
         for morphism in all_morphs:
+            if strat2_count >= MAX_MONSTERS_PER_CYCLE:
+                break
             if morphism.fidelity <= monster_thresh:
                 monster = {
                     'source': morphism.source_capability.name,
                     'target': morphism.target_capability.name,
                     'fidelity': morphism.fidelity,
-                    'reason': 'low_fidelity_transfer'
+                    'reason': 'low_fidelity_transfer',
+                    'priority': 'low'
                 }
                 monsters_slain.append(monster)
                 self.monster_driven_queue.append(monster)
                 strat2_count += 1
         
-        print(f"[Cycle {cycle}] Strategy 2 done: {strat2_count} monsters in {time.time() - t_strat:.3f}s", flush=True)
-        
-        # Strategy 3: Cross-faculty synthesis (expand to more combinations)
+        # Dedupe and bound the monster queue: keep each (src,tgt) once, cap length
+        MAX_QUEUE = 1000
+        seen_pairs = set()
+        deduped = []
+        for mon in self.monster_driven_queue:
+            pair = (mon['source'], mon['target'])
+            if pair not in seen_pairs:
+                seen_pairs.add(pair)
+                deduped.append(mon)
+        if len(deduped) > MAX_QUEUE:
+            deduped = deduped[-MAX_QUEUE:]  # keep most recent gaps
+        self.monster_driven_queue = deduped
+        # Morphism recovery target: pre-incident count (auto-disables when reached)
+        self.RECOVERY_MORPH_TARGET = 37004
+
+        print(f"[Cycle {cycle}] Strategy 2 done: {strat2_count} monsters (gaps) in {time.time() - t_strat:.3f}s", flush=True)# Strategy 3: Cross-faculty synthesis (expand to more combinations)
         print(f"[Cycle {cycle}] Strategy 3: Cross-faculty synthesis...", flush=True)
         t_strat = time.time()
         synthesis_count = 0
-        
+
+        # Morphism recovery mode: while below the pre-incident morphism count,
+        # synthesize 10x per cycle until restored, then auto-disable.
+        morph_count = sum(len(v) for v in self.transfer_engine.morphisms.values())
+        recovery = morph_count < self.RECOVERY_MORPH_TARGET and not self._consolidation_active
+        pair_width = 30 if recovery else 3
+        # Bound the recovery burst: ~2 morphisms per synthesis, stop at target.
+        recovery_needed = max(0, (self.RECOVERY_MORPH_TARGET - morph_count) // 2) if recovery else 0
+
         if self._synthesizer and len(all_caps) >= 2:
             by_faculty = defaultdict(list)
             for cap in all_caps:
                 by_faculty[cap.faculty].append(cap)
             
             faculty_names = list(by_faculty.keys())
-            # Use top 3 capabilities from each faculty, combine across more faculties
+            # Rotating window (Finding 2): without rotation caps[:N] always drew
+            # from the top of each faculty's list, so the same sources were
+            # recombined every cycle. Rotate by cycle so coverage spreads
+            # across the full capability list over time.
+            def _rot_window(lst, width, rot):
+                if not lst:
+                    return []
+                n = len(lst)
+                start = rot % n
+                return [lst[(start + k) % n] for k in range(min(width, n))]
             for i, f1 in enumerate(faculty_names):
-                for f2 in faculty_names[i+1:]:
+                for j, f2 in enumerate(faculty_names[i+1:]):
                     caps1 = by_faculty[f1]
                     caps2 = by_faculty[f2]
                     if caps1 and caps2:
-                        # Try multiple pairs per faculty combination (top 3 each)
-                        for cap1 in caps1[:3]:
-                            for cap2 in caps2[:3]:
+                        # Rotate per faculty + pair index so distinct pairs
+                        # sample different offsets in the same cycle.
+                        rot1 = cycle + i
+                        rot2 = cycle + j
+                        for cap1 in _rot_window(caps1, pair_width, rot1):
+                            for cap2 in _rot_window(caps2, pair_width, rot2):
                                 if cap1.name == cap2.name:
                                     continue
                                 # Generate unique name with randomness to allow continuous synthesis
@@ -856,80 +1143,283 @@ class AutonomousReconciliationEngine:
                                     self.extractor.add_synthesized_capability(synthesized)
                                     # Capability already registered via morphism registration
                                     synthesis_count += 1
+                                if recovery and synthesis_count >= recovery_needed:
+                                    break
+                            if recovery and synthesis_count >= recovery_needed:
+                                break
+                        if recovery and synthesis_count >= recovery_needed:
+                            break
+                    if recovery and synthesis_count >= recovery_needed:
+                        break
         
         print(f"[Cycle {cycle}] Strategy 3 done: {synthesis_count} syntheses, "
-              f"total capabilities: {len(self.transfer_engine.capability_index)} in {time.time() - t_strat:.3f}s", flush=True)
+              f"total capabilities: {len(self.transfer_engine.capability_index)} in {time.time() - t_strat:.3f}s"
+              f"{' [RECOVERY morphs ' + str(morph_count) + '/' + str(self.RECOVERY_MORPH_TARGET) + ']' if recovery else ''}", flush=True)
         
+        # Strategy 3.5: Periodic incremental assimilation of past-work knowledge.
+        # Bounded per cycle (file budget) so it never dominates; content-hash
+        # dedup makes it idempotent. Assimilation faculty feeds synthesis like any other.
+        if cycle % self.ASSIMILATION_INTERVAL == 0 and self._assimilation_roots:
+            print(f"[Cycle {cycle}] Strategy 3.5: Incremental assimilation...", flush=True)
+            t_strat = time.time()
+            try:
+                from Core.assimilation import assimilate
+                astats = assimilate(self, self._assimilation_roots,
+                                    max_files=self.ASSIMILATION_FILE_BUDGET,
+                                    max_depth=self._assimilation_depth,
+                                    verbose=False)
+                if astats['registered']:
+                    print(f"[Cycle {cycle}] Assimilation: +{astats['registered']} knowledge caps "
+                          f"(scanned {astats['scanned']}, dup {astats['dup_hash']}) "
+                          f"in {time.time() - t_strat:.3f}s", flush=True)
+            except Exception as ae:
+                print(f"[Cycle {cycle}] Assimilation failed (non-fatal): {ae}", flush=True)
+
+        # Strategy 3.6: Deterministic concept-model refinement. Ingests a bounded
+        # slice of the assimilation store into the versioned concept dictionary,
+        # runs the named IS_A derivation rule, and enforces the R006 negative
+        # fixtures. Idempotent by content dedup; non-fatal on any failure.
+        if self._concept_enabled and cycle % self.CONCEPT_INTERVAL == 0 and self._assimilation_store:
+            print(f"[Cycle {cycle}] Strategy 3.6: Concept-model refinement...", flush=True)
+            t_strat = time.time()
+            try:
+                from Core.concept_model import ConceptDictionary
+                if self._concept_dictionary is None:
+                    self._concept_dictionary = ConceptDictionary()
+                cd = self._concept_dictionary
+                tot = {"concepts": 0, "definitions": 0, "relations": 0}
+                items = sorted(self._assimilation_store.items())  # stable order
+                n = len(items)
+                offset = getattr(self, "_concept_sweep_offset", 0) % max(1, n)
+                window = [items[(offset + i) % n] for i in range(min(self.CONCEPT_RECORD_BUDGET, n))]
+                self._concept_sweep_offset = (offset + self.CONCEPT_RECORD_BUDGET) % max(1, n)
+                for key, rec in window:
+                    st = cd.ingest_record(key, rec.get("title", ""), rec.get("body", "")[:2000])
+                    for k in tot: tot[k] += st[k]
+                derived = cd.derive_transitive_is_a()
+                cd.assert_no_causation_from_correlation()
+                print(f"[Cycle {cycle}] Concept model: {len(cd.entries)} concepts, "
+                      f"{len(cd.relations)} relations (+{derived} derived), "
+                      f"digest {cd.digest()[:12]} in {time.time() - t_strat:.3f}s", flush=True)
+            except Exception as ce:
+                print(f"[Cycle {cycle}] Concept model failed (non-fatal): {ce}", flush=True)
+
         # Strategy 4: Monster-driven creative exploration (consume queue)
         print(f"[Cycle {cycle}] Strategy 4: Monster-driven exploration...", flush=True)
         t_strat = time.time()
         explore_count = 0
         
-        # Process up to 50 monsters per cycle, consuming from queue
-        monsters_to_process = min(50, len(self.monster_driven_queue))
+        # Process a large batch per cycle - fast lookups make this cheap
+        monsters_to_process = min(100, len(self.monster_driven_queue))
         
-        for i in range(monsters_to_process):
-            monster = self.monster_driven_queue[i]
+        # Pop from front of queue (FIFO)
+        monsters_to_process_list = []
+        for _ in range(monsters_to_process):
+            if self.monster_driven_queue:
+                monsters_to_process_list.append(self.monster_driven_queue.pop(0))
+            else:
+                break
+        
+        # Build fast lookup indexes once per cycle: src -> {tgt: best_morphism}
+        # This turns per-monster BFS into O(1) dict probes.
+        direct_index: Dict[str, Dict[str, object]] = {}
+        out_edges: Dict[str, list] = {}
+        for m in all_morphs:
+            s, t = m.source_capability, m.target_capability
+            bucket = direct_index.setdefault(s, {})
+            if t not in bucket or m.fidelity > bucket[t].fidelity:
+                bucket[t] = m
+            out_edges.setdefault(s, []).append(m)
+
+        # Precompute top bridge hubs (by out-degree) once, not per monster
+        MAX_EDGES_PER_NODE = 50  # cap fan-out on hub nodes like autonomous_integration (672 edges)
+        for s in out_edges:
+            edges = out_edges[s]
+            if len(edges) > MAX_EDGES_PER_NODE:
+                edges.sort(key=lambda m: m.fidelity, reverse=True)
+                out_edges[s] = edges[:MAX_EDGES_PER_NODE]
+
+        for monster in monsters_to_process_list:
             src, tgt = monster['source'], monster['target']
-            
-            # 1. Direct recursive discovery from source to target
+
+            # 1. Direct morphism lookup (O(1))
+            direct = direct_index.get(src, {}).get(tgt)
+            if direct is not None and direct.fidelity > exploration_thresh:
+                explore_count += 1
+                continue  # already registered in transfer_engine
+
+            # 2. One-hop composition through existing graph (bounded fan-out)
+            found = False
+            for m1 in out_edges.get(src, []):
+                m2 = direct_index.get(m1.target_capability, {}).get(tgt)
+                if m2 is not None:
+                    composed = m1.compose(m2)
+                    if composed.fidelity > exploration_thresh:
+                        explore_count += 1
+                        self.transfer_engine.register_morphism(composed)
+                        direct_index.setdefault(src, {})[tgt] = composed
+                        found = True
+                        break
+            if found:
+                continue
+
+            # 3. Cached recursive discovery as last resort (single BFS, memoized)
             morphism = self.recursive_discovery(src, tgt)
             if morphism and morphism.fidelity > exploration_thresh:
                 explore_count += 1
                 self.transfer_engine.register_morphism(morphism)
-                continue  # Found path, move to next monster
-            
-            # 2. Bridge through intermediate capabilities (top 20 by connectivity)
-            bridge_caps = sorted(all_caps, key=lambda c: len(self.transfer_engine.morphisms.get(c.name, [])), reverse=True)[:20]
-            for bridge in bridge_caps:
-                morph1 = self.recursive_discovery(src, bridge.name)
-                morph2 = self.recursive_discovery(bridge.name, tgt)
-                if morph1 and morph2:
-                    composed = morph1.compose(morph2)
-                    if composed.fidelity > exploration_thresh:
-                        explore_count += 1
-                        self.transfer_engine.register_morphism(composed)
-                        break
-            
-            # 3. Generate novel morphism via meta-learner for this specific gap
-            if self._meta_learner and explore_count == 0:  # Only if no path found yet
-                from Core.mathematics.transfer_learning import Capability
-                src_cap = Capability(name=src, faculty="monster_gap", description=f"Source for {src}")
-                tgt_cap = Capability(name=tgt, faculty="monster_gap", description=f"Target for {tgt}")
-                discovered = self._meta_learner.discover_transfer_pattern(
-                    [src_cap], [tgt_cap], ["bridge", "transform", "adapt"]
-                )
-                for morph in discovered:
-                    if morph and morph.fidelity > exploration_thresh:
-                        explore_count += 1
-                        self.transfer_engine.register_morphism(morph)
-                        break
-        
-        # Remove processed monsters from queue
-        self.monster_driven_queue = self.monster_driven_queue[monsters_to_process:]
         
         print(f"[Cycle {cycle}] Strategy 4 done: {explore_count} explorations, "
               f"queue remaining: {len(self.monster_driven_queue)} in {time.time() - t_strat:.3f}s", flush=True)
         
-        # Meta-learner discovery
+        # Meta-learner discovery - analogical transfer mined from experience.
+        # (The old fixed 3-pair probe could only re-discover morphisms that
+        # already existed; this mines faculty-pair evidence to hypothesize
+        # genuinely missing morphisms, prioritizing detected gaps.)
         if cycle % 3 == 0 and self._meta_learner:
             print(f"[Cycle {cycle}] Meta-learner discovery...", flush=True)
             t_strat = time.time()
             try:
-                test_inputs = ["test", "data", "input"]
-                for i, src in enumerate(all_caps[:3]):
-                    for tgt in all_caps[i+1:4]:
-                        discovered = self._meta_learner.discover_transfer_pattern(
-                            [src], [tgt], test_inputs
-                        )
-                        for morph in discovered:
-                            if morph and morph.fidelity > novelty_thresh:
-                                self.transfer_engine.register_morphism(morph)
+                gap_targets = {
+                    m.get('target') for m in self.monster_driven_queue
+                    if isinstance(m, dict) and m.get('target')
+                } or None
+                discovered = self._meta_learner.discover_analogical_transfers(
+                    max_discoveries=200,
+                    priority_targets=gap_targets,
+                    rotation_offset=(cycle // 3),
+                )
+                registered = 0
+                for morph in discovered:
+                    if morph and morph.fidelity > novelty_thresh:
+                        self.transfer_engine.register_morphism(morph)
+                        registered += 1
+                print(f"[Cycle {cycle}] Meta-learner: {len(discovered)} analogical "
+                      f"hypotheses, {registered} registered", flush=True)
             except Exception as e:
                 print(f"[Cycle {cycle}] Meta-learner error: {e}", flush=True)
             print(f"[Cycle {cycle}] Meta-learner done in {time.time() - t_strat:.3f}s", flush=True)
         
         # Excelsior convergence - use adaptive growth for true asymptotic convergence
+        # Exercise step (Option C): probe unproven morphisms, replace invented
+        # birth fidelity with measured behavior. Bounded per cycle; proven
+        # morphs leave the queue so coverage advances naturally.
+        t_strat = time.time()
+        exercised = 0
+        try:
+            from dataclasses import replace as _dc_replace
+            probes = ["test", "data", "input"]
+            morphisms_map = self.transfer_engine.morphisms
+            # Priority queue (Finding: backlog grows ~2800/cycle vs 100/cycle
+            # drain): hypotheses (high birth fidelity, e.g. analogical 0.75+)
+            # are tested before neutral 0.5 stubs, and the per-cycle budget
+            # scales with backlog (5%, min 100, cap 2000) so coverage
+            # converges instead of diverging.
+            queue = []
+            for _key, _ml in list(morphisms_map.items()):
+                for _i, m in enumerate(_ml):
+                    # Re-queue v1 contract-mismatch verdicts once: gate v2
+                    # (namespaced text channels) supersedes them, so they are
+                    # re-probed and re-tiered under the corrected rule.
+                    if (not m.proven or
+                            m.metadata.get('provenance') == 'exercise-probe-contract-mismatch'):
+                        queue.append((_key, _i, m.fidelity))
+            backlog = len(queue)
+            MAX_EXERCISE = max(100, min(2000, backlog // 20))
+            queue.sort(key=lambda t: -t[2])
+            for _key, _i, _f in queue:
+                if exercised >= MAX_EXERCISE:
+                    break
+                _ml = morphisms_map[_key]
+                m = _ml[_i]
+                if True:
+                    # Tiered probe rubric (discriminating, still shallow by design):
+                    #   raises on any probe      -> 0.1  (broken)
+                    #   returns None on any      -> 0.4  (non-total)
+                    #   identity on all probes   -> 0.6  (executes, no transform)
+                    #   transforms >= 1 probe    -> 0.8  (executes and maps)
+                    # Binary all-pass was 0.95 for every string lambda: no discrimination.
+                    try:
+                        # Static contract gate (v2, after disambiguation):
+                        # contract labels are faculty-namespaced text channels
+                        # ('core.output' / 'anima.input'). The v1 exact-string
+                        # gate was >85% false positives because the naming
+                        # convention itself ('X.output' vs 'X.input') never
+                        # matches textually. Compatibility rule:
+                        #   - both empty -> compatible (legacy, untyped)
+                        #   - both '<ns>.output'/'<ns>.input' text channels
+                        #     (any namespace; cross-faculty is the point) -> ok
+                        #   - one side a bare special channel ('executor',
+                        #     'mediator', 'EXECUTOR_NATIVE') and the other a
+                        #     namespaced text channel -> genuinely suspect
+                        def _chan_kind(label):
+                            if not label:
+                                return 'empty'
+                            if label.endswith('.output') or label.endswith('.input'):
+                                return 'text'
+                            return 'special'
+                        _ks = _chan_kind(m.source_capability.output_contract)
+                        _kt = _chan_kind(m.target_capability.input_contract)
+                        contract_ok = (_ks == _kt) or (_ks != 'special' and _kt != 'special')
+                        outs = [m.transfer_function(p) for p in probes]
+                        quality = {}
+                        if any(o is None for o in outs):
+                            fid, prov = 0.4, 'exercise-probe-nontotal'
+                        elif all(o == p for o, p in zip(outs, probes)):
+                            fid, prov = 0.6, 'exercise-probe-identity'
+                        else:
+                            # Quality sub-signals for the transform tier —
+                            # behaviorally measurable without ground truth:
+                            #   determinism:  same probe twice -> same output
+                            #   degeneracy:   distinct probes collapse to one
+                            #                 constant output (no information)
+                            #   emptiness:    every output is ''
+                            #   robustness:   edge probes (empty/long/unicode/
+                            #                 multiline) handled without raising
+                            # Base 0.70, +0.05 per signal, range [0.70, 0.90].
+                            # A transform that passes everything earns more
+                            # than the old flat 0.8; a degenerate one less.
+                            f = m.transfer_function
+                            deterministic = f(probes[0]) == f(probes[0])
+                            degenerate = len(set(outs)) == 1
+                            empty_out = all(o == '' for o in outs)
+                            edge_probes = ["", "A" * 256, "ünïcöd€ ✓", "multi\nline\ntext"]
+                            edge_ok = 0
+                            for ep in edge_probes:
+                                try:
+                                    if f(ep) is not None:
+                                        edge_ok += 1
+                                except Exception:
+                                    pass
+                            fid = (0.70
+                                   + 0.05 * deterministic
+                                   + 0.05 * (not degenerate)
+                                   + 0.05 * (not empty_out)
+                                   + 0.05 * (edge_ok / len(edge_probes)))
+                            fid = round(fid, 4)
+                            prov = 'exercise-probe'
+                            quality = {'deterministic': deterministic,
+                                       'degenerate': degenerate,
+                                       'empty_output': empty_out,
+                                       'edge_ok': edge_ok}
+                        if not contract_ok:
+                            fid = min(fid, 0.5)
+                            prov = 'exercise-probe-contract-mismatch'
+                        _ml[_i] = _dc_replace(
+                            m, fidelity=fid,
+                            metadata={**m.metadata, 'proven': True, 'provenance': prov,
+                                      'exercised_cycle': cycle, **quality})
+                    except Exception:
+                        _ml[_i] = _dc_replace(
+                            m, fidelity=0.1,
+                            metadata={**m.metadata, 'proven': True,
+                                      'provenance': 'exercise-probe-failed',
+                                      'exercised_cycle': cycle})
+                    exercised += 1
+        except Exception as e:
+            print(f"[Cycle {cycle}] Exercise error: {e}", flush=True)
+        print(f"[Cycle {cycle}] Exercise: {exercised} morphs proven in {time.time() - t_strat:.3f}s", flush=True)
+
         excelsior_fidelity = None
         if self._excelsior_convergence and self._excelsior_seed:
             print(f"[Cycle {cycle}] Excelsior convergence...", flush=True)
@@ -962,6 +1452,15 @@ class AutonomousReconciliationEngine:
                     for gen in range(10):  # More generations for convergence
                         evolved = []
                         for m in current.transfer_morphisms:
+                            if not m.proven:
+                                # unproven: no invented growth; clamp legacy
+                                # germinate compounding so fidelity stays a probability
+                                if m.fidelity > 0.99:
+                                    from dataclasses import replace as _dc_replace
+                                    evolved.append(_dc_replace(m, fidelity=0.99))
+                                else:
+                                    evolved.append(m)
+                                continue
                             gap = 1.0 - m.fidelity
                             # Adaptive: faster when far, slower when close (logistic)
                             growth_rate = 0.25 * gap
@@ -996,7 +1495,68 @@ class AutonomousReconciliationEngine:
                     self._excelsior_convergence.generation = converged.generation
                     self._excelsior_convergence.seed_morphisms = list(converged.transfer_morphisms)
                     self._excelsior_convergence.best_fidelity = excelsior_fidelity
-                    print(f"[Cycle {cycle}] Excelsior converged: max_fid={excelsior_fidelity:.4f}, gen={converged.generation}", flush=True)
+                    # Honesty instrumentation: the relaxation loop above inflates
+                    # fidelity toward 0.99 by construction (fid += 0.25*(1-fid)).
+                    # Report the OBSERVED evidence mean alongside so the
+                    # manufactured number is never mistaken for measurement.
+                    _obs = [m.fidelity for ml in self.transfer_engine.morphisms.values()
+                            for m in ml if m.proven]  # evidence = measured only
+                    self.excelsior_observed_fidelity = (sum(_obs) / len(_obs)) if _obs else 0.0
+                    print(f"[Cycle {cycle}] Excelsior converged: max_fid={excelsior_fidelity:.4f} (relaxation), "
+                          f"observed={self.excelsior_observed_fidelity:.4f} (evidence, {len(_obs)} morphs), "
+                          f"gen={converged.generation}", flush=True)
+
+                    # Seed consolidation: the corpus only grew before this.
+                    # Dead weight = (a) duplicate (source,target,direction) pairs
+                    #   beyond the single highest-fidelity instance, and
+                    #   (b) unproven morphs at or below the neutral prior —
+                    #   they carry no evidence and are never relaxed, so they
+                    #   only inflate every future relaxation/exercise pass.
+                    # Hypotheses (unproven but fidelity > prior) and all proven
+                    # morphs are kept. Pruned morphs are archived, never lost.
+                    seed_morphs = list(self._excelsior_seed.transfer_morphisms)
+                    best_by_pair = {}
+                    pruned = []
+                    for m in seed_morphs:
+                        key = (m.source_capability.name, m.target_capability.name, m.direction.value)
+                        cur = best_by_pair.get(key)
+                        if cur is None or m.fidelity > cur.fidelity:
+                            if cur is not None:
+                                pruned.append(cur)
+                            best_by_pair[key] = m
+                        else:
+                            pruned.append(m)
+                    kept = []
+                    for m in best_by_pair.values():
+                        if not m.proven and m.fidelity <= CapabilityMorphism.UNPROVEN_PRIOR:
+                            pruned.append(m)  # evidence-free placeholder
+                        else:
+                            kept.append(m)
+                    if pruned:
+                        self._excelsior_seed = self._excelsior_seed.__class__(
+                            essence=self._excelsior_seed.essence,
+                            transfer_morphisms=tuple(kept),
+                            sub_seeds=self._excelsior_seed.sub_seeds,
+                            generation=self._excelsior_seed.generation,
+                            fidelity_threshold=self._excelsior_seed.fidelity_threshold)
+                        try:
+                            archive = os.path.join(self._persistence.state_dir, 'seed_archive.jsonl')
+                            # Rotate at 64MB: archives are audit trails, not
+                            # live state; keep one generation of history.
+                            if os.path.exists(archive) and os.path.getsize(archive) > 64 * 1024 * 1024:
+                                os.replace(archive, archive + '.1')
+                            with open(archive, 'a') as f:
+                                for m in pruned:
+                                    f.write(json.dumps({
+                                        'cycle': cycle,
+                                        'source': m.source_capability.name,
+                                        'target': m.target_capability.name,
+                                        'fidelity': m.fidelity,
+                                        'metadata': m.metadata}) + '\n')
+                        except Exception:
+                            pass
+                        print(f"[Cycle {cycle}] Seed consolidation: kept {len(kept)}, "
+                              f"pruned {len(pruned)} (archived)", flush=True)
             except Exception as e:
                 print(f"[Cycle {cycle}] Excelsior error: {e}", flush=True)
             print(f"[Cycle {cycle}] Excelsior done in {time.time() - t_strat:.3f}s", flush=True)
@@ -1041,7 +1601,11 @@ class AutonomousReconciliationEngine:
                 'readiness': readiness_thresh,
                 'coherence': coherence_thresh,
                 'exploration': exploration_thresh,
-            }
+            },
+            'fidelity': result.excelsior_fidelity,
+            'coherence': coherence_thresh,
+            'total_morphisms': len(self._get_all_morphisms()),
+            'total_capabilities': len(self.transfer_engine.capability_index),
         }
         
         if self.ledger_path:
@@ -1076,6 +1640,32 @@ class AutonomousReconciliationEngine:
         # 7. Capabilities must grow monotonically
         caps = len(self.transfer_engine.capability_index)
         assert caps > 0, f"REGRESSION: capability count={caps}"
+
+        # === EVENT EMISSION: Publish cycle completion for faculty coordination ===
+        self.event_bus.publish(Event(
+            kind=EventKind.RETAINED,
+            subject="engine_cycle_complete",
+            payload={
+                "cycle": cycle,
+                "treasures_acquired": result.treasures_acquired,
+                "monsters_slain": result.monsters_slain,
+                "synthesis_count": result.synthesis_count,
+                "excelsior_fidelity": result.excelsior_fidelity,
+                "assessment": result.assessment,
+                "capabilities_count": len(self.transfer_engine.capability_index),
+                "morphisms_count": len(self._get_all_morphisms()),
+                "monster_queue_size": len(self.monster_driven_queue),
+                "thresholds": {
+                    "treasure": treasure_thresh,
+                    "monster": monster_thresh,
+                    "novelty": novelty_thresh,
+                    "readiness": readiness_thresh,
+                    "coherence": coherence_thresh,
+                    "exploration": exploration_thresh,
+                },
+            },
+            source_faculty="autonomous_engine",
+        ))
 
         # === PERSISTENCE: Save engine state for continuity across restarts ===
         try:
@@ -1140,6 +1730,10 @@ class AutonomousReconciliationEngine:
         return results
     
     def get_status(self) -> Dict[str, Any]:
+        # Use ExcelsiorConvergence.best_fidelity (persisted) not seed.max_fidelity() (recreated fresh)
+        exc = getattr(self, '_excelsior_convergence', None)
+        excelsior_fidelity = exc.best_fidelity if exc else (self._excelsior_seed.max_fidelity() if self._excelsior_seed else None)
+        excelsior_generation = exc.generation if exc else (self._excelsior_seed.generation if self._excelsior_seed else 0)
         return {
             'cycle_count': self.cycle_count,
             'running': self.running,
@@ -1148,7 +1742,8 @@ class AutonomousReconciliationEngine:
             'morphisms': len(self._get_all_morphisms()),
             'monster_queue_size': len(self.monster_driven_queue),
             'discovery_cache_size': len(self._discovery_cache),
-            'excelsior_fidelity': self._excelsior_seed.max_fidelity() if self._excelsior_seed else None,
+            'excelsior_fidelity': excelsior_fidelity,
+            'excelsior_generation': excelsior_generation,
         }
 
 

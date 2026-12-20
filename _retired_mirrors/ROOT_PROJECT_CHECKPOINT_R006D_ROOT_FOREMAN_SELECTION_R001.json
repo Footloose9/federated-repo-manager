@@ -1,0 +1,740 @@
+{
+  "authorization_boundary": {
+    "authority_effect": "NONE",
+    "canonical_root_mutation": false,
+    "external_transport_invoked": false,
+    "project_brain_runtime_invoked": false,
+    "protected_store_mutation": false
+  },
+  "delegation": {
+    "operation_scope": "READ_ONLY_SOURCE_BOUND_EVIDENCE",
+    "principal": "OWNER_LOCAL_ROOT_DEVELOPMENT",
+    "worker_or_scheduler_created": false
+  },
+  "discovery": {
+    "lineage_chain_length": 4,
+    "lineage_head_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_INTEGRATION_REGRESSION_R014.json",
+    "packet_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_COCKPIT_STATE_PACKET_R011.json",
+    "packet_source_count": 3
+  },
+  "eligibility": {
+    "bounded_engineering_candidate_count": 6,
+    "freshness_current": true,
+    "lineage_status": "PASS",
+    "packet_status": "PASS",
+    "root_candidate_count": 12
+  },
+  "evidence_admission": {
+    "accepted_as": "NONCANONICAL_DERIVED_RECEIPT",
+    "registrar_adoption": false,
+    "root_native_accepted": false
+  },
+  "execution": {
+    "operation": "COMPOSE_ROOT_READERS_DISCOVERY_AND_ROOT_FOREMAN_SELECTION",
+    "result_digest": "0187D6509C092DB7FCA2D42FE0F45921ADD16847485760F0A3347B1A2195645B"
+  },
+  "foreman_selection": {
+    "authority_boundary": {
+      "dispatch_authorized": false,
+      "openclaw_invoked": false,
+      "project_brain_runtime_invoked": false,
+      "protected_effects_authorized": false,
+      "root_native_currentness": "NOT_ESTABLISHED",
+      "scheduler_created": false
+    },
+    "candidate_count": 12,
+    "classifications": [
+      {
+        "candidate_id": "ROOT-WORK-27F09CB055B434B35CDA",
+        "classification": "BLOCKED",
+        "dependency_state": "NONE",
+        "dependency_tokens": [],
+        "provenance_count": 1,
+        "reason": "PROTECTED_EFFECT_OR_QUALIFICATION_GATE",
+        "score": null
+      },
+      {
+        "candidate_id": "ROOT-WORK-2BF95BAA53EE6F0CFBD6",
+        "classification": "BLOCKED",
+        "dependency_state": "NONE",
+        "dependency_tokens": [],
+        "provenance_count": 1,
+        "reason": "DEVICE_OR_HUMAN_GATE",
+        "score": null
+      },
+      {
+        "candidate_id": "ROOT-WORK-514FF8473B951080956A",
+        "classification": "BLOCKED",
+        "dependency_state": "SOURCE_AVAILABLE",
+        "dependency_tokens": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "provenance_count": 1,
+        "reason": "PROTECTED_EFFECT_OR_QUALIFICATION_GATE",
+        "score": null
+      },
+      {
+        "candidate_id": "ROOT-WORK-5D2964E34E5579749FED",
+        "classification": "BLOCKED",
+        "dependency_state": "NONE",
+        "dependency_tokens": [],
+        "provenance_count": 1,
+        "reason": "PROTECTED_EFFECT_OR_QUALIFICATION_GATE",
+        "score": null
+      },
+      {
+        "candidate_id": "ROOT-WORK-73021E80B607C87D9F92",
+        "classification": "ENGINEERING_ELIGIBLE",
+        "dependency_state": "SATISFIED",
+        "dependency_tokens": [
+          "R0"
+        ],
+        "provenance_count": 1,
+        "reason": "SOURCE_CURRENT_AND_BOUNDED_ENGINEERING_SCOPE",
+        "score": 79
+      },
+      {
+        "candidate_id": "ROOT-WORK-768AFA5D7E41AA69E777",
+        "classification": "BLOCKED",
+        "dependency_state": "SOURCE_AVAILABLE",
+        "dependency_tokens": [
+          "R1",
+          "R2"
+        ],
+        "provenance_count": 1,
+        "reason": "PROTECTED_EFFECT_OR_QUALIFICATION_GATE",
+        "score": null
+      },
+      {
+        "candidate_id": "ROOT-WORK-890BA1CEE3D850B6420F",
+        "classification": "ENGINEERING_ELIGIBLE",
+        "dependency_state": "NONE",
+        "dependency_tokens": [],
+        "provenance_count": 1,
+        "reason": "SOURCE_CURRENT_AND_BOUNDED_ENGINEERING_SCOPE",
+        "score": 9
+      },
+      {
+        "candidate_id": "ROOT-WORK-89DA44CE861559A828E5",
+        "classification": "DISCOVERED",
+        "dependency_state": "SOURCE_AVAILABLE",
+        "dependency_tokens": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ],
+        "provenance_count": 1,
+        "reason": "DEPENDENCY_NOT_ACCEPTED_AS_COMPLETED",
+        "score": null
+      },
+      {
+        "candidate_id": "ROOT-WORK-9558F8C95CAB43A1AA3B",
+        "classification": "BLOCKED",
+        "dependency_state": "SOURCE_AVAILABLE",
+        "dependency_tokens": [
+          "R0",
+          "R1",
+          "R2"
+        ],
+        "provenance_count": 1,
+        "reason": "PROTECTED_EFFECT_OR_QUALIFICATION_GATE",
+        "score": null
+      },
+      {
+        "candidate_id": "ROOT-WORK-9B456E6EFA5374C12178",
+        "classification": "DISCOVERED",
+        "dependency_state": "SOURCE_AVAILABLE",
+        "dependency_tokens": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "provenance_count": 1,
+        "reason": "DEPENDENCY_NOT_ACCEPTED_AS_COMPLETED",
+        "score": null
+      },
+      {
+        "candidate_id": "ROOT-WORK-B9B362E8514C4EFE0921",
+        "classification": "BLOCKED",
+        "dependency_state": "SOURCE_AVAILABLE",
+        "dependency_tokens": [
+          "R0",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7"
+        ],
+        "provenance_count": 1,
+        "reason": "PROTECTED_EFFECT_OR_QUALIFICATION_GATE",
+        "score": null
+      },
+      {
+        "candidate_id": "ROOT-WORK-EC26E5855B0FAA5368AE",
+        "classification": "DISCOVERED",
+        "dependency_state": "SOURCE_AVAILABLE",
+        "dependency_tokens": [
+          "R0",
+          "R1"
+        ],
+        "provenance_count": 1,
+        "reason": "DEPENDENCY_NOT_ACCEPTED_AS_COMPLETED",
+        "score": null
+      }
+    ],
+    "engineering_eligible_count": 2,
+    "rollback": "Remove only this derived selection receipt and selector module; preserve discovery sources, predecessor receipts and unrelated accepted increments.",
+    "schema": "BG_ROOT_FOREMAN_SELECTION_R001",
+    "selected": {
+      "candidate_id": "ROOT-WORK-73021E80B607C87D9F92",
+      "classification": "ENGINEERING_ELIGIBLE",
+      "dispatch_authorized": false,
+      "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+      "operation_scope": "BOUNDED_REVERSIBLE_SOURCE_BOUND_ENGINEERING",
+      "ownership": "ROOT_EXECUTIVE_ENGINEERING",
+      "resource_estimate": {
+        "cpu_seconds_upper_bound": 2,
+        "external_cost": false,
+        "network": false,
+        "ram_kb_upper_bound": 256
+      },
+      "score": 79,
+      "successor_reselection_required": true,
+      "verification_required": true
+    },
+    "selection_digest": "616D341D3D648E134EAC6CC969A8FE9A35FDE3A86B611A9B5C55B17505B0E137",
+    "status": "PASS"
+  },
+  "lifecycle": [
+    "DISCOVERY",
+    "ELIGIBILITY",
+    "AUTHORIZATION_BOUNDARY",
+    "DELEGATION",
+    "EXECUTION",
+    "VERIFICATION",
+    "EVIDENCE_ADMISSION",
+    "NEXT_WORK"
+  ],
+  "next_work": {
+    "blocked": "Protected Root currentness, issuer/witness qualification, native admission and effect-side execution remain separately gated.",
+    "eligible": "Execute the selected candidate ROOT-WORK-73021E80B607C87D9F92 within its bounded engineering scope, verify independently, then re-run successor selection; protected dispatch remains refused until Root-native authority is established."
+  },
+  "qualification": "OWNER_LOCAL_NONCANONICAL_ROOT_DEVELOPMENT_EVIDENCE",
+  "rollback": "Delete only the derived receipt, discovery module and test harness; preserve the existing packet, lineage chain, Root source registers and source readers.",
+  "schema": "BG_ROOT_READONLY_WORK_LIFECYCLE_R001",
+  "status": "PASS",
+  "verification": {
+    "independent_reader_results": {
+      "foreman_selection": "PASS",
+      "lineage_verifier": "PASS",
+      "packet_consumer": "PASS",
+      "work_discovery": "PARTIAL"
+    },
+    "input_hashes_after": {
+      "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+      "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_PROCESS_IMPROVEMENT_REGISTER_R001.md": "D44662F907C50BF162CA3A24A7FB2F71F31F05D8D83B0A4CFA27E8B6DA467982",
+      "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_MILESTONE_CHECKPOINT_R004.json": "4F4A78D9203905506F1D4535B7FAF12C713A2FC2876C3ED8DF3497E2BD96694F",
+      "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_COCKPIT_STATE_PACKET_R011.json": "C54FD2956D99D7E3B5B48FF6767457F1FCC6D0BE5315F82FCFC9D51E6D537EAD",
+      "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_INTEGRATION_REGRESSION_R014.json": "92046EFA4CBE35D8F2BC5B428DF45852F5E437D2B0EFA8CB2237E91989F31923"
+    },
+    "input_hashes_before": {
+      "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+      "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_PROCESS_IMPROVEMENT_REGISTER_R001.md": "D44662F907C50BF162CA3A24A7FB2F71F31F05D8D83B0A4CFA27E8B6DA467982",
+      "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_MILESTONE_CHECKPOINT_R004.json": "4F4A78D9203905506F1D4535B7FAF12C713A2FC2876C3ED8DF3497E2BD96694F",
+      "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_COCKPIT_STATE_PACKET_R011.json": "C54FD2956D99D7E3B5B48FF6767457F1FCC6D0BE5315F82FCFC9D51E6D537EAD",
+      "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_INTEGRATION_REGRESSION_R014.json": "92046EFA4CBE35D8F2BC5B428DF45852F5E437D2B0EFA8CB2237E91989F31923"
+    },
+    "inputs_unchanged": true
+  },
+  "work_discovery": {
+    "accepted_sources": [
+      {
+        "bytes": 8032,
+        "candidate_count": 11,
+        "expected_sha256": null,
+        "generation": null,
+        "last_write_utc": "2026-10-27T05:57:48.118850+00:00",
+        "occurrence": 1,
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md",
+        "sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+        "source_kind": "ROOT_MILESTONE_MAP"
+      },
+      {
+        "bytes": 7761,
+        "candidate_count": 0,
+        "expected_sha256": null,
+        "generation": null,
+        "last_write_utc": "2026-10-27T05:47:50.100458+00:00",
+        "occurrence": 1,
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_PROCESS_IMPROVEMENT_REGISTER_R001.md",
+        "sha256": "D44662F907C50BF162CA3A24A7FB2F71F31F05D8D83B0A4CFA27E8B6DA467982",
+        "source_kind": "ROOT_PROCESS_REGISTER"
+      },
+      {
+        "bytes": 5670,
+        "candidate_count": 1,
+        "expected_sha256": null,
+        "generation": null,
+        "last_write_utc": "2026-10-28T05:36:50.937397+00:00",
+        "occurrence": 1,
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_COCKPIT_STATE_PACKET_R011.json",
+        "sha256": "C54FD2956D99D7E3B5B48FF6767457F1FCC6D0BE5315F82FCFC9D51E6D537EAD",
+        "source_kind": "ROOT_COCKPIT_PACKET"
+      }
+    ],
+    "authority_boundary": {
+      "dispatch_authorized": false,
+      "openclaw_invoked": false,
+      "project_brain_runtime_invoked": false,
+      "protected_effects_authorized": false,
+      "root_currentness": "NOT_ESTABLISHED",
+      "scheduler_created": false
+    },
+    "candidate_count": 12,
+    "candidates": [
+      {
+        "acceptance": "Each predicate has separate evidence and freshness",
+        "action": "Verify each predicate independently",
+        "authority_gate": "Protected Root gate",
+        "candidate_id": "ROOT-WORK-27F09CB055B434B35CDA",
+        "classification": "DISCOVERED",
+        "dependencies": "R8a",
+        "eligibility": {
+          "bounded_engineering_eligible": false,
+          "discoverable": true,
+          "dispatch_authorized": false,
+          "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+          "protected_effect_eligible": false
+        },
+        "goal": "Detached signature, monotonic witness, and native registrar evidence",
+        "problem": "",
+        "provenance": [
+          {
+            "bytes": 8032,
+            "expected_sha256": null,
+            "last_write_utc": "2026-10-27T05:57:48.118850+00:00",
+            "occurrence": 1,
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md",
+            "record_id": "R8b",
+            "sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+            "source_kind": "ROOT_MILESTONE_MAP"
+          }
+        ],
+        "provenance_count": 1,
+        "rollback": "Preserve failed/inconclusive evidence",
+        "source_kind": "ROOT_MILESTONE_MAP",
+        "title": "R8b: Detached signature, monotonic witness, and native registrar evidence",
+        "work_key": "27F09CB055B434B35CDA8A7417548EFF6FD0DE9F1C6154D5E0A5F7F1CDBC199F"
+      },
+      {
+        "acceptance": "Use this packet as the current mesh cockpit projection. Do not infer physical transport, Root authority, or Project Brain adoption from it.",
+        "action": "Advance the first physical USB-C/BLE qualification after co-location, or reconcile a newly available source-bound SEC-011 parent.",
+        "authority_gate": "{'root_is_sole_cockpit_authority': True, 'chatgpt_codex_projects_are_transports_or_workspaces': True, 'project_brain_is_constituent_local': True, 'canonical_root_mutation': False, 'scheduler_created': False, 'protected_store_mutation': False, 'authority_effect': 'NONE'}",
+        "candidate_id": "ROOT-WORK-2BF95BAA53EE6F0CFBD6",
+        "classification": "DISCOVERED",
+        "dependencies": "",
+        "eligibility": {
+          "bounded_engineering_eligible": true,
+          "discoverable": true,
+          "dispatch_authorized": false,
+          "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+          "protected_effect_eligible": false
+        },
+        "goal": "Root-owned source-bound work",
+        "problem": "",
+        "provenance": [
+          {
+            "bytes": 5670,
+            "expected_sha256": null,
+            "last_write_utc": "2026-10-28T05:36:50.937397+00:00",
+            "occurrence": 1,
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_COCKPIT_STATE_PACKET_R011.json",
+            "record_id": "pending_work_ledger",
+            "sha256": "C54FD2956D99D7E3B5B48FF6767457F1FCC6D0BE5315F82FCFC9D51E6D537EAD",
+            "source_kind": "ROOT_COCKPIT_PACKET"
+          }
+        ],
+        "provenance_count": 1,
+        "rollback": "{'action': 'Remove only this packet; preserve all referenced receipts and checkpoints unchanged.', 'protected_state_unchanged': True}",
+        "source_kind": "ROOT_COCKPIT_PACKET",
+        "title": "ROOT_COCKPIT_PACKET: next eligible work",
+        "work_key": "2BF95BAA53EE6F0CFBD67890A92B9A3E5A603ABC8BA7DE5C34DE6B56931235C5"
+      },
+      {
+        "acceptance": "Constituent evidence is linked without creating a second Root/scheduler/registrar",
+        "action": "Map one constituent capability into Root graph by exact lineage",
+        "authority_gate": "Admission requires separate Root qualification",
+        "candidate_id": "ROOT-WORK-514FF8473B951080956A",
+        "classification": "DISCOVERED",
+        "dependencies": "R1-R3 applicable evidence",
+        "eligibility": {
+          "bounded_engineering_eligible": false,
+          "discoverable": true,
+          "dispatch_authorized": false,
+          "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+          "protected_effect_eligible": false
+        },
+        "goal": "Typed constituent convergence: PB, private Fabrica, generic Fabrica",
+        "problem": "",
+        "provenance": [
+          {
+            "bytes": 8032,
+            "expected_sha256": null,
+            "last_write_utc": "2026-10-27T05:57:48.118850+00:00",
+            "occurrence": 1,
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md",
+            "record_id": "R4",
+            "sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+            "source_kind": "ROOT_MILESTONE_MAP"
+          }
+        ],
+        "provenance_count": 1,
+        "rollback": "Preserve constituent repositories and mappings",
+        "source_kind": "ROOT_MILESTONE_MAP",
+        "title": "R4: Typed constituent convergence: PB, private Fabrica, generic Fabrica",
+        "work_key": "514FF8473B951080956AC6376DAAD5BA35F2885D9D1B7E4388E4798C152AB8BA"
+      },
+      {
+        "acceptance": "Admission independently proven; no inference from local work",
+        "action": "Await actual authenticated effect-side gate",
+        "authority_gate": "Explicit protected authority required",
+        "candidate_id": "ROOT-WORK-5D2964E34E5579749FED",
+        "classification": "DISCOVERED",
+        "dependencies": "R8a-R8b plus exact admission contract",
+        "eligibility": {
+          "bounded_engineering_eligible": false,
+          "discoverable": true,
+          "dispatch_authorized": false,
+          "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+          "protected_effect_eligible": false
+        },
+        "goal": "Root constituent admission and protected adoption",
+        "problem": "",
+        "provenance": [
+          {
+            "bytes": 8032,
+            "expected_sha256": null,
+            "last_write_utc": "2026-10-27T05:57:48.118850+00:00",
+            "occurrence": 1,
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md",
+            "record_id": "R8c",
+            "sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+            "source_kind": "ROOT_MILESTONE_MAP"
+          }
+        ],
+        "provenance_count": 1,
+        "rollback": "No adoption claim; retain noncanonical state",
+        "source_kind": "ROOT_MILESTONE_MAP",
+        "title": "R8c: Root constituent admission and protected adoption",
+        "work_key": "5D2964E34E5579749FED6A3CE55979F5E2943AAFF23060878CBD350453B36916"
+      },
+      {
+        "acceptance": "Inventory has declared scope and reproducible counts; unknowns remain visible",
+        "action": "Reconcile census scope, exclusions, timestamps, traversal errors, and coverage",
+        "authority_gate": "No movement or deletion",
+        "candidate_id": "ROOT-WORK-73021E80B607C87D9F92",
+        "classification": "DISCOVERED",
+        "dependencies": "R0",
+        "eligibility": {
+          "bounded_engineering_eligible": true,
+          "discoverable": true,
+          "dispatch_authorized": false,
+          "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+          "protected_effect_eligible": false
+        },
+        "goal": "Repository, artifact, chat, and recovery evidence spine",
+        "problem": "",
+        "provenance": [
+          {
+            "bytes": 8032,
+            "expected_sha256": null,
+            "last_write_utc": "2026-10-27T05:57:48.118850+00:00",
+            "occurrence": 1,
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md",
+            "record_id": "R1",
+            "sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+            "source_kind": "ROOT_MILESTONE_MAP"
+          }
+        ],
+        "provenance_count": 1,
+        "rollback": "Retain original paths and dirty states",
+        "source_kind": "ROOT_MILESTONE_MAP",
+        "title": "R1: Repository, artifact, chat, and recovery evidence spine",
+        "work_key": "73021E80B607C87D9F922A5DE82167B5ED0843EE662378E655A0C7D4C2E20E8C"
+      },
+      {
+        "acceptance": "Source/evidence/generated/recovery/quarantine separation plus dependency closure",
+        "action": "Complete one nonsensitive Hyperfabric package trial",
+        "authority_gate": "No wallet, trading, signing, customer, or production effect",
+        "candidate_id": "ROOT-WORK-768AFA5D7E41AA69E777",
+        "classification": "DISCOVERED",
+        "dependencies": "R1-R2; domain boundaries",
+        "eligibility": {
+          "bounded_engineering_eligible": false,
+          "discoverable": true,
+          "dispatch_authorized": false,
+          "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+          "protected_effect_eligible": false
+        },
+        "goal": "Hyperfabric/OpenClaw, Ubiquity Forge, and SoHo portfolio reconstruction",
+        "problem": "",
+        "provenance": [
+          {
+            "bytes": 8032,
+            "expected_sha256": null,
+            "last_write_utc": "2026-10-27T05:57:48.118850+00:00",
+            "occurrence": 1,
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md",
+            "record_id": "R5",
+            "sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+            "source_kind": "ROOT_MILESTONE_MAP"
+          }
+        ],
+        "provenance_count": 1,
+        "rollback": "R: staged package and original checkout retained",
+        "source_kind": "ROOT_MILESTONE_MAP",
+        "title": "R5: Hyperfabric/OpenClaw, Ubiquity Forge, and SoHo portfolio reconstruction",
+        "work_key": "768AFA5D7E41AA69E7779BA0872F547FB6407176E31F718632D09948C55E8EA2"
+      },
+      {
+        "acceptance": "Stable fingerprint match; authority/currentness predicates explicitly recorded",
+        "action": "Re-read status and continuity before each substantive wave",
+        "authority_gate": "Read-only only; no Root authority implied",
+        "candidate_id": "ROOT-WORK-890BA1CEE3D850B6420F",
+        "classification": "DISCOVERED",
+        "dependencies": "Existing bounded event",
+        "eligibility": {
+          "bounded_engineering_eligible": true,
+          "discoverable": true,
+          "dispatch_authorized": false,
+          "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+          "protected_effect_eligible": false
+        },
+        "goal": "Fresh Root status, continuity, transport, and custody readback",
+        "problem": "",
+        "provenance": [
+          {
+            "bytes": 8032,
+            "expected_sha256": null,
+            "last_write_utc": "2026-10-27T05:57:48.118850+00:00",
+            "occurrence": 1,
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md",
+            "record_id": "R0",
+            "sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+            "source_kind": "ROOT_MILESTONE_MAP"
+          }
+        ],
+        "provenance_count": 1,
+        "rollback": "Preserve readback and compare next observation",
+        "source_kind": "ROOT_MILESTONE_MAP",
+        "title": "R0: Fresh Root status, continuity, transport, and custody readback",
+        "work_key": "890BA1CEE3D850B6420F3A6BA0AB2D9AA998180E28E57660E18471DB38B411B8"
+      },
+      {
+        "acceptance": "Hashes, dependency closure, cold-open, rollback, and independent review all pass",
+        "action": "Restore one small nonsensitive package from R: into an isolated destination",
+        "authority_gate": "No irreversible cleanup",
+        "candidate_id": "ROOT-WORK-89DA44CE861559A828E5",
+        "classification": "DISCOVERED",
+        "dependencies": "R1-R6; completed reconstruction trial",
+        "eligibility": {
+          "bounded_engineering_eligible": true,
+          "discoverable": true,
+          "dispatch_authorized": false,
+          "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+          "protected_effect_eligible": false
+        },
+        "goal": "Verified working set, independent restoration, quarantine, and retirement readiness",
+        "problem": "",
+        "provenance": [
+          {
+            "bytes": 8032,
+            "expected_sha256": null,
+            "last_write_utc": "2026-10-27T05:57:48.118850+00:00",
+            "occurrence": 1,
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md",
+            "record_id": "R7",
+            "sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+            "source_kind": "ROOT_MILESTONE_MAP"
+          }
+        ],
+        "provenance_count": 1,
+        "rollback": "Quarantine old material; defer deletion",
+        "source_kind": "ROOT_MILESTONE_MAP",
+        "title": "R7: Verified working set, independent restoration, quarantine, and retirement readiness",
+        "work_key": "89DA44CE861559A828E5E627FBEF6A7E73C0B8C59A1818D684720950DAB8A445"
+      },
+      {
+        "acceptance": "Read/write, custody, delegation, approval, and rollback predicates independently tested",
+        "action": "Reconcile R041/M054 and capability boundary evidence",
+        "authority_gate": "Protected effects remain gated",
+        "candidate_id": "ROOT-WORK-9558F8C95CAB43A1AA3B",
+        "classification": "DISCOVERED",
+        "dependencies": "R0-R2 relevant evidence",
+        "eligibility": {
+          "bounded_engineering_eligible": false,
+          "discoverable": true,
+          "dispatch_authorized": false,
+          "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+          "protected_effect_eligible": false
+        },
+        "goal": "Transport and effect-side qualification",
+        "problem": "",
+        "provenance": [
+          {
+            "bytes": 8032,
+            "expected_sha256": null,
+            "last_write_utc": "2026-10-27T05:57:48.118850+00:00",
+            "occurrence": 1,
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md",
+            "record_id": "R3",
+            "sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+            "source_kind": "ROOT_MILESTONE_MAP"
+          }
+        ],
+        "provenance_count": 1,
+        "rollback": "Isolated candidate and prior transport remain available",
+        "source_kind": "ROOT_MILESTONE_MAP",
+        "title": "R3: Transport and effect-side qualification",
+        "work_key": "9558F8C95CAB43A1AA3BC8EE8B903E6466CFED65A04F0D92CFE255A0D53E0277"
+      },
+      {
+        "acceptance": "Project projection points to evidence; milestone update is meaningful and traceable",
+        "action": "Reconcile one source change into project guidance and notification rule",
+        "authority_gate": "No projection becomes authority",
+        "candidate_id": "ROOT-WORK-9B456E6EFA5374C12178",
+        "classification": "DISCOVERED",
+        "dependencies": "R1-R5 relevant lineage",
+        "eligibility": {
+          "bounded_engineering_eligible": true,
+          "discoverable": true,
+          "dispatch_authorized": false,
+          "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+          "protected_effect_eligible": false
+        },
+        "goal": "Cockpit, projects, chats, Sites, instructions, and milestone projection",
+        "problem": "",
+        "provenance": [
+          {
+            "bytes": 8032,
+            "expected_sha256": null,
+            "last_write_utc": "2026-10-27T05:57:48.118850+00:00",
+            "occurrence": 1,
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md",
+            "record_id": "R6",
+            "sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+            "source_kind": "ROOT_MILESTONE_MAP"
+          }
+        ],
+        "provenance_count": 1,
+        "rollback": "Keep prior cockpit guidance and migration index",
+        "source_kind": "ROOT_MILESTONE_MAP",
+        "title": "R6: Cockpit, projects, chats, Sites, instructions, and milestone projection",
+        "work_key": "9B456E6EFA5374C1217846FB8C0CC5759A488637FBB34AD6C1D246873DC92977"
+      },
+      {
+        "acceptance": "Custody and attestation predicates independently proven",
+        "action": "Identify actual qualified issuer and required evidence",
+        "authority_gate": "Human/Root protected gate",
+        "candidate_id": "ROOT-WORK-B9B362E8514C4EFE0921",
+        "classification": "DISCOVERED",
+        "dependencies": "R0-R7 evidence as applicable",
+        "eligibility": {
+          "bounded_engineering_eligible": false,
+          "discoverable": true,
+          "dispatch_authorized": false,
+          "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+          "protected_effect_eligible": false
+        },
+        "goal": "Qualified issuer custody and existing-event attestation readiness",
+        "problem": "",
+        "provenance": [
+          {
+            "bytes": 8032,
+            "expected_sha256": null,
+            "last_write_utc": "2026-10-27T05:57:48.118850+00:00",
+            "occurrence": 1,
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md",
+            "record_id": "R8a",
+            "sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+            "source_kind": "ROOT_MILESTONE_MAP"
+          }
+        ],
+        "provenance_count": 1,
+        "rollback": "Do not replay genesis",
+        "source_kind": "ROOT_MILESTONE_MAP",
+        "title": "R8a: Qualified issuer custody and existing-event attestation readiness",
+        "work_key": "B9B362E8514C4EFE0921243BBD9DD652DD8EE1CD68EF337CAF713F1B1CB53A80"
+      },
+      {
+        "acceptance": "Proven/hypothesis/correlation/unknown labels; dependency cycles fail closed; no duplicate primitive",
+        "action": "Map one changed contract to affected downstream consumers",
+        "authority_gate": "Analysis/proposal only",
+        "candidate_id": "ROOT-WORK-EC26E5855B0FAA5368AE",
+        "classification": "DISCOVERED",
+        "dependencies": "R0; relevant R1 evidence",
+        "eligibility": {
+          "bounded_engineering_eligible": true,
+          "discoverable": true,
+          "dispatch_authorized": false,
+          "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+          "protected_effect_eligible": false
+        },
+        "goal": "Cause/effect, capability, skill, connector, plugin, and projection reconciliation",
+        "problem": "",
+        "provenance": [
+          {
+            "bytes": 8032,
+            "expected_sha256": null,
+            "last_write_utc": "2026-10-27T05:57:48.118850+00:00",
+            "occurrence": 1,
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\docs\\ROOT_BRAIN_MILESTONE_MAP_R002.md",
+            "record_id": "R2",
+            "sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+            "source_kind": "ROOT_MILESTONE_MAP"
+          }
+        ],
+        "provenance_count": 1,
+        "rollback": "Keep prior policy and references intact",
+        "source_kind": "ROOT_MILESTONE_MAP",
+        "title": "R2: Cause/effect, capability, skill, connector, plugin, and projection reconciliation",
+        "work_key": "EC26E5855B0FAA5368AE7781324369F11B3229F3CDDFF2A9E3E254CA45A6E6AD"
+      }
+    ],
+    "rejected_source_count": 1,
+    "rejected_sources": [
+      {
+        "mismatches": [
+          {
+            "actual_sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+            "declared_path": "docs/ROOT_BRAIN_MILESTONE_MAP_R002.md",
+            "expected_sha256": "E74F5F0F05639B142624689427C36C612C45883A29E7DD7B69551E88FD53F0F3",
+            "reason": "DECLARED_SOURCE_HASH_MISMATCH"
+          },
+          {
+            "actual_sha256": "D44662F907C50BF162CA3A24A7FB2F71F31F05D8D83B0A4CFA27E8B6DA467982",
+            "declared_path": "docs/ROOT_BRAIN_PROCESS_IMPROVEMENT_REGISTER_R001.md",
+            "expected_sha256": "A0A497385BE7F56C6E71FF95810E490D04A9594120879AC68BEB29F7895D6754",
+            "reason": "DECLARED_SOURCE_HASH_MISMATCH"
+          }
+        ],
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_MILESTONE_CHECKPOINT_R004.json",
+        "reason": "STALE_DECLARED_SOURCES",
+        "source_kind": "ROOT_MILESTONE_CHECKPOINT"
+      }
+    ],
+    "rollback": "Remove only this derived discovery receipt or harness; preserve all source files and predecessor checkpoints.",
+    "schema": "BG_ROOT_OWNED_WORK_DISCOVERY_R001",
+    "source_count": 3,
+    "status": "PARTIAL"
+  }
+}

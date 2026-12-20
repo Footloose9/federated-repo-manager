@@ -1,0 +1,106 @@
+{
+  "schema": "BG_ROOT_SOVEREIGN_MESH_COCKPIT_CONSUMER_QUALIFICATION_R012",
+  "checkpoint_compatibility": "ROOT_PROJECT_CHECKPOINT_R001",
+  "receipt_type": "read_only_cockpit_packet_consumer_qualification",
+  "status": "PASS",
+  "created_utc": "2026-10-28T05:51:23.712Z",
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_COCKPIT_STATE_PACKET_R011.json",
+    "sha256": "C54FD2956D99D7E3B5B48FF6767457F1FCC6D0BE5315F82FCFC9D51E6D537EAD",
+    "preserved_unchanged": true
+  },
+  "root_observation_gate": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "protected_store_mutation": false
+  },
+  "bounded_task": {
+    "objective": "Provide a fail-closed cold-start consumer for the noncanonical cockpit packet.",
+    "behavior": [
+      "Parse and validate the packet schema and PASS disposition.",
+      "Require the exact Root observation status, fingerprint, and continuity match.",
+      "Require authority_effect NONE, no canonical Root mutation, and no protected Store mutation.",
+      "Recompute every declared local source hash by default.",
+      "Require structured held-review entries with exact human action and safe independent work.",
+      "Return a derived read model with root_authority_granted=false."
+    ],
+    "side_effects": {
+      "network_used": false,
+      "transport_opened": false,
+      "store_mutated": false,
+      "authority_granted": false
+    }
+  },
+  "source_manifest": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_cockpit_packet_consumer_r001.py",
+      "bytes": 4703,
+      "sha256": "9607A43AEDE23E7AAF32E98188DE51BE36F2B8BB1D6FE2872F6FAB50A6A52307",
+      "role": "read_only_consumer"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_mesh_cockpit_packet_consumer_r001.py",
+      "bytes": 2145,
+      "sha256": "03142F5346DE412F865EDFBFDF56D3FFDBBE1E0E54D47EDA77FC9071317733C3",
+      "role": "consumer_tests"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_COCKPIT_STATE_PACKET_R011.json",
+      "bytes": 5670,
+      "sha256": "C54FD2956D99D7E3B5B48FF6767457F1FCC6D0BE5315F82FCFC9D51E6D537EAD",
+      "role": "consumed_packet"
+    }
+  ],
+  "test_receipts": {
+    "unit_tests": "4/4 PASS",
+    "cold_process": "PASS",
+    "cold_output": {
+      "schema": "BG_ROOT_SOVEREIGN_MESH_COCKPIT_STATE_PACKET_R011",
+      "source_count": 3,
+      "source_matches": 3,
+      "held_review_ids": [
+        "MESH-PHYSICAL-USB-BLE",
+        "R019-REMOTE-MOBILE-DATA",
+        "ROOT-CURRENTNESS"
+      ],
+      "continuity_match": true,
+      "authority_effect": "NONE",
+      "root_authority_granted": false,
+      "physical_usb_c": "BLOCKED_PENDING_DEVICE_COLOCATION",
+      "physical_ble": "BLOCKED_PENDING_DEVICE_COLOCATION"
+    },
+    "negative_tests": [
+      "Altered authority_effect rejected",
+      "False continuity_match rejected",
+      "Altered source hash rejected"
+    ]
+  },
+  "acceptance": {
+    "behavior": "PASS",
+    "source_lineage": "PASS",
+    "fail_closed_tamper_handling": "PASS",
+    "authority_boundary": "PASS",
+    "independent_review": "COLD_PROCESS_SELF_READBACK_PASS",
+    "canonical_adoption": "NOT_REQUESTED"
+  },
+  "pending_work_ledger": {
+    "completed_task": "Added and qualified the read-only cockpit packet consumer with positive, cold-process, and negative tamper tests.",
+    "next_eligible_task": "Use the consumer for the next changed packet or advance physical USB-C/BLE qualification after device co-location.",
+    "blocked_task": "Physical USB-C/BLE and mobile-data remote-access observations remain held by device access and owner-side testing.",
+    "independent_safe_tasks": [
+      "Continue source-bound SEC-011 parent discovery without mutation.",
+      "Re-run the consumer when the packet changes.",
+      "Run existing offline regression after any source change."
+    ],
+    "exact_human_action": "Bring the Samsung Galaxy S23 Ultra and The_Launchpad together for USB-C/BLE testing, and separately perform the pending S23 Ultra mobile-data remote-access observation."
+  },
+  "rollback": {
+    "action": "Remove only the R012 receipt and the two consumer files; preserve R001-R011 and all referenced source evidence unchanged.",
+    "protected_state_unchanged": true
+  },
+  "next_resume": "Keep this consumer as an isolated candidate until a qualified native integration route exists; it does not publish, schedule, grant authority, or mutate Root/Project Brain state."
+}

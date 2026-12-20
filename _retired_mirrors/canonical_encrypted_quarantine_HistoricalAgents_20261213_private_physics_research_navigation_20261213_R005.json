@@ -1,0 +1,13 @@
+{
+  "status": "PRIVATE_DOWNSTREAM_POINTER_INSTALLED_UNCOMMITTED",
+  "note": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\private_unified_duality_balance_as_law_research_20261213_R005.md",
+  "note_sha256": "38b9603278e215e2fa39f89430a98962c91a6cbb42b705d125c61b5d086d1bf3",
+  "note_bytes": 4669,
+  "private_head": "33254b8cbc8ac42f5e38f8144ffea232e2b2cd82",
+  "navigation_preimage": "95a29bb8064068b1559087aef4d52bb7032b4f367e090b18ed86f4a62df7af8f",
+  "navigation_candidate": "2151967a06cd55c1a7a5ebf27b878c40618d56b5ff27fb60cb4e1f8a253f353f",
+  "canonical_entrypoint_unchanged": true,
+  "public_revision_unchanged": "fc31dd415385630a37deeef5219a470e4e1ac737",
+  "public_status_unchanged": true,
+  "native_acceptance": "NOT_ESTABLISHED"
+}

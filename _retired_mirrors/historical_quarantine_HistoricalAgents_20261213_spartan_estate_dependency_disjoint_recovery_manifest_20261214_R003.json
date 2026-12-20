@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "original_baseline": 120977,
+    "verified_before_accelerated": 28516,
+    "accelerated_completed_wave_groups": 30665,
+    "cumulative_verified": 59181,
+    "remaining": 61796,
+    "active_scope_remaining": 5821,
+    "disjoint_total": 55975,
+    "next_acquisition_groups": 35374,
+    "next_acquisition_bytes": 109448512,
+    "alternative_evidence_groups": 11182,
+    "archive_backed_in_alternative": 2301,
+    "other_groups": 9419,
+    "additional_current_unresolved_occurrences": 1913,
+    "additional_current_unresolved_distinct": 1609,
+    "latest_active_epoch": {
+      "kind": "epoch",
+      "completed": 30665,
+      "workers": 8,
+      "groups": 68,
+      "seconds": 1.2534902000043076,
+      "groups_per_second": 54.24852942589126
+    },
+    "scope": "Exact completed comparison and verified baseline joins; active scope excluded in full, alternative evidence not canonical custody; additional current identities not added to historical baseline."
+  },
+  "journal": {
+    "sha256": "519b9683b207f2bfd8175f37d19b9134e78bb253f649deeaca6b23c71e7188c7",
+    "bytes": 27417053
+  },
+  "observation": {
+    "sha256": "7ce787a539b80fb5b887c088086cbcc46e862ae4ada505e06baf5cda36552893",
+    "bytes": 1504
+  },
+  "checkpoint": {
+    "sha256": "8636c57c35f3fb3e5368aeeb5bf857d1ff0d0f6dad56fdcdccec7490e52f196d",
+    "bytes": 569115
+  },
+  "cold_readback": true
+}

@@ -1,0 +1,146 @@
+{
+    "schema":  "ROOT_FABRICA_OWNER_LOCAL_HOST_RESOURCE_REBASE_V2",
+    "captured_utc":  "2026-11-04T20:09:34.2610558Z",
+    "status":  "OWNER_LOCAL_OBSERVATION",
+    "device":  "The_Launchpad",
+    "model":  "HP Laptop 15-dy2xxx",
+    "os_last_boot":  "2026-11-04T14:13:55.8902000-05:00",
+    "bios":  "F.42",
+    "memory":  {
+                   "windows_visible_gib":  31.65,
+                   "available_gib":  19.4,
+                   "dimms":  [
+                                 {
+                                     "manufacturer":  "Samsung",
+                                     "part_number":  "M471A2K43CB1-CTD",
+                                     "capacity_gib":  16,
+                                     "speed_mtps":  2667
+                                 },
+                                 {
+                                     "manufacturer":  "Samsung",
+                                     "part_number":  "M471A2K43CB1-CTD",
+                                     "capacity_gib":  16,
+                                     "speed_mtps":  2667
+                                 }
+                             ],
+                   "pagefiles":  [
+                                     {
+                                         "path":  "C:\\pagefile.sys",
+                                         "allocated_mib":  24576,
+                                         "current_use_mib":  23,
+                                         "peak_use_mib":  23
+                                     }
+                                 ]
+               },
+    "compute":  {
+                    "cpu":  "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+                    "physical_cores":  4,
+                    "logical_processors":  8,
+                    "instant_cpu_load_pct":  74,
+                    "commit_used_gib":  12.94,
+                    "commit_limit_gib":  55.65
+                },
+    "storage":  [
+                    {
+                        "drive":  "C:",
+                        "size_gib":  475.68,
+                        "free_gib":  125.11
+                    },
+                    {
+                        "drive":  "R:",
+                        "size_gib":  230.97,
+                        "free_gib":  229.66
+                    }
+                ],
+    "processes":  {
+                      "count":  327,
+                      "largest_groups":  [
+                                             {
+                                                 "name":  "ChatGPT",
+                                                 "count":  16,
+                                                 "working_set_mib":  2905
+                                             },
+                                             {
+                                                 "name":  "chrome",
+                                                 "count":  12,
+                                                 "working_set_mib":  1761
+                                             },
+                                             {
+                                                 "name":  "svchost",
+                                                 "count":  96,
+                                                 "working_set_mib":  1676
+                                             },
+                                             {
+                                                 "name":  "Telegram",
+                                                 "count":  1,
+                                                 "working_set_mib":  613
+                                             },
+                                             {
+                                                 "name":  "node",
+                                                 "count":  8,
+                                                 "working_set_mib":  589
+                                             },
+                                             {
+                                                 "name":  "explorer",
+                                                 "count":  1,
+                                                 "working_set_mib":  559
+                                             },
+                                             {
+                                                 "name":  "MsMpEng",
+                                                 "count":  1,
+                                                 "working_set_mib":  420
+                                             },
+                                             {
+                                                 "name":  "WindowsTerminal",
+                                                 "count":  2,
+                                                 "working_set_mib":  389
+                                             },
+                                             {
+                                                 "name":  "msedgewebview2",
+                                                 "count":  6,
+                                                 "working_set_mib":  386
+                                             },
+                                             {
+                                                 "name":  "codex",
+                                                 "count":  2,
+                                                 "working_set_mib":  269
+                                             }
+                                         ]
+                  },
+    "local_model":  {
+                        "ollama_installed":  true,
+                        "models_installed":  [
+                                                 "deepseek-r1:1.5b",
+                                                 "qwen3:4b",
+                                                 "llama3.2:1b",
+                                                 "nomic-embed-text:latest",
+                                                 "llama3.2:3b"
+                                             ],
+                        "localhost_11434_listening":  null,
+                        "provider_execution_qualified":  false,
+                        "ollama_http_api_verified":  true,
+                        "ollama_http_api_model_count":  5,
+                        "model_loaded_observed":  false,
+                        "tcp_listener_probe_status":  "INCONCLUSIVE_FALSE_NEGATIVE",
+                        "inference_benchmark_status":  "NOT_PERFORMED"
+                    },
+    "convergence_context":  {
+                                "project_brain_runtime_last_observed":  "CURRENT_EPOCH_024_STORE_MATCHED",
+                                "root_native_authority_last_observed":  "NONE_NOT_ESTABLISHED",
+                                "published_catalog_last_observed":  "PB_PORTFOLIO_READY_WORK_CATALOG:4f443113e431e44ed4d8feace35e3e6a5d937010118953f6cc716c3d0e7ac587",
+                                "unresolved_r007":  "STRATEGIC_FRONTIER_COLLISION_SCOPE_DISAGREES_WITH_R006_REFERENCE",
+                                "scheduler_claim_or_execution_accepted":  false
+                            },
+    "guidance":  [
+                     "Keep a minimum available memory headroom of 6-8 GiB while benchmarking workloads",
+                     "CPU 4 physical cores limits parallel full-load inference/builds",
+                     "Do not increase worker count until scoped work, leases, identity and native authority qualify",
+                     "Keep 24 GiB pagefile while stability and commit headroom are observed",
+                     "Benchmark qwen3:4b and Ollama serving before larger model selection",
+                     "Preserve R007 catalog cutover and existing Root/PB control planes"
+                 ],
+    "effect":  "NONCANONICAL_LOCAL_RESOURCE_REPORT_ONLY",
+    "root_authority_effect":  "NONE",
+    "protected_root_pb_store_mutated":  false,
+    "supersedes_sha256":  "EB41B997DD2CF79B8C7EE8A8D04B90A452C85369B6F5B64D544F32ED5632A032"
+}

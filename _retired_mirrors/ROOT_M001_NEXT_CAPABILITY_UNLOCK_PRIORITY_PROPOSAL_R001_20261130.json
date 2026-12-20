@@ -1,0 +1,32 @@
+{
+  "schema": "BG_ROOT_R002_PRIMARY_EXECUTION_QUANTUM",
+  "work_id": "ROOT_M001_NEXT_CAPABILITY_UNLOCK_PRIORITY_R001_20261130",
+  "parent": "ORIGINAL_ROOT_M001_FABRICA_RECONSTRUCTION",
+  "kind": "ROOT_SELF_HEAL_INTEGRATION",
+  "priority": "PRIMARY",
+  "consumer": "Existing Spartan/SCM composite runtime",
+  "acceptance": "Rank 1: complete the typed capability/dispatch graph and read-only closure, then hand one exact low-risk effect to its incumbent owner.",
+  "claims_root_native_acceptance": false,
+  "claims_global_census_complete": false,
+  "requires_pb_as_root_control_plane": false,
+  "paid_api_request": false,
+  "root_runs_without_pb": true,
+  "root_work_continues_independently": true,
+  "authority_effect": "NONE",
+  "protected_effect_authorized": false,
+  "protected_mutation_granted": false,
+  "no_selected_source_writes": true,
+  "selected_root_source_modified": false,
+  "new_scheduler": false,
+  "rollback": "Plan and capability map only; no protected mutation.",
+  "learning_action": {
+    "operation": "CORRECTIVE_REPAIR",
+    "effect": {
+      "level": "REVERSIBLE_SOURCE",
+      "scope": "capability/dispatch causal closure",
+      "consumer": "existing Spartan/SCM",
+      "rollback_defined": true,
+      "source_preimage_verified": true
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "BG_ROOT_M001_SPARTAN_SAFE_ASSIMILATION_COHORT_QUALIFICATION_R001",
+  "status": "PASS_BOUNDED_SOURCE_FACULTY_QUALIFICATION_NO_MUTATION",
+  "source_evidence_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_SAFE_ASSIMILATION_COHORT_0001_SOURCE_EVIDENCE_R002_20261201.json",
+  "records": [
+    {
+      "repo": "Footloose9/ghost-of-guy-fawkes",
+      "path": "tools/hyperfabric-artifact-intake/v1.0.0/R005/Find-HyperfabricArtifact.ps1",
+      "github_blob_sha": "cdf78b97407f3a7f0d3bd3e5ee1d8abc8f52ea0b",
+      "bytes": 12729,
+      "role": "Hyperfabric source-bound artifact discovery/intake and provenance verification",
+      "disposition": "ASSIMILATE_CANDIDATE_SOURCE_INTEGRITY_FACULTY",
+      "static_flags": {
+        "strict_mode": true,
+        "stop_on_error": true,
+        "hash_contract": true,
+        "path_containment": true,
+        "reparse_guard": true,
+        "unsafe_eval": false,
+        "destructive_delete": false,
+        "network_write": false,
+        "authority_none": false,
+        "coordination_only": false
+      },
+      "limitations": [
+        "PS1 preview is bounded; full source execution and consumer integration are not claimed.",
+        "No source copy, GitHub write, or protected mutation performed."
+      ]
+    },
+    {
+      "repo": "Footloose9/ghost-of-guy-fawkes",
+      "path": "tools/hyperfabric-artifact-intake/v1.0.0/R005/Import-HyperfabricArtifact.ps1",
+      "github_blob_sha": "344b8c32213b69a8fe87f749e3cc92b5dedb69db",
+      "bytes": 35004,
+      "role": "Hyperfabric source-bound artifact discovery/intake and provenance verification",
+      "disposition": "ASSIMILATE_CANDIDATE_SOURCE_INTEGRITY_FACULTY",
+      "static_flags": {
+        "strict_mode": true,
+        "stop_on_error": true,
+        "hash_contract": true,
+        "path_containment": true,
+        "reparse_guard": false,
+        "unsafe_eval": false,
+        "destructive_delete": false,
+        "network_write": false,
+        "authority_none": false,
+        "coordination_only": false
+      },
+      "limitations": [
+        "PS1 preview is bounded; full source execution and consumer integration are not claimed.",
+        "No source copy, GitHub write, or protected mutation performed."
+      ]
+    },
+    {
+      "repo": "Footloose9/project-brain-control-plane",
+      "path": "checkpoints/PB_HUMAN_OPERATOR_CONTROL_PANEL_FEEDBACK_R001.md",
+      "github_blob_sha": "1561b4e687600bcc2d2f48953b9ce5428840dfed",
+      "bytes": 1797,
+      "role": "Human operator control-panel clarity and decision/authorization separation",
+      "disposition": "ASSIMILATE_CANDIDATE_OPERATOR_REPORTING_LESSON",
+      "static_flags": {
+        "strict_mode": false,
+        "stop_on_error": false,
+        "hash_contract": false,
+        "path_containment": false,
+        "reparse_guard": false,
+        "unsafe_eval": false,
+        "destructive_delete": false,
+        "network_write": false,
+        "authority_none": true,
+        "coordination_only": true
+      },
+      "limitations": [
+        "PS1 preview is bounded; full source execution and consumer integration are not claimed.",
+        "No source copy, GitHub write, or protected mutation performed."
+      ]
+    }
+  ],
+  "next": "Assimilate only as typed faculty references after incumbent consumer contract comparison; do not copy or execute automatically.",
+  "authority_effect": "NONE",
+  "protected_effects": 0,
+  "selected_source_modified": false
+}

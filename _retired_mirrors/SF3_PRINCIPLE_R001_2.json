@@ -1,0 +1,46 @@
+{
+  "authority_effect": "NONE",
+  "classification": "OWNER_LOCAL_RECORDED_PERMANENT_OPERATING_PRINCIPLE_CANDIDATE",
+  "derived_guidance_not_authority": true,
+  "duration": "UNTIL_EXPLICIT_HUMAN_PRINCIPAL_SUPERSESSION",
+  "implementation_boundary": "Existing PPD/focus/admission/executor/librarian; this candidate only proves one actual admission integration. No universal deployment.",
+  "live_enforcement_verified": false,
+  "no_second_control_plane": true,
+  "owner": "HUMAN_PRINCIPAL_AND_ORIGINAL_ROOT_M001",
+  "owner_intent": "Standing methodology: complete one running and recoverable end-to-end functional skeleton, then enrich incrementally. Owner expressly affirmed continuation and institutionalization on 2026-11-25.",
+  "precedence": {
+    "development_strategy": "NEXT_MATERIAL_CAUSAL_DEPENDENCY_BEFORE_OPTIONAL_REFINEMENT",
+    "effect_authority": "EXISTING_EFFECT_SPECIFIC_GATES_RETAINED",
+    "integrity": "NON_COMPENSATORY"
+  },
+  "principle_id": "PRINCIPLE:SKELETON_FIRST",
+  "required_work_fields": [
+    "objective",
+    "dependency",
+    "reuse",
+    "increment",
+    "acceptance",
+    "resume_anchor",
+    "next_dependency"
+  ],
+  "revision": 1,
+  "root_native_accepted": false,
+  "rules": {
+    "SF01": "Trace the human-approved end-to-end functional objective and the material dependency being closed.",
+    "SF02": "Reuse exact qualified existing modules and receipt paths before adding components; justify any unavoidable reconstruction.",
+    "SF03": "Choose a bounded increment with a real intended consumer and measurable end-to-end acceptance.",
+    "SF04": "Preserve exact source, collision and effect-specific authority; missing higher assurance cannot veto independent permissible work.",
+    "SF05": "At worker initialization and resumption derive a source-bound focus envelope; permit relevant discovery without silent reassignment.",
+    "SF06": "Deliver durable causal evidence, independent readback, explicit gaps, restart anchor and next eligible dependency.",
+    "SF07": "Record drift or incidental issues in existing corrective learning and side lanes; do not manufacture priority or duplicate controllers."
+  },
+  "schema": "BG_FABRICA_ULTIMA_OPERATING_PRINCIPLE_V1",
+  "scope": "ORIGINAL_ROOT_M001_FABRICA_ULTIMA_DEVELOPMENT",
+  "sources": {
+    "ROOT_M001_HUMAN_INTENT_PPD_UNIVERSAL_GRAPH_R005_20261122_C8W5/R005_HUMAN_PRINCIPAL_VALUES_GOALS_INTENT_CANDIDATES.json": "2C4ACE3386A31A14D7E0A408DA11BC83009787ED5A2576F133654C65015658AB",
+    "ROOT_M001_PPD_INTEGRITY_FIRST_DYNAMIC_FRONTIER_R002_20261120_M8Q4/INTEGRITY_FIRST_POLICY_R002.json": "93FB3AAE6A72230E983C1F833351DCBFBD5B10CC8D53EBA5E4DBDEC305D1E43D",
+    "ROOT_M001_R021_MANDATORY_FOCUS_POROUS_DISCOVERY_SKELETON_20261123_B7K9/R021_INDEPENDENT_REQUIRED_FOCUS_SEARCH_ZOOM_SIDELANE_NEGATIVE_QA.json": "2D015F53F3ECFAD1A2D553172278117A90A20BF4D2BC513B8BBCBB5D483F075F",
+    "ROOT_M001_SKELETON_FIRST_OWNER_DIRECTIVE_R001_20261121_Q7M3/HUMAN_PRINCIPAL_SKELETON_FIRST_PRIME_DIRECTIVE_R001.md": "DBE03296BC1CE806EDCE5B960A0FF55FB72BCCA64B6000C764C3E788405BE03D",
+    "ROOT_M001_SKELETON_FIRST_OWNER_DIRECTIVE_R001_20261121_Q7M3/SKELETON_FIRST_DEPENDENCY_DAG_R001.json": "23DB09F0AFE4B76FD50B86530EA2F5200B9B2FE7D09C768E1CBD52F3D4A350B8"
+  }
+}

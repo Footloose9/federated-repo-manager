@@ -1,0 +1,94 @@
+{
+  "preparation": {
+    "scope": "Existing downstream knowledge navigation only, 12 exact existing receipt anchors; no alternate entrypoint, source adoption, worker change or retirement",
+    "preimage": {
+      "sha256": "6c57d5fbee9f0d368325c04e4f3afb2bd5321d0f3de2225addfdd2e014285c9a",
+      "bytes": 8883
+    },
+    "candidate": {
+      "sha256": "b7928d52ee6c5d39f4cf1838b503533b824df1358c4f2ce1da7b3d6c94d5331f",
+      "bytes": 13585
+    },
+    "anchors": [
+      {
+        "purpose": "Foundational owner definitions and source receipts",
+        "filename": "historical_truth_authority_definition_recovery_20261213_R001.json",
+        "sha256": "2981268a3a6a2486cd8b507852f7f17df9b83dd561bdd876e38b4ba189a44b9b",
+        "bytes": 6157
+      },
+      {
+        "purpose": "Exact definition revisions and unresolved historical digest method",
+        "filename": "historical_definition_content_projection_20261213_R001.json",
+        "sha256": "aa35336b681c4734be077cc777eff07a84edf71c7086996331a3ebbb4f9915ba",
+        "bytes": 11986
+      },
+      {
+        "purpose": "SCM original design, retrieval, evidence and model experiments",
+        "filename": "historical_small_concept_model_source_recovery_20261213_R001.json",
+        "sha256": "60d5e23205a7c928c9601825657523cc1f8ef051fb9a5493415a319bbac1d2db",
+        "bytes": 2141
+      },
+      {
+        "purpose": "Additional SCM census and model research; cross-model naming collision",
+        "filename": "historical_model_identity_additional_donor_recovery_20261213_R002.json",
+        "sha256": "11851d97b5e59ea365e58fdea4cd93236b963847ceabb6a67ca7f7c4db8d9604",
+        "bytes": 5295
+      },
+      {
+        "purpose": "Recursive differentiation and corrected interpretation examples",
+        "filename": "historical_identity_collision_native_learning_20261213_R001.json",
+        "sha256": "7033e25e4ef296379219c54dc3a14e9c4ab3fe2aed9dcc87291e74f5cc773609",
+        "bytes": 10641
+      },
+      {
+        "purpose": "Faculty source variants, static AST observations, original occurrences",
+        "filename": "historical_faculty_source_material_projection_20261213_R001.json",
+        "sha256": "fcfc3d4fe0894d1a9ec75dd4d5feacbb71387cfb50b7de88f6f3695112428085",
+        "bytes": 285060
+      },
+      {
+        "purpose": "Merged exact-content comparison and original journal locators",
+        "filename": "historical_estate_merged_custody_projection_20261213_R002.jsonl",
+        "sha256": "a922fecca540fb4de3d06b74f32e1ac4b3708610ab9c439ae0071cdd2b9903f8",
+        "bytes": 44709931
+      },
+      {
+        "purpose": "First priority cohort, 670 verified payloads and nine later resolved",
+        "filename": "historical_estate_priority_payload_custody_20261213_R003.jsonl",
+        "sha256": "ecfcd702975c2b936796b7dbe273a0d569df3663d0808d8a78bde19197bdad16",
+        "bytes": 422273
+      },
+      {
+        "purpose": "Nine extended-path recoveries completing 679 of 679",
+        "filename": "historical_estate_priority_payload_exception_recovery_20261213_R004.json",
+        "sha256": "2a02704f5d2adc393cc90a2e47013f519f276a5af54d4a498058d66ba43dc386",
+        "bytes": 12014
+      },
+      {
+        "purpose": "All comparison generations; no omitted historical content keys",
+        "filename": "historical_estate_superseded_payload_reconciliation_20261213_R001.json",
+        "sha256": "3c33dd0850af8fee75421a5bb37f776838f203312cfe93b42d729804f2037022",
+        "bytes": 621
+      },
+      {
+        "purpose": "526 receipt-referenced regular payloads verified; link/incomplete exceptions distinct",
+        "filename": "historical_retirement_receipt_payload_closure_20261213_R001.jsonl",
+        "sha256": "cdfd691243659ba03166fda2bb9021792b4d2b50bae455c8028b442b1f1a37e3",
+        "bytes": 219693
+      },
+      {
+        "purpose": "Six mislabeled TAR/GZIP containers, eight unique recovered regular payloads",
+        "filename": "historical_mislabeled_gzip_archive_recovery_20261213_R004.json",
+        "sha256": "43ce580b457defa8dfeb1588ff582d9f4831634e725dbbe9a8950b12654278eb",
+        "bytes": 20321
+      }
+    ],
+    "base_head": "a202c34382113553e7c45c7fb1919381e57b72df",
+    "status": "PREPARED"
+  },
+  "commit": "6f67ec27768eb1767f333f05846984106cf4af1e",
+  "installed_sha256": "b7928d52ee6c5d39f4cf1838b503533b824df1358c4f2ce1da7b3d6c94d5331f",
+  "canonical_sha256": "594f39e6f96fd7e293e410f2e632d88849a1f5a58c0e5e45ed581af192312c40",
+  "status": "INSTALLED_READBACK_VERIFIED",
+  "workspace_status": "M Faculties/pneuma_continuity.py\n?? Core/events.py\n?? Faculties/coordination.py\n?? Faculties/scm_slm/\n?? Tests/test_coordination.py\n?? Tests/test_scm_slm.py"
+}

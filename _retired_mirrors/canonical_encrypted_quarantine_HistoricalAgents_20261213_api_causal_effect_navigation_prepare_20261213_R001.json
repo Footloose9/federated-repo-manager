@@ -1,0 +1,38 @@
+{
+  "scope": "Downstream knowledge navigation only; verified API outputs and native contract evidence. No active implementation edits or Root acceptance claim.",
+  "preimage": {
+    "sha256": "66ac35063c68894d87b6d695d70519ece056273fbe4128e4354441ac13db096c",
+    "bytes": 24316
+  },
+  "candidate": {
+    "sha256": "97157175194874106af830043f6f00c508a7349d5a80194289879cae617a94a7",
+    "bytes": 26079
+  },
+  "anchors": [
+    {
+      "purpose": "Anima corrected restoration, unresolved causal-parent and replay behavior",
+      "filename": "anima_ariadne_native_continuity_cross_transfer_20261213_R003.json",
+      "sha256": "e29f1104c93ed36b8211f38e861f2a7e8ca8d7a1a8284a2542f03087082e859f",
+      "bytes": 2395
+    },
+    {
+      "purpose": "Existing typed semantics: five comparisons and four evidence-state cases",
+      "filename": "api_typed_semantic_contract_cross_transfer_20261213_R001.json",
+      "sha256": "f6d924d6532e7b7f6d190f3d1939dcd14ae848303b74e271291aaa7fc2d5fc6a",
+      "bytes": 4926
+    }
+  ],
+  "api_keys": [
+    [
+      "Astra causal replay",
+      "5596ab34f986bcc9e443d85b0b1ab911261c67759506e37b66b41c9440d78d1a",
+      20768
+    ],
+    [
+      "Sol typed effect proof",
+      "1e8c76c97748bc6f5d0851d193bc5fa0d1a9e27d6848f28a5f794a26e41844a4",
+      15721
+    ]
+  ],
+  "head": "84a9a2557a4103871e1527201f760a7e396c8445"
+}

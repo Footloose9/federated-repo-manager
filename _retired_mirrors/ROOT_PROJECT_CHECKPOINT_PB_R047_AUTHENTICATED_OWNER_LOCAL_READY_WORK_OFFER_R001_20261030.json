@@ -1,0 +1,41 @@
+{
+  "external_worker_identity_cryptographic": false,
+  "immutable_checkin_deployment_id": "bc584c11817194f9",
+  "live_hive_capsule_count": 1,
+  "live_ready_catalog_entries": 2,
+  "native_checkin_result_sha256": "28CF1A86CD90EE92FF5A3590CA5C01559AA607B79BDA15DBBD837D797092265C",
+  "next": "SOURCE_BOUND_EXACT_CONTEXT_HYDRATION_AND_WORKER_EXECUTION_CUSTODY",
+  "owner_local_caller_authenticated": true,
+  "pb_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+  "pb_store_sha256": "A85375FCB35B0ED6CDD1A3F854065E157902854D288DF99279AB7A8C55DD4BE3",
+  "portfolio_dispatch_status": "PORTFOLIO_DISPATCH_OFFER",
+  "positive_native_checkin_receipt_sha256": "1C6B15E56D16C851D316BB3E04AE5CD374E475994FDA62321DA8723191E6F8D5",
+  "predecessor_r046_sha256": "C39ADE1FCFAE20B0366911A7CAD7BBB6CE892CE0ED919DF31EC6E8AA4C87ED01",
+  "protected_store_mutated": false,
+  "provider_auto_execute": false,
+  "provider_calls_performed": false,
+  "replay_protection_durable": true,
+  "request_replay_denied": "OWNER_LOCAL_SESSION_REQUEST_REPLAY",
+  "root_cryptographic_currentness": "NOT_ESTABLISHED",
+  "root_first_status": "ROOT_PORTFOLIO_SELECTED",
+  "schema": "BG_PB_R047_AUTHENTICATED_OWNER_LOCAL_READY_WORK_OFFER_V1",
+  "selected_binding_sha256": "5ED643062019EC73BC3AC9E63097762C72559E751C21AD06448D368054B03466",
+  "selected_capabilities": [
+    "RETRIEVE"
+  ],
+  "selected_catalog_sha256": "F3DD143E201D19BE0DA1ABEEA06B01686224D2633CAB88BEB37174E4A4F4B0B4",
+  "selected_context_refs": [
+    "PB_BRAIN_STORE_SHA256:d6430fe7205c2b142ca39424155696d3c0b753475b10d2611faf363105dbb35e",
+    "PB_STRATIFIED_WORK_FIELD:f8598e3a6b850c1072e580497a5faf3e33c2b482dc6dab03bb0f6262a7e4e53d",
+    "PB_WORK_LANDSCAPE_GOAL_GAP:657ee82ae26acb1ba23df1617ee8c293f8d7019a2111892b0e6af4f5732baac7"
+  ],
+  "selected_offer_work_id": "PB_FRONTIER:LEGACY_REMATERIALIZED:ba325ab07e702cdaaad59e1f130d4b4215158ba59e5f7e6bacf1b9b72928dc31",
+  "selected_offer_work_quantum": "PB_FRONTIER:FRONTIER_EVALUATION:77e44469bd5f7c50f37b38c2af5ae4e7889132cbec0bf866a9c9e303002be36c",
+  "selected_runtime_sha256": "882CD80E717981AEC2FC1194EABC4B82BB46C35E06AEB15CEB9AEED1A9CF146F",
+  "selection_created_task_or_lease": false,
+  "selection_is_execution_authority": false,
+  "source_state_ref": "PB_COMPOSITE_READY_WORK_SOURCE_STATE:391a926af6e978fc0b82bbd64a99cd81c88a0442e3842940aa1c728f7dd76a85",
+  "status": "LIVE_WINDOWS_OWNER_INGRESS_TO_CURRENT_ROOT_FIRST_WORK_OFFER_VERIFIED",
+  "verified_at_utc": "2026-10-30T03:33:48.878388Z",
+  "worker_identity_class": "SELF_DECLARED_CHECK_IN"
+}

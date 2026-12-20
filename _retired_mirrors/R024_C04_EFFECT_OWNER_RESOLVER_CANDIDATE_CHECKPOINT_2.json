@@ -1,0 +1,67 @@
+{
+  "schema": "BLUEPRINT_GENESIS_R024_C04_EFFECT_OWNER_RESOLVER_CANDIDATE_CHECKPOINT_V1",
+  "classification": "OWNER_LOCAL_VERIFIED_NONAUTHORITATIVE",
+  "candidate_worktree": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_C04_EFFECT_OWNER_RESOLVER_R024_20261109",
+  "branch": "codex/r024-c04-effect-owner-resolver-candidate",
+  "base_selected_root_commit": "9cb3f145a666d185760c8770c5019eb6f8197ef1",
+  "candidate_commit": "acf0b18c292c5787628fcbb8fbd23dd33adb431e",
+  "source": {
+    "path": "src/root_c04_effect_owner_resolver_candidate.py",
+    "sha256": "C1886F2DCA074DED45F8CBE03B05982FD756E84382AD9E22AA6B08266D7E43D4"
+  },
+  "integration_source": {
+    "path": "src/root_c04_candidate_receiver_integration.py",
+    "sha256": "B647F2C480F3C6B0ECFE2B3D957C99487518712920C07BB2BDC3165A0AF59EEE"
+  },
+  "tests": {
+    "paths": [
+      "tests/test_r024_effect_owner_resolver_candidate.py",
+      "tests/test_r024_c04_receiver_integration_candidate.py"
+    ],
+    "sha256": {
+      "tests/test_r024_effect_owner_resolver_candidate.py": "3E8CCEA1509FC673239369C906D24880C847E76331CFD240A7ADA938E6B00475",
+      "tests/test_r024_c04_receiver_integration_candidate.py": "9D872B64F1B36A2031F866EC29BCE762782B6096D54498C9FD9C8085EE090FB5"
+    },
+    "cold_run_a": "10/10 PASS",
+    "cold_run_b": "10/10 PASS",
+    "command": "C:\\Python312\\python.exe -I -B -m unittest discover -s tests -p test_r024*.py -q",
+    "fresh_process_cold_receiver_readback": "PASS",
+    "compatibility_regressions": {
+      "test_c04*.py": "9/9 PASS",
+      "test_r003_causal_learning_operational_r001.py": "9/9 PASS"
+    },
+    "broad_suite_disposition": {
+      "command": "C:\\Python312\\python.exe -I -B -m unittest discover -s tests -p test_*.py -q",
+      "tests_run": 572,
+      "errors": 43,
+      "status": "NOT_ACCEPTED_ENVIRONMENT_FIXTURE_INCOMPLETE",
+      "reason": "43 errors were unrelated missing scripts package imports or absent non-Git R022/native fixture files; no C04 candidate test failure was reported."
+    }
+  },
+  "implemented": [
+    "signed candidate registrar snapshot verification",
+    "exact receiver, process, release, source, generation, destination, capability, grant and ACK-store binding",
+    "effect-owner attestation verification",
+    "expiry and revocation refusal",
+    "SQLite nonce replay refusal with explicit Windows connection closure",
+    "no caller-supplied trusted context interface"
+    ,"resolver-to-existing-C04-receiver join with task-bound authorization before effect"
+  ],
+  "negative_evidence": [
+    "replayed nonce refused",
+    "runtime-generation mismatch refused",
+    "tampered registrar signature refused",
+    "expired snapshot refused",
+    "revoked snapshot refused",
+    "existing selected-receiver gate refused caller-supplied trust context"
+  ],
+  "authority": {
+    "native_registration": false,
+    "native_acceptance": false,
+    "native_librarian_ack": "NOT_ESTABLISHED",
+    "authority_effect": "NONE",
+    "protected_state_modified": false
+  },
+  "remaining_predicate": "C04_NATIVE_EFFECT_OWNER_RESOLVER_NOT_ESTABLISHED: actual registrar-controlled enrollment, authenticated lifecycle owner, scoped grant issuance, effect-side acceptance, native ACK and independent readback are still required before selected-source integration or protected use.",
+  "rollback": "Remove or archive the isolated candidate worktree and restore the selected source unchanged; no selected source, live Root/PB service, protected Store, credentials or production route was modified."
+}

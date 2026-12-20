@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "counts": {
+      "proof_outcomes": 1362,
+      "runtime_achievements": 1773,
+      "learning_rules": 77,
+      "SINGLE_RECORDED_REPRESENTATION": 712
+    },
+    "distinct_event_ids": 712,
+    "distinct_event_record_variants": 712,
+    "distinct_rule_representations": 15,
+    "rule_occurrences": 77,
+    "scope": "Exact canonical JSON representation identity of historical records, source occurrence pointers preserved. Multiple representations may reflect enrichment or conflict; no adjudication or live authority."
+  },
+  "observation": {
+    "sha256": "26a01cfe780ee8c8fe8d94d5f58fe7eebd10fd6566db92a80a144d109da71220",
+    "bytes": 960111
+  },
+  "checkpoint": {
+    "sha256": "c3afad8d59ff45a0190527fe02adfae39641e51ca7bd967cb5d9918869e486bd",
+    "bytes": 298287
+  },
+  "cold_readback": true
+}

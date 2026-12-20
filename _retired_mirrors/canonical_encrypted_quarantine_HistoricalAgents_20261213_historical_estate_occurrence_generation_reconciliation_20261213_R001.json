@@ -1,0 +1,14 @@
+{
+  "projection_sha256": "a922fecca540fb4de3d06b74f32e1ac4b3708610ab9c439ae0071cdd2b9903f8",
+  "api_research_sha256": "11d020ef656a56806b2fbea8112164c33d5269ad0e61841caa11fca77ff665b3",
+  "summary": {
+    "historical_matched_occurrences": 512072,
+    "distinct_exact_path_strings": 512072,
+    "multiple_observation_paths": 0,
+    "multiple_content_identity_paths": 0,
+    "different_size_identity_paths": 0,
+    "scope": "Exact recorded path strings only, not Windows path equivalence, current file identity, live file count or authority"
+  },
+  "multiple_content_observations": [],
+  "repeated_same_identity_paths": []
+}

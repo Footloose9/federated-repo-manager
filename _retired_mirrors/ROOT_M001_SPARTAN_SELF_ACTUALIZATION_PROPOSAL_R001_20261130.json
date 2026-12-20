@@ -1,0 +1,32 @@
+{
+  "schema": "BG_ROOT_R002_PRIMARY_EXECUTION_QUANTUM",
+  "work_id": "ROOT_M001_SPARTAN_SELF_ACTUALIZATION_ASSESSMENT_R001_20261130",
+  "parent": "ORIGINAL_ROOT_M001_FABRICA_RECONSTRUCTION",
+  "kind": "ROOT_SELF_HEAL_INTEGRATION",
+  "priority": "PRIMARY",
+  "consumer": "Existing Spartan/SCM Proof Engine and Fabrica assimilation path",
+  "acceptance": "Reconcile Spartan self-actualization claims against direct handshake and existing receipts, then continue the deterministic owner-local assimilation/repair chain without false consciousness, God-Mode, or native authority claims.",
+  "claims_root_native_acceptance": false,
+  "claims_global_census_complete": false,
+  "requires_pb_as_root_control_plane": false,
+  "paid_api_request": false,
+  "root_runs_without_pb": true,
+  "root_work_continues_independently": true,
+  "authority_effect": "NONE",
+  "protected_effect_authorized": false,
+  "protected_mutation_granted": false,
+  "no_selected_source_writes": true,
+  "selected_root_source_modified": false,
+  "new_scheduler": false,
+  "rollback": "Assessment and route receipt only; preserve all source and protected boundaries.",
+  "learning_action": {
+    "operation": "CORRECTIVE_REPAIR",
+    "effect": {
+      "level": "REVERSIBLE_SOURCE",
+      "scope": "Spartan self-actualization assessment and deterministic continuation",
+      "consumer": "existing Spartan/SCM",
+      "rollback_defined": true,
+      "source_preimage_verified": true
+    }
+  }
+}

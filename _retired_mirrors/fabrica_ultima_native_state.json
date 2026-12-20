@@ -1,0 +1,104 @@
+{
+  "cycle": 3,
+  "total_missions": 99,
+  "fused_intelligence_modules": [
+    {
+      "module": "Baseboard",
+      "cycle": 1,
+      "timestamp": "2026-12-12T05:37:57.002892Z",
+      "result": {
+        "module": "Baseboard",
+        "probes": {
+          "wmi": {
+            "success": false,
+            "error": "[WinError 2] The system cannot find the file specified"
+          },
+          "registry": {
+            "success": true,
+            "value": "87FE",
+            "type": 1
+          }
+        },
+        "timestamp": "2026-12-12T05:37:57.002892Z",
+        "capabilities_used": [
+          "registry"
+        ]
+      }
+    },
+    {
+      "module": "Video",
+      "cycle": 2,
+      "timestamp": "2026-12-12T05:38:53.815905Z",
+      "result": {
+        "module": "Video",
+        "probes": {
+          "wmi": {
+            "success": false,
+            "error": "[WinError 2] The system cannot find the file specified"
+          },
+          "powershell": {
+            "success": true,
+            "stdout": "Name                         AdapterRAM DriverVersion\n----                         ---------- -------------\nIntel(R) Iris(R) Xe Graphics  134217728 31.0.101.5186",
+            "stderr": "",
+            "returncode": 0
+          }
+        },
+        "timestamp": "2026-12-12T05:38:53.815880Z",
+        "capabilities_used": [
+          "powershell"
+        ]
+      }
+    },
+    {
+      "module": "Memory",
+      "cycle": 3,
+      "timestamp": "2026-12-12T05:40:47.998709Z",
+      "result": {
+        "module": "Memory",
+        "probes": {
+          "wmi": {
+            "success": false,
+            "error": "[WinError 2] The system cannot find the file specified"
+          },
+          "powershell": {
+            "success": true,
+            "stdout": "TotalGB\n-------\n     32",
+            "stderr": "",
+            "returncode": 0
+          }
+        },
+        "timestamp": "2026-12-12T05:40:47.998709Z",
+        "capabilities_used": [
+          "powershell"
+        ]
+      }
+    }
+  ],
+  "verification_status": {
+    "kernel_autonomy": true,
+    "wmi_introspection": false,
+    "etw_observability": false,
+    "powershell_automation": true,
+    "winrt_com_interop": false,
+    "hyperv_isolation": true,
+    "winml_acceleration": false,
+    "directstorage_io": false,
+    "registry_sync": true,
+    "task_orchestration": true,
+    "credential_guard": true,
+    "vbs_security": true
+  },
+  "last_update": "2026-12-12T05:40:48.673800Z",
+  "capabilities": {
+    "powershell": true,
+    "wmi": false,
+    "etw": false,
+    "registry": true,
+    "task_scheduler": true,
+    "winrt": false,
+    "hyperv": true,
+    "winml": false,
+    "directstorage": false
+  },
+  "directive": "EXCELSIOR"
+}

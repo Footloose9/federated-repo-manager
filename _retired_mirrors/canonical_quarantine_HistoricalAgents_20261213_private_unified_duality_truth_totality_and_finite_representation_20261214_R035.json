@@ -1,0 +1,226 @@
+{
+  "principal_clarification": "Truth with a capital T is all that is, was, and ever will be, which cannot be measured and cannot be known in its entirety. Lower truths emanate from such; even falsehoods, lies and deceptions belong to actuality. Everything other than capital-T Truth is described as a deception of the entirety.",
+  "sources": {
+    "UD_R005": {
+      "sha256": "c374d40e3246f3e2c28c5dfe7dfe76487734d97f1ba35fad9ce114408dcb04ef",
+      "bytes": 11540
+    },
+    "UD_R006": {
+      "sha256": "b5416270d6284db8fa7d7f884e6c80d3fa7c874f905b4dd401bd8cd658b4ef79",
+      "bytes": 14032
+    },
+    "UD_R009": {
+      "sha256": "194476d118c00e37f99a19d021ce3eae357df77a72c1215af7c099a386854b27",
+      "bytes": 17936
+    },
+    "UD_R010": {
+      "sha256": "0da079d6873349c823577e767c4d0f2c50a26371f3f356fa08ea7861532957d5",
+      "bytes": 15106
+    },
+    "relational": {
+      "sha256": "0cc187a4782c396941fe5e15b488d54b896a5e3b81d19dcd31e73161c0982ff0",
+      "bytes": 4665
+    },
+    "vector_plane": {
+      "sha256": "9ee9b42e7f69a73c3cfed9bebe749241d5f4e8de44860a2830dcfe53a272088f",
+      "bytes": 4336
+    },
+    "frontier": {
+      "sha256": "9303f8719ccf17f60fa77f34d7eda103b944493c5cca1a9f9eb9f6b43800ae7d",
+      "bytes": 280447
+    },
+    "continuity": {
+      "sha256": "96bea55a5a0a58844643e225b0034a5ce63352c13164f45a16692cfbea859abb",
+      "bytes": 17265
+    },
+    "UD_R004": {
+      "sha256": "3d63b61f168b853e1c2a200a5c482990d5910f212cc5c2a4ecac066cc80e3aed",
+      "bytes": 12407
+    }
+  },
+  "reconciliation": {
+    "Truth": "Principal metaphysical definition of total actuality, including all actual occurrences and relationships. Inexhaustibility is a premise, not universal theorem. The status of future actuality does not independently establish determinism.",
+    "lower_truth": "True scoped proposition concerning actuality, not necessarily complete description. The occurrence of an assertion, perception or deception is distinct from truth of its content.",
+    "deception": "Preserve Principal's broad philosophical use as incompleteness or nonidentity of representation with totality. Distinguish ordinary intentional deception, misleading implication, error, selective omission and honest partial truth. Incompleteness alone neither entails falsity nor intent. The truth of a statement is relative to its specified proposition, not subjective preference.",
+    "recursive": "Representations, observers and errors belong to actuality; statements about them can be represented again without making their content true. Exact mathematical correspondences preserve scoped structure, not all actuality. An honest map may be exact in its domain without being the territory.",
+    "epistemic_boundary": "Avoid self-undermining assertion that every statement other than T is false; avoid deriving superiority, omniscience or absolute unknowability from definitions. This synthesis is proposed research, not authority."
+  },
+  "finite_checks": {
+    "assertion_cases": [
+      {
+        "actual": false,
+        "asserted": false,
+        "believed": false,
+        "intent_to_mislead": false,
+        "report_occurs": true,
+        "content_true": true,
+        "sincere": true,
+        "knowingly_or_believed_false": false
+      },
+      {
+        "actual": false,
+        "asserted": false,
+        "believed": false,
+        "intent_to_mislead": true,
+        "report_occurs": true,
+        "content_true": true,
+        "sincere": true,
+        "knowingly_or_believed_false": false
+      },
+      {
+        "actual": false,
+        "asserted": false,
+        "believed": true,
+        "intent_to_mislead": false,
+        "report_occurs": true,
+        "content_true": true,
+        "sincere": false,
+        "knowingly_or_believed_false": true
+      },
+      {
+        "actual": false,
+        "asserted": false,
+        "believed": true,
+        "intent_to_mislead": true,
+        "report_occurs": true,
+        "content_true": true,
+        "sincere": false,
+        "knowingly_or_believed_false": true
+      },
+      {
+        "actual": false,
+        "asserted": true,
+        "believed": false,
+        "intent_to_mislead": false,
+        "report_occurs": true,
+        "content_true": false,
+        "sincere": false,
+        "knowingly_or_believed_false": true
+      },
+      {
+        "actual": false,
+        "asserted": true,
+        "believed": false,
+        "intent_to_mislead": true,
+        "report_occurs": true,
+        "content_true": false,
+        "sincere": false,
+        "knowingly_or_believed_false": true
+      },
+      {
+        "actual": false,
+        "asserted": true,
+        "believed": true,
+        "intent_to_mislead": false,
+        "report_occurs": true,
+        "content_true": false,
+        "sincere": true,
+        "knowingly_or_believed_false": false
+      },
+      {
+        "actual": false,
+        "asserted": true,
+        "believed": true,
+        "intent_to_mislead": true,
+        "report_occurs": true,
+        "content_true": false,
+        "sincere": true,
+        "knowingly_or_believed_false": false
+      },
+      {
+        "actual": true,
+        "asserted": false,
+        "believed": false,
+        "intent_to_mislead": false,
+        "report_occurs": true,
+        "content_true": false,
+        "sincere": true,
+        "knowingly_or_believed_false": false
+      },
+      {
+        "actual": true,
+        "asserted": false,
+        "believed": false,
+        "intent_to_mislead": true,
+        "report_occurs": true,
+        "content_true": false,
+        "sincere": true,
+        "knowingly_or_believed_false": false
+      },
+      {
+        "actual": true,
+        "asserted": false,
+        "believed": true,
+        "intent_to_mislead": false,
+        "report_occurs": true,
+        "content_true": false,
+        "sincere": false,
+        "knowingly_or_believed_false": true
+      },
+      {
+        "actual": true,
+        "asserted": false,
+        "believed": true,
+        "intent_to_mislead": true,
+        "report_occurs": true,
+        "content_true": false,
+        "sincere": false,
+        "knowingly_or_believed_false": true
+      },
+      {
+        "actual": true,
+        "asserted": true,
+        "believed": false,
+        "intent_to_mislead": false,
+        "report_occurs": true,
+        "content_true": true,
+        "sincere": false,
+        "knowingly_or_believed_false": true
+      },
+      {
+        "actual": true,
+        "asserted": true,
+        "believed": false,
+        "intent_to_mislead": true,
+        "report_occurs": true,
+        "content_true": true,
+        "sincere": false,
+        "knowingly_or_believed_false": true
+      },
+      {
+        "actual": true,
+        "asserted": true,
+        "believed": true,
+        "intent_to_mislead": false,
+        "report_occurs": true,
+        "content_true": true,
+        "sincere": true,
+        "knowingly_or_believed_false": false
+      },
+      {
+        "actual": true,
+        "asserted": true,
+        "believed": true,
+        "intent_to_mislead": true,
+        "report_occurs": true,
+        "content_true": true,
+        "sincere": true,
+        "knowingly_or_believed_false": false
+      }
+    ],
+    "partial_observation": {
+      "candidate_histories": 8,
+      "compatible_histories": 4,
+      "observation": "first bit equals 1",
+      "truth_in_actual_fixture": true,
+      "complete_identification": false
+    },
+    "scope": "Finite illustrative truth and belief assignments; not adjudication of actual human intent, exhaustive metaphysical proof or full semantic theory."
+  },
+  "frontier_preserved": {
+    "sha256": "9303f8719ccf17f60fa77f34d7eda103b944493c5cca1a9f9eb9f6b43800ae7d",
+    "bytes": 280447
+  },
+  "authority_effect": "NONE",
+  "native_root_accepted": false
+}

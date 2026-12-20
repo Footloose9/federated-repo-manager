@@ -1,0 +1,105 @@
+{
+  "schema": "BG_ROOT_SOVEREIGN_MESH_OFFLINE_PERFORMANCE_RECEIPT_R008",
+  "receipt_type": "bounded_reversible_offline_performance_benchmark",
+  "status": "PASS",
+  "created_utc": "2026-10-28T04:51:22.860Z",
+  "authority_boundary": {
+    "root_authority_effect": "NONE",
+    "protected_store_mutation": false,
+    "network_used": false,
+    "physical_transport_claim": "NONE",
+    "root_currentness": "NOT_ESTABLISHED",
+    "canonical_adoption": false
+  },
+  "root_observation_gate": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "continuity_readback_status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_only": true
+  },
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_PHYSICAL_OFFLINE_READINESS_DIAGNOSTIC_R007.json",
+    "sha256": "6C08B69898F483FB9D9DE85E2B8ADBD2EF1D344EBC2D17B9AA7A6AE39F4B21DE",
+    "preserved_unchanged": true
+  },
+  "bounded_task": {
+    "objective": "Measure offline signed-delta verification and apply performance using the existing isolated R026/R001 proof-of-concept.",
+    "scope": "Ephemeral Ed25519 identity, temporary receiver state, bounded payload and sample count, no sockets, no network adapters, no Root or Project Brain Store access.",
+    "tooling_defect": {
+      "initial_result": "FAIL",
+      "finding": "python -I direct invocation did not place the work directory on sys.path, so the local POC import failed.",
+      "repair": "Added an explicit resolved-work-directory import path in the benchmark entry point.",
+      "retest_result": "PASS"
+    }
+  },
+  "benchmark": {
+    "schema": "BG_ROOT_SOVEREIGN_MESH_OFFLINE_PERFORMANCE_BENCHMARK_R001",
+    "status": "PASS",
+    "sample_count": 128,
+    "payload_size_bytes": 256,
+    "verified_count": 128,
+    "applied_count": 128,
+    "verification_mean_ms": 0.455509,
+    "verification_p95_ms": 0.701525,
+    "apply_mean_ms": 2.659505,
+    "apply_p95_ms": 3.560285,
+    "tracemalloc_current_bytes": 404133,
+    "tracemalloc_peak_bytes": 467307,
+    "network_used": false,
+    "authority_effect": "NONE",
+    "protected_store_mutation": false,
+    "physical_transport_claim": "NONE"
+  },
+  "execution_receipts": [
+    {
+      "command": "python -I -m unittest discover -v . -p 'test_sec011_offline_performance_benchmark_r001.py'",
+      "result": "PASS",
+      "tests": "1/1"
+    },
+    {
+      "command": "python -I C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\sec011_offline_performance_benchmark_r001.py",
+      "result": "PASS",
+      "output_status": "PASS"
+    }
+  ],
+  "source_manifest": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\sec011_offline_performance_benchmark_r001.py",
+      "bytes": 4146,
+      "sha256": "10F34B937BA11A7E909EC3D851FA20BD85F240344BDF924F1576C6F9F3C974A3",
+      "role": "bounded_benchmark_entrypoint"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_sec011_offline_performance_benchmark_r001.py",
+      "bytes": 738,
+      "sha256": "03F7AFCC0FE85A4CC21EBCFF55A29CD911BACD80CACCC022926FEFA4EE6A774D",
+      "role": "cold_unit_test"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_signed_delta_poc_r001.py",
+      "sha256": "DC9543177E013984672F4C2D140111DC93E4CF05ABEE072E354BBBD197A272C4",
+      "role": "existing_signed_delta_source"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_mesh_signed_delta_poc_r001.py",
+      "sha256": "FC273D5E9316F5F73DA38FF72ABA6C59F3ADCBC4738FEB89174BB67A3C7ADF55",
+      "role": "existing_signed_delta_tests"
+    }
+  ],
+  "pending_work_ledger": {
+    "completed_task": "Cold isolated offline performance benchmark executed; import-boundary defect repaired and retested.",
+    "next_eligible_task": "Perform co-located USB-C/BLE physical qualification, or reconcile a newly available authoritative SEC-011 parent source.",
+    "blocked_task": "Physical transport qualification is blocked pending physical co-location of the Samsung Galaxy S23 Ultra and The_Launchpad with required device access.",
+    "independent_safe_tasks": [
+      "Repeat bounded offline regression after any source change.",
+      "Reconcile newly surfaced source-bound SEC-011 or Project Brain evidence without mutation."
+    ],
+    "exact_human_action": "If physical qualification is desired, bring the Samsung Galaxy S23 Ultra and the home laptop together and authorize the ordinary USB-C/BLE test at the device boundary; no action is required for this R008 software benchmark."
+  },
+  "rollback": {
+    "action": "Remove only this R008 receipt and the two R008 benchmark files; preserve R001-R007 and the existing signed-delta POC.",
+    "protected_state_unchanged": true
+  },
+  "next_resume": "At the next cycle, prefer the physical USB-C/BLE qualification only when the devices are co-located; otherwise continue source-bound SEC-011 parent discovery or offline regression."
+}

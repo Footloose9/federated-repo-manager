@@ -1,0 +1,39 @@
+{
+  "schema": "BG_ROOT_REMOTE_ACCESS_PHONE_LINK_GATE_CHECKPOINT_R003",
+  "recorded_at": "2026-10-27T20:45:00.6851527Z",
+  "task": "recheck_phone_unlock_gate",
+  "result": "UNCHANGED_PHONE_LOCK_SCREEN",
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY"
+  },
+  "phone_observation": {
+    "transport": "Windows Phone Link",
+    "device": "Samsung Galaxy S23 Ultra",
+    "visible_state": "Android lock screen",
+    "cellular_test": "NOT_RUN",
+    "crd_host_selection": "NOT_REACHED"
+  },
+  "host_evidence": {
+    "chromoting_service": "Running",
+    "start_mode": "Auto",
+    "host_name": "The_Launchpad",
+    "prior_host_checkpoint_sha256": "BF84E8CDAF72B404AD476016A35D02899576ED9DE9B96BD83C4259412C352421",
+    "prior_gate_checkpoint_sha256": "68E938671C69F4A4F0CD9F4690036AFD4CB34B0F5510E6C0C12CB6DFA7155FB3"
+  },
+  "human_gate": {
+    "exact_action": "Unlock the S23 Ultra locally using its normal device authentication.",
+    "why": "The desktop-controlled phone surface remains at the Android lock screen; no authentication bypass is attempted.",
+    "next_actions": [
+      "Open the official Chrome Remote Desktop app or https://remotedesktop.google.com/access.",
+      "Personally sign in if prompted, select The_Launchpad, and personally enter the host PIN.",
+      "Disable Wi-Fi and verify the session over mobile data."
+    ]
+  },
+  "rollback": "No mutation performed; previous checkpoints remain unchanged.",
+  "next_resume": "Re-observe after the owner unlocks the phone; do not repeat PIN or account handling from the desktop agent."
+}

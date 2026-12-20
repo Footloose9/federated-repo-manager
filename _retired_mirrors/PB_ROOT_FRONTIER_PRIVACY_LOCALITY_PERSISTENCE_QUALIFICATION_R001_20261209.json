@@ -1,0 +1,16 @@
+{
+  "affected_count": 6,
+  "authority_effect": "NONE",
+  "behavior": "Stable object IDs preserved; expected state_version=1 enforced; each object updated to state_version=2; SQL privacy_class=PRIVATE_ROOT; payload privacy_class=PRIVATE_ROOT; payload privacy_locality=LOCAL_FIRST.",
+  "isolated_copy": "C:\\Users\\iamhu\\AppData\\Local\\hermes\\cache\\scratch\\pb-frontier-semantic-isolated-r002\\brain-copy.sqlite",
+  "limitation": "The generic persistence owner can express the metadata update but does not itself publish a semantic correction event, source-generation receipt, scheduler refresh or independent readback. No current native wrapper was found that safely authorizes and sequences this six-record correction.",
+  "live_store_mutated": false,
+  "mutation_receipt_or_event_emitted_by_operation": false,
+  "native_root_accepted": false,
+  "observed_at_utc": "2026-12-09T22:36:47.811536+00:00",
+  "operation": "src/core/frontier_persistence.py:persist_frontier_item",
+  "protected_effects": 0,
+  "required_effect_owner": "Incumbent frontier source/persistence reconciliation owner under Root SCM/authority path",
+  "schema": "PB_ROOT_FRONTIER_PRIVACY_LOCALITY_PERSISTENCE_QUALIFICATION_R001",
+  "status": "ISOLATED_QUALIFIED"
+}

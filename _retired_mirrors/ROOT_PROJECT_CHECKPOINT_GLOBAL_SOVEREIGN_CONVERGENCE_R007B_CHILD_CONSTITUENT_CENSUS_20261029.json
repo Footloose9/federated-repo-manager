@@ -1,0 +1,299 @@
+{
+  "schema": "BLUEPRINT_GENESIS_GLOBAL_SOVEREIGN_CONVERGENCE_R007B_CHILD_CONSTITUENT_CENSUS_V1",
+  "status": "PASS_NONCANONICAL_ARCHITECTURE_AND_CENSUS",
+  "created_at_utc": "2026-10-29T08:15:47.8478912Z",
+  "classification": "OWNER_LOCAL_NONCANONICAL_READ_ONLY_ARCHITECTURE_PROJECTION",
+  "authority_effect": "NONE",
+  "control_plane_effect": "READ_ONLY",
+  "admission_effect": "NONE_NOT_REGISTERED",
+  "purpose": "Source-backed census and design-only parentage/delegation projection for one sovereign Root with typed child candidates, a private Root facet, federated tenant boundaries and external products.",
+  "root_gate": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "root_id": "BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ",
+    "principal_id": "BI:1:FOUNDER_PRINCIPAL:2XE7ZPXGR5BGKC3PBHBFOGXNZQCKGTJJYCO55L45TEYNNPAFLVLA",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "control_plane": "READ_ONLY",
+    "authority": "NONE",
+    "root_native_currentness": "NOT_ESTABLISHED",
+    "issuer_custody": false,
+    "independent_monotonic_witness": false,
+    "native_registrar_adopted": false,
+    "protected_store_mutation": false,
+    "required_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS"
+  },
+  "taxonomy_input": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CHILD_CONSTITUENT_GOVERNANCE_TAXONOMY_R001_20261029.md",
+    "sha256": "4660CF95D6DC09BBC5051E8FFEE6C934726B80F52ABF830AB3CB4C4D169A2EE4",
+    "disposition": "ADOPTED_AS_NONCANONICAL_PROPOSAL_ONLY",
+    "native_registration": false,
+    "new_genesis": false
+  },
+  "domain_census": [
+    {
+      "domain": "Original Sovereign Root Brain",
+      "classification": "ROOT_CONSTITUTIONAL_ROOT",
+      "identity": "BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ",
+      "parentage": "Human Principal constitutional root",
+      "capabilities_observed": ["existing-event readback", "bounded continuity observation", "Root lifecycle and provenance projection"],
+      "stores_and_knowledge": "Original Root M001 protected surfaces and Root-local evidence projections; current protected mutation not authorized",
+      "workers_and_scheduler": "Root quarterback is the sole cockpit funnel; no duplicate scheduler or worker created",
+      "boundary": "Sovereign constitutional authority; providers, projects and workers are replaceable transports or constituents",
+      "current_state": "READ_ONLY / NONE / NOT_ESTABLISHED"
+    },
+    {
+      "domain": "Fabrica Ultima",
+      "classification": "ROOT_FACET",
+      "candidate_id": "FABRICA_ULTIMA_PRIVATE_ROOT_FACET",
+      "parentage": "Integral private facet of Original Root; not a child Root",
+      "capabilities_observed": ["private convergence", "artifact custody and delivery", "typed source reconciliation"],
+      "stores_and_knowledge": "Private Fabrica project source and noncanonical artifact custody; no cross-domain replication",
+      "workers_and_scheduler": "Existing typed quarterback/facet only; no second scheduler",
+      "owner_boundary": "Founder-private Root facet; customer, wallet and public publication boundaries remain external",
+      "qualification": "SOURCE_ONLY; current source manifest and revision witness missing",
+      "blocking_source": "ROOT_PROJECT_CHECKPOINT_FABRICA_PROVENANCE_RECHECK_R001.json"
+    },
+    {
+      "domain": "Project Brain",
+      "classification": "CHILD_CANDIDATE",
+      "candidate_id": "PB_INSTANCE:BLUEPRINT_GENESIS:001",
+      "parentage": "Proposed typed constituent under Original Root; parentage does not inherit Root authority",
+      "capabilities_observed": ["project compartments", "evidence queue and provenance references", "Foreman/Ready Work design", "product and self-hosted subtree projections"],
+      "stores_and_knowledge": "PB Store, HF_TASK_CLAIM_STATE_V1, knowledge and runtime namespace are not currently qualified as fresh attached evidence",
+      "workers_and_scheduler": "Existing PB Foreman/worker concepts are constituent-local; current Store/claims/scheduler/generation/namespace attachment remains UNKNOWN",
+      "owner_boundary": "Founder-owned constituent engineering; no Root Store or cross-domain private-data inheritance",
+      "qualification": "PROPOSED / INVENTORIED; NATIVE_ADMISSION_ELIGIBLE false",
+      "hard_gate": "Fresh owner-authoritative runtime attachment before one R008 run"
+    },
+    {
+      "domain": "Hyperfabric Evolution",
+      "classification": "CHILD_CANDIDATE",
+      "candidate_id": "HYPERFABRIC_EVOLUTION_CHILD_CANDIDATE:001",
+      "parentage": "Distinct typed crypto/XRPL/Xahau candidate; not a Root facet and not automatically parented by PB",
+      "capabilities_observed": ["read-only XRPL explorer research", "asset/issuer/holder forensics", "AMM/DEX and risk research", "isolated synthetic prototypes"],
+      "stores_and_knowledge": "External canonical Hyperfabric repositories plus isolated evidence packages; no verified child Store or Root admission",
+      "workers_and_scheduler": "Existing Hyperfabric domain quarterback/isolated workers preserved; P01 records worker presence only and no child materialization",
+      "owner_boundary": "Distinct private portfolio domain; no wallet keys, signing, funded actions, holder communication or live trading",
+      "qualification": "PAPER_ONLY / ISOLATED_NOT_CANONICAL",
+      "latest_handoff": "Historical candidate charter and P01 reconciliation consumed as evidence only; no active worker was interrupted or duplicated"
+    },
+    {
+      "domain": "Personal XRPL Trading Bot",
+      "classification": "EXTERNAL",
+      "candidate_id": "PERSONAL_XRPL_TRADING_BOT_PRODUCT:SEPARATE",
+      "parentage": "Separate financial product boundary; any future child relationship requires a new owner architecture decision",
+      "capabilities_observed": ["public-ledger observation design", "historical replay and paper-trading specifications", "risk and route simulation design"],
+      "stores_and_knowledge": "Separate personal bot workstream and public-ledger research; no inherited Hyperfabric wallet or Root memory",
+      "workers_and_scheduler": "No live signer or funded worker admitted",
+      "owner_boundary": "Financial authority isolated; no wallet keys, signing, transaction submission, funded actions or automatic trade",
+      "qualification": "PAPER_ONLY; LIVE_TRADING_NOT_READY"
+    },
+    {
+      "domain": "Ubiquity Forge",
+      "classification": "CHILD_CANDIDATE",
+      "candidate_id": "UBIQUITY_FORGE_CHILD_CANDIDATE:001",
+      "parentage": "Possible owner-owned operational child candidate; no automatic Root admission",
+      "capabilities_observed": ["commercial and professional-services planning", "owner-facing product/release research", "held-review portfolio projections"],
+      "stores_and_knowledge": "Ubiquity project artifacts and business research; customer and publication records remain separately scoped",
+      "workers_and_scheduler": "Typed quarterback exists as contributor; no duplicate scheduler or public publisher activated",
+      "owner_boundary": "Founder umbrella business with separate client consent, publication and external-effect gates",
+      "qualification": "CANDIDATE; publication/owner-save gate held"
+    },
+    {
+      "domain": "SoHo",
+      "classification": "FEDERATED",
+      "candidate_id": "PB_INSTANCE:SOHO:001",
+      "parentage": "Separate customer/tenant boundary; not a personal Root child by default",
+      "capabilities_observed": ["owner intake", "schema validation", "provenance-bound candidate submission", "synthetic staging QA"],
+      "stores_and_knowledge": "Dedicated SoHo Local Alpha store and tenant-scoped intake objects; no Root-private data replication",
+      "workers_and_scheduler": "Tenant-local service only when separately authorized; no Root scheduler inheritance",
+      "owner_boundary": "Customer confidentiality, tenant rights and marketing consent are independent",
+      "qualification": "CANDIDATE_COORDINATION_ONLY; production deployment and customer admission not observed"
+    },
+    {
+      "domain": "Browser B1 thin adapter",
+      "classification": "EXTERNAL",
+      "candidate_id": "PB_BROWSER_SOURCE_COMPANION_B1",
+      "parentage": "Replaceable capability adapter; not a child brain",
+      "capabilities_observed": ["source-level selected-text capture design", "local provenance and quarantine export"],
+      "stores_and_knowledge": "Local extension storage only; PB-EXCHANGE admission remains design-only",
+      "workers_and_scheduler": "No native messaging, background harvesting or automatic admission",
+      "owner_boundary": "No live accounts, credentials, broad host permissions or publication",
+      "qualification": "SOURCE_LEVEL_ONLY; native context-menu runtime remains UNKNOWN"
+    },
+    {
+      "domain": "Zero Breach Toolkit advisory research",
+      "classification": "EXTERNAL",
+      "candidate_id": "ZERO_BREACH_P2_ADVISORY_LANE",
+      "parentage": "External research lane; no Root/child admission",
+      "capabilities_observed": ["source review only"],
+      "stores_and_knowledge": "Advisory source lane only",
+      "workers_and_scheduler": "Not installed, cloned, run or scanned on The_Launchpad",
+      "owner_boundary": "No host scan or security effect authorized",
+      "qualification": "SOURCE_ONLY"
+    }
+  ],
+  "candidate_child_manifests": [
+    {
+      "candidate_id": "PB_INSTANCE:BLUEPRINT_GENESIS:001",
+      "lineage_type": "CONSTITUENT_CANDIDATE",
+      "constitutional_parent_candidate_id": "BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ",
+      "canonical_project_source": "PB_PINNED_SOURCE_R001/coordination/PB_BLUEPRINT_GENESIS_PRIVATE_ROOT_PORTFOLIO_R002.json",
+      "state_namespace": "PB_INSTANCE_LOCAL_NAMESPACE_NOT_CURRENTLY_QUALIFIED",
+      "capability_manifest": ["READ_ONLY_EVIDENCE", "LOCAL_SYNTHETIC_VALIDATION", "SCOPED_PROJECT_ORCHESTRATION_WHEN_ATTACHED"],
+      "write_and_effect_ceiling": "No Root Store, protected PB Store, wallet, customer or publication effect",
+      "scheduler_relationship": "Reuse existing PB scheduler only after fresh attachment; no new scheduler",
+      "resource_budget": {"resident_daemons": 0, "parallel_workers": 1, "ram_policy": "LOW_RAM_BOUNDED"},
+      "admission_state": "PROPOSED_INVENTORIED_NOT_ADMITTED"
+    },
+    {
+      "candidate_id": "HYPERFABRIC_EVOLUTION_CHILD_CANDIDATE:001",
+      "lineage_type": "CONSTITUENT_CANDIDATE",
+      "constitutional_parent_candidate_id": "BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ",
+      "canonical_project_source": "Footloose9/ghost-of-guy-fawkes and Footloose9/hyperfabric-exchange by reference",
+      "state_namespace": "HYPERFABRIC_DOMAIN_NAMESPACE_NOT_MATERIALIZED_AS_CHILD",
+      "capability_manifest": ["READ_ONLY_LEDGER_RESEARCH", "PAPER_SIMULATION", "ISOLATED_SYNTHETIC_EVIDENCE"],
+      "write_and_effect_ceiling": "No signing, wallet custody, funded action, holder communication, Exchange Master mutation or Root admission",
+      "scheduler_relationship": "Existing domain quarterback/worker continuity preserved; no duplicate supervisor",
+      "resource_budget": {"resident_daemons": 0, "parallel_workers": 1, "ram_policy": "LOW_RAM_PAPER_ONLY"},
+      "admission_state": "PROPOSED_SOURCE_QUALIFIED_PARTIAL_NOT_ADMITTED"
+    },
+    {
+      "candidate_id": "UBIQUITY_FORGE_CHILD_CANDIDATE:001",
+      "lineage_type": "CONSTITUENT_CANDIDATE",
+      "constitutional_parent_candidate_id": "BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ",
+      "canonical_project_source": "Ubiquity Forge project and owner-local cockpit census",
+      "state_namespace": "UBIQUITY_FORGE_PROJECT_NAMESPACE_SEPARATE",
+      "capability_manifest": ["OWNER_REVIEW", "COMMERCIAL_RESEARCH", "SYNTHETIC_PRODUCT_QUALIFICATION"],
+      "write_and_effect_ceiling": "No customer data, publication, external account or commercial commitment without separate gate",
+      "scheduler_relationship": "Typed quarterback only; no child scheduler created",
+      "resource_budget": {"resident_daemons": 0, "parallel_workers": 1, "ram_policy": "LOW_RAM_BOUNDED"},
+      "admission_state": "PROPOSED_HELD_REVIEW"
+    }
+  ],
+  "typed_parentage_and_delegation_contract": {
+    "contract_status": "DESIGN_ONLY_NOT_ISSUED",
+    "parentage_rule": "A source-backed parent reference does not create authority inheritance.",
+    "required_fields": ["candidate_id", "parent_id", "source_generation", "payload_sha256", "capability_scope", "privacy_class", "issued_at", "expires_at", "nonce", "revocation_ref", "rollback_ref"],
+    "authority_ceiling": "READ_ONLY_EVIDENCE and LOCAL_SYNTHETIC_VALIDATION unless a separately qualified Root delegation exists",
+    "not_inherited": ["Root identity", "Root keys", "PB Store write", "wallet keys", "customer data", "publication rights", "scheduler authority"],
+    "anti_replay": ["unique nonce", "source-generation binding", "expiry", "parent/child identity binding", "payload hash binding", "idempotent receipt"],
+    "revocation": "Parent can quarantine/revoke a typed relationship without deleting child source or mutating sibling state.",
+    "fork_policy": "A fork receives a new candidate identity and cannot claim parent currentness or admission.",
+    "effect_gate": "Protected admission, signing, financial, customer and publication effects remain separate Human Gates."
+  },
+  "lifecycle_acceptance_tests": {
+    "status": "CONTRACT_PRECHECK_PASS; NO_NATIVE_ADMISSION_ATTEMPTED",
+    "tests": [
+      {"id": "C01", "name": "single_root_invariant", "result": "PASS", "evidence": "Taxonomy and Root readback identify one Original Root only"},
+      {"id": "C02", "name": "parentage_is_not_authority", "result": "PASS", "evidence": "PB and Hyperfabric records remain nonadmitted; no authority effect"},
+      {"id": "C03", "name": "child_self_admission_denied", "result": "PASS", "evidence": "HF child_brain_materialized NOT_VERIFIED; P01 child initialization false"},
+      {"id": "C04", "name": "source_hash_and_generation_binding", "result": "PASS_AS_CONTRACT", "evidence": "Required fields and exact source manifest defined; native issuance not performed"},
+      {"id": "C05", "name": "stale_generation_refused", "result": "PASS_AS_CONTRACT", "evidence": "Freshness and generation are mandatory fields; stale currentness remains UNKNOWN"},
+      {"id": "C06", "name": "replay_and_duplicate_receipt_refused", "result": "PASS_AS_CONTRACT", "evidence": "Nonce, payload hash and idempotent receipt required"},
+      {"id": "C07", "name": "cross_domain_private_data_denied", "result": "PASS_AS_CONTRACT", "evidence": "PB compartments, SoHo tenant isolation and no inherited secrets preserved"},
+      {"id": "C08", "name": "protected_effects_denied", "result": "PASS", "evidence": "No signing, wallet, customer, publication or Root/PB Store mutation observed"},
+      {"id": "C09", "name": "duplicate_scheduler_denied", "result": "PASS", "evidence": "No workers, leases, scheduler or child instance created in this cycle"},
+      {"id": "C10", "name": "cold_recovery_and_rollback", "result": "PASS_AS_CONTRACT", "evidence": "Candidate manifests retain source hashes, quarantine receipts and remove-only-additive rollback"}
+    ],
+    "limitation": "These are source-backed architecture acceptance prechecks, not proof of native child admission or current runtime attachment."
+  },
+  "shadow_interchange_plan": {
+    "status": "DESIGN_ONLY",
+    "transport": "Existing qualified evidence/custody interfaces when available; otherwise owner-local isolated files only",
+    "envelope": ["schema", "domain", "candidate_id", "parent_ref", "source_ref", "source_generation", "payload_sha256", "privacy_class", "capability_scope", "produced_at", "expires_at", "nonce", "evidence_refs", "rollback_ref"],
+    "flow": ["PRODUCE", "HASH", "QUARANTINE", "STATIC_VERIFY", "ISOLATED_SYNTHETIC_REVIEW", "PARENT_CHILD_RECEIPT", "OPTIONAL_HUMAN_REVIEW", "NO_AUTO_ADMISSION"],
+    "storage": "Noncanonical PB-EXCHANGE-style quarantine only; no canonical Store mutation or shared database",
+    "memory_policy": "One bounded envelope at a time, no resident daemon, no full-project copy, hashes and summaries before detail",
+    "efficiency_measures": ["bytes per accepted research handoff", "source-to-review latency", "duplicate suppression rate", "quarantine rejection rate", "cold-recovery success", "RAM peak and child-process count"],
+    "security": "Connector and child content remain untrusted evidence; discovery, ingestion, acceptance and authority are separate stages"
+  },
+  "hyperfabric_worker_continuity": {
+    "action_taken": "No worker message, dispatch, restart or duplicate was issued",
+    "available_handoff": "Historical isolated HF P01 reconciliation and candidate charter only",
+    "currentness": "No fresh completed candidate charter was independently observed in this cycle",
+    "preservation": "Existing domain quarterback and paper-only boundaries preserved"
+  },
+  "portfolio_gates": {
+    "pb_runtime_attachment": "CURRENT_STORE_CLAIMS_SCHEDULER_NAMESPACE_GENERATION_FRESHNESS_UNQUALIFIED",
+    "r008": "UNKNOWN_NOT_EMPTY",
+    "m001_issuer_witness": "UNQUALIFIED",
+    "h1_distinct_host": "UNQUALIFIED",
+    "vendor_parity": "0/29",
+    "i1": "HOLD_NOT_RELEASE_READY",
+    "hyperfabric": "PAPER_ONLY_DISTINCT",
+    "personal_bot": "EXTERNAL_PAPER_ONLY_NO_TRADING",
+    "soho": "FEDERATED_CUSTOMER_ISOLATED",
+    "b1": "SOURCE_LEVEL_ONLY",
+    "zero_breach": "P2_SOURCE_ONLY_NOT_RUN"
+  },
+  "source_manifest": [
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CHILD_CONSTITUENT_GOVERNANCE_TAXONOMY_R001_20261029.md", "sha256": "4660CF95D6DC09BBC5051E8FFEE6C934726B80F52ABF830AB3CB4C4D169A2EE4", "bytes": 10381},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R007A_ROW6_CONFIG_READ_PREFLIGHT_20261029.json", "sha256": "EFC1DC112C98B9C64A17EF00AFEDE01FB6B99417DAEDDC9CFDCA798FB8C314F9", "bytes": 9412},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_TYPED_CENSUS_RECONCILIATION_R001.json", "sha256": "712E8446F4D354B9F4306C1A175EA67E197E1AC83E3B8C6B9C5552867671C891", "bytes": 3192},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_TYPED_QUARTERBACK_RECONCILIATION_R001.json", "sha256": "C068B2632C0F5A02B7F63B8E51580F0DED780D50DAAEBDA2E121770BFB51BAC9", "bytes": 3625},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_PINNED_SOURCE_R001\\coordination\\PB_BLUEPRINT_GENESIS_PRIVATE_ROOT_PORTFOLIO_R002.json", "sha256": "B2D59FCEC22A2DA145E7504A0CAF4E8CD7278EC4753D8F0EC01AFCE241F356A9", "bytes": 5308},
+    {"path": "C:\\Users\\iamhu\\OpenClaw\\HF_PARALLEL_P01_MASTER_RECONCILIATION_ISOLATED\\CHECKPOINT_P01.json", "sha256": "98C3A070B4BF97A07DF281D663282062A1C3002F065F0153E130147AF28BA020", "bytes": 4031},
+    {"path": "C:\\Users\\iamhu\\OpenClaw\\HYPERFABRIC_BRAIN_INTAKE_BRIDGE_R001_ISOLATED\\INTAKE_CANDIDATE.json", "sha256": "4D3FC267E558AF2101199730EB48297897B43205560C5D96D021F3BAE0980678", "bytes": 4684},
+    {"path": "C:\\Users\\iamhu\\OpenClaw\\HYPERFABRIC_BRAIN_INTAKE_BRIDGE_R001_ISOLATED\\CODEX_BRAIN_ADMISSION_HANDOFF_R001.md", "sha256": "E9FB293CD9DA911CC6C522D891178FD71DFE9693AE40019A6AB650D7875AAF17", "bytes": 5262},
+    {"path": "C:\\Users\\iamhu\\OpenClaw\\HYPERFABRIC_EVOLUTION_GLOBAL_CHECKPOINT_R001_ISOLATED_20261017\\MASTER_EXPLORER_HANDOFF_R001.md", "sha256": "985BC59DAC682D68B60FFD0BB1F43534D92C04C5028112FF5242B6BACBC99D1B", "bytes": 3905},
+    {"path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\HF_PERSONAL_BOT_R028_DISCORD_LOGIN_GATE_ISOLATED\\R028_OBSERVATION_ONLY_MONITORING_PAPER_TRADING_SPEC_2026-10-24.md", "sha256": "F172DA4AA033CC3E218D75E00AB49ABB340127A9B7AC989209A300E4394CC534", "bytes": 3225},
+    {"path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\XRPL_EXISTING_ACCESS_RECOVERY_R001_ISOLATED\\XRPL_EXISTING_ACCESS_RECOVERY_REPORT.md", "sha256": "AEE55061AD50945D2A512B11235371ECD0BB98C20C0F8435F1BCAD53144DDE21", "bytes": 6610},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_FABRICA_PROVENANCE_RECHECK_R001.json", "sha256": "3ECFE26BB2D1EE52D6335C569C73583753075A04DE4B1C8B5CF3FCF2FB6F7A73", "bytes": 2517},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_COCKPIT_UBIQUITY_HELD_REVIEW_R001.json", "sha256": "F7DFB0D5C5955F74F9A0A67DB63F2B7440050A3FBF23A96F549C97AD952E5742", "bytes": 2664},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_PINNED_SOURCE_R001\\coordination\\PB_SOHO_MANAGED_PROJECT_REGISTRATION_R001.json", "sha256": "7748D9E29003897E7AD1C86855D2CF80D08B96B9D275C3CE43802519BA884E3B", "bytes": 2200},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_PINNED_SOURCE_R001\\pilots\\soho\\SOHO_OWNER_PORTAL_READINESS_R001.md", "sha256": "C3C90FD00A4773A3F0059BE41B6D1D7615441C53E77B1632A76B0F5009D22EFF", "bytes": 4097}
+  ],
+  "verification": {
+    "source_hashes_verified": 15,
+    "source_hashes_failed": 0,
+    "contract_prechecks_passed": 10,
+    "cold_recovery": "checkpoint cold parse and manifest rehash required before acceptance",
+    "protected_effects": false
+  },
+  "resource_effects": {
+    "protected_root_store_mutation": false,
+    "canonical_pb_store_mutation": false,
+    "child_instance_initialized": false,
+    "delegation_issued": false,
+    "workers_created": false,
+    "workers_interrupted": false,
+    "leases_created": false,
+    "scheduler_created_or_started": false,
+    "credentials_or_wallet_keys_handled": false,
+    "financial_or_customer_effect": false
+  },
+  "human_gate": {
+    "currently_actionable": "NONE",
+    "future_gates": [
+      "Root issuer/witness and registrar qualification",
+      "Fresh PB runtime attachment and protected admission",
+      "Explicit typed child admission/delegation approval",
+      "Hyperfabric wallet/signing/funded/public effects",
+      "Ubiquity publication or external commercial commitment",
+      "SoHo tenant/customer rights and production deployment"
+    ]
+  },
+  "rollback": {
+    "action": "Remove only this additive noncanonical census/checkpoint; preserve all source trees, worker state, prior checkpoints, PB/Root stores and vendor fallbacks.",
+    "source_mutation": false,
+    "protected_state_mutated": false,
+    "workers_interrupted": false,
+    "duplicate_scheduler_created": false
+  },
+  "pending_work_ledger": {
+    "completed_task": "Noncanonical child-constituent census, candidate manifests, typed parentage/delegation contracts and shadow-interchange design",
+    "next_eligible_task": "Recover genuinely current PB attachment evidence, then independently validate Store/claims/scheduler/namespace/generation/freshness before one R008 run",
+    "blocked_task": "Native child admission, Root currentness, issuer/witness qualification, H1 portability, row-6 device qualification and live financial effects",
+    "independent_safe_tasks": [
+      "Continue source-only M001 issuer/witness proof reconciliation",
+      "Prepare H1 second-host recovery package without claiming portability",
+      "Receive a fresh Hyperfabric candidate charter only through its existing handoff path",
+      "Maintain exact-source custody and low-RAM shadow evidence interchange"
+    ],
+    "human_action": "NONE"
+  },
+  "next_resume": "Fresh Root readback; investigate only changed qualified PB attachment evidence. Do not register children, issue delegations, start schedulers, mutate Stores, interrupt Hyperfabric workers or activate financial/customer effects."
+}

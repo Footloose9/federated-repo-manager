@@ -1,0 +1,63 @@
+{
+  "scope": "Private source-linked candidate mathematical synthesis. Exact abstract operations only, no adoption of physical model, claim of historical doctrine, public release or authority effect.",
+  "sources": [
+    {
+      "label": "prior API synthesis",
+      "sha256": "47520dc015f69ed95c842ff64f6070fa3067f7d4bc4b2d3f884d5cd223db1bd2",
+      "bytes": 3685
+    },
+    {
+      "label": "source audit",
+      "sha256": "109529fafb2a704206226f454ebb8290baae46a1d791cd7ff5558e0a43f3540b",
+      "bytes": 30524
+    },
+    {
+      "label": "dual geometry",
+      "sha256": "cbe82b0fcaeade4b75fafe90d44643e7f156ab6f71013176d37d7b339dadf2c0",
+      "bytes": 7577
+    },
+    {
+      "label": "historical lineage",
+      "sha256": "0389e6a8facadb21b8bb912115d755d59d533712d6ad045cce2ad3687d4adca3",
+      "bytes": 2465
+    },
+    {
+      "label": "Sol involution research",
+      "sha256": "4599852015551bc1ceca64cc7b994d867f0a497ac10ca774a1253bafad21a421",
+      "bytes": 13113
+    }
+  ],
+  "historical_modes": {
+    "R010": "Structural outward/inward and inferential beyond/within support; proposed design convention.",
+    "UD_R002": "Independent angular direction p and radial exponent q; Greater Yang (+,+), Lesser Yang (+,-), Greater Yin (-,-), Lesser Yin (-,+). Different typed interpretation; do not silently identify.",
+    "UD_R003": "Antipodal shadow preserves source identity; not geometric polar duality.",
+    "UD_R007": "Same phase does not establish same scale, state, event or history."
+  },
+  "polarity_and_scale": {
+    "rule": "(lambda R K)^polar=lambda^(-1) R K^polar for orthogonal R, same origin, full-dimensional compact convex body with origin interior. Coordinates are nondimensionalized.",
+    "fixed_scale_polar_iteration": "(lambda R polar)^2=R^2; same expansion after each swap cancels radial exponent; quarter-turn returns after four steps.",
+    "reciprocal_pair_evolution": "Keep role labels: evolve K by phi^q R and K^polar by phi^(-q) R. Both remain exact polar complements. Alternating signed radial exponents in swap convention can yield net nonzero scale.",
+    "exact_phi_composition_cases": 1105,
+    "shape_phase_scale_fixtures": 544,
+    "qualification": "Shape/phase/exponent are modeling state only. Quarter turns can be geometrically indistinguishable for symmetric bodies; retain orientation label if needed. No historical event identity or progress inferred."
+  },
+  "complementary_reconstruction": {
+    "antipodal_projectors": "(I+J)/2, (I-J)/2",
+    "ranks": [
+      4,
+      4
+    ],
+    "exact_vector_cases": 6561,
+    "qualification": "Both channels reconstruct eight components, retaining one loses four. Antipodal swap and polytope polarity are distinct involutions.",
+    "incidence_residuals": {
+      "corner_reconstruction": "x=Bplus B x+(I-Bplus B)x",
+      "face_reconstruction": "y=B Bplus y+(I-B Bplus)y",
+      "residual_ranks": [
+        4,
+        2
+      ],
+      "qualification": "The Moore-Penrose inverse uses standard Euclidean metrics; do not infer physical kinetic metric."
+    }
+  },
+  "next": "Recover BOLT and exact prior authoring projects. Investigate the oriented primal-dual field correspondence and actual historical interaction law; publish only separately reviewed generic scientific mathematics."
+}

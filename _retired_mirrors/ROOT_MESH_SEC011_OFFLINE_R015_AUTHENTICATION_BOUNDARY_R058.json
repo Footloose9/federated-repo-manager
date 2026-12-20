@@ -1,0 +1,121 @@
+{
+  "schema": "BG_ROOT_MESH_SEC011_OFFLINE_R015_AUTHENTICATION_BOUNDARY_R058",
+  "checkpoint_compatibility": "ROOT_PROJECT_CHECKPOINT_R001",
+  "receipt_type": "authentication_identity_schema_boundary_qualification_candidate",
+  "checkpoint_id": "R058",
+  "created_utc": "2026-10-28T17:06:41Z",
+  "status": "PASS_SYNTHETIC_OFFLINE_R015_5_OF_5_CANDIDATE_NOT_INTEGRATED",
+  "scope_note": "This local R015 sequence names a protocol-boundary test receipt and is distinct from the historical R015 benchmark source pointer.",
+  "bounded_task": "Add a separate noncanonical negative matrix for invalid signatures, origin-key binding mismatch, wrong destination, unsupported schema, and missing required signature against the reviewed shape-guard candidate.",
+  "root_observation_gate": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "continuity": true,
+    "continuity_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "authority_effect": "NONE",
+    "control_plane": "READ_ONLY",
+    "existing_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "existing_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "protected_store_mutation": false,
+    "required_next_transition": "attestation_of_existing_event_with_qualified_issuer"
+  },
+  "predecessor_lineage": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_MESH_SEC011_OFFLINE_R014_INDEPENDENT_REVIEW_R057.json",
+      "sha256": "D054BE369487A665C73440DB72C90C8CCB7BF6383B11966F5961FD1326F9603A",
+      "role": "independent_numeric_boundary_review"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_MESH_SEC011_OFFLINE_R013_SHAPE_GUARD_CANDIDATE_R054.json",
+      "sha256": "810237DA3F4581ED361D41533B13C64C8965037C8E7B1DB432AAAFFF0DAD509B",
+      "role": "shape_guard_candidate_receipt"
+    }
+  ],
+  "test_receipt": {
+    "test_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_mesh_sec011_r015_authentication_boundary.py",
+    "test_sha256": "48C1F33811BF2049ADECC6ED8A770F7D01163EB9BF657F865ED9F0632C5CFFB1",
+    "candidate_command": "python -I -m unittest discover -s .\\work -p test_root_mesh_sec011_r015_authentication_boundary.py -q",
+    "candidate_tests": {
+      "passed": 5,
+      "failed": 0,
+      "result": "PASS",
+      "observed_output": "Ran 5 tests in 0.034s OK"
+    },
+    "combined_command": "python -I -m unittest discover -s .\\work -p test_root_mesh_sec011_r01*.py -q",
+    "combined_regression": {
+      "passed": 25,
+      "failed": 0,
+      "result": "PASS",
+      "observed_output": "Ran 25 tests in 0.075s OK"
+    },
+    "cases": {
+      "invalid_signature": "PASS_REJECTED",
+      "origin_peer_key_binding_mismatch": "PASS_REJECTED",
+      "wrong_destination": "PASS_REJECTED",
+      "unsupported_schema": "PASS_REJECTED",
+      "missing_required_signature": "PASS_REJECTED"
+    },
+    "all_rejections_preserved_head_and_accepted_state": true,
+    "network_used": false,
+    "credentials_used": false,
+    "physical_device_access": false,
+    "root_store_mutation": false,
+    "project_brain_store_mutation": false,
+    "protected_mutation": false,
+    "candidate_integration": "NOT_APPLIED"
+  },
+  "source_manifest": {
+    "r015_test": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_mesh_sec011_r015_authentication_boundary.py",
+      "sha256": "48C1F33811BF2049ADECC6ED8A770F7D01163EB9BF657F865ED9F0632C5CFFB1"
+    },
+    "r014_test": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_mesh_sec011_r014_numeric_boundary.py",
+      "sha256": "52197D4535FCDFDC965A17F8C8DE721632012C3211FF1AD6C08CC747D466040F"
+    },
+    "shape_guard_candidate": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_signed_delta_shape_guard_candidate_r002.py",
+      "sha256": "2DA0175FC0890CB3F01F5D8101BB53E6C26E5317A6871D9800BCFCDDA701B73F"
+    },
+    "candidate_adapter": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_signed_delta_candidate_adapter_r001.py",
+      "sha256": "373C1A091B0A366BCB3D6F076DEB822D6D209E3D4AEFBC10CDE2AD0A5F15061F"
+    },
+    "unchanged_base": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_signed_delta_poc_r001.py",
+      "sha256": "DC9543177E013984672F4C2D140111DC93E4CF05ABEE072E354BBBD197A272C4"
+    }
+  },
+  "authority_disposition": {
+    "sec011_authoritative_parent": "NOT_VERIFIED",
+    "project_brain_native_sec011_readback": "UNAVAILABLE",
+    "historical_benchmark": "PROPOSED_NONCANONICAL_ONLY",
+    "root_currentness": "NOT_ESTABLISHED",
+    "physical_usb_ble_reticulum": "NOT_TESTED",
+    "meshtastic": "NOT_TESTED_AND_NOT_ADDED_TO_SEC011_SCOPE",
+    "production_readiness": "NOT_ESTABLISHED",
+    "candidate_integration": "NOT_APPLIED"
+  },
+  "latest_typed_handoff": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Project Brain — Constituent Engineering\\ROOT_PROJECT_CHECKPOINT_R001_PB_RUNTIME_EPOCH_ATTACHMENT_REGRESSION_20261028.md",
+    "sha256": "A62AA69E1CBA978A6C3AE16A82FAC04C883A01F24A010E9027184259161A1A7E",
+    "classification": "PB_LOCAL_REGRESSION_ONLY_UNRELATED_TO_SEC011_PARENT",
+    "interpretation": "PB-local epoch attachment evidence does not establish Root currentness, SEC-011 adoption, or native parent visibility."
+  },
+  "pending_work_ledger": {
+    "completed_task": "Added and ran distinct authentication/identity/schema negative matrix; candidate 5/5 and combined 25/25 cold-process tests passed.",
+    "next_eligible_task": "Independent review of R058 or separately scoped integration review; candidate remains isolated.",
+    "blocked_task": "SEC-011 parent verification, Project Brain native SEC-011 readback, physical USB/BLE/Reticulum testing, Meshtastic interoperability, production integration, and protected Root/PB mutation.",
+    "independent_safe_tasks": [
+      "Run a separate cold-process review of R058 with source hash reconciliation.",
+      "Reconcile newly supplied authoritative parent evidence if available."
+    ],
+    "human_action": "NONE"
+  },
+  "rollback": {
+    "action": "Remove only the noncanonical R058 test and receipt if explicitly required; preserve R001 through R057 and all source fixtures.",
+    "protected_state": "No Root, Project Brain, canonical Store, recovery, credential, device, or production state changed.",
+    "integration_rollback": "No integration occurred; no production rollback required."
+  },
+  "next_resume": "Treat R058 as a synthetic authentication-boundary qualification receipt. Do not integrate the candidate or claim physical mesh capability or Project Brain adoption without a separate gate."
+}

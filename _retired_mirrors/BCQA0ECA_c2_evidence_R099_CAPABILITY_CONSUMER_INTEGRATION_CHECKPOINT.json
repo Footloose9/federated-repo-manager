@@ -1,0 +1,117 @@
+{
+  "schema": "BG_ROOT_R099_CAPABILITY_CONSUMER_INTEGRATION_CHECKPOINT_V1",
+  "release": "R099",
+  "classification": "OWNER_LOCAL_FUNCTIONAL_SOURCE_BOUND_NONAUTHORITATIVE",
+  "predecessor": {
+    "commit": "4fec037431f2b03fc679e2a9614a8418aeefbae6",
+    "root_authority": "NONE",
+    "root_cryptographic_currentness": "NOT_ESTABLISHED",
+    "pb_runtime": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "pb_store_hash_match": true
+  },
+  "integration_commit": "7ea7bdbaa31b3e56cc7d5a7c391467e61ad5e03e",
+  "objective": "Expose the existing source-bound Fabrica capability activation and cold retrieval through the selected Root-facing consumer without creating a Store, scheduler, authority domain, or native admission path.",
+  "fresh_native_check_in": {
+    "root": {
+      "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+      "authority_effect": "NONE",
+      "cryptographic_currentness": "NOT_ESTABLISHED",
+      "protected_store_mutation": false,
+      "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS"
+    },
+    "project_brain": {
+      "status": "CURRENT",
+      "ready_work": 0,
+      "foreman": "PASS",
+      "hive": "PASS",
+      "store_hash_match": true,
+      "role": "SUBORDINATE_TYPED_CONSTITUENT",
+      "root_authority_substitution": false
+    },
+    "m059": {
+      "task": "FabricaUltima-ArtifactOutbox-M059",
+      "state": "Disabled",
+      "enabled": false,
+      "mutation": false
+    }
+  },
+  "implemented": {
+    "selected_consumer": "src/root_facing_consumer_adapter.py",
+    "methods_added": [
+      "root_local_capability_activate",
+      "root_local_capability_read"
+    ],
+    "allowed_capabilities": [
+      "FABRICA_R006_CONSUMER",
+      "FABRICA_R008_GRAPH_PROJECTION"
+    ],
+    "store": "existing Root disposable Store and capability_activations contract",
+    "activation_consumer": "existing target_capability_activation.py source-bound R006/R008 consumers",
+    "projection": "existing activation projection, Root HUD, Trace Gap, and next-work projection",
+    "shadow_librarian": "M060_LIBRARIAN_SHADOW_CANDIDATE refused as not selected",
+    "native_ack_claimed": false,
+    "root_native_acceptance": false,
+    "authority_effect": "NONE"
+  },
+  "verified_behavior": {
+    "activation": "OWNER_LOCAL_CAPABILITY_ACTIVATED",
+    "retrieval": "COLD_CAPABILITY_ACTIVATION_VERIFIED",
+    "duplicate_activation": "IDEMPOTENT",
+    "hud_trace_gap": "OPEN_OWNER_LOCAL_NOT_NATIVE",
+    "pb_dependency": false,
+    "provider_calls": 0,
+    "fresh_jsonl_process": true,
+    "negative_cases": [
+      "forged session refused",
+      "unknown activation identity refused",
+      "invalid capability refused",
+      "M060 shadow candidate refused",
+      "existing source-pin drift checks remain fail-closed"
+    ]
+  },
+  "tests": {
+    "focused": "12 passed",
+    "affected_source_pin_and_host_regressions": "final focused source-pin, Baton, discovery, offline, and host regression set passed; the initial run correctly failed closed on stale predecessor pins",
+    "full_command": "C:\\Python312\\python.exe -B -m pytest -q",
+    "full_result": {
+      "passed": 468,
+      "failed": 0,
+      "errors": 0,
+      "subtests": 67,
+      "warnings": 6,
+      "duration_seconds": 137.11
+    }
+  },
+  "source_hashes": {
+    "src/root_facing_consumer_adapter.py": "B9CC9833F18B71E5DA0C5B3A566197A22EE86B357220EE4F609B59A8EC0FEC8C",
+    "src/target_capability_activation.py": "CE372D097877470CACF5B4195A10858B99CF034E1E9DC182BDB048BC29789D9A",
+    "src/root_fabrica_source_baton_r006.py": "CF81BA4827BAB9B032043DD9A514AE1BB4E4A7F0139BA0F1927B2581B760177D",
+    "src/root_pb_l0_jsonl_binding_r077.py": "C359EB1BDE653AE8A6F7B637A64943811811524CAF895348F42E72EE73EBDD03",
+    "src/root_baton_mcp_candidate.py": "74CB8106863345366226DD4F8CF42F0807CED757C68C2D19F09F1001508BD970",
+    "src/root_baton_r033_combined_candidate_r048.py": "86F1ED2200497634D79F02902616E1D6ED597049F2F6303E35DC157D110A30C1",
+    "src/root_baton_r033_modern_discovery_r051.py": "E93D305E0F569C15747990DE37167A0A70F0FB5FD4AC3930DC151EC53DB0F0D3",
+    "tests/r022_current_source_offline_worker.py": "0C131CBCCD8E39978FF256EF84491DCCCDFC33CA080374F36CAA13501C860920",
+    "tests/test_r099_capability_activation_consumer.py": "8EE63DA2BCA9F0EEFD4941754FF1DAF36655F7C9BC3857BBED6331787F067B53"
+  },
+  "protected_boundaries": {
+    "root_m001": "PRESERVED",
+    "project_brain_epoch_024_store": "PRESERVED",
+    "r043_transport": "PRESERVED",
+    "m059": "DISABLED",
+    "workers_leases_credentials_services": "PRESERVED",
+    "native_c04_effect_owner": "NOT_ESTABLISHED",
+    "native_librarian_ack": "NOT_ESTABLISHED",
+    "r018_source_owner_integration": "REQUIRED_IN_SEPARATE_OWNER_SCOPE"
+  },
+  "next_gate": {
+    "code": "C04_NATIVE_EFFECT_OWNER_RESOLVER_NOT_ESTABLISHED",
+    "required": "registrar-selected lifecycle owner, authenticated scoped grant, receiver registration, effect-side ACK, and independent cold retrieval",
+    "not_blocking_owner_local_root": true
+  },
+  "rollback": {
+    "previous_commit": "4fec037431f2b03fc679e2a9614a8418aeefbae6",
+    "protected_runtime_changed": false,
+    "protected_state_changed": false,
+    "reversible": true
+  }
+}

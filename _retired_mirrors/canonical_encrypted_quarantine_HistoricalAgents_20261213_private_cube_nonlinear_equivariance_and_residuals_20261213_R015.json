@@ -1,0 +1,110 @@
+{
+  "scope": "Private mathematical cross-transfer, general standard geometry only; not a historical field mapping or adopted physical theory.",
+  "sources": [
+    "a3bbdf39eff20eebbf5071cf9fb41776b40eb02f7175021118577d9b9331cc0a",
+    "07c3771cb04ceb755fc23d3017e823f164e1bc70bef2ec7017fb283563fbf8d5"
+  ],
+  "nonlinear_no_go": {
+    "face_example": [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3
+    ],
+    "subgroup": "four diagonal proper rotations with sign product +1",
+    "fixed_vertex_span": "constant and xyz parity",
+    "cyclic_rotation": "fixes that entire corner span but changes example face state",
+    "conclusion": "Any equivariant map of the entire ordinary face scalar space to ordinary corner scalar space identifies f with cyclically rotated f. It cannot be injective, even nonlinear; no continuity assumption. Different representation laws or restricted domains are outside this theorem."
+  },
+  "lossless_alternative": {
+    "map": "f -> (B transpose f,N f) with N rows [1,1,-1,-1,0,0], [1,1,0,0,-1,-1]",
+    "rank": 6,
+    "left_inverse": [
+      [
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/6",
+        "-1/12",
+        "-1/12",
+        "-1/12",
+        "-1/12",
+        "1/6",
+        "1/6"
+      ],
+      [
+        "-1/12",
+        "-1/12",
+        "-1/12",
+        "-1/12",
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/6",
+        "1/6"
+      ],
+      [
+        "1/6",
+        "1/6",
+        "-1/12",
+        "-1/12",
+        "1/6",
+        "1/6",
+        "-1/12",
+        "-1/12",
+        "-1/3",
+        "1/6"
+      ],
+      [
+        "-1/12",
+        "-1/12",
+        "1/6",
+        "1/6",
+        "-1/12",
+        "-1/12",
+        "1/6",
+        "1/6",
+        "-1/3",
+        "1/6"
+      ],
+      [
+        "1/6",
+        "-1/12",
+        "1/6",
+        "-1/12",
+        "1/6",
+        "-1/12",
+        "1/6",
+        "-1/12",
+        "1/6",
+        "-1/3"
+      ],
+      [
+        "-1/12",
+        "1/6",
+        "-1/12",
+        "1/6",
+        "-1/12",
+        "1/6",
+        "-1/12",
+        "1/6",
+        "1/6",
+        "-1/3"
+      ]
+    ],
+    "symmetry_checks": 48,
+    "qualification": "Eight corner scalar readings plus two residual coordinates transforming together as a separate representation; ten readings but six independent input values. Not eight ordinary corner scalars alone. Not a new claim about physical degrees of freedom."
+  },
+  "sol_independent_checks": {
+    "six_dimensional_pullback_rank_examples": [
+      4,
+      3,
+      2
+    ],
+    "regular_auxiliary_schur_complement": "1",
+    "qualification": "A rank-four ambient kinetic matrix cannot yield six positive kinetic directions by embedding alone. Regular auxiliaries, gauge redundancy and multipliers require distinct analyses."
+  }
+}

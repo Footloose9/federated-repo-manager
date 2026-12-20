@@ -1,0 +1,43 @@
+{
+  "scope": "Private source custody, no canonical adoption or authority effect.",
+  "records": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_R010_TAIJITU_FOURFOLD_RECONCILIATION_20261125_J8K4\\R010_SOURCE_INDEX_READBACK.json",
+      "sha256": "35bf619558ca4aee9757f671e6a0e56cd5bdfeb9e8f3af473260265a914474c2",
+      "bytes": 172
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_R010_TAIJITU_FOURFOLD_RECONCILIATION_20261125_J8K4\\R010_TAIJITU_FOURFOLD_AUDIT.json",
+      "sha256": "e6be937cd6cd06b80e354586a2f6d72f0e79b2603b1521118d14a0fc6f164c56",
+      "bytes": 8660
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_R010_TAIJITU_FOURFOLD_RECONCILIATION_20261125_J8K4\\READ_FIRST_R010_TAIJITU_FOURFOLD.md",
+      "sha256": "eb33851715271970760257ac132820a4afc1d647b82baf7dd2c6f9485ae52d15",
+      "bytes": 1044
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_R010_TAIJITU_FOURFOLD_RECONCILIATION_20261125_J8K4\\ROOT_WORK.json",
+      "sha256": "535358b222ca9bfe260e8bb7946261d8973e8cbf6f15416cf8485c17f69cc11b",
+      "bytes": 3160
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R003_EIGHTFOLD_SPATIAL_QUANTUM_CORRESPONDENCE\\UD_R003.md",
+      "sha256": "bd0b8bc4c6bc4c940d9f864650d27485048af507508f501e615b4e5116a5a68f",
+      "bytes": 6019
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R007_RECURSIVE_SPIRAL_AND_NONREPEATING_RETURN.md",
+      "sha256": "5cdf3850ab16df8601725abc91e17083b62b495fb683384a0b9bfb10b0942109",
+      "bytes": 14783
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R002_FOURFOLD_GOLDEN_SPIRAL\\UD_R002_FOURFOLD_GOLDEN_SPIRAL.md",
+      "sha256": "6b387255a21c25596d6cdcd96c2e1ad284a11d92be1367a4f66fbbd6591027b2",
+      "bytes": 13531
+    }
+  ],
+  "prior_audit_sha256": "109529fafb2a704206226f454ebb8290baae46a1d791cd7ff5558e0a43f3540b",
+  "exact_r010_match": true,
+  "issues": []
+}

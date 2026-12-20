@@ -1,0 +1,66 @@
+{
+  "status": "NATIVE_PATH_CHALLENGE_OPEN_GATES",
+  "candidate": "R019-native-path",
+  "candidate_path": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\66\\66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386-105888.blob",
+  "candidate_sha256": "66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386",
+  "checks": {
+    "candidate_present": true,
+    "candidate_syntax": true,
+    "system_bootstrap": true,
+    "activity_binding": true,
+    "activity_binding_idempotent": true,
+    "indexed_subscriber_present": true,
+    "librarian_indexed_real_observation": true,
+    "indexed_event_consumed_without_failure": true,
+    "same_process_content_restore": true,
+    "cold_content_restore": true,
+    "cold_librarian_replay_is_durable": false,
+    "live_source_matches_candidate": false,
+    "live_source_has_activity_binding": false
+  },
+  "details": {
+    "candidate_present": {
+      "path": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\66\\66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386-105888.blob",
+      "sha256": "66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386"
+    },
+    "candidate_syntax": {
+      "bytes": 105888
+    },
+    "system_bootstrap": {
+      "bus_type": "EventBus"
+    },
+    "activity_binding": {
+      "before": 0,
+      "after": 1,
+      "idempotent": true,
+      "activity_enabled": true
+    },
+    "indexed_event_consumed_without_failure": {
+      "history_events": 3,
+      "failure_events": 0
+    },
+    "cold_librarian_replay_is_durable": {
+      "replay": {
+        "added": 0,
+        "diagnostics": []
+      },
+      "entries": 0,
+      "expected_open_gap": true
+    },
+    "live_source": {
+      "sha256": "8a0faf57fee7403843c6065f40a9c5a80660d2717c942fa51505f05c5944df62",
+      "matches_candidate": false,
+      "has_bind_activity": false
+    }
+  },
+  "passed_count": 10,
+  "failed_count": 3,
+  "failed_checks": [
+    "cold_librarian_replay_is_durable",
+    "live_source_matches_candidate",
+    "live_source_has_activity_binding"
+  ],
+  "scope": "Detached candidate plus actual system facade, EventBus, Librarian, ContentStore, and native candidate engine; quarantine store only.",
+  "authority_effect": "NONE",
+  "production_mutation": false
+}

@@ -1,0 +1,197 @@
+{
+  "authority_effect": "NONE",
+  "captured_at": "2026-11-29T21:26:41.228840-05:00",
+  "causal_order": [
+    {
+      "action": "Define the human purpose, objective, scope, owner, directive, grant class, and whether the intended effect is observational, owner-local, protected, or native.",
+      "entry": "Human purpose and standing authorization are identified.",
+      "exit": "Every later record has an explicit purpose_ref, owner_ref, scope_ref, and effect_class; no undefined effect can advance.",
+      "name": "Sovereign purpose and effect boundary",
+      "readback": "Owner/directive readback; authority_effect remains NONE unless separately qualified.",
+      "step": "C0"
+    },
+    {
+      "action": "Identify every source root, installed copy, candidate copy, historical copy, inaccessible path, and selected path; compute exact bytes and hashes before interpretation.",
+      "entry": "A bounded source scope is declared.",
+      "exit": "Each object is classified as source, derivative, duplicate, candidate, selected, active, inaccessible, or unknown with a hash or an explicit unavailable reason.",
+      "name": "Identity and source boundary",
+      "readback": "Cold hash and path manifest; no hash equivalence is inferred.",
+      "step": "C1"
+    },
+    {
+      "action": "Index accessible objects, directories, schemas, records, timestamps, resources, and structural fields without treating enumeration as comprehension.",
+      "entry": "C1 source manifest is stable.",
+      "exit": "The structural census is complete for its declared scope and exclusions are explicit.",
+      "name": "Physical and structural index",
+      "readback": "Census counts, scope digest, exclusion list, and deterministic replay.",
+      "step": "C2"
+    },
+    {
+      "action": "Join originals to derivatives, revisions, successors, replicated copies, schema families, consumers, and supersession; preserve historical bytes and record conflicts instead of silently merging them.",
+      "entry": "C1/C2 identities and hashes exist.",
+      "exit": "Each critical lineage has a currentness verdict, duplicate group, provenance chain, consumer set, and unresolved mismatch list.",
+      "name": "Lineage, duplicate, and schema reconciliation",
+      "readback": "Lineage graph plus source-qualified mismatch report; unresolved mismatches remain HOLD.",
+      "step": "C3"
+    },
+    {
+      "action": "Index producer-to-consumer edges, adapters, bridges, dependencies, temporal order, and causal predecessors; distinguish historical edges from current selected edges.",
+      "entry": "Critical lineages are individually reconciled or explicitly held.",
+      "exit": "The causal graph identifies the first unqualified edge for each requested capability.",
+      "name": "Relationship and causal topology",
+      "readback": "Edge attestation and selected-currentness check; no historical edge authorizes a current effect.",
+      "step": "C4"
+    },
+    {
+      "action": "Project the qualified record through the incumbent CAS/R176/R177/Librarian/Registrar consumers; identify the actual writer and selected readback before any append or registration.",
+      "entry": "C3/C4 source and edge identities are stable.",
+      "exit": "The record is either selected and independently retrievable or remains stored-but-not-assimilated.",
+      "name": "Semantic custody and admission",
+      "readback": "Exact record ID, digest, source scope, selected consumer, and cold lookup.",
+      "step": "C5"
+    },
+    {
+      "action": "Only after C5, select the source and runtime through the incumbent consumer; validate transitive pins and current runtime identity.",
+      "entry": "Custody/admission route is qualified.",
+      "exit": "The selected runtime is reproducibly identified and its dependency pins are current.",
+      "name": "Selected source and runtime",
+      "readback": "Selected-runtime readback, pin vector, and rollback preimage.",
+      "step": "C6"
+    },
+    {
+      "action": "Resolve the internally sourced effect owner, issuer, grant, lease, and acceptance predicates for the exact effect class.",
+      "entry": "C6 selected runtime is current.",
+      "exit": "The exact effect owner is admitted and authorized, or the protected/native effect remains fail-closed.",
+      "name": "Effect owner, grant, and lease",
+      "readback": "Effect-owner and grant readback; no inference from owner-local identity, receipt, or candidate source.",
+      "step": "C7"
+    },
+    {
+      "action": "Execute only the bounded effect whose preceding predicates passed; capture durable receipt, rollback, and independent cold verification.",
+      "entry": "C7 passes for the exact effect.",
+      "exit": "The effect is reproducible, reversible, and independently read back.",
+      "name": "Bounded operation and cold receipt",
+      "readback": "Receipt hash, target readback, rollback test, and replay result.",
+      "step": "C8"
+    },
+    {
+      "action": "Apply the qualified result independently, verify that a later consumer can retrieve and use it, then refine without changing authority, custody, or canonical identity implicitly.",
+      "entry": "C8 cold receipt is verified.",
+      "exit": "The result survives later independent application and its improvement lineage remains traceable.",
+      "name": "Later application and refinement",
+      "readback": "Independent application receipt and new lineage edge; no silent promotion.",
+      "step": "C9"
+    }
+  ],
+  "current_causal_frontier": {
+    "allowed_now": [
+      "read-only inspection",
+      "hash and lineage reconciliation",
+      "disposable source-qualified tests",
+      "bounded owner-local artifacts with explicit rollback"
+    ],
+    "forbidden_until_frontier_closes": [
+      "run original R176 observe intake",
+      "append or register the new census",
+      "promote the private cohort to selected runtime",
+      "activate protected/native effects"
+    ],
+    "frontier": "C1_IDENTITY_AND_SOURCE_BOUNDARY",
+    "reason": "The installed R176 producer and R176 entry are neither their recorded originals nor their private candidate hashes; the seven-source lineage cannot be treated as selected or coherent.",
+    "required_next_action": "Reconcile the live R176 producer and entry lineage against their actual source, revision, and custody records; then rerun the private seven-source cold verification before any census admission test."
+  },
+  "decision": "DEFINE_IDENTIFY_INDEX_RECONCILE_REVEAL_EXECUTE",
+  "execution_performed": [
+    {
+      "action": "R176_STATUS",
+      "authority_effect": "NONE",
+      "result": "PASS_PINNED_READONLY_CENSUS_LOOKUP",
+      "writes": false
+    },
+    {
+      "action": "R176_EXACT_NEW_CENSUS_LOOKUP",
+      "authority_effect": "NONE",
+      "result": "NOT_INDEXED_WITHIN_SOURCE_SCOPE",
+      "writes": false
+    },
+    {
+      "action": "R021_PRIVATE_R183_VERIFY_A",
+      "authority_effect": "NONE",
+      "result": "HELD_ON_SOURCE_CAS_MISMATCH",
+      "writes": false
+    }
+  ],
+  "governing_principle": "The Sovereign Human Principle is the source of purpose and authorization; no index, model, receipt, or candidate source creates authority.",
+  "meaning_of_full_index": "A declared-scope, source-qualified, lineage-aware, relationship-aware, semantically retrievable index with explicit exclusions and cold replay. It is not a second registry or authority plane.",
+  "native_root_accepted": false,
+  "observed_readback": {
+    "new_census_lookup": {
+      "record_id": "GOD_MODE:CENSUS:MASTER_MULTIDIMENSIONAL_R001",
+      "status": "NOT_INDEXED_WITHIN_SOURCE_SCOPE"
+    },
+    "original_r176_observe_safety": "DO_NOT_RUN_UNQUALIFIED_ORIGINAL_OBSERVE; read-first contract records truncation risk above 100 additions and a private seven-source capacity candidate exists but its current installed R176 producer and entry do not match either recorded preimage.",
+    "private_r183_verification": {
+      "reason": "R021_SOURCE_GRAPH_HOLD_SINGLE_ORIGINAL_FILE_CAS_NOT_CURRENT_R176_PRODUCER",
+      "return_code": 3,
+      "status": "HOLD_R021_R183_SEVEN_COHORT_TEST"
+    },
+    "r176_status": {
+      "authority_effect": "NONE",
+      "exact_graph_links": 5,
+      "facets": 116,
+      "global_complete": false,
+      "native_librarian_ack": false,
+      "records": 340,
+      "snapshot_sha256": "47AAB1F5B97C9B73C5AAA3CFF104E98F6C69AC805DEB97EA398A1AD9CCB7D0B8",
+      "status": "PASS_PINNED_READONLY_CENSUS_LOOKUP",
+      "verified_contracts": 289
+    },
+    "seven_source_hashes": {
+      "R176_ENTRY": {
+        "expected_original_sha256": "34CEBF8837AFB1BD89B560F15115A1415695331EA6196A3D4F6C8A78E64B4E77",
+        "installed_sha256": "1A9534B23D364AF18EB643786C830084919646903FA2CE64EBC19527DE3FDB39",
+        "private_candidate_sha256": "5A7572A5C3657F169528221B46DA0B3BC0C0FD3A6B6AE56221A06559B1B4DA69",
+        "verdict": "NEITHER_ORIGINAL_NOR_PRIVATE_CANDIDATE"
+      },
+      "R176_PRODUCER": {
+        "expected_original_sha256": "B601B133AABF46C079702FB6AB57D9095069CC22CAB537138FE8E14A7D6C8508",
+        "installed_sha256": "952F3D4B8E019D305348262D831B0F52C21F0CE10D435AF385505B37E6BF2941",
+        "private_candidate_sha256": "2FDC403D30E8A4BDE62CBCCEB440DAE941C621B57A0B7E407AF00B0B54EA5D45",
+        "verdict": "NEITHER_ORIGINAL_NOR_PRIVATE_CANDIDATE"
+      },
+      "R177_CONSUMER": {
+        "expected_original_sha256": "B7BB5DFAF4F64A1D0FC6E8B3F7B757F7D895E47AC05B1A44FD484938614B96B8",
+        "installed_sha256": "DB57D5C84DBFB90710AC9D4870EDC8F8934F5EC58087747F7334C30C07319BBE",
+        "private_candidate_sha256": "DB57D5C84DBFB90710AC9D4870EDC8F8934F5EC58087747F7334C30C07319BBE",
+        "verdict": "PRIVATE_CANDIDATE_MATCH"
+      },
+      "R177_ENTRY": {
+        "expected_original_sha256": "3A5B2FAD3DC10FCDD463942B88CFA40A75F6F2BEE18F53BA514EA58E40B2ABEB",
+        "installed_sha256": "6C789AC9860116E8199D46AAD476988E2FF049DFC37CFBD6BAE8A2BF6399A5DA",
+        "private_candidate_sha256": "6C789AC9860116E8199D46AAD476988E2FF049DFC37CFBD6BAE8A2BF6399A5DA",
+        "verdict": "PRIVATE_CANDIDATE_MATCH"
+      },
+      "R182_ACK": {
+        "expected_original_sha256": "39DBB860A3FF8032A4336FB5505F407D001974D6A013779E8E6F895BC4F30B9A",
+        "installed_sha256": "FA6E276AC5D678662582DD0949D21B84821F5DAA5771E3FDA022E696DDA35A3E",
+        "private_candidate_sha256": "FA6E276AC5D678662582DD0949D21B84821F5DAA5771E3FDA022E696DDA35A3E",
+        "verdict": "PRIVATE_CANDIDATE_MATCH"
+      },
+      "R183_RUNNER": {
+        "expected_original_sha256": "8111798E9888A27E9DECB0DD8695300D8C38B4E995B301E482AF3C6FEEB0C638",
+        "installed_sha256": "9647C4FC5B4036BD39A635C5AD9274C6B759AEE9CBE71B6190F7D54DE4899513",
+        "private_candidate_sha256": "9647C4FC5B4036BD39A635C5AD9274C6B759AEE9CBE71B6190F7D54DE4899513",
+        "verdict": "PRIVATE_CANDIDATE_MATCH"
+      },
+      "R183_VERIFIER": {
+        "expected_original_sha256": "22C48E21DFE038C62BB7CE50F5E20B7252E07ACCCA1F1119EA29615DB700B171",
+        "installed_sha256": "F56DFA167DB97F255774C040B2D8F0B8DC77BFCD4ECA15AF5CABC7AB74285B22",
+        "private_candidate_sha256": "F56DFA167DB97F255774C040B2D8F0B8DC77BFCD4ECA15AF5CABC7AB74285B22",
+        "verdict": "PRIVATE_CANDIDATE_MATCH"
+      }
+    }
+  },
+  "protected_effects_activated": 0,
+  "schema": "BG_ROOT_GOD_MODE_CAUSAL_INDEX_REVELATION_EXECUTION_R001",
+  "status": "CAUSAL_ORDER_EXECUTED_TO_FIRST_SOURCE_HOLD"
+}

@@ -1,0 +1,422 @@
+{
+  "summary": {
+    "importer": "packages/dev-time-travel",
+    "files": 8,
+    "parsed": 8,
+    "parse_or_read_errors": 0,
+    "source_readback_errors": 0,
+    "directory_errors": 0,
+    "references": 20,
+    "dispositions": {
+      "RELATIVE_OR_ABSOLUTE": 9,
+      "IMPORTER_DECLARATION_MATCH": 11
+    },
+    "declared_names": 6,
+    "referenced_declared_names": 4,
+    "unreferenced_declared_names": [
+      "@types/react",
+      "typescript"
+    ]
+  },
+  "graph_source": {
+    "sha256": "06583a768ea2a32850550c24b64e32f3d153ebace451c114ea3fee6fbe96b843",
+    "bytes": 4941022
+  },
+  "mapping_source": {
+    "sha256": "d64e9aa596dbd13ac6fda37090a328df381c166792111024b68680ecf49575fe",
+    "bytes": 696971
+  },
+  "parser_source": {
+    "sha256": "82d72e197e27bf909ae10ffc8d1a969aeb94fe96ec96c4e9cb685a0a8229e40c",
+    "bytes": 513377
+  },
+  "records": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dev-time-travel\\env.d.ts",
+      "refs": [],
+      "sha256": "034eb5fc683f7a3210d0cc6f98df7953cbaa69229827509270ce967400410901",
+      "bytes": 414,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dev-time-travel\\src\\TimeTravelPanel.helpers.ts",
+      "refs": [],
+      "sha256": "22ab88f1ae2fbd96de92fad107748caf33c7789c43b81966677f228fc87971a8",
+      "bytes": 2050,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dev-time-travel\\src\\TimeTravelPanel.hooks.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./TimeTravelPanel.helpers",
+          "line": 12,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "react",
+          "line": 4,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "react",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "19.3.1",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "react@19.3.1"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\react@19.3.1\\node_modules\\react"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@tanstack/react-query",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@tanstack/react-query",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "5.104.4(@types/react@19.3.0)(react@19.3.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@tanstack/react-query@5.104.4(@types/react@19.3.0)(react@19.3.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@tanstack+react-query@5.104_a615ed461b5bf3fdd66ba67e34a0d2bb\\node_modules\\@tanstack\\react-query"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/utils/time-travel/installChainClock",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ens-apps/utils",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../utils",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/utils/time-travel/anvilTime",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ens-apps/utils",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../utils",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "34ee4e2b642d3d3f6702cb2458f4bc5dd8b239d31e3208485892527043d804bc",
+      "bytes": 4181,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dev-time-travel\\src\\TimeTravelPanel.tsx",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./TimeTravelPanel.hooks",
+          "line": 20,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./TimeTravelPanel.helpers",
+          "line": 14,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./config",
+          "line": 13,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "react",
+          "line": 12,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "react",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "19.3.1",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "react@19.3.1"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\react@19.3.1\\node_modules\\react"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/utils/time-travel/installChainClock",
+          "line": 11,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ens-apps/utils",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../utils",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/utils/time-travel/anvilTime",
+          "line": 10,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ens-apps/utils",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../utils",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "e41835bc415c3105dccad41986469bc738aeb5fdf521eef79e6c9a09d3314ebc",
+      "bytes": 10388,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dev-time-travel\\src\\anvilSetupOwner.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./config",
+          "line": 16,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem/actions",
+          "line": 15,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem/accounts",
+          "line": 14,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "21bcd8dcb9a94bc1b9791ece8bb0d0196cb693cf2f3e0718c8e2291dbaf7d8e1",
+      "bytes": 3723,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dev-time-travel\\src\\config.ts",
+      "refs": [],
+      "sha256": "81abe1cf42a1fc63f09b281dbe9ab0de29dff8d94ae7a56d61c5c4870024b36a",
+      "bytes": 654,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dev-time-travel\\src\\index.ts",
+      "refs": [
+        {
+          "kind": "reexport",
+          "specifier": "./TimeTravelPanel",
+          "line": 13,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./config",
+          "line": 12,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./anvilSetupOwner",
+          "line": 11,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        }
+      ],
+      "sha256": "ae980179ef1278c725d4b57112e2f69d00612a3c81bbfeb59ce9247138509f5f",
+      "bytes": 579,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dev-time-travel\\src\\setup.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./config",
+          "line": 11,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/utils/time-travel/installChainClock",
+          "line": 10,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ens-apps/utils",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../utils",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "96c31a121e1ed8f001f11d18acdf31955d73eae24f6ba597a653bbe338bb4265",
+      "bytes": 625,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    }
+  ],
+  "directory_errors": [],
+  "scope": "Current historical checkout source AST observations; syntactic require may be shadowed; aliases, dynamic expressions and actual runtime execution unresolved. No application code executed.",
+  "authority_effect": "NONE",
+  "native_root_accepted": false
+}

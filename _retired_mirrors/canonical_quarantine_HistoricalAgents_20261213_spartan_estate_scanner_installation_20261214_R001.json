@@ -1,0 +1,22 @@
+{
+  "status": "INSTALLED_PENDING_ACTUAL_NATIVE_CENSUS",
+  "prepared": {
+    "sha256": "9b65dcf6d48d67065acc3a4959f31923ddbdeef40ac137c2b9783a145b02cf4f",
+    "bytes": 1290
+  },
+  "preimage": {
+    "sha256": "bbff70539fbe77f3920037a92670c6de58c2f268e68b6c628383fbc83a83af32",
+    "bytes": 52103
+  },
+  "successor": {
+    "sha256": "391b79928d0ac49c1d6f6737a4f381c7ec1b5675cccffd72a566a9dd4aa24f4e",
+    "bytes": 60108
+  },
+  "actual": {
+    "sha256": "391b79928d0ac49c1d6f6737a4f381c7ec1b5675cccffd72a566a9dd4aa24f4e",
+    "bytes": 60108
+  },
+  "executor_success": true,
+  "executor_error": null,
+  "source_verified": true
+}

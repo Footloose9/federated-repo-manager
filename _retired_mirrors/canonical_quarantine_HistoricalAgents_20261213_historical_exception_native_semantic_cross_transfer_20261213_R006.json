@@ -1,0 +1,281 @@
+{
+  "scope": "Existing Core semantics applied to content, container format and inventory object identity; no new registry or runtime; evidence refs bind exact receipts, not proof of authority.",
+  "directory_coverage": {
+    "root_count": 514,
+    "prior_additional_file_records": 2218,
+    "classification_confirmed": "ordinary directory",
+    "new_file_recovery_claimed": false,
+    "evidence": [
+      {
+        "locator": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_directory_identity_coverage_20261213_R001.json",
+        "sha256": "36ebede6c48ac95882443eb36aece2029493271a84c1f9762ed4e8e8b651139e",
+        "bytes": 1047099,
+        "qualification": {}
+      },
+      {
+        "locator": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_inventory_exception_semantic_reconciliation_20261213_R005.json",
+        "sha256": "34897f84a611b7c5d14117613cf7e36cd73566603fe758be937f247973c675f6",
+        "bytes": 208512,
+        "qualification": {}
+      }
+    ]
+  },
+  "historical_generation_comparisons": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R029_RAMGUARD_CORE_FALLBACK_REBOOT_SOURCE_20261122_S7H2\\R029_V2_EXISTING_ONE_RAMGUARD_CORE_ONLY_LATEST.json",
+      "prior_observation": {
+        "bytes": 1183,
+        "sha256": "5e10e23c230113254ce00fbc07e087eedcb13297d31da31efe980e968669e72b"
+      },
+      "current_observation": {
+        "bytes": 1183,
+        "sha256": "a0679ded8a970aed4edfbb4a7ab96a4036f4992fdfc850d48d629c2bc9f48d72"
+      },
+      "change": "changed",
+      "prior_payload_in_store": false,
+      "current_payload_verified": true,
+      "evidence": {
+        "claim": "ad499fb094a8588cad717f3cb82edb407a163163660649206c6a0bec53becacf",
+        "claim_subject": "same_content:C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R029_RAMGUARD_CORE_FALLBACK_REBOOT_SOURCE_20261122_S7H2\\R029_V2_EXISTING_ONE_RAMGUARD_CORE_ONLY_LATEST.json",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 1760,
+            "locator": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_inventory_drift_local_reconciliation_20261213_R001.json",
+            "qualification": {},
+            "sha256": "00c59188b9d2368d9b069c0f5b4e4c300f7a79fa71d8f7ca24716252bd75879b"
+          },
+          {
+            "bytes": 208512,
+            "locator": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_inventory_exception_semantic_reconciliation_20261213_R005.json",
+            "qualification": {},
+            "sha256": "34897f84a611b7c5d14117613cf7e36cd73566603fe758be937f247973c675f6"
+          }
+        ],
+        "scope": {
+          "comparison": "recorded SHA-256 and length",
+          "current": "eda97072e5f9307226b752ec63ba1430008c9e3852191c0794ab3f81b6b76650",
+          "prior": "9965ce1ced56a38df17557326dd795f296959a277825872fd2079e7aa9eeb449"
+        },
+        "supporting": []
+      },
+      "cause": "UNKNOWN"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_OWNERLOCAL_ENCRYPTED_R_RECOVERY_20261121_P5V8\\R002_RAMGUARD_ACTION_LAST.json",
+      "prior_observation": {
+        "bytes": 561,
+        "sha256": "230ea1e6f52996c06b444113498e5121ec9e4756c6a02bd8af40c1f8c3c1d9ca"
+      },
+      "current_observation": {
+        "bytes": 561,
+        "sha256": "753ff70cfe9f4aea64bd2a37f09af054af8810c4c6dcfc6698498ffcbb9c58b3"
+      },
+      "change": "changed",
+      "prior_payload_in_store": false,
+      "current_payload_verified": true,
+      "evidence": {
+        "claim": "437cc5094690bd072d638dba1e93a169a0165e60dea543d8002370840313251e",
+        "claim_subject": "same_content:C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_OWNERLOCAL_ENCRYPTED_R_RECOVERY_20261121_P5V8\\R002_RAMGUARD_ACTION_LAST.json",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 1760,
+            "locator": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_inventory_drift_local_reconciliation_20261213_R001.json",
+            "qualification": {},
+            "sha256": "00c59188b9d2368d9b069c0f5b4e4c300f7a79fa71d8f7ca24716252bd75879b"
+          },
+          {
+            "bytes": 208512,
+            "locator": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_inventory_exception_semantic_reconciliation_20261213_R005.json",
+            "qualification": {},
+            "sha256": "34897f84a611b7c5d14117613cf7e36cd73566603fe758be937f247973c675f6"
+          }
+        ],
+        "scope": {
+          "comparison": "recorded SHA-256 and length",
+          "current": "f8c2e0dffe057dc0f3c910bd21d3cfe2cb55e99b6d7778b7dedf61e05cc0e13f",
+          "prior": "8b731f9ce16c90ca53171f828c1886ce5bf7f9471bf164fb1175e8f5f482e4cb"
+        },
+        "supporting": []
+      },
+      "cause": "UNKNOWN"
+    }
+  ],
+  "archive_format_comparisons": [
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_UF_R037_PRIVATE_SITES_SOURCE_REUSE_20261112_M7K4\\R037_SITES_PRIVATE_PREVIEW_PACKAGE.zip",
+      "declared": {
+        "format": "zip"
+      },
+      "observed": {
+        "format": "tar+gzip"
+      },
+      "change": "changed",
+      "evidence": {
+        "claim": "56ddf4d6c5b04aa38e4a2acca944e069541dcf19d55bf080e57b0379d2e2d0bb",
+        "claim_subject": "zip_format:C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_UF_R037_PRIVATE_SITES_SOURCE_REUSE_20261112_M7K4\\R037_SITES_PRIVATE_PREVIEW_PACKAGE.zip",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 20321,
+            "locator": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_mislabeled_gzip_archive_recovery_20261213_R004.json",
+            "qualification": {},
+            "sha256": "43ce580b457defa8dfeb1588ff582d9f4831634e725dbbe9a8950b12654278eb"
+          }
+        ],
+        "scope": {
+          "qualification": "verified full stream decode and tar parsing",
+          "source_sha256": "fafaa28ddfebb5d0c7816cf6948551ac9c0e60a68bd349bb6b5376ad346a0e5b"
+        },
+        "supporting": []
+      },
+      "regular_payloads": 4
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_UF_R037_PRIVATE_SITES_SOURCE_REUSE_20261112_M7K4\\R037_SITES_PRIVATE_PREVIEW_PACKAGE_R002.zip",
+      "declared": {
+        "format": "zip"
+      },
+      "observed": {
+        "format": "tar+gzip"
+      },
+      "change": "changed",
+      "evidence": {
+        "claim": "ffe05722f6160ab946914ec4dece7d6fd8dc00db4c8df68e128a2c159272c866",
+        "claim_subject": "zip_format:C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_UF_R037_PRIVATE_SITES_SOURCE_REUSE_20261112_M7K4\\R037_SITES_PRIVATE_PREVIEW_PACKAGE_R002.zip",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 20321,
+            "locator": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_mislabeled_gzip_archive_recovery_20261213_R004.json",
+            "qualification": {},
+            "sha256": "43ce580b457defa8dfeb1588ff582d9f4831634e725dbbe9a8950b12654278eb"
+          }
+        ],
+        "scope": {
+          "qualification": "verified full stream decode and tar parsing",
+          "source_sha256": "6d90dec1bff29e5911d66a2782f23dbb005e6276970256e5ca205fee45bbfee6"
+        },
+        "supporting": []
+      },
+      "regular_payloads": 4
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_UF_R037_PRIVATE_SITES_SOURCE_REUSE_20261112_M7K4\\R037_SITES_PRIVATE_PREVIEW_PACKAGE_R003.zip",
+      "declared": {
+        "format": "zip"
+      },
+      "observed": {
+        "format": "tar+gzip"
+      },
+      "change": "changed",
+      "evidence": {
+        "claim": "526fdf503b59e6eaef1c5db2c47454b13422e39533d202af347b21354ac3191b",
+        "claim_subject": "zip_format:C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_UF_R037_PRIVATE_SITES_SOURCE_REUSE_20261112_M7K4\\R037_SITES_PRIVATE_PREVIEW_PACKAGE_R003.zip",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 20321,
+            "locator": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_mislabeled_gzip_archive_recovery_20261213_R004.json",
+            "qualification": {},
+            "sha256": "43ce580b457defa8dfeb1588ff582d9f4831634e725dbbe9a8950b12654278eb"
+          }
+        ],
+        "scope": {
+          "qualification": "verified full stream decode and tar parsing",
+          "source_sha256": "dfa968d10b408a8766fbfadd7faa94a778b65deae5f2cda922968b6a279d2e85"
+        },
+        "supporting": []
+      },
+      "regular_payloads": 4
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_UF_R037_PRIVATE_SITES_SOURCE_REUSE_20261112_M7K4\\R037_SITES_PRIVATE_PREVIEW_PACKAGE_R004.zip",
+      "declared": {
+        "format": "zip"
+      },
+      "observed": {
+        "format": "tar+gzip"
+      },
+      "change": "changed",
+      "evidence": {
+        "claim": "514581f06121601b0a6f904148b84cccdf63267b4b2788062b22cbfd8a6a6bfc",
+        "claim_subject": "zip_format:C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_UF_R037_PRIVATE_SITES_SOURCE_REUSE_20261112_M7K4\\R037_SITES_PRIVATE_PREVIEW_PACKAGE_R004.zip",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 20321,
+            "locator": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_mislabeled_gzip_archive_recovery_20261213_R004.json",
+            "qualification": {},
+            "sha256": "43ce580b457defa8dfeb1588ff582d9f4831634e725dbbe9a8950b12654278eb"
+          }
+        ],
+        "scope": {
+          "qualification": "verified full stream decode and tar parsing",
+          "source_sha256": "b46d27cf4fc6c168dccbb1937413d72c0c9d5c96d7e18ad63bf6f5ca629b59eb"
+        },
+        "supporting": []
+      },
+      "regular_payloads": 4
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_UF_R037_PRIVATE_SITES_SOURCE_REUSE_20261112_M7K4\\R037_SITES_PRIVATE_PREVIEW_PACKAGE_R005.zip",
+      "declared": {
+        "format": "zip"
+      },
+      "observed": {
+        "format": "tar+gzip"
+      },
+      "change": "changed",
+      "evidence": {
+        "claim": "b6cc742d7d20cb946b739f8f4e60f2f914240e54974dd4dd82ea0a2bf0250ffa",
+        "claim_subject": "zip_format:C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_UF_R037_PRIVATE_SITES_SOURCE_REUSE_20261112_M7K4\\R037_SITES_PRIVATE_PREVIEW_PACKAGE_R005.zip",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 20321,
+            "locator": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_mislabeled_gzip_archive_recovery_20261213_R004.json",
+            "qualification": {},
+            "sha256": "43ce580b457defa8dfeb1588ff582d9f4831634e725dbbe9a8950b12654278eb"
+          }
+        ],
+        "scope": {
+          "qualification": "verified full stream decode and tar parsing",
+          "source_sha256": "52a7a594769e54b0ab6ac61c1721ffb54447ea803a3f45fdda417dfa8e1ce105"
+        },
+        "supporting": []
+      },
+      "regular_payloads": 4
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_UF_R040_MOBILE_HERO_LAYOUT_FIX_20261113_H9Q2\\R040_SITES_PRIVATE_PREVIEW_PACKAGE_R001.zip",
+      "declared": {
+        "format": "zip"
+      },
+      "observed": {
+        "format": "tar+gzip"
+      },
+      "change": "changed",
+      "evidence": {
+        "claim": "e920f8871154ea11bf8e9eaf4eb974529f827a8563bbbc622caf2f229beb3d30",
+        "claim_subject": "zip_format:C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_UF_R040_MOBILE_HERO_LAYOUT_FIX_20261113_H9Q2\\R040_SITES_PRIVATE_PREVIEW_PACKAGE_R001.zip",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 20321,
+            "locator": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_mislabeled_gzip_archive_recovery_20261213_R004.json",
+            "qualification": {},
+            "sha256": "43ce580b457defa8dfeb1588ff582d9f4831634e725dbbe9a8950b12654278eb"
+          }
+        ],
+        "scope": {
+          "qualification": "verified full stream decode and tar parsing",
+          "source_sha256": "33e2345137e35107b2c71a1d2af5d23109b4df26ce6516aadbb7b91f896e836a"
+        },
+        "supporting": []
+      },
+      "regular_payloads": 4
+    }
+  ]
+}

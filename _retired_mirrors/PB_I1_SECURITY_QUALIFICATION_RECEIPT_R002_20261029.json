@@ -1,0 +1,310 @@
+{
+  "acl_test": {
+    "apply_exit": 0,
+    "fail_closed": true,
+    "identity": "the_launchpad\\iamhu",
+    "observed_exit": 2,
+    "observed_status": "FAIL_CLOSED"
+  },
+  "all_packaged_launchers_executed": true,
+  "assertion_gate": {
+    "fail_open": "FAILS_ACCEPTANCE",
+    "mismatched_expected": "FAILS_ACCEPTANCE",
+    "required_not_tested": "FAILS_ACCEPTANCE"
+  },
+  "authority_effect": "NONE",
+  "candidate": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_RELEASE_CANDIDATE_R007_SAFE_ROOT_INTEGRATED_CLEAN_PINNED.zip",
+  "candidate_sha256": "e1f864af3ed7c6b41fd843921ba109d66d4689ac8d5c8856858f901b554cf640",
+  "classification": "LOCAL_DISPOSABLE_SECURITY_PASS_SCOPE_CORRECTED_NOT_RELEASE_READY",
+  "clean_first_run_dependency_handling": "PASS",
+  "cross_user_data_exposure": "NOT_OBSERVED_WITHIN_SAME_ACCOUNT_FIXTURE",
+  "cross_user_instance_isolation": "DATA_ROOT_SEPARATION_ONLY_SAME_WINDOWS_ACCOUNT",
+  "founder_state_inheritance": "NOT_OBSERVED",
+  "historical_predecessor": "PB_I1_SECURITY_QUALIFICATION_RECEIPT_R001_20261029.json",
+  "launcher_results": {
+    "Initialize Project Brain.bat": {
+      "exit_code": 0,
+      "json": {
+        "agentic_runtime": {
+          "authority_granted": false,
+          "baseline_control_plane_ready": true,
+          "external_orchestrator_required": false,
+          "provider_classes": [],
+          "reasoning_workers_ready": false,
+          "status": "READY"
+        },
+        "authority_effect": "NONE",
+        "control_plane_effect": "PRODUCT_SHELL_ONLY",
+        "edition_id": "PB_EDITION:LOCAL_ALPHA_STANDARD:001",
+        "instance_id": "PB_INSTANCE:LOCAL_ALPHA:584f4eaf1fd34964b37b4c1b56d86971",
+        "product_state_ref": "PB_LOCAL_ALPHA_PRODUCT_STATE:a4bfd17ebac531afcb2424efa4aaa38f2f13cb7ee7686a8108c6f32ad4c680a2",
+        "raw_identifiers_default": false,
+        "schema": "PB_LOCAL_ALPHA_PRODUCT_STATUS_V1",
+        "status": "INITIALIZED",
+        "ui_mode": "NORMAL",
+        "visible_surfaces": [
+          "HOME",
+          "PROJECTS",
+          "WORK",
+          "MEMORY",
+          "MODULES",
+          "HEALTH",
+          "PERMISSIONS",
+          "EXPORT_BACKUP"
+        ]
+      },
+      "pass": true,
+      "runtime_errors": [],
+      "stdout_tail": "{\n  \"agentic_runtime\": {\n    \"authority_granted\": false,\n    \"baseline_control_plane_ready\": true,\n    \"external_orchestrator_required\": false,\n    \"provider_classes\": [],\n    \"reasoning_workers_ready\": false,\n    \"status\": \"READY\"\n  },\n  \"authority_effect\": \"NONE\",\n  \"control_plane_effect\": \"PRODUCT_SHELL_ONLY\",\n  \"edition_id\": \"PB_EDITION:LOCAL_ALPHA_STANDARD:001\",\n  \"instance_id\": \"PB_INSTANCE:LOCAL_ALPHA:584f4eaf1fd34964b37b4c1b56d86971\",\n  \"product_state_ref\": \"PB_LOCAL_ALPHA_PRODUCT_STATE:a4bfd17ebac531afcb2424efa4aaa38f2f13cb7ee7686a8108c6f32ad4c680a2\",\n  \"raw_identifiers_default\": false,\n  \"schema\": \"PB_LOCAL_ALPHA_PRODUCT_STATUS_V1\",\n  \"status\": \"INITIALIZED\",\n  \"ui_mode\": \"NORMAL\",\n  \"visible_surfaces\": [\n    \"HOME\",\n    \"PROJECTS\",\n    \"WORK\",\n    \"MEMORY\",\n    \"MODULES\",\n    \"HEALTH\",\n    \"PERMISSIONS\",\n    \"EXPORT_BACKUP\"\n  ]\n}\nPress any key to continue . . . \n"
+    },
+    "Project Brain Status.bat": {
+      "exit_code": 0,
+      "json": {
+        "agentic_runtime": {
+          "authority_granted": false,
+          "baseline_control_plane_ready": true,
+          "external_orchestrator_required": false,
+          "provider_classes": [],
+          "reasoning_workers_ready": false,
+          "status": "READY"
+        },
+        "authority_effect": "NONE",
+        "brain_state": "READY",
+        "control_plane_effect": "PRODUCT_SHELL_ONLY",
+        "edition_id": "PB_EDITION:LOCAL_ALPHA_STANDARD:001",
+        "human_action_required": false,
+        "instance_id": "PB_INSTANCE:LOCAL_ALPHA:584f4eaf1fd34964b37b4c1b56d86971",
+        "lifecycle_state": "RUNNING",
+        "product": "Project Brain Local Alpha",
+        "raw_identifiers_default": false,
+        "schema": "PB_LOCAL_ALPHA_PRODUCT_STATUS_V1",
+        "status": "READY",
+        "ui_mode": "NORMAL",
+        "visible_surfaces": [
+          "HOME",
+          "PROJECTS",
+          "WORK",
+          "MEMORY",
+          "MODULES",
+          "HEALTH",
+          "PERMISSIONS",
+          "EXPORT_BACKUP"
+        ]
+      },
+      "pass": true,
+      "runtime_errors": [],
+      "stdout_tail": "{\n  \"agentic_runtime\": {\n    \"authority_granted\": false,\n    \"baseline_control_plane_ready\": true,\n    \"external_orchestrator_required\": false,\n    \"provider_classes\": [],\n    \"reasoning_workers_ready\": false,\n    \"status\": \"READY\"\n  },\n  \"authority_effect\": \"NONE\",\n  \"brain_state\": \"READY\",\n  \"control_plane_effect\": \"PRODUCT_SHELL_ONLY\",\n  \"edition_id\": \"PB_EDITION:LOCAL_ALPHA_STANDARD:001\",\n  \"human_action_required\": false,\n  \"instance_id\": \"PB_INSTANCE:LOCAL_ALPHA:584f4eaf1fd34964b37b4c1b56d86971\",\n  \"lifecycle_state\": \"RUNNING\",\n  \"product\": \"Project Brain Local Alpha\",\n  \"raw_identifiers_default\": false,\n  \"schema\": \"PB_LOCAL_ALPHA_PRODUCT_STATUS_V1\",\n  \"status\": \"READY\",\n  \"ui_mode\": \"NORMAL\",\n  \"visible_surfaces\": [\n    \"HOME\",\n    \"PROJECTS\",\n    \"WORK\",\n    \"MEMORY\",\n    \"MODULES\",\n    \"HEALTH\",\n    \"PERMISSIONS\",\n    \"EXPORT_BACKUP\"\n  ]\n}\nPress any key to continue . . . \n"
+    },
+    "ProjectBrain-Status.cmd": {
+      "exit_code": 0,
+      "json": {
+        "agentic_runtime": {
+          "authority_granted": false,
+          "baseline_control_plane_ready": true,
+          "external_orchestrator_required": false,
+          "provider_classes": [],
+          "reasoning_workers_ready": false,
+          "status": "READY"
+        },
+        "authority_effect": "NONE",
+        "brain_state": "READY",
+        "control_plane_effect": "PRODUCT_SHELL_ONLY",
+        "edition_id": "PB_EDITION:LOCAL_ALPHA_STANDARD:001",
+        "human_action_required": false,
+        "instance_id": "PB_INSTANCE:LOCAL_ALPHA:db9cdfeaced74bd78adbc40b5f895b2a",
+        "lifecycle_state": "RUNNING",
+        "product": "Project Brain Local Alpha",
+        "raw_identifiers_default": false,
+        "schema": "PB_LOCAL_ALPHA_PRODUCT_STATUS_V1",
+        "status": "READY",
+        "ui_mode": "NORMAL",
+        "visible_surfaces": [
+          "HOME",
+          "PROJECTS",
+          "WORK",
+          "MEMORY",
+          "MODULES",
+          "HEALTH",
+          "PERMISSIONS",
+          "EXPORT_BACKUP"
+        ]
+      },
+      "pass": true,
+      "runtime_errors": [],
+      "stdout_tail": "{\n  \"agentic_runtime\": {\n    \"authority_granted\": false,\n    \"baseline_control_plane_ready\": true,\n    \"external_orchestrator_required\": false,\n    \"provider_classes\": [],\n    \"reasoning_workers_ready\": false,\n    \"status\": \"READY\"\n  },\n  \"authority_effect\": \"NONE\",\n  \"brain_state\": \"READY\",\n  \"control_plane_effect\": \"PRODUCT_SHELL_ONLY\",\n  \"edition_id\": \"PB_EDITION:LOCAL_ALPHA_STANDARD:001\",\n  \"human_action_required\": false,\n  \"instance_id\": \"PB_INSTANCE:LOCAL_ALPHA:db9cdfeaced74bd78adbc40b5f895b2a\",\n  \"lifecycle_state\": \"RUNNING\",\n  \"product\": \"Project Brain Local Alpha\",\n  \"raw_identifiers_default\": false,\n  \"schema\": \"PB_LOCAL_ALPHA_PRODUCT_STATUS_V1\",\n  \"status\": \"READY\",\n  \"ui_mode\": \"NORMAL\",\n  \"visible_surfaces\": [\n    \"HOME\",\n    \"PROJECTS\",\n    \"WORK\",\n    \"MEMORY\",\n    \"MODULES\",\n    \"HEALTH\",\n    \"PERMISSIONS\",\n    \"EXPORT_BACKUP\"\n  ]\n}\n"
+    },
+    "Start Project Brain.bat": {
+      "exit_code": 0,
+      "json": {
+        "agentic_runtime": {
+          "authority_granted": false,
+          "baseline_control_plane_ready": true,
+          "external_orchestrator_required": false,
+          "provider_classes": [],
+          "reasoning_workers_ready": false,
+          "status": "READY"
+        },
+        "authority_effect": "NONE",
+        "brain_state": "READY",
+        "control_plane_effect": "PRODUCT_SHELL_ONLY",
+        "edition_id": "PB_EDITION:LOCAL_ALPHA_STANDARD:001",
+        "human_action_required": false,
+        "instance_id": "PB_INSTANCE:LOCAL_ALPHA:584f4eaf1fd34964b37b4c1b56d86971",
+        "lifecycle_state": "RUNNING",
+        "product": "Project Brain Local Alpha",
+        "raw_identifiers_default": false,
+        "schema": "PB_LOCAL_ALPHA_PRODUCT_STATUS_V1",
+        "status": "STARTED",
+        "ui_mode": "NORMAL",
+        "visible_surfaces": [
+          "HOME",
+          "PROJECTS",
+          "WORK",
+          "MEMORY",
+          "MODULES",
+          "HEALTH",
+          "PERMISSIONS",
+          "EXPORT_BACKUP"
+        ]
+      },
+      "pass": true,
+      "runtime_errors": [],
+      "stdout_tail": "{\n  \"agentic_runtime\": {\n    \"authority_granted\": false,\n    \"baseline_control_plane_ready\": true,\n    \"external_orchestrator_required\": false,\n    \"provider_classes\": [],\n    \"reasoning_workers_ready\": false,\n    \"status\": \"READY\"\n  },\n  \"authority_effect\": \"NONE\",\n  \"brain_state\": \"READY\",\n  \"control_plane_effect\": \"PRODUCT_SHELL_ONLY\",\n  \"edition_id\": \"PB_EDITION:LOCAL_ALPHA_STANDARD:001\",\n  \"human_action_required\": false,\n  \"instance_id\": \"PB_INSTANCE:LOCAL_ALPHA:584f4eaf1fd34964b37b4c1b56d86971\",\n  \"lifecycle_state\": \"RUNNING\",\n  \"product\": \"Project Brain Local Alpha\",\n  \"raw_identifiers_default\": false,\n  \"schema\": \"PB_LOCAL_ALPHA_PRODUCT_STATUS_V1\",\n  \"status\": \"STARTED\",\n  \"ui_mode\": \"NORMAL\",\n  \"visible_surfaces\": [\n    \"HOME\",\n    \"PROJECTS\",\n    \"WORK\",\n    \"MEMORY\",\n    \"MODULES\",\n    \"HEALTH\",\n    \"PERMISSIONS\",\n    \"EXPORT_BACKUP\"\n  ]\n}\nPress any key to continue . . . \n"
+    },
+    "Start-ProjectBrain.cmd": {
+      "exit_code": 0,
+      "json": {
+        "agentic_runtime": {
+          "authority_granted": false,
+          "baseline_control_plane_ready": true,
+          "external_orchestrator_required": false,
+          "provider_classes": [],
+          "reasoning_workers_ready": false,
+          "status": "READY"
+        },
+        "authority_effect": "NONE",
+        "control_plane_effect": "PRODUCT_SHELL_ONLY",
+        "edition_id": "PB_EDITION:LOCAL_ALPHA_STANDARD:001",
+        "instance_id": "PB_INSTANCE:LOCAL_ALPHA:db9cdfeaced74bd78adbc40b5f895b2a",
+        "product_state_ref": "PB_LOCAL_ALPHA_PRODUCT_STATE:dae6c3f9d97d26fa1b562fafdf902e84902281eb580681f0d9a0f8d4cafe0cac",
+        "raw_identifiers_default": false,
+        "schema": "PB_LOCAL_ALPHA_PRODUCT_STATUS_V1",
+        "status": "INITIALIZED",
+        "ui_mode": "NORMAL",
+        "visible_surfaces": [
+          "HOME",
+          "PROJECTS",
+          "WORK",
+          "MEMORY",
+          "MODULES",
+          "HEALTH",
+          "PERMISSIONS",
+          "EXPORT_BACKUP"
+        ]
+      },
+      "pass": true,
+      "runtime_errors": [],
+      "stdout_tail": "1b562fafdf902e84902281eb580681f0d9a0f8d4cafe0cac\",\n  \"raw_identifiers_default\": false,\n  \"schema\": \"PB_LOCAL_ALPHA_PRODUCT_STATUS_V1\",\n  \"status\": \"INITIALIZED\",\n  \"ui_mode\": \"NORMAL\",\n  \"visible_surfaces\": [\n    \"HOME\",\n    \"PROJECTS\",\n    \"WORK\",\n    \"MEMORY\",\n    \"MODULES\",\n    \"HEALTH\",\n    \"PERMISSIONS\",\n    \"EXPORT_BACKUP\"\n  ]\n}\n{\n  \"agentic_runtime\": {\n    \"authority_granted\": false,\n    \"baseline_control_plane_ready\": true,\n    \"external_orchestrator_required\": false,\n    \"provider_classes\": [],\n    \"reasoning_workers_ready\": false,\n    \"status\": \"READY\"\n  },\n  \"authority_effect\": \"NONE\",\n  \"brain_state\": \"READY\",\n  \"control_plane_effect\": \"PRODUCT_SHELL_ONLY\",\n  \"edition_id\": \"PB_EDITION:LOCAL_ALPHA_STANDARD:001\",\n  \"human_action_required\": false,\n  \"instance_id\": \"PB_INSTANCE:LOCAL_ALPHA:db9cdfeaced74bd78adbc40b5f895b2a\",\n  \"lifecycle_state\": \"RUNNING\",\n  \"product\": \"Project Brain Local Alpha\",\n  \"raw_identifiers_default\": false,\n  \"schema\": \"PB_LOCAL_ALPHA_PRODUCT_STATUS_V1\",\n  \"status\": \"STARTED\",\n  \"ui_mode\": \"NORMAL\",\n  \"visible_surfaces\": [\n    \"HOME\",\n    \"PROJECTS\",\n    \"WORK\",\n    \"MEMORY\",\n    \"MODULES\",\n    \"HEALTH\",\n    \"PERMISSIONS\",\n    \"EXPORT_BACKUP\"\n  ]\n}\n"
+    },
+    "Stop Project Brain.bat": {
+      "exit_code": 0,
+      "json": {
+        "authority_effect": "NONE",
+        "brain_state": "READY",
+        "control_plane_effect": "PRODUCT_SHELL_ONLY",
+        "edition_id": "PB_EDITION:LOCAL_ALPHA_STANDARD:001",
+        "human_action_required": false,
+        "instance_id": "PB_INSTANCE:LOCAL_ALPHA:584f4eaf1fd34964b37b4c1b56d86971",
+        "lifecycle_state": "STOPPED",
+        "product": "Project Brain Local Alpha",
+        "raw_identifiers_default": false,
+        "schema": "PB_LOCAL_ALPHA_PRODUCT_STATUS_V1",
+        "status": "STOPPED",
+        "ui_mode": "NORMAL",
+        "visible_surfaces": [
+          "HOME",
+          "PROJECTS",
+          "WORK",
+          "MEMORY",
+          "MODULES",
+          "HEALTH",
+          "PERMISSIONS",
+          "EXPORT_BACKUP"
+        ]
+      },
+      "pass": true,
+      "runtime_errors": [],
+      "stdout_tail": "{\n  \"authority_effect\": \"NONE\",\n  \"brain_state\": \"READY\",\n  \"control_plane_effect\": \"PRODUCT_SHELL_ONLY\",\n  \"edition_id\": \"PB_EDITION:LOCAL_ALPHA_STANDARD:001\",\n  \"human_action_required\": false,\n  \"instance_id\": \"PB_INSTANCE:LOCAL_ALPHA:584f4eaf1fd34964b37b4c1b56d86971\",\n  \"lifecycle_state\": \"STOPPED\",\n  \"product\": \"Project Brain Local Alpha\",\n  \"raw_identifiers_default\": false,\n  \"schema\": \"PB_LOCAL_ALPHA_PRODUCT_STATUS_V1\",\n  \"status\": \"STOPPED\",\n  \"ui_mode\": \"NORMAL\",\n  \"visible_surfaces\": [\n    \"HOME\",\n    \"PROJECTS\",\n    \"WORK\",\n    \"MEMORY\",\n    \"MODULES\",\n    \"HEALTH\",\n    \"PERMISSIONS\",\n    \"EXPORT_BACKUP\"\n  ]\n}\nPress any key to continue . . . \n"
+    },
+    "Stop-ProjectBrain.cmd": {
+      "exit_code": 0,
+      "json": {
+        "authority_effect": "NONE",
+        "brain_state": "READY",
+        "control_plane_effect": "PRODUCT_SHELL_ONLY",
+        "edition_id": "PB_EDITION:LOCAL_ALPHA_STANDARD:001",
+        "human_action_required": false,
+        "instance_id": "PB_INSTANCE:LOCAL_ALPHA:db9cdfeaced74bd78adbc40b5f895b2a",
+        "lifecycle_state": "STOPPED",
+        "product": "Project Brain Local Alpha",
+        "raw_identifiers_default": false,
+        "schema": "PB_LOCAL_ALPHA_PRODUCT_STATUS_V1",
+        "status": "STOPPED",
+        "ui_mode": "NORMAL",
+        "visible_surfaces": [
+          "HOME",
+          "PROJECTS",
+          "WORK",
+          "MEMORY",
+          "MODULES",
+          "HEALTH",
+          "PERMISSIONS",
+          "EXPORT_BACKUP"
+        ]
+      },
+      "pass": true,
+      "runtime_errors": [],
+      "stdout_tail": "{\n  \"authority_effect\": \"NONE\",\n  \"brain_state\": \"READY\",\n  \"control_plane_effect\": \"PRODUCT_SHELL_ONLY\",\n  \"edition_id\": \"PB_EDITION:LOCAL_ALPHA_STANDARD:001\",\n  \"human_action_required\": false,\n  \"instance_id\": \"PB_INSTANCE:LOCAL_ALPHA:db9cdfeaced74bd78adbc40b5f895b2a\",\n  \"lifecycle_state\": \"STOPPED\",\n  \"product\": \"Project Brain Local Alpha\",\n  \"raw_identifiers_default\": false,\n  \"schema\": \"PB_LOCAL_ALPHA_PRODUCT_STATUS_V1\",\n  \"status\": \"STOPPED\",\n  \"ui_mode\": \"NORMAL\",\n  \"visible_surfaces\": [\n    \"HOME\",\n    \"PROJECTS\",\n    \"WORK\",\n    \"MEMORY\",\n    \"MODULES\",\n    \"HEALTH\",\n    \"PERMISSIONS\",\n    \"EXPORT_BACKUP\"\n  ]\n}\n"
+    }
+  },
+  "ntfs_acl_layer": {
+    "apply_exit": 0,
+    "fail_closed": true,
+    "identity": "the_launchpad\\iamhu",
+    "observed_exit": 2,
+    "observed_status": "FAIL_CLOSED"
+  },
+  "out_of_scope_filesystem_test": {
+    "application_policy": "REFUSED_REQUIRES_PORTABLE_ROOT_ACK",
+    "exit": 2,
+    "interpretation": "Explicit owner-managed portable root is supported only with direct launcher acknowledgement; this is application policy, not OS isolation.",
+    "status": "FAIL_CLOSED"
+  },
+  "packaged_launchers": [
+    "Initialize Project Brain.bat",
+    "Project Brain Status.bat",
+    "ProjectBrain-Status.cmd",
+    "Start Project Brain.bat",
+    "Start-ProjectBrain.cmd",
+    "Stop Project Brain.bat",
+    "Stop-ProjectBrain.cmd"
+  ],
+  "physical_second_host": "BLOCKED_NO_DISTINCT_OR_SEPARATELY_ADMINISTERED_WINDOWS_ENVIRONMENT_AVAILABLE",
+  "privacy_scan_hits": [],
+  "protected_effects": false,
+  "provider_or_worker_integration": "NOT_INCLUDED",
+  "release_disposition": "HOLD_NOT_RELEASE_READY",
+  "remaining_acceptance": [
+    "distinct or separately administered Windows host",
+    "effective OS ACL denial if current account bypasses disposable ACL",
+    "application-level out-of-scope filesystem policy",
+    "owner review before release"
+  ],
+  "root_or_pb_native_authority": "NOT_CLAIMED",
+  "safe_root_policy_receipt": "PB_I1_SAFE_ROOT_POLICY_RECEIPT_R003_20261029.json",
+  "schema": "PB_I1_SECURITY_QUALIFICATION_RECEIPT_R002_ASSERTION_GATED",
+  "source_ref": "PB_PINNED_SOURCE_R001+PB_I1_SAFE_ROOT_POLICY_R006_CANDIDATE+GENERIC_STORAGE_MIGRATION_R001",
+  "synthetic_persistence_correction_backup_restore_rollback": "INHERITED_EXACT_BYTE_EVIDENCE_FROM_PB_FRESH_ISOLATED_HOST_QUALIFICATION_RECEIPT_R002",
+  "true_os_sandbox": "NOT_CLAIMED",
+  "windows_security_principals": "NOT_TESTED"
+}

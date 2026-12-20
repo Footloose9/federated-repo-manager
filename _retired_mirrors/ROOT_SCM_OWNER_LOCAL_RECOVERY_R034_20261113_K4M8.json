@@ -1,0 +1,18 @@
+{
+  "R034_cold_qa_sha256": "64560D6CF56A2C7ACAAFC4B61FB14ACD7469C21E29D149A9CC376C4F1B860914",
+  "R034_shadow_admission_sha256": "9E3EE3CF78D945DBE7B763B72DB1D733C8C2F7FF6FC411F5930AFE75850D57D3",
+  "authority_effect": "NONE",
+  "date": "2026-11-13",
+  "final_custody_file": "R034_FINAL_OWNER_LOCAL_CUSTODY.json",
+  "final_custody_sha256": "A65CB794BD70C9D1DE12D31B099BA22DDF828C9CB4C0DB6CBB07816B867E3872",
+  "model_lease_adopted": false,
+  "native_root_accepted": false,
+  "owner": "HUMAN_PRINCIPAL",
+  "recovery": "Run python -I -S -B r034_finalize_source_custody.py verify in target folder. Read R034_SOURCE_BOUND_OWNER_HANDOFF.md; no model auto-run.",
+  "root": "ORIGINAL_ROOT_M001",
+  "schema": "BG_ORIGINAL_ROOT_M001_SCM_R034_OWNER_LOCAL_RECOVERY_POINTER_V1",
+  "selected_R007_task_xml_sha256": "ED025A9C1B185AACED36F1BE62F9EB3E9966FFAD31916C58EC282BC1C0532BDF",
+  "target_folder": "SCM_R034_R007_MODEL_LEASE_AND_FAST_OBSERVER_20261113_K4M8",
+  "verifier_file": "r034_finalize_source_custody.py",
+  "verifier_sha256": "902E2A35C2358C82F0E56D125BD821ED3187257CF6FDDD7B3ABFC0033B2767C3"
+}

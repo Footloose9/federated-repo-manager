@@ -1,0 +1,80 @@
+{
+  "status": "CHALLENGE_COMPLETE_OPEN_GATES",
+  "candidate": "R019-detached-R003",
+  "candidate_path": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\66\\66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386-105888.blob",
+  "candidate_sha256": "66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386",
+  "checks": {
+    "handoff_artifact_hashes": true,
+    "candidate_present": true,
+    "candidate_syntax": true,
+    "candidate_execution": false,
+    "live_source_matches_candidate": false,
+    "live_source_has_activity_binding": false
+  },
+  "details": {
+    "handoff_artifact_hashes": {
+      "results": [
+        {
+          "path": "R:\\FabricaUltima\\quarantine\\spartan_adversarial_coordination_and_god_mode_census_review_20261215_R003.json",
+          "expected": "a333ce21e76171d1e8a616f291a7cf3b3c33ae34b742c4784326659adb1ce179",
+          "actual": "a333ce21e76171d1e8a616f291a7cf3b3c33ae34b742c4784326659adb1ce179",
+          "match": true
+        },
+        {
+          "path": "R:\\FabricaUltima\\quarantine\\spartan_god_mode_native_bootstrap_probe_20261215_R001.json",
+          "expected": "4086a6547c0da2a16727292c7893820e3f95388982793bcc0ab804d9ab07cb4c",
+          "actual": "4086a6547c0da2a16727292c7893820e3f95388982793bcc0ab804d9ab07cb4c",
+          "match": true
+        },
+        {
+          "path": "R:\\FabricaUltima\\quarantine\\spartan_god_mode_successor_candidate_qualification_20261215_R002.json",
+          "expected": "13878b9acb61b1dec507947fb38100a8cb8a42e0e6e5659783b7b58ddaa1c3fa",
+          "actual": "13878b9acb61b1dec507947fb38100a8cb8a42e0e6e5659783b7b58ddaa1c3fa",
+          "match": true
+        },
+        {
+          "path": "R:\\FabricaUltima\\quarantine\\spartan_god_mode_candidate_assimilation_20261215_R001.json",
+          "expected": "8add3547c541b1d4eed265690357282d82a89fcf3d89abd72ff03fa7b4a73868",
+          "actual": "8add3547c541b1d4eed265690357282d82a89fcf3d89abd72ff03fa7b4a73868",
+          "match": true
+        },
+        {
+          "path": "R:\\FabricaUltima\\quarantine\\spartan_parallel_candidate_process_inventory_20261215_R001.json",
+          "expected": "43a534ac9646451cee027fa02e7b8866d164e2dbd2a7d2747a77f2d2a9349b4a",
+          "actual": "43a534ac9646451cee027fa02e7b8866d164e2dbd2a7d2747a77f2d2a9349b4a",
+          "match": true
+        }
+      ]
+    },
+    "candidate_present": {
+      "path": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\66\\66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386-105888.blob"
+    },
+    "candidate_syntax": {
+      "sha256": "66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386",
+      "bytes": 105888
+    },
+    "candidate_execution": {
+      "error_type": "AttributeError",
+      "error": "'Cyclops' object has no attribute 'set_ground_truth_reader'",
+      "traceback": "Traceback (most recent call last):\n  File \"R:\\FabricaUltima\\quarantine\\spartan_god_mode_adversarial_challenge_20261216_R002.py\", line 72, in <module>\n    god.bootstrap()\n  File \"C:\\Users/iamhu/FabricaUltima\\god_mode.py\", line 199, in bootstrap\n    self.system.cyclops.set_ground_truth_reader(\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Cyclops' object has no attribute 'set_ground_truth_reader'\n"
+    },
+    "live_source_matches_candidate": {
+      "live_hash": "8a0faf57fee7403843c6065f40a9c5a80660d2717c942fa51505f05c5944df62",
+      "candidate_hash": "66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386"
+    },
+    "live_source_has_activity_binding": {
+      "live_hash": "8a0faf57fee7403843c6065f40a9c5a80660d2717c942fa51505f05c5944df62"
+    }
+  },
+  "passed_count": 3,
+  "failed_count": 3,
+  "failed_checks": [
+    "candidate_execution",
+    "live_source_matches_candidate",
+    "live_source_has_activity_binding"
+  ],
+  "scope": "Detached hash-pinned candidate, Core/Faculties roots, one real Knowledge JSON, quarantine content store; daemon constructed but not started.",
+  "authority_effect": "NONE",
+  "production_mutation": false,
+  "negative_control_interpretation": "Failures are retained as evidence and do not authorize source overwrite or deletion."
+}

@@ -1,0 +1,321 @@
+{
+  "scope": "Targeted full-text scan of unique previously recovered text payloads and reachable candidate paths. Not exhaustive estate or app audit. No original changes or authority effect.",
+  "inputs": [
+    {
+      "name": "private_cube_physics_source_custody_20261213_R010.json",
+      "sha256": "df1b74e1afd2e180a502ce384301662e6a2a1d7d6740e5161339e49ad5db9f14",
+      "bytes": 183161
+    },
+    {
+      "name": "private_cube_face_corner_geometry_reconciliation_20261213_R012.json",
+      "sha256": "45160c8a90032b706eb331a4400b40436b9f8bcfc8146dcf9edfe5bbaa2b8f63",
+      "bytes": 27705
+    },
+    {
+      "name": "private_physics_authoring_and_export_discovery_20261213_R014.json",
+      "sha256": "82dd1d0f7bd0c0e437ad8a505e1f80c269c37e16c15fc95b9e41497476bf0e46",
+      "bytes": 77749
+    },
+    {
+      "name": "private_unified_duality_research_lineage_20261213_R002.json",
+      "sha256": "12190901ae65c5fde707f604871776387f4118819a3411bb2b8015e68a35b228",
+      "bytes": 1801
+    }
+  ],
+  "coverage": {
+    "distinct_text_payloads": 726
+  },
+  "matching_sources": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\J70JOINT_ACTIVATION_COMPOSITION_R004\\ARIADNE_R014_ONEHUD_AUDIENCE_NATIVE_SOURCE_AUDIT_5CD06FF03265EA5F.json",
+      "sha256": "5cd06ff03265ea5f90c2700a2356baad7d06096fd511fb46e8bda71d9a28a261",
+      "bytes": 806910,
+      "hit_count": 3
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R011_DYNAMIC_EIGHTFOLD_20261125_T8K4\\build_existing_consumer.py",
+      "sha256": "184366957f14376ef523c486c1ab72c08bccfb29e8bab67f437488e827d9bca3",
+      "bytes": 8104,
+      "hit_count": 1
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R011_DYNAMIC_EIGHTFOLD_20261125_T8K4\\R011_DYNAMIC_GEOMETRY_CONTRACT.json",
+      "sha256": "24223e15a4810100de8033d2573e5a9157065c9ecd88c9751749b2899f9073ab",
+      "bytes": 10322,
+      "hit_count": 2
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R011_DYNAMIC_EIGHTFOLD_20261125_T8K4\\R011_PRECOMMIT.json",
+      "sha256": "fc336923c68e750e8c2735ec3aa72f508b7d05a776656028f2f477c0cacecd03",
+      "bytes": 5549,
+      "hit_count": 2
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R011_DYNAMIC_EIGHTFOLD_20261125_T8K4\\ROOT_WORK.json",
+      "sha256": "236aede8059e9b120fe79219f94226b26a5e27ae6c7ab8b7a405d7edb4d5a5a6",
+      "bytes": 9276,
+      "hit_count": 1
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R011_DYNAMIC_EIGHTFOLD_20261125_T8K4\\seal_dynamic.py",
+      "sha256": "35d65466de2894e7c267bb64f7589c97694d2c63e50c313f29fb38274ae506f0",
+      "bytes": 9178,
+      "hit_count": 1
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R014_UNIFIED_DUALITY_20261126_K8Q4\\R014_R015_UNIFIED_DUALITY_CONTRACT.json",
+      "sha256": "0120b66b0d422ff4f443ad2c0a4ec1dfb4d249cf045d7066dd05d6f559cef459",
+      "bytes": 27114,
+      "hit_count": 1
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R014_UNIFIED_DUALITY_20261126_K8Q4\\ROOT_WORK.json",
+      "sha256": "e50af6adc6a6bee61929c8323ef160bc113f53f3c21b4834e60a13e1c65e9008",
+      "bytes": 27100,
+      "hit_count": 1
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\RESEARCH_CUSTODY_R010.json",
+      "sha256": "59fd62cad595e6dc6fbb271fe8fd41122215ee88d29305b41360bea8e9850cce",
+      "bytes": 25637,
+      "hit_count": 1
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R003_EIGHTFOLD_SPATIAL_QUANTUM_CORRESPONDENCE\\UD_R003.md",
+      "sha256": "bd0b8bc4c6bc4c940d9f864650d27485048af507508f501e615b4e5116a5a68f",
+      "bytes": 6019,
+      "hit_count": 2
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R004_UNIFIED_TRUTH_AND_RECURSIVE_DIFFERENTIATION.md",
+      "sha256": "3d63b61f168b853e1c2a200a5c482990d5910f212cc5c2a4ecac066cc80e3aed",
+      "bytes": 12407,
+      "hit_count": 1
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R007_RECURSIVE_SPIRAL_AND_NONREPEATING_RETURN.md",
+      "sha256": "5cdf3850ab16df8601725abc91e17083b62b495fb683384a0b9bfb10b0942109",
+      "bytes": 14783,
+      "hit_count": 4
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UNIFIED_DUALITY_MATHEMATICAL_SPECIFICATION.md",
+      "sha256": "59716b27f5ddb88bded0c0887019f4d796358432cdb95524bf6c64179e0e7e56",
+      "bytes": 19827,
+      "hit_count": 1
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\UNIFIED_DUALITY_FALSIFICATION_0302AA8DC4E67F30\\SEMANTIC_INPUT.json",
+      "sha256": "9983e666a1b4694fca0a2a0baf2bb117f4c903cb7acbe25db1a28af7a39b51dc",
+      "bytes": 258366,
+      "hit_count": 1
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\UNIFIED_DUALITY_FALSIFICATION_0302AA8DC4E67F30\\SEMANTIC_READMODEL.json",
+      "sha256": "5205d11a588a684ba4e9ad16f8e3054a8473d3aef955ac34871bb341f43c308d",
+      "bytes": 466630,
+      "hit_count": 1
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_WITNESS_CUBE_R009_20261109\\R009_D_OFFLINE_SAFE_CHECKPOINT_20261109_RUN2.md",
+      "sha256": "5d027f23c801d46ad92db68e0e89dc5abc5f0adfd7a1ea1a4a33104b114ae92f",
+      "bytes": 3072,
+      "hit_count": 1
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R002_FOURFOLD_GOLDEN_SPIRAL\\UD_R002_FOURFOLD_GOLDEN_SPIRAL.md",
+      "sha256": "6b387255a21c25596d6cdcd96c2e1ad284a11d92be1367a4f66fbbd6591027b2",
+      "bytes": 13531,
+      "hit_count": 3
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\UNIFIED_DUALITY_FULL_CONTENT_ASSIMILATION_572E24D76A2CE71D\\SEMANTIC_INPUT.json",
+      "sha256": "0ba7755beba4ee4258631ec2a5f775f7d2256d4c9a92723f80597b4e0a56e453",
+      "bytes": 1465220,
+      "hit_count": 1
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\UNIFIED_DUALITY_FULL_CONTENT_ASSIMILATION_572E24D76A2CE71D\\SEMANTIC_READMODEL.json",
+      "sha256": "a40736f2bc267af41fd1e5d6d8f83b5973335288548f8ffc5c18b4bd1fda9886",
+      "bytes": 2691014,
+      "hit_count": 1
+    }
+  ],
+  "bounded_line_hits": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\J70JOINT_ACTIVATION_COMPOSITION_R004\\ARIADNE_R014_ONEHUD_AUDIENCE_NATIVE_SOURCE_AUDIT_5CD06FF03265EA5F.json",
+      "sha256": "5cd06ff03265ea5f90c2700a2356baad7d06096fd511fb46e8bda71d9a28a261",
+      "line": 5562,
+      "text": "        \"declared_next_untrusted\": \"Recover exact historical Taijitu/BOLT and physics source versions; check prior repairs before proposing replacements. Add typed interpolation and extrapolation to existing Fabrica consumer only as separately evidenced derived claims; preserve R009 closure. Use independent physical derivation and empirical tests for REBUT.\","
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\J70JOINT_ACTIVATION_COMPOSITION_R004\\ARIADNE_R014_ONEHUD_AUDIENCE_NATIVE_SOURCE_AUDIT_5CD06FF03265EA5F.json",
+      "sha256": "5cd06ff03265ea5f90c2700a2356baad7d06096fd511fb46e8bda71d9a28a261",
+      "line": 5564,
+      "text": "        \"declared_work_id_untrusted\": \"ROOT_M001_FABRICA_R010_TAIJITU_FOURFOLD_RECONCILIATION_20261125_J8K4\","
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\J70JOINT_ACTIVATION_COMPOSITION_R004\\ARIADNE_R014_ONEHUD_AUDIENCE_NATIVE_SOURCE_AUDIT_5CD06FF03265EA5F.json",
+      "sha256": "5cd06ff03265ea5f90c2700a2356baad7d06096fd511fb46e8bda71d9a28a261",
+      "line": 5574,
+      "text": "      \"folder\": \"ROOT_M001_FABRICA_R010_TAIJITU_FOURFOLD_RECONCILIATION_20261125_J8K4\","
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R011_DYNAMIC_EIGHTFOLD_20261125_T8K4\\build_existing_consumer.py",
+      "sha256": "184366957f14376ef523c486c1ab72c08bccfb29e8bab67f437488e827d9bca3",
+      "line": 37,
+      "text": "const picture=svg(\"svg\",{viewBox:\"0 0 300 300\",width:\"100%\",role:\"img\",\"aria-label\":\"Breathing Taijitu schematic with two moving antipodal markers\"});"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R011_DYNAMIC_EIGHTFOLD_20261125_T8K4\\R011_DYNAMIC_GEOMETRY_CONTRACT.json",
+      "sha256": "24223e15a4810100de8033d2573e5a9157065c9ecd88c9751749b2899f9073ab",
+      "line": 60,
+      "text": "    \"eight_cells\": \"Eight tetrahedra of a unit octahedron, each volume 1/6; four antipodal pairs; interiors disjoint.\","
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R011_DYNAMIC_EIGHTFOLD_20261125_T8K4\\R011_DYNAMIC_GEOMETRY_CONTRACT.json",
+      "sha256": "24223e15a4810100de8033d2573e5a9157065c9ecd88c9751749b2899f9073ab",
+      "line": 125,
+      "text": "    \"C:\\\\Users\\\\iamhu\\\\Documents\\\\ChatGPT\\\\Root Brain\\\\work\\\\ROOT_M001_FABRICA_R010_TAIJITU_FOURFOLD_RECONCILIATION_20261125_J8K4\\\\R010_TAIJITU_FOURFOLD_AUDIT.json\": \"E6BE937CD6CD06B80E354586A2F6D72F0E79B2603B1521118D14A0FC6F164C56\","
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R011_DYNAMIC_EIGHTFOLD_20261125_T8K4\\R011_PRECOMMIT.json",
+      "sha256": "fc336923c68e750e8c2735ec3aa72f508b7d05a776656028f2f477c0cacecd03",
+      "line": 34,
+      "text": "    \"C:\\\\Users\\\\iamhu\\\\Documents\\\\ChatGPT\\\\Root Brain\\\\work\\\\ROOT_M001_FABRICA_R010_TAIJITU_FOURFOLD_RECONCILIATION_20261125_J8K4\\\\R010_TAIJITU_FOURFOLD_AUDIT.json\": \"E6BE937CD6CD06B80E354586A2F6D72F0E79B2603B1521118D14A0FC6F164C56\","
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R011_DYNAMIC_EIGHTFOLD_20261125_T8K4\\R011_PRECOMMIT.json",
+      "sha256": "fc336923c68e750e8c2735ec3aa72f508b7d05a776656028f2f477c0cacecd03",
+      "line": 58,
+      "text": "      \"path\": \"C:\\\\Users\\\\iamhu\\\\Documents\\\\ChatGPT\\\\Root Brain\\\\work\\\\ROOT_M001_FABRICA_R010_TAIJITU_FOURFOLD_RECONCILIATION_20261125_J8K4\\\\ROOT_WORK.json\","
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R011_DYNAMIC_EIGHTFOLD_20261125_T8K4\\ROOT_WORK.json",
+      "sha256": "236aede8059e9b120fe79219f94226b26a5e27ae6c7ab8b7a405d7edb4d5a5a6",
+      "line": 13,
+      "text": "      \"path\": \"C:\\\\Users\\\\iamhu\\\\Documents\\\\ChatGPT\\\\Root Brain\\\\work\\\\ROOT_M001_FABRICA_R010_TAIJITU_FOURFOLD_RECONCILIATION_20261125_J8K4\\\\R010_TAIJITU_FOURFOLD_AUDIT.json\","
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R011_DYNAMIC_EIGHTFOLD_20261125_T8K4\\seal_dynamic.py",
+      "sha256": "35d65466de2894e7c267bb64f7589c97694d2c63e50c313f29fb38274ae506f0",
+      "line": 24,
+      "text": "contract={\"schema\":\"BG_FABRICA_DYNAMIC_EIGHTFOLD_AND_FOURFOLD_CONSUMER_V1\",\"classification\":\"OWNER_LOCAL_SOURCE_BOUND_UNADMITTED_CANDIDATE\",\"source_pins\":{str(p):h for p,h in pins.items()},\"owner_refinement\":\"DYNAMIC_EIGHTFOLD_COMPLEMENTARITY_WITH_BREATHING_BOUNDARY_TRANSITIONS_AND_FOUR_TRANSFORMATIONS\",\"math\":{\"seven_points\":\"Six opposing poles plus center. The whole is a typed domain, not an eighth point.\",\"eight_cells\":\"Eight tetrahedra of a unit octahedron, each volume 1/6; four antipodal pairs; interiors disjoint.\",\"eight_regimes\":\"Four angular interiors times two radial velocity signs; boundaries and stationary instants separate; independent angular and radial phases.\",\"motion\":\"r=1-0.22*cos(2*pi*radial_turns); signed angular and radial rates separately controlled; persistent synthetic mover identities.\",\"structural\":\"Reuse R009 typed closure and reversible view contraction; separa"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R014_UNIFIED_DUALITY_20261126_K8Q4\\R014_R015_UNIFIED_DUALITY_CONTRACT.json",
+      "sha256": "0120b66b0d422ff4f443ad2c0a4ec1dfb4d249cf045d7066dd05d6f559cef459",
+      "line": 252,
+      "text": "    \"C:\\\\Users\\\\iamhu\\\\Documents\\\\ChatGPT\\\\Root Brain\\\\work\\\\ROOT_M001_FABRICA_R010_TAIJITU_FOURFOLD_RECONCILIATION_20261125_J8K4\\\\R010_TAIJITU_FOURFOLD_AUDIT.json\": \"E6BE937CD6CD06B80E354586A2F6D72F0E79B2603B1521118D14A0FC6F164C56\","
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_GEOMETRY_R014_UNIFIED_DUALITY_20261126_K8Q4\\ROOT_WORK.json",
+      "sha256": "e50af6adc6a6bee61929c8323ef160bc113f53f3c21b4834e60a13e1c65e9008",
+      "line": 148,
+      "text": "      \"path\": \"C:\\\\Users\\\\iamhu\\\\Documents\\\\ChatGPT\\\\Root Brain\\\\work\\\\ROOT_M001_FABRICA_R010_TAIJITU_FOURFOLD_RECONCILIATION_20261125_J8K4\\\\R010_TAIJITU_FOURFOLD_AUDIT.json\","
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\RESEARCH_CUSTODY_R010.json",
+      "sha256": "59fd62cad595e6dc6fbb271fe8fd41122215ee88d29305b41360bea8e9850cce",
+      "line": 263,
+      "text": "      \"subject\": \"Taijitu complementarity, nonrepeating phase/scale/state/history, productive expansion and contraction\""
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R003_EIGHTFOLD_SPATIAL_QUANTUM_CORRESPONDENCE\\UD_R003.md",
+      "sha256": "bd0b8bc4c6bc4c940d9f864650d27485048af507508f501e615b4e5116a5a68f",
+      "line": 1,
+      "text": "# UD-R003 ? Eightfold spatial complement, reciprocal shadow and quantum correspondence"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R003_EIGHTFOLD_SPATIAL_QUANTUM_CORRESPONDENCE\\UD_R003.md",
+      "sha256": "bd0b8bc4c6bc4c940d9f864650d27485048af507508f501e615b4e5116a5a68f",
+      "line": 3,
+      "text": "Additive research extension to UD-R002; 2026-11-27 Eastern. Owner clarification: each Yin and Yang side contains the greater and lesser direct modes and shadows of the opposite side. Preserve one source identity per pair; eight expressions, four modes. This is a proposed mathematical representation, not a physical discovery or selected runtime policy."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R004_UNIFIED_TRUTH_AND_RECURSIVE_DIFFERENTIATION.md",
+      "sha256": "3d63b61f168b853e1c2a200a5c482990d5910f212cc5c2a4ecac066cc80e3aed",
+      "line": 26,
+      "text": "The four states fit a two-bit coordinate space, consistent with UD-R001 differentiation. Do not equate these four evidence labels with UD-R002 spiral modes, physical Yin/Yang, or moral values. UD-R003 shadow involution S(v)=-v preserves m=(fp,fq); it is not propositional negation, falsification or logical contradiction. Evidence polarity may be represented as a separate typed facet. Ariadne already distinguishes eight lifecycle/knowledge states: retain their independent temporal, verification and supersession semantics. No mandatory third bit or numerical count replaces actual graph relationships."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R007_RECURSIVE_SPIRAL_AND_NONREPEATING_RETURN.md",
+      "sha256": "5cdf3850ab16df8601725abc91e17083b62b495fb683384a0b9bfb10b0942109",
+      "line": 2,
+      "text": "## Additive synthesis of Taijitu, the existing fourfold golden spiral, relational temporality and Pneuma"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R007_RECURSIVE_SPIRAL_AND_NONREPEATING_RETURN.md",
+      "sha256": "5cdf3850ab16df8601725abc91e17083b62b495fb683384a0b9bfb10b0942109",
+      "line": 4,
+      "text": "Owner-local noncanonical research, 2026-11-27 Eastern. Human Principal clarification: the Tai Chi/Taijitu should inform not merely circular recurrence, but recursive spiral transformation. Extend the exact UD-R002 and UD-R003 constructions and UD-R006 Relational Theory of Actuality without creating another graph, scheduler, authority, or release lane. This is a proposed explanatory/formal framework and an engineering interpretation, not a historical claim that the traditional symbol uniquely encodes a golden spiral or an empirically established physical law."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R007_RECURSIVE_SPIRAL_AND_NONREPEATING_RETURN.md",
+      "sha256": "5cdf3850ab16df8601725abc91e17083b62b495fb683384a0b9bfb10b0942109",
+      "line": 8,
+      "text": "The familiar Taijitu is a bounded circular diagram with an S-shaped boundary often constructed from circular arcs. Its interlocking complementary modes and opposite-colour seeds are an inspiration for reciprocal differentiation and transformation. A golden logarithmic spiral is an additional mathematical construction, not implied merely by the symbol's appearance. Independent relevant prior work: Frank Schweitzer, Making Sense of Symbols: Yin and Yang in Zurich, arXiv:2606.18009v1, submitted 2026-06-16, https://arxiv.org/abs/2606.18009. The abstract explicitly describes an alternative Taijitu using logarithmic spirals with golden-ratio growth. Cite this as prior work on the geometric connection; the full paper and its derivation were not reviewed. Our proposed contribution is the specific synthesis with qualified causal event continuity, complementary observations, recursive learning, re"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R007_RECURSIVE_SPIRAL_AND_NONREPEATING_RETURN.md",
+      "sha256": "5cdf3850ab16df8601725abc91e17083b62b495fb683384a0b9bfb10b0942109",
+      "line": 16,
+      "text": "For a finite word of unit steps (p_j,q_j), about the SAME fixed centre, the resulting phase increment is (pi/2)*sum p_j modulo 2*pi and radius multiplier is phi^(sum q_j). Phase closure requires sum p_j divisible by four. Scale closure requires sum q_j=0. A balanced word containing each fourfold mode once has both sums zero. It returns to the same geometric point, not a full positive winding and not the same historical occurrence. Geometric composition here commutes; actual state transitions and their effects generally need not commute. Changing centres or dynamics invalidates the simple sum formula. Neither a larger radius nor one complete phase turn guarantees progress. The four signs are independent mathematical coordinates, not measurements of yin/yang force, moral values, worker priority, or required scheduling order. Preserve the UD-R002 proposed mode names: Greater Yang (+,+) oper"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UNIFIED_DUALITY_MATHEMATICAL_SPECIFICATION.md",
+      "sha256": "59716b27f5ddb88bded0c0887019f4d796358432cdb95524bf6c64179e0e7e56",
+      "line": 10,
+      "text": "The author reports conceiving the original formula during lucid dreaming, recording it on waking, and extending and inverting its patterns. The two accompanying sketches are the primary evidence for the present formulation. They show the center, radius, axis, quadrants, a lower wireframe construction, Tai Chi Tu, mirrored numerical growth and the doubled digit sums. The date of the earlier dream and a contemporaneous record of the exact formula have not been independently established. Preserve the inscription as written; do not retroactively replace it with the formal notation below."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\UNIFIED_DUALITY_FALSIFICATION_0302AA8DC4E67F30\\SEMANTIC_INPUT.json",
+      "sha256": "9983e666a1b4694fca0a2a0baf2bb117f4c903cb7acbe25db1a28af7a39b51dc",
+      "line": 1,
+      "text": "{\"classifications\":[],\"concepts\":[{\"boundary_refs\":[\"ROOT_PRIVATE\"],\"concept_id\":\"SOURCE_RECORD:5D51EB6DD0A287166BFC05243A1EC7382B4A503C4926437FAD6A03BB6974D2A2\",\"definition\":\"{\\\"bytes\\\":3134,\\\"path\\\":\\\"C:\\\\\\\\Users\\\\\\\\iamhu\\\\\\\\Documents\\\\\\\\ChatGPT\\\\\\\\Root Brain\\\\\\\\work\\\\\\\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\\\\\\\ROOT_WORK.json\\\",\\\"sha256\\\":\\\"7E43BB22B127B37DB2BF30E7E2A21539ACC46F1AA30FBB1F17DC9CE9D38CBF4E\\\"}\",\"definition_provenance\":{\"evidence_refs\":[\"SOURCE_SHA256:7E43BB22B127B37DB2BF30E7E2A21539ACC46F1AA30FBB1F17DC9CE9D38CBF4E\",\"RECORD_SHA256:2507678D72608D395C90248F1DB2A227D765DC559854D895C2C744B6FA80BAFE\"],\"source_ref\":\"C:\\\\Users\\\\iamhu\\\\Documents\\\\ChatGPT\\\\Root Brain\\\\work\\\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\\\ROOT_WORK.json#/source_file\",\"source_sha256\":\"7E43BB22B127B37DB2BF30E7E2A21539ACC46F1AA30FBB1F17DC9CE9D38CBF4E\"},\"definition_st"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\UNIFIED_DUALITY_FALSIFICATION_0302AA8DC4E67F30\\SEMANTIC_READMODEL.json",
+      "sha256": "5205d11a588a684ba4e9ad16f8e3054a8473d3aef955ac34871bb341f43c308d",
+      "line": 1,
+      "text": "{\"authority_effect\":\"NONE\",\"authority_granted\":false,\"auto_classification_or_rewrite_allowed\":false,\"control_plane_effect\":\"ANALYSIS_ONLY\",\"donor_sha256\":\"BC0DF2B11E5CCAD2ED0596512DD3C4C269E7BE3194ED3ABA35B8E852F5747E1E\",\"index_ref\":\"ROOT_LIBRARIAN_CANDIDATE:8b621c92b340538b93a5351bc04761897563bf51c1e50384a3c02e6c7168089b\",\"mutation_performed\":false,\"native_librarian_ack\":\"NOT_ESTABLISHED\",\"owner_codebook_adopted\":false,\"owner_scope\":\"ROOT_PRIVATE\",\"protected_state_mutated\":false,\"root_id\":\"BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ\",\"root_native_accepted\":false,\"schema\":\"BG_ORIGINAL_ROOT_SEMANTIC_LIBRARIAN_CANDIDATE_R001\",\"semantic_index\":{\"authoritative_registry\":false,\"authority_effect\":\"NONE\",\"authority_granted\":false,\"canonical_main_ref\":\"main@0eca39ea72b637a86836b3bdd220f13d62268eaa\",\"classification_index\":{},\"classification_is_identity\":false,\"classificat"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_WITNESS_CUBE_R009_20261109\\R009_D_OFFLINE_SAFE_CHECKPOINT_20261109_RUN2.md",
+      "sha256": "5d027f23c801d46ad92db68e0e89dc5abc5f0adfd7a1ea1a4a33104b114ae92f",
+      "line": 23,
+      "text": "- Witness Cube self-test: PASS; six facets, 8 vertices, 6-of-8 quorum for f=2; tamper, duplicate, facet, failure-domain, rollback, and reenrollment rejection tests pass."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R002_FOURFOLD_GOLDEN_SPIRAL\\UD_R002_FOURFOLD_GOLDEN_SPIRAL.md",
+      "sha256": "6b387255a21c25596d6cdcd96c2e1ad284a11d92be1367a4f66fbbd6591027b2",
+      "line": 8,
+      "text": "The current drawing is labeled Golden Thread (Ariadne), Golden Spiral, Fibonacci without numerical constraints, scale/scalar, recursive/shadow. The owner's subsequent explanation identifies the pictured Yang construction as one of four related expressions, Greater and Lesser Yang and Greater and Lesser Yin; these are to inform the All-Seeing Eye and the existing Tai Chi Tu, geometry, mathematical and scientific research. The drawing is an owner concept in the current chat; exact photograph bytes are not held or independently hashed by this local note."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R002_FOURFOLD_GOLDEN_SPIRAL\\UD_R002_FOURFOLD_GOLDEN_SPIRAL.md",
+      "sha256": "6b387255a21c25596d6cdcd96c2e1ad284a11d92be1367a4f66fbbd6591027b2",
+      "line": 10,
+      "text": "UD-R001 already establishes reversible two-term Fibonacci recurrence, affine expansion, modular cycles, an eightfold oriented boundary, persistent identities and typed multi-incidence hypergraph closure. R014/R015 implements those primitives. This addendum distinguishes mathematical differentiation, geometric similarity, physical hypotheses, and operational semantics. The classical Four Images (sixiang) supply a precedent for two modes differentiating into four images and thence eight trigrams. The proposed spiral mapping below is a new design convention, not a claim that the historical Taijitu already specifies logarithmic spirals."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R002_FOURFOLD_GOLDEN_SPIRAL\\UD_R002_FOURFOLD_GOLDEN_SPIRAL.md",
+      "sha256": "6b387255a21c25596d6cdcd96c2e1ad284a11d92be1367a4f66fbbd6591027b2",
+      "line": 31,
+      "text": "The four labels by themselves do not guarantee four distinct unparameterized curves: opposite signs give reverse traversal of the same curve if anchors coincide. To display four distinct branches choose equal nonzero reference radii and phase offsets 0, pi/2, pi, 3pi/2 in cyclic Gray order (++,+-,--,-+). The result has four labeled directed curves with two winding orientations. Intersections may occur; coordinates do not identify a canonical node, collapse a relation or imply contact or causation. The phase offsets and labels are design parameters, not a derived unique geometry. A Taijitu-like enclosure may be imposed as a view domain but is not a theorem about these spirals."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\UNIFIED_DUALITY_FULL_CONTENT_ASSIMILATION_572E24D76A2CE71D\\SEMANTIC_INPUT.json",
+      "sha256": "0ba7755beba4ee4258631ec2a5f775f7d2256d4c9a92723f80597b4e0a56e453",
+      "line": 1,
+      "text": "{\"classifications\":[],\"concepts\":[{\"boundary_refs\":[\"ROOT_PRIVATE\"],\"concept_id\":\"SOURCE_RECORD:5D51EB6DD0A287166BFC05243A1EC7382B4A503C4926437FAD6A03BB6974D2A2\",\"definition\":\"{\\\"bytes\\\":3134,\\\"path\\\":\\\"C:\\\\\\\\Users\\\\\\\\iamhu\\\\\\\\Documents\\\\\\\\ChatGPT\\\\\\\\Root Brain\\\\\\\\work\\\\\\\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\\\\\\\ROOT_WORK.json\\\",\\\"sha256\\\":\\\"7E43BB22B127B37DB2BF30E7E2A21539ACC46F1AA30FBB1F17DC9CE9D38CBF4E\\\"}\",\"definition_provenance\":{\"evidence_refs\":[\"SOURCE_SHA256:7E43BB22B127B37DB2BF30E7E2A21539ACC46F1AA30FBB1F17DC9CE9D38CBF4E\",\"RECORD_SHA256:2507678D72608D395C90248F1DB2A227D765DC559854D895C2C744B6FA80BAFE\"],\"source_ref\":\"C:\\\\Users\\\\iamhu\\\\Documents\\\\ChatGPT\\\\Root Brain\\\\work\\\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\\\ROOT_WORK.json#/source_file\",\"source_sha256\":\"7E43BB22B127B37DB2BF30E7E2A21539ACC46F1AA30FBB1F17DC9CE9D38CBF4E\"},\"definition_st"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\UNIFIED_DUALITY_FULL_CONTENT_ASSIMILATION_572E24D76A2CE71D\\SEMANTIC_READMODEL.json",
+      "sha256": "a40736f2bc267af41fd1e5d6d8f83b5973335288548f8ffc5c18b4bd1fda9886",
+      "line": 1,
+      "text": "{\"authority_effect\":\"NONE\",\"authority_granted\":false,\"auto_classification_or_rewrite_allowed\":false,\"control_plane_effect\":\"ANALYSIS_ONLY\",\"donor_sha256\":\"BC0DF2B11E5CCAD2ED0596512DD3C4C269E7BE3194ED3ABA35B8E852F5747E1E\",\"index_ref\":\"ROOT_LIBRARIAN_CANDIDATE:69e92a901018c2da6773d7b63eaf9db064f8aef9725e71f57f564d24a8b01ce0\",\"mutation_performed\":false,\"native_librarian_ack\":\"NOT_ESTABLISHED\",\"owner_codebook_adopted\":false,\"owner_scope\":\"ROOT_PRIVATE\",\"protected_state_mutated\":false,\"root_id\":\"BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ\",\"root_native_accepted\":false,\"schema\":\"BG_ORIGINAL_ROOT_SEMANTIC_LIBRARIAN_CANDIDATE_R001\",\"semantic_index\":{\"authoritative_registry\":false,\"authority_effect\":\"NONE\",\"authority_granted\":false,\"canonical_main_ref\":\"main@0eca39ea72b637a86836b3bdd220f13d62268eaa\",\"classification_index\":{},\"classification_is_identity\":false,\"classificat"
+    }
+  ],
+  "errors": []
+}

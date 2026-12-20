@@ -1,0 +1,89 @@
+{
+  "schema": "BG_ROOT_M001_EMERGENCY_ROOT_CAUSE_RECONCILIATION_RUN_R001_20261201",
+  "status": "PASS_C1_C3_COMPLETED_C4_C7_FAIL_CLOSED_PIVOT_TO_NEXT_SOURCE_SAFE_DIAGNOSTIC",
+  "plan_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_ROOT_CAUSE_RECONCILIATION_PLAN_R001_20261201.json",
+  "plan_sha256": "2D90703A9C3549E692DB517EDC02A57CE506285AFD976BABB3AB17C2C021E778",
+  "steps": [
+    {
+      "id": "C1_SOURCE_GENERATION",
+      "status": "PASS_READ_ONLY_SOURCE_CAS_READBACK",
+      "effect_scope": "READ_ONLY_QA",
+      "protected": false
+    },
+    {
+      "id": "C2_PPD_ELIGIBILITY",
+      "status": "PASS_CURRENT_SOURCE_ONLY_NATIVE_ELIGIBLE_0",
+      "effect_scope": "READ_ONLY_QA",
+      "protected": false
+    },
+    {
+      "id": "C3_FACULTY_HANDOFF",
+      "status": "PASS_OWNER_LOCAL_COLD_HANDOFF_READBACK",
+      "effect_scope": "REVERSIBLE_SOURCE",
+      "protected": false
+    },
+    {
+      "id": "C4_LIBRARIAN_ACK",
+      "status": "HOLD_NATIVE_ACK_NOT_ESTABLISHED",
+      "effect_scope": "PROTECTED_EFFECT",
+      "protected": true,
+      "missing": [
+        "ACTIVE_NATIVE_SELECTED_EFFECT_OWNER",
+        "durable_ack_store",
+        "independent_cold_readback",
+        "later_changed_behavior"
+      ]
+    },
+    {
+      "id": "C5_DOWNSTREAM_ACCEPTANCE",
+      "status": "HOLD_DOWNSTREAM_ACCEPTANCE_NOT_ESTABLISHED",
+      "effect_scope": "PROTECTED_EFFECT",
+      "protected": true
+    },
+    {
+      "id": "C6_PERSISTENT_DISPATCHER",
+      "status": "HOLD_PERSISTENT_INCUMBENT_DISPATCHER_AND_TWO_NATURAL_CYCLES_NOT_ESTABLISHED",
+      "effect_scope": "PROTECTED_EFFECT",
+      "protected": true
+    },
+    {
+      "id": "C7_EFFECT_OWNER",
+      "status": "HOLD_EXACT_EFFECT_OWNER_LEASE_ROLLBACK_READBACK_POST_GADFLY_REQUIRED",
+      "effect_scope": "PROTECTED_EFFECT",
+      "protected": true
+    }
+  ],
+  "pivot": {
+    "reason": "C4-C7 exact native/protected predicates are absent; software requires fail-closed continuation.",
+    "next_operation": "Continue source-qualified cold diagnostics and revalidation of the incumbent C04/M060 and R313/CAS seams; do not install/start tasks or create a second control plane.",
+    "openclaw": "NONBLOCKING_FRONTIER",
+    "natural_continuation_required": true
+  },
+  "source_receipts": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_PPD_DETERMINISTIC_COORDINATION_R001_20261118_K4V8\\PPD_PRIORITY_CENSUS_R001.json",
+      "sha256": "00FE53C3FC767DEE7B1D87C617DC6CD4817EA495393D24712427246A8A9A3977"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_ARIADNE_CYCLOPS_LABYRINTH_SPARTAN_RECONCILIATION_R001_20261129\\R006_SELF_AWARENESS_ANIMA_FEEDBACK_AND_NATIVE_ACCEPTANCE_AUDIT.json",
+      "sha256": "C6A7B767DF6D9923C3F6CFF2F1EFF0F589D7604B1253073BBF0E2F517ABC077C"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_ARIADNE_CYCLOPS_LABYRINTH_SPARTAN_RECONCILIATION_R001_20261129\\R024_SCM_UNIFIED_INTELLIGENCE_ASSIMILATION_RECEIPT.json",
+      "sha256": "5703A91DA886C50ABDE3E9407A338674581D18E65FC5EB907CC05C6B55BB7B19"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_ARIADNE_CYCLOPS_LABYRINTH_SPARTAN_RECONCILIATION_R001_20261129\\R026_SCM_FINAL_OPERATIONAL_ASSIMILATION_RECEIPT_R026.json",
+      "sha256": "C31084397F5B55C2D54BC71CD94523301517D8315D04CA7342F54A905AA33787"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\ROOT_M001_CLOSURE_FIRST_ANIMA_CYCLOPS_PPD_HANDOFF_R002.json",
+      "sha256": "D52777472F9ACC3F6D12EF723748793BFC57DE67DE30BF6D8E7C72B678D804B0"
+    }
+  ],
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "protected_effects": 0,
+  "selected_source_modified": false,
+  "emergency_rule": "Emergency means faster dependency-ordered evidence and exact pivoting, not bypassing custody, rollback, lease, or readback."
+}

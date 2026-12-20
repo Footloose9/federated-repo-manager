@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "capture_files": 6,
+    "text_resources": 32,
+    "restore_errors": 0,
+    "scope": "Readable source text and MCP configuration capture, not original ZIP bytes or binary knowledge documents",
+    "account_retirement": "NOT_EXECUTED"
+  },
+  "records": [
+    {
+      "source": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\chatgpt_custom_skill_text_capture_20261213_R001.json",
+      "sha256": "9ddd62b66335776682c6ba32685aca1b19614f91a9f931ded9b915768352da1e",
+      "bytes": 8279,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\9d\\9ddd62b66335776682c6ba32685aca1b19614f91a9f931ded9b915768352da1e-8279.blob",
+      "text_resources": 5,
+      "restore_verified": true
+    },
+    {
+      "source": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\chatgpt_hyperfabric_text_capture_20261213_R001.json",
+      "sha256": "441a2c52d179f815657e77e9458c701932b92535787f3867037be56320f316bb",
+      "bytes": 11179,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\44\\441a2c52d179f815657e77e9458c701932b92535787f3867037be56320f316bb-11179.blob",
+      "text_resources": 5,
+      "restore_verified": true
+    },
+    {
+      "source": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\chatgpt_hyperfabric_text_capture_20261213_R002.json",
+      "sha256": "7b53b315f40e97683684b9b98e7df4eb21e182768a8f833f6e8085135bc6567d",
+      "bytes": 8233,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\7b\\7b53b315f40e97683684b9b98e7df4eb21e182768a8f833f6e8085135bc6567d-8233.blob",
+      "text_resources": 5,
+      "restore_verified": true
+    },
+    {
+      "source": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\chatgpt_dmt_text_capture_20261213_R001.json",
+      "sha256": "bb5d43a7e3777cf837db597202248ebf6402b5c59240485ea7b05303cded9679",
+      "bytes": 17829,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\bb\\bb5d43a7e3777cf837db597202248ebf6402b5c59240485ea7b05303cded9679-17829.blob",
+      "text_resources": 7,
+      "restore_verified": true
+    },
+    {
+      "source": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\chatgpt_gadfly_liaison_text_capture_20261213_R001.json",
+      "sha256": "0a8b3feceddabb65f8d6e83e52741a2d963b6fec09246634d8365dd81c43a40a",
+      "bytes": 21473,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\0a\\0a8b3feceddabb65f8d6e83e52741a2d963b6fec09246634d8365dd81c43a40a-21473.blob",
+      "text_resources": 6,
+      "restore_verified": true
+    },
+    {
+      "source": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\chatgpt_fabrica_mcp_source_capture_20261213_R001.json",
+      "sha256": "ca5312709785dffc2c4dab103d2b7b2bd2e8ab1bfdb7299b4f685b30f0dd337d",
+      "bytes": 5696,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\ca\\ca5312709785dffc2c4dab103d2b7b2bd2e8ab1bfdb7299b4f685b30f0dd337d-5696.blob",
+      "text_resources": 4,
+      "restore_verified": true
+    }
+  ],
+  "unresolved": [
+    "14 unique DMT binary knowledge documents declared in historical corpus index; no matching filenames in examined historical inventory",
+    "Original Gadfly knowledge files not exported",
+    "ChatGPT standalone skill removal action unavailable"
+  ]
+}

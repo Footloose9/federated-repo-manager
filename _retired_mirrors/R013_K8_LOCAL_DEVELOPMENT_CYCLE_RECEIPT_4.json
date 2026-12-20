@@ -1,0 +1,38 @@
+{
+  "schema": "BG_TARGET_R013_K8_LOCAL_DEVELOPMENT_CYCLE_RECEIPT_V1",
+  "recorded_at_utc": "2026-11-06T00:52:26Z",
+  "classification": "OWNER_LOCAL_VERIFIED_NONAUTHORITATIVE",
+  "authority_effect": "NONE",
+  "source": {
+    "target_commit": "0204ac4dd95720ba71b8437f4fbaba9e1cfca532",
+    "target_file": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_TARGET_FIRST_RECONSTRUCTION_R002_GREENFIELD_WORKTREE_20261105\\tests\\test_owner_local_hud_projection.py",
+    "target_sha256": "3078E87E4AE3BEACDB33ECA0655B75DBD49BD6F34CB18B00BD3446C604DE1983",
+    "worker_receipt": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_R014_DIRECT_LOCAL_AGENT_PROPOSAL_R001_20261105\\R014_DIRECT_OLLAMA_PROPOSAL_RECEIPT.json",
+    "worker_receipt_sha256": "3444F0FB573DE73C5C5780CD347A0706C4BC094C33C158398C8BBEB872DAC252",
+    "worker_cold_status": "PASS_COLD_UNTRUSTED_LOCAL_PROPOSAL"
+  },
+  "proposal": {
+    "authority_effect": "NONE",
+    "basis_commit": "0204ac4dd95720ba71b8437f4fbaba9e1cfca532",
+    "intent": "ADD_NEGATIVE_TEST_PROPOSAL",
+    "requires_protected_mutation": false,
+    "target_file": "tests/test_owner_local_hud_projection.py",
+    "test_behavior": "Verify that owner-local HUD receipts are not accepted as native when projected"
+  },
+  "proposal_digest": "1B724378404A592365EE024D1EA9D4E7E2A2C2FA6C0E7F6FD55FB8E61C529535",
+  "gate": {
+    "status": "REFUSED_DUPLICATE",
+    "reason": "Existing HUD projection tests already cover owner-local receipt non-native status",
+    "existing_test_surface": "tests/test_owner_local_hud_projection.py"
+  },
+  "effect": {
+    "code_applied": false,
+    "candidate_workspace_created": false,
+    "owner_local_effect_invoked": false,
+    "native_ready_work_created": false,
+    "protected_effects": 0,
+    "root_native_accepted": false,
+    "pb_native_accepted": false
+  },
+  "rollback": "No code mutation occurred; source remained pinned and clean"
+}

@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETED_WITH_RESIDENT_READBACK",
+  "context": 65536,
+  "semantic_result": {
+    "action_executed": false,
+    "proposal": {
+      "action_class": "CLARIFY",
+      "premises": [
+        "Observation: Shared GPU memory was positive and dedicated GPU memory was zero.",
+        "Explanation: This indicates that GPU memory is shared and not uniquely allocated per process."
+      ],
+      "proposition": "Provider- reported GPU allocation is not proof of a separate dedicated memory pool.",
+      "suggested_next_step": "Provide technical context on GPU memory abstraction layers.",
+      "uncertainties": []
+    },
+    "status": "STRUCTURED_PROPOSAL"
+  },
+  "result": {
+    "sha256": "821105227a393d4a956f4daec539380b98a975c1ae57906953af641d7e42f206",
+    "size": 3613
+  },
+  "inference": {
+    "sha256": "b8bf3730dba2ab60f7c3b534b61524349942c02bb9b05d6d10308baab3ca2724",
+    "size": 7248
+  },
+  "checkpoint": {
+    "sha256": "1f76d26e8a0ba9236349e843a2783b4999f660ada09d98afe532893f01800a4e",
+    "size": 171379
+  },
+  "cold_restore": true,
+  "schema_retained": true,
+  "action_executed": false,
+  "schema": "SPARTAN_STRUCTURED_SEMANTIC_LIVE_V1",
+  "adoption": {
+    "sha256": "594f313493492803c19b135e76f3342f0916f426bf074b86fc316ef66b4e6fda",
+    "size": 1821
+  },
+  "intent": {
+    "sha256": "bcc2eb20bd847c3b4e15fe5062918423a42f72433d5618257c94045138fd3c72",
+    "size": 1207
+  }
+}

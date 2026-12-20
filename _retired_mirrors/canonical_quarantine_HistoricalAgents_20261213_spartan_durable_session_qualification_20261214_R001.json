@@ -1,0 +1,96 @@
+{
+  "scope": "Isolated source-bound candidate; separate producer and consumer OS processes on verified existing ContentStore; explicitly selected checkpoint, not live production session or automatic latest selection, no concurrent mutation or crash/power-loss claim",
+  "preimages": {
+    "Faculties/anima.py": {
+      "sha256": "1d7843d978c3930c2493a6925dfa4c9b23e79742cf586e8adb5dac121c111067",
+      "bytes": 4493
+    },
+    "system.py": {
+      "sha256": "e163ca9eb36d79c0e64a961d95a80d63c9de0ca45bc8508dc1478249281c5a75",
+      "bytes": 5578
+    }
+  },
+  "candidates": {
+    "Faculties/anima.py": {
+      "sha256": "49dc800780dbdb7838296c42ff253c9f6a3f49b9e29cad15af07620b642c96c3",
+      "bytes": 6954
+    },
+    "system.py": {
+      "sha256": "59c197afa536111ad76360869e490d5cb12f583ea763147fd56511d871912073",
+      "bytes": 6487
+    }
+  },
+  "dependencies": {
+    "Faculties/librarian.py": {
+      "sha256": "3026e49c1f4e09b7a75c4d655b5b08c9d47e4afd8c6d6573f2b42ca2bcd580f1",
+      "bytes": 9742
+    },
+    "Core/events.py": {
+      "sha256": "d5422eb82a5f8bc4445286b75694a638560015ff5f7017d9437556deb307769d",
+      "bytes": 5228
+    },
+    "Core/content_store.py": {
+      "sha256": "811981f0565b1d645e09f01d13d0e967591dad7815abbd06e728dc5d9430e8d4",
+      "bytes": 4892
+    },
+    "Core/semantics.py": {
+      "sha256": "a37325b9d11c4236cfb22f545784ad07f971cbac8247469ad9b687845e34f30f",
+      "bytes": 7715
+    }
+  },
+  "probe": {
+    "producer": {
+      "sha256": "f6aed298f77fece19b4ce9f8538ad88634b34d1eaa11875b044c18ada539dc8d",
+      "bytes": 1036
+    },
+    "consumer": {
+      "sha256": "9d1db7444839a0254c71906ef05a324ef4de06597760a40e6cb9432069e7c068",
+      "bytes": 2156
+    }
+  },
+  "tests": {
+    "test_anima.py": {
+      "exit": 0,
+      "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+    },
+    "test_librarian.py": {
+      "exit": 0,
+      "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.549s\n\nOK\n"
+    },
+    "test_system.py": {
+      "exit": 0,
+      "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.117s\n\nOK\n"
+    },
+    "test_coordination.py": {
+      "exit": 0,
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.134s\n\nOK\n"
+    }
+  },
+  "producer": {
+    "sha256": "80f7a1fd4c34bbb86d42bd6bf297412ed9cdfe848a7aa625109816bdb1b10da3",
+    "bytes": 28220,
+    "events": 60,
+    "parents": 20
+  },
+  "producer_error": "",
+  "consumer": {
+    "checks": {
+      "exact_wire": true,
+      "metadata_explicit": true,
+      "startup_index": true,
+      "parents": true,
+      "events": true,
+      "retrieval": true,
+      "replay": true,
+      "missing_no_mutation": true,
+      "wrong_schema_no_mutation": true,
+      "independent_progress": true
+    },
+    "events_at_start": 60,
+    "parents_at_start": 20,
+    "distinct_entries_at_start": 40
+  },
+  "consumer_error": "",
+  "qualified": true,
+  "installed_unchanged": true
+}

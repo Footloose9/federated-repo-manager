@@ -1,0 +1,15 @@
+{
+  "schema": "BG_M001_R020_BRAIN_TERMINAL_OWNER_LOCAL_RECOVERY_POINTER_V1",
+  "status": "PASS_R020_SOURCE_ONLY_FOCUS_RECOVERY_R016_SELECTED",
+  "date": "2026-11-15",
+  "folder": "ROOT_BRAIN_TERMINAL_R020_WIN32_FOCUS_CAUSAL_RECOVERY_GUARD_20261115_H4P9",
+  "final_file": "R020_FINAL_OWNER_LOCAL_FOCUS_RECOVERY_CUSTODY.json",
+  "final_sha256": "B1E376865C696728536404B6A1C59ED29DDB8E7B96A72F37E1A8A63EBBB20041",
+  "selected_release": "R016",
+  "selected_hub_sha256": "0EE1C1B51329032B53E39395AD1F661CE64E5202BEEDE8E1795E2B9AD81B6BC0",
+  "selected_r054_sha256": "A284A98D3333E3187BD174C7ECDB9D357147D2C936099E630B8E13F48FFF8DC8",
+  "root_native_accepted": false,
+  "authority_effect": "NONE",
+  "read_first": "R020_READ_FIRST_REAL_FOCUS_AND_SAFE_RECOVERY_HANDOFF.md",
+  "instruction": "Exact 26 selected R016 pins and live R019 owner health must be observed fresh; R020 source is not selected; do not rerun historical selected GUI cutovers."
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "ROOT_PROCESS_REVIEW_R001",
+  "project": "Root",
+  "review_id": "ADVERSARIAL_PROCESS_REVIEW_R001",
+  "reviewed_at": "2026-10-27T18:43:01.440Z",
+  "decision": "PROCESS_DEFECTS_IDENTIFIED_AND_AUTOMATION_GUARDS_UPDATED",
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "continuity_match": true,
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C"
+  },
+  "adversarial_findings": [
+    {
+      "id": "P1",
+      "finding": "Artifact existence or unchanged hashes were being treated as a sufficient heartbeat result.",
+      "risk": "The loop can report verification without functional progress.",
+      "correction": "Root and typed prompts now require behavior, test, output, lineage, authority boundary, rollback, and next resume; metadata-only verification is explicitly non-completion.",
+      "status": "implemented"
+    },
+    {
+      "id": "P2",
+      "finding": "A protected human gate could incorrectly halt the entire cycle.",
+      "risk": "Safe independent work remains idle while one protected branch waits.",
+      "correction": "Prompts now require a pending-work ledger and explicitly state that a protected gate blocks only that branch; independent safe work must continue.",
+      "status": "implemented"
+    },
+    {
+      "id": "P3",
+      "finding": "Human-gate notification was described generally but not enforced as a mandatory output rule.",
+      "risk": "The Human Principal may not be told about signatures, approvals, publication, ownership, failed writes, worker failures, or credit failures.",
+      "correction": "Root and typed prompts now require notification with exact action, artifact, reason, and safe independent remainder whenever human input is required.",
+      "status": "implemented"
+    },
+    {
+      "id": "P4",
+      "finding": "A worker could return unchanged status instead of being re-scoped to a concrete action.",
+      "risk": "Quarterbacks can become status pollers.",
+      "correction": "Root now must re-scope status-only results to a bounded action or record the precise blocker and next executable task.",
+      "status": "implemented"
+    },
+    {
+      "id": "P5",
+      "finding": "Out-of-credit and worker-failure conditions were not explicitly included in the notification contract.",
+      "risk": "A silent worker failure can look like healthy inactivity.",
+      "correction": "Failure and out-of-credit conditions are now mandatory human-notification triggers.",
+      "status": "implemented"
+    }
+  ],
+  "automation_updates": [
+    {
+      "id": "root-brain-quiet-convergence-loop",
+      "status": "ACTIVE",
+      "rrule": "RRULE:FREQ=MINUTELY;INTERVAL=15",
+      "toml_sha256": "9F601348E376883F7EDCEAC9E68A90A9FCB4DE9FDFB3450CBEA1C9B2E4BE9FD1"
+    },
+    {
+      "id": "fabrica-ultima-quiet-convergence-loop",
+      "status": "ACTIVE",
+      "rrule": "RRULE:FREQ=MINUTELY;INTERVAL=15",
+      "toml_sha256": "2BAE3B4FDF3217A06D8636E471B6D80B6DF2773E9D8B2BB47B6FAA6B9ABE123D"
+    },
+    {
+      "id": "hyperfabric-evolution-quiet-convergence-loop",
+      "status": "ACTIVE",
+      "rrule": "RRULE:FREQ=MINUTELY;INTERVAL=15",
+      "toml_sha256": "D18598EFC4E14D6238C927095DCC61DFAAF577F4143EC13A60DBC05BFD37A437"
+    },
+    {
+      "id": "project-brain-constituent-quiet-convergence-loop",
+      "status": "ACTIVE",
+      "rrule": "RRULE:FREQ=MINUTELY;INTERVAL=15",
+      "toml_sha256": "E883220A85873B6B9F030B32125E08725F511EAECF76E4636DF031F905F73D5D"
+    },
+    {
+      "id": "ubiquity-forge-quiet-convergence-loop",
+      "status": "ACTIVE",
+      "rrule": "RRULE:FREQ=MINUTELY;INTERVAL=15",
+      "toml_sha256": "C8AF43A9F6038D2E017318BC0B512497E9CFCEF9807C75758CBB706D9E38EB2F"
+    }
+  ],
+  "current_human_gates": [
+    {
+      "gate": "Ubiquity Forge Facebook Save/publication",
+      "actionable_now": true,
+      "required_action": "Human-controlled Save/approval in the authenticated Facebook surface before any publication.",
+      "automation_behavior": "Must notify; must not publish autonomously."
+    },
+    {
+      "gate": "PI-013 independent security review",
+      "actionable_now": false,
+      "required_action": "Separate security acceptance of qualification policy and negative cases before owner preparation.",
+      "automation_behavior": "Continue safe evidence work; notify when an actionable review handoff is ready."
+    },
+    {
+      "gate": "Root issuer/witness/adoption/delegation/admission",
+      "actionable_now": false,
+      "required_action": "Protected Root effect-side qualification and authorization; current MCP is read-only.",
+      "automation_behavior": "Preserve the gate and continue independent non-protected work."
+    }
+  ],
+  "tests": [
+    {
+      "name": "automation persistence",
+      "result": "pass",
+      "evidence": "All five automations returned ACTIVE after update and retain fifteen-minute cadence."
+    },
+    {
+      "name": "prompt guard presence",
+      "result": "pass",
+      "evidence": "Updated TOMLs contain pending-work, functional-acceptance, protected-branch continuation, and human-gate language."
+    },
+    {
+      "name": "Root observation gate",
+      "result": "pass",
+      "evidence": "Fresh bounded status and continuity matched before the review."
+    }
+  ],
+  "authority_gate": "evidence_only",
+  "root_adoption": false,
+  "rollback": "Automation prompt updates are reversible through automation_update; no Root Store, credentials, source repositories, chats, external services, or production state changed.",
+  "next_resume": "At the next Root heartbeat, build the pending-work ledger first, notify any actionable human gate, and select one functional task rather than repeating existence verification.",
+  "unknowns": [
+    "A prompt guard cannot prove that a future model will execute every clause correctly; the next wave must test behavior against this contract.",
+    "Root currentness and protected authority remain unestablished."
+  ]
+}

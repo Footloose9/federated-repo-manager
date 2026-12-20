@@ -1,0 +1,56 @@
+{
+  "schema": "BG_ROOT_M001_SPARTAN_SEMANTIC_LANGUAGE_FACULTY_R001_20261201",
+  "status": "PASS_SOURCE_BOUND_SENTENCE_UNDERSTANDING_AND_GENERATION_CANDIDATE",
+  "capabilities": [
+    "understand ordinary sentence into tokens/concept IDs/evidence IDs/unknown terms",
+    "answer definition questions with exact source quote and provenance",
+    "compose grounded sentences from dictionary graph concepts",
+    "preserve unknowns and refuse unsupported concepts"
+  ],
+  "verified": {
+    "tests": "4/4 PASS",
+    "powershell_understand": "PASS_SOURCE_BOUND_UNDERSTANDING",
+    "powershell_answer": "PASS_SOURCE_BOUND_DEFINITION",
+    "powershell_compose": "PASS_GROUNDED_SENTENCE",
+    "powershell_syntax": "SYNTAX_OK"
+  },
+  "semantic_source": {
+    "evidence_records": 26,
+    "topic_dispositions": 43,
+    "native_librarian_ack": false,
+    "semantic_equivalence": "NOT_QUALIFIED",
+    "native_truth_promotion": false
+  },
+  "limits": [
+    "This is a bounded provenance-backed semantic candidate, not unrestricted natural-language understanding.",
+    "It does not promote dictionary entries to native truth or authority.",
+    "Full grammar, discourse memory, polysemy, negation, tense, quantification, and causal inference remain future increments.",
+    "The current R016 artifact preserves missingness and does not prove native librarian acceptance."
+  ],
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "protected_effects": 0,
+  "selected_source_modified": false,
+  "source_refs": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\HERMES_R016_PRIMARY_SEMANTIC_DEFINITION_RECOVERY_DIRECT01\\R016_SOURCE_EVIDENCE_ADDENDUM.json",
+      "sha256": "7A615D5318929D4C06EA3B025E2DD4A7B1BBBA4284AFEA25DAC089B51C003AF0"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_SEMANTIC_LANGUAGE_FACULTY_R001_20261201\\semantic_language_faculty.py",
+      "sha256": "17F9A21F34435DBBE748AA2D4DF94163F06C977DCD7C3663819B1157CA1E8900"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_SEMANTIC_LANGUAGE_FACULTY_R001_20261201\\test_semantic_language_faculty.py",
+      "sha256": "5F2AC3359526CB8A0A7599DE5B0FEA212839B455D3DE04BFEC47BCF1474694AD"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_SEMANTIC_LANGUAGE_FACULTY_R001_20261201\\spartan_semantic_cli.py",
+      "sha256": "C81CF6FA8042872D290A64B95FC98D38BD35700B1665B3AE2F361EACEC41EF9A"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_SEMANTIC_LANGUAGE_FACULTY_R001_20261201\\Spartan-SemanticChat.ps1",
+      "sha256": "CAF4A59218C8A3728FB2075D7703A3559E46F2498A3B76A21BE32D4414EB4ABB"
+    }
+  ]
+}

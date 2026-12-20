@@ -1,0 +1,67 @@
+{
+  "schema": "BG_L0_ROW22_JOB_OUTPUT_METADATA_R002_ENUM_CORRECTION_RECEIPT",
+  "operation": "read_process_output -> root_job_output_read",
+  "created_at_utc": "2026-10-29T23:05:00Z",
+  "status": "NARROW_ENUM_FAIL_CLOSED_CORRECTION_PASS",
+  "scope": "NONCANONICAL_CORRECTIVE_FIXTURE_ENGINEERING_ONLY",
+  "predecessors": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R025_ROW18_SEARCH_LIST_FOCUSED_WINDOWS_EVIDENCE_R001_20261029.json",
+      "sha256": "DC0B269F3C0188F7067F764700CDD28A6A1DD0E3FE587E15BE1D8962FA7F9DAA"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R024_INDEPENDENT_QA_ROW18_CENSUS_R001_20261029.json",
+      "sha256": "EAB9DC7117EA49E829BFA016AA86819A4A5AF9B796EF9BC957526A1827B72F3E"
+    }
+  ],
+  "historical_defect": {
+    "sealed_r001": "root_job_output_metadata_read_r001.py",
+    "defect": "set membership was evaluated before string-type validation for five enum fields, allowing dict/list values to raise uncontrolled TypeError",
+    "reported_fields": ["lifecycle", "stdout_availability", "stderr_availability", "stdout_truncation", "stderr_truncation"],
+    "r001_preserved": true,
+    "r001_sha256": "DE4AE7234AFA5DF7370390834A2206A3F3B9D119F706D448EF1FEE1623E37AF8"
+  },
+  "source_manifest": [
+    {"role": "r002_candidate", "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_job_output_metadata_read_r002.py", "bytes": 3241, "sha256": "9BFD7645EB579E3E6E2D434E024FFD65DF9D0AFF15D3790EFF7631F854B5A277"},
+    {"role": "r002_tests", "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_job_output_metadata_read_r002.py", "bytes": 5270, "sha256": "826A308C28A3168B0846CAA0250F3A61B3124236D5C0915A1803726C83358426"},
+    {"role": "sealed_r001_source", "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_job_output_metadata_read_r001.py", "bytes": 8704, "sha256": "DE4AE7234AFA5DF7370390834A2206A3F3B9D119F706D448EF1FEE1623E37AF8"},
+    {"role": "sealed_r001_tests", "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_job_output_metadata_read_r001.py", "bytes": 6243, "sha256": "F7A8F692D428B9317E6B13734364305AB5C542B160A99F0C83E37B1444133739"},
+    {"role": "pinned_m057", "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\ROOT_M058_FABRICA_ARTIFACT_CUSTODY_R001_ISOLATED\\M057_PAYLOAD\\m057_jobs_mcp.py", "bytes": 13762, "sha256": "7B5A74D857F5520534C0779E5F6BF742567336BCD1D46298A68C1A6829E20599"},
+    {"role": "pinned_r041", "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\candidate\\tools\\root_dev_native.py", "bytes": 28844, "sha256": "36FF3565957F6294A85175F14D2628A0A1D55B2A0BEA41C04EF75CEC455C6463"}
+  ],
+  "correction": {
+    "source": "R002 validates exact string type before enum membership, then delegates unchanged semantics to the pinned R001 implementation",
+    "coercion": false,
+    "exception_swallowing": false,
+    "lifecycle_semantics_changed": false,
+    "unrelated_refactoring": false,
+    "refusal_codes_preserved": true
+  },
+  "test_receipt": {
+    "command": "C:\\Python312\\python.exe -S -B .\\test_root_job_output_metadata_read_r002.py",
+    "test_groups": {"total": 5, "passed": 5, "failed": 0, "errors": 0},
+    "semantic_cases": {"baseline_regressions": 4, "reported_unhashable": 5, "null_boolean_numeric_tuple": 20, "valid_enum_strings": 5},
+    "cold_process": "PASS",
+    "pinned_sources": "3/3 PASS",
+    "uncontrolled_typeerror": "0",
+    "raw_output_read_or_returned": false,
+    "protected_effects": "NONE",
+    "covered_refusals": ["LIFECYCLE_INVALID", "STDOUT_AVAILABILITY_INVALID", "STDERR_AVAILABILITY_INVALID", "STDOUT_TRUNCATION_INVALID", "STDERR_TRUNCATION_INVALID"]
+  },
+  "authority_boundary": {
+    "root_control_plane": "READ_ONLY",
+    "root_authority": "NONE",
+    "root_currentness": "NOT_ESTABLISHED",
+    "pb_r008": "UNKNOWN_NOT_EMPTY",
+    "formal_desktop_commander_parity": "0/29",
+    "job_launch_or_control": false,
+    "persistent_service_or_scheduler": false,
+    "protected_store_mutation": false,
+    "trading_or_wallet_effect": false
+  },
+  "remaining_unknowns": ["authenticated Root caller", "durable output custody", "durable cross-process replay", "PID/creation/executable binding", "raw output parity", "remote parity"],
+  "disposition": "R002_CORRECTION_PASS_BUT_ROW22_BROADER_OUTPUT_QUALIFICATION_PARKED",
+  "rollback": "Delete only the additive R002 source, tests and receipt if superseded. Preserve sealed R001, M057/R041, R024/R025 and protected stores.",
+  "next_resume": "Independent review of this corrective package, then next distinct no-effects L0 work; do not promote row22 parity or repeat row18.",
+  "notification_policy": "DONT_NOTIFY"
+}

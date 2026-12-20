@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "examined": 2,
+    "classes": {
+      "STABLE_CURRENT_READ_DIFFERENT_FROM_INVENTORY": 2
+    },
+    "scope": "Current stable read only. Prior metadata is not a prior content digest. No causal actor inferred, no original source modified, no retirement."
+  },
+  "records": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R029_RAMGUARD_CORE_FALLBACK_REBOOT_SOURCE_20261122_S7H2\\R029_V2_EXISTING_ONE_RAMGUARD_CORE_ONLY_LATEST.json",
+      "recorded_group_size": 1183,
+      "prior": {
+        "size": 1183,
+        "mtime_ns": 1797203350177862400,
+        "device": 7106279743310500193,
+        "inode": 94575592174811807
+      },
+      "current": {
+        "size": 1183,
+        "sha256": "5e10e23c230113254ce00fbc07e087eedcb13297d31da31efe980e968669e72b",
+        "mtime_ns": 1797206957385787900,
+        "device": 7106279743310500193,
+        "inode": 73183493945445439
+      },
+      "classification": "STABLE_CURRENT_READ_DIFFERENT_FROM_INVENTORY"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_OWNERLOCAL_ENCRYPTED_R_RECOVERY_20261121_P5V8\\R002_RAMGUARD_ACTION_LAST.json",
+      "recorded_group_size": 561,
+      "prior": {
+        "size": 561,
+        "mtime_ns": 1797202449623625500,
+        "device": 7106279743310500193,
+        "inode": 94294117198101151
+      },
+      "current": {
+        "size": 561,
+        "sha256": "230ea1e6f52996c06b444113498e5121ec9e4756c6a02bd8af40c1f8c3c1d9ca",
+        "mtime_ns": 1797206956927087100,
+        "device": 7106279743310500193,
+        "inode": 188025284443383939
+      },
+      "classification": "STABLE_CURRENT_READ_DIFFERENT_FROM_INVENTORY"
+    }
+  ]
+}

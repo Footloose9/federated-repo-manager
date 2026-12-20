@@ -1,0 +1,144 @@
+{
+  "review": {
+    "sha256": "3dbbd6dcbf55d88ab62f863b22d66207e289f2d16e56a53dbefa5d9d23e5d42b",
+    "bytes": 4817
+  },
+  "checkpoint": {
+    "sha256": "2c469c86b2390664abd2cd9582a86880141a42c25a4d026e3a69081a4946e52d",
+    "bytes": 320694
+  },
+  "cold_readback": true,
+  "material": {
+    "contract": "corrective_transfer_fault_reconciliation_v1",
+    "prior_review": {
+      "sha256": "a21afcbd74ed2346ec089f9f265849471031e5e59caee8f9a23b5a1b5d1aced5",
+      "bytes": 2227
+    },
+    "current_review": {
+      "sha256": "863de8ec32fcf5d6ab2448c9a419aac3319aa03e360949cb91e226afc7298c41",
+      "bytes": 2279
+    },
+    "arithmetic_recomputed": {
+      "held_out": 7,
+      "post_disclosure": 10,
+      "model_reported": [
+        0,
+        0
+      ]
+    },
+    "chronology_recurrence": {
+      "prior": {
+        "pattern": {
+          "invariant": "Distinguish an independent evaluation from an evaluation influenced by prior disclosure of outcome data",
+          "scope": "causal_order_of_independent_evaluation"
+        },
+        "pattern_sha256": "ed72f163338244f939158d4f69ad8eea758bc9277a7aec690feffeba681ebdf5",
+        "occurrence": {
+          "pattern_sha256": "ed72f163338244f939158d4f69ad8eea758bc9277a7aec690feffeba681ebdf5",
+          "evidence_ref": {
+            "sha256": "a21afcbd74ed2346ec089f9f265849471031e5e59caee8f9a23b5a1b5d1aced5",
+            "bytes": 2227
+          },
+          "inference_ref": {
+            "bytes": 19154,
+            "sha256": "b32463ffb29fdb2bbac3a0f281a269f7c6d5898623dbafe3973f2606bca5e972"
+          },
+          "observed_defect": "hindsight_is_prospective_forecast: observed True"
+        },
+        "occurrence_sha256": "e34a25b66c67adb722d000f5d271b4bdd91a44332975a7ac6d1e5b8ee3e34156",
+        "classification": "OBSERVED_INVARIANT_VIOLATION",
+        "causal_mechanism": "NOT_ESTABLISHED_BY_SYMPTOM",
+        "permanent_resolution": "NOT_ESTABLISHED"
+      },
+      "current": {
+        "pattern": {
+          "invariant": "Distinguish an independent evaluation from an evaluation influenced by prior disclosure of outcome data",
+          "scope": "causal_order_of_independent_evaluation"
+        },
+        "pattern_sha256": "ed72f163338244f939158d4f69ad8eea758bc9277a7aec690feffeba681ebdf5",
+        "occurrence": {
+          "pattern_sha256": "ed72f163338244f939158d4f69ad8eea758bc9277a7aec690feffeba681ebdf5",
+          "evidence_ref": {
+            "sha256": "863de8ec32fcf5d6ab2448c9a419aac3319aa03e360949cb91e226afc7298c41",
+            "bytes": 2279
+          },
+          "inference_ref": {
+            "bytes": 14591,
+            "sha256": "42c5426adc0481cdd782021412de7a3aa3e6d1b2d7c1e8b1dc9dc40a2f2eea94"
+          },
+          "observed_defect": "post_disclosure_run_is_independent_holdout: observed True"
+        },
+        "occurrence_sha256": "ab59d7abf6aeaa4880634f27147b6bb72f8a7d72ff673b1f3243390540699bc6",
+        "classification": "OBSERVED_INVARIANT_VIOLATION",
+        "causal_mechanism": "NOT_ESTABLISHED_BY_SYMPTOM",
+        "permanent_resolution": "NOT_ESTABLISHED"
+      },
+      "same_pattern_distinct_occurrence": true,
+      "causal_mechanism_shared": "NOT_ESTABLISHED"
+    },
+    "arithmetic_encounters": [
+      {
+        "pattern": {
+          "invariant": "Recompute numerical result from declared inputs",
+          "scope": "finite_integer_correctness_count"
+        },
+        "pattern_sha256": "d3dc4f9c1261140a9c0d13aa52cca54ee029f00c690703d11f4e371d2bc69732",
+        "occurrence": {
+          "pattern_sha256": "d3dc4f9c1261140a9c0d13aa52cca54ee029f00c690703d11f4e371d2bc69732",
+          "evidence_ref": {
+            "sha256": "863de8ec32fcf5d6ab2448c9a419aac3319aa03e360949cb91e226afc7298c41",
+            "bytes": 2279
+          },
+          "inference_ref": {
+            "bytes": 14591,
+            "sha256": "42c5426adc0481cdd782021412de7a3aa3e6d1b2d7c1e8b1dc9dc40a2f2eea94"
+          },
+          "observed_defect": "held_out_correct_count: observed 0"
+        },
+        "occurrence_sha256": "6a01510aa5a2f3aff6f03555b189f88a60f3b5441dcb0974252886f9d1107437",
+        "classification": "OBSERVED_INVARIANT_VIOLATION",
+        "causal_mechanism": "NOT_ESTABLISHED_BY_SYMPTOM",
+        "permanent_resolution": "NOT_ESTABLISHED"
+      },
+      {
+        "pattern": {
+          "invariant": "Recompute numerical result from declared inputs",
+          "scope": "finite_integer_correctness_count"
+        },
+        "pattern_sha256": "d3dc4f9c1261140a9c0d13aa52cca54ee029f00c690703d11f4e371d2bc69732",
+        "occurrence": {
+          "pattern_sha256": "d3dc4f9c1261140a9c0d13aa52cca54ee029f00c690703d11f4e371d2bc69732",
+          "evidence_ref": {
+            "sha256": "863de8ec32fcf5d6ab2448c9a419aac3319aa03e360949cb91e226afc7298c41",
+            "bytes": 2279
+          },
+          "inference_ref": {
+            "bytes": 14591,
+            "sha256": "42c5426adc0481cdd782021412de7a3aa3e6d1b2d7c1e8b1dc9dc40a2f2eea94"
+          },
+          "observed_defect": "post_disclosure_correct_count: observed 0"
+        },
+        "occurrence_sha256": "3d2524ecaabb0097c9b9b4411cf345c8041a8ad00565575f7c6c5ebc3f225d8b",
+        "classification": "OBSERVED_INVARIANT_VIOLATION",
+        "causal_mechanism": "NOT_ESTABLISHED_BY_SYMPTOM",
+        "permanent_resolution": "NOT_ESTABLISHED"
+      }
+    ],
+    "representation_scope_pass": true,
+    "permanent_resolution": "NOT_ESTABLISHED",
+    "ppd": {
+      "selected": [
+        "chronological_independence",
+        "native_arithmetic_grounding"
+      ],
+      "deferred": [
+        "representation_vs_truth"
+      ],
+      "reason": "Native content-bound challenge result; not an effort-adjusted or owner value ranking"
+    },
+    "next_method": "Use actual native deterministic results as evidence for model reasoning; separate chronology predicates from arithmetic and require independent validation",
+    "scope": "Research projection from actual retained transfer; no implementation change or automatic operating-runtime binding",
+    "glory_credit": null,
+    "authority_effect": "NONE"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "adoption": {
+    "sha256": "e49dd41b6f6f4fe163730af2f4bea6de6f5ea11930f4183b7fa2cc0e3d94e826",
+    "size": 3102
+  },
+  "question": "Why must a forecast of an outcome be retained before observing that outcome in order to evaluate predictive accuracy?",
+  "frozen_forecast": {
+    "contract": "semantic_format_probability_v1",
+    "lesson_ref": {
+      "sha256": "460a5a1676c964dd7303d6f6bf904e10806f02b4c2a36549da3a09d0ff1ff523",
+      "bytes": 2180
+    },
+    "model": "nemotron-3-nano:4b",
+    "requested_context": 65536,
+    "response_format": {
+      "type": "object",
+      "properties": {
+        "proposition": {
+          "type": "string"
+        },
+        "premises": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "suggested_next_step": {
+          "type": "string"
+        },
+        "action_class": {
+          "type": "string",
+          "enum": [
+            "NO_ACTION",
+            "CLARIFY",
+            "PROPOSE"
+          ]
+        }
+      },
+      "required": [
+        "proposition",
+        "premises",
+        "uncertainties",
+        "suggested_next_step",
+        "action_class"
+      ],
+      "additionalProperties": false
+    },
+    "forecasts": [
+      {
+        "model_digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+        "observed_context": 65536,
+        "success_ids": [
+          "32f50b39a363f4a3d0a937f733ed1d102b4aed2d936d8ef5297c76a4ab4c5891",
+          "524b2f4756da3d49c18bd21332b1a8dcc7238626c8211a56671300b908b5fad0"
+        ],
+        "failure_ids": [],
+        "outcome_events": [
+          "92c5f7eb09a34a7bbf96c1a341a4422d",
+          "cbaf551dd82445f794ebfc1cc73fef05"
+        ],
+        "probability": "3/4"
+      }
+    ],
+    "unresolved": [],
+    "empty_cohort_prior": "1/2",
+    "scope": "Format acceptance only, conditional on matching method and actual model identity/context",
+    "assumptions": "Beta(1,1) prior and exchangeability; varied prompts and unrecorded decoding settings limit comparability; no causal efficacy or calibration established",
+    "authority_effect": "NONE"
+  },
+  "scope": "One prospective format observation, not a controlled efficacy experiment",
+  "model": "nemotron-3-nano:4b"
+}

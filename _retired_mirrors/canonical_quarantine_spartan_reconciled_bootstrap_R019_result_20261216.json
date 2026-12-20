@@ -1,0 +1,17 @@
+{
+  "artifact": "SPARTAN_GODMODE_RECEIVER_RECONCILED_BOOTSTRAP_PROBE_20261216_R001",
+  "candidate": "R019-reconciled",
+  "authority_effect": "NONE",
+  "production_mutation": false,
+  "quarantine_only": true,
+  "status": "RECONCILED_BOOTSTRAP_PASS",
+  "ai_sha256": "66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386",
+  "god_mode_sha256": "608b0c6c8dcb8e1783ecb5ca1ffc4a177ba34dbd9452eb2f82a3187637f604b9",
+  "system_created": true,
+  "engine_created": true,
+  "faculty_created": true,
+  "daemon_created": true,
+  "shared_bus": true,
+  "activity_enabled": true,
+  "daemon_running": false
+}

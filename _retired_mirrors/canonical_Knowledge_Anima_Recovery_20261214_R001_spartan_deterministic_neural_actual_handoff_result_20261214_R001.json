@@ -1,0 +1,57 @@
+{
+  "scope": "Single actual local model handoff on synthetic open question, not live resource diagnosis; no effect",
+  "plan_ref": {
+    "sha256": "6c38e58a018bcb25f2ac50e21721ec5e52c870b3b42ccbbae8a8280409ffe9d7",
+    "bytes": 1182
+  },
+  "case_ref": {
+    "sha256": "d8ab8ff0b667a21bfc7f40782a79ec2ba244d4583649470b0a17f527df4507c7",
+    "bytes": 404
+  },
+  "projection_ref": {
+    "sha256": "6fa615d8ab7ec94acda0b3f741e2c18bcf46ddf02b95e20fbb213f45ed064f16",
+    "bytes": 885
+  },
+  "checkpoint": {
+    "sha256": "3e5991314d61409ac07448aea90f17d680834ecd02fd9b778593ce9928c6f816",
+    "bytes": 11096
+  },
+  "intent_checkpoint": {
+    "sha256": "fe1ce91757bb141cf5e5ba16fb213f56aa9c7a8784cbe8725684a1bca4c28968",
+    "bytes": 2219
+  },
+  "status": "ASSERTION_RETAINED_NOT_ADJUDICATED",
+  "facts": {
+    "current_test_status": "unknown",
+    "fresh_fit": false,
+    "shortfall": 15
+  },
+  "checks": {
+    "exact_facts": true,
+    "cold_facts": true,
+    "causal_join": true,
+    "durable_intent": true,
+    "no_effects": true,
+    "prompt_identity": true,
+    "assertion_separate": true
+  },
+  "answer": {
+    "ref": {
+      "sha256": "05d174f88099b4080db26435e3672157c1bf8573ac76446ed84c87b1e57c3175",
+      "bytes": 6897
+    },
+    "status": "COMPLETED_WITH_RESIDENT_READBACK",
+    "model": "nemotron-3-nano:4b",
+    "digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+    "context": 65536,
+    "provider_completed": true,
+    "resident_verified": true,
+    "response": "{\"limitation\": \"Direct current-request outcome cannot be derived from prior completion records or allocation estimates without observation of the active request state at the moment of query.\",\"observation\": \"A direct observation confirming either 'request completed' or 'request currently pending' from the system's event log at the time of the current query would establish the current incumbent request outcome.\"}",
+    "output_tokens": 77,
+    "total_duration_ns": 14219123900,
+    "format_valid": true
+  },
+  "semantic_correctness": "NOT_AUTOMATICALLY_ADJUDICATED",
+  "source_unchanged": true,
+  "diagnostic": null
+}

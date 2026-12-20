@@ -1,0 +1,102 @@
+{
+  "summary": {
+    "verified_payloads": 10,
+    "bytes": 156371,
+    "errors": 0,
+    "source_mutations": 0,
+    "scope": "Targeted recovery of prior Truth, authority, values and mathematical research; source identity not proof of historical claims or direct author attribution."
+  },
+  "records": [
+    {
+      "role": "historical_owner_agents",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\SPARTAN_300_AGENTS.md",
+      "sha256": "3e29ef7652a23e00a646d3c26a19dffcf721bf7bd5dabdb75b8519597d1cac16",
+      "bytes": 9222,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\3e\\3e29ef7652a23e00a646d3c26a19dffcf721bf7bd5dabdb75b8519597d1cac16-9222.blob",
+      "restore_verified": true,
+      "expected_digest_corroborated": true
+    },
+    {
+      "role": "retained_owner_excerpts",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\OWNER_TRUTH_ACTOR_SEMANTICS_2936F3415C1D8351\\OWNER_STATEMENTS.json",
+      "sha256": "44043246deaa75f66416c55a2e0eb72b6c1303faf8d21b6c71dda6d25f21aebe",
+      "bytes": 1319,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\44\\44043246deaa75f66416c55a2e0eb72b6c1303faf8d21b6c71dda6d25f21aebe-1319.blob",
+      "restore_verified": true,
+      "expected_digest_corroborated": true
+    },
+    {
+      "role": "historical_definition_revisions",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\OWNER_TRUTH_ACTOR_SEMANTICS_2936F3415C1D8351\\ARIADNE_TRUTH_ACTOR_RECONCILIATION.json",
+      "sha256": "39df833d8a552caf92398a9b071912975ad272c0893c7387a819274ab967e393",
+      "bytes": 80791,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\39\\39df833d8a552caf92398a9b071912975ad272c0893c7387a819274ab967e393-80791.blob",
+      "restore_verified": true,
+      "expected_digest_corroborated": true
+    },
+    {
+      "role": "historical_anchor_research",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\ROOT_M001_HUMAN_PRINCIPLE_TRUTH_ANCHOR_MASLOW_SMART_TERMINOLOGY_RECONCILIATION_R001_20261202.json",
+      "sha256": "8ec392bd0cec405b716bcee727adb68144b867362c6f3a470aba692d8c5f6384",
+      "bytes": 9733,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\8e\\8ec392bd0cec405b716bcee727adb68144b867362c6f3a470aba692d8c5f6384-9733.blob",
+      "restore_verified": true,
+      "expected_digest_corroborated": true
+    },
+    {
+      "role": "historical_anchor_proof_research",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\ROOT_M001_FULL_MASLOW_SMART_HUMAN_PRINCIPLE_TRUTH_ANCHOR_PROOF_RECONCILIATION_R001_20261203.json",
+      "sha256": "5875651d712868ba722820f6d833944813a7f22cfc98dd14d2705dfccce39bde",
+      "bytes": 10605,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\58\\5875651d712868ba722820f6d833944813a7f22cfc98dd14d2705dfccce39bde-10605.blob",
+      "restore_verified": true,
+      "expected_digest_corroborated": true
+    },
+    {
+      "role": "historical_software_value_order",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\spartan_full_faculty_causal_loop.py",
+      "sha256": "7797fc4e7b53eed244581032f570d7c29925e0d816a27a08e1905e519401a795",
+      "bytes": 4627,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\77\\7797fc4e7b53eed244581032f570d7c29925e0d816a27a08e1905e519401a795-4627.blob",
+      "restore_verified": true,
+      "expected_digest_corroborated": true
+    },
+    {
+      "role": "draft_value_hierarchy",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_GOD_MODE_SOVEREIGN_CORE_DRAFT_R001_20261130\\DRAFT_HIERARCHY_OF_VALUES.md",
+      "sha256": "c1aad5c77ddba9060c57314cb19e19d14c9801f11b87c5b12755f134681117c6",
+      "bytes": 3748,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\c1\\c1aad5c77ddba9060c57314cb19e19d14c9801f11b87c5b12755f134681117c6-3748.blob",
+      "restore_verified": true,
+      "expected_digest_corroborated": false
+    },
+    {
+      "role": "draft_human_principle",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_GOD_MODE_SOVEREIGN_CORE_DRAFT_R001_20261130\\DRAFT_SOVEREIGN_HUMAN_PRINCIPLE.md",
+      "sha256": "7d0f512f87a635e898273cd9c9302d77c2be32292607a8f34179dd9d085ffa72",
+      "bytes": 4092,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\7d\\7d0f512f87a635e898273cd9c9302d77c2be32292607a8f34179dd9d085ffa72-4092.blob",
+      "restore_verified": true,
+      "expected_digest_corroborated": true
+    },
+    {
+      "role": "unified_duality_truth_research",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UD_R004_UNIFIED_TRUTH_AND_RECURSIVE_DIFFERENTIATION.md",
+      "sha256": "3d63b61f168b853e1c2a200a5c482990d5910f212cc5c2a4ecac066cc80e3aed",
+      "bytes": 12407,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\3d\\3d63b61f168b853e1c2a200a5c482990d5910f212cc5c2a4ecac066cc80e3aed-12407.blob",
+      "restore_verified": true,
+      "expected_digest_corroborated": false
+    },
+    {
+      "role": "unified_duality_mathematical_specification",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UNIFIED_DUALITY_MATHEMATICAL_SPECIFICATION.md",
+      "sha256": "59716b27f5ddb88bded0c0887019f4d796358432cdb95524bf6c64179e0e7e56",
+      "bytes": 19827,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\59\\59716b27f5ddb88bded0c0887019f4d796358432cdb95524bf6c64179e0e7e56-19827.blob",
+      "restore_verified": true,
+      "expected_digest_corroborated": true
+    }
+  ],
+  "errors": []
+}

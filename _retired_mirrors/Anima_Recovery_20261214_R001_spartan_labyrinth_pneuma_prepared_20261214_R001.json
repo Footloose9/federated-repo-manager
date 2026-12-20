@@ -1,0 +1,40 @@
+{
+  "preimages": {
+    "system.py": {
+      "sha256": "6f306b43fe10d687f54e548657de11f37da9f76abe48a93e898a977b3a582c35",
+      "size": 79565
+    },
+    "Core/autonomous_integration.py": {
+      "sha256": "730fe4dbf3b5929646f747f16f4279b6c97aa714fbf5d52da0cfcb49811cd291",
+      "size": 41629
+    }
+  },
+  "successors": {
+    "system.py": {
+      "sha256": "788e541fea9ea7b626e7df8106e8d736198fbb9784d2040ae9668fdd1e65e572",
+      "size": 84298
+    },
+    "Core/autonomous_integration.py": {
+      "sha256": "a39d396f893c04d6a36956b5d8759480e05a4ad0f8abc4288ad25ef041d906c7",
+      "size": 42416
+    }
+  },
+  "governing": {
+    "sha256": "594f39e6f96fd7e293e410f2e632d88849a1f5a58c0e5e45ed581af192312c40",
+    "size": 16958
+  },
+  "pneuma": {
+    "sha256": "76cf56fbf4f95b6b76bf8ccdf28e31c71c9cd5347f882ea962eba9b898c27612",
+    "size": 1716
+  },
+  "prior": {
+    "sha256": "3ab969469d61e5ab4d078fd00f9405de9d0bf486ac403a624a7912de8e6e97ca",
+    "size": 188219
+  },
+  "recovery": {
+    "sha256": "92957163431921c10943535a42ccfc9348dfdf9c8b619677e527c122e233e5b8",
+    "size": 892
+  },
+  "scope": "Existing activity consumer routes retained semantic outcome; exact replay suppression and door-level continuity",
+  "rollback": "Restore exact predecessors only where current files match successor"
+}

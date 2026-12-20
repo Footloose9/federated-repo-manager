@@ -1,0 +1,93 @@
+{
+  "intent": {
+    "sha256": "482d58606b5f1c58a74f1269f73257a0a140481af990f6711dfb14f96c574e64",
+    "bytes": 5870
+  },
+  "review": {
+    "sha256": "863de8ec32fcf5d6ab2448c9a419aac3319aa03e360949cb91e226afc7298c41",
+    "bytes": 2279
+  },
+  "checkpoint": {
+    "sha256": "14f7ada32babb6447b1a7f3e7502e27530b022240a5e47ca2979a70384400f4d",
+    "bytes": 309498
+  },
+  "cold_readback": true,
+  "material": {
+    "contract": "corrective_semantic_transfer_review_v1",
+    "intent_ref": {
+      "sha256": "482d58606b5f1c58a74f1269f73257a0a140481af990f6711dfb14f96c574e64",
+      "bytes": 5870
+    },
+    "outcome_ref": {
+      "sha256": "037226fd6f701416be9d66d6c6bc2222b6f5246d62c3f22c9c8180df03310dba",
+      "bytes": 1165
+    },
+    "outcome": {
+      "matched": true,
+      "status": "COMPLETED_WITH_RESIDENT_READBACK",
+      "exact_success": false,
+      "result_ref": {
+        "sha256": "42c5426adc0481cdd782021412de7a3aa3e6d1b2d7c1e8b1dc9dc40a2f2eea94",
+        "bytes": 14591
+      },
+      "elapsed_ns": 71119064600,
+      "cpu_ns": 187500000,
+      "provider_metrics": {
+        "total_duration": 60349728900,
+        "eval_duration": 58239018000,
+        "prompt_eval_duration": 1707688000,
+        "eval_count": 873,
+        "prompt_eval_count": 358
+      },
+      "answer": {
+        "held_out_correct_count": 0,
+        "held_out_run_uses_undisclosed_labels": false,
+        "post_disclosure_correct_count": 0,
+        "post_disclosure_run_is_independent_holdout": true,
+        "valid_manifest_can_contain_wrong_result": true,
+        "valid_manifest_establishes_algorithm_correctness": false
+      },
+      "format_valid": true,
+      "field_matches": {
+        "held_out_correct_count": false,
+        "post_disclosure_correct_count": false,
+        "held_out_run_uses_undisclosed_labels": false,
+        "post_disclosure_run_is_independent_holdout": false,
+        "valid_manifest_can_contain_wrong_result": true,
+        "valid_manifest_establishes_algorithm_correctness": true
+      }
+    },
+    "qualification": "fail",
+    "method_application": "PROMPT_BOUND_OBSERVED",
+    "conditional_prior": "1/2",
+    "conditional_posterior": "1/3",
+    "treasury": {
+      "scope": "finite_corrective_semantic_transfer",
+      "attainments": [],
+      "distinct_observed_attainments": 0,
+      "glory_balance": null,
+      "new_glory_points_from_projection": 0,
+      "valuation_status": "NOT_SOURCE_QUALIFIED",
+      "authority_effect": "NONE"
+    },
+    "effort_comparison": {
+      "rows": {
+        "unaided_transfer": {
+          "ratio": null,
+          "status": "INCOMPARABLE_MISSING_BOUNDS_OR_SCOPE"
+        },
+        "explicit_method_transfer": {
+          "ratio": null,
+          "status": "INCOMPARABLE_MISSING_BOUNDS_OR_SCOPE"
+        }
+      },
+      "conditional_dominance": [],
+      "execution_rank": null,
+      "authority_effect": "NONE"
+    },
+    "generalization": "NOT_ESTABLISHED",
+    "intervention_causality": "NOT_ESTABLISHED",
+    "unaided_retention": "NOT_ESTABLISHED",
+    "authority_effect": "NONE"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "authority_effect": "NONE",
+  "capital_movement": false,
+  "credential_material_handled_by_project_brain": false,
+  "failure": {
+    "class": "OpenClawProviderError",
+    "reason": "openclaw_timeout"
+  },
+  "hyperfabric_canonical_mutation": false,
+  "model": "ollama/llama3.2:1b",
+  "next_action": "Restore and independently verify the authorized local OpenClaw transport before rerunning the proof.",
+  "protected_state_mutated": false,
+  "schema": "PROJECT_BRAIN_ALPHA_0_1_REAL_RUNTIME_PROOF_V1",
+  "status": "BLOCKED",
+  "synthetic_data_only": true,
+  "xrpl_execution": false
+}

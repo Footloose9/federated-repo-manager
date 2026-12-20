@@ -1,0 +1,135 @@
+{
+  "schema": "ROOT_L0_ROW29_TRANSPORT_AUDIT_R002_CORRECTION_RECEIPT",
+  "classification": "ADDITIVE_NONCANONICAL_OWNER_LOCAL_READ_ONLY_CORRECTION",
+  "recorded_utc": "2026-10-29T10:59:40.0834992Z",
+  "operation": "get_recent_tool_calls",
+  "semantic_target": "root_transport_audit_read",
+  "predecessors": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R019_ROW28_SOURCE_UNAVAILABLE_ROW29_AUDIT_R001_20261029.json",
+      "sha256": "38A755906CA82730682D849AE7C585B9D66C6331CA4EB20B6BEE292B067D4246"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R019_ROW29_INDEPENDENT_ADVERSARIAL_QA_R001_20261029.json",
+      "sha256": "7C781D7E5D8C61B8C7A2D1AAA0966CCDFE3B3C9E34F71956113880A1A2621230"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_L0_ROW29_TRANSPORT_AUDIT_R001_RECEIPT_20261029.json",
+      "sha256": "015E767C0DD6BD038F62D3368744F4BDBC38097D77274CE330A5B73757D10ECC"
+    }
+  ],
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "control_plane": "READ_ONLY",
+    "authority": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "issuer_custody": false,
+    "monotonic_witness": false,
+    "protected_mutation": false
+  },
+  "source_manifest": [
+    {
+      "role": "R002_CANDIDATE",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_transport_audit_read_r002.py",
+      "sha256": "65B40DBB7CDB259E17C95B56A5045C776C0E3C69498EAB3230C93027A3A48842",
+      "bytes": 15920
+    },
+    {
+      "role": "R002_TESTS",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_transport_audit_read_r002.py",
+      "sha256": "2B2613E458CFA224C1D55CBE0F0C17FA46ABFE1009144FAE9148828775104D98",
+      "bytes": 10098
+    },
+    {
+      "role": "R041_CUSTODY_SOURCE",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\candidate\\tools\\root_dev_native.py",
+      "sha256": "36FF3565957F6294A85175F14D2628A0A1D55B2A0BEA41C04EF75CEC455C6463"
+    },
+    {
+      "role": "R006_REUSE_SOURCE",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_job_receipt_read_r006.py",
+      "sha256": "ECBC95C882A39EB1A46FA069B7926E4AFDE690004D5569D67ADD76A55B404266"
+    },
+    {
+      "role": "R041_FIXTURE_DB",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\fixtures-run8\\test_cross_process_cas_exactly0\\control\\developer-grants.sqlite",
+      "sha256": "2DF26D3F2E75E33932CAF9B08211F5F35FC3DD731371480184B6ECE6FF86D163"
+    },
+    {
+      "role": "R041_FIXTURE_HEAD",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\fixtures-run8\\test_cross_process_cas_exactly0\\control\\state-head.json",
+      "sha256": "17D88CD3955F63C8F79277E1D4E458EC8CB8A94A3CFA7032F437A06AAEEFB5E9"
+    }
+  ],
+  "correction": {
+    "test_result": "9/9 PASS",
+    "newly_closed_contract_gaps": [
+      "exact terminal resolution intent-digest binding and chronology",
+      "orphan and duplicate resolution refusal",
+      "strict scalar allowlisted action projection",
+      "verified R041 handle-bound immutable SQLite snapshot",
+      "canonical path, DACL, reparse and source-substitution boundary"
+    ],
+    "negative_cases": [
+      "legacy terminal without intent reference fails closed",
+      "wrong intent digest fails closed",
+      "orphan resolution fails closed",
+      "nested or unknown action fails closed",
+      "reparse alias and substituted source fail closed",
+      "caller, generation, stale source and resource limits fail closed"
+    ],
+    "cold_process": "PASS; fresh -I -S -B process reproduces fail-closed legacy-terminal result",
+    "snapshot_behavior": "SQLite is deserialized from bytes read through the verified R041 handle; the source path is never reopened by SQLite.",
+    "protected_hashes": "R041 source, fixture DB and state-head remained unchanged",
+    "legacy_fixture_disposition": "NOT_ACCEPTED_BY_STRENGTHENED_CONTRACT because its DENIED terminal lacks an explicit intent digest",
+    "corrected_synthetic_disposition": "PASS; corrected disposable fixture returned four strictly typed records without raw arguments or payloads"
+  },
+  "qualification_boundary": {
+    "status": "SOURCE_CONTRACT_CORRECTION_QUALIFIED;_LEGACY_R041_FIXTURE_NOT_ACCEPTED",
+    "accepted": [
+      "source-bound corrective semantics",
+      "owner-local Windows R041 handle custody",
+      "immutable in-memory read snapshot",
+      "strict privacy projection",
+      "cold-process regression"
+    ],
+    "not_qualified": [
+      "Root-native currentness",
+      "authenticated Root delegation",
+      "remote parity",
+      "Desktop Commander parity, still 0/29",
+      "audit-head MAC",
+      "vendor usage counters"
+    ]
+  },
+  "next_row_census": {
+    "row_25": {
+      "operation": "list_sessions",
+      "target": "root_job_session_list",
+      "status": "NO_EXISTING_IMPLEMENTATION_FOUND",
+      "M057_source": "7 local tools include root_job_list but not root_job_session_list",
+      "M057_source_sha256": "7B5A74D857F5520534C0779E5F6BF742567336BCD1D46298A68C1A6829E20599",
+      "M057_test_sha256": "48657C378ECBE716FCD7319D9CAFD300462FD1C06AE46026B0DEDDC65F869AD3",
+      "M057_status": "ISOLATED_L0_L1_CANDIDATE_NOT_HOST_QUALIFIED; WINDOWS_HOST_TESTS_PENDING; REMOTE_CALLER_AUTHORIZATION_NOT_IMPLEMENTED"
+    },
+    "row_22": {
+      "operation": "read_process_output",
+      "target": "root_job_output_read",
+      "status": "EXISTING_M057_SOURCE_ONLY",
+      "disposition": "DEFERRED; output content is not the preferred opaque session metadata boundary"
+    }
+  },
+  "authority_boundary": {
+    "root_store_mutation": false,
+    "pb_store_mutation": false,
+    "credentials_or_secrets": false,
+    "persistent_service_or_scheduler": false,
+    "process_control": false,
+    "vendor_disconnect": false,
+    "notifications_or_automations_changed": false
+  },
+  "rollback": "Remove only additive R002 candidate, tests and receipt; preserve R019, R041/R006, M057, all protected Stores and vendor fallbacks.",
+  "next_resume": "Select row 25 only after independent review of this corrective successor; do not repeat row-29 source discovery unless new evidence appears."
+}

@@ -1,0 +1,195 @@
+{
+  "schema": "BG_ROOT_GLOBAL_FAB00612_EXECUTOR_SURFACE_STATUS_R003",
+  "checkpoint_id": "FAB-006-12-R003",
+  "observed_at_utc": "2026-10-31T15:09:18.2365316Z",
+  "status": "PASS_ISOLATED_READ_ONLY_STATUS_CANDIDATE_ROOT_EXECUTOR_NOT_REGISTERED",
+  "classification": "OWNER_LOCAL_NONCANONICAL_SOURCE_BOUND_CANDIDATE",
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_FAB00612_EXECUTOR_SURFACE_DISCOVERY_R002_20261031.json",
+    "sha256": "50411EBB73B469BD2D8B5F756308F5FF7DDBFF3531B7D4AD56A3902B98E394EC",
+    "verification": "PASS"
+  },
+  "root_status": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane": "READ_ONLY",
+    "authority_effect": "NONE",
+    "root_currentness": "NOT_ESTABLISHED",
+    "root_id": "BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ",
+    "existing_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "existing_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "stage_a_public_signature": true,
+    "stage_b_detached_signature": false,
+    "issuer_custody": false,
+    "monotonic_witness": false,
+    "registrar_adopted": false,
+    "constituent_admission": false,
+    "required_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS",
+    "protected_store_mutation": false
+  },
+  "fresh_source_rehash": {
+    "root_foreman_selection": "PASS",
+    "root_readonly_work_lifecycle": "PASS",
+    "pb_immutable_bridge": "PASS",
+    "pb_executor_authority_tools": "PASS",
+    "all_referenced_r002_source_pins_match": true
+  },
+  "verified_source_pins": [
+    {
+      "role": "R002 checkpoint",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_FAB00612_EXECUTOR_SURFACE_DISCOVERY_R002_20261031.json",
+      "sha256": "50411EBB73B469BD2D8B5F756308F5FF7DDBFF3531B7D4AD56A3902B98E394EC",
+      "verification": "PASS"
+    },
+    {
+      "role": "R002 handoff",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_ROOT_EXECUTOR_EFFECT_SURFACE_DISCOVERY_R002_ISOLATED\\ROOT_EXECUTOR_EFFECT_SURFACE_HANDOFF_R002.md",
+      "sha256": "80544A9937564C0F04A96F74D697E5413C4BFC56B276EFDB78097BF59E76B021",
+      "verification": "PASS"
+    },
+    {
+      "role": "R002 evidence record",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_ROOT_EXECUTOR_EFFECT_SURFACE_DISCOVERY_R002_ISOLATED\\effect_surface_evidence_r002.json",
+      "sha256": "C8A3E7770A23D081B13F00EF61492AF974DB6389B0834D434F2D8C0A0698A806",
+      "verification": "PASS"
+    },
+    {
+      "role": "Root source-only Foreman selection",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_foreman_selection_r001.py",
+      "sha256": "1248B85707F0831464F6E30D36E1BE1F2CCAF2EED1200ED38BF46F623877C3D0",
+      "finding": "Deterministic selection only; dispatch_authorized=false"
+    },
+    {
+      "role": "Root synthetic read-only lifecycle",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_readonly_work_lifecycle_r001.py",
+      "sha256": "FA482E343495D58590D8BE023B4AF1C4E3695514B5F894130837CEF0C2151E56",
+      "finding": "Synthetic recovery fixtures; no live Root effect side"
+    },
+    {
+      "role": "PB immutable bridge",
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\project-brain-mcp\\fa21b61730b54ce6\\tools\\pb_local_bridge_mcp_stdio.py",
+      "sha256": "4D552B2DDF78109A647B0B21B4A46E9FAECED8337660DAB47DFEA3C00F3C2205",
+      "finding": "Project Brain constituent bridge; not Root authority"
+    },
+    {
+      "role": "PB executor authority tools",
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\project-brain-mcp\\fa21b61730b54ce6\\src\\product\\pb_mcp_executor_authority_tools.py",
+      "sha256": "34932B94191F72C48EF22EFE0B6BC2CE52A800000E916E154DF62D435FBBC57A",
+      "finding": "PB worker/session/task/lease contract; not Root-native"
+    }
+  ],
+  "fresh_root_transport": {
+    "server_version": "0.3.0",
+    "transport": "stdio_local_owner_machine",
+    "callable_methods": [
+      "root_bounded_status",
+      "root_existing_event_readiness",
+      "root_observation_continuity",
+      "root_transport_profile",
+      "root_dev_broker_status",
+      "root_dev_workspace_create",
+      "root_dev_file_write",
+      "root_dev_file_verify"
+    ],
+    "executor_method_exposed": false,
+    "remote_caller_crypto_identity": false,
+    "root_protected_write_authority": false,
+    "broker_status": "QUALIFIED_OWNER_LOCAL_CANDIDATE_WORKSPACE_ONLY",
+    "broker_lifecycle": "per-request_one-shot_no_daemon",
+    "broker_source_sha256": "a9dc2415effbaf37fc10d07db2f2a066e1c76070636ffd050d4198d3075fdaa1",
+    "broker_checkpoint_sha256": "6382c582a81cfea9aac152f44a5f965ded6f63a5ab02727d1626616b70c06e92"
+  },
+  "candidate": {
+    "directory": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_ROOT_EXECUTOR_SURFACE_STATUS_R003_ISOLATED",
+    "implementation": "root_executor_surface_status_r003.py",
+    "implementation_sha256": "35ABB31D1C5F7990C3606191CEE99DEC6E49A165827F8CF1A4EA947413490DAE",
+    "tests": "test_root_executor_surface_status_r003.py",
+    "tests_sha256": "D9AD611372BBBDEADD6094C007960EAA9216977EDE21255A2A9CC09F7395C025",
+    "interface": "read_root_executor_surface_status(declaration_path=None, expected_declaration_sha256=None, expected_generation=None)",
+    "callable_registration": "CANDIDATE_LOCAL_ONLY_NOT_REGISTERED_IN_ROOT_MCP",
+    "default_readback": {
+      "status": "NOT_REGISTERED_OBSERVED_IN_DECLARED_SCOPE",
+      "registration_status": "NOT_REGISTERED_OBSERVED_IN_DECLARED_SCOPE",
+      "worker_identity_status": "NOT_ESTABLISHED",
+      "task_status": "UNKNOWN",
+      "task_generation": "UNKNOWN",
+      "claim_status": "NOT_ESTABLISHED",
+      "lease_status": "NOT_ESTABLISHED",
+      "execution_authority": "NONE",
+      "receipt_status": "ABSENT",
+      "r005_ack_is_execution": false,
+      "effect_performed": false,
+      "protected_store_mutated": false
+    },
+    "design_boundary": "Source declarations are hash-checked observations only. Caller-supplied identity, authority, claim, lease and result flags are never promoted. The candidate cannot create or consume work custody."
+  },
+  "focused_qa": {
+    "test_count": 10,
+    "cold_process_runs": 2,
+    "result": "20/20_PASS",
+    "isolated_interpreter": "python -I -B",
+    "cases": {
+      "missing_registration": "PASS_EXPLICIT_NOT_REGISTERED",
+      "source_declaration_not_native_registration": "PASS",
+      "stale_generation": "PASS_REFUSED",
+      "forged_identity_without_trusted_receipt": "PASS_REFUSED",
+      "wrong_domain": "PASS_REFUSED",
+      "duplicate_result": "PASS_REFUSED",
+      "r005_ack_as_execution": "PASS_NOT_PROMOTED",
+      "source_hash_mismatch": "PASS_REFUSED",
+      "caller_supplied_status_flags": "PASS_REFUSED",
+      "malformed_results": "PASS_REFUSED"
+    },
+    "effects_cleaned": true,
+    "claims_created": false,
+    "leases_created": false,
+    "grants_created": false,
+    "workers_created": false,
+    "schedulers_created": false,
+    "protected_state_changed": false
+  },
+  "lifecycle_disposition": {
+    "task_discovery": "BLOCKED_NO_ROOT_EXECUTOR_SURFACE",
+    "task_owner_and_collision_scope": "PASS_FAB00612_REMAINS_MAIN_QB_SCOPE",
+    "native_claim": "NOT_ESTABLISHED",
+    "native_lease": "NOT_ESTABLISHED",
+    "execution_authority": "NOT_ESTABLISHED",
+    "execution": "NOT_ESTABLISHED",
+    "typed_return": "NOT_ESTABLISHED",
+    "r005_ack_consumption": "PASS_SOURCE_BOUND_NONCANONICAL_ONLY",
+    "post_ack_ready_work_reselection": "NOT_ESTABLISHED",
+    "no_chat_cold_restart": "PASS_FOR_CANDIDATE_READBACK_ONLY"
+  },
+  "negative_boundary": {
+    "pb_worker_or_lease_promoted_to_root": false,
+    "r005_ack_promoted_to_execution": false,
+    "scheduled_task_promoted_to_executor_authority": false,
+    "pid_or_process_name_used_as_identity": false,
+    "root_m001_currentness_claimed": false,
+    "root_or_pb_store_mutated": false
+  },
+  "resource_and_preservation": {
+    "new_resident_process": false,
+    "new_service": false,
+    "new_tunnel": false,
+    "existing_workers_interrupted": false,
+    "existing_checkpoints_modified": false,
+    "rollback": "Delete only the isolated R003 candidate directory and this additive checkpoint; no shared or protected state was changed."
+  },
+  "next_action": {
+    "status": "BLOCKED_AT_NATIVE_REGISTRATION_BOUNDARY",
+    "task": "FAB-006-12-R004-READ_ONLY_ROOT_EXECUTOR_REGISTRATION_READBACK",
+    "action": "Inspect any existing Root-owned registration or callable one-shot receipt source with exact source/runtime custody. If none is found, retain NOT_REGISTERED_OBSERVED_IN_DECLARED_SCOPE and prepare the operation-specific gate for a real Root-native registration; do not deploy this candidate into the Root MCP or create an Executor.",
+    "acceptance": [
+      "actual Root-owned callable status/readback",
+      "independent source and runtime identity binding",
+      "current task-generation receipt",
+      "separate Root claim/lease/execution authority evidence",
+      "typed return and ACK consumption",
+      "cold restart and collision refusal",
+      "no Root currentness claim without M001 issuer/witness/registrar proof"
+    ],
+    "human_gate": "NONE_FOR_READ_ONLY_DISCOVERY_OR_ISOLATED_TESTS; REQUIRED_BEFORE_ROOT_NATIVE_REGISTRATION_OR_EXECUTION_EFFECT"
+  },
+  "native_acceptance": "NONE"
+}

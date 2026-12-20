@@ -1,0 +1,98 @@
+{
+  "schema": "BG_GLOBAL_R056C_WORKER_PRINCIPAL_AND_CHANNEL_FEASIBILITY_V1",
+  "observed_date_utc": "2026-10-30",
+  "classification": "ADDITIVE_OWNER_LOCAL_READONLY_NONCANONICAL_VALIDATION_NO_PROTECTED_EFFECT",
+  "status": "CRYPTOGRAPHIC_CREDENTIAL_VALID__WORKER_ISOLATION_AND_CHANNEL_NOT_ESTABLISHED",
+  "previous_checkpoint": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R056B_PROVISIONAL_CNG_CREDENTIAL_EXPERIMENT_R001_20261030.json",
+    "sha256": "B42ADAEF28395013F3AC6352A2AD56A93FCAF4B7E191A18DAF30D504D9924920",
+    "verified": true
+  },
+  "public_evidence": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_BRAIN_ROUTING_R056B_ISOLATED\\R056B_SYNTHETIC_CNG_PUBLIC_EVIDENCE.json",
+    "sha256": "460910CCEEDA563EC541156D70C21F1E00FF8A8542C26994902363AF4DF8F72A",
+    "signature_built_under": "Microsoft Software Key Storage Provider",
+    "public_key_blob_bytes": 72,
+    "signature_format": "IEEE-P1363 raw ECDSA P-256 r||s",
+    "signature_bytes": 64,
+    "expected_fingerprint_sha256": "726E3A21208DEFBDC08CB68D0B454D57470A7DA38F11D5E03939E7978D93DDCE",
+    "independent_verifier": "C:\\Python312\\python.exe -I -B with cryptography public-key verifier, no CNG private key",
+    "valid_original_signature": true,
+    "modified_challenge_rejected": true,
+    "independent_fingerprint_matches": true,
+    "private_key_opened_during_current_verification": false
+  },
+  "checkpoint_reference_hashes": {
+    "count": 7,
+    "matched": 7,
+    "status": "PASS"
+  },
+  "pb_context": {
+    "epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "manifest_sha256": "882CD80E717981AEC2FC1194EABC4B82BB46C35E06AEB15CEB9AEED1A9CF146F",
+    "store_digest_unchanged": true
+  },
+  "root_context": {
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED"
+  },
+  "native_os_census": {
+    "pb_named_windows_service_count_in_scanned_service_inventory": 0,
+    "pb_related_scheduled_tasks_count": 17,
+    "task_run_as": "All 17 observed tasks run as the same local owner account; none supplies an independently isolated worker SID",
+    "separate_same_user_process_opened_provisional_cng_key": true,
+    "scope_of_same_user_test": "CngKey.Open from another same-user process; separate-process signing was not tested or inferred",
+    "named_pipe_worker_identity_code_found_in_scanned_py_sources": false,
+    "scanned_python_roots": [
+      "existing fa21 immutable runtime src/tools",
+      "Project Brain control-plane src"
+    ],
+    "binary_tunnel_implementation_inspected": false,
+    "authenticated_fa21_worker_channel": "NOT_ESTABLISHED",
+    "only_observed_worker_identifiers": "Historical, not currently authenticated",
+    "no_change_to_services_or_tasks": true
+  },
+  "key_disposition": {
+    "key_name": "BG_PB_R056B_CODEX_REPLACEABLE_d2b4aed269854adc92eb",
+    "state": "PRESERVED_PROVISIONAL_UNQUALIFIED",
+    "private_material_exported": false,
+    "key_read_again": false,
+    "cleanup": "Only separate owner-approved CngKey.Delete() and independent absence readback",
+    "cannot_enable_native_custody": true
+  },
+  "threat_model": {
+    "minimum_target": "Ordinary unrelated processes under same logged-on Windows account cannot perform worker-specific credential operations or forge authenticated worker/channel receipts.",
+    "local_administrator_compromise": "Not claimed defensible using ordinary Windows software KSP+OS ACL alone.",
+    "process_hash_or_pid_alone": "Not a worker identity",
+    "same_account_pipe_impersonation_alone": "Does not differentiate two processes sharing user token"
+  },
+  "best_next_route": {
+    "candidate": "One dedicated low-privilege principal with per-worker isolated credential ACL plus authenticated local IPC and exact PB-native receipt binding; preferably on-demand rather than resident",
+    "prerequisites": "Confirm independent SID, protected key provider/ACL, pipe DACL, authenticated client token/logon/process provenance and remote fa21 caller/session binding, before any native worker claim",
+    "technical_external_basis": [
+      "Microsoft Named Pipe Security and Access Rights; explicit DACL required",
+      "Microsoft ImpersonateNamedPipeClient; verify return value and fail closed",
+      "Microsoft SERVICE_SID_INFO; restricted service SID option",
+      "Microsoft NCryptGetProperty security descriptor and DACL inspection"
+    ],
+    "signed_challenge": "Verifier-originated nonce, exact worker ID, scoped grant, current PB epoch and Store hash, process+transport context, short expiry, revocation, immutable receipt; no caller-supplied VERIFIED acceptance",
+    "key_reuse_rule": "Do not promote existing iamhu-owned provisional key. Reuse only if future independent ACL and principal isolation proof qualifies; otherwise keep as QA fixture until separately authorized deletion.",
+    "owner_human_gate": "Any new Windows account/service/worker run-as configuration, key ACL modification, key replacement, named pipe deployment, fa21 cutover, or credential deletion requires explicit owner authorization",
+    "condition_if_blocked": "Keep BLOCKED_NO_AUTHENTICATED_WORKER and allow Brain to select separate source-only R033 or other safe work without changing permanent ownership"
+  },
+  "effects": {
+    "cng_key_created": false,
+    "cng_key_deleted": false,
+    "cng_key_opened": false,
+    "private_key_used": false,
+    "sidecar_or_stores_modified": false,
+    "service_or_account_created": false,
+    "new_worker_or_scheduler_created": false,
+    "claim_or_lease": false,
+    "execution_authority": false,
+    "android_effect": false,
+    "spend_usd": 0
+  },
+  "native_acceptance": "NONE"
+}

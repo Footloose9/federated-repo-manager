@@ -1,0 +1,105 @@
+{
+    "schema":  "ROOT_PROJECT_CHECKPOINT_R001",
+    "project":  "FABRICA_ULTIMA",
+    "checkpoint_id":  "FABRICA_EXT_DEV_R004_20261117_EXISTING_M060_DISPOSABLE_CONSUMER",
+    "generation":  4,
+    "observation_time":  "2026-11-17T23:15:40.7040936Z",
+    "decision":  "ACCEPTED_RESULT",
+    "task":  "Execute the original selected-source-pinned M060 Librarian candidate to acknowledge Fabrica\u0027s test-backed external-development learning artifact in a disposable ledger, idempotently and without selected/protected effects.",
+    "source_lineage":  [
+                           {
+                               "path":  "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_FABRICA_EXTDEV_R003_20261117.json",
+                               "sha256":  "A51C0E6304651556419DE6F1C196571796322144A9FA17C7A9F8B6CD96D6AA84",
+                               "freshness":  "fresh"
+                           },
+                           {
+                               "path":  "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\FABRICA_EXTERNAL_DEVELOPMENT_LEARNING_R001_ISOLATED_20261117\\R004_SOURCE_BOUND_M060_MANIFEST.json",
+                               "sha256":  "9A2F3BFDE3E0D88BF33154D4FFFD34C487D855DE60383A9630217341FFE3B1BE",
+                               "freshness":  "fresh"
+                           },
+                           {
+                               "path":  "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\FABRICA_EXTERNAL_DEVELOPMENT_LEARNING_R001_ISOLATED_20261117\\evidence\\R004_M060_ORIGINAL_DELIVER.stdout.json",
+                               "sha256":  "4A7A4E3C958B486037C001E920C4901BE734ED08B28BE64C938D4F5A77ECA763",
+                               "freshness":  "fresh"
+                           },
+                           {
+                               "path":  "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\FABRICA_EXTERNAL_DEVELOPMENT_LEARNING_R001_ISOLATED_20261117\\evidence\\R004_M060_INDEPENDENT_NATIVE_CLI_COLD.json",
+                               "sha256":  "4C111422240031DEB57299B8867C16BD8C208A157433F1F7DE4E496570364BF3",
+                               "freshness":  "fresh"
+                           },
+                           {
+                               "path":  "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\FABRICA_EXTERNAL_DEVELOPMENT_LEARNING_R001_ISOLATED_20261117\\evidence\\R004_M060_DISPOSABLE_LEARNING_ACK_LEDGER.json",
+                               "sha256":  "38CB001804B6798828E152DF72274A9C3898E2E81000992F62499588C53434E3",
+                               "freshness":  "fresh"
+                           },
+                           {
+                               "path":  "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\FABRICA_EXTERNAL_DEVELOPMENT_LEARNING_R001_ISOLATED_20261117\\evidence\\R004_UNIT_ALL_COLD_PASS.log",
+                               "sha256":  "BAF2EF76B1BCA40E2B75B826D8E274CBCCA1897C7316650900616BF2245718E0",
+                               "freshness":  "fresh"
+                           }
+                       ],
+    "tests":  [
+                  {
+                      "command":  "Original Root selected-source gap build_projection() through pinned R004 bridge",
+                      "result":  "pass",
+                      "evidence":  "Exact selected Root HEAD 1e2c... clean; genuine read-only C04_SELECTED_RECEIVER_EVIDENCE_UNAVAILABLE returned, no grant asserted"
+                  },
+                  {
+                      "command":  "python -I -B -m unittest discover -s tests -p test_*.py",
+                      "result":  "pass",
+                      "evidence":  "61/61 cold including 37 R001 tests and 24 additional original-M060 consumer integration/negative tests"
+                  },
+                  {
+                      "command":  "Actual original M060 LibrarianAckCandidate.acknowledge exact Fabrica artifact",
+                      "result":  "pass",
+                      "evidence":  "Exactly one ACK in R004 disposable ledger, original source SHA F6BF3F2B..., no canonical Store mutation"
+                  },
+                  {
+                      "command":  "Actual original M060 second duplicate ACK",
+                      "result":  "pass",
+                      "evidence":  "ALREADY_ACKNOWLEDGED without a second ack"
+                  },
+                  {
+                      "command":  "Original M060 CLI --read-ledger plus independent bridge verify",
+                      "result":  "pass",
+                      "evidence":  "Both verified identical ack ID and artifact SHA; ledger SHA unchanged in independent cold processes"
+                  },
+                  {
+                      "command":  "Root original R176/R177/R182 source lineage and shared object before/after hashes",
+                      "result":  "pass",
+                      "evidence":  "R176 and R177 indexes and R182 head agree on same original source fingerprint; no Root coordination event appended"
+                  },
+                  {
+                      "command":  "Full OpenClaw original Gateway HTTP provider E2E and C04 native Librarian effect-owner acceptance",
+                      "result":  "not-run",
+                      "evidence":  "Gateway dependencies not installed; selected C04 effect owner not authenticated, protected Root authority NONE"
+                  }
+              ],
+    "authority_gate":  "protected_gate_blocked",
+    "rollback":  "De-select the isolated R004 disposable ledger and bridge only after retaining evidence. No R163/R176/R177/R182/M060 original code, selected Root source, actual C04 receiver, Root/PB protected Store, Task Scheduler or external service was changed.",
+    "next_resume":  "Existing Original Root native C04/Librarian source integrator should independently cold-read R004 13-file source manifest, R003 chain and M060 disposable ACK. Request genuine authenticated effect-owner/issuer/Witness/registrar/destination, exact selected Learning Index source CAS and per-consumer native acknowledgment before first-class native knowledge adoption. Separately qualify R007 Disabled and R160 QA hold before unattended local task activation. Do not confuse this shadow ACK with protected acceptance.",
+    "unknowns":  [
+                     "Original Root M001 cryptographic currentness remains NOT_ESTABLISHED and protected authority NONE.",
+                     "Original selected C04 receiver returns C04_SELECTED_RECEIVER_EVIDENCE_UNAVAILABLE. First missing trust predicate is not solved by a typed JSON source.",
+                     "Existing M060 LibrarianAckCandidate is a disposable ledger; it is not a canonical knowledge base or selected native recipient.",
+                     "R176/R177/R182 original review-only intake was completed but recurring R007 Task Scheduler task remains Disabled/last result2.",
+                     "Existing R142 integration observer retains HOLD and unresolved queue; no native selected release claimed.",
+                     "Current Root Learning Fabric Index was SHA-pinned, not mutated; active source integrator must CAS-adopt or decline.",
+                     "Near-capacity shared Root coordination log was not appended.",
+                     "External publication, trade secrets, patents, licenses, exact GitHub approval not qualified; no external publication.",
+                     "Original full OpenClaw Gateway E2E not run."
+                 ],
+    "root_adoption":  false,
+    "classification":  "OWNER_LOCAL_EXECUTED_ORIGINAL_M060_DISPOSABLE_ARTIFACT_ACK_NOT_SELECTED_LIBRARIAN",
+    "actual_original_existing_m060_used":  true,
+    "ack_id":  "LIBRARIAN_ACK_CANDIDATE:6A06FCB8726EE225D4D4303085EB405D1F1F8C7BF653ED3CD02F5C5213CB0251",
+    "ack_count":  1,
+    "r004_source_manifest_sha256":  "9A2F3BFDE3E0D88BF33154D4FFFD34C487D855DE60383A9630217341FFE3B1BE",
+    "native_c04_first_unmet_predicate":  "C04_SELECTED_RECEIVER_EVIDENCE_UNAVAILABLE",
+    "native_librarian_selected_adoption":  false,
+    "root_protected_effects":  0,
+    "root_coordination_event_appended":  false,
+    "task_scheduler_modified":  false,
+    "new_scheduler_created":  false,
+    "external_publication":  "NONE"
+}

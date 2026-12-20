@@ -1,0 +1,127 @@
+{
+  "schema": "ROOT_TARGET_GREENFIELD_ISSUER_INTEGRATION_CHECKPOINT_V1",
+  "revision": "R002",
+  "recorded_at_utc": "2026-11-05T17:59:02.7572205Z",
+  "scope": "isolated_non_authoritative_greenfield_target",
+  "predecessors": {
+    "r002_vertical_checkpoint_sha256": "2A8DBAF8FB3F7656A08EA2F718D7E336E87EEC1AB246507C62DFDDBFC4C186D1",
+    "r037_donor_handoff_sha256": "FF6C4AA06D65DA69F41753FDC850C086AE4FD1845E90554DA70AE76B5FE7EA64",
+    "r037_donor_checkpoint_sha256": "4D9BCC2F2DD33813063D578F3231C03AE4F127799F32A4EEA2C0F925AB383C77",
+    "r037_original_issuer_source_sha256": "2368AE9719CC138E213521CCAE6C8E7A1FAC9E2688D8C40DD70E0829E5E8A970",
+    "r037_donor_tests_sha256": "2FE93AD37C9E173661CC6765B9D602E0660708BDCDC1C557AA9631152796B7B9",
+    "target_contract_sha256": "E89AD148880DE0D8D36420E8E4C3CF1A0E3931391F266BA2D8CBF70CD1895E8E"
+  },
+  "instruction_reconciliation": {
+    "agents_original_sha256": "EA739E28A7FF398C7891AC97C2E494DA5BE66317DC0532E882C3C42D85938939",
+    "agents_corrected_sha256": "E28707A074D3A598EA56D00120CB83EFF2AE0A4F1FB8BFA7F5FEBC9CF7126127",
+    "agents_patch_sha256": "7F0042903427ABC0D79FE139043A27BAC60D075E609BF91CDB2769CCA6A742B0",
+    "application": "CORRECTED_SEMANTICS_APPLIED_ONLY_IN_ISOLATED_R002_WORKTREE",
+    "verification": "git_apply_check_PASS"
+  },
+  "implementation": {
+    "module": "src/greenfield_root.py",
+    "module_sha256": "949D4382FAB0E34EAF74F04C1FF98672FAFE1ED00FE88306F4C4F491A6FA82E8",
+    "tests": "tests/test_greenfield_root.py",
+    "tests_sha256": "88DEA16A596FBB16A02E8FB638A9E364418B17C602ABD302A26D2B17B80D4D53",
+    "design": [
+      "target-specific SQLite schema; legacy PB Store schema not inherited",
+      "durable enrolled test anchor with Ed25519 verification",
+      "exact task/domain/privacy/effect/generation/capability/source/cause binding",
+      "transactional nonce and decision collision refusal",
+      "signed revocation with durable revocation-nonce replay refusal",
+      "cold-recoverable receipt, learning acknowledgment, and event chain"
+    ],
+    "issuer_classification": "TEST_ONLY_NOT_NATIVE",
+    "protected_effects": "NONE"
+  },
+  "verification": {
+    "target_tests": {
+      "command": "python -m unittest discover -s tests -p 'test_*.py' -v",
+      "passed": 9,
+      "failed": 0,
+      "duration_seconds": 1.598
+    },
+    "r037_donor_tests": {
+      "passed": 15,
+      "failed": 0,
+      "classification": "SOURCE_ONLY_DONOR_SECURITY_EVIDENCE"
+    },
+    "supplied_target_contract": {
+      "validator": "PASS_OWNER_LOCAL_ONLY",
+      "logical_modules": 14,
+      "typed_edges": 11,
+      "historical_pins_checked": 5,
+      "effect": "NONE"
+    },
+    "supplied_target_tests": {
+      "passed": 22,
+      "failed": 0,
+      "duration_seconds": 1.016
+    },
+    "cold_process": {
+      "execution": "separate_process_created_disposable_target_db_issued_test_only_signed_authorization_and_simulated_effect",
+      "task_id": "TARGET_TASK:F91B434DC8EA7D4BD3B0B8D2C1ED0A8D",
+      "receipt_id": "TARGET_RECEIPT:061E8E2925B126F32225FB116C548A74",
+      "ack_digest": "941FDD6472127BE873EEB84607661D8B4DC39FCC0CABB3DA9802F625D6B08742",
+      "event_count": 5,
+      "event_chain_last_digest": "CCA49468B37F5F60A7FB224AC1EC902C0C7C9D88AD640E127762DA78F81DCEF6",
+      "event_chain_status": "PASS",
+      "resource": "RSS_UNAVAILABLE; no inference made"
+    }
+  },
+  "fresh_native_state": {
+    "root": {
+      "server_version": "0.3.5-r043-discovery-compat",
+      "event_epoch": 1,
+      "event_generation": 0,
+      "authority_effect": "NONE",
+      "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+      "control_plane_effect": "READ_ONLY",
+      "root_native_accepted": false,
+      "protected_store_mutation": false,
+      "independent_issuer_custody_verified": false,
+      "independent_monotonic_witness_verified": false,
+      "native_registrar_adopted": false,
+      "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C"
+    },
+    "project_brain": {
+      "status": "CURRENT",
+      "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+      "brain_store_hash_match": true,
+      "brain_store_hash_prefix": "efaa6d8614e5"
+    },
+    "hive": {
+      "status": "PASS",
+      "active_intents": [],
+      "healthy_occupied_count": 0,
+      "stale_recovery_candidate_count": 0,
+      "provider_calls_performed": false,
+      "catalog_id": "PB_PORTFOLIO_READY_WORK_CATALOG:520d2b542e8b0d73cf9e826097d72fab9ed2e3f8e3abceca1076c75685d77145"
+    },
+    "ready_work": {
+      "status": "PASS",
+      "ready_count": 0,
+      "currentness_match": true,
+      "catalog_id": "PB_PORTFOLIO_READY_WORK_CATALOG:520d2b542e8b0d73cf9e826097d72fab9ed2e3f8e3abceca1076c75685d77145"
+    }
+  },
+  "acceptance": {
+    "OWNER_LOCAL_VERIFIED": [
+      "greenfield issuer and authorization candidate",
+      "adversarial signature, scope, expiry, nonce, revocation, tenant, duplicate-capability, interruption, and cold-recovery tests"
+    ],
+    "PB_NATIVE_ACCEPTED": false,
+    "ROOT_NATIVE_ACCEPTED": false,
+    "simulated_effects_only": true,
+    "rollback": "legacy runtime and R002 predecessor preserved; no live adoption performed"
+  },
+  "remaining_predicates": [
+    "native issuer enrollment and effect-owner authentication are not established",
+    "protected grant or policy transition is not performed",
+    "migration/shadow comparison from legacy records is not implemented",
+    "a real owner-local effect path beyond simulated effects is not yet qualified",
+    "parallel target cutover and retirement are not authorized or tested"
+  ],
+  "next_independently_executable_task": "P3 frozen source-pinned migration, contradiction quarantine, idempotent mapping, cold replay, and shadow comparison while preserving the legacy donor"
+}

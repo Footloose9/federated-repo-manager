@@ -1,0 +1,168 @@
+{
+  "scope": "Isolated exact prior feedback recovery, real archived completed and intent checkpoints, controlled conflicting receipt and changed view. No semantic correctness inference, model execution or effects.",
+  "preimage": {
+    "sha256": "30607e94ad7b9d84a7b8199fc3039bbdf291f8d2bc6ec4e6981d8661e557f078",
+    "bytes": 45099
+  },
+  "candidate": {
+    "sha256": "bbff70539fbe77f3920037a92670c6de58c2f268e68b6c628383fbc83a83af32",
+    "bytes": 52103
+  },
+  "probe": {
+    "sha256": "dcbabf7960f070036e5b09a16f128a69218238dc44fcfb9b6e71cae96b152db4",
+    "bytes": 3589
+  },
+  "dependencies": {
+    "system.py": {
+      "sha256": "1df6b692dc22a167c5a2e56263f0785e7b31e5211d2601f3489250e25f6ebb54",
+      "bytes": 117007
+    },
+    "Faculties/anima.py": {
+      "sha256": "49dc800780dbdb7838296c42ff253c9f6a3f49b9e29cad15af07620b642c96c3",
+      "bytes": 6954
+    },
+    "Faculties/librarian.py": {
+      "sha256": "875053d4a9d887e601bc065d962cbefa2d198528031af9ee247169323ca711fc",
+      "bytes": 15216
+    },
+    "Faculties/gadfly.py": {
+      "sha256": "089f5aff8c49dc1815d1c444553f2db82213ac59888f1dcf97d0deb3540e1e22",
+      "bytes": 6266
+    },
+    "Faculties/ppd.py": {
+      "sha256": "46d67c6bc0d0972cea542ad4eb90f73841851c658ec85dccea848becc7741690",
+      "bytes": 14018
+    },
+    "Faculties/ariadne.py": {
+      "sha256": "69af9ca13ee8dfe9716aa0bfa400df919c87d2264c3a6fa896bc85e3dd738b24",
+      "bytes": 11599
+    },
+    "Core/events.py": {
+      "sha256": "d5422eb82a5f8bc4445286b75694a638560015ff5f7017d9437556deb307769d",
+      "bytes": 5228
+    },
+    "Core/semantics.py": {
+      "sha256": "33144e753e18213c8fc9264c8eabb77b809e35e113016dc8d040f2c315d1643b",
+      "bytes": 10775
+    }
+  },
+  "result": {
+    "checks": {
+      "completed_recovered": true,
+      "exact_original_join": true,
+      "no_truth_promotion": true,
+      "context_historical": true,
+      "pending_not_retried": true,
+      "competing_results_unresolved": true,
+      "changed_evidence_view_unresolved": true,
+      "cold_recovery": true,
+      "current_occurrence_distinct": true,
+      "recovery_lineage": true,
+      "no_provider_calls": true,
+      "no_effects": true
+    },
+    "completed": {
+      "feedback_identity": "d6e8aa7791152c8b5b1a69a5d34ee6131f9af20a766101053da1d8837765198a",
+      "task_identity": "873e8a3492d4dd3033d2d1d43f895add0ca91401197cd1fa5da3caecd77ccc01",
+      "task": "preserve_eligible_resident_inference",
+      "current_evidence_ref": {
+        "sha256": "3b509cd17991dd0cb96a3fc1c923dbbd32e9aae4c765f0f448f748f184118015",
+        "bytes": 1850
+      },
+      "status": "RECOVERED_UNADJUDICATED_ASSERTION",
+      "semantic_correctness": "NOT_ADJUDICATED",
+      "authority_effect": "NONE",
+      "inference_repeated": false,
+      "prior_intent_event_id": "4dfb5170650248f9bbb94226dd377bc2",
+      "prior_result_event_id": "299f3c6784bb4b6d86c450d83c3c8c95",
+      "result_ref": {
+        "bytes": 8730,
+        "sha256": "21cc2871f45c4dab8d7e32c3bc3667756e4406b249da4ce55cfd7173192e9aeb"
+      },
+      "model": "nemotron-3-nano:4b",
+      "model_digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+      "observed_context": 65536,
+      "assertion": "Rule: If a fresh launcher is estimated to succeed without disrupting an existing runner during an ongoing episode, the local inference concludes \"provisioning_vs_residency\" despite a predicted output conflict.  \nUncertainty: Whether a later fresh launch estimate confirms non-existence of runner failure, or simply lacks scope to test existing-runner feasibility under load.",
+      "scope": "Prior assertion under matching evidence view; not current resource state or truth proof",
+      "current_selection_event_id": "e80bd9a0b04d4ad49b3e9b213aa7a3bb",
+      "current_challenge_event_id": "5562f3c4dab5494e80b1f5fef5da3c60",
+      "recovery_event_id": "e05284f4660b4b11805c662fcfa828ef",
+      "checkpoint": {
+        "sha256": "88751c1bdb22e327c34cc97e88e6879917c0bbe0c8854ce10488db27eeb73d89",
+        "bytes": 95016
+      }
+    },
+    "pending": {
+      "feedback_identity": "d6e8aa7791152c8b5b1a69a5d34ee6131f9af20a766101053da1d8837765198a",
+      "task_identity": "873e8a3492d4dd3033d2d1d43f895add0ca91401197cd1fa5da3caecd77ccc01",
+      "task": "preserve_eligible_resident_inference",
+      "current_evidence_ref": {
+        "sha256": "3b509cd17991dd0cb96a3fc1c923dbbd32e9aae4c765f0f448f748f184118015",
+        "bytes": 1850
+      },
+      "status": "PRIOR_INTENT_PENDING_OR_INTERRUPTED",
+      "semantic_correctness": "NOT_ADJUDICATED",
+      "authority_effect": "NONE",
+      "inference_repeated": false,
+      "prior_intent_event_id": "4dfb5170650248f9bbb94226dd377bc2",
+      "current_selection_event_id": "e43de24668e5499189f1c2fdb248277c",
+      "current_challenge_event_id": "f658a90109d543f5b411cc925c81106d",
+      "recovery_event_id": "3f46b5b22d94450698bb26740c998232",
+      "checkpoint": {
+        "sha256": "ecdc9b36c34931bf87b7f621dd0900fa0b5fa4998df8af8ba421d9a3d3b5a78b",
+        "bytes": 85087
+      }
+    },
+    "ambiguous": {
+      "feedback_identity": "d6e8aa7791152c8b5b1a69a5d34ee6131f9af20a766101053da1d8837765198a",
+      "task_identity": "873e8a3492d4dd3033d2d1d43f895add0ca91401197cd1fa5da3caecd77ccc01",
+      "task": "preserve_eligible_resident_inference",
+      "current_evidence_ref": {
+        "sha256": "3b509cd17991dd0cb96a3fc1c923dbbd32e9aae4c765f0f448f748f184118015",
+        "bytes": 1850
+      },
+      "status": "UNRESOLVED_PRIOR_FEEDBACK",
+      "semantic_correctness": "NOT_ADJUDICATED",
+      "authority_effect": "NONE",
+      "inference_repeated": false,
+      "prior_intent_event_id": "4dfb5170650248f9bbb94226dd377bc2",
+      "reason": "Multiple feedback results",
+      "current_selection_event_id": "5df4b1c1a41c466bb0db6e5c6c1c2097",
+      "current_challenge_event_id": "b187f7b93b234b5e8b1619cb967bebdd",
+      "recovery_event_id": "390d266000684f8c823c8df17df22a7a",
+      "checkpoint": {
+        "sha256": "440a59e1fe0e16a5489293e8ada6642dea24891e60fcd07320f161ab746060ae",
+        "bytes": 95082
+      }
+    },
+    "changed": {
+      "feedback_identity": "d6e8aa7791152c8b5b1a69a5d34ee6131f9af20a766101053da1d8837765198a",
+      "task_identity": "873e8a3492d4dd3033d2d1d43f895add0ca91401197cd1fa5da3caecd77ccc01",
+      "task": "preserve_eligible_resident_inference",
+      "current_evidence_ref": {
+        "sha256": "3b509cd17991dd0cb96a3fc1c923dbbd32e9aae4c765f0f448f748f184118015",
+        "bytes": 1850
+      },
+      "status": "UNRESOLVED_PRIOR_FEEDBACK",
+      "semantic_correctness": "NOT_ADJUDICATED",
+      "authority_effect": "NONE",
+      "inference_repeated": false,
+      "prior_intent_event_id": "4dfb5170650248f9bbb94226dd377bc2",
+      "reason": "Current evidence view differs",
+      "current_selection_event_id": "40ff98f03fb3445da3d9d06c338edf06",
+      "current_challenge_event_id": "72d23015d06b4d9f85bcd40e8f590a85",
+      "recovery_event_id": "bd4b93856c0047dbb0cb714917e928f3",
+      "checkpoint": {
+        "sha256": "c00aced7901b50dbc689c5ca663d40a066763091aa83d8d88dc9722c763c3584",
+        "bytes": 94215
+      }
+    }
+  },
+  "probe_error": "",
+  "suite": {
+    "exit": 0,
+    "stderr": "............................................................................................................................................................................\n----------------------------------------------------------------------\nRan 172 tests in 1.003s\n\nOK\n"
+  },
+  "qualified": true,
+  "installed_unchanged": true
+}

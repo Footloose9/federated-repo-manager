@@ -184,7 +184,43 @@ class GodModeFaculty:
     
     def _subscribe_to_cycle_events(self):
         """Subscribe to autonomous engine cycle results for self-simulation."""
-        pass
+        from Core.events import EventKind
+        
+        def on_engine_cycle(event):
+            """Handle engine_cycle_complete event from AutonomousReconciliationEngine.""" 
+            if event.kind == EventKind.RETAINED and event.subject == "engine_cycle_complete":
+                payload = event.payload
+                cycle = payload.get("cycle", 0)
+                
+                # Update state from engine's cycle
+                treasures = payload.get("treasures_acquired", 0)
+                monsters = payload.get("monsters_slain", 0)
+                
+                self._state.cycles_completed = max(self._state.cycles_completed, cycle)
+                self._state.treasures_discovered += treasures
+                self._state.monsters_resolved += monsters
+                self._state.excelsior_fidelity = payload.get("excelsior_fidelity", self._state.excelsior_fidelity)
+                self._state.last_cycle_time = datetime.now()
+                
+                # Feed meta-learner with cycle data
+                self._feed_meta_learner_from_event(payload)
+                
+                # Record lineage
+                lineage_entry = {
+                    "cycle": cycle,
+                    "timestamp": self._state.last_cycle_time.isoformat(),
+                    "treasures": treasures,
+                    "monsters": monsters,
+                    "excelsior_fidelity": payload.get("excelsior_fidelity", 0.0),
+                    "assessment": payload.get("assessment", ""),
+                    "synthesis_count": payload.get("synthesis_count", 0),
+                    "capabilities_count": payload.get("capabilities_count", 0),
+                }
+                self._state.treasure_monster_lineage.append(lineage_entry)
+                
+                print(f"[GodMode] Engine cycle {cycle} complete: {treasures} treasures, {monsters} monsters, fidelity={payload.get('excelsior_fidelity', 0.0):.4f}")
+        
+        self._bus.subscribe(EventKind.RETAINED, on_engine_cycle)
     
     # =========================================================================
     # ESTATE AWARENESS: Full knowledge of the entire system
@@ -476,6 +512,52 @@ class GodModeFaculty:
                 success_score=cycle_result.excelsior_fidelity
             )
     
+    def _feed_meta_learner_from_event(self, payload: dict):
+        """Feed cycle outcomes from engine_cycle_complete event to meta-learner."""
+        from Core.mathematics.transfer_learning import CapabilityMorphism, TransferDirection
+        from Core.events import Capability
+        
+        dummy_source = Capability(name="god_mode", faculty="god_mode", input_contract="FullEstateAwareness", output_contract="SelfActualization", description="God Mode unified intelligence", version="1.0.0")
+        dummy_target = Capability(name="treasure", faculty="bestiary", input_contract="MonsterGap", output_contract="TreasureFound", description="Treasure discovery", version="1.0.0")
+        dummy_morph = CapabilityMorphism(
+            source_capability=dummy_source,
+            target_capability=dummy_target,
+            fidelity=1.0,
+            direction=TransferDirection.FORWARD,
+            transfer_function=lambda x: x,
+            metadata={"type": "god_mode_experience"}
+        )
+        
+        # Feed treasure-like experiences
+        treasures = payload.get("treasures_acquired", 0)
+        if treasures > 0:
+            self._meta_learner.learn_from_experience(
+                morphism=dummy_morph,
+                input_data={"strategy": "god_mode_engine_cycle", "cycle": payload.get("cycle", 0)},
+                output_data={"fidelity": payload.get("excelsior_fidelity", 0.0), "success": True, "treasures": treasures},
+                success_score=payload.get("excelsior_fidelity", 0.0)
+            )
+        
+        # Feed monster-like experiences
+        monsters = payload.get("monsters_slain", 0)
+        if monsters > 0:
+            self._meta_learner.learn_from_experience(
+                morphism=dummy_morph,
+                input_data={"strategy": "god_mode_engine_monster", "cycle": payload.get("cycle", 0)},
+                output_data={"fidelity": payload.get("excelsior_fidelity", 0.0), "success": True, "monsters": monsters},
+                success_score=payload.get("excelsior_fidelity", 0.0)
+            )
+        
+        # Feed synthesis experience
+        syntheses = payload.get("synthesis_count", 0)
+        if syntheses > 0:
+            self._meta_learner.learn_from_experience(
+                morphism=dummy_morph,
+                input_data={"strategy": "god_mode_engine_synthesis", "cycle": payload.get("cycle", 0)},
+                output_data={"fidelity": payload.get("excelsior_fidelity", 0.0), "success": True, "syntheses": syntheses},
+                success_score=payload.get("excelsior_fidelity", 0.0)
+            )
+    
     # =========================================================================
     # SELF-SIMULATION: Observe own cycles and adapt strategy
     # =========================================================================
@@ -640,5 +722,74 @@ def create_god_mode(
     )
 
 
+def get_capabilities() -> List[Capability]:
+    """Return God Mode Faculty capabilities for registration in TransferEngine."""
+    return [
+        Capability(
+            name="god_mode.self_actualization",
+            faculty="god_mode",
+            input_contract="FullEstateAwareness",
+            output_contract="SelfActualization",
+            description="Achieve self-actualization through Excelsior convergence and recursive synthesis",
+            version="1.0.0",
+            provides=("self_actualization", "excelsior_convergence"),
+        ),
+        Capability(
+            name="god_mode.reconciliation_cycle",
+            faculty="god_mode",
+            input_contract="EstateState",
+            output_contract="CycleResult",
+            description="Run full reconciliation cycle: assimilate knowledge, verify quarantine, synthesize transfer",
+            version="1.0.0",
+            provides=("reconciliation", "cycle_execution"),
+        ),
+        Capability(
+            name="god_mode.treasure_discovery",
+            faculty="god_mode",
+            input_contract="KnowledgeCorpus",
+            output_contract="TreasureRegistry",
+            description="Discover and register treasures from knowledge assimilation",
+            version="1.0.0",
+            provides=("treasure_discovery", "knowledge_mining"),
+        ),
+        Capability(
+            name="god_mode.monster_resolution",
+            faculty="god_mode",
+            input_contract="MonsterGap",
+            output_contract="ResolvedMonster",
+            description="Resolve monsters (errors/blockers) through diagnosis and remediation",
+            version="1.0.0",
+            provides=("monster_resolution", "diagnosis"),
+        ),
+        Capability(
+            name="god_mode.knowledge_assimilation",
+            faculty="god_mode",
+            input_contract="RawKnowledgeFiles",
+            output_contract="AssimilatedKnowledge",
+            description="Assimilate knowledge files from estate roots into active memory",
+            version="1.0.0",
+            provides=("knowledge_assimilation", "file_processing"),
+        ),
+        Capability(
+            name="god_mode.quarantine_verification",
+            faculty="god_mode",
+            input_contract="QuarantineBlob",
+            output_contract="VerifiedBlob",
+            description="Verify quarantine blobs for integrity and safety",
+            version="1.0.0",
+            provides=("quarantine_verification", "integrity_check"),
+        ),
+        Capability(
+            name="god_mode.state_persistence",
+            faculty="god_mode",
+            input_contract="RuntimeState",
+            output_contract="PersistedState",
+            description="Persist and restore God Mode state across restarts",
+            version="1.0.0",
+            provides=("state_persistence", "checkpoint_restore"),
+        ),
+    ]
+
+
 # Export for faculty registry
-__all__ = ["GodModeFaculty", "create_god_mode", "GodModeResult", "GodModeState"]
+__all__ = ["GodModeFaculty", "create_god_mode", "GodModeResult", "GodModeState", "get_capabilities"]

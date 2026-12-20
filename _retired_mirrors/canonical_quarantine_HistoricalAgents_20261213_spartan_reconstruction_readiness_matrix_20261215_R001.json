@@ -1,0 +1,2442 @@
+{
+  "authority_effect": "NONE",
+  "census_scope": {
+    "historical_text_records": 85205,
+    "role_counts": {
+      "configuration": 268,
+      "document": 4819,
+      "javascript_typescript": 72775,
+      "other_or_extensionless": 1417,
+      "powershell": 202,
+      "python": 5828,
+      "record_stream": 282
+    }
+  },
+  "clean_crosswalk_summary": {
+    "clean_definition_names": 657,
+    "clean_files": 33,
+    "clean_names_with_role_evidence": 126,
+    "exact_whole_file_summary": [
+      {
+        "counts": {
+          "files": 33,
+          "historical_matches": 0,
+          "matched_files": 0
+        },
+        "kind": "summary"
+      }
+    ],
+    "function_crosswalk_summaries": [
+      {
+        "file": "spartan_clean_historical_function_ast_crosswalk_20261215_R001.jsonl",
+        "summary": {
+          "clean_signatures": 584,
+          "counts": {
+            "examined": 4663,
+            "historical_functions": 57220,
+            "matches": 0
+          },
+          "kind": "summary",
+          "matched_clean_signatures": 0
+        }
+      },
+      {
+        "file": "spartan_clean_historical_function_ast_crosswalk_20261215_R002.jsonl",
+        "summary": {
+          "clean_files": 33,
+          "clean_function_signatures": 584,
+          "counts": {
+            "matches": 0,
+            "sources": 5812
+          },
+          "kind": "summary"
+        }
+      }
+    ],
+    "role_evidence_totals": {
+      "authority": 1695,
+      "causal": 1585,
+      "execution": 2786,
+      "knowledge": 2731,
+      "learning": 771,
+      "proof": 10109,
+      "timing": 7441
+    }
+  },
+  "clean_source_modified": false,
+  "evidence_limits": [
+    "No exact whole-file AST match was found in the examined historical scope.",
+    "No exact clean-function AST match was found in the function-level crosswalk.",
+    "Name, role, lexical, locator, or structural evidence does not establish semantic equivalence, execution, authority, or safe admission.",
+    "Historical blockers remain quarantined evidence and are not inherited by the clean source."
+  ],
+  "files": [
+    {
+      "definition_count": 58,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 23,
+          "name": "bootstrap",
+          "role_evidence": {
+            "authority": 5,
+            "execution": 2,
+            "knowledge": 2,
+            "learning": 16
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 281,
+          "name": "canonical",
+          "role_evidence": {
+            "authority": 19,
+            "causal": 50,
+            "execution": 28,
+            "knowledge": 27,
+            "learning": 8,
+            "proof": 184,
+            "timing": 221
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 251,
+          "name": "digest",
+          "role_evidence": {
+            "authority": 9,
+            "causal": 17,
+            "execution": 3,
+            "knowledge": 27,
+            "learning": 16,
+            "proof": 163,
+            "timing": 154
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "doc",
+          "role_evidence": {
+            "knowledge": 1,
+            "timing": 2
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 17,
+          "name": "event",
+          "role_evidence": {
+            "authority": 6,
+            "causal": 17,
+            "execution": 4,
+            "knowledge": 1,
+            "proof": 3,
+            "timing": 4
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 93,
+          "name": "invoke",
+          "role_evidence": {
+            "authority": 63,
+            "causal": 2,
+            "execution": 66,
+            "learning": 2,
+            "proof": 59,
+            "timing": 12
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1727,
+          "name": "need",
+          "role_evidence": {
+            "authority": 25,
+            "causal": 74,
+            "execution": 93,
+            "knowledge": 127,
+            "learning": 12,
+            "proof": 537,
+            "timing": 1234
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 350,
+          "name": "pairs",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 25,
+            "knowledge": 17,
+            "learning": 2,
+            "proof": 140,
+            "timing": 317
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 53,
+          "name": "parse",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 6,
+            "knowledge": 4,
+            "learning": 2,
+            "proof": 25,
+            "timing": 39
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 19,
+          "name": "recover",
+          "role_evidence": {
+            "authority": 1,
+            "knowledge": 19,
+            "proof": 5,
+            "timing": 3
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 2,
+          "name": "ref",
+          "role_evidence": {
+            "knowledge": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 612,
+          "name": "unique",
+          "role_evidence": {
+            "authority": 63,
+            "causal": 39,
+            "execution": 49,
+            "knowledge": 35,
+            "learning": 7,
+            "proof": 238,
+            "timing": 470
+          }
+        }
+      ],
+      "path": "system.py",
+      "sha256": "2c2704606f9d2e61964adfd35fe00ff4afc607aa7a4b7147ebe556ed1835584c",
+      "unmatched_names": [
+        "FabricaUltima",
+        "_fingerprint_observation",
+        "activate_local_cognition",
+        "assess_semantic_format_forecast",
+        "choose_local_inference_route",
+        "comparative_answer_conforms",
+        "comparative_answer_response_format",
+        "compare_local_cognition",
+        "compare_semantic_cognition",
+        "continue_semantic_labyrinth",
+        "create_system",
+        "derive_integer_quantities",
+        "derive_semantic_labyrinth",
+        "derive_semantic_learning_frontier",
+        "estimate_semantic_format_outcomes",
+        "full_cycle",
+        "get_event_history",
+        "key",
+        "ledger",
+        "match",
+        "matched",
+        "parse_answer",
+        "plan_local_context",
+        "project_master_spell",
+        "project_resource_case",
+        "project_semantic_frontier_valuation",
+        "reason_local",
+        "reason_resource_case",
+        "reason_semantic",
+        "reconcile_historical_glory",
+        "recover_integer_context",
+        "recover_semantic_method",
+        "replay_treasury_forecasts",
+        "resume_session",
+        "review_comparative_learning",
+        "review_frozen_semantic_forecast",
+        "review_semantic_format_learning",
+        "save_session",
+        "select_local_inference_routes",
+        "semantic_inference_context",
+        "semantic_proposal_response_format",
+        "set_executor_writer",
+        "set_ground_truth_reader",
+        "suspend_local_cognition",
+        "translate_language"
+      ]
+    },
+    {
+      "definition_count": 52,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1,
+          "name": "_metadata",
+          "role_evidence": {
+            "proof": 1
+          }
+        },
+        {
+          "classification": "NAME_OR_SIGNATURE_EVIDENCE_ONLY",
+          "historical_signature_count": 5,
+          "name": "content_store",
+          "role_evidence": {}
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1,
+          "name": "get_status",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1,
+            "execution": 1,
+            "knowledge": 1,
+            "learning": 1,
+            "timing": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 17,
+          "name": "identity",
+          "role_evidence": {
+            "execution": 1,
+            "knowledge": 4,
+            "proof": 10,
+            "timing": 8
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1727,
+          "name": "need",
+          "role_evidence": {
+            "authority": 25,
+            "causal": 74,
+            "execution": 93,
+            "knowledge": 127,
+            "learning": 12,
+            "proof": 537,
+            "timing": 1234
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 19,
+          "name": "recover",
+          "role_evidence": {
+            "authority": 1,
+            "knowledge": 19,
+            "proof": 5,
+            "timing": 3
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 10,
+          "name": "run_cycle",
+          "role_evidence": {
+            "authority": 2,
+            "causal": 2,
+            "execution": 4,
+            "knowledge": 1,
+            "learning": 1,
+            "proof": 2,
+            "timing": 6
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 19,
+          "name": "scan",
+          "role_evidence": {
+            "causal": 15,
+            "timing": 16
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 10,
+          "name": "stop",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1,
+            "execution": 1,
+            "knowledge": 1,
+            "learning": 1,
+            "proof": 2,
+            "timing": 2
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 64,
+          "name": "write",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1,
+            "execution": 2,
+            "knowledge": 3,
+            "proof": 53,
+            "timing": 5
+          }
+        }
+      ],
+      "path": "Core\\autonomous_integration.py",
+      "sha256": "98d41c8aef791c055fa8a085e6939f03009e63d440e1407cd5be105f902f3d93",
+      "unmatched_names": [
+        "AutonomousReconciliationEngine",
+        "CapabilityExtractor",
+        "EstateScanner",
+        "MorphismBuilder",
+        "ReconciliationResult",
+        "SoftwareComponent",
+        "_adaptive_assessment",
+        "_adaptive_low_threshold",
+        "_adaptive_threshold",
+        "_analyze_file",
+        "_body_exclusion",
+        "_build_faculty_tree_from_capabilities",
+        "_classify_file",
+        "_emit_event",
+        "_extended",
+        "_extract_capabilities",
+        "_extract_dependencies",
+        "_extract_exports",
+        "_extract_name",
+        "_feedback_evidence_view",
+        "_initialize_framework",
+        "_is_clean_source",
+        "_kind",
+        "_on_indexed",
+        "_on_semantic_outcome",
+        "_reason_selected_feedback",
+        "_recover_feedback_outcome",
+        "_route_indexed",
+        "_write_ledger",
+        "bind_activity",
+        "build_from_dependencies",
+        "build_semantic_morphisms",
+        "create_autonomous_engine",
+        "extract_all",
+        "get_capabilities_by_type",
+        "iter_census",
+        "register_external_capability",
+        "retain_census",
+        "run_autonomous",
+        "seed_gen",
+        "to_capability"
+      ]
+    },
+    {
+      "definition_count": 14,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 4,
+          "name": "__post_init__",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1,
+            "execution": 2,
+            "proof": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 14,
+          "name": "_publish",
+          "role_evidence": {
+            "causal": 13,
+            "knowledge": 13
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "_snapshot",
+          "role_evidence": {
+            "knowledge": 3
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 22,
+          "name": "fingerprint",
+          "role_evidence": {
+            "causal": 5,
+            "proof": 5,
+            "timing": 21
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 26,
+          "name": "put",
+          "role_evidence": {
+            "authority": 10,
+            "causal": 10,
+            "execution": 10,
+            "knowledge": 1,
+            "proof": 13,
+            "timing": 16
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 7,
+          "name": "restore",
+          "role_evidence": {
+            "proof": 1,
+            "timing": 3
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 139,
+          "name": "verify",
+          "role_evidence": {
+            "authority": 4,
+            "causal": 9,
+            "execution": 1,
+            "knowledge": 11,
+            "learning": 2,
+            "proof": 139,
+            "timing": 87
+          }
+        }
+      ],
+      "path": "Core\\content_store.py",
+      "sha256": "811981f0565b1d645e09f01d13d0e967591dad7815abbd06e728dc5d9430e8d4",
+      "unmatched_names": [
+        "ContentKey",
+        "ContentMismatch",
+        "ContentStore",
+        "_stage_copy",
+        "path_for",
+        "same_bytes"
+      ]
+    },
+    {
+      "definition_count": 17,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "NAME_OR_SIGNATURE_EVIDENCE_ONLY",
+          "historical_signature_count": 2,
+          "name": "_start",
+          "role_evidence": {}
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 45,
+          "name": "close",
+          "role_evidence": {
+            "authority": 15,
+            "causal": 13,
+            "execution": 22,
+            "proof": 19,
+            "timing": 14
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 28,
+          "name": "start",
+          "role_evidence": {
+            "authority": 13,
+            "causal": 19,
+            "execution": 19,
+            "knowledge": 1,
+            "learning": 1,
+            "proof": 12,
+            "timing": 20
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 10,
+          "name": "stop",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1,
+            "execution": 1,
+            "knowledge": 1,
+            "learning": 1,
+            "proof": 2,
+            "timing": 2
+          }
+        }
+      ],
+      "path": "Core\\event_daemon.py",
+      "sha256": "db873b41668546a85c7d5eea0243fd0d4f60e5c73c7b1fdc6476206aa2bbc70b",
+      "unmatched_names": [
+        "EstateDeliveryError",
+        "EstateEventHandler",
+        "EventDrivenDaemon",
+        "_drain",
+        "_is_ignored",
+        "_is_under_root",
+        "_on_delivery_failure",
+        "_on_file_changes",
+        "_stop",
+        "create_event_daemon",
+        "on_any_event",
+        "run_forever"
+      ]
+    },
+    {
+      "definition_count": 16,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1,
+          "name": "Capability",
+          "role_evidence": {
+            "authority": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 10,
+          "name": "get",
+          "role_evidence": {
+            "execution": 8,
+            "timing": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 21,
+          "name": "publish",
+          "role_evidence": {
+            "timing": 20
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "register",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 2,
+            "execution": 2,
+            "knowledge": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1,
+          "name": "subscribe",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1,
+            "execution": 1,
+            "knowledge": 1,
+            "learning": 1,
+            "timing": 1
+          }
+        }
+      ],
+      "path": "Core\\events.py",
+      "sha256": "d5422eb82a5f8bc4445286b75694a638560015ff5f7017d9437556deb307769d",
+      "unmatched_names": [
+        "CapabilityRegistry",
+        "Event",
+        "EventBus",
+        "EventKind",
+        "all",
+        "find_by_faculty",
+        "find_by_input",
+        "find_by_output",
+        "history",
+        "with_parent"
+      ]
+    },
+    {
+      "definition_count": 0,
+      "definitions": [],
+      "path": "Core\\mathematics\\__init__.py",
+      "sha256": "40f2817ad78f5311d199d145c771aca0c39282f9ec4673929718320a5df769d7",
+      "unmatched_names": []
+    },
+    {
+      "definition_count": 43,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 17,
+          "name": "apply",
+          "role_evidence": {
+            "authority": 2,
+            "knowledge": 1,
+            "proof": 2,
+            "timing": 1
+          }
+        },
+        {
+          "classification": "NAME_OR_SIGNATURE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "bind",
+          "role_evidence": {}
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 23,
+          "name": "compose",
+          "role_evidence": {
+            "proof": 10,
+            "timing": 12
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1,
+          "name": "compute",
+          "role_evidence": {
+            "learning": 1,
+            "timing": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1,
+          "name": "get_faculty",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1,
+            "execution": 1,
+            "knowledge": 1,
+            "learning": 1,
+            "timing": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 9,
+          "name": "get_object",
+          "role_evidence": {
+            "authority": 6,
+            "causal": 6,
+            "knowledge": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 17,
+          "name": "identity",
+          "role_evidence": {
+            "execution": 1,
+            "knowledge": 4,
+            "proof": 10,
+            "timing": 8
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 92,
+          "name": "join",
+          "role_evidence": {
+            "causal": 9,
+            "knowledge": 38,
+            "proof": 60,
+            "timing": 91
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 262,
+          "name": "run",
+          "role_evidence": {
+            "authority": 9,
+            "causal": 31,
+            "execution": 14,
+            "knowledge": 25,
+            "learning": 6,
+            "proof": 115,
+            "timing": 205
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1,
+          "name": "transition",
+          "role_evidence": {
+            "causal": 1
+          }
+        }
+      ],
+      "path": "Core\\mathematics\\category_theory.py",
+      "sha256": "950b89ecaef95dc2fbb7ddf01ca234e2d8964f55c7a6f2f9bb32cba426305f04",
+      "unmatched_names": [
+        "Adjunction",
+        "Category",
+        "Cocone",
+        "Colimit",
+        "Cone",
+        "FacultyCategory",
+        "FacultyMonad",
+        "FacultyMorphism",
+        "Functor",
+        "Limit",
+        "Monad",
+        "Morphism",
+        "NaturalTransformation",
+        "OperationalToExecutionFunctor",
+        "SemanticState",
+        "SemanticToOperationalFunctor",
+        "__matmul__",
+        "__rshift__",
+        "add_object",
+        "all_faculties",
+        "at",
+        "from_observation",
+        "is_adjunction",
+        "map",
+        "map_morphism",
+        "map_object",
+        "morphisms_from",
+        "morphisms_to",
+        "naturality",
+        "register_faculty",
+        "unit",
+        "with_context"
+      ]
+    },
+    {
+      "definition_count": 42,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 11,
+          "name": "contract",
+          "role_evidence": {
+            "authority": 4,
+            "knowledge": 5
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 18,
+          "name": "discover",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 15,
+            "execution": 1,
+            "learning": 1,
+            "proof": 1,
+            "timing": 15
+          }
+        }
+      ],
+      "path": "Core\\mathematics\\deep_cross_transfer.py",
+      "sha256": "59d4eef3dc6d4e0476efa15193d76a532b42f4fb88502bc13052dfe65d0ac7ba",
+      "unmatched_names": [
+        "CapabilityTree",
+        "CrossFacultyMetaTransferEngine",
+        "ExcelsiorTransferConvergence",
+        "FabricaUltimaSynthesizer",
+        "MetaTransferLearner",
+        "RecursiveTransferPattern",
+        "TransferSeed",
+        "_compose_morphism_sets",
+        "_evolve_morphisms",
+        "_find_faculty_by_capability",
+        "_find_node_by_name",
+        "_get_path_to_node",
+        "_seed_distance",
+        "add_capability",
+        "add_transfer_edge",
+        "awaken_excelsior",
+        "converge_to_excelsior",
+        "converge_transfer",
+        "create_excelsior_transfer_system",
+        "create_fabrica_transfer_seed",
+        "create_recursive_transfer_discovery",
+        "demonstrate_deep_cross_transfer",
+        "discover_transfer_pattern",
+        "execute_meta_transfer",
+        "execute_recursive_transfer",
+        "execute_synthesis",
+        "execute_tree_transfer",
+        "expand",
+        "find_by_capability",
+        "find_transfer_path",
+        "germinate_transfer",
+        "get_convergence_rate",
+        "graft_transfer",
+        "learn_from_experience",
+        "max_fidelity",
+        "seed_generator",
+        "simple_generator",
+        "synthesize_cross_faculty_capability",
+        "total_morphisms"
+      ]
+    },
+    {
+      "definition_count": 63,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 4,
+          "name": "__post_init__",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1,
+            "execution": 2,
+            "proof": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 17,
+          "name": "apply",
+          "role_evidence": {
+            "authority": 2,
+            "knowledge": 1,
+            "proof": 2,
+            "timing": 1
+          }
+        },
+        {
+          "classification": "NAME_OR_SIGNATURE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "bind",
+          "role_evidence": {}
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 11,
+          "name": "contract",
+          "role_evidence": {
+            "authority": 4,
+            "knowledge": 5
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 4,
+          "name": "depth",
+          "role_evidence": {
+            "learning": 1,
+            "proof": 4
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 125,
+          "name": "execute",
+          "role_evidence": {
+            "authority": 3,
+            "causal": 2,
+            "execution": 58,
+            "knowledge": 4,
+            "learning": 1,
+            "proof": 102,
+            "timing": 115
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 2,
+          "name": "find",
+          "role_evidence": {
+            "authority": 1,
+            "proof": 2,
+            "timing": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "search",
+          "role_evidence": {
+            "knowledge": 1,
+            "proof": 2,
+            "timing": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 139,
+          "name": "verify",
+          "role_evidence": {
+            "authority": 4,
+            "causal": 9,
+            "execution": 1,
+            "knowledge": 11,
+            "learning": 2,
+            "proof": 139,
+            "timing": 87
+          }
+        }
+      ],
+      "path": "Core\\mathematics\\recursive_architecture.py",
+      "sha256": "58def15561e6edcb0f6ecbebada85ff8ee627dce2d2cee7bc915003fe833fad7",
+      "unmatched_names": [
+        "Excelsior",
+        "FabricaUltimaSeed",
+        "FractalExpansion",
+        "FractalFaculty",
+        "FractalMonad",
+        "MutualRecursion",
+        "Node",
+        "RecursionKind",
+        "RecursivePattern",
+        "RecursiveType",
+        "RecursiveValue",
+        "ScaleFactor",
+        "Seed",
+        "SelfSimilarity",
+        "Tree",
+        "TreeFolding",
+        "Y_combinator",
+        "Z_combinator",
+        "__str__",
+        "_apply_core",
+        "_distance",
+        "add_child",
+        "approximate",
+        "ascend",
+        "ascend_to_excelsior",
+        "corecursive",
+        "create_fabrica_seed",
+        "descend",
+        "expand",
+        "find_faculty",
+        "find_path",
+        "flatten",
+        "fold",
+        "germinate",
+        "graft",
+        "is_atomic",
+        "is_converged",
+        "is_leaf",
+        "map",
+        "max_depth",
+        "prune",
+        "realize",
+        "realize_fabrica",
+        "recurse",
+        "replace_subtree",
+        "size",
+        "spawn_generation",
+        "subtree_at",
+        "total_faculties",
+        "traverse",
+        "unfold",
+        "unit",
+        "with_sub_faculty"
+      ]
+    },
+    {
+      "definition_count": 33,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 23,
+          "name": "compose",
+          "role_evidence": {
+            "proof": 10,
+            "timing": 12
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 10,
+          "name": "get",
+          "role_evidence": {
+            "execution": 8,
+            "timing": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "register",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 2,
+            "execution": 2,
+            "knowledge": 1
+          }
+        }
+      ],
+      "path": "Core\\mathematics\\transfer_learning.py",
+      "sha256": "9e0057487e360f6c7e957aa05f20703f6a3c0a0cad97aa5ff80aed1673c8c198",
+      "unmatched_names": [
+        "CapabilityMorphism",
+        "CapabilityTransfer",
+        "CrossFacultyTransfer",
+        "CrossFacultyTransferEngine",
+        "TransferDirection",
+        "TransferEngine",
+        "TransferLearner",
+        "TransferLearningExample",
+        "TransferRegistry",
+        "__str__",
+        "add_example",
+        "all_morphisms",
+        "composed_transfer",
+        "create_cross_transfer",
+        "discover_all_transfers",
+        "discover_morphisms",
+        "execute_cross_transfer",
+        "execute_transfer",
+        "find_best_morphism",
+        "find_cross_transfers",
+        "find_morphisms",
+        "get_all_learned",
+        "get_transfer_stats",
+        "learn_transfer",
+        "learned_transfer",
+        "register_capability",
+        "register_faculty_morphism",
+        "register_morphism",
+        "register_transfer_morphism"
+      ]
+    },
+    {
+      "definition_count": 60,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1,
+          "name": "Context",
+          "role_evidence": {
+            "timing": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 4,
+          "name": "__post_init__",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1,
+            "execution": 2,
+            "proof": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 17,
+          "name": "apply",
+          "role_evidence": {
+            "authority": 2,
+            "knowledge": 1,
+            "proof": 2,
+            "timing": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 101,
+          "name": "check",
+          "role_evidence": {
+            "authority": 37,
+            "causal": 2,
+            "execution": 36,
+            "knowledge": 1,
+            "learning": 2,
+            "proof": 37,
+            "timing": 9
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 11,
+          "name": "extend",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1,
+            "execution": 1,
+            "knowledge": 1,
+            "learning": 1,
+            "proof": 9,
+            "timing": 10
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 36,
+          "name": "lookup",
+          "role_evidence": {
+            "knowledge": 2,
+            "learning": 1,
+            "proof": 14,
+            "timing": 34
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "pair",
+          "role_evidence": {
+            "knowledge": 1,
+            "timing": 2
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1,
+          "name": "proj",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "prove",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1,
+            "knowledge": 3,
+            "timing": 2
+          }
+        }
+      ],
+      "path": "Core\\mathematics\\type_theory.py",
+      "sha256": "b5f296b969e9103ca6dcf412ef80b982475b2f236a05ae5190af5751d78adecd",
+      "unmatched_names": [
+        "Application",
+        "ApplyTactic",
+        "BaseType",
+        "ConjunctionProof",
+        "Constant",
+        "Constructor",
+        "DependentType",
+        "DisjunctionProof",
+        "EqualityProof",
+        "ExistentialProof",
+        "FunctionType",
+        "HigherInductiveType",
+        "ImplicationProof",
+        "InductiveType",
+        "IntroTactic",
+        "Judgment",
+        "Lambda",
+        "Match",
+        "Pair",
+        "Path",
+        "PiType",
+        "Projection",
+        "ProofTerm",
+        "ReflTactic",
+        "SigmaType",
+        "Tactic",
+        "Term",
+        "Type",
+        "TypeChecker",
+        "UniversalProof",
+        "Universe",
+        "Variable",
+        "__contains__",
+        "__str__",
+        "_types_equal",
+        "app",
+        "conjunction_proof",
+        "const",
+        "disjunction_proof",
+        "equality_proof",
+        "existential_proof",
+        "implication_proof",
+        "infer",
+        "lam",
+        "proof_of",
+        "proposition",
+        "term",
+        "ua",
+        "universal_proof",
+        "var"
+      ]
+    },
+    {
+      "definition_count": 19,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1,
+          "name": "Observation",
+          "role_evidence": {
+            "timing": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "_snapshot",
+          "role_evidence": {
+            "knowledge": 3
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 12,
+          "name": "compare",
+          "role_evidence": {
+            "knowledge": 1,
+            "proof": 2,
+            "timing": 11
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "material",
+          "role_evidence": {
+            "authority": 1,
+            "execution": 1,
+            "proof": 2,
+            "timing": 2
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 350,
+          "name": "pairs",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 25,
+            "knowledge": 17,
+            "learning": 2,
+            "proof": 140,
+            "timing": 317
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "refs",
+          "role_evidence": {
+            "execution": 1,
+            "learning": 2,
+            "proof": 3
+          }
+        }
+      ],
+      "path": "Core\\semantics.py",
+      "sha256": "33144e753e18213c8fc9264c8eabb77b809e35e113016dc8d040f2c315d1643b",
+      "unmatched_names": [
+        "Change",
+        "EvidenceReference",
+        "EvidenceState",
+        "_validate_json",
+        "evidence_observation",
+        "interpretation_observation",
+        "language_tokens",
+        "language_translation",
+        "material_fingerprint",
+        "render_language_proposal",
+        "reporting",
+        "validate_language_proposal"
+      ]
+    },
+    {
+      "definition_count": 0,
+      "definitions": [],
+      "path": "Faculties\\__init__.py",
+      "sha256": "1cdd3bb30d956cbe1b4e19b35e71931231ab00f5e575e4a851d9955af648b98c",
+      "unmatched_names": []
+    },
+    {
+      "definition_count": 14,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 204,
+          "name": "_canonical",
+          "role_evidence": {
+            "authority": 11,
+            "causal": 67,
+            "execution": 66,
+            "knowledge": 10,
+            "learning": 8,
+            "proof": 89,
+            "timing": 46
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 7,
+          "name": "restore",
+          "role_evidence": {
+            "proof": 1,
+            "timing": 3
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 47,
+          "name": "snapshot",
+          "role_evidence": {
+            "authority": 8,
+            "causal": 27,
+            "execution": 7,
+            "proof": 26,
+            "timing": 24
+          }
+        }
+      ],
+      "path": "Faculties\\anima.py",
+      "sha256": "49dc800780dbdb7838296c42ff253c9f6a3f49b9e29cad15af07620b642c96c3",
+      "unmatched_names": [
+        "Anima",
+        "ContinuityResult",
+        "SessionState",
+        "_decode_wire",
+        "_event_wire",
+        "_validate_causal_graph",
+        "continue_from",
+        "create_anima",
+        "persist_snapshot",
+        "restore_checkpoint"
+      ]
+    },
+    {
+      "definition_count": 15,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 251,
+          "name": "digest",
+          "role_evidence": {
+            "authority": 9,
+            "causal": 17,
+            "execution": 3,
+            "knowledge": 27,
+            "learning": 16,
+            "proof": 163,
+            "timing": 154
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 17,
+          "name": "visit",
+          "role_evidence": {
+            "knowledge": 2,
+            "learning": 1,
+            "proof": 13,
+            "timing": 5
+          }
+        }
+      ],
+      "path": "Faculties\\ariadne.py",
+      "sha256": "c17e69f672c0bd5ecd57bc34f773c20dff39420cd1656677efef601b6accab1b",
+      "unmatched_names": [
+        "Ariadne",
+        "Frontier",
+        "Lineage",
+        "LineageEntry",
+        "create_ariadne",
+        "cycle_reachable",
+        "derive_frontier",
+        "get_retained_events",
+        "project_dependencies",
+        "project_observation_stream",
+        "project_skeleton_keys",
+        "trace_lineage"
+      ]
+    },
+    {
+      "definition_count": 11,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 251,
+          "name": "digest",
+          "role_evidence": {
+            "authority": 9,
+            "causal": 17,
+            "execution": 3,
+            "knowledge": 27,
+            "learning": 16,
+            "proof": 163,
+            "timing": 154
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 21,
+          "name": "qualify",
+          "role_evidence": {
+            "authority": 2,
+            "causal": 2,
+            "timing": 13
+          }
+        }
+      ],
+      "path": "Faculties\\bestiary.py",
+      "sha256": "e94f675cd7611ef1cf1ce64ccd6d136d38210bb6d3ffc412e5cae5268e182ab0",
+      "unmatched_names": [
+        "Bestiary",
+        "DefectClass",
+        "Qualification",
+        "QualificationResult",
+        "TestResult",
+        "classify_defect",
+        "create_bestiary",
+        "project_encounter"
+      ]
+    },
+    {
+      "definition_count": 16,
+      "definitions": [],
+      "path": "Faculties\\coordination.py",
+      "sha256": "9dae009539475c33f2a378c44b4e6c63b53a6f4932a8c106e73d532af74a7d9c",
+      "unmatched_names": [
+        "IntegrationContext",
+        "_observation_fingerprint",
+        "_observation_to_bytes",
+        "_store_observation",
+        "register_core_capabilities",
+        "run_integration_loop",
+        "stage_apply",
+        "stage_challenge",
+        "stage_continue",
+        "stage_observe",
+        "stage_qualify",
+        "stage_recover",
+        "stage_retain",
+        "stage_select",
+        "stage_understand",
+        "stage_verify"
+      ]
+    },
+    {
+      "definition_count": 7,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 139,
+          "name": "verify",
+          "role_evidence": {
+            "authority": 4,
+            "causal": 9,
+            "execution": 1,
+            "knowledge": 11,
+            "learning": 2,
+            "proof": 139,
+            "timing": 87
+          }
+        }
+      ],
+      "path": "Faculties\\cyclops.py",
+      "sha256": "bc667175a510ae8a4bccd7e3cd88395dbae29000e9ec83d86bd9e461bd7e7f6c",
+      "unmatched_names": [
+        "Cyclops",
+        "VerificationResult",
+        "create_cyclops",
+        "set_reader",
+        "verify_with_transform"
+      ]
+    },
+    {
+      "definition_count": 8,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 17,
+          "name": "apply",
+          "role_evidence": {
+            "authority": 2,
+            "knowledge": 1,
+            "proof": 2,
+            "timing": 1
+          }
+        }
+      ],
+      "path": "Faculties\\executor.py",
+      "sha256": "885079b72c96a83353b4764624316a75b9f06c48fbee8d76aa2e448222b8486d",
+      "unmatched_names": [
+        "ApplyResult",
+        "Executor",
+        "Transaction",
+        "apply_batch",
+        "create_executor",
+        "set_writer"
+      ]
+    },
+    {
+      "definition_count": 10,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        }
+      ],
+      "path": "Faculties\\gadfly.py",
+      "sha256": "089f5aff8c49dc1815d1c444553f2db82213ac59888f1dcf97d0deb3540e1e22",
+      "unmatched_names": [
+        "ChallengeResult",
+        "Gadfly",
+        "Hypothesis",
+        "_challenge_result",
+        "challenge",
+        "challenge_alternative",
+        "challenge_recovered",
+        "create_gadfly",
+        "generate_hypothesis"
+      ]
+    },
+    {
+      "definition_count": 8,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 1,
+          "name": "add_rule",
+          "role_evidence": {
+            "proof": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 101,
+          "name": "check",
+          "role_evidence": {
+            "authority": 37,
+            "causal": 2,
+            "execution": 36,
+            "knowledge": 1,
+            "learning": 2,
+            "proof": 37,
+            "timing": 9
+          }
+        }
+      ],
+      "path": "Faculties\\governor.py",
+      "sha256": "24a691ef26f839df2765f7b70bca5ee7a8c1116ef4f229a90f79c380445a1899",
+      "unmatched_names": [
+        "Governor",
+        "PolicyDecision",
+        "PolicyRule",
+        "check_batch",
+        "create_governor"
+      ]
+    },
+    {
+      "definition_count": 17,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 281,
+          "name": "canonical",
+          "role_evidence": {
+            "authority": 19,
+            "causal": 50,
+            "execution": 28,
+            "knowledge": 27,
+            "learning": 8,
+            "proof": 184,
+            "timing": 221
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 8,
+          "name": "query",
+          "role_evidence": {
+            "knowledge": 2,
+            "learning": 2,
+            "proof": 1,
+            "timing": 3
+          }
+        }
+      ],
+      "path": "Faculties\\librarian.py",
+      "sha256": "155495116eca5c7230dc2b783b964b99a8e851007efb59ad52a3c754391fa5a8",
+      "unmatched_names": [
+        "IndexEntry",
+        "Librarian",
+        "RetrievalResult",
+        "_remember",
+        "create_librarian",
+        "get_frontier",
+        "index_observation",
+        "language_candidates",
+        "match",
+        "recover_all_by_fingerprint",
+        "recover_by_fingerprint",
+        "recover_by_subject",
+        "recover_index_from_history",
+        "restore_observation"
+      ]
+    },
+    {
+      "definition_count": 24,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "NAME_OR_SIGNATURE_EVIDENCE_ONLY",
+          "historical_signature_count": 2,
+          "name": "synthesize",
+          "role_evidence": {}
+        }
+      ],
+      "path": "Faculties\\mathematics.py",
+      "sha256": "94e9a20401c1ff6cd7871f6845132533380007a5f7b2872af5ffea5b9595818b",
+      "unmatched_names": [
+        "MathematicalFaculty",
+        "MathematicalResult",
+        "add_capability_to_tree",
+        "add_transfer_edge",
+        "capability_registry",
+        "converge_transfer",
+        "create_capability_tree",
+        "create_excelsior_system",
+        "create_mathematics",
+        "create_recursive_pattern",
+        "create_synthesizer",
+        "create_transfer_seed",
+        "discover_transfer_path",
+        "exact_integer_combination",
+        "execute_tree_transfer",
+        "germinate_seed",
+        "graft_seeds",
+        "learn_from_transfer",
+        "optimize_transfer",
+        "register_capability",
+        "register_cross_faculty_transfer",
+        "transfer"
+      ]
+    },
+    {
+      "definition_count": 14,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 4,
+          "name": "resolve",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 3,
+            "execution": 3,
+            "timing": 4
+          }
+        }
+      ],
+      "path": "Faculties\\mediator.py",
+      "sha256": "999563c86a94ecd0514fe5448390514cea2e20f42dfbf4c9ede839b90202cb29",
+      "unmatched_names": [
+        "Conflict",
+        "ConflictStatus",
+        "Mediator",
+        "Resolution",
+        "ResolutionMethod",
+        "conflicts_by_subject",
+        "create_mediator",
+        "escalate",
+        "get_conflict",
+        "get_resolution",
+        "pending_conflicts",
+        "register_conflict"
+      ]
+    },
+    {
+      "definition_count": 3,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 122,
+          "name": "observe",
+          "role_evidence": {
+            "authority": 5,
+            "causal": 15,
+            "execution": 2,
+            "knowledge": 14,
+            "learning": 4,
+            "proof": 88,
+            "timing": 102
+          }
+        }
+      ],
+      "path": "Faculties\\pneuma_continuity.py",
+      "sha256": "76cf56fbf4f95b6b76bf8ccdf28e31c71c9cd5347f882ea962eba9b898c27612",
+      "unmatched_names": [
+        "Continuation",
+        "material_fingerprint"
+      ]
+    },
+    {
+      "definition_count": 14,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 7,
+          "name": "select",
+          "role_evidence": {
+            "authority": 1,
+            "learning": 2,
+            "proof": 5
+          }
+        }
+      ],
+      "path": "Faculties\\ppd.py",
+      "sha256": "17561e5c5a699c1f4de6fb1389cd26f0e3e6f41211234278e6afeeb04c4bee3b",
+      "unmatched_names": [
+        "PPD",
+        "SelectionResult",
+        "WorkItem",
+        "choose_inference_route",
+        "compare_effort_intervals",
+        "create_ppd",
+        "defer",
+        "interval",
+        "prioritize",
+        "prioritize_challenges",
+        "prioritize_inference_routes",
+        "select_challenge_followup"
+      ]
+    },
+    {
+      "definition_count": 26,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 7,
+          "name": "MEM",
+          "role_evidence": {
+            "proof": 1,
+            "timing": 2
+          }
+        },
+        {
+          "classification": "NAME_OR_SIGNATURE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "PERF",
+          "role_evidence": {}
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 4,
+          "name": "__post_init__",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 1,
+            "execution": 2,
+            "proof": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 101,
+          "name": "check",
+          "role_evidence": {
+            "authority": 37,
+            "causal": 2,
+            "execution": 36,
+            "knowledge": 1,
+            "learning": 2,
+            "proof": 37,
+            "timing": 9
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 10,
+          "name": "get",
+          "role_evidence": {
+            "execution": 8,
+            "timing": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 2,
+          "name": "heartbeat",
+          "role_evidence": {
+            "authority": 1,
+            "knowledge": 1,
+            "proof": 1,
+            "timing": 2
+          }
+        },
+        {
+          "classification": "NAME_OR_SIGNATURE_EVIDENCE_ONLY",
+          "historical_signature_count": 1,
+          "name": "positive_int",
+          "role_evidence": {}
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 3,
+          "name": "register",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 2,
+            "execution": 2,
+            "knowledge": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 34,
+          "name": "request",
+          "role_evidence": {
+            "authority": 11,
+            "causal": 5,
+            "execution": 2,
+            "knowledge": 4,
+            "learning": 2,
+            "proof": 1,
+            "timing": 2
+          }
+        }
+      ],
+      "path": "Faculties\\registry.py",
+      "sha256": "e30b3e2478ce4b52c5848593be96f85acc22abd9550e62db96a8728de5d7574a",
+      "unmatched_names": [
+        "Registry",
+        "ServiceRecord",
+        "ServiceRegistration",
+        "ServiceStatus",
+        "all_services",
+        "compatible",
+        "create_registry",
+        "find_by_capability",
+        "find_healthy",
+        "generate_resident",
+        "healthy_services",
+        "model_rows",
+        "observe_local_inference",
+        "plan_local_context",
+        "unregister",
+        "windows_memory"
+      ]
+    },
+    {
+      "definition_count": 12,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 5,
+          "name": "cancel",
+          "role_evidence": {
+            "causal": 5,
+            "execution": 5,
+            "timing": 5
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 10,
+          "name": "get",
+          "role_evidence": {
+            "execution": 8,
+            "timing": 1
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 4,
+          "name": "schedule",
+          "role_evidence": {
+            "authority": 3,
+            "execution": 3,
+            "proof": 2,
+            "timing": 4
+          }
+        }
+      ],
+      "path": "Faculties\\scheduler.py",
+      "sha256": "6ae2d7996b067bedbdb387118870b6c5926b938f730ac3686717e94f42145abc",
+      "unmatched_names": [
+        "ScheduleResult",
+        "ScheduledWork",
+        "Scheduler",
+        "create_scheduler",
+        "due_now",
+        "reschedule",
+        "schedule_after",
+        "upcoming"
+      ]
+    },
+    {
+      "definition_count": 0,
+      "definitions": [],
+      "path": "Faculties\\scm_slm\\__init__.py",
+      "sha256": "131b7f3b3473765adc145651888613ea1ce28ed8f64ea6ec12c68e3aa615374a",
+      "unmatched_names": []
+    },
+    {
+      "definition_count": 8,
+      "definitions": [],
+      "path": "Faculties\\scm_slm\\contradiction.py",
+      "sha256": "70b7952bb22d0a11df5c08e15601e97434ffcc8909aa67514b78406f082dfea8",
+      "unmatched_names": [
+        "Contradiction",
+        "_extract_evidence_state",
+        "_incompatible_states",
+        "_is_evidence_observation",
+        "_same_claim_and_scope",
+        "claim_subject",
+        "detect_contradiction",
+        "is_material"
+      ]
+    },
+    {
+      "definition_count": 7,
+      "definitions": [],
+      "path": "Faculties\\scm_slm\\learning.py",
+      "sha256": "da1f6e2710bdc46cc8ed103f2e29cbfd74653563e6aaf767f740b83c04cb0b8b",
+      "unmatched_names": [
+        "LearningStep",
+        "_classify_transition",
+        "_extract_evidence_state",
+        "_is_evidence_observation",
+        "is_de_escalation",
+        "is_escalation",
+        "learn_from_transition"
+      ]
+    },
+    {
+      "definition_count": 4,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 4,
+          "name": "resolve",
+          "role_evidence": {
+            "authority": 1,
+            "causal": 3,
+            "execution": 3,
+            "timing": 4
+          }
+        }
+      ],
+      "path": "Faculties\\scm_slm\\resolution.py",
+      "sha256": "9057c6c74f43592f74e4fcf4905109802d31669e5c3c0475563feead20eda8e7",
+      "unmatched_names": [
+        "Resolution",
+        "is_definitive",
+        "resolve_learning_step"
+      ]
+    },
+    {
+      "definition_count": 22,
+      "definitions": [
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 560,
+          "name": "__init__",
+          "role_evidence": {
+            "authority": 47,
+            "causal": 34,
+            "execution": 81,
+            "knowledge": 81,
+            "learning": 24,
+            "proof": 253,
+            "timing": 69
+          }
+        },
+        {
+          "classification": "HISTORICAL_ROLE_EVIDENCE_ONLY",
+          "historical_signature_count": 6,
+          "name": "state",
+          "role_evidence": {
+            "authority": 2,
+            "causal": 2,
+            "execution": 1,
+            "proof": 3,
+            "timing": 2
+          }
+        }
+      ],
+      "path": "Faculties\\treasury.py",
+      "sha256": "26ff6b793a430116a2181b3f582b81230ecf6efd25b92e59ecb4cdf7c7589156",
+      "unmatched_names": [
+        "AccountState",
+        "LedgerEntry",
+        "Treasury",
+        "_forecast_closure",
+        "_forecast_estimate",
+        "_forecast_independent",
+        "_forecast_need",
+        "_forecast_posterior",
+        "_glory_points_from_qualified_snapshot",
+        "all_accounts",
+        "balance",
+        "create_treasury",
+        "credit",
+        "debit",
+        "estimate_prospective",
+        "project_realized_glory",
+        "project_unvalued_attainments",
+        "prospective_probability",
+        "rational",
+        "transfer"
+      ]
+    }
+  ],
+  "frontier_status": {
+    "clean_successor_admission": {
+      "reason": "requires explicit admission review after this matrix",
+      "state": "NOT_STARTED"
+    },
+    "javascript_typescript": {
+      "covered_refs": 72775,
+      "scope_refs": 72775,
+      "state": "COMPLETE_BY_INDEPENDENT_UNION_COVERAGE",
+      "uncovered_refs": 0
+    },
+    "non_code": {
+      "covered_refs": 6601,
+      "scope_refs": 6601,
+      "state": "COMPLETE_BY_INDEPENDENT_SCOPE_COVERAGE",
+      "uncovered_refs": 0
+    },
+    "semantic_equivalence_and_authority": {
+      "state": "NOT_INFERRED"
+    }
+  },
+  "historical_material_deleted": false,
+  "historical_material_merged": false,
+  "kind": "reconstruction_readiness_matrix",
+  "mode": "OBSERVATIONAL_QUARANTINE_ONLY",
+  "readiness_categories": {
+    "HISTORICAL_ROLE_EVIDENCE_ONLY": 126,
+    "NAME_OR_SIGNATURE_EVIDENCE_ONLY": 7
+  },
+  "run": "20261215_R001"
+}

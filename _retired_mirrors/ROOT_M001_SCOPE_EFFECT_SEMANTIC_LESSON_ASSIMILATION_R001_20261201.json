@@ -1,0 +1,45 @@
+{
+  "schema": "BG_ROOT_M001_SCOPE_EFFECT_SEMANTIC_LESSON_ASSIMILATION_R001_20261201",
+  "status": "PASS_SEMANTIC_LESSON_ASSIMILATED_ACROSS_ACTIVE_OWNER_LOCAL_RUNTIME_PATHS",
+  "lesson_id": "SCOPE_EFFECT_SEMANTIC_SEPARATION_R001",
+  "learned_invariants": [
+    "development scope is not effect scope",
+    "owner-local hybrid scope permits eligible reversible continuation",
+    "safety attaches only to exact effect contract",
+    "protected effect holds do not stop unrelated owner-local work",
+    "human intent supplies purpose/scope but not native authority",
+    "model proposals never become authority",
+    "every handoff must preserve scope, safety basis, blocker, rollback, and continuation fields"
+  ],
+  "integrated_paths": [
+    "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_GADFLY_NEMOTRON_HYBRID_FACULTY_R001_20261201\\hybrid_adapter.py",
+    "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_GADFLY_NEMOTRON_HYBRID_FACULTY_R001_20261201\\auto_inference.py",
+    "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_GADFLY_NEMOTRON_HYBRID_FACULTY_R001_20261201\\semantic_scope_reconciler.py",
+    "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\portal_chat.py",
+    "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\human_renderer.py",
+    "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\closure_first_consumer_adapter.py",
+    "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\lineage_learning.py"
+  ],
+  "policy_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SCOPE_EFFECT_SEMANTIC_POLICY_R001_20261201.json",
+  "policy_sha256": "D30AB91CD535ACF32C1D28A17AA6F5631F10C112086AB4821B2EFBAE10C198FA",
+  "verification": {
+    "hybrid_scope_policy_tests": "3/3 PASS",
+    "portal_semantic_and_closure_tests": "16/16 PASS",
+    "global_blocker_for_owner_local_none": false,
+    "global_blocker_for_owner_local_reversible": false,
+    "exact_protected_hold_preserved": true,
+    "unrelated_continuation_preserved": true
+  },
+  "software_derived_next_step": "Apply the same typed scope/effect fields to every remaining incumbent handoff, then cold-read two material continuation cycles through Anima/Cyclops/PPD and the existing dispatcher. Do not create another scheduler, registry, authority plane, or global blocker.",
+  "remaining_exact_holds": [
+    "R182 candidate C04/M060 admission",
+    "R313 source/CAS currentness and PPD execution eligibility",
+    "native selected effect owner and durable Librarian acknowledgement",
+    "persistent incumbent dispatcher acceptance",
+    "downstream consumer acceptance"
+  ],
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "protected_effects": 0,
+  "selected_source_modified": false
+}

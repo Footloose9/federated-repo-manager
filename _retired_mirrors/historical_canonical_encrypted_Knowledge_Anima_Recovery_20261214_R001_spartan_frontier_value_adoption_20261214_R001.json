@@ -1,0 +1,234 @@
+{
+  "status": "ADOPTED_AND_COLD_RECOMPUTED",
+  "prepared": {
+    "sha256": "5e3556c4fabf5787e820300fce9752cee1032cf059dfa7a5b3d5cf7b39752b88",
+    "size": 1073
+  },
+  "installed": {
+    "sha256": "d878fa97250c611615d8ef894863941ada9698b90bc16aad682c59f4d684fe51",
+    "size": 111093
+  },
+  "native_behavior": {
+    "valuation": {
+      "sha256": "cbd4531748fbecde8958c14d1fdd3e120de7f110f02ffe128cd61453512b4e93",
+      "size": 5340
+    },
+    "frontier": {
+      "sha256": "8dbe643fa0c29c6e24e11ba24fec0ca9348291388cb7ab82f5579477d07259ca",
+      "size": 5070
+    },
+    "checkpoint": {
+      "sha256": "b6daa142272cd258419317ff710402e99485be15ac3e34d42a75898bc9c019db",
+      "size": 230271
+    },
+    "labyrinth": {
+      "sha256": "ffa07dd849e7403ab0826377d10944c07fa9e93ce69bd54178e6806faa23e979",
+      "size": 6509
+    },
+    "material": {
+      "contract": "semantic_frontier_prospective_valuation_v1",
+      "frontier_ref": {
+        "sha256": "8dbe643fa0c29c6e24e11ba24fec0ca9348291388cb7ab82f5579477d07259ca",
+        "bytes": 5070
+      },
+      "policy_source": {
+        "sha256": "7db94246508cf7767281186f7ff38b4a5f9477080f878d693b428e2b49510035",
+        "bytes": 228652
+      },
+      "policy": {
+        "prospective_value_units": "One equal provisional unit per distinct benefit hypothesis; replace with explicitly justified scoped utility weights when known. Not a global priority score or financial value.",
+        "default_prior": "Uncalibrated Beta(1,1) mean 1/2 when no comparable outcomes. Stress points 1/4 and 3/4 are assumptions, not confidence bounds. Conditional independence is an explicit modeling assumption; correlated joint scenarios supported.",
+        "update": "Use distinct comparable independently qualified success/failure outcome identities; (1+s)/(2+s+f); unknown outcomes are not failures; retain version and provenance."
+      },
+      "scenario": {
+        "roots": [
+          "recover_qualified_method",
+          "observe_method_application",
+          "validate_response_format",
+          "success:adjudicate_semantic_explanation",
+          "success:freeze_prospective_evaluation_contract",
+          "success:evaluate_prospective_method"
+        ],
+        "nodes": {
+          "recover_qualified_method": {
+            "requires": {
+              "all": [],
+              "any": []
+            }
+          },
+          "observe_method_application": {
+            "requires": {
+              "all": [],
+              "any": []
+            }
+          },
+          "validate_response_format": {
+            "requires": {
+              "all": [],
+              "any": []
+            }
+          },
+          "success:adjudicate_semantic_explanation": {
+            "requires": {
+              "all": [],
+              "any": []
+            }
+          },
+          "adjudicate_semantic_explanation": {
+            "requires": {
+              "all": [
+                "success:adjudicate_semantic_explanation"
+              ],
+              "any": []
+            }
+          },
+          "success:freeze_prospective_evaluation_contract": {
+            "requires": {
+              "all": [],
+              "any": []
+            }
+          },
+          "freeze_prospective_evaluation_contract": {
+            "requires": {
+              "all": [
+                "success:freeze_prospective_evaluation_contract"
+              ],
+              "any": []
+            }
+          },
+          "success:evaluate_prospective_method": {
+            "requires": {
+              "all": [],
+              "any": []
+            }
+          },
+          "evaluate_prospective_method": {
+            "requires": {
+              "all": [
+                "success:evaluate_prospective_method",
+                "freeze_prospective_evaluation_contract"
+              ],
+              "any": []
+            }
+          }
+        },
+        "probabilities": {
+          "recover_qualified_method": "1",
+          "observe_method_application": "1",
+          "validate_response_format": "1",
+          "success:adjudicate_semantic_explanation": "1/2",
+          "success:freeze_prospective_evaluation_contract": "1/2",
+          "success:evaluate_prospective_method": "1/2"
+        },
+        "benefit_weights": {
+          "adjudicate_semantic_explanation": "1",
+          "freeze_prospective_evaluation_contract": "1",
+          "evaluate_prospective_method": "1"
+        },
+        "baseline": {
+          "probabilities": {
+            "adjudicate_semantic_explanation": "1/2",
+            "freeze_prospective_evaluation_contract": "1/2",
+            "evaluate_prospective_method": "1/4"
+          },
+          "expected_distinct_value": "5/4",
+          "maximum_value": "3",
+          "normalized_estimate_0_100": "125/3",
+          "complete_unlock_probability": "1/8",
+          "scenarios": 8,
+          "confirmed_realized_value": null
+        },
+        "marginals": {
+          "adjudicate_semantic_explanation": {
+            "conditional_increment": "1/2",
+            "baseline_attainment_probability": "1/2",
+            "conditional_attainment_probability": "1",
+            "estimated_effort": null,
+            "benefit_per_effort": null,
+            "review_eligible": true
+          },
+          "freeze_prospective_evaluation_contract": {
+            "conditional_increment": "3/4",
+            "baseline_attainment_probability": "1/2",
+            "conditional_attainment_probability": "1",
+            "estimated_effort": null,
+            "benefit_per_effort": null,
+            "review_eligible": true
+          },
+          "evaluate_prospective_method": {
+            "conditional_increment": "1/4",
+            "baseline_attainment_probability": "1/4",
+            "conditional_attainment_probability": "1/2",
+            "estimated_effort": null,
+            "benefit_per_effort": null,
+            "review_eligible": false
+          }
+        },
+        "assumptions": "Existing scoped facts held fixed; unresolved success events modeled as independent neutral assumptions, not measured odds. Own success and hard prerequisites both required."
+      },
+      "observed_format_cohort": {
+        "model": "nemotron-3-nano:4b",
+        "model_digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+        "context": 65536,
+        "format_probability": "4/5",
+        "provider_measurements": [
+          {
+            "outcome_event": "92c5f7eb09a34a7bbf96c1a341a4422d",
+            "inference_ref": {
+              "bytes": 5510,
+              "sha256": "32f50b39a363f4a3d0a937f733ed1d102b4aed2d936d8ef5297c76a4ab4c5891"
+            },
+            "total_duration_ns": 13913103300,
+            "eval_duration_ns": 11385276000,
+            "prompt_eval_duration_ns": 2478184000,
+            "output_tokens": 92,
+            "prompt_tokens": 250
+          },
+          {
+            "outcome_event": "cbaf551dd82445f794ebfc1cc73fef05",
+            "inference_ref": {
+              "bytes": 6926,
+              "sha256": "524b2f4756da3d49c18bd21332b1a8dcc7238626c8211a56671300b908b5fad0"
+            },
+            "total_duration_ns": 19006225200,
+            "eval_duration_ns": 14151380000,
+            "prompt_eval_duration_ns": 4760837000,
+            "output_tokens": 100,
+            "prompt_tokens": 403
+          },
+          {
+            "outcome_event": "da59c05f1f6e4aec84c0bf6a0173f54b",
+            "inference_ref": {
+              "bytes": 5588,
+              "sha256": "e1a60ecf66d7a7c04bfb5de2b0d37c53c25309d0569b17d223f1168257d96943"
+            },
+            "total_duration_ns": 14320354100,
+            "eval_duration_ns": 11844029000,
+            "prompt_eval_duration_ns": 2409488000,
+            "output_tokens": 97,
+            "prompt_tokens": 247
+          }
+        ],
+        "missing_measurements": [],
+        "mean_provider_total_seconds": "236198413/15000000",
+        "scope": "Provider-reported durations and counts, not wall-clock task effort or costs of unresolved reviews"
+      },
+      "priority_status": "NO_COMPARABLE_REVIEW_EFFORT_OR_OWNER_WEIGHTS",
+      "glory_credit": null,
+      "authority_effect": "NONE"
+    },
+    "ppd_selection": [
+      "adjudicate_semantic_explanation",
+      "freeze_prospective_evaluation_contract"
+    ],
+    "cold_recompute": true,
+    "replay_new_events": 0,
+    "new_model_calls": 0
+  },
+  "limitations": [
+    "Neutral independent scenario and equal provisional benefit units; not calibrated review probabilities or actual owner values.",
+    "Provider durations are not total review effort; no effort-adjusted PPD rank.",
+    "Unresolved downstream review is not automatically completed when a prerequisite is satisfied.",
+    "No new Glory, global inventory or permanent runtime claim."
+  ]
+}

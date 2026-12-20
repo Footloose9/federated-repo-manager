@@ -1,0 +1,15 @@
+{
+  "schema": "BG_SCM_R044_OWNER_LOCAL_RECOVERY_POINTER_V1",
+  "status": "PASS_OWNER_LOCAL_RECOVERABLE_NOT_ROOT_NATIVE",
+  "date_local": "2026-11-15",
+  "workdir": "SCM_R044_OWNER_DIRECTIVE_COMPAT_OPERATIONAL_CONSUMER_20261115_M8T2",
+  "final_file": "R044_FINAL_OWNER_LOCAL_SCM_CUSTODY.json",
+  "final_sha256": "5BD8EEE236F49BE6D4DDAFD1F3AA1EEF8ABF7C99CB79328FED45C91C1FF2D00B",
+  "verifier_file": "r044_independent_cold_custody_verify.mjs",
+  "verifier_sha256": "5B3145140E4605B21B3FDDB6FFF990EAA0394B0F51EDD1B41D4AFE3FEE6B8809",
+  "root_native_accepted": false,
+  "authority_effect": "NONE",
+  "selected_gateway_activated": false,
+  "model_calls_new": 0,
+  "next": "Run independent exact R044 verifier readback; live inference remains HOLD until all-client lease and RAM admission; source-only user work, no protected Root acceptance."
+}

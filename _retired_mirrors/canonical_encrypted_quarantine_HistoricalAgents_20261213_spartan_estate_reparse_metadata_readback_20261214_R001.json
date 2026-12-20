@@ -1,0 +1,20 @@
+{
+  "summary": {
+    "links": 3191,
+    "statuses": {
+      "STORED_TARGET_READBACK": 3191
+    },
+    "tags": {
+      "2684354563": 34,
+      "2684354572": 3157
+    },
+    "recorded_id_match": {
+      "True": 3191
+    },
+    "scope": "Current stored target description, not target existence, access, or historical continuity."
+  },
+  "journal": {
+    "sha256": "8076a9db25ea83eaa59b4ff1e73c8cd476ad0862017066bb4496856dab909b6e",
+    "bytes": 1375330
+  }
+}

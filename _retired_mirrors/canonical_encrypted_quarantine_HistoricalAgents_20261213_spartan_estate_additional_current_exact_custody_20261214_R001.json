@@ -1,0 +1,17 @@
+{
+  "summary": {
+    "groups": 306,
+    "statuses": {
+      "EXACT_CURRENT_CONTENT_CUSTODY": 306
+    },
+    "bytes_by_status": {
+      "EXACT_CURRENT_CONTENT_CUSTODY": 780702
+    },
+    "reasons": {},
+    "scope": "Not added to historical numerator or denominator."
+  },
+  "journal": {
+    "sha256": "0f10e36ae9b240d425d5a6a461de63dea67d7574cc608ce60bcc83bdb82e7752",
+    "bytes": 148631
+  }
+}

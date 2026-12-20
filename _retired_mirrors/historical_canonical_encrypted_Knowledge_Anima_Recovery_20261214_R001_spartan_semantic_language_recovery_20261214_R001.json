@@ -1,0 +1,599 @@
+{
+  "schema": "FABRICA_SEMANTIC_LANGUAGE_RECOVERY_V1",
+  "scope": "Three December 1 translator generations and MSL protocol, explicit R003 dependency and discovery cohorts; exact source custody, not full historical semantic ancestry or adopted definitions.",
+  "sources": [
+    {
+      "path": "HERMES_R016_PRIMARY_SEMANTIC_DEFINITION_RECOVERY_DIRECT01\\R016_SOURCE_EVIDENCE_ADDENDUM.json",
+      "role": "definition_evidence",
+      "sha256": "7a615d5318929d4c06ea3b025e2dd4a7b1bbba4284afea25dac089b51c003af0",
+      "size": 74785,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": true
+    },
+    {
+      "path": "ROOT_M001_ARTIFACT_INTAKE_R007_SEMANTIC_CAPACITY_CLOSURE_20261125_G8K4\\R010_REQUIRED_BINDING_SCALE_20261128\\R013_RECURSIVE_REVELATION_FRONTIER_B192236FAE0331A5.json",
+      "role": "graph_frontier",
+      "sha256": "b192236fae0331a515722bb1932aee1c0b265504e0b462bb39dd8bba391565e8",
+      "size": 1142077,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": true
+    },
+    {
+      "path": "ROOT_M001_ARTIFACT_INTAKE_R007_SEMANTIC_CAPACITY_CLOSURE_20261125_G8K4\\R010_REQUIRED_BINDING_SCALE_20261128\\R013_RECURSIVE_REVELATION_READMODEL_DBE1A390B1FE4091.json",
+      "role": "readmodel",
+      "concept_count": 20,
+      "term_count": 20,
+      "relation_count": 20,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "dbe1a390b1fe40910c7bd940b7c831ff9fed532202c7077cd447a01927038ed8",
+      "size": 270771,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_ARTIFACT_INTAKE_R007_SEMANTIC_CAPACITY_CLOSURE_20261125_G8K4\\R010_REQUIRED_BINDING_SCALE_20261128\\R022_LEARNING_GRAPH_SEMANTIC_READMODEL_AE71E4F1DF421893.json",
+      "role": "readmodel",
+      "concept_count": 20,
+      "term_count": 20,
+      "relation_count": 20,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "ae71e4f1df4218933d1d4c02af2e5b7fd700cde97b165b3c1bbcfaae4c093bf5",
+      "size": 1133488,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_ARTIFACT_INTAKE_R007_SEMANTIC_CAPACITY_CLOSURE_20261125_G8K4\\R010_REQUIRED_BINDING_SCALE_20261128\\R023_FABRICA_FUNCTION_FIRST_SEMANTIC_READMODEL_119AC5C1D99FB6C0.json",
+      "role": "readmodel",
+      "concept_count": 2616,
+      "term_count": 2612,
+      "relation_count": 20,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "119ac5c1d99fb6c058fea9649c35d79e468dfb5cce0546474c1316dca067b6de",
+      "size": 10115923,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_ARTIFACT_INTAKE_R007_SEMANTIC_CAPACITY_CLOSURE_20261125_G8K4\\R010_REQUIRED_BINDING_SCALE_20261128\\root_semantic_librarian_r011_lookup_consistency.py",
+      "role": "dependency_source",
+      "definitions": [
+        "_canon",
+        "source_digest",
+        "_fail",
+        "_donor",
+        "_source_check",
+        "compile_candidate",
+        "_compile_candidate",
+        "verify_candidate",
+        "binding_watermark_for_successor",
+        "lookup_candidate"
+      ],
+      "sha256": "b82a47bd780ebc09befd9dd3410642ebb210a50b49aef47b678847b5150b10be",
+      "size": 14427,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": true
+    },
+    {
+      "path": "ROOT_M001_FABRICA_GEOMETRY_R014_UNIFIED_DUALITY_20261126_K8Q4\\unified_duality.py",
+      "role": "dependency_source",
+      "definitions": [
+        "ck",
+        "raw",
+        "sha",
+        "read",
+        "put",
+        "imp",
+        "rat",
+        "integer",
+        "digest",
+        "affine_step",
+        "affine_inverse",
+        "iterate",
+        "unwind",
+        "closed_form",
+        "occurrence_lift",
+        "restore",
+        "digital_root",
+        "mod_double",
+        "fib_step",
+        "fib_inverse",
+        "fib",
+        "ring",
+        "gray_geometry",
+        "sources",
+        "build"
+      ],
+      "sha256": "309fd0c0a4d4b88f72da637269d680443dd9716b6313f21cf9220ad148dbeb5c",
+      "size": 9540,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": true
+    },
+    {
+      "path": "ROOT_M001_R004_MULTILENS_RECURSIVE_VIEW_20261122_H6T9\\r004_multilens_projection.py",
+      "role": "dependency_source",
+      "definitions": [
+        "Hold",
+        "need",
+        "canonical",
+        "sha",
+        "digest",
+        "strict_json",
+        "stable_read",
+        "read_bound_sources",
+        "build_index",
+        "read_index",
+        "input_query",
+        "validate_query",
+        "neighborhood",
+        "occurrence_id",
+        "occurrence",
+        "_occurrences_for",
+        "make_view",
+        "verify_envelope",
+        "appearances_for_entity",
+        "attest_snapshot"
+      ],
+      "sha256": "1ac6945ca9a8bf9690062dbb3a5a47d17f0d9562d841189ac0d065dfe7a6e067",
+      "size": 20667,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": true
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\CONVERSATION_LEXICAL_LIBRARIAN_DERIVED_READMODEL_D784DA8FA3474CEE.json",
+      "role": "readmodel",
+      "concept_count": 385,
+      "term_count": 385,
+      "relation_count": 0,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "d784da8fa3474cee306b34b53fcfbfd6425866335a66c4b9dda027987e7a240a",
+      "size": 2129750,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\OCCURRENCE_REVISION_COHORT_21F411B5BA0F16B8_LIBRARIAN_DERIVED_READMODEL.json",
+      "role": "readmodel",
+      "concept_count": 232,
+      "term_count": 232,
+      "relation_count": 250,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "041d14cb9887f9a059d38c474f4f088a5daee9aca74aa086d864e7484f502f66",
+      "size": 1518130,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\OCCURRENCE_REVISION_COHORT_6972C468E0D83802_LIBRARIAN_DERIVED_READMODEL.json",
+      "role": "readmodel",
+      "concept_count": 25,
+      "term_count": 25,
+      "relation_count": 25,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "ee59fd81cd7a227e383788edabcfd9d9088dc50923b549d105457e599e6cfe34",
+      "size": 366712,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\OCCURRENCE_REVISION_COHORT_6F779AC3D8506AE6_LIBRARIAN_DERIVED_READMODEL.json",
+      "role": "readmodel",
+      "concept_count": 246,
+      "term_count": 246,
+      "relation_count": 250,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "c692ac9aa6f0fe6d3adeb517cebf8cde648f9de6c4206235ad4020f92ed92c36",
+      "size": 1563049,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\OCCURRENCE_REVISION_COHORT_86525B8F447C74FF_LIBRARIAN_DERIVED_READMODEL.json",
+      "role": "readmodel",
+      "concept_count": 174,
+      "term_count": 174,
+      "relation_count": 154,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "26aa79d0d332b29c058263860a2eca8c001882f87821fe5464bff814ae328573",
+      "size": 1047891,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\OCCURRENCE_REVISION_COHORT_A81EC010D8BBF159_LIBRARIAN_DERIVED_READMODEL.json",
+      "role": "readmodel",
+      "concept_count": 169,
+      "term_count": 169,
+      "relation_count": 157,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "ddb8bda1fe394d77e4edcb94012991f1ed4d590e0875a9139ed049331bc71531",
+      "size": 1038251,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\OCCURRENCE_REVISION_COHORT_AEC3618E53F0AF75_LIBRARIAN_DERIVED_READMODEL.json",
+      "role": "readmodel",
+      "concept_count": 172,
+      "term_count": 172,
+      "relation_count": 160,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "a6fe125d430f7e2f33b511ed92d7ff6b1ef594c82e1bad61d95a97ce2b325951",
+      "size": 1064222,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\OCCURRENCE_REVISION_COHORT_B49744F30AAAE6EF_LIBRARIAN_DERIVED_READMODEL.json",
+      "role": "readmodel",
+      "concept_count": 38,
+      "term_count": 38,
+      "relation_count": 33,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "9e087fa10522e6c3ac2f45f1dda508bc84ac37bbac72c9cf0c84ba9604a211a1",
+      "size": 302316,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\OCCURRENCE_REVISION_COHORT_CEE9DB76BC280800_LIBRARIAN_DERIVED_READMODEL.json",
+      "role": "readmodel",
+      "concept_count": 202,
+      "term_count": 202,
+      "relation_count": 202,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "55bcf2295e32c7e9a7929722d817160b0afbf301f3085dfa7b4ba900aa23d226",
+      "size": 1284568,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\OCCURRENCE_REVISION_COHORT_D1F30B0044408286_LIBRARIAN_DERIVED_READMODEL.json",
+      "role": "readmodel",
+      "concept_count": 207,
+      "term_count": 207,
+      "relation_count": 220,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "a871a05823814f07ce4643523f826c8d026a79c96bad4338361fb42c43624ae4",
+      "size": 1344578,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\OCCURRENCE_REVISION_COHORT_D44C9F4CEF6462EA_LIBRARIAN_DERIVED_READMODEL.json",
+      "role": "readmodel",
+      "concept_count": 193,
+      "term_count": 193,
+      "relation_count": 196,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "52170ce7f047c6567a08d3f052ff99ede24b3f63edc6be0386dd23a12b51e3a7",
+      "size": 1227453,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\OCCURRENCE_REVISION_COHORT_DA93E44C9CD89D11_LIBRARIAN_DERIVED_READMODEL.json",
+      "role": "readmodel",
+      "concept_count": 208,
+      "term_count": 208,
+      "relation_count": 250,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "564552d2a24d8b6271cc3041fddb193d77b4d35ca545815731b1f2ee753e6441",
+      "size": 1420030,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\OCCURRENCE_REVISION_COHORT_E57BF22989115EB0_LIBRARIAN_DERIVED_READMODEL.json",
+      "role": "readmodel",
+      "concept_count": 246,
+      "term_count": 246,
+      "relation_count": 250,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "6360e41678e8365e725ba2bef3d9b38d262cd538324fe2fe3a90960686c861d5",
+      "size": 1566955,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\RECURSIVE_TERMINOLOGY_LIBRARIAN_DERIVED_READMODEL_0418E8372A5D2CCB.json",
+      "role": "readmodel",
+      "concept_count": 94,
+      "term_count": 92,
+      "relation_count": 72,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "0418e8372a5d2ccb60b0aabe0818414fcfe969f99b4e1d97931ee9c575a6eb47",
+      "size": 372108,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\RECURSIVE_TERMINOLOGY_LIBRARIAN_DERIVED_READMODEL_3A55BB4573B2E452.json",
+      "role": "readmodel",
+      "concept_count": 164,
+      "term_count": 164,
+      "relation_count": 0,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "3a55bb4573b2e452bad836e22ba5afdf42f7b0e1ba5b07dbad7386f375c2367b",
+      "size": 2323637,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\RECURSIVE_TERMINOLOGY_LIBRARIAN_DERIVED_READMODEL_5AF2D6A6B510FB50.json",
+      "role": "readmodel",
+      "concept_count": 2,
+      "term_count": 2,
+      "relation_count": 0,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "5af2d6a6b510fb50c5543cede5bb92e329c10daecbe4163f82a9f1d09a63ccb5",
+      "size": 18613,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\RECURSIVE_TERMINOLOGY_LIBRARIAN_DERIVED_READMODEL_FB197B4DD7C0326C.json",
+      "role": "readmodel",
+      "concept_count": 1,
+      "term_count": 1,
+      "relation_count": 0,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "fb197b4dd7c0326c1471b61b86bd09547dcac8f6206117fedbae15d3550c4c79",
+      "size": 13836,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\TERMINOLOGY_LIBRARIAN_DERIVED_READMODEL_04E6E90970875C7A.json",
+      "role": "readmodel",
+      "concept_count": 2,
+      "term_count": 2,
+      "relation_count": 0,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "04e6e90970875c7a206f36d2fc4fa9b05cda243710cac835163654d8f2d236c8",
+      "size": 9436,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\TERMINOLOGY_LIBRARIAN_DERIVED_READMODEL_597EA26245B828D6.json",
+      "role": "readmodel",
+      "concept_count": 4,
+      "term_count": 4,
+      "relation_count": 3,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "597ea26245b828d635551645ac2c7090de86477a15e1ec50c2aa6aec05bc343f",
+      "size": 25417,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\TERMINOLOGY_LIBRARIAN_DERIVED_READMODEL_8A1DB90FC446D229.json",
+      "role": "readmodel",
+      "concept_count": 115,
+      "term_count": 111,
+      "relation_count": 54,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "8a1db90fc446d2297b63999c30f1bb93f05da3e62fb977678ce823d947af63f6",
+      "size": 495627,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_RECURSIVE_KNOWLEDGE_INDEX_R001_CANDIDATE_20261201\\INDEX_STATE_V2\\TERMINOLOGY_LIBRARIAN_DERIVED_READMODEL_F0336372AD43947B.json",
+      "role": "readmodel",
+      "concept_count": 1,
+      "term_count": 1,
+      "relation_count": 0,
+      "missing_term_targets": 0,
+      "owner_scope": "ROOT_PRIVATE",
+      "sha256": "f0336372ad43947b56de49307fb61dc2c1e5b2f49c3c5dfa1e13b2edbd204f16",
+      "size": 6445,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_SEMANTIC_PROTOCOL_R001_MACHINE_LANGUAGE_BOUNDARY_CANDIDATE_20261201\\Spartan-SemanticBoundary.ps1",
+      "role": "translator_source",
+      "sha256": "5e20724203c9ac9690dbba2991eae92002004a23518b44c11c1374b71169dc8e",
+      "size": 573,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_SEMANTIC_PROTOCOL_R001_MACHINE_LANGUAGE_BOUNDARY_CANDIDATE_20261201\\portal_semantic_boundary_candidate.py",
+      "role": "translator_source",
+      "definitions": [
+        "build_inference_envelope",
+        "run_candidate_inference"
+      ],
+      "sha256": "d705b4cb495d36896265e861faa33228747ab2b98263401add6883e6e3256e80",
+      "size": 1208,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_SEMANTIC_PROTOCOL_R001_MACHINE_LANGUAGE_BOUNDARY_CANDIDATE_20261201\\semantic_boundary_cli.py",
+      "role": "translator_source",
+      "definitions": [
+        "main"
+      ],
+      "sha256": "045375c9b60f2b322944826f109a03fc3c039c6795e6d34c9089c45424c789b7",
+      "size": 615,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_SEMANTIC_PROTOCOL_R001_MACHINE_LANGUAGE_BOUNDARY_CANDIDATE_20261201\\semantic_protocol.py",
+      "role": "translator_source",
+      "definitions": [
+        "canonical_bytes",
+        "digest",
+        "_matches",
+        "_mixed_script_command",
+        "build_ir",
+        "render_inference_request",
+        "validate_model_output",
+        "admit_term",
+        "render_human"
+      ],
+      "sha256": "1c26eab3eda7b1ebc007bc001899a7b6fcc24a3a92d1185b6c1de89caa6be98c",
+      "size": 7123,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_SEMANTIC_PROTOCOL_R001_MACHINE_LANGUAGE_BOUNDARY_CANDIDATE_20261201\\test_semantic_protocol.py",
+      "role": "translator_source",
+      "definitions": [
+        "SemanticProtocolTests",
+        "json_text"
+      ],
+      "sha256": "5202cb983d2d6c60d974a36e5b8ae9f5a822dada4da7de86bb098c948e7d61a9",
+      "size": 4323,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_SEMANTIC_PROTOCOL_R001_MACHINE_LANGUAGE_BOUNDARY_CANDIDATE_20261201\\test_semantic_protocol_adversarial.py",
+      "role": "translator_source",
+      "definitions": [
+        "AdversarialSemanticBoundaryTests"
+      ],
+      "sha256": "c6f7d12da7d8e098d0fe58128b7932033b0c7ba3b865f4fbf98549f37825ad0c",
+      "size": 2054,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_SPARTAN_SEMANTIC_LANGUAGE_FACULTY_R001_20261201\\Spartan-SemanticChat.ps1",
+      "role": "translator_source",
+      "sha256": "caf4a59218c8a3728fb2075d7703a3559e46f2498a3b76a21be32d4414eb4abb",
+      "size": 676,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_SPARTAN_SEMANTIC_LANGUAGE_FACULTY_R001_20261201\\semantic_language_faculty.py",
+      "role": "translator_source",
+      "definitions": [
+        "SemanticLanguageFaculty"
+      ],
+      "sha256": "17f9a21f34435dbbe748aa2d4df94163f06c977dcd7c3663819b1157ca1e8900",
+      "size": 3699,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_SPARTAN_SEMANTIC_LANGUAGE_FACULTY_R001_20261201\\test_semantic_language_faculty.py",
+      "role": "translator_source",
+      "definitions": [
+        "SemanticLanguageTests"
+      ],
+      "sha256": "5f2ac3359526cb8a0a7599de5b0fea212839b455d3de04bfec47bcf1474694ad",
+      "size": 1540,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_SPARTAN_SEMANTIC_LANGUAGE_FACULTY_R002_DETERMINISTIC_TRANSLATOR_CANDIDATE_20261201\\semantic_language_faculty.py",
+      "role": "translator_source",
+      "definitions": [
+        "SemanticLanguageFaculty"
+      ],
+      "sha256": "652154d7abb05889bf1f63f65908b48b13afa68596da7750d3201e8c136b0fb1",
+      "size": 4076,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": true
+    },
+    {
+      "path": "ROOT_M001_SPARTAN_SEMANTIC_LANGUAGE_FACULTY_R002_DETERMINISTIC_TRANSLATOR_CANDIDATE_20261201\\semantic_language_faculty_r003_BEF865E2FA4594B6.py",
+      "role": "translator_source",
+      "definitions": [
+        "sha",
+        "canon",
+        "norm",
+        "read",
+        "imp",
+        "discover",
+        "SemanticLanguageFaculty",
+        "main"
+      ],
+      "sha256": "bef865e2fa4594b606786b42e0d1b5e50823e8c2dcdee1345870241bb5eb03e2",
+      "size": 10293,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    },
+    {
+      "path": "ROOT_M001_SPARTAN_SEMANTIC_LANGUAGE_FACULTY_R002_DETERMINISTIC_TRANSLATOR_CANDIDATE_20261201\\test_semantic_language_faculty_r002.py",
+      "role": "translator_source",
+      "definitions": [
+        "DeterministicTranslatorR002Tests"
+      ],
+      "sha256": "f40514593ee73cb2f5f3e08c623ca817a023e01fc9eb6edb54034817535c02e5",
+      "size": 1607,
+      "status": "VERIFIED_CUSTODY",
+      "pin_matched": false
+    }
+  ],
+  "definition_topics": 43,
+  "definition_evidence_records": 26,
+  "numeric_codebook_assessment": {
+    "assignment_status": "UNASSIGNED_ORIGINAL_CODEBOOK_UNLOCATED",
+    "numeric_assignments_to_r005_topics": [],
+    "numeric_neighborhoods": [
+      {
+        "label": "authority/custody",
+        "prefix": 100
+      },
+      {
+        "label": "source/transitions",
+        "prefix": 200
+      },
+      {
+        "label": "representation/learning",
+        "prefix": 300
+      },
+      {
+        "label": "roles/capabilities",
+        "prefix": 400
+      }
+    ],
+    "original_numeric_codebook_located": false,
+    "partial_numeric_specification_recovered": true,
+    "partial_specification_source": [
+      "R016-EV-PB-CLASSIFICATION",
+      "R016-EV-PB-CLASS-ADDRESS",
+      "R016-EV-PB-NUMERIC-NEIGHBORHOODS"
+    ],
+    "qualification": "Historical PB versioned specification only; not an original Root codebook and not an adopted numeric mapping."
+  },
+  "distinct_readmodel_concept_ids": 5240,
+  "distinct_readmodel_labels": 5212,
+  "relation_occurrences": 2336,
+  "historical_source_executed": false,
+  "remaining": "Original numeric codebook and exact original SCM/SLM/SEM meanings not established. Readmodels are historical candidates; direct references do not prove their full transitive provenance."
+}

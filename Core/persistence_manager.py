@@ -23,51 +23,292 @@ class PersistenceManager:
         self.morphisms_path = os.path.join(self.state_dir, "morphisms.json")
         self.excelsior_path = os.path.join(self.state_dir, "excelsior_seed.json")
         self.meta_learner_path = os.path.join(self.state_dir, "meta_learner.json")
+        self.assimilation_path = os.path.join(self.state_dir, "assimilation_store.json")
+        self.concept_path = os.path.join(self.state_dir, "concept_store.json")
         self.recursive_programs_path = os.path.join(self.state_dir, "recursive_programs.json")
         self.cycle_count_path = os.path.join(self.state_dir, "cycle_count.json")
+        self.god_mode_path = os.path.join(self.state_dir, "god_mode_state.json")
+        self.archive_path = os.path.join(self.state_dir, "capabilities_archive.jsonl")
+        # Heavy state (capabilities/morphisms/excelsior/meta-learner, ~50MB) is only
+        # rewritten every `save_interval` cycles; cycle_count/god_mode/checkpoint stay per-cycle.
+        self.save_interval = 5
+        # Warm-start snapshot: pickled capability objects + lambda-free morphism tuples
+        # let restarts skip JSON parse and 100k dataclass reconstructions.
+        # JSON files remain canonical; snapshot is used only when meta matches them.
+        self.snapshot_path = os.path.join(self.state_dir, "snapshot.pkl")
+        self.snapshot_meta_path = os.path.join(self.state_dir, "snapshot_meta.json")
+        # Incremental serialization caches: capabilities/morphisms are append-only,
+        # so each JSON fragment is serialized once and reused across heavy saves.
+        self._cap_frag_cache = {}
+        self._morph_frag_cache = {}
     
-    def save_engine_state(self, engine) -> bool:
+    def save_engine_state(self, engine, force: bool = False) -> bool:
         """Save complete engine state to disk."""
         try:
-            # Save capabilities from transfer_engine
-            caps_data = {}
-            for name, cap in engine.transfer_engine.capability_index.items():
-                caps_data[name] = {
-                    'name': cap.name,
-                    'faculty': cap.faculty,
-                    'description': cap.description,
-                    'input_contract': cap.input_contract,
-                    'output_contract': cap.output_contract,
-                    'version': cap.version,
-                    'requires': list(cap.requires),
-                    'provides': list(cap.provides),
+            heavy = force or (engine.cycle_count % self.save_interval == 0)
+            if heavy:
+                return self._save_heavy(engine)
+            # Light path: cycle count + GodMode only (small files)
+            with open(self.cycle_count_path, 'w') as f:
+                json.dump({'cycle_count': engine.cycle_count}, f)
+            god_mode = getattr(engine, '_god_mode', None)
+            if god_mode and hasattr(god_mode, '_state'):
+                state = god_mode._state
+                gm_data = {
+                    'cycles_completed': state.cycles_completed,
+                    'treasures_discovered': state.treasures_discovered,
+                    'monsters_resolved': state.monsters_resolved,
+                    'excelsior_fidelity': state.excelsior_fidelity,
+                    'last_cycle_time': state.last_cycle_time.isoformat() if state.last_cycle_time else None,
+                    'treasure_monster_lineage': state.treasure_monster_lineage,
                 }
-            with open(self.capabilities_path, 'w') as f:
-                json.dump(caps_data, f, indent=2)
-            
-            # Save morphisms from transfer_engine (dict of source_name -> list)
-            morphs_data = []
-            for source_name, morph_list in engine.transfer_engine.morphisms.items():
-                for morph in morph_list:
-                    morphs_data.append({
-                        'source': morph.source_capability.name,
-                        'target': morph.target_capability.name,
-                        'direction': morph.direction.value,
-                        'fidelity': morph.fidelity,
-                        'metadata': morph.metadata,
+                with open(self.god_mode_path, 'w') as f:
+                    json.dump(gm_data, f)
+            return True
+        except Exception as e:
+            print(f"[PERSIST] Save failed: {e}")
+            return False
+
+
+    @property
+    def consolidation_active(self):
+        """True once consolidation has archived entries (disables morphism recovery)."""
+        try:
+            return os.path.exists(self.archive_path) and os.path.getsize(self.archive_path) > 0
+        except OSError:
+            return False
+
+    ARCHIVE_MAX_BYTES = 100 * 1024 * 1024
+    ARCHIVE_KEEP_BYTES = 20 * 1024 * 1024
+
+    def _rotate_archive(self):
+        """Bound the archive: when it exceeds ARCHIVE_MAX_BYTES, keep the tail."""
+        try:
+            size = os.path.getsize(self.archive_path)
+            if size <= self.ARCHIVE_MAX_BYTES:
+                return
+            with open(self.archive_path, 'rb') as f:
+                f.seek(size - self.ARCHIVE_KEEP_BYTES)
+                tail = f.read()
+            # drop partial first line
+            nl = tail.find(b'\n')
+            if nl != -1:
+                tail = tail[nl + 1:]
+            with open(self.archive_path, 'wb') as f:
+                f.write(tail)
+            print(f"[PERSIST] Archive rotated: {size/1e6:.1f}MB -> {len(tail)/1e6:.1f}MB", flush=True)
+        except OSError:
+            pass
+
+    def _prune_dead_synthesis(self, engine):
+        """Prune synthesized capabilities that are dead ends: no outbound morphisms
+        and not referenced by meta-learner experiences. Archives everything removed
+        to capabilities_archive.jsonl (JSONL, append-only) so the operation is
+        reversible. Returns (pruned_caps, pruned_morphs)."""
+        self._rotate_archive()
+        idx = engine.transfer_engine.capability_index
+        morphs = engine.transfer_engine.morphisms
+
+        # Names referenced by meta-learner experiences (historical records)
+        referenced = set()
+        ml = getattr(engine, '_meta_learner', None)
+        buf = getattr(ml, 'experience_buffer', None) if ml is not None else None
+        if buf:
+            for e in buf:
+                if isinstance(e, dict):
+                    s = e.get('source'); t = e.get('target')
+                    if s: referenced.add(s)
+                    if t: referenced.add(t)
+
+        # Leaf synthesized caps: no outbound morphisms, not referenced
+        dead = [n for n in idx if '_synthesis' in n and n not in morphs and n not in referenced]
+        if not dead:
+            return 0, 0
+        deadset = set(dead)
+
+        archive_path = self.archive_path
+        pruned_morphs = 0
+        with open(archive_path, 'a') as f:
+            for n in dead:
+                cap = idx[n]
+                f.write(json.dumps({'capability': {
+                    'name': cap.name, 'faculty': cap.faculty, 'description': cap.description,
+                    'input_contract': cap.input_contract, 'output_contract': cap.output_contract,
+                    'version': cap.version, 'requires': list(cap.requires),
+                    'provides': list(cap.provides)}}) + '\n')
+            # Remove inbound morphisms whose target is dead
+            for source, mlist in list(morphs.items()):
+                keep = [m for m in mlist if m.target_capability.name not in deadset]
+                if len(keep) != len(mlist):
+                    for m in mlist:
+                        if m.target_capability.name in deadset:
+                            f.write(json.dumps({'morphism': {
+                                'source': m.source_capability.name,
+                                'target': m.target_capability.name,
+                                'direction': m.direction.value,
+                                'fidelity': m.fidelity,
+                                'metadata': m.metadata}}) + '\n')
+                            pruned_morphs += 1
+                    if keep:
+                        morphs[source] = keep
+                    else:
+                        del morphs[source]
+        for n in dead:
+            del idx[n]
+        return len(dead), pruned_morphs
+
+    def _save_heavy(self, engine) -> bool:
+        """Full state dump (capabilities, morphisms, excelsior, meta-learner, cycle count, GodMode)."""
+        try:
+            # Poisoned-state guard: never replace a larger canonical store with a drastically
+            # smaller live state (protects against partial-load bugs clobbering history).
+            # Disk counts are parsed once per process, then tracked in-memory.
+            try:
+                live_caps = len(engine.transfer_engine.capability_index)
+                live_morphs = sum(len(v) for v in engine.transfer_engine.morphisms.values())
+                if not hasattr(self, '_disk_caps_count'):
+                    self._disk_caps_count = None
+                    self._disk_morphs_count = None
+                    if os.path.exists(self.capabilities_path) and os.path.getsize(self.capabilities_path) > 100:
+                        with open(self.capabilities_path) as f:
+                            self._disk_caps_count = len(json.load(f))
+                    if os.path.exists(self.morphisms_path) and os.path.getsize(self.morphisms_path) > 100:
+                        with open(self.morphisms_path) as f:
+                            self._disk_morphs_count = len(json.load(f))
+                if self._disk_caps_count and live_caps < 0.5 * self._disk_caps_count:
+                    print(f"[PERSIST] REFUSED heavy save: live caps {live_caps} << disk {self._disk_caps_count}")
+                    return False
+                if self._disk_morphs_count and live_morphs < 0.5 * self._disk_morphs_count:
+                    print(f"[PERSIST] REFUSED heavy save: live morphs {live_morphs} << disk {self._disk_morphs_count}")
+                    return False
+            except Exception as e:
+                print(f"[PERSIST] Guard check failed, skipping heavy save: {e}")
+                return False
+            # Consolidation: prune dead-end synthesized capabilities before serializing.
+            # Reversible - pruned entries are archived to capabilities_archive.jsonl.
+            try:
+                pruned_caps, pruned_morphs = self._prune_dead_synthesis(engine)
+                if pruned_caps:
+                    print(f"[PERSIST] Consolidation: pruned {pruned_caps} dead-end synthesized caps, "
+                          f"{pruned_morphs} morphisms (archived)", flush=True)
+            except Exception as e:
+                print(f"[PERSIST] Consolidation skipped: {e}", flush=True)
+            # Save capabilities from transfer_engine (incremental: only new entries serialized)
+            cache = self._cap_frag_cache
+            if len(cache) > len(engine.transfer_engine.capability_index):
+                cache.clear()  # divergence guard: state shrank, rebuild
+            frags = []
+            for name, cap in engine.transfer_engine.capability_index.items():
+                frag = cache.get(name)
+                if frag is None:
+                    frag = json.dumps({
+                        'name': cap.name,
+                        'faculty': cap.faculty,
+                        'description': cap.description,
+                        'input_contract': cap.input_contract,
+                        'output_contract': cap.output_contract,
+                        'version': cap.version,
+                        'requires': list(cap.requires),
+                        'provides': list(cap.provides),
                     })
-            with open(self.morphisms_path, 'w') as f:
-                json.dump(morphs_data, f, indent=2)
+                    cache[name] = frag
+                frags.append(json.dumps(name) + ':' + frag)
+            with open(self.capabilities_path, 'w') as f:
+                f.write('{' + ','.join(frags) + '}')
+            self._disk_caps_count = len(engine.transfer_engine.capability_index)
             
-            # Save excelsior seed (private attribute _excelsior_convergence)
+            # Save morphisms from transfer_engine (incremental: append-only lists, fragment-cached)
+            mcache = self._morph_frag_cache
+            live_total = sum(len(v) for v in engine.transfer_engine.morphisms.values())
+            cached_total = sum(len(v) for v in mcache.values())
+            if cached_total > live_total or not set(mcache).issubset(engine.transfer_engine.morphisms):
+                mcache.clear()  # divergence guard: rebuild
+            frags = []
+            for source_name, morph_list in engine.transfer_engine.morphisms.items():
+                cached = mcache.setdefault(source_name, [])
+                for i, morph in enumerate(morph_list):
+                    # Entries are (key, frag); key captures every serialized field so
+                    # in-place replacement (exercise step, clamps) invalidates the cache.
+                    key = (morph.source_capability.name, morph.target_capability.name,
+                           morph.direction.value, morph.fidelity,
+                           frozenset((k, repr(v)) for k, v in morph.metadata.items()))
+                    if i < len(cached) and cached[i][0] == key:
+                        frags.append(cached[i][1])
+                    else:
+                        frag = json.dumps({
+                            'source': morph.source_capability.name,
+                            'target': morph.target_capability.name,
+                            'direction': morph.direction.value,
+                            'fidelity': morph.fidelity,
+                            'metadata': morph.metadata,
+                        })
+                        if i < len(cached):
+                            cached[i] = (key, frag)
+                        else:
+                            cached.append((key, frag))
+                        frags.append(frag)
+            with open(self.morphisms_path, 'w') as f:
+                f.write('[' + ','.join(frags) + ']')
+            self._disk_morphs_count = sum(len(v) for v in engine.transfer_engine.morphisms.values())
+
+            # Refresh warm-start snapshot (caps objects + lambda-free morph tuples)
+            try:
+                snap_morphs = []
+                for source_name, morph_list in engine.transfer_engine.morphisms.items():
+                    for m in morph_list:
+                        snap_morphs.append((m.source_capability.name, m.target_capability.name,
+                                            m.direction.value, m.fidelity, m.metadata))
+                with open(self.snapshot_path, 'wb') as f:
+                    pickle.dump({'capabilities': engine.transfer_engine.capability_index,
+                                 'morphs': snap_morphs}, f, protocol=pickle.HIGHEST_PROTOCOL)
+                cs = os.stat(self.capabilities_path)
+                ms = os.stat(self.morphisms_path)
+                with open(self.snapshot_meta_path, 'w') as f:
+                    f.write(json.dumps({'caps_size': cs.st_size, 'caps_mtime_ns': cs.st_mtime_ns,
+                                        'morphs_size': ms.st_size, 'morphs_mtime_ns': ms.st_mtime_ns}))
+            except Exception as e:
+                print(f"[PERSIST] Snapshot write skipped: {e}")
+            
+            # Save excelsior seed AND convergence tracking
             exc = getattr(engine, '_excelsior_convergence', None)
+            seed = getattr(engine, '_excelsior_seed', None)
             excelsior_data = {
-                'generation': exc.generation if exc else 0,
-                'seed_morphisms': len(exc.seed_morphisms) if exc else 0,
-                'best_fidelity': exc.best_fidelity if exc else 0.0,
+                'generation': exc.generation if exc else (seed.generation if seed else 0),
+                'seed_morphisms': len(exc.seed_morphisms) if exc else (len(seed.transfer_morphisms) if seed else 0),
+                'best_fidelity': exc.best_fidelity if exc else (seed.max_fidelity() if seed else 0.0),
+                # Save actual seed state for full restoration
+                'seed': {
+                    'generation': seed.generation if seed else 0,
+                    'transfer_morphisms': [
+                        {
+                            'source': m.source_capability.name,
+                            'target': m.target_capability.name,
+                            'direction': m.direction.value,
+                            'fidelity': m.fidelity,
+                            'metadata': m.metadata,
+                        }
+                        for m in seed.transfer_morphisms
+                    ] if seed else [],
+                    'sub_seeds': [
+                        {
+                            'generation': s.generation,
+                            'transfer_morphisms': [
+                                {
+                                    'source': m.source_capability.name,
+                                    'target': m.target_capability.name,
+                                    'direction': m.direction.value,
+                                    'fidelity': m.fidelity,
+                                    'metadata': m.metadata,
+                                }
+                                for m in s.transfer_morphisms
+                            ],
+                        }
+                        for s in seed.sub_seeds
+                    ] if seed else [],
+                } if seed else None,
             }
             with open(self.excelsior_path, 'w') as f:
-                json.dump(excelsior_data, f, indent=2)
+                f.write(json.dumps(excelsior_data))
             
             # Save meta-learner (private attribute _meta_learner)
             ml = getattr(engine, '_meta_learner', None)
@@ -77,7 +318,7 @@ class PersistenceManager:
                     'discovery_count': len(ml.discovered_programs) if hasattr(ml, 'discovered_programs') else 0,
                 }
                 with open(self.meta_learner_path, 'w') as f:
-                    json.dump(ml_data, f, indent=2)
+                    f.write(json.dumps(ml_data))
             
             # Save recursive programs
             if hasattr(engine, 'recursive_programs'):
@@ -91,24 +332,95 @@ class PersistenceManager:
                         'transfer_function': str(prog.transfer_function) if prog.transfer_function else None,
                     }
                 with open(self.recursive_programs_path, 'w') as f:
-                    json.dump(rp_data, f, indent=2)
+                    json.dump(rp_data, f)
             
             # Save cycle count
             with open(self.cycle_count_path, 'w') as f:
                 json.dump({'cycle_count': engine.cycle_count}, f)
             
+            # Save GodMode state if present
+            god_mode = getattr(engine, '_god_mode', None)
+            if god_mode and hasattr(god_mode, '_state'):
+                state = god_mode._state
+                gm_data = {
+                    'cycles_completed': state.cycles_completed,
+                    'treasures_discovered': state.treasures_discovered,
+                    'monsters_resolved': state.monsters_resolved,
+                    'excelsior_fidelity': state.excelsior_fidelity,
+                    'last_cycle_time': state.last_cycle_time.isoformat() if state.last_cycle_time else None,
+                    'treasure_monster_lineage': state.treasure_monster_lineage,
+                }
+                with open(self.god_mode_path, 'w') as f:
+                    json.dump(gm_data, f)
+                print(f"[PERSIST] Saved GodMode state: {state.cycles_completed} cycles, {len(state.treasure_monster_lineage)} lineage entries")
+
+            assim_store = getattr(engine, '_assimilation_store', None)
+            if assim_store:
+                with open(self.assimilation_path, 'w', encoding='utf-8') as f:
+                    json.dump(assim_store, f, ensure_ascii=False)
+                print(f"[PERSIST] Saved assimilation store: {len(assim_store)} records")
+
+            concept_dict = getattr(engine, '_concept_dictionary', None)
+            if concept_dict:
+                with open(self.concept_path, 'w', encoding='utf-8') as f:
+                    json.dump(concept_dict.to_dict(), f, ensure_ascii=False)
+                print(f"[PERSIST] Saved concept dictionary: {len(concept_dict.entries)} concepts, {len(concept_dict.relations)} relations, digest {concept_dict.digest()[:12]}")
+
             return True
         except Exception as e:
             print(f"[PERSIST] Save failed: {e}")
             return False
     
+    def _snapshot_valid(self) -> bool:
+        """True when snapshot.pkl exists and its meta matches the canonical JSON files."""
+        try:
+            if not (os.path.exists(self.snapshot_path) and os.path.exists(self.snapshot_meta_path)
+                    and os.path.exists(self.capabilities_path) and os.path.exists(self.morphisms_path)):
+                return False
+            with open(self.snapshot_meta_path) as f:
+                meta = json.load(f)
+            cs = os.stat(self.capabilities_path)
+            ms = os.stat(self.morphisms_path)
+            return (meta.get('caps_size') == cs.st_size and meta.get('caps_mtime_ns') == cs.st_mtime_ns
+                    and meta.get('morphs_size') == ms.st_size and meta.get('morphs_mtime_ns') == ms.st_mtime_ns)
+        except Exception:
+            return False
+
     def load_engine_state(self, engine) -> bool:
         """Load engine state from disk."""
         try:
             loaded = False
-            
+            snapshot_ok = False
+
+            # Warm-start: use pickled snapshot when it matches the canonical JSON files
+            if self._snapshot_valid():
+                try:
+                    with open(self.snapshot_path, 'rb') as f:
+                        snap = pickle.load(f)
+                    from Core.mathematics.transfer_learning import CapabilityMorphism as _CM, TransferDirection as _TD
+                    engine.transfer_engine.capability_index = dict(snap['capabilities'])
+                    identity = lambda x: x  # placeholder transfer function, same as JSON path
+                    TD = _TD
+                    CM = _CM
+                    idx = engine.transfer_engine.capability_index
+                    register = engine.transfer_engine.register_morphism
+                    for s_name, t_name, d, fid, md in snap['morphs']:
+                        source = idx.get(s_name)
+                        target = idx.get(t_name)
+                        if source and target:
+                            register(CM(source_capability=source, target_capability=target,
+                                        direction=TD(d), transfer_function=identity,
+                                        fidelity=fid, metadata=md))
+                    loaded = True
+                    snapshot_ok = True
+                    print(f"[PERSIST] Snapshot restore: {len(idx)} capabilities, {len(snap['morphs'])} morphisms")
+                except Exception as e:
+                    print(f"[PERSIST] Snapshot restore failed, falling back to JSON: {e}")
+                    engine.transfer_engine.capability_index = {}
+                    engine.transfer_engine.morphisms = {}
+
             # Load capabilities into transfer_engine
-            if os.path.exists(self.capabilities_path):
+            if not snapshot_ok and os.path.exists(self.capabilities_path):
                 with open(self.capabilities_path, 'r') as f:
                     caps_data = json.load(f)
                 for name, data in caps_data.items():
@@ -127,7 +439,7 @@ class PersistenceManager:
                 print(f"[PERSIST] Loaded {len(caps_data)} capabilities")
             
             # Load morphisms (requires capabilities loaded first)
-            if os.path.exists(self.morphisms_path):
+            if not snapshot_ok and os.path.exists(self.morphisms_path):
                 with open(self.morphisms_path, 'r') as f:
                     morphs_data = json.load(f)
                 for data in morphs_data:
@@ -163,17 +475,95 @@ class PersistenceManager:
                 print(f"[PERSIST] Restored cycle count: {engine.cycle_count}")
                 loaded = True
             
-            # Load excelsior state (private attribute _excelsior_convergence)
+            # Load excelsior state AND restore actual seed
             if os.path.exists(self.excelsior_path):
                 with open(self.excelsior_path, 'r') as f:
                     exc_data = json.load(f)
-                exc = getattr(engine, '_excelsior_convergence', None)
-                if exc:
-                    exc.generation = exc_data.get('generation', 0)
-                    exc.best_fidelity = exc_data.get('best_fidelity', 0.0)
+                
+                # Store excelsior data on engine for later application (convergence not created yet)
+                engine._persisted_excelsior_data = exc_data
+                
+                # Restore actual seed if saved (seed can be created now)
+                seed_data = exc_data.get('seed')
+                if seed_data:
+                    from Core.mathematics.transfer_learning import CapabilityMorphism, TransferDirection
+                    from Core.mathematics.deep_cross_transfer import TransferSeed
+                    
+                    # Reconstruct morphisms
+                    def reconstruct_morphs(morph_list):
+                        morphs = []
+                        for m in morph_list:
+                            source = engine.transfer_engine.capability_index.get(m['source'])
+                            target = engine.transfer_engine.capability_index.get(m['target'])
+                            if source and target:
+                                morph = CapabilityMorphism(
+                                    source_capability=source,
+                                    target_capability=target,
+                                    direction=TransferDirection(m['direction']),
+                                    transfer_function=lambda x: x,
+                                    fidelity=m['fidelity'],
+                                    metadata=m.get('metadata', {}),
+                                )
+                                morphs.append(morph)
+                        return tuple(morphs)
+                    
+                    # Reconstruct sub-seeds
+                    sub_seeds = []
+                    for s_data in seed_data.get('sub_seeds', []):
+                        sub_morphs = reconstruct_morphs(s_data.get('transfer_morphisms', []))
+                        if sub_morphs:
+                            sub_seed = TransferSeed(
+                                essence=None,
+                                transfer_morphisms=sub_morphs,
+                                sub_seeds=(),
+                                generation=s_data.get('generation', 0),
+                                fidelity_threshold=0.0,
+                            )
+                            sub_seeds.append(sub_seed)
+                    
+                    # Reconstruct main seed
+                    main_morphs = reconstruct_morphs(seed_data.get('transfer_morphisms', []))
+                    if main_morphs:
+                        engine._excelsior_seed = TransferSeed(
+                            essence=None,
+                            transfer_morphisms=main_morphs,
+                            sub_seeds=tuple(sub_seeds),
+                            generation=seed_data.get('generation', 0),
+                            fidelity_threshold=0.0,
+                        )
+                        print(f"[PERSIST] Restored excelsior seed: gen={engine._excelsior_seed.generation}, morphs={len(main_morphs)}, sub_seeds={len(sub_seeds)}")
+                
                 print(f"[PERSIST] Restored excelsior: gen={exc_data.get('generation', 0)}, fid={exc_data.get('best_fidelity', 0.0)}")
                 loaded = True
             
+            # Load GodMode state if present
+            if os.path.exists(self.god_mode_path):
+                with open(self.god_mode_path, 'r') as f:
+                    gm_data = json.load(f)
+                # Store for later application when GodMode is created
+                engine._persisted_god_mode_data = gm_data
+                print(f"[PERSIST] Loaded GodMode state: {gm_data.get('cycles_completed', 0)} cycles, {len(gm_data.get('treasure_monster_lineage', []))} lineage entries")
+                loaded = True
+
+            # Restore distilled assimilation store (knowledge bodies, no code)
+            if os.path.exists(self.assimilation_path):
+                try:
+                    with open(self.assimilation_path, 'r', encoding='utf-8') as f:
+                        engine._assimilation_store = json.load(f)
+                    print(f"[PERSIST] Loaded assimilation store: {len(engine._assimilation_store)} records")
+                except Exception as ae:
+                    print(f"[PERSIST] Assimilation store load failed (non-fatal): {ae}")
+
+            # Restore concept dictionary (deterministic SCM layer)
+            if os.path.exists(self.concept_path):
+                try:
+                    from Core.concept_model import ConceptDictionary
+                    with open(self.concept_path, 'r', encoding='utf-8') as f:
+                        engine._concept_dictionary = ConceptDictionary.from_dict(json.load(f))
+                    print(f"[PERSIST] Loaded concept dictionary: {len(engine._concept_dictionary.entries)} concepts")
+                except Exception as ce:
+                    print(f"[PERSIST] Concept dictionary load failed (non-fatal): {ce}")
+
             return loaded
         except Exception as e:
             print(f"[PERSIST] Load failed: {e}")
@@ -194,7 +584,16 @@ class PersistenceManager:
                 'excelsior_fidelity': exc.best_fidelity if exc else 0.0,
             }
             with open(checkpoint_path, 'w') as f:
-                json.dump(data, f, indent=2)
+                json.dump(data, f)
+            # Prune old checkpoints, keep last 10
+            try:
+                cks = [fn for fn in os.listdir(self.state_dir) if fn.startswith("checkpoint_cycle_")]
+                if len(cks) > 10:
+                    cks.sort(key=lambda fn: int(fn.split('_')[2].split('.')[0]))
+                    for fn in cks[:-10]:
+                        os.remove(os.path.join(self.state_dir, fn))
+            except Exception:
+                pass
             return True
         except Exception as e:
             print(f"[PERSIST] Checkpoint failed: {e}")

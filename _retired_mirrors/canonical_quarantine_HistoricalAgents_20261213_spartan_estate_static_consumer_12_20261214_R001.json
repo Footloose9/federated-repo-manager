@@ -1,0 +1,41 @@
+{
+  "summary": {
+    "importer": "packages/locales",
+    "files": 1,
+    "parsed": 1,
+    "parse_or_read_errors": 0,
+    "source_readback_errors": 0,
+    "directory_errors": 0,
+    "references": 0,
+    "dispositions": {},
+    "declared_names": 0,
+    "referenced_declared_names": 0,
+    "unreferenced_declared_names": []
+  },
+  "graph_source": {
+    "sha256": "06583a768ea2a32850550c24b64e32f3d153ebace451c114ea3fee6fbe96b843",
+    "bytes": 4941022
+  },
+  "mapping_source": {
+    "sha256": "d64e9aa596dbd13ac6fda37090a328df381c166792111024b68680ecf49575fe",
+    "bytes": 696971
+  },
+  "parser_source": {
+    "sha256": "82d72e197e27bf909ae10ffc8d1a969aeb94fe96ec96c4e9cb685a0a8229e40c",
+    "bytes": 513377
+  },
+  "records": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\locales\\index.js",
+      "refs": [],
+      "sha256": "3edfd5fb61d8ae34718ea9b277c58cb3fa80a469aa6241b6d8668e5dd3756fdf",
+      "bytes": 10,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    }
+  ],
+  "directory_errors": [],
+  "scope": "Current historical checkout source AST observations; syntactic require may be shadowed; aliases, dynamic expressions and actual runtime execution unresolved. No application code executed.",
+  "authority_effect": "NONE",
+  "native_root_accepted": false
+}

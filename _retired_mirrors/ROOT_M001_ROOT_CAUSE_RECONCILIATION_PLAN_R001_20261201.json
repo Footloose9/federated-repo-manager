@@ -1,0 +1,273 @@
+{
+  "schema": "BG_ROOT_M001_ROOT_CAUSE_RECONCILIATION_DAG_R001",
+  "faculties": {
+    "Cyclops": "observe current state and causal frontier",
+    "Anima": "preserve purpose, constitutional intent, and learning",
+    "PPD": "prioritize the earliest eligible causal edge",
+    "Spartan": "reason, coordinate evidence, and assimilate faculties",
+    "GADFLY": "challenge premises, scope, and causal claims",
+    "SCM": "adjudicate evidence, provenance, and promotion",
+    "Librarian": "bind source generation and durable knowledge acceptance",
+    "Bestiary": "classify recurring monsters and prevented recurrence",
+    "TraceGap": "identify missing causal edges",
+    "Pneuma": "preserve continuity and resume anchors",
+    "Hive/Foreman": "coordinate bounded owner-local continuation",
+    "Hermes": "relay human intent and render readback"
+  },
+  "invariants": [
+    "scope/effect separation",
+    "source generation before consumer promotion",
+    "candidate is not native acceptance",
+    "model output is not authority",
+    "protected hold is exact not global",
+    "every effect requires rollback and readback",
+    "learning requires durable acknowledgement and changed later behavior"
+  ],
+  "steps": [
+    {
+      "id": "C0_SEMANTIC_SCOPE",
+      "title": "Separate development scope from exact effect safety",
+      "depends_on": [],
+      "status": "VERIFIED",
+      "effect_scope": "NONE",
+      "protected": false,
+      "faculties": [
+        "Spartan",
+        "GADFLY",
+        "SCM",
+        "Bestiary"
+      ],
+      "exit": "No owner-local reversible path becomes a global blocker."
+    },
+    {
+      "id": "C1_SOURCE_GENERATION",
+      "title": "Reconcile R182/R177/R176 source generation and R313 CAS custody",
+      "depends_on": [
+        "C0_SEMANTIC_SCOPE"
+      ],
+      "status": "OPEN",
+      "effect_scope": "READ_ONLY_QA",
+      "protected": false,
+      "faculties": [
+        "Cyclops",
+        "Spartan",
+        "GADFLY",
+        "SCM",
+        "Librarian",
+        "TraceGap"
+      ],
+      "exit": "Exact current source, generation, pins, and rollback preimage are cold-read and aligned."
+    },
+    {
+      "id": "C2_PPD_ELIGIBILITY",
+      "title": "Recompute PPD priority from current source only",
+      "depends_on": [
+        "C1_SOURCE_GENERATION"
+      ],
+      "status": "OPEN",
+      "effect_scope": "READ_ONLY_QA",
+      "protected": false,
+      "faculties": [
+        "Cyclops",
+        "PPD",
+        "Spartan",
+        "SCM"
+      ],
+      "exit": "PPD selects one eligible reversible operation without inventing a hard prerequisite."
+    },
+    {
+      "id": "C3_FACULTY_HANDOFF",
+      "title": "Deliver one typed closure-first handoff to Anima/Cyclops/PPD",
+      "depends_on": [
+        "C2_PPD_ELIGIBILITY"
+      ],
+      "status": "PARTIAL",
+      "effect_scope": "REVERSIBLE_SOURCE",
+      "protected": false,
+      "faculties": [
+        "Anima",
+        "Cyclops",
+        "PPD",
+        "Spartan",
+        "GADFLY",
+        "SCM",
+        "Hermes"
+      ],
+      "exit": "Existing consumer returns durable receipt with action/not-performed and provenance fields."
+    },
+    {
+      "id": "C4_LIBRARIAN_ACK",
+      "title": "Obtain native Librarian/learning acknowledgement",
+      "depends_on": [
+        "C3_FACULTY_HANDOFF"
+      ],
+      "status": "OPEN",
+      "effect_scope": "PROTECTED_EFFECT",
+      "protected": true,
+      "faculties": [
+        "Librarian",
+        "SCM",
+        "Anima",
+        "Pneuma"
+      ],
+      "exit": "Selected native receiver ingests exact lesson and cold-read durable acknowledgement."
+    },
+    {
+      "id": "C5_DOWNSTREAM_ACCEPTANCE",
+      "title": "Obtain downstream consumer acceptance",
+      "depends_on": [
+        "C3_FACULTY_HANDOFF",
+        "C4_LIBRARIAN_ACK"
+      ],
+      "status": "OPEN",
+      "effect_scope": "PROTECTED_EFFECT",
+      "protected": true,
+      "faculties": [
+        "Spartan",
+        "Librarian",
+        "Pneuma",
+        "Hive/Foreman"
+      ],
+      "exit": "Incumbent downstream consumer returns independent acceptance."
+    },
+    {
+      "id": "C6_PERSISTENT_DISPATCHER",
+      "title": "Close persistent incumbent dispatcher and natural continuation",
+      "depends_on": [
+        "C3_FACULTY_HANDOFF",
+        "C5_DOWNSTREAM_ACCEPTANCE"
+      ],
+      "status": "OPEN",
+      "effect_scope": "PROTECTED_EFFECT",
+      "protected": true,
+      "faculties": [
+        "Cyclops",
+        "Anima",
+        "PPD",
+        "Pneuma",
+        "Hive/Foreman",
+        "Bestiary"
+      ],
+      "exit": "Two material cycles produce changed frontier/behavior without another prompt."
+    },
+    {
+      "id": "C7_EFFECT_OWNER",
+      "title": "Evaluate exact protected effect admission",
+      "depends_on": [
+        "C6_PERSISTENT_DISPATCHER"
+      ],
+      "status": "LAST_HOLD",
+      "effect_scope": "PROTECTED_EFFECT",
+      "protected": true,
+      "faculties": [
+        "Spartan",
+        "GADFLY",
+        "SCM",
+        "Librarian",
+        "Hive/Foreman"
+      ],
+      "exit": "Exact owner, lease, generation, rollback, readback, and post-readback GADFLY pass."
+    }
+  ],
+  "observed_control_plane": {
+    "currentness": "CURRENT",
+    "human_gate_count": 0,
+    "ready_work_count": 0,
+    "foreman": "PASS",
+    "hive": "PASS",
+    "authority_effect": "NONE",
+    "native_root_accepted": false,
+    "stale_worker_presence_records": 315
+  },
+  "selected_next": {
+    "id": "C1_SOURCE_GENERATION",
+    "title": "Reconcile R182/R177/R176 source generation and R313 CAS custody",
+    "depends_on": [
+      "C0_SEMANTIC_SCOPE"
+    ],
+    "status": "OPEN",
+    "effect_scope": "READ_ONLY_QA",
+    "protected": false,
+    "faculties": [
+      "Cyclops",
+      "Spartan",
+      "GADFLY",
+      "SCM",
+      "Librarian",
+      "TraceGap"
+    ],
+    "exit": "Exact current source, generation, pins, and rollback preimage are cold-read and aligned."
+  },
+  "executed_read_only_step": {
+    "id": "C1_SOURCE_GENERATION",
+    "status": "PASS_SOURCE_RECEIPT_READBACK_ONLY",
+    "source_receipts": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R313_R115F_SOURCE_GENERATION_RECONCILIATION_R001_20261129\\SOURCE_GENERATION_RECONCILIATION_MANIFEST.json",
+        "sha256": "7DCA22B3C3346BE3360A7E9C1634E908CC18360D7AE96383C1CE74A442D428D1",
+        "status": "PASS_SOURCE_ONLY_RECONCILIATION_MANIFEST",
+        "native_root_accepted": false,
+        "selected_source_modified": false
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R313_R115F_SOURCE_GENERATION_RECONCILIATION_R001_20261129\\SOURCE_GENERATION_RECONCILIATION_RESULT.json",
+        "sha256": "65765C6AE9AB5B39E5766B936DA87BF7163183777B63AC32E3409406F182F70B",
+        "status": "PASS_SOURCE_ONLY_RECONCILIATION_WITH_RUNTIME_CONTEXT_HOLD",
+        "native_root_accepted": false,
+        "selected_source_modified": false
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R109C_R182_PENDING_TAIL_COLD_REVIEW_20261125_K8M4\\R109C_FINAL_EVIDENCE.json",
+        "sha256": "D15AE8AAF4D513E0FED78730AB40DF40EEF9F86A9EAA22582130ED9CF87E8DB0",
+        "status": "PASS_EXACT_PENDING_REVIEW_TAIL_AND_24_CONTRACT_PRECONDITIONS",
+        "native_root_accepted": false,
+        "selected_source_modified": null
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R109C_R182_PENDING_TAIL_COLD_REVIEW_20261125_K8M4\\ROOT_WORK.json",
+        "sha256": "08A3100058F116C1EDB0B799528DC51EC4AE24491B31EE5C0A672F663EFF3C03",
+        "status": "PASS_EXACT_PENDING_REVIEW_TAIL_AND_24_CONTRACT_PRECONDITIONS",
+        "native_root_accepted": null,
+        "selected_source_modified": null
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R177_R182_DYNAMIC_HEAD_R011_20261121_P8L2\\R011_GENERATION_AWARE_1960_TO_702_SOURCE_COLD_QA.json",
+        "sha256": "5FAC87F4FB554575398883BC09928648DE451A029048C1518AE37E9AAE0D18BB",
+        "status": "PASS_R011_CURRENT_DYNAMIC_SELECTED_GIT_1960_CONTRACT_R182_702_COLD",
+        "native_root_accepted": false,
+        "selected_source_modified": null
+      }
+    ],
+    "selected_source_modified": false,
+    "protected_effects": 0,
+    "authority_effect": "NONE"
+  },
+  "remaining_sequence": [
+    "C1_SOURCE_GENERATION",
+    "C2_PPD_ELIGIBILITY",
+    "C3_FACULTY_HANDOFF",
+    "C4_LIBRARIAN_ACK",
+    "C5_DOWNSTREAM_ACCEPTANCE",
+    "C6_PERSISTENT_DISPATCHER",
+    "C7_EFFECT_OWNER"
+  ],
+  "root_cause_method": [
+    "observe with Cyclops",
+    "preserve purpose with Anima",
+    "prioritize with PPD",
+    "reason/challenge with Spartan and GADFLY",
+    "adjudicate with SCM",
+    "bind provenance with Librarian",
+    "classify recurrence with Bestiary/TraceGap",
+    "preserve continuity with Pneuma",
+    "coordinate through existing Hive/Foreman",
+    "relay/read back through Hermes"
+  ],
+  "prohibited": [
+    "new scheduler",
+    "new registry",
+    "new authority plane",
+    "self-issued native lease",
+    "protected mutation before exact gate"
+  ]
+}

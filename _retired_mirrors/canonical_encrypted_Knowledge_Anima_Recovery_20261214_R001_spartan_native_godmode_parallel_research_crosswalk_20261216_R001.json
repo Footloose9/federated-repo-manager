@@ -1,0 +1,187 @@
+{
+  "review": {
+    "sha256": "43e6f41c007ce590fa558ad371f7147ce5aa47160a7788e966c057242910c1fb",
+    "bytes": 5215
+  },
+  "checkpoint": {
+    "sha256": "dcc6c96575810b72e0d0386bdfc34346ba4b0d33be2872eaaf8e398578b2deda",
+    "bytes": 354493
+  },
+  "cold_verified": true,
+  "material": {
+    "contract": "native_godmode_parallel_research_crosswalk_v1",
+    "prior": {
+      "sha256": "68cefac5563ef2c07e07f8fb1c66656a0c6b29f4f78a3f2fc12736efe463af16",
+      "bytes": 346605
+    },
+    "older_receipt": {
+      "path": "R:\\FabricaUltima\\quarantine\\spartan_god_mode_successor_candidate_qualification_20261215_R002.json",
+      "pin": {
+        "sha256": "13878b9acb61b1dec507947fb38100a8cb8a42e0e6e5659783b7b58ddaa1c3fa",
+        "bytes": 4122
+      }
+    },
+    "later_receipt": {
+      "path": "R:\\FabricaUltima\\quarantine\\spartan_godmode_reconciliation_addendum_20261216_R001.json",
+      "pin": {
+        "sha256": "c052e33fae458a037d8f2b48a744b0d95eb37dce2a89aa449713b01a2daac265",
+        "bytes": 6298
+      }
+    },
+    "candidates": [
+      {
+        "candidate": "R019",
+        "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-12-15\\ACPX_ACCEPTED_UPSTREAM_QUALIFICATION\\native-clean-inheritance-R019\\Core\\autonomous_integration.py",
+        "recorded_old_hash": "66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386",
+        "actual": {
+          "sha256": "66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386",
+          "bytes": 105888
+        },
+        "old_hash_matches": true,
+        "syntax": "PASS",
+        "syntax_error": null,
+        "later_bootstrap_receipts": [
+          {
+            "receipt_path": "R:\\FabricaUltima\\quarantine\\spartan_reconciled_bootstrap_R019_result_20261216.json",
+            "recorded_identity": "1f0af0ae7b2af7432677653944e820b4a197df93ccd6d4f98b62f9ba7eaaecbd",
+            "actual_receipt": {
+              "sha256": "1f0af0ae7b2af7432677653944e820b4a197df93ccd6d4f98b62f9ba7eaaecbd",
+              "bytes": 619
+            },
+            "receipt_matches": true,
+            "reported_status": "RECONCILED_BOOTSTRAP_PASS",
+            "shared_bus": true,
+            "activity_enabled": true,
+            "daemon_running": false
+          }
+        ]
+      },
+      {
+        "candidate": "R021",
+        "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-12-15\\ACPX_ACCEPTED_UPSTREAM_QUALIFICATION\\native-composition-R021\\autonomous_integration.py",
+        "recorded_old_hash": "276e6ed2639b7611fe24dce0aab2eb1fef78f1b8951b94f1ac31116aadc013e4",
+        "actual": {
+          "sha256": "e7bf60f795adecb06bd69766a2e353ee52df990eb34dd1e5b30a0c870e7ae976",
+          "bytes": 108866
+        },
+        "old_hash_matches": false,
+        "syntax": "PASS",
+        "syntax_error": null,
+        "later_bootstrap_receipts": [
+          {
+            "receipt_path": "R:\\FabricaUltima\\quarantine\\spartan_reconciled_bootstrap_R021_result_20261216.json",
+            "recorded_identity": "fb08365acf826ec75ef448efc4a8117e40d4859837aa56bd0189cc1a3e578abf",
+            "actual_receipt": {
+              "sha256": "fb08365acf826ec75ef448efc4a8117e40d4859837aa56bd0189cc1a3e578abf",
+              "bytes": 619
+            },
+            "receipt_matches": true,
+            "reported_status": "RECONCILED_BOOTSTRAP_PASS",
+            "shared_bus": true,
+            "activity_enabled": true,
+            "daemon_running": false
+          }
+        ]
+      },
+      {
+        "candidate": "R021-latest",
+        "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-12-15\\ACPX_ACCEPTED_UPSTREAM_QUALIFICATION\\native-composition-R021\\autonomous_integration.latest.py",
+        "recorded_old_hash": null,
+        "actual": {
+          "sha256": "7c970b54246cefdd8d8f4c8a44be02c7561574f6738a095a2189c632991e74c9",
+          "bytes": 112302
+        },
+        "old_hash_matches": false,
+        "syntax": "FAIL",
+        "syntax_error": {
+          "message": "expected 'except' or 'finally' block",
+          "line": 1589
+        },
+        "later_bootstrap_receipts": []
+      }
+    ],
+    "receiver": {
+      "path": "R:\\FabricaUltima\\quarantine\\god_mode_receiver_reconciled_candidate_20261216_R001.py",
+      "actual": {
+        "sha256": "608b0c6c8dcb8e1783ecb5ca1ffc4a177ba34dbd9452eb2f82a3187637f604b9",
+        "bytes": 16776
+      },
+      "matches_receipt": true
+    },
+    "durable_replay_receipt": {
+      "path": "R:\\FabricaUltima\\quarantine\\spartan_durable_replay_candidate_probe_20261216_R001.json",
+      "actual": {
+        "sha256": "47f6339d6c3ff29e6ef7de6ba1c1bd656e9d8e121b7c0d558887a1bbf85dbe09",
+        "bytes": 869
+      },
+      "matches_receipt": true,
+      "reported_status": "DURABLE_REPLAY_CANDIDATE_PASS"
+    },
+    "cycle_reports": [
+      {
+        "candidate": "R019",
+        "path": "R:\\FabricaUltima\\quarantine\\spartan_godmode_alias_cycle_R019_R002_result_20261216.json",
+        "exists": true,
+        "pin": {
+          "sha256": "f572720ae8ef2d03888059e7993bbb75c6198d1b157436a9ee52774be81fb293",
+          "bytes": 2008
+        },
+        "reported_status": "ALIAS_CYCLE_OPEN_GATE",
+        "keys": [
+          "artifact",
+          "candidate",
+          "candidate_path",
+          "authority_effect",
+          "production_mutation",
+          "simulation_only",
+          "candidate_sha256",
+          "status",
+          "bootstrap",
+          "pre_cycle_event_state",
+          "cycle_result",
+          "cycle_error"
+        ],
+        "recorded_checks": null,
+        "error": null
+      },
+      {
+        "candidate": "R021",
+        "path": "R:\\FabricaUltima\\quarantine\\spartan_godmode_alias_cycle_R021_R002_result_20261216.json",
+        "exists": false
+      }
+    ],
+    "challenges": [
+      {
+        "observation": {
+          "sha256": "cdf00108a2724145defb5aac44f24bc9a88e06ec31d77a5a4e0c6ffce83aeada",
+          "bytes": 1586
+        },
+        "event": "c0eae3bef44845a6ac7a0c4d6a99900a",
+        "supported": false
+      },
+      {
+        "observation": {
+          "sha256": "d2240fa6334fcb62b5721048b5b98ac050561518eae5f4a74c38ad246bb6b661",
+          "bytes": 1592
+        },
+        "event": "8579c2a0674446d19b7ca8f97d5353ae",
+        "supported": true
+      },
+      {
+        "observation": {
+          "sha256": "1e9beb63a5f4662964282d3713d48496b2474e5dec6d4cd2bd328ff5f4914e85",
+          "bytes": 991
+        },
+        "event": "f8d880f46afe4a55a1858aada3ba6fc5",
+        "supported": false
+      }
+    ],
+    "limitations": [
+      "hash agreement establishes exact receipt identity, not correctness of every reported test",
+      "no candidate imported, executed, promoted or modified",
+      "no source deletion or overwrite",
+      "historical receipt scope differs from actual clean estate adoption"
+    ],
+    "authority_effect": "NONE"
+  }
+}

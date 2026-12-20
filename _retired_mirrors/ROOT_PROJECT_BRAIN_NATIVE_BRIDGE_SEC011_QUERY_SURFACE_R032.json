@@ -1,0 +1,158 @@
+{
+  "schema": "BG_ROOT_PROJECT_BRAIN_NATIVE_BRIDGE_SEC011_QUERY_SURFACE_R032",
+  "checkpoint_compatibility": "ROOT_PROJECT_CHECKPOINT_R001",
+  "receipt_type": "read_only_project_brain_native_bridge_source_discovery",
+  "status": "PASS_NATIVE_BRIDGE_CURRENTNESS_SEC011_QUERY_NOT_EXPOSED",
+  "created_utc": "2026-10-28T10:37:49.734808Z",
+  "heartbeat_trigger_utc": "2026-10-28T10:36:34.831Z",
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SEC011_ASSURANCE_READ_MODEL_REGRESSION_R031.json",
+    "sha256": "3F1183DB2B26038C353023EE42D938F29B801888F5A5018FB89D22A438486B63",
+    "preserved_unchanged": true
+  },
+  "root_observation_gate": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "protected_store_mutation": false
+  },
+  "bounded_task": {
+    "objective": "Use the existing owner-local Project Brain stdio bridge through its supported read-only MCP surface, inventory exposed tools, and call only currentness/status/Ready Work/worker/Foreman/human-gate reads to determine whether SEC-011 has a query route.",
+    "bridge_path": "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\tools\\pb_local_bridge_mcp_stdio.py",
+    "bridge_root": "C:\\Users\\iamhu\\OpenClaw",
+    "execution_mode": "python -I bridge.py --root C:\\Users\\iamhu\\OpenClaw; coordination writes disabled",
+    "network_used": false,
+    "credentials_handled": false,
+    "protected_effects": false,
+    "authority_granted": false,
+    "canonical_mutation": false
+  },
+  "bridge_source": {
+    "sha256": "1ACD33D146FFAD26A2F2D529F2D9707C8D1AD697F444B794E1B524A256D07E08",
+    "initialize_protocol": "2025-11-25",
+    "server_name": "project-brain-local-bridge",
+    "server_version": "0.7.0",
+    "tool_surface_generation": "PB_MCP_SURFACE_V3_14_WORK_DISCOVERY",
+    "tool_count": 22,
+    "sec011_query_exposed": false,
+    "assurance_or_benchmark_query_exposed": false,
+    "read_tools_verified": [
+      "brain_currentness",
+      "brain_status",
+      "brain_ready_work",
+      "brain_worker_presence",
+      "brain_foreman_status",
+      "brain_human_gates"
+    ]
+  },
+  "project_brain_native_readback": {
+    "currentness": {
+      "status": "CURRENT",
+      "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+      "brain_store_hash_match": true,
+      "brain_store_hash_prefix": "a85375fcb35b",
+      "repository_main_ref": null,
+      "repository_sync_state": "UNAVAILABLE",
+      "runtime_repository_lineage": "UNKNOWN"
+    },
+    "runtime_manifest": {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\PB_RUNTIME_EPOCH_CURRENT.json",
+      "sha256": "0E659597483280C4437F9ECDFC32DD90BD004AF27BDDE7C137B5495D62DD5F79",
+      "epoch_status": "CURRENT_RUNTIME_EPOCH",
+      "control_plane_effect": "COORDINATION_ONLY"
+    },
+    "brain_store": {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\generations\\generation-0cc2f643ac4ade7ebae1\\project-brain.sqlite",
+      "sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3"
+    },
+    "ready_work": {
+      "status": "PASS",
+      "ready_count": 0,
+      "items": [],
+      "catalog_id": "PB_PORTFOLIO_READY_WORK_CATALOG:8497f89015e743628de8050c8835aa5bc1094a86c7702382cc3b3d5d484a33ce",
+      "currentness_match": true,
+      "runtime_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6"
+    },
+    "foreman": {
+      "status": "PASS",
+      "available": true,
+      "persistent_foreman_ready": true,
+      "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "updated_at_utc": "2026-10-28T10:37:49.734808Z"
+    },
+    "worker_presence": {
+      "status": "PASS",
+      "registered_count": 266,
+      "active_count": 266,
+      "live_count": 0,
+      "expired_count": 266,
+      "stale_count": 266,
+      "semantics": "active_count is legacy compatibility; live_count is the current liveness field"
+    },
+    "human_gates": {
+      "status": "PASS",
+      "returned_gate_count": 0,
+      "authority_effect": "NONE",
+      "control_plane_effect": "READ_ONLY"
+    }
+  },
+  "query_disposition": {
+    "sec011_parent_record": "NOT_VERIFIED",
+    "query_capability": "CAPABILITY_NOT_EXPOSED",
+    "root_cause": "The callable PB bridge exposes generic runtime, status, Ready Work, worker, Foreman, provider/device, and candidate projections, but its tool inventory contains no SEC-011, assurance, benchmark-registry, parent-object, adoption-state, or execution-grant query. The isolated R031 adapter remains a candidate and is not connected to this bridge.",
+    "supported_repair_shape": "An additive, read-only, typed SEC-011 assurance query must be implemented by the Project Brain owner against an established PB assurance source, with source generation, scope, adoption, superseder, and grant fields. No canonical record may be created by Root engineering to make the query pass.",
+    "integration_gate": "Project Brain native maintainer/owner must establish the source-of-authority mapping and expose the read-only route through the existing bridge; this receipt does not apply that change."
+  },
+  "contradictions_and_stale_inputs": [
+    {
+      "id": "PB_STATUS_HUMAN_GATE_COUNT_VS_GATE_READ",
+      "finding": "brain_status reported human_action_required_count=2 and stale-worker attention, while brain_human_gates returned zero exact gates.",
+      "disposition": "UNRESOLVED_CONSTITUENT_LOCAL_PROJECTION_CONTRADICTION",
+      "boundary": "Does not create a Root human gate or authorize any PB mutation."
+    },
+    {
+      "id": "PB_CANDIDATE_PROJECTION_REF_DRIFT",
+      "finding": "brain_status includes a historical candidate-integration projection with repository ref main@6f6f68a1ec9df605ea19e5803e92173db1fd0387 and older validation metadata, while brain_currentness reports current runtime main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6 and repository observation unavailable.",
+      "disposition": "STALE_OR_INCOMPLETE_EVIDENCE",
+      "boundary": "Use the direct currentness route for runtime/store currentness; do not treat the candidate projection as current SEC-011 authority."
+    }
+  ],
+  "acceptance": {
+    "bridge_source_recovered_and_hashed": "PASS",
+    "native_initialize_and_tool_inventory": "PASS",
+    "native_currentness_read": "PASS",
+    "native_ready_work_read": "PASS",
+    "native_foreman_read": "PASS",
+    "native_worker_read": "PASS",
+    "native_human_gate_read": "PASS_EMPTY_EXACT_GATE_SET",
+    "sec011_authoritative_query": "NOT_EXPOSED",
+    "project_brain_store_mutation": "NONE",
+    "root_mutation": "NONE",
+    "authority_inheritance": "NONE"
+  },
+  "pending_work_ledger": {
+    "completed_task": "Callable PB native bridge and exact read-only state were independently observed; the tool surface lacks an SEC-011 assurance-parent query, and two constituent-local projection contradictions were preserved.",
+    "next_eligible_task": "Prepare a source-bound integration candidate specification for a PB-owner additive SEC-011 read route, or continue isolated mesh/security regression while preserving R031.",
+    "blocked_task": "Canonical SEC-011 parent/adoption and any native query integration remain blocked by the absent PB source mapping/query capability. The PB status-vs-human-gates contradiction requires constituent review but does not block Root-safe engineering.",
+    "independent_safe_tasks": [
+      "Continue R031 candidate tests and offline mesh regressions without PB or Root writes.",
+      "Reconcile the PB bridge read-model contradictions in a noncanonical follow-up.",
+      "Preserve physical USB/BLE/Reticulum and owner-side remote branches for their separate hardware/human gates."
+    ],
+    "exact_human_action": "Review the Project Brain constituent-local contradiction between brain_status human_action_required_count=2 and the empty brain_human_gates read, and decide whether a PB owner review is warranted. No Root mutation or device action is requested; all independent candidate testing remains safe."
+  },
+  "rollback": {
+    "action": "Remove only this R032 observation receipt; preserve the PB bridge, runtime manifest, Project Brain Store, R031 candidate, and Root state unchanged.",
+    "protected_state_unchanged": true
+  },
+  "independent_review": {
+    "review_method": "Cold Python -I subprocess against the exact bridge path with initialization, tool inventory, six read-only tool calls, bridge/manifest/store hashes, and no coordination-write flag.",
+    "disposition": "ACCEPTED_AS_NATIVE_PB_READ_MODEL_VISIBILITY_EVIDENCE",
+    "authority_boundary": "Project Brain currentness is constituent-local. It does not establish Original Root cryptographic currentness, issuer custody, witness, registrar adoption, SEC-011 adoption, or remote authority."
+  },
+  "next_resume": "Use R032 as the source-bound explanation for the SEC-011 visibility gap. Do not repeat generic route checks unchanged; resume with the PB-owner additive query design/integration gate or a distinct isolated engineering test."
+}

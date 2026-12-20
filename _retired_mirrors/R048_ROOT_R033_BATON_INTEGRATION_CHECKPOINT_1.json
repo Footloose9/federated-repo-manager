@@ -1,0 +1,34 @@
+{
+  "schema": "BG_ROOT_R048_R033_BATON_INTEGRATED_OWNER_LOCAL_CHECKPOINT_V1",
+  "status": "PASS_OWNER_LOCAL_SOURCE_CLOSED_CANDIDATE",
+  "source_commit": "190b4cb58daff7a8842b81cbaf699236bd94acd9",
+  "source_files": {
+    "src/root_baton_r033_combined_candidate_r048.py": "C88CCE6DD5976BF7E13B30BC59CF9FE0E74BC18860BF338C0483BF707D3449E1",
+    "src/root_baton_mcp_candidate.py": "EAF958077E4A6C7BA76C0B0C9146ED8165D87C8B62C38F7512F1E07666797551",
+    "src/root_pb_read_containment_r033.py": "C9C33D4B2063DB6E0875BB048A5A2D316C4B13C30F11D7EF51012DADB8993886",
+    "tests/test_r048_combined_candidate.py": "3A908896808BE2C776BBCE618561B03B5729542495E18C57A04487972AE9BFF4"
+  },
+  "tool_count": 35,
+  "tool_surface_fingerprint": "9DAB11546C36FBFE20D98B8ACC729EE18559391BA0450499AB21324F35E5DC2F",
+  "r048_adversarial_receipt_sha256": "4D26685EB9DC2BEC148F43FD5CADCD8A61886386A8FBB5799C300E82E0B743A9",
+  "r048_adversarial_status": "PASS_COMPOSED_35_TOOL_R033_BOUNDED_PB_STALLS",
+  "r048_rpc_requests": 32,
+  "full_repository_regression": {
+    "tests": 300,
+    "failures": 0,
+    "errors": 0,
+    "status": "PASS"
+  },
+  "cold_process_integrated_smoke": "PASS",
+  "root_status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+  "root_authority": "NONE",
+  "root_cryptographic_currentness": "NOT_ESTABLISHED",
+  "pb_status": "CURRENT_EPOCH_024_STORE_MATCHED",
+  "selected_r043_modified": false,
+  "protected_root_pb_state_modified": false,
+  "live_selected_acceptance": "NOT_ESTABLISHED",
+  "connected_host_discovery": "PENDING_TUNNEL_CUTOVER",
+  "recovery": "PASS_OWNER_LOCAL_CANDIDATE",
+  "authority_effect": "NONE",
+  "next_gate": "Resolve actual R043 task/tunnel ownership and effect-side release authority before any live selection; do not force cutover."
+}

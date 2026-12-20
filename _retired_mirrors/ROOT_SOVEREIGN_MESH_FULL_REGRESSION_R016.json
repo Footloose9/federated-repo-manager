@@ -1,0 +1,120 @@
+{
+  "schema": "BG_ROOT_SOVEREIGN_MESH_FULL_REGRESSION_R016",
+  "checkpoint_compatibility": "ROOT_PROJECT_CHECKPOINT_R001",
+  "receipt_type": "bounded_full_mesh_and_sec011_regression",
+  "status": "PASS",
+  "created_utc": "2026-10-28T06:51:31.342Z",
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_CHECKPOINT_LINEAGE_QUALIFICATION_R015.json",
+    "sha256": "F2D22F01BA08958A20ADE7A585E511BA3D38C9697A5A8051BD475FEB786792ED",
+    "preserved_unchanged": true
+  },
+  "root_observation_gate": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "protected_store_mutation": false
+  },
+  "bounded_task": {
+    "objective": "Run the complete bounded regression after adding the checkpoint-lineage verifier.",
+    "scope": "Local Python unit suites only; no network, device transport, Project Brain Store, Root Store, scheduler, or authority effect.",
+    "implementation_changed": false
+  },
+  "test_matrix": [
+    {
+      "pattern": "test_root_mesh_checkpoint_lineage_verifier_r001.py",
+      "tests": 4,
+      "passed": 4,
+      "result": "PASS"
+    },
+    {
+      "pattern": "test_root_mesh_cockpit_packet_consumer_r001.py",
+      "tests": 5,
+      "passed": 5,
+      "result": "PASS"
+    },
+    {
+      "pattern": "test_sec011_assurance_read_model_candidate_r001.py",
+      "tests": 9,
+      "passed": 9,
+      "result": "PASS"
+    },
+    {
+      "pattern": "test_root_mesh_sec011_r004_offline_qualification.py",
+      "tests": 4,
+      "passed": 4,
+      "result": "PASS"
+    },
+    {
+      "pattern": "test_root_mesh_signed_delta_poc_r001.py",
+      "tests": 6,
+      "passed": 6,
+      "result": "PASS"
+    },
+    {
+      "pattern": "test_sec011_offline_performance_benchmark_r001.py",
+      "tests": 1,
+      "passed": 1,
+      "result": "PASS"
+    }
+  ],
+  "aggregate": {
+    "tests": 29,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "result": "29/29 PASS"
+  },
+  "verified_boundaries": {
+    "lineage_tamper_cycle_and_depth_rejection": true,
+    "freshness_and_source_hash_rejection": true,
+    "sec011_candidate_fail_closed_behavior": true,
+    "offline_signed_delta_replay_and_conflict_controls": true,
+    "offline_resource_limits": true,
+    "transport_authority_separation": true,
+    "network_used": false,
+    "physical_transport_tested": false,
+    "root_or_project_brain_protected_mutation": false
+  },
+  "source_manifest": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_checkpoint_lineage_verifier_r001.py",
+      "sha256": "BDEEFB07EED30492063F915A36F3447A9C799A0ED8A4A35D7591309A0B07EEF8"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_cockpit_packet_consumer_r001.py",
+      "sha256": "B2F6D5F4AB0582CC08EE2336187527E0C84A68030E947012EE66018B4BE9E0BE"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_signed_delta_poc_r001.py",
+      "sha256": "DC9543177E013984672F4C2D140111DC93E4CF05ABEE072E354BBBD197A272C4"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\sec011_assurance_read_model_candidate_r001.py",
+      "sha256": "80556DDBA3CAD1E1AB02AE4634DE7B6D8F314C45DDE1760C55F6890854EA2DC7"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_INTEGRATION_REGRESSION_R014.json",
+      "sha256": "92046EFA4CBE35D8F2BC5B428DF45852F5E437D2B0EFA8CB2237E91989F31923"
+    }
+  ],
+  "pending_work_ledger": {
+    "completed_task": "Full bounded regression passed 29/29 after lineage-verifier addition.",
+    "next_eligible_task": "Use the lineage and freshness consumers for the next changed packet, or advance physical USB-C/BLE qualification after device co-location.",
+    "blocked_task": "Physical USB-C/BLE and mobile-data remote-access observations remain held by device access and owner-side testing.",
+    "independent_safe_tasks": [
+      "Continue source-bound SEC-011 parent discovery without mutation.",
+      "Verify future packet successors through both lineage and freshness consumers.",
+      "Preserve and independently review this regression receipt."
+    ],
+    "exact_human_action": "Bring the Samsung Galaxy S23 Ultra and The_Launchpad together for USB-C/BLE testing, and separately perform the pending S23 Ultra mobile-data remote-access observation."
+  },
+  "rollback": {
+    "action": "Remove only the R016 receipt; preserve R001-R015, source files, tests, and fixtures unchanged.",
+    "protected_state_unchanged": true
+  },
+  "next_resume": "Do not interpret 29/29 software tests as physical transport readiness, Root currentness, or Project Brain adoption. Resume at the next eligible physical or source-bound evidence branch."
+}

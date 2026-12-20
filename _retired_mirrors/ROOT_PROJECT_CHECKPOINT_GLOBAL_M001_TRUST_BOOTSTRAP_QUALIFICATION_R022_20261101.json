@@ -1,0 +1,172 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_GLOBAL_M001_TRUST_BOOTSTRAP_QUALIFICATION_R022",
+  "created_at_utc": "2026-11-01T21:49:00Z",
+  "disposition": "READONLY_HARDWARE_FEASIBILITY_COMPLETE_NEXT_PHYSICAL_QUALIFICATION_NO_GO_WITHOUT_EXACT_OWNER_GATE",
+  "predecessor": {
+    "r021_checkpoint": "work/ROOT_PROJECT_CHECKPOINT_GLOBAL_M001_TRUST_BOOTSTRAP_QUALIFICATION_R021_20261101.json",
+    "r021_checkpoint_sha256": "F185D95BAA0110045D47169A3A1C0E3E7E2F048369C04CF02E96D5CD067706D1",
+    "r021_regression": "15/15 PASS",
+    "preserved_unchanged": true
+  },
+  "root_continuity": {
+    "root_id": "BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ",
+    "event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "event_sha256": "751FCF5E91B2071EBDA3AFFA1528265A9F56EFCFCF2780C6CE8684EE8C7DE225",
+    "epoch": 1,
+    "generation": 0,
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "authority": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "stage_a_public_ed25519_verified": true,
+    "issuer_custody": "NOT_ESTABLISHED",
+    "monotonic_witness": "NOT_ESTABLISHED",
+    "registrar_adoption": "NOT_ESTABLISHED",
+    "protected_store_mutation": false,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS",
+    "exact_human_gate_actionable": false
+  },
+  "pb_continuity": {
+    "status": "CURRENT",
+    "runtime_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+    "brain_store_hash_match": true,
+    "authority": "SUBORDINATE_CONSTITUENT_NONE",
+    "root_authority_substitution": false
+  },
+  "host_resources": {
+    "computer": "THE_LAUNCHPAD",
+    "os": "Windows 11 Home 10.0.26300",
+    "physical_memory_gib": 7.65,
+    "free_memory_gib_observed": 0.96,
+    "resource_disposition": "NO_RESIDENT_HARDWARE_SERVICE_OR_PARALLEL_WORKER"
+  },
+  "hardware_capability_inventory": {
+    "tpmtool_getdeviceinformation": {
+      "status": "HARDWARE_CAPABILITY_OBSERVED",
+      "tpm_present": true,
+      "version": "2.0",
+      "manufacturer": "Intel",
+      "vendor": "TGL",
+      "initialized": true,
+      "ready_for_storage": true,
+      "ready_for_attestation": true,
+      "capable_for_attestation": true,
+      "mutation": false
+    },
+    "certutil_csplist": {
+      "providers_listed": [
+        "Microsoft Platform Crypto Provider",
+        "Microsoft Passport Key Storage Provider",
+        "Microsoft Software Key Storage Provider"
+      ],
+      "command_result": "E_NOTIMPL_0x80004001_AFTER_PROVIDER_LIST",
+      "attested_key_obtained": false,
+      "mutation": false
+    },
+    "tpm2_tools": {
+      "commands_available": false,
+      "mutation": false
+    },
+    "android_current_windows_observation": {
+      "probe": "Get-PnpDevice -PresentOnly",
+      "android_or_samsung_rows": 0,
+      "interpretation": "CURRENT_WINDOWS_OBSERVATION_ONLY_NOT_GLOBAL_PHONE_ABSENCE",
+      "mutation": false
+    }
+  },
+  "issuer_attestation": {
+    "provider_capability": "OBSERVED_PROVIDER_LIST_ONLY",
+    "particular_key_exists": false,
+    "key_attested_to_tpm": false,
+    "m001_bound_attestation": false,
+    "independent_verifier_receipt": false,
+    "issuer_key_attestation_verified": false,
+    "r056_evidence_sha256": "F9C4BE062D74B6B6EE56A2A9B7C3874A578A6EACB80B484B41D91000090C4D9D",
+    "r056_interpretation": "SOFTWARE_KSP_SYNTHETIC_SIGNATURE_ONLY"
+  },
+  "tpm_counter": {
+    "r009_evidence_sha256": "482515DE0D074C78C1133213FA0FE96D67398ACD37B5BD53E9E879E5D0AABFC5",
+    "existing_nv_records": 4,
+    "existing_nv_type": "TPM_NT_ORDINARY",
+    "existing_counter_candidates": [],
+    "writes_or_increments": false,
+    "independent_monotonic_witness_verified": false,
+    "feasibility": "POTENTIAL_ONLY_REQUIRES_NEW_DISPOSABLE_TPM_NT_COUNTER"
+  },
+  "android_witness": {
+    "r018a_evidence_sha256": "D8F5D13E1E8F68D2F561ACCAB476BF7E1B7DAB82D63FD500BD8E8D716FE87352",
+    "external_hardware_attestation": "NOT_VERIFIED",
+    "strongbox_or_tee_proof": "NOT_ESTABLISHED_FROM_CURRENT_INDEPENDENT_EVIDENCE",
+    "hardware_monotonic_event_sequence": "NOT_ESTABLISHED",
+    "rollback_fork_reset_replacement_detection": "NOT_ESTABLISHED",
+    "physical_access": "CURRENT_WINDOWS_PNP_NOT_OBSERVED",
+    "android_mutation": false
+  },
+  "architecture_comparison": {
+    "A_laptop_tpm_issuer_plus_local_counter": {
+      "status": "FALLBACK_COMPONENT_TEST_ONLY",
+      "strength": "testable local hardware and low provider dependence",
+      "blocking": ["no qualified key", "no counter", "single failure domain", "no clear/replacement recovery proof"]
+    },
+    "B_laptop_tpm_issuer_plus_android_witness": {
+      "status": "PREFERRED_TARGET_NOT_QUALIFIED",
+      "strength": "separate device failure domain using existing device class",
+      "blocking": ["Android attestation unverified", "no monotonic event history", "current phone access not observed", "recovery/replacement not qualified"]
+    },
+    "C_laptop_issuer_plus_external_witness": {
+      "status": "NO_GO_CURRENT_RESOURCES",
+      "strength": "potential administrative independence",
+      "blocking": ["no existing qualified external Witness resource", "no verified operator/cost/recovery contract"]
+    },
+    "preferred": "B conditional dual-failure-domain target",
+    "fallback": "A disposable TPM component qualification only; never Root currentness"
+  },
+  "future_physical_gate": {
+    "status": "NOT_REQUESTED_NOT_ACTIONABLE",
+    "operation": "ONE_DISPOSABLE_TPM_PLATFORM_KEY_AND_ONE_NEW_TPM_NT_COUNTER_QUALIFICATION",
+    "scope": [
+      "non-Founder key only",
+      "synthetic challenge bound to M001 event metadata",
+      "one newly allocated counter index",
+      "independent second-process readback",
+      "rollback/fork/replay/reset/clear refusal tests",
+      "quarantine of consumed index"
+    ],
+    "mutating_operations": ["platform key creation", "NV counter allocation", "counter increment", "possible key/index cleanup"],
+    "required_owner_gate": "One exact physical-device authorization accepting non-decrementable counter state and quarantine on failure; no Founder key, live Root Store, signing or registrar effect.",
+    "acceptance": ["attestation chain independently verifies", "key proof binds synthetic challenge and exact M001 metadata", "counter predecessor/head behavior is independently observed", "cold verifier rejects replay/reset/fork"],
+    "no_go_conditions": ["missing independent verifier", "provider cannot show attestation evidence", "unexpected key/counter identity", "any live Root/PB mutation", "insufficient RAM/headroom"]
+  },
+  "constitutional_boundary": {
+    "r020_prospective_contract": "UNADOPTED",
+    "r021_typed_owner": "UNBOUND_FAIL_CLOSED",
+    "hardware_proof_would_not_equal_policy_adoption": true,
+    "hardware_proof_would_not_equal_root_currentness": true,
+    "registrar_adoption": "NOT_ESTABLISHED"
+  },
+  "acceptance_states": {
+    "SOURCE_QUALIFIED": true,
+    "HARDWARE_CAPABILITY_OBSERVED": true,
+    "ISSUER_KEY_ATTESTATION_VERIFIED": false,
+    "INDEPENDENT_MONOTONIC_WITNESS_VERIFIED": false,
+    "PROTECTED_REGISTRAR_ADOPTION_VERIFIED": false,
+    "ROOT_NATIVE_CURRENTNESS_ESTABLISHED": false
+  },
+  "evidence_sources": {
+    "r021_checkpoint_sha256": "F185D95BAA0110045D47169A3A1C0E3E7E2F048369C04CF02E96D5CD067706D1",
+    "r009_tpm_sha256": "482515DE0D074C78C1133213FA0FE96D67398ACD37B5BD53E9E879E5D0AABFC5",
+    "r010_comparison_sha256": "B4F2234039775AE47671EDAD0DA48C1F8B029F4C9CDFB5AF4BD2C814E3C3A081",
+    "r018a_android_sha256": "D8F5D13E1E8F68D2F561ACCAB476BF7E1B7DAB82D63FD500BD8E8D716FE87352",
+    "r056_cng_sha256": "F9C4BE062D74B6B6EE56A2A9B7C3874A578A6EACB80B484B41D91000090C4D9D"
+  },
+  "report": {
+    "path": "work/MRS3_M001_ISSUER_WITNESS_R022_ISOLATED/R022_HARDWARE_TRUST_FEASIBILITY_REPORT_R001.md",
+    "sha256": "478CA66AC18A7C51C88F2805BBED951447ADAC9FD75A4FFAEE34F66C513D2737"
+  },
+  "disposition": {
+    "next_physical_qualification": "NO_GO_WITHOUT_EXACT_OWNER_GATE",
+    "next_eligible_action": "Prepare, but do not execute, the separately gated disposable TPM component qualification; otherwise continue no-effect source/evidence reconciliation.",
+    "protected_effects": false
+  }
+}

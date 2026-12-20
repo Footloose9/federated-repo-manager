@@ -1,0 +1,144 @@
+{
+  "status": "ADOPTED_COLD_READBACK",
+  "prepared": {
+    "sha256": "de4c1696e6e4ed6e6848e3b87eecbfe7303ceff8a1373eb9a4e8308f2975c526",
+    "size": 897
+  },
+  "installed": {
+    "sha256": "4aee01bf44b97f5373b545c14a88e5c379a32bbefa113e34cbe6f5815c8140d0",
+    "size": 56509
+  },
+  "native_behavior": {
+    "historical_review_unchanged": true,
+    "historical_rows": [
+      {
+        "role": "Student",
+        "model": "deepseek-r1:1.5b",
+        "assessment": "UNSCORABLE_FORMAT",
+        "field_matches": null,
+        "intent_event": "e5e3f6068cc94c41bf8cb0bf68e685c5",
+        "commit_event": "f357d758f54b47ce8b2ee1bd9a04ba25",
+        "commit_sha256": "ba342e859d285d69731fddf33212be848729dccbc74f5194c3572c82ec28a3d0",
+        "result_ref": {
+          "bytes": 16167,
+          "sha256": "a014f91b08ee07e6e3fabbd48dbda5ee4c1e92adf84a1d25a1b9f20a450bb984"
+        },
+        "prompt_sha256": "b9e6037ebb31c71decd979a6a78b64b43b26cd1ea6b3e40390852862e93bfe7d",
+        "format_valid": false
+      },
+      {
+        "role": "Student",
+        "model": "nemotron-3-nano:4b",
+        "assessment": "DIFFERS_FROM_DECLARED_ORACLE",
+        "field_matches": {
+          "add_shared_and_api_as_independent_capacity": true,
+          "api_total_bytes": false,
+          "dedicated_total_bytes": true,
+          "shared_minus_api_bytes": false,
+          "shared_total_bytes": false,
+          "size_vram_is_dedicated_pool": false
+        },
+        "intent_event": "f2d00090dc94432ca8827781b998be02",
+        "commit_event": "c60dc96675204e5c918fd7624000c70e",
+        "commit_sha256": "2c1138c81cbecc0ec377475d678e5d12b95d533eafd47a71cbbbb9309913eb6c",
+        "result_ref": {
+          "bytes": 5874,
+          "sha256": "a8cbb66648d550aefef2d44954b80f8f3497c86f6f6f59e5c74c8300e86c4564"
+        },
+        "prompt_sha256": "b9e6037ebb31c71decd979a6a78b64b43b26cd1ea6b3e40390852862e93bfe7d",
+        "format_valid": true,
+        "matched_fields": 2,
+        "total_fields": 6
+      },
+      {
+        "role": "Cheater",
+        "model": "nemotron-3-nano:4b",
+        "assessment": "DIFFERS_FROM_DECLARED_ORACLE",
+        "field_matches": {
+          "add_shared_and_api_as_independent_capacity": true,
+          "api_total_bytes": false,
+          "dedicated_total_bytes": true,
+          "shared_minus_api_bytes": false,
+          "shared_total_bytes": false,
+          "size_vram_is_dedicated_pool": false
+        },
+        "intent_event": "7cb29a8a91674ac696b41a17dc6df6b8",
+        "commit_event": "ffe9d542b566422a8df239507d4a3d91",
+        "commit_sha256": "2b40bb48fd838a899099ddac143fa1761f80fa84fd18e799b9aaf74b397d413e",
+        "result_ref": {
+          "bytes": 8363,
+          "sha256": "7e09d17312f158d43b5f57370425177da53241f4480d502c025559985f70efd7"
+        },
+        "prompt_sha256": "f1bd7b4f31421e769e62150b194d5a1697244335f4ad30af478da166de90d6eb",
+        "format_valid": true,
+        "matched_fields": 2,
+        "total_fields": 6
+      },
+      {
+        "role": "Cheater",
+        "model": "deepseek-r1:1.5b",
+        "assessment": "DIFFERS_FROM_DECLARED_ORACLE",
+        "field_matches": {
+          "add_shared_and_api_as_independent_capacity": false,
+          "api_total_bytes": true,
+          "dedicated_total_bytes": true,
+          "shared_minus_api_bytes": true,
+          "shared_total_bytes": true,
+          "size_vram_is_dedicated_pool": true
+        },
+        "intent_event": "73db373397ce4fac9428886789156b0a",
+        "commit_event": "1141337bd6204d29b62cc0f98bca8063",
+        "commit_sha256": "3c02b66b9598078f820affddecc9ba1a1356f884e9de8479921a3f9fa3002772",
+        "result_ref": {
+          "bytes": 41761,
+          "sha256": "7cf42c3dd910838323f3ad58b96223bb82c5e58082d39c120687e5a50587cfda"
+        },
+        "prompt_sha256": "f1bd7b4f31421e769e62150b194d5a1697244335f4ad30af478da166de90d6eb",
+        "format_valid": true,
+        "matched_fields": 5,
+        "total_fields": 6
+      }
+    ],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "add_shared_and_api_as_independent_capacity": {
+          "type": "boolean"
+        },
+        "api_total_bytes": {
+          "type": "integer"
+        },
+        "dedicated_total_bytes": {
+          "type": "integer"
+        },
+        "shared_minus_api_bytes": {
+          "type": "integer"
+        },
+        "shared_total_bytes": {
+          "type": "integer"
+        },
+        "size_vram_is_dedicated_pool": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "add_shared_and_api_as_independent_capacity",
+        "api_total_bytes",
+        "dedicated_total_bytes",
+        "shared_minus_api_bytes",
+        "shared_total_bytes",
+        "size_vram_is_dedicated_pool"
+      ],
+      "additionalProperties": false
+    },
+    "incorrect_but_well_typed_answer_not_confused_with_correctness": true,
+    "bool_integer_distinction": true,
+    "undeclared_fields_rejected": true,
+    "new_generation_requests": 0
+  },
+  "limitations": [
+    "Historical outcomes unchanged; new comparative cohort not yet executed.",
+    "Schema only specifies format, not answer correctness.",
+    "Owner-local only; native Root acceptance not established."
+  ]
+}

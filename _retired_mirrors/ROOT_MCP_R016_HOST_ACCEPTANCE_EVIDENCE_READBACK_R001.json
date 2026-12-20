@@ -1,0 +1,53 @@
+{
+  "receipt": "R016_HOST_ACCEPTANCE_EVIDENCE_READBACK_R001",
+  "source": {
+    "chatgpt_title": "Root Tool Acceptance",
+    "chatgpt_thread_id": "6ae709de-5b2c-83e9-bddb-248f41f0bb38",
+    "registration": "asdk_app_6adcdfa8cce48191b2926acbd35077c3",
+    "read_method": "codex_app list_threads history + read_thread",
+    "conversation_export_status": "PASS",
+    "structured_native_tool_items_exported": false
+  },
+  "owner_visible_fresh_host_report": {
+    "server_version": "0.3.2",
+    "server_advertised_method_count": 9,
+    "host_callable_method_count": 9,
+    "root_dev_file_read": "PASS",
+    "candidate_id": "M054PortalMCPafc3b514f78f49a4",
+    "filename": "R001_CAPABILITY_ROUTING_READBACK.json",
+    "utf8_bytes": 143,
+    "sha256": "526F605D32F98CD7B2E1325F7B57AD17D0AFB04F17F1F3A03E4D9BB0A488D992",
+    "authority_effect": "NONE",
+    "protected_effect": false,
+    "root_write_authority": false,
+    "transport": "stdio_local_owner_machine",
+    "root_authority": "NONE / NOT_ESTABLISHED",
+    "fixture_content": "{\n  \"m055_effect\": \"OWNER_LOCAL_NONCANONICAL\",\n  \"protected_authority\": \"NONE\",\n  \"root_tools\": 8,\n  \"schema\": \"BG_ROOT_MCP_CAPABILITY_RECOVERY_READBACK_R001\"\n}"
+  },
+  "independent_live_evidence": {
+    "connected_root_transport_profile": "PASS",
+    "connected_server_version": "0.3.2",
+    "connected_allowed_tools": 9,
+    "connected_root_bounded_status": "PASS",
+    "connected_root_existing_event_readiness": "PASS",
+    "connected_root_dev_file_verify": "PASS 143 bytes and exact SHA-256",
+    "connected_wrong_digest_verify": "REFUSED",
+    "tunnel_dispatch_logs": "openai-mcp-discover and request dispatch envelopes observed for the active tunnel",
+    "raw_ninth_tool_return_receipt": "NOT_EXPORTED_BY_READ_THREAD_OR_SAFE_TUNNEL_LOGS"
+  },
+  "interpretation": {
+    "server_discovery": "PASS",
+    "host_discovery": "PASS_OWNER_VISIBLE_FRESH_REPORT; raw structured receipt unavailable",
+    "host_invocation": "PASS_OWNER_VISIBLE_FRESH_REPORT; raw structured receipt unavailable",
+    "exact_digest_verification": "PASS reported digest matches independently qualified fixture",
+    "consumer_acceptance": "HOST_LEVEL_OWNER_LOCAL_READ_ACCEPTED; no Root-native admission",
+    "root_native_sovereign_acceptance": "NONE",
+    "stale_fixture_root_tools_8": "historical fixture content, not current host inventory"
+  },
+  "limitations": [
+    "The exported conversation contains the user request and assistant report, but not separate structured tool-call result objects.",
+    "The current Codex callable namespace remains stale at eight functions even though the fresh ChatGPT conversation reports nine.",
+    "No wrong-digest ninth-tool refusal receipt was recoverable from the fresh conversation export."
+  ],
+  "protected_effects": "NONE"
+}

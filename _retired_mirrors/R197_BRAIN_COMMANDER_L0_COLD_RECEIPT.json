@@ -1,0 +1,48 @@
+{
+  "schema": "BG_ROOT_R197_BRAIN_COMMANDER_L0_COLD_RECEIPT_V1",
+  "selected_consumer": "ROOT_OWNER_LOCAL_CONSUMER_R003_ADAPTER",
+  "source_lineage": {
+    "root_facing_consumer_adapter.py": "E533B22F11FF15E7B00BCFE85AB0BE15775C434E03906ECDD29EB962EF1EB908",
+    "root_local_execution_capability_r002.py": "EC917FE1FF31C53AD42C3ABE37C21D5B329AB96AB897F44AA1FC31EAC41AF828",
+    "root_brain_commander_l0_r001.py": "9F6F081AF08480507B5DBD7215B0FA9694B8BD2ABB3E096B0AF8C81430B43D01",
+    "root_global_convergence_directory_r001.py": "28FBB9F473500DD456DC276951C00D9C47E4896936519240B89E894BFE3148BB"
+  },
+  "environment": {
+    "project_brain_available": false,
+    "provider_credentials_loaded": false,
+    "protected_state_mutated": false
+  },
+  "runs": [
+    {
+      "label": "cold_a",
+      "initialize_status": "PASS_OWNER_LOCAL_SOURCE_BOUND",
+      "inventory_status": "OWNER_LOCAL_BRAIN_COMMANDER_DEVICE_INVENTORY",
+      "actor_status": "OWNER_LOCAL_BRAIN_COMMANDER_TRANSPORT_ACTOR",
+      "inventory_body_sha256": "1FB1371EEB2A8DBD50FFBFE3DDDB0B18ED8D8AC18875DAB9F5DE76A14C44B3BE",
+      "actor_body_sha256": "ED65FF5BC0BBA7EB36E7E34BF75604DFE2A87B36449E5F6DCC9F74C324039EEA",
+      "cold_process_exit": 0
+    },
+    {
+      "label": "cold_b",
+      "initialize_status": "PASS_OWNER_LOCAL_SOURCE_BOUND",
+      "inventory_status": "OWNER_LOCAL_BRAIN_COMMANDER_DEVICE_INVENTORY",
+      "actor_status": "OWNER_LOCAL_BRAIN_COMMANDER_TRANSPORT_ACTOR",
+      "inventory_body_sha256": "8FCC4FA1A832526B7024D126D234493F43DDED6BDAB1F4925F04CE0012A4A64B",
+      "actor_body_sha256": "28D6A14CEB0EED625BFEDBF4CAB2A80D20BA24A4260A983253054000A8212B23",
+      "cold_process_exit": 0
+    }
+  ],
+  "contract": {
+    "inventory_schema": "BG_ROOT_BRAIN_COMMANDER_L0_READ_R001_V1",
+    "actor_schema": "BG_ROOT_BRAIN_COMMANDER_L0_READ_R001_V1",
+    "read_only": true,
+    "authenticated": false,
+    "dispatchable": false,
+    "authority_effect": "NONE",
+    "native_root_accepted": false,
+    "parity_acceptance": "0/29",
+    "same_contract_across_cold_runs": true
+  },
+  "disposition": "OWNER_LOCAL_L0_READ_PARITY_VERIFIED_NONAUTHORITATIVE",
+  "rollback": "Remove the additive L0 adapter and restore the R196 source pins; no protected runtime or Store was changed."
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "ROOT_FABRICA_R030_M041_MODULE_PATH_CAUSAL_REPAIR_HANDOFF_V1",
+  "classification": "OWNER_LOCAL_NONCANONICAL_REPAIR_CANDIDATE_SYNTHETIC_QUALIFICATION_ONLY",
+  "created_utc": "2026-11-03",
+  "predecessors": {
+    "r027_checkpoint_sha256": "8813AB32C026740804D3DE5C17049A47EEC3A5046BF0B1AE35045584D29A37B0",
+    "r027_test_receipt_sha256": "35C6880C1C81C545203BFA8F0C96FC50FC11693DC2CBF7D622C4938F6DD40EAE",
+    "r027_staged_broker_sha256": "383F970F6D888518C0178DA216126262C321467D0FBC12C9AB2BF55C1AA57365",
+    "r028_forensic_checkpoint_sha256": "36A60E7370F32BA2805E5420329C861DCC2F0CA760077743023FEF4FE3391F02"
+  },
+  "local_forensic_finding": {
+    "original_event": "R027-window PowerShell ErrorsUpdatingTypes and FormatXmlUpdateException with duplicate ObjectSecurity AuditToString AccessToString Sddl Access Group Owner Path",
+    "event_source": "Windows PowerShell event ID 103; Microsoft-Windows-PowerShell/Operational event IDs 4100 and 4101",
+    "portable_culprit_candidate": "C:\\Users\\iamhu\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\Modules\\Microsoft.PowerShell.Security",
+    "codex_pwsh_live_observed": {
+      "executable": "C:\\Users\\iamhu\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+      "pid": 25012,
+      "parent_pid": 9164
+    },
+    "baseline_normal_psmodulepath": "WindowsPowerShell native/user modules; no portable PowerShell 7 directory",
+    "clean_exact_powershell_file_tests": "FOUR_OF_FOUR_PASS",
+    "test_A": "Prepending Codex portable PowerShell 7 Modules path into Windows PowerShell 5.1 child PSModulePath reproduced CouldNotAutoloadMatchingModule on ConvertTo-SecureString (exit 12)",
+    "test_A_explicit_import": "Same contaminated process with explicit Import-Module Microsoft.PowerShell.Security reproduced exact RuntimeException FormatXmlUpdateException and seven duplicate ObjectSecurity members (exit 12)",
+    "test_B": "Native WindowsPowerShell 5.1 module directory only passed DPAPI synthetic test (exit 0)",
+    "causal_resolution": "MODULE_PATH_CONTAMINATION_IS_SUFFICIENT_CAUSE_REPRODUCED_ON_THIS_MACHINE",
+    "historical_specific_attribution": "ORIGINAL_R027_CHILD_ENVIRONMENT_NOT_CAPTURED; probable but not independently proven",
+    "public_corroborration": "https://github.com/microsoft/vscode/issues/251311"
+  },
+  "staged_repair": {
+    "source_original": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\ROOT_M041_ORIGINAL_ROOT_MCP_LIVE_R001_ISOLATED\\Start-OriginalRootBrain-MCP.ps1",
+    "original_sha256": "85C24F01CE4A889897FCBB12D6D6CE54B7EB7A9D78D5EA1EAB920112877D3EC3",
+    "candidate_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_FABRICA_R029_M041_SYNTHETIC_LAUNCH_FORENSICS_20261103_ISOLATED\\Start-OriginalRootBrain-MCP-R030-CANDIDATE.ps1",
+    "candidate_sha256": "B961F44B17FFCFB6048768DA3AB35B80F3EC8ADA52DC4C32301D016A1D11B593",
+    "security_change": "Requires Windows PowerShell 5.1 with native Microsoft.PowerShell.Security module available; resets only child PSModulePath to $PSHOME\\Modules before handling DPAPI credentials.",
+    "diagnostic_change": "Unique per-invocation local diagnostic phase and sanitized exception type/id/native exit; no exception message, credential, or token persisted.",
+    "staged_parse_errors": 0,
+    "accepted_synthetic_cases": [
+      "GUARDED_PS7_CONTAMINATED",
+      "GUARDED_NATIVE_CLEAN",
+      "FAILURE_DIAG_SYNTHETIC"
+    ],
+    "all_staged_synthetic_tests_pass": true,
+    "synthetic_test_receipt_sha256": "444A8EBB5853FB4D29FD4C197C0656E56D3EA04B1D97D17FFF992908BA37333D",
+    "synthetic_ab_receipt_sha256": "67FA87A803B560ADBA4359EED50DAFF0C2435ADB1C23D73BA672E837A4BEC426",
+    "synthetic_fail_capture_sha256": "E83EDCE031F411D313CED03E41DE3DE3CAB8A97FAF77C658B393FE9F6CC13D43",
+    "limitations": [
+      "No real M041 client execution with candidate",
+      "No Root/PB tunnel reconnection or host tool-discovery test",
+      "Original R027 failed-process PSModulePath not preserved",
+      "No recovery/restart live validation of patched launcher"
+    ]
+  },
+  "current_native_readback": {
+    "root_mcp_version": "0.3.2",
+    "root_mcp_allowed_tools": 9,
+    "root_m001": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "root_authority": "NONE",
+    "root_cryptographic_currentness": "NOT_ESTABLISHED",
+    "pb_runtime": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "pb_currentness": "CURRENT",
+    "pb_store_hash_match": true,
+    "pb_repository_lineage": "UNKNOWN",
+    "live_root_profile_sha256": "4089882DB5BBB3567F7B568D822D6AD6A0331E2E7262B222AA578BB9D220535A",
+    "live_launcher_sha256": "85C24F01CE4A889897FCBB12D6D6CE54B7EB7A9D78D5EA1EAB920112877D3EC3"
+  },
+  "resource": {
+    "available_physical_mib_final": 141.7,
+    "measured_attributable_reclamation_mib": 0,
+    "pressure": "SEVERE_NONCAUSAL_SNAPSHOT",
+    "note": "Do not run further local heavy tests or retire active services without a qualified resource plan."
+  },
+  "effects": {
+    "live_launcher_modified": false,
+    "live_root_profile_modified": false,
+    "live_successor_tunnel_attempts": 0,
+    "existing_tunnel_terminated": false,
+    "root_or_pb_protected_mutations": false,
+    "credentials_created_or_read_for_R029_R030": false,
+    "r021_new_credential": "NOT_CREATED"
+  },
+  "next_transition": {
+    "classification": "SEPARATELY_GATED_LIVE_ACCEPTANCE",
+    "instructions": "Independently review staged R030 source delta and security restrictions; ensure exact launcher/process owner, credential DPAPI scope, monitoring/log custody, R027 rollback and prior nine-tool live state. Then one authorized bounded successor run with R030 guard and diagnostic receipt, verify 34-tool native discovery, PB read, unknown/write refusals, /healthz and /readyz, rollback on failure, preserve no-effect boundaries.",
+    "before_transition": "DO_NOT_CHANGE_RUNNING_M041_OR_R027_PROFILE_UNTIL_ACCEPTANCE_GATES_DEFINED",
+    "root_native_authority": "NONE_NOT_ESTABLISHED"
+  }
+}

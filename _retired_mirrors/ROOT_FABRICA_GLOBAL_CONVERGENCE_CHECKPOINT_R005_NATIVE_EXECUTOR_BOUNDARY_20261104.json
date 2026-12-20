@@ -1,0 +1,123 @@
+{
+  "schema": "ROOT_FABRICA_GLOBAL_CONVERGENCE_CHECKPOINT_R005_NATIVE_EXECUTOR_BOUNDARY",
+  "observed_at_utc": "2026-11-04T08:55:58.9839789Z",
+  "classification": "OWNER_LOCAL_VERIFIED_NATIVE_PB_CUSTODY_GATE",
+  "predecessor": {
+    "path": "work\\ROOT_FABRICA_GLOBAL_CONVERGENCE_CHECKPOINT_R004_EXECUTOR_LIFECYCLE_20261104.json",
+    "sha256": "F8F99D6C7423B7952EF6B1C69F9D96954223922A49540266F493DBC54B7CCFA2"
+  },
+  "fresh_root_state": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "m001_epoch": 1,
+    "m001_generation": 0,
+    "authority": "NONE",
+    "control_plane": "READ_ONLY",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "root_transport": "0.3.5-r043-discovery-compat",
+    "root_pb_read": "PASS",
+    "root_native_accepted": false,
+    "root_gateway_check_in": "FAIL_CLOSED",
+    "root_gateway_check_in_reason": "PB_EFFECT_OWNER_REQUIRED"
+  },
+  "fresh_pb_state": {
+    "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+    "store_hash_match": true,
+    "foreman": "PASS",
+    "hive": "PASS",
+    "active_intents": 0,
+    "healthy_occupied_count": 0,
+    "stale_recovery_candidate_count": 0
+  },
+  "native_pb_identity": {
+    "operation": "FIRST_CHECK_IN",
+    "status": "PASS",
+    "worker_id": "PB_WORKER:MCP:3b36be41dda252e51f9d",
+    "session_id": "PB_SESSION:MCP:2af3ea4d0d6d37bfd2d2",
+    "process_id": "PB_PROCESS:MCP:17956:1f3e85222234d44f",
+    "presence_ref": "PB_WORKER_PRESENCE_SIDECAR:dd3cdddb4cefd60c752efb7388c4948f3fe3c8c128f2474ee99c53ccec97519b",
+    "presence_expires_at_utc": "2026-11-04T09:09:23.082358Z",
+    "domain_scope": ["PROJECT_BRAIN_SELF_MODEL"],
+    "supported_capabilities": ["RETRIEVE", "VALIDATE"],
+    "authority_granted": false,
+    "canonical_brain_store_mutated": false,
+    "claim_created": false,
+    "lease_created": false,
+    "collision_ownership_created": false,
+    "execution_created": false,
+    "scheduler_eligibility_granted": false
+  },
+  "tested_work": {
+    "work_id": "TASK:fc97eb2458dd1bf10ebe53e16cdbd0e164d58e2af90cc7da70ebb5d859a8bf63",
+    "work_type": "TASK",
+    "domain_id": "PROJECT_BRAIN_SELF_MODEL",
+    "collision_scope": ["PB_COLLISION:ROOT_STRATEGIC_FRONTIER_REVIEW:cc933bef65cd833304b5709b65991901c3c90b2bdb905a2ecf97fe3567118681"],
+    "source_authority_ref": "PB_GRANT:RETRIEVE:69c9b908658b0de1513ffdfd1ad6c5bfc8b4ff247259abb89d770dd571b3cbd1",
+    "work_authority_context": "PASS",
+    "worker_compatible": true,
+    "delegation": {
+      "status": "PASS",
+      "delegation_id": "PB_EXECUTOR_DELEGATION:09addde94349e78d89e43fe899b025365a67833adc3c8a5a61b11d25bcea5adf",
+      "authority_state": "ALLOW",
+      "capabilities": ["RETRIEVE"],
+      "claim_created": false,
+      "lease_created": false,
+      "execution_created": false,
+      "persistence": "DETERMINISTIC_RECONSTRUCTABLE_EVIDENCE",
+      "replay_semantics": "IDEMPOTENT_RECONSTRUCTION"
+    },
+    "claim_attempt": {
+      "status": "FAIL_CLOSED",
+      "reason": "SCHEDULER_ELIGIBILITY_VALIDATION_FAILED",
+      "claim_created": false,
+      "lease_created": false,
+      "collision_ownership_created": false,
+      "execution_created": false
+    },
+    "lease_inspection": {
+      "status": "NOT_FOUND",
+      "task_id": "TASK:fc97eb2458dd1bf10ebe53e16cdbd0e164d58e2af90cc7da70ebb5d859a8bf63",
+      "claim_effect": "NONE",
+      "lease_effect": "NONE",
+      "execution_effect": "NONE"
+    },
+    "execution_authority_consume": {
+      "status": "FAIL_CLOSED",
+      "reason": "TASK_EXECUTION_AUTHORITY_GATE_NOT_FOUND",
+      "execution_created": false
+    },
+    "execution_gate_materialize": {
+      "status": "FAIL_CLOSED",
+      "reason": "CURRENT_AUTHORITY_NEUTRAL_EXECUTION_CUSTODY_REQUIRED",
+      "execution_created": false
+    }
+  },
+  "discovery": {
+    "status": "PASS",
+    "candidate_count": 6,
+    "discovery_is_authority": false,
+    "discovery_is_ready": false,
+    "work_executed": false,
+    "provider_invoked": false,
+    "scheduler_eligibility_created": false
+  },
+  "authority_boundary": {
+    "root_store_mutated": false,
+    "pb_store_mutated": false,
+    "claim_created": false,
+    "lease_created": false,
+    "typed_return_accepted": false,
+    "provider_invoked": false,
+    "worker_execution": false,
+    "protected_effect": false,
+    "witness_veracrypt_branch": "PARKED"
+  },
+  "conclusion": {
+    "native_identity": "OWNER_LOCAL_VERIFIED_PB_COORDINATION_ONLY",
+    "native_executor": "BLOCKED",
+    "exact_missing_predicate": "CURRENT_AUTHORITY_NEUTRAL_EXECUTION_CUSTODY_REQUIRED",
+    "interpretation": "Foreman and Hive are healthy, but the selected task was not scheduler-offered as claimable and has no materialized TASK execution-authority gate. PB Ready Work/discovery and a valid delegation do not establish claim, lease, or execution custody.",
+    "next_transition": "Use the actual PB scheduler/effect-owner path to offer or reconcile a task-scoped custody record before retrying claim; then obtain the exact execution-authority gate and typed-return contract. Do not self-create a task, lease, gate, or executor."
+  },
+  "rollback": "No rollback required beyond natural expiry of the bounded presence; no claim, lease, Store, worker execution, or protected mutation occurred."
+}

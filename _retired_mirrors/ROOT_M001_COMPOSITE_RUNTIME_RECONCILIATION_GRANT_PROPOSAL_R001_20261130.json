@@ -1,0 +1,36 @@
+{
+  "schema": "BG_ROOT_R002_PRIMARY_EXECUTION_QUANTUM",
+  "work_id": "ROOT_M001_COMPOSITE_RUNTIME_RECONCILIATION_GRANT_PACKAGE_R001_20261130",
+  "parent": "ORIGINAL_ROOT_M001_FABRICA_RECONSTRUCTION",
+  "kind": "ROOT_SELF_HEAL_INTEGRATION",
+  "priority": "PRIMARY",
+  "consumer": "Existing Fabrica Ultima composite runtime and Root corrective-learning admission",
+  "acceptance": "Prepare the staged composite-runtime grant package, recursively fingerprint known bug classes and protected effect seams, run deterministic prevention checks, and route only eligible reversible source work; keep protected subgrants held until their real effect owners issue exact receipts.",
+  "claims_root_native_acceptance": false,
+  "claims_global_census_complete": false,
+  "requires_pb_as_root_control_plane": false,
+  "paid_api_request": false,
+  "root_runs_without_pb": true,
+  "root_work_continues_independently": true,
+  "authority_effect": "NONE",
+  "protected_effect_authorized": false,
+  "no_selected_source_writes": true,
+  "selected_root_source_modified": false,
+  "new_scheduler": false,
+  "rollback": "Package and prevention matrix are owner-local receipts; no protected target changes.",
+  "learning_action": {
+    "operation": "CORRECTIVE_REPAIR",
+    "effect": {
+      "level": "REVERSIBLE_SOURCE",
+      "scope": "COMPOSITE_OS_RECONCILIATION_GRANT_PACKAGE_R001",
+      "consumer": "existing Root corrective-learning admission",
+      "rollback_defined": true,
+      "source_preimage_verified": true
+    }
+  },
+  "current_evidence": {
+    "grant_package": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_COMPOSITE_RUNTIME_RECONCILIATION_GRANT_PACKAGE_R001_20261130.json",
+    "matrix": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_DETERMINISTIC_CORRECTIVE_LEARNING_PREVENTION_MATRIX_R001_20261130.json"
+  },
+  "workspace": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_COMPOSITE_RUNTIME_RECONCILIATION_GRANT_PACKAGE_R001_20261130"
+}

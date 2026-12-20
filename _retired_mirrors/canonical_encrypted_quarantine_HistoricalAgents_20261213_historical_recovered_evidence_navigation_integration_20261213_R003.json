@@ -1,0 +1,45 @@
+{
+  "scope": "Downstream knowledge navigation refresh; five verified evidence anchors and snapshot-qualified Librarian handoff; no active faculty edits",
+  "preimage": {
+    "sha256": "01fb6ad302e4ae741f15929551ef4208db3cfd1bd099a093585769a5171ec887",
+    "bytes": 15423
+  },
+  "candidate": {
+    "sha256": "5d8025916ad6a81d84f74fcb08120f79003d0e885fed3ad0b011a31dc5e77ba9",
+    "bytes": 18244
+  },
+  "anchors": [
+    {
+      "purpose": "Knowledge acquisition: first 256 verified groups",
+      "filename": "historical_small_payload_knowledge_custody_20261213_R007.jsonl",
+      "sha256": "5916c21767f794b2c7ce8ecd43ab2c88281edcec026ae94c80cc96d92891a6d5",
+      "bytes": 162469
+    },
+    {
+      "purpose": "Remaining 559 verified knowledge groups; full 815-group cohort complete",
+      "filename": "historical_small_payload_knowledge_custody_20261213_R008.jsonl",
+      "sha256": "eb16024a976b2c7841929b30ffb68931e6c8f51e00c8715055ac8f8b2fb2ed9b",
+      "bytes": 355349
+    },
+    {
+      "purpose": "Raw-decode locator correction; all fourteen lexical false positives reconciled",
+      "filename": "historical_model_lexical_raw_decode_reconciliation_20261213_R003.json",
+      "sha256": "37c0dacd9842d2e5c22cdf1cd98043436614e9113f71777da678fccfc066635f",
+      "bytes": 28610
+    },
+    {
+      "purpose": "Historical semantic-index candidate; placeholder definitions, not adopted codebook",
+      "filename": "historical_semantic_index_candidate_content_review_20261213_R003.json",
+      "sha256": "6b1127975d1467e1c4d3fffca77768bd456bfa2f3364ab0af63749b5447989bd",
+      "bytes": 9021
+    },
+    {
+      "purpose": "Librarian isolated native contract cross-transfer; exact snapshot counterexamples",
+      "filename": "librarian_native_evidence_contract_cross_transfer_20261213_R001.json",
+      "sha256": "8bd61c3157614bb7007c1d47a648859f6b6538c0d5d0a048e177b6f5162b702b",
+      "bytes": 2553
+    }
+  ],
+  "base_head": "e85e1cefb69eaf6b75c8945adc3b424d3cfbdb23",
+  "status": "PREPARED"
+}

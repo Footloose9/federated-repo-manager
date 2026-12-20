@@ -1,0 +1,51 @@
+{
+  "schema": "BLUEPRINT_GENESIS_R015_PRODUCT_FIRST_OWNER_LOCAL_CANARY_CHECKPOINT_V1",
+  "revision": "R015",
+  "task_id": "R015-PRODUCT-FIRST-LOCAL-CANARY-001",
+  "effect_owner": "M055_owner_local_dev_broker",
+  "candidate_id": "M054PortalMCP3bdda05678964af0",
+  "server_version": "0.3.5-r043-discovery-compat",
+  "operation": "human_request_to_bounded_local_capability_to_verified_receipt",
+  "artifact": {
+    "filename": "product_first_probe.json",
+    "sha256": "64B492EBCB1F0CFE0685DCFC6897C8692F6E3ADC37EFE3583AF4380CCAD9BEEA",
+    "utf8_bytes": 346
+  },
+  "positive_tests": {
+    "workspace_create": "PASS",
+    "revision_checked_write": "PASS",
+    "hash_verify": "PASS",
+    "cold_readback": "PASS",
+    "persistent_receipt_write": "PASS",
+    "persistent_receipt_cold_readback": "PASS"
+  },
+  "negative_tests": {
+    "wrong_hash": "REFUSED",
+    "path_traversal": "REFUSED",
+    "duplicate_create": "REFUSED"
+  },
+  "receipt": {
+    "filename": "product_first_receipt.json",
+    "sha256": "B7564F20DC5A4B3B85879D16E45AA02F642A1D4D67EBFBE131173B29536EB9F3",
+    "utf8_bytes": 1140
+  },
+  "fresh_native_state": {
+    "root_m001_epoch": 1,
+    "root_m001_generation": 0,
+    "root_authority": "NONE",
+    "root_cryptographic_currentness": "NOT_ESTABLISHED",
+    "root_native_acceptance": false,
+    "pb_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "pb_status": "CURRENT",
+    "pb_store_hash_match": true,
+    "pb_response_sha256": "A694DB52DB089788C6AB0C100A95AA0FD412FB074CD5BEFE08D0562F7A8E5D10"
+  },
+  "classification": "OWNER_LOCAL_VERIFIED",
+  "protected_effects": false,
+  "rollback": "No protected or canonical Root/PB state changed; the candidate workspace is isolated and can be abandoned without affecting live services.",
+  "next_product_milestones": [
+    "Add a bounded owner-local execution/readback operation through the existing broker, without widening scope.",
+    "Connect accepted local receipts to the existing cockpit/HUD projection without promoting them to Root-native acceptance.",
+    "Incrementally replace one verified Desktop Commander fallback capability through the existing Root broker, preserving rollback."
+  ]
+}

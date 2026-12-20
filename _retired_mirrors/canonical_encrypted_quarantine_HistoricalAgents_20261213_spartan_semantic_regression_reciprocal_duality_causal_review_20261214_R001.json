@@ -1,0 +1,127 @@
+{
+  "summary": {
+    "incident": "SEMANTIC_REGRESSION_SCOPE_SUBSTITUTION",
+    "observed_failure": "Established reciprocal face-vertex correspondence was obscured in assistant synthesis by an objection to a different cross-dimensional transformation. Exact previous-night message not recovered.",
+    "causal_status": "Observed presentation/semantic synthesis failure; actual production retrieval trace unavailable. Native isolated counterexamples establish analogous risk, not causal attribution to native runtime.",
+    "native_observations": {
+      "correct_proposal_format_accepted": true,
+      "false_proposal_format_also_accepted": true,
+      "same_claim_opposition_detected": true,
+      "different_scoped_claim_not_false_conflict": true,
+      "same_claim_learning_transition_detected": true,
+      "claim_only_not_projected_as_definition": true,
+      "indexed_definition_retrievable": true,
+      "cold_index_recovery_preserves_definition": true
+    },
+    "sources_verified": 14,
+    "case_source_refs": [
+      {
+        "sha256": "088b65dfa7804d3b7cee22e436c8ef0e525831f1b870c73455ab77adea0c47ff",
+        "bytes": 7152
+      },
+      {
+        "sha256": "606bf2086fa2c093503b5c9582efca5112932869670d193b88588c536f011af4",
+        "bytes": 8296
+      }
+    ],
+    "authority_effect": "NONE",
+    "native_root_accepted": false,
+    "selected_source_modified": false
+  },
+  "source_refs": {
+    "Core/semantics.py": {
+      "sha256": "33144e753e18213c8fc9264c8eabb77b809e35e113016dc8d040f2c315d1643b",
+      "bytes": 10775
+    },
+    "Core/events.py": {
+      "sha256": "d5422eb82a5f8bc4445286b75694a638560015ff5f7017d9437556deb307769d",
+      "bytes": 5228
+    },
+    "Faculties/librarian.py": {
+      "sha256": "155495116eca5c7230dc2b783b964b99a8e851007efb59ad52a3c754391fa5a8",
+      "bytes": 15455
+    },
+    "Faculties/coordination.py": {
+      "sha256": "9dae009539475c33f2a378c44b4e6c63b53a6f4932a8c106e73d532af74a7d9c",
+      "bytes": 13547
+    },
+    "Faculties/scm_slm/contradiction.py": {
+      "sha256": "70b7952bb22d0a11df5c08e15601e97434ffcc8909aa67514b78406f082dfea8",
+      "bytes": 3635
+    },
+    "Faculties/scm_slm/learning.py": {
+      "sha256": "da1f6e2710bdc46cc8ed103f2e29cbfd74653563e6aaf767f740b83c04cb0b8b",
+      "bytes": 4804
+    },
+    "Faculties/ariadne.py": {
+      "sha256": "c17e69f672c0bd5ecd57bc34f773c20dff39420cd1656677efef601b6accab1b",
+      "bytes": 11753
+    },
+    "Faculties/anima.py": {
+      "sha256": "49dc800780dbdb7838296c42ff253c9f6a3f49b9e29cad15af07620b642c96c3",
+      "bytes": 6954
+    },
+    "Faculties/gadfly.py": {
+      "sha256": "089f5aff8c49dc1815d1c444553f2db82213ac59888f1dcf97d0deb3540e1e22",
+      "bytes": 6266
+    },
+    "Faculties/cyclops.py": {
+      "sha256": "bc667175a510ae8a4bccd7e3cd88395dbae29000e9ec83d86bd9e461bd7e7f6c",
+      "bytes": 4160
+    },
+    "Core/autonomous_integration.py": {
+      "sha256": "b48aa2cf29c9230d72f8a7984a7c644636df59c5d138242cb094ce049add4868",
+      "bytes": 60914
+    },
+    "system.py": {
+      "sha256": "2c2704606f9d2e61964adfd35fe00ff4afc607aa7a4b7147ebe556ed1835584c",
+      "bytes": 124802
+    },
+    "Knowledge/START_HERE.md": {
+      "sha256": "1559765746fede95bd2a1183cef437b474218597aae898188638b4b12bb81115",
+      "bytes": 331603
+    },
+    "Knowledge/FABRICA_ULTIMA_MASTER_DESIGN.md": {
+      "sha256": "7f1272d707bbb0fba04fc46bd31960bede373ba52f3768e1b940ef840e31663c",
+      "bytes": 107721
+    }
+  },
+  "proposed_contract": {
+    "status": "PROPOSED_RESEARCH_CONTRACT_NOT_ADOPTED",
+    "reuse": "Existing Librarian, Ariadne, shared typed semantics, SCM/SLM, Gadfly, Cyclops, Professor/Anima and existing event-driven continuation. No new store, scheduler, authority or independent learning subsystem.",
+    "invariant": "An applicable, source-bound correction must remain discoverable and materially constrain later synthesis; any omission, changed scope, conflict or supersession must be explicit. No automatic factual authority from owner statement, model output, receipt or hash.",
+    "identity": [
+      "exact originating utterance or explicit recovery gap",
+      "stable proposition subject and typed meaning",
+      "context and scope",
+      "separate proposition identities for polarity and cross-dimension transformation",
+      "source refs and exact correction lineage"
+    ],
+    "lifecycle": [
+      "observe discrepancy and retain original failure",
+      "bind exact claim, definitions, scope, counterexample and evidence",
+      "index in existing Librarian and link causal occurrence in Ariadne",
+      "SCM/SLM classify same-scope conflict vs distinct-scope claims; Gadfly challenges applicability",
+      "hydrate relevant corrections and source references at actual reasoning consumer",
+      "Cyclops or other appropriate independent oracle checks answer against applicable evidence; preserve legitimate uncertainty",
+      "Professor/Anima retain actual application and later behavioral readback; do not claim general learning from format compliance",
+      "cold independent client recovery and fresh paraphrased challenge; maintain open defect until actual corrected behavior demonstrated"
+    ],
+    "negative_controls": [
+      "valid JSON with false geometry",
+      "same terms but different operation/scope",
+      "archived correction absent from active index",
+      "indexed correction omitted from inference projection",
+      "stale predecessor instead of corrected lineage",
+      "correct answer by coincidence without evidence retrieval",
+      "cold session and paraphrase",
+      "legitimate new contrary evidence and explicit scoped revision"
+    ],
+    "acceptance": "Existing native consumer demonstrates relevant correction retrieval, explicit scope distinction, source-bound output and independently observed correct subsequent behavior on cold and paraphrased inputs. Treat missing evidence as a local uncertainty, not a universal execution veto. Verify noninterference with unrelated work."
+  },
+  "limitations": [
+    "Native source inspected, isolated functions executed; no production semantic reasoning trace or live Root status.",
+    "Synthetic cases intentionally demonstrate format validator and retrieval boundary, not a claimed model failure.",
+    "No native correction ingress, selected runtime changes or provider calls performed."
+  ]
+}

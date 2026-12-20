@@ -1,0 +1,39 @@
+{
+  "summary": {
+    "objects": 2,
+    "staged_payload_bytes": 10965984,
+    "associated_occurrences": 5,
+    "source_paths_removed": 0
+  },
+  "records": [
+    {
+      "name": "adb.exe",
+      "archive": "F:\\FabricaUltima\\quarantine\\Objects\\sha256\\b4\\b4a6b455702684652cccf7b46258b29e653538904359a58fd4931cf3ef286b3f-8273560.blob",
+      "sha256": "b4a6b455702684652cccf7b46258b29e653538904359a58fd4931cf3ef286b3f",
+      "bytes": 8273560,
+      "source_occurrences": [
+        "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ANDROID_DIAGNOSTIC_TRANSPORT_R001\\platform-tools\\adb.exe",
+        "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_G2_LOCAL_TOOLCHAIN_RECONNAISSANCE_20261109\\platform-tools\\adb.exe"
+      ],
+      "source_count": 2,
+      "signature": "VALID_REPRESENTATIVE_Google LLC",
+      "restore_verified": true,
+      "status": "STAGED_ONLY_SOURCE_RETIREMENT_NOT_PERFORMED"
+    },
+    {
+      "name": "Microsoft.CognitiveServices.Speech.core.dll",
+      "archive": "F:\\FabricaUltima\\quarantine\\Objects\\sha256\\62\\62a13d8459e0992c311dc3551bf3c2d1ce167ea7fa40f0ec62193f3bd760b36e-2692424.blob",
+      "sha256": "62a13d8459e0992c311dc3551bf3c2d1ce167ea7fa40f0ec62193f3bd760b36e",
+      "bytes": 2692424,
+      "source_occurrences": [
+        "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_LIAISON_ONE_HUD_LAB_R001_20261122_ISOLATED\\browser_qa_r003\\diag-edge-qjF8dS\\Speech Recognition\\1.15.0.1\\Microsoft.CognitiveServices.Speech.core.dll",
+        "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R076_ONEHUB_MRI_APPEND_AWARE_COLD_REPAIR_20261122_L5W7\\runtime_profiles\\R020_WebView2_41aff406b27f4d799337bc0a798c0faa\\EBWebView\\Speech Recognition\\1.15.0.1\\Microsoft.CognitiveServices.Speech.core.dll",
+        "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R076_ONEHUB_MRI_APPEND_AWARE_COLD_REPAIR_20261122_L5W7\\runtime_profiles\\R020_WebView2_46fea13da3b44f169fdf1e0662a7cbe6\\EBWebView\\Speech Recognition\\1.15.0.1\\Microsoft.CognitiveServices.Speech.core.dll"
+      ],
+      "source_count": 3,
+      "signature": "VALID_REPRESENTATIVE_Microsoft Corporation",
+      "restore_verified": true,
+      "status": "STAGED_ONLY_SOURCE_RETIREMENT_NOT_PERFORMED"
+    }
+  ]
+}

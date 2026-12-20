@@ -168,6 +168,152 @@ class FabricaUltima:
             self._init_windows_tools()
         return self.windows_tools
 
+    def _unprocessed_capability_sources(self, root, limit):
+        """Select bounded local Python sources not covered by retained distillation.
+
+        Reads retained evidence and file bytes for hashing only. Nothing is
+        executed, indexed, or retained until the native distillation call.
+        """
+        import hashlib
+        import stat
+        from pathlib import Path
+        from Core.content_store import ContentKey
+
+        root = Path(root)
+        root_stat = root.lstat()
+        if (stat.S_ISLNK(root_stat.st_mode)
+                or getattr(root_stat, 'st_file_attributes', 0) & 0x400):
+            raise ValueError("capability_cohort source_root must be a real directory")
+        # Canonical storage identity: distillation records the resolved root, so
+        # selection must compare the same form or it never sees prior coverage.
+        root = root.resolve(strict=True)
+        if not root.is_dir():
+            raise ValueError("capability_cohort source_root must be a real directory")
+        processed = set()
+        for event in self.bus.history(kind=EventKind.RETAINED, subject="capability_distillation"):
+            prior = event.payload.get("content_ref")
+            if not prior:
+                continue
+            observation = self.librarian.restore_observation(
+                ContentKey(prior["sha256"], prior["bytes"]))
+            if observation is None:
+                continue
+            distillation = observation.material.get("distillation", {})
+            if distillation.get("source_root") != str(root):
+                continue
+            for section in ("groups", "source_gaps"):
+                for group in distillation.get(section, ()):
+                    sha = group["content_ref"]["sha256"]
+                    for origin in group["origins"]:
+                        processed.add((origin, sha))
+
+        chosen, scanned = [], 0
+        stack = [(root, ())]
+        while stack and len(chosen) < limit:
+            directory, parts = stack.pop()
+            subdirs = []
+            for entry in sorted(directory.iterdir(), key=lambda item: item.name):
+                info = entry.lstat()
+                if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 0x400:
+                    continue
+                if stat.S_ISDIR(info.st_mode):
+                    if entry.name not in ('__pycache__', '.git') and len(parts) < 8:
+                        subdirs.append((entry, parts + (entry.name,)))
+                    continue
+                if entry.suffix != '.py' or not stat.S_ISREG(info.st_mode) or info.st_size > 1024 * 1024:
+                    continue
+                scanned += 1
+                if scanned > 5000:
+                    break
+                relative = '/'.join(parts + (entry.name,))
+                if any(part in ('', '.', '..') or part.endswith((' ', '.'))
+                       for part in relative.split('/')):
+                    continue
+                with entry.open('rb') as handle:
+                    body = handle.read(1024 * 1024 + 1)
+                if len(body) > 1024 * 1024:
+                    continue  # Grew past the cohort limit after lstat; recheck next cycle.
+                digest = hashlib.sha256(body)
+                if (relative, digest.hexdigest()) in processed:
+                    continue
+                chosen.append(relative)
+                if len(chosen) >= limit:
+                    break
+            stack.extend(reversed(subdirs))
+        return tuple(sorted(chosen))
+
+    def _capability_expansion_candidates(self, root, *, exclude=(), limit=32):
+        """List bounded ordinary Python modules under a root for deferred review.
+
+        Walks metadata only; no file bytes are read and nothing is executed.
+        """
+        import stat
+        from pathlib import Path
+
+        root = Path(root)
+        root_stat = root.lstat()
+        if (stat.S_ISLNK(root_stat.st_mode)
+                or getattr(root_stat, 'st_file_attributes', 0) & 0x400):
+            raise ValueError("capability_cohort source_root must be a real directory")
+        root = root.resolve(strict=True)
+        if not root.is_dir():
+            raise ValueError("capability_cohort source_root must be a real directory")
+        excluded = set(exclude)
+        names, scanned = [], 0
+        stack = [(root, ())]
+        while stack and len(names) < limit:
+            directory, parts = stack.pop()
+            subdirs = []
+            for entry in sorted(directory.iterdir(), key=lambda item: item.name):
+                info = entry.lstat()
+                if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 0x400:
+                    continue
+                if stat.S_ISDIR(info.st_mode):
+                    if entry.name not in ('__pycache__', '.git') and len(parts) < 8:
+                        subdirs.append((entry, parts + (entry.name,)))
+                    continue
+                if entry.suffix != '.py' or not stat.S_ISREG(info.st_mode) or info.st_size > 1024 * 1024:
+                    continue
+                scanned += 1
+                if scanned > 5000:
+                    break
+                relative = '/'.join(parts + (entry.name,))
+                if any(part in ('', '.', '..') or part.endswith((' ', '.'))
+                       for part in relative.split('/')):
+                    continue
+                module_parts = relative[:-3].split('/')
+                if (not all(part.isidentifier() for part in module_parts)
+                        or '__init__' in module_parts):
+                    continue
+                if relative not in excluded and relative not in names:
+                    names.append(relative)
+                    if len(names) >= limit:
+                        break
+            stack.extend(reversed(subdirs))
+        return sorted(names)
+
+    def _latest_deferred_capability_ref(self, root):
+        """Return the retained deferred distillation key for this root, if any."""
+        from pathlib import Path
+        from Core.content_store import ContentKey
+        root = Path(root).resolve(strict=True)
+        for event in reversed(self.bus.history(kind=EventKind.RETAINED,
+                                               subject="capability_distillation")):
+            prior = event.payload.get("content_ref")
+            if not prior:
+                continue
+            key = ContentKey(prior["sha256"], prior["bytes"])
+            observation = self.librarian.restore_observation(key)
+            if observation is None:
+                continue
+            material = observation.material
+            if material.get("distillation", {}).get("source_root") != str(root):
+                continue
+            if isinstance(material.get("expansion_candidates"), list):
+                return key
+            return None
+        return None
+
     def launch_excelsior_cycle(
         self, iterations: int = None, interval: float = 1.0, *,
         capability_cohort: dict | None = None,
@@ -188,39 +334,76 @@ class FabricaUltima:
         import threading
         
         cohort = None
+        auto_table = False
         if capability_cohort is not None:
             from pathlib import Path
 
             sequence_keys = {"sources", "goals", "information", "questions", "expansion_candidates"}
             if (not isinstance(capability_cohort, dict)
-                    or set(capability_cohort) - (sequence_keys | {"source_root"})
-                    or not {"source_root", "sources"} <= capability_cohort.keys()):
-                raise ValueError("capability_cohort requires source_root and sources")
+                    or set(capability_cohort) - (sequence_keys | {"source_root", "source_limit"})
+                    or "source_root" not in capability_cohort):
+                raise ValueError("capability_cohort requires source_root")
             root = Path(capability_cohort["source_root"])
             if not root.is_absolute():
                 raise ValueError("capability_cohort source_root must be absolute")
-            cohort = {"source_root": root}
+            limit = capability_cohort.get("source_limit", 8)
+            if type(limit) is not int or not 1 <= limit <= 32:
+                raise ValueError("capability_cohort source_limit must be an integer from 1 to 32")
+            cohort = {"source_root": root, "source_limit": limit}
+            auto_table = "expansion_candidates" not in capability_cohort
             for key in sequence_keys & capability_cohort.keys():
                 values = capability_cohort[key]
                 if not isinstance(values, (list, tuple)) or len(values) > 32:
                     raise ValueError(f"capability_cohort {key} must be a bounded list or tuple")
                 cohort[key] = tuple(values)
 
+        def cycle_evidence(distilled):
+            content = distilled["content"]
+            evidence = {"reused": distilled["reused"],
+                        "content": {"sha256": content.sha256, "bytes": content.size}}
+            checkpoint = distilled.get("checkpoint")
+            if checkpoint is not None:
+                evidence["checkpoint"] = {"sha256": checkpoint.sha256,
+                                          "bytes": checkpoint.size}
+            return evidence
+
         def cycle():
             count = 0
+            continuation_parent = None
             while iterations is None or count < iterations:
                 try:
                     distillation_payload = {}
                     if cohort is not None:
-                        distilled = self.distill_capability_cohort(**cohort)
-                        content = distilled["content"]
-                        evidence = {"reused": distilled["reused"],
-                                    "content": {"sha256": content.sha256, "bytes": content.size}}
-                        checkpoint = distilled.get("checkpoint")
-                        if checkpoint is not None:
-                            evidence["checkpoint"] = {"sha256": checkpoint.sha256,
-                                                      "bytes": checkpoint.size}
-                        distillation_payload["capability_distillation"] = evidence
+                        spec = dict(cohort)
+                        limit = spec.pop("source_limit")
+                        if continuation_parent is None:
+                            continuation_parent = self._latest_deferred_capability_ref(spec["source_root"])
+                        if continuation_parent is not None:
+                            stepped = self.continue_capability_distillation(continuation_parent)
+                            if stepped is None:
+                                continuation_parent = None
+                            else:
+                                distillation_payload["capability_distillation"] = cycle_evidence(stepped)
+                                continuation_parent = stepped["content"]
+                        if "capability_distillation" not in distillation_payload:
+                            if "sources" not in spec:
+                                selected = self._unprocessed_capability_sources(spec["source_root"], limit)
+                                if not selected:
+                                    distillation_payload["capability_distillation"] = {
+                                        "skipped": "NO_UNPROCESSED_SOURCES"}
+                                else:
+                                    spec["sources"] = selected
+                            if "sources" in spec:
+                                if auto_table:
+                                    candidates = self._capability_expansion_candidates(
+                                        spec["source_root"], exclude=set(spec["sources"]),
+                                        limit=32 - len(spec["sources"]))
+                                    spec["expansion_candidates"] = tuple(candidates)
+                                    spec["defer_expansion"] = True
+                                distilled = self.distill_capability_cohort(**spec)
+                                distillation_payload["capability_distillation"] = cycle_evidence(distilled)
+                                if spec.get("defer_expansion"):
+                                    continuation_parent = distilled["content"]
 
                     # 1. God Mode reconciliation cycle (direct, not via CLI)
                     result = self.god_mode.run_reconciliation_cycle()
@@ -1489,7 +1672,8 @@ class FabricaUltima:
 
 
     def distill_capability_cohort(self, sources, *, source_root=None, goals=(),
-                                  information=(), questions=(), expansion_candidates=()):
+                                  information=(), questions=(), expansion_candidates=(),
+                                  defer_expansion=False):
         """Distill a local Python cohort and expand through eligible static imports.
 
         Expansion follows exact top-level absolute import names within the explicit
@@ -1512,6 +1696,8 @@ class FabricaUltima:
         if (type(expansion_candidates) not in (tuple, list) or
                 len(sources) + len(expansion_candidates) > 32):
             raise ValueError("Seeds and expansion candidates together cannot exceed 32 sources")
+        if type(defer_expansion) is not bool:
+            raise ValueError("defer_expansion must be a boolean")
         frontier = []
         for kind, entries in (("goal", goals), ("information", information),
                               ("question", questions)):
@@ -1576,10 +1762,13 @@ class FabricaUltima:
                     continue
                 for module in modules:
                     candidate = candidates.get(module)
-                    if candidate and candidate not in archived_keys and candidate not in pending:
-                        pending.add(candidate)
-                        frontier.append({"kind": "dependency_review", "state": "eligible",
-                                         "importer": name, "candidate": candidate, "line": node.lineno})
+                    if candidate and candidate not in archived_keys:
+                        if not defer_expansion and candidate not in pending:
+                            pending.add(candidate)
+                        row = {"kind": "dependency_review", "state": "eligible",
+                               "importer": name, "candidate": candidate, "line": node.lineno}
+                        if row not in frontier:
+                            frontier.append(row)
         origins = {}
         for name, key in sorted(archived_keys.items()):
             origins.setdefault(key, []).append(name)
@@ -1617,6 +1806,10 @@ class FabricaUltima:
         subject = "capability_distillation"
         material = {"contract": scope, "distillation_ref": ref(evidence_key), "distillation": digest,
                     "frontier": frontier, "treasury": treasury, "authority_effect": "NONE"}
+        if defer_expansion:
+            # Retain the explicit expansion table so a follow-up needs only this
+            # evidence and the archived importer, never a live lookup of the seed.
+            material["expansion_candidates"] = sorted(expansion_candidates)
         obs = Observation(subject, material, source="Librarian, PPD and Treasury")
         for event in self.bus.history(kind=EventKind.RETAINED, subject=subject):
             if (event.source_faculty != "system" or
@@ -1643,6 +1836,161 @@ class FabricaUltima:
         checkpoint = self.save_session(subject, {"event_id": event.event_id})
         return {"observation": restored, "content": key, "checkpoint": checkpoint, "reused": False}
 
+
+    def continue_capability_distillation(self, parent_ref):
+        """Expand one retained deferred dependency and retain the step.
+
+        The parent must be retained in this session's history; bytes in the
+        store alone are not a session chain. Exactly one eligible static import
+        is archived per call from the retained expansion table, without
+        executing Python. Returns None when nothing remains pending.
+        """
+        import ast
+        import stat
+        from pathlib import PurePosixPath
+        from Core.semantics import Observation
+        from Faculties.ppd import WorkItem
+
+        def ref(key):
+            return {"sha256": key.sha256, "bytes": key.size}
+
+        scope = "static_python_capability_cohort_v1"
+        if isinstance(parent_ref, ContentKey):
+            parent_key = parent_ref
+        elif isinstance(parent_ref, dict) and set(parent_ref) == {"sha256", "bytes"}:
+            parent_key = ContentKey(parent_ref["sha256"], parent_ref["bytes"])
+        else:
+            raise ValueError("Expected a retained capability distillation reference")
+        parent = self.librarian.restore_observation(parent_key)
+        if (parent is None or parent.subject != "capability_distillation"
+                or parent.material.get("contract") != scope):
+            raise ValueError("not a retained capability distillation")
+        parent_event = None
+        for event in self.bus.history(kind=EventKind.RETAINED, subject="capability_distillation"):
+            if (event.source_faculty == "system" and
+                    event.payload.get("content_ref") == ref(parent_key)):
+                parent_event = event
+                break
+        if parent_event is None:
+            raise ValueError("Capability distillation is not retained in this session")
+        material = parent.material
+        digest = material["distillation"]
+        if digest.get("scope") != scope:
+            raise ValueError("unsupported capability distillation contract")
+        covered = set()
+        chain = material.get("continuation")
+        if chain is not None:
+            if (type(chain) is not dict or chain.get("schema") != "capability_continuation_v1"
+                    or type(chain.get("covered")) is not list
+                    or not all(type(x) is str for x in chain["covered"])):
+                raise ValueError("Malformed capability continuation")
+            covered.update(chain["covered"])
+        for section in ("groups", "source_gaps"):
+            for group in digest.get(section, ()):
+                covered.update(group["origins"])
+        candidates = material.get("expansion_candidates")
+        if type(candidates) is not list or not all(type(x) is str for x in candidates):
+            raise ValueError("Retained cohort has no deferred expansion table")
+        table = {name[:-3].replace('/', '.'): name for name in candidates}
+        frontier = list(material.get("frontier", ()))
+        pending = sorted({row["candidate"] for row in frontier
+                          if row.get("kind") == "dependency_review"
+                          and row.get("candidate") in candidates
+                          and row.get("candidate") not in covered})
+        if not pending:
+            return None
+        chosen = pending[0]
+        root = Path(digest["source_root"])
+        path = root
+        for part in chosen.split('/'):
+            if (not part or part in ('.', '..') or any(c in chosen for c in ':\x00')
+                    or PurePosixPath(chosen).suffix != '.py'):
+                raise ValueError("Expected a source-relative Python path")
+            path = path / part
+            entry = path.lstat()
+            if stat.S_ISLNK(entry.st_mode) or getattr(entry, 'st_file_attributes', 0) & 0x400:
+                raise ValueError("Source cohort cannot follow links or reparse points")
+        canonical = path.resolve(strict=True)
+        entry = path.lstat()
+        if (not canonical.is_relative_to(root.resolve(strict=True)) or
+                not stat.S_ISREG(entry.st_mode) or entry.st_size > 1024 * 1024):
+            raise ValueError("Cohort must contain distinct bounded regular files")
+        key = self.content_store.put(canonical)
+        if key.size > 1024 * 1024:
+            raise ValueError("Source grew beyond the cohort limit")
+        try:
+            tree = ast.parse(self.content_store.verify(key).read_bytes())
+        except SyntaxError:
+            tree = None
+        covered_after = sorted(covered | {chosen})
+        groups, gaps = [], []
+        body = {"content_ref": ref(key), "origins": [chosen]}
+        if tree is None:
+            gaps.append({**body, "reason": "PYTHON_PARSE_NOT_ESTABLISHED"})
+            frontier.append({"kind": "source_gap", "origins": [chosen], "state": "deferred"})
+        else:
+            definitions = [{"kind": type(node).__name__, "name": node.name}
+                           for node in tree.body
+                           if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))]
+            groups.append({**body, "definitions": definitions})
+            for node in tree.body:
+                if isinstance(node, ast.Import):
+                    modules = [alias.name for alias in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                    modules = [node.module]
+                else:
+                    continue
+                for module in modules:
+                    candidate = table.get(module)
+                    if candidate is None or candidate in covered_after:
+                        continue
+                    row = {"kind": "dependency_review", "state": "eligible",
+                           "importer": chosen, "candidate": candidate, "line": node.lineno}
+                    if row not in frontier:
+                        frontier.append(row)
+        digest_child = {"scope": scope, "source_root": digest["source_root"],
+                        "groups": groups, "source_gaps": gaps}
+        evidence = Observation(scope, digest_child, source="Archived Python source and static parse")
+        evidence_key = self._fingerprint_observation(evidence)
+        recovered = self.librarian.restore_observation(evidence_key)
+        if recovered is None or recovered.material != digest_child:
+            raise ValueError("Distilled source evidence could not be restored")
+        kinds = []
+        if any(group["definitions"] for group in groups):
+            kinds.append("observed_capability_distillation")
+        treasury = self.treasury.project_unvalued_attainments([
+            {"kind": kind, "outcome_ref": ref(evidence_key), "disposition": "STATIC_CUSTODY_ONLY"}
+            for kind in kinds], scope=scope)
+        material = {"contract": scope, "distillation_ref": ref(evidence_key),
+                    "distillation": digest_child, "frontier": frontier,
+                    "treasury": treasury, "authority_effect": "NONE",
+                    "expansion_candidates": list(candidates),
+                    "continuation": {"schema": "capability_continuation_v1",
+                                     "parent_ref": ref(parent_key), "covered": covered_after}}
+        obs = Observation("capability_distillation", material, source="Librarian, PPD and Treasury")
+        for event in self.bus.history(kind=EventKind.RETAINED, subject="capability_distillation"):
+            if (event.source_faculty != "system" or
+                    event.payload.get("material_fingerprint") != obs.material_fingerprint):
+                continue
+            prior = event.payload["content_ref"]
+            k = ContentKey(prior["sha256"], prior["bytes"])
+            restored = self.librarian.restore_observation(k)
+            if restored is None or restored.material != material:
+                raise ValueError("Capability distillation replay differs")
+            return {"observation": restored, "content": k, "reused": True}
+        ckey = self._fingerprint_observation(obs)
+        restored = self.librarian.restore_observation(ckey)
+        if restored is None or restored.material != material:
+            raise ValueError("Capability continuation could not be restored")
+        self.librarian.index_observation(restored, ckey)
+        self.ppd.select([WorkItem(f"capability_distillation:{ckey.sha256}:{i}", row["state"], 0,
+                                  row["kind"], row) for i, row in enumerate(frontier)])
+        event = Event(EventKind.RETAINED, "capability_distillation",
+                      {"content_ref": ref(ckey), "material_fingerprint": obs.material_fingerprint,
+                       "authority_effect": "NONE"}, "system").with_parent(parent_event.event_id)
+        self.bus.publish(event)
+        checkpoint = self.save_session("capability_distillation", {"event_id": event.event_id})
+        return {"observation": restored, "content": ckey, "checkpoint": checkpoint, "reused": False}
 
     def derive_semantic_labyrinth(self, frontier_ref, *, recovery_ref):
         """Reconcile one actual learning frontier with Bestiary/Treasury/Keys.

@@ -1,0 +1,223 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R031_CAUSAL_INTELLIGENCE_OPERATIONAL_INTEGRATION_R001",
+  "title": "Existing causal intelligence fabric connected to Root work selection and PB currentness dogfood case",
+  "created_at_utc": "2026-10-30T00:30:00Z",
+  "status": "PASS_WITH_PB_CURRENTNESS_BLOCKER",
+  "predecessors": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R030_PB_CURRENTNESS_RECOVERY_R001_20261029.json",
+      "sha256": "ED551A7D9B702D5C214F20E38CD89B3825C5C1E69563E32AC281630BC0E04A42",
+      "disposition": "PRESERVED_UNCHANGED"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CAUSAL_INTELLIGENCE_OPERATIONAL_INTEGRATION_R001_20261029.json",
+      "sha256": "EA82D032912EEE984E2CEEA8ECA66E596315290C16C467DDF9E19DE8CEFCA7AA",
+      "disposition": "COLD_VERIFIED_SOURCE_BOUND_RECEIPT"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Project Brain — Constituent Engineering\\ROOT_PROJECT_CHECKPOINT_R001_PB_EPOCH024_CURRENTNESS_CAUSAL_DIAGNOSTIC_20261030_0015.md",
+      "sha256": "E358EF567EF2371BDA7F16F09AEACB953C6CDD9FD56BD77D8BA271FF6212FB89",
+      "disposition": "CONSUMED_DURABLE_WORKER_RECEIPT_PRESERVED_UNCHANGED"
+    }
+  ],
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "event_epoch": 1,
+    "event_generation": 0,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "independent_issuer_custody_verified": false,
+    "independent_monotonic_witness_verified": false,
+    "native_registrar_adopted": false,
+    "root_constituent_admission_enabled": false,
+    "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS"
+  },
+  "completed_task": {
+    "name": "causal_intelligence_operational_dogfood",
+    "scope": "Connect existing source-bound causal reconciliation and Root work selection to the R030 PB currentness case, then consume the existing Project Brain quarterback's read-only causal diagnostic.",
+    "consumer_interface": [
+      "work/root_causal_capability_reconciliation_r001.py",
+      "work/root_foreman_selection_r001.py",
+      "work/root_owned_work_discovery_r001.py",
+      "work/root_causal_operational_integration_r001.py",
+      "Project Brain quarterback durable checkpoint"
+    ],
+    "activation_scope": "OWNER_LOCAL_READ_ONLY_OPERATIONAL_SELECTION",
+    "resource_effect": "No protected, runtime, Store, scheduler, claim, lease, service, credential, provider, customer or trading effect."
+  },
+  "source_lineage": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_causal_capability_reconciliation_r001.py",
+      "sha256": "0F95A9B2A80AF7B2D5A8F654D55BE73C85E664694CDAB86771DF125ADBC56017",
+      "role": "existing_causal_reconciler"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_foreman_selection_r001.py",
+      "sha256": "1248B85707F0831464F6E30D36E1BE1F2CCAF2EED1200ED38BF46F623877C3D0",
+      "role": "existing_root_work_selector"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_owned_work_discovery_r001.py",
+      "sha256": "1C04F8F61F7AE2548C9D3AC1D2AB07194B5AF1205CDFE22BC20B1C15CDB8DD89",
+      "role": "existing_source_bound_discovery"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_causal_operational_integration_r001.py",
+      "sha256": "085B3504F2F1F67FABE47BCC10828FA0BCBFE35BE0D164CE49816B524BF65ED5",
+      "role": "new_operational_composer"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_causal_operational_integration_r001.py",
+      "sha256": "4ADE04C2DC2ACE19FEC98ADFE5452E39025DDD5AB6ED584244161681A33D297F",
+      "role": "new_isolated_regression_and_cold_test"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_RUNTIME_WATCHER_REBASELINE_R030_R001_20261029.json",
+      "sha256": "91B45312E2A1756566D0F094D8406D43320707F12C9E2156B9CF73924EEAD8A1",
+      "role": "fresh_watcher_rebaseline_evidence"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\PB_RUNTIME_EPOCH_CURRENT.json",
+      "sha256": "0E659597483280C4437F9ECDFC32DD90BD004AF27BDDE7C137B5495D62DD5F79",
+      "role": "remote_live_selector_readback"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Project Brain — Constituent Engineering\\ROOT_PROJECT_CHECKPOINT_R001_PB_EPOCH024_CURRENTNESS_CAUSAL_DIAGNOSTIC_20261030_0015.md",
+      "sha256": "E358EF567EF2371BDA7F16F09AEACB953C6CDD9FD56BD77D8BA271FF6212FB89",
+      "role": "existing_pb_quarterback_diagnostic_receipt"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\tests\\core\\test_current_source_state_bundle.py",
+      "sha256": "33FC180EA35B14AD5EFE073F82D822BD85AC436DC82E238F2F2203ECEC610B09",
+      "role": "pb_read_only_fixture_test_source"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\src\\core\\current_source_state_bundle.py",
+      "sha256": "C19CEFD74788BE13303E8DF34D7606DE433E47E1F8F8673B5228806CD5521C4E",
+      "role": "pb_current_source_bundle_test_pin_as_reported"
+    }
+  ],
+  "causal_graph": {
+    "status": "PASS",
+    "root_cause": "STALE_SELECTOR_SOURCE_GENERATION_MISMATCH plus DISCONNECTED_EXISTING_PRODUCER",
+    "relations": [
+      {
+        "relation_id": "watcher_rebaseline_to_attachment_observation",
+        "classification": "STRONGLY_SUPPORTED_HYPOTHESIS",
+        "evidence": ["R030", "R030_WATCHER"]
+      },
+      {
+        "relation_id": "stale_attachment_to_missing_currentness_producer",
+        "classification": "STRONGLY_SUPPORTED_HYPOTHESIS",
+        "evidence": ["R030"]
+      },
+      {
+        "relation_id": "source_bundle_to_cross_source_atomicity_gap",
+        "classification": "STRONGLY_SUPPORTED_HYPOTHESIS",
+        "evidence": ["R030"]
+      },
+      {
+        "relation_id": "pb_runtime_to_root_authority",
+        "classification": "CONTRADICTORY",
+        "evidence": ["R030"]
+      }
+    ],
+    "dependency_graph": {
+      "fresh_pb_currentness_producer": [],
+      "pb_runtime_observation": ["fresh_pb_currentness_producer"],
+      "cross_source_atomicity": ["fresh_pb_currentness_producer"]
+    },
+    "cycle_check": "ACYCLIC"
+  },
+  "pb_diagnostic_consumption": {
+    "receipt_status": "BOUNDED_DIAGNOSTIC_COMPLETE",
+    "findings": [
+      "stale selector/source-generation mismatch",
+      "disconnected producer outputs",
+      "missing claim lifecycle",
+      "missing receipt linkage",
+      "cross-source non-atomicity",
+      "dirty checkout divergence remains an unresolved risk, not proven cause",
+      "namespace/instance binding incomplete",
+      "PR122 governing receipt gap"
+    ],
+    "tests": "13 passed in 2.03s in isolated temporary fixtures",
+    "runtime_mutation": false,
+    "authority_result": "PB constituent evidence only; no Root currentness or protected execution authority"
+  },
+  "independent_live_readback": {
+    "device": "The_Launchpad",
+    "device_id": "b2f7a8a2-2675-4d64-9779-3127cdcc4f95",
+    "selector_path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\PB_RUNTIME_EPOCH_CURRENT.json",
+    "selector_sha256": "0E659597483280C4437F9ECDFC32DD90BD004AF27BDDE7C137B5495D62DD5F79",
+    "declared_canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+    "declared_claim_state_sha256": "A4C068FA876E1E098521F28D140677D1A51A88299575039E51194309AAFAAEA5",
+    "declared_store_sha256": "A85375FCB35B0ED6CDD1A3F854065E157902854D288DF99279AB7A8C55DD4BE3",
+    "scheduler_ref": null,
+    "current_source_ref": null,
+    "pr122_event_receipt_ref": null,
+    "readback_status": "PASS_STALE_ATTACHMENT_CONFIRMED"
+  },
+  "worker_delegation": {
+    "typed_quarterback": "Project Brain — Constituent Engineering — Quarterback",
+    "thread_id": "01a17b93-1a04-7a70-8cf1-8b6bae7331f6",
+    "scope": "READ_ONLY_CAUSAL_DIAGNOSTIC",
+    "dispatch": "EXPLICIT_SCOPED_EXISTING_THREAD",
+    "receipt_consumed": true,
+    "status_only_result": false,
+    "authority_boundary": "PB constituent-local evidence; no Root admission, runtime activation, selector rebind, Store/claim/scheduler mutation or protected effect"
+  },
+  "receipt_quality_correction": {
+    "finding": "The worker Markdown receipt transcribes the selector hash as 0E659597483480C4437F9ECDFC32DD90BD004AF27BDDE7C137B5495D62DD5F79.",
+    "independent_resolution": "Remote live readback and R030 both report 0E659597483280C4437F9ECDFC32DD90BD004AF27BDDE7C137B5495D62DD5F79. The worker receipt is preserved unchanged as historical evidence; the corrected live hash is the accepted source binding.",
+    "classification": "RECEIPT_TRANSCRIPTION_ERROR_NOT_LIVE_SOURCE_DIVERGENCE"
+  },
+  "acceptance": {
+    "fresh_root_observation_and_continuity": "PASS",
+    "existing_causal_reconciler_consumed": "PASS",
+    "existing_root_selector_consumed": "PASS",
+    "bounded_candidate_selected": "PASS",
+    "active_owner_collision_re_evaluated": "PASS_BLOCKED_DUPLICATE",
+    "pb_quarterback_diagnostic_completed": "PASS",
+    "worker_receipt_independently_hash_verified": "PASS",
+    "live_selector_re_read_verified": "PASS",
+    "causal_currentness_repair": "BLOCKED_NO_AUTHORIZED_EFFECT",
+    "root_native_authority": "NOT_ESTABLISHED",
+    "cold_recovery": "PASS_FOR_LOCAL_OPERATIONAL_RECEIPT; PB_RUNTIME_COLD_RECOVERY_NOT_CLAIMED"
+  },
+  "pending_work_ledger": {
+    "completed_task": "Connect and dogfood the existing causal intelligence fabric; consume the PB causal currentness diagnostic.",
+    "next_eligible_task": "Read-only producer/consumer map and non-effecting preflight for the existing runtime_epoch_successor/current_nonempty_scheduler_observation path, using the corrected live selector binding.",
+    "blocked_task": "Selector rebind, current-source repair, claim/lease mutation, scheduler mutation, runtime activation, service restart and PR122 acceptance.",
+    "independent_safe_tasks": [
+      "Source-level causal and stale-selector negative tests",
+      "M001 issuer/witness evidence only where genuinely changed",
+      "H1 and other Root-core no-effects engineering through their existing workflows"
+    ],
+    "exact_human_action_if_any": "To cross the protected PB runtime boundary, authorize the named existing adapter path `src/bootstrap/runtime_epoch_successor.py` plus `src/bootstrap/current_nonempty_scheduler_observation.py` for one preflighted activation/cutover against the Epoch-024 selector. Expected mutations are a versioned candidate/pointer or current-source binding and possibly claim/scheduler artifacts; possible service interruption is limited to the PB constituent runtime; rollback is the existing predecessor-pointer restore and receipt-backed rollback. Acceptance requires same-generation Store, claim, scheduler, namespace, PR122 receipt, independent currentness proof and post-apply verification. No such authorization is currently evidenced."
+  },
+  "rollback": {
+    "action": "Remove only this additive checkpoint and ROOT_CAUSAL_INTELLIGENCE_OPERATIONAL_INTEGRATION_R001_20261029.json; preserve all predecessor sources, PB runtime artifacts, watcher state and worker receipt.",
+    "verified": true,
+    "protected_state_changed": false
+  },
+  "global_portfolio_disposition": {
+    "original_root": "READ_ONLY/NONE/NOT_ESTABLISHED",
+    "project_brain": "CHILD_CANDIDATE; causal diagnostic complete, current attachment still unqualified",
+    "fabrica_ultima": "ROOT_FACET",
+    "hyperfabric_evolution": "DISTINCT CHILD_CANDIDATE; paper-only/persistent NO-GO",
+    "ubiquity_forge": "CHILD_CANDIDATE; existing synthetic work preserved",
+    "personal_xrpl_bot": "EXTERNAL; no signing, funded or live trading",
+    "desktop_commander_parity": "0/29",
+    "h1": "DISTINCT_HOST_REQUIRED",
+    "m001_issuer_witness": "UNQUALIFIED",
+    "pb_r008": "UNKNOWN_NOT_EMPTY",
+    "i1": "HOLD_NOT_RELEASE_READY",
+    "b1": "SOURCE_LEVEL_ONLY_UNTIL_NEW_DEPENDENCY",
+    "zero_breach": "P2_SOURCE_ONLY_ADVISORY_LANE"
+  },
+  "next_resume": "After any genuinely changed source or explicitly authorized named adapter effect, re-read the exact Epoch-024 selector and require same-generation Store/claims/scheduler/namespace/PR122 receipt evidence before any R008 observation. Otherwise continue independent no-effects Root work and do not repeat stale PB discovery."
+}

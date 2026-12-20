@@ -1,0 +1,133 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_R001",
+  "checkpoint_id": "B1_R005_TIMESTAMP_GATED_SOURCE_SUCCESSOR",
+  "recorded_date_utc": "2026-10-29",
+  "disposition": "B1_TIMESTAMP_GATED_SOURCE_SUCCESSOR_QUALIFIED_RUNTIME_RETEST_REQUIRED",
+  "task": "Correct review annotation timestamp, chronology, source-hash association and duplicate handling without changing browser or PB runtime state",
+  "predecessors": {
+    "independent_review": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_BROWSER_SOURCE_COMPANION_B1_R004_INDEPENDENT_REVIEW_R001_20261029.md",
+      "sha256": "A2095B40A356AAD32284BBD9618B2978E60823F768B8F77114D7B7F1FF50E2BE",
+      "disposition": "SOURCE_REVIEW_PASS_WITH_ADDITIONAL_NEGATIVE_GAP"
+    },
+    "r004_checkpoint": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_BROWSER_SOURCE_COMPANION_B1_R004_REVIEW_GATED_20261029.json",
+      "sha256": "7C8EF3D4A309B533DCD5DC29F17CB8BF878B6E3F713C55E48A307AEB084BEB25"
+    },
+    "r003_runtime_checkpoint": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_BROWSER_SOURCE_COMPANION_B1_R003_CHROME_RUNTIME_20261029.json",
+      "sha256": "08604DB59A2FA0ED6EC4B04CE1B0F7A2CC7CD2569D3AD26C8FCE656126C24F8B",
+      "runtime_tests_repeated": false
+    },
+    "r002_source_receipt": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_BROWSER_SOURCE_COMPANION_B1_R002_REVIEW_GATED\\PB_BROWSER_SOURCE_COMPANION_B1_R002_REVIEW_GATED_TEST_RECEIPT.json",
+      "sha256": "B2112A79BE166FA70D0439D8949AD92AF0DE179A9828ECD4B36252FBB9550BAB",
+      "preserved_unchanged": true
+    }
+  },
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "authority_granted": false,
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "continuity_match": true,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "existing_stage_b_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "existing_stage_b_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "independent_issuer_custody_verified": false,
+    "independent_monotonic_witness_verified": false,
+    "protected_store_mutation": false,
+    "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS"
+  },
+  "source_lineage": {
+    "original_source_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_BROWSER_SOURCE_COMPANION_B1_R001",
+    "original_source_preserved_unchanged": true,
+    "r004_source_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_BROWSER_SOURCE_COMPANION_B1_R002_REVIEW_GATED",
+    "r004_source_preserved_unchanged": true,
+    "successor_source_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_BROWSER_SOURCE_COMPANION_B1_R003_TIMESTAMP_GATED",
+    "successor_source_isolated": true,
+    "successor_source_sha256": {
+      "manifest.json": "38E17A76EC8C7897C4328B449DF86079923BA3CCF3373BBD2064A53ABE1C29B7",
+      "capture-core.js": "099B57E0CA4ACC808091C0F6D7B6D08FC3A9D5C1986EFCEBD557BDE5149526FD",
+      "service-worker.js": "ED240347E088D90CD5CEF8D2E8D5730BB2EF921AFE6A5631807481F4F473C2D5",
+      "review.js": "138DAE0BAF1A4DFB7E452E93A44D1522078718CA23E36409BD34FC27DBBB9728",
+      "test_review_policy.mjs": "2C6E562817C7E4117C7C472D2762C493D3DB49822775C768693E35A1F92FD153",
+      "test_b1_synthetic.py": "C2ED61E70644FA8FF2D831D6A8E268F4A4EB6D378E312BCB1A4C62213A179ECB",
+      "PB_EXCHANGE_INTAKE_CONTRACT_B1_R002.md": "A37D1F73FAD93EBB437A4251C1740B253D9A3C4FC590725E490E84FE401BBD32"
+    }
+  },
+  "successor_verification": {
+    "command": "python .\\test_b1_synthetic.py",
+    "exit_code": 0,
+    "status": "PASS",
+    "receipt_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_BROWSER_SOURCE_COMPANION_B1_R003_TIMESTAMP_GATED\\PB_BROWSER_SOURCE_COMPANION_B1_R003_TIMESTAMP_GATED_TEST_RECEIPT.json",
+    "receipt_sha256": "97A83140E52E5F71B8FA9D2948955E883A949839CEF53E007952DCF4277E7C0F",
+    "cold_node_syntax_checks": "PASS",
+    "static_manifest_policy": "PASS",
+    "recomputed_synthetic_capture_hashes": true,
+    "review_policy_negative_checks": {
+      "missing_capture_hash": "BLOCKED",
+      "invalid_capture_hash": "BLOCKED",
+      "missing_source_field": "BLOCKED",
+      "missing_annotation_association": "BLOCKED",
+      "empty_review_timestamp": "BLOCKED",
+      "invalid_review_timestamp": "BLOCKED",
+      "review_before_capture": "BLOCKED",
+      "mismatched_capture_association": "BLOCKED",
+      "duplicate_record_export": "BLOCKED",
+      "invalid_export_timestamp": "BLOCKED",
+      "pending_record_export": "BLOCKED",
+      "mixed_review_state_export": "BLOCKED",
+      "original_capture_record_mutation": "REJECTED"
+    },
+    "valid_local_export": "ALLOWED_WITH_SEPARATE_LOCAL_UI_ANNOTATION",
+    "assertions_completed": 14
+  },
+  "review_authority_boundary": {
+    "annotation_status": "LOCAL_UI_REVIEWED_QUARANTINED",
+    "review_authority": "NONE",
+    "human_principal_authentication": "NOT_PRESENT",
+    "authenticated_human_principal_approval": "NOT_ESTABLISHED",
+    "capture_hash_association": "EXPLICIT_64_HEX_ASSOCIATION_REQUIRED",
+    "capture_record_mutation": false,
+    "review_annotation_storage": "SEPARATE_REVIEW_ANNOTATIONS_KEY"
+  },
+  "pb_exchange_intake": {
+    "contract_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_BROWSER_SOURCE_COMPANION_B1_R003_TIMESTAMP_GATED\\PB_EXCHANGE_INTAKE_CONTRACT_B1_R002.md",
+    "contract_sha256": "A37D1F73FAD93EBB437A4251C1740B253D9A3C4FC590725E490E84FE401BBD32",
+    "status": "SOURCE_BOUND_DESIGN_ONLY",
+    "runtime_state_changed": false,
+    "automatic_admission": "NOT_ATTEMPTED",
+    "duplicate_and_replay_native_validation": "UNQUALIFIED"
+  },
+  "runtime_disposition": {
+    "new_browser_profile_created": false,
+    "chrome_runtime_retest": "NOT_RUN",
+    "native_right_click_context_menu_ui": "UNKNOWN_RETAINED_FROM_R003",
+    "windows_account_isolation": "NOT_QUALIFIED",
+    "prior_r003_runtime_receipt": "PRESERVED_NOT_REPEATED"
+  },
+  "portfolio_state": {
+    "PB_PR122": "EVENT_GATED",
+    "R008": "UNKNOWN",
+    "I1": "HOLD_NOT_RELEASE_READY",
+    "H1": "NOT_QUALIFIED",
+    "issuer_witness": "NOT_QUALIFIED",
+    "hyperfabric": "PAPER_ONLY_INDEPENDENT_DELEGATION",
+    "personal_bot": "PAPER_ONLY_NO_TRADING",
+    "root_protected_mutation": false,
+    "publication_or_distribution": false
+  },
+  "rollback": {
+    "prior_sources": "R001, R002, R003 runtime source and R004 checkpoint remain untouched",
+    "successor_rollback": "Quarantine or remove only the isolated R003 source successor; no canonical PB or Root state is changed",
+    "runtime_rollback": "No browser profile, browser process or PB runtime process was created"
+  },
+  "human_gate": {
+    "actionable_now": false,
+    "future_runtime_gate": "Separate exact-scope owner authorization is required for any new browser profile or runtime qualification",
+    "native_ui_scope": "Only native right-click context-menu exercise; no live accounts, new permissions, native messaging, publication or PB admission"
+  },
+  "next_eligible_operation": "Stop additional B1 cycles until a true dependency is available; continue higher-priority Root issuer/witness, H1 recovery, device parity and Project Brain product work under existing safe authority"
+}

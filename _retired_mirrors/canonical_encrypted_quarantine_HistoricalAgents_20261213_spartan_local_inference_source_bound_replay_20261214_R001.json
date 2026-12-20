@@ -1,0 +1,135 @@
+{
+  "scope": "Isolated owner-local loopback inference qualification, not installed Spartan autonomous consumer binding; no historical code execution, no cloud transfer, no tool execution",
+  "summary": {
+    "status": "COMPLETED",
+    "model": "nemotron-3-nano:4b",
+    "requested_context": 65536,
+    "observed_context": 65536,
+    "foreign_residency_preserved": true,
+    "provider_done": true,
+    "answer_matches": false,
+    "native_change": "changed",
+    "native_index_retrieval": true,
+    "native_material_restoration": true,
+    "native_provenance_restoration": false,
+    "prompt_tokens": 142,
+    "output_tokens": 32,
+    "elapsed_seconds": 7.157,
+    "request": {
+      "sha256": "6f9037f303b376faf624369ae37614af4b6d7cb98093ffdeedd2582f16d82bb1",
+      "bytes": 803
+    },
+    "response": {
+      "sha256": "4dafa696f5802a17cd7233a2e5a8b4c7e3daf42c9328a78d8147ded1adfc8d7a",
+      "bytes": 456
+    },
+    "observation": {
+      "sha256": "64894c9670e497c64f0322e3cabd066d528cd6c8cf9eef6ef5d9ab8f19273ba0",
+      "bytes": 716
+    },
+    "answer": "{\n  \"removed_support\": [],\n  \"retained_support\": [],\n  \"polarity\": \"unknown\",\n  \"material_changed\": false\n}"
+  },
+  "fixture": {
+    "concept_id": "CANDIDATE_ANIMA:1E8FB4FA5D2815B3FC8A72BD",
+    "parent_keys": [
+      {
+        "sha256": "2c4a9c6882bbfdae959162bf13ef1b88954ab366e1fb89b754171e0cc1baea36",
+        "bytes": 2043240
+      },
+      {
+        "sha256": "45c8a95cac8cb9c59f0c85638d0889c966c1e9a25fcba5f3f9ee4cf74aea7173",
+        "bytes": 25757145
+      }
+    ],
+    "record": {
+      "boundary_refs": [
+        "ROOT_PRIVATE"
+      ],
+      "classification_coordinates": [],
+      "concept_id": "CANDIDATE_ANIMA:1E8FB4FA5D2815B3FC8A72BD",
+      "definition": "Exact current and historical observations, capability identity, provenance, applicability, authority, actual operation and unresolved uncertainty; no fabricated currentness.",
+      "definition_provenance": {
+        "evidence_refs": [
+          "SOURCE_SHA256:357DBB3C92B6D24B26B4B1F2D51EEA0E10BB58E4C5F34A56B82AC92D4C770FDF"
+        ],
+        "source_ref": "work\\J70JOINT_ACTIVATION_COMPOSITION_R004\\ARIADNE_R014_ANIMA_CONSTITUTIONAL_IDENTITY_357DBB3C92B6D24B.json",
+        "source_sha256": "357dbb3c92b6d24b26b4b1f2d51eea0e10bb58e4c5f34a56b82ac92d4c770fdf"
+      },
+      "definition_state": "DECLARED",
+      "epistemic_state": "PROVEN",
+      "evidence_refs": [
+        "SOURCE_SHA256:357DBB3C92B6D24B26B4B1F2D51EEA0E10BB58E4C5F34A56B82AC92D4C770FDF"
+      ],
+      "preferred_term": "Anima operational self-model",
+      "semantic_target_kind": null,
+      "semantic_target_ref": null,
+      "terminology_version": "SOURCE_BOUND_PROPOSAL"
+    }
+  },
+  "before": [
+    {
+      "name": "deepseek-r1:1.5b",
+      "digest": "e0979632db5a88d1a53884cb2a941772d10ff5d055aabaa6801c4e36f3a6c2d7",
+      "context_length": 65536,
+      "size": 3398162185,
+      "size_vram": 3398162185
+    },
+    {
+      "name": "nemotron-3-nano:4b",
+      "digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+      "context_length": 65536,
+      "size": 4442418052,
+      "size_vram": 4442418052
+    }
+  ],
+  "model_digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+  "request": {
+    "sha256": "6f9037f303b376faf624369ae37614af4b6d7cb98093ffdeedd2582f16d82bb1",
+    "bytes": 803
+  },
+  "response": {
+    "sha256": "4dafa696f5802a17cd7233a2e5a8b4c7e3daf42c9328a78d8147ded1adfc8d7a",
+    "bytes": 456
+  },
+  "after": [
+    {
+      "name": "nemotron-3-nano:4b",
+      "digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+      "context_length": 65536,
+      "size": 4442418052,
+      "size_vram": 4442418052
+    },
+    {
+      "name": "deepseek-r1:1.5b",
+      "digest": "e0979632db5a88d1a53884cb2a941772d10ff5d055aabaa6801c4e36f3a6c2d7",
+      "context_length": 65536,
+      "size": 3398162185,
+      "size_vram": 3398162185
+    }
+  ],
+  "provider_fields": {
+    "model": "nemotron-3-nano:4b",
+    "done": true,
+    "done_reason": "stop",
+    "prompt_eval_count": 142,
+    "eval_count": 32,
+    "total_duration": 7071733800,
+    "eval_duration": 4293600999
+  },
+  "elapsed_seconds": 7.157000000006519,
+  "answer": "{\n  \"removed_support\": [],\n  \"retained_support\": [],\n  \"polarity\": \"unknown\",\n  \"material_changed\": false\n}",
+  "expected": {
+    "removed_support": [
+      "A"
+    ],
+    "retained_support": [
+      "B"
+    ],
+    "polarity": "support_only",
+    "material_changed": true
+  },
+  "native_observation": {
+    "sha256": "64894c9670e497c64f0322e3cabd066d528cd6c8cf9eef6ef5d9ab8f19273ba0",
+    "bytes": 716
+  }
+}

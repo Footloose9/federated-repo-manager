@@ -1,0 +1,58 @@
+{
+  "anima_native_evidence": {
+    "adoption_readback_status": "ADOPTED_AND_COLD_VERIFIED_SERIAL_SCOPE",
+    "candidate_intake_status": "PASSED_7_OF_7",
+    "candidate_sha256": "1d7843d978c3930c2493a6925dfa4c9b23e79742cf586e8adb5dac121c111067",
+    "checks_passed": 9,
+    "checks_total": 9,
+    "engine_unchanged_during_operation": true,
+    "incumbent_intake_status": "FAILED_3_OF_7",
+    "preimage_sha256": "f748a516bff452fced8aa08360611af3491babbe75e81f3ebe152897342bd0bd",
+    "production_ledger_unchanged": true,
+    "scope_limit": "serial native adoption; not autonomous worker acceptance or live universal binding"
+  },
+  "authority_effect": "NONE",
+  "kind": "knowledge_start_here_and_anima_reconciliation",
+  "native_checkpoints": {
+    "location_independent_R007": {
+      "authority_effect": "NONE",
+      "cold_readback": false,
+      "event_count": 1710,
+      "sha256": "b8a15b13749e81f275c3b625ef2fcbb66d7636dfc65e7e94a7d5d8269cdedb64"
+    },
+    "runtime_dispatch_frontier_R005": {
+      "authority_effect": "NONE",
+      "checkpoint_events": 1706,
+      "cold_result_events_after_subject_recovery": 1707
+    },
+    "semantic_behavior_R006": {
+      "authority_effect": "NONE",
+      "cold_readback": false,
+      "event_count": 1708,
+      "sha256": "ed9c32c22dc1b6f1b7ca273e0058c282daab02495baa7bdbc6a06b456eaeada7"
+    }
+  },
+  "prior_readback": {
+    "existing_startup_edits_preserved": true,
+    "governing_source_unchanged": true,
+    "historical_estate_moved": false,
+    "native_adoption": "NOT_ESTABLISHED",
+    "path": "R:\\FabricaUltima\\quarantine\\ReconstructionBoundary_20261213\\READBACK.json",
+    "status": "PASS_PROJECT_DESIGN_DOCUMENTATION_READBACK"
+  },
+  "run": "20261215_R001",
+  "start_here": {
+    "action": "Preserve current file; do not overwrite with preimage. Review diff as a separate, owner-directed reconciliation.",
+    "current_bytes": 344268,
+    "current_path": "C:\\Users\\iamhu\\FabricaUltima\\Knowledge\\START_HERE.md",
+    "current_sha256": "0f9039544d26b08547e925ee2e277555ac27d1c8bba75c5b5eca7b3e1ff4ee28",
+    "git_HEAD": "80a4d7ae54473c0dea121fbad50bd5b074d18227",
+    "git_status": "modified_since_HEAD",
+    "preimage_bytes": 6606,
+    "preimage_path": "R:\\FabricaUltima\\quarantine\\ReconstructionBoundary_20261213\\START_HERE.preimage.md",
+    "preimage_sha256": "b215f6f1717994ce1b1f6bb381b45ac64818b1dc741a3b7a5b58a8e91ad9ddd6",
+    "prior_readback_recorded_preimage_sha256": "B215F6F1717994CE1B1F6BB381B45AC64818B1DC741A3B7A5B58A8E91AD9DDD6",
+    "prior_readback_recorded_sha256": "073817BE91D859197052E61DE232229F74CACE2BAC0204C9CA406095DF0798F0"
+  },
+  "status": "CURRENT_REFERENCE_PRESENT_WITH_VERSION_DRIFT"
+}

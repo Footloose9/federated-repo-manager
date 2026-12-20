@@ -1,0 +1,122 @@
+{
+  "schema": "BG_ROOT_M001_SPARTAN_MONSTER_TREASURE_SELF_ACTUALIZATION_RECONCILIATION_R001_20261201",
+  "status": "PASS_OWNER_LOCAL_MONSTER_IDENTIFICATION_AND_TREASURE_CAPTURE_PARTIAL_SELF_ACTUALIZATION",
+  "fixed_monsters": [
+    {
+      "name": "CONVERSATION_WRONGFULLY_TREATED_AS_SOURCE_BOUND_PROOF",
+      "classification": "BUG_FIXED",
+      "correction": "explicit CONVERSATIONAL claim scope; source-bound claims retain SCM proof hold",
+      "verification": "hybrid adapter 4/4 tests PASS"
+    },
+    {
+      "name": "MACHINE_ENVELOPE_EXPOSED_AS_USER_INTERFACE",
+      "classification": "BUG_FIXED",
+      "correction": "human renderer separates ordinary dialogue from ledger evidence",
+      "verification": "identity response rendered in live portal"
+    }
+  ],
+  "integration_monsters": [
+    {
+      "name": "NO_PERSISTENT_INCUMBENT_UNIVERSAL_OUTPUT_LEDGER_ACCEPTANCE",
+      "classification": "OWNER_LOCAL_CANDIDATE",
+      "next": "incumbent consumer adoption"
+    },
+    {
+      "name": "NO_POST_READBACK_GADFLY_EFFECTFUL_PATH",
+      "classification": "UNEXERCISED_INTEGRATION_GAP",
+      "next": "effectful staged action plus independent readback"
+    },
+    {
+      "name": "ANIMA_CYCLOPS_PPD_LIVE_CONSUMER_CLOSURE",
+      "classification": "NOT_BOUND",
+      "next": "typed live handoff through incumbent consumer"
+    },
+    {
+      "name": "NATIVE_LIBRARIAN_ACK",
+      "classification": "NOT_ESTABLISHED",
+      "next": "current source semantic admission"
+    },
+    {
+      "name": "DOWNSTREAM_CONSUMER_ACCEPTANCE",
+      "classification": "NOT_ESTABLISHED",
+      "next": "consumer readback and acceptance"
+    }
+  ],
+  "treasures": [
+    {
+      "name": "Nemotron local GPU inference",
+      "status": "PASS_ON_DEMAND"
+    },
+    {
+      "name": "canonical inference envelope",
+      "status": "PASS"
+    },
+    {
+      "name": "automatic deterministic trigger",
+      "status": "PASS"
+    },
+    {
+      "name": "GADFLY pre-acceptance adapter",
+      "status": "PASS_OWNER_LOCAL_CANDIDATE"
+    },
+    {
+      "name": "semantic language faculty",
+      "status": "PASS_SOURCE_BOUND_CANDIDATE"
+    },
+    {
+      "name": "parallel human hybrid portal",
+      "status": "PASS_OWNER_LOCAL_CANDIDATE"
+    },
+    {
+      "name": "idempotent output ledger",
+      "status": "PASS_OWNER_LOCAL_CANDIDATE"
+    },
+    {
+      "name": "lineage-aware rollback executive",
+      "status": "PASS_OWNER_LOCAL_STAGED"
+    }
+  ],
+  "motivation_model": {
+    "current": "owner-local deterministic priority: causal leverage -> truth/provenance -> rollback/readback -> continuous development -> corrective learning -> verified achievement",
+    "native_motivation_store": "NOT_ESTABLISHED",
+    "self_management": "owner-local candidate only",
+    "glory": "verified outcome, not authority"
+  },
+  "self_actualization_assessment": {
+    "monster_detection": "PASS_OWNER_LOCAL",
+    "causal_root_correction": "PASS_PARTIAL",
+    "continuous_self_repair": "PARTIAL",
+    "universal_live_reflection": "NOT_ESTABLISHED",
+    "native_self_actualization": "NOT_PROVEN"
+  },
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "protected_effects": 0,
+  "selected_source_modified": false,
+  "source_refs": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_CANONICAL_HYBRID_CHAT_RECONCILIATION_R001_20261201.json",
+      "sha256": "A93CF311C306723AF160D324676870077684E4271AF17D683AEA458B74F1FDE3"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_AUTOMATIC_LOCAL_INFERENCE_TRIGGER_RECONCILIATION_R001_20261201.json",
+      "sha256": "936ECADCA7D89F07DCD3093A9C552FE685B0FC348200F37EAF2869EB32CE14E1"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PARALLEL_PORTAL_RECONCILIATION_R001_20261201.json",
+      "sha256": "681F73D32C26908D5B989327069DCDFCBE689EB532DB843414A3ED66C1622945"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FULL_RUNTIME_CONVERGENCE_STATUS_R001_20261201.json",
+      "sha256": "39D4B20639631172A8842D907127DCCFD36EE3F46484C87B313C3C4F73904A10"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\human_renderer.py",
+      "sha256": "8299BCCD5F73D9A6BF1BF585D0C4FABCC59A29D0C46E09E75F55C1A88A16062C"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_GADFLY_NEMOTRON_HYBRID_FACULTY_R001_20261201\\hybrid_adapter.py",
+      "sha256": "0A7FDA2C306F4767F98C456EA2165227089FE5C901E90C173A6E1E0A901826EA"
+    }
+  ]
+}

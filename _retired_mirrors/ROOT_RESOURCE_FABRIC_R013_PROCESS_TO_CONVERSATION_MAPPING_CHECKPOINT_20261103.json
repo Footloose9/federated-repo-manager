@@ -1,0 +1,114 @@
+{
+  "schema": "BG_ROOT_RESOURCE_FABRIC_R013_PROCESS_TO_CONVERSATION_MAPPING_CHECKPOINT_V1",
+  "captured_utc": "2026-11-03T20:20:44.3428337Z",
+  "classification": "RESOURCE_HOTSPOT_CONFIRMED_NO_SAFE_LIFECYCLE_EFFECT",
+  "predecessors": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R006_M060_M063_CONVERGENCE_20261103.json",
+      "sha256": "0C594EF5E9F4F4ED5C1B879217D2876DF02AC9DD1C6209FB8EA60CD585A91738"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_RESOURCE_FABRIC_R012_HOST_MEMORY_DIAGNOSTIC_20261103.json",
+      "sha256": "782A38332A5F4BA3FF1125C9E90D5A8765EE43E8E4CBF9EF770911069A59A92C"
+    }
+  ],
+  "fresh_native_state": {
+    "root_release": "0.3.5-r043-discovery-compat",
+    "root_m001": {
+      "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+      "epoch": 1,
+      "generation": 0,
+      "authority": "NONE",
+      "cryptographic_currentness": "NOT_ESTABLISHED"
+    },
+    "project_brain": {
+      "status": "CURRENT",
+      "epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "store_hash_match": true,
+      "canonical_main": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+      "authority_effect": "NONE"
+    },
+    "foreman": "PASS_PERSISTENT_READY",
+    "hive": "PASS_NO_RECONCILIATION_REQUIRED",
+    "root_healthz": 200,
+    "root_readyz": 200,
+    "root_profile_changed": false,
+    "root_or_pb_store_mutated": false
+  },
+  "resource_observation": {
+    "available_physical_mib": 214.8,
+    "total_visible_mib": 7835.5,
+    "free_commit_mib": 13300.2,
+    "committed_mib": 19113.1,
+    "commit_limit_mib": 32411.5,
+    "pages_per_second": 5948.9,
+    "process_count": 386,
+    "chatgpt_process_count": 20,
+    "chatgpt_private_committed_mib": 6054.0,
+    "chatgpt_working_set_mib": 567.1,
+    "interpretation": "Private commit is not reclaimable physical RAM; paging and low availability indicate unsafe restart/cutover conditions."
+  },
+  "renderer_census": {
+    "largest_renderer": {
+      "pid": 29488,
+      "parent_pid": 23756,
+      "creation_local": "2026-11-03T03:01:48.235267-05:00",
+      "private_committed_mib": 3105.8,
+      "working_set_mib": 23.1,
+      "window_title": "",
+      "command_role": "ChatGPT.exe --type=renderer"
+    },
+    "other_large_renderers": [
+      {"pid": 7472, "private_committed_mib": 691.4, "working_set_mib": 261.7},
+      {"pid": 12972, "private_committed_mib": 538.7, "working_set_mib": 3.2},
+      {"pid": 2284, "private_committed_mib": 250.5, "working_set_mib": 40.5},
+      {"pid": 19008, "private_committed_mib": 240.3, "working_set_mib": 54.2}
+    ],
+    "parentage": "All observed renderer children descend from ChatGPT main PID 23756",
+    "conversation_mapping": "NOT_ESTABLISHED",
+    "draft_mapping": "NOT_ESTABLISHED",
+    "active_tool_or_worker_mapping": "NOT_ESTABLISHED",
+    "supported_ui_observation": "One targetable ChatGPT desktop window; no per-renderer conversation identity exposed",
+    "safe_closure": "NO_SAFE_TAB_CLOSURE"
+  },
+  "actions": {
+    "tabs_closed": false,
+    "renderers_terminated": false,
+    "chatgpt_restarted": false,
+    "root_restarted": false,
+    "services_stopped": false,
+    "pagefile_changed": false,
+    "new_monitor_or_daemon": false
+  },
+  "cause_and_effect": {
+    "intervention": "Read-only process census and supported UI-surface inspection",
+    "direct_effect": "Confirmed memory hotspot and absence of safe renderer-to-conversation join",
+    "upstream_dependency": "Owner-controlled lifecycle observation must expose saved-chat, draft, active-tool, and renderer identity",
+    "downstream_effect": "Renderer closure, ChatGPT restart, R006 cutover, M063 reload, and M060 live acknowledgment remain held",
+    "authority_implication": "No Root or PB authority effect; Root remains NONE/NOT_ESTABLISHED",
+    "recovery": "No rollback required; all processes and services preserved"
+  },
+  "remaining_gates": [
+    {
+      "effect": "Close one ChatGPT tab or renderer",
+      "status": "BLOCKED",
+      "missing": "Exact process-to-tab/session mapping plus saved-draft and active-work custody"
+    },
+    {
+      "effect": "R006 Root transport cutover",
+      "status": "BLOCKED",
+      "missing": "Effect-side deployment custody and safe rollback headroom"
+    },
+    {
+      "effect": "M063 connector reload",
+      "status": "BLOCKED",
+      "missing": "Named connector reload or raw request-key diagnostic"
+    },
+    {
+      "effect": "M060 Librarian acknowledgment",
+      "status": "BLOCKED",
+      "missing": "Existing consumer custody, validation, durable ACK, and readback"
+    }
+  ],
+  "next_eligible_transition": "Continue source-bound Resource Fabric observation and prepare, but do not execute, the exact lifecycle gate until a supported process-to-conversation/session mapping becomes available. Keep R043 live and defer heavy convergence operations until measured headroom improves."
+}

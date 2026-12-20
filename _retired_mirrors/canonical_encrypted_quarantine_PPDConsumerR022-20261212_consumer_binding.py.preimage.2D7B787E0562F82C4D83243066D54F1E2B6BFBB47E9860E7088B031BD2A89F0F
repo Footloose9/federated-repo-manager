@@ -1,0 +1,904 @@
+"""Consumer Binding Module - Invokes actual faculty consumers and records native acknowledgment."""
+
+from __future__ import annotations
+import json
+import hashlib
+import subprocess
+import sys
+import uuid
+import traceback
+import shutil
+from pathlib import Path
+from datetime import datetime, timezone
+from typing import Any, Dict, Optional, List
+from importlib.util import spec_from_file_location, module_from_spec
+
+# Paths to consumer implementations (actual existing implementations)
+PPD_FACET = Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\ROOT_M001_PPD_R002_CURRENT_SOURCE_PROJECTION_20261118_P6C4\ppd_current_source_facet_r002.py")
+CYCLOPS_CONSULTATION = Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\J70JOINT_ACTIVATION_COMPOSITION_R004\ARIADNE_R014_CROSS_WORKSTREAM_MODEL_LIFECYCLE_R001_20261129\ARIADNE_R014_MILESTONE_ANIMA_CONSULTATION_AND_EXECUTION_20261129.json")
+ANIMA_CONSTITUTIONAL = Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\J70JOINT_ACTIVATION_COMPOSITION_R004\ARIADNE_R014_ANIMA_CONSTITUTIONAL_IDENTITY_357DBB3C92B6D24B.json")
+ANIMA_SEED_DIR = Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\ROOT_M001_ANIMA_SEED_R001_20261201")
+
+# Librarian recipient integration
+LIBRARIAN_RECIPIENT = Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\librarian_recipient_integration.py")
+
+# SCM/Gadfly via hybrid_adapter
+HYBRID_ADAPTER = Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\ROOT_M001_SPARTAN_GADFLY_NEMOTRON_HYBRID_FACULTY_R001_20261201\hybrid_adapter.py")
+
+# Durable PPD projection storage (canonical bytes for fingerprint, formatted for reading)
+PPD_PROJECTION_DIR = Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\ppd_projections")
+PPD_PROJECTION_DIR.mkdir(exist_ok=True)
+
+# Binding event directory
+BINDING_EVENT_DIR = Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\consumer_binding_events")
+BINDING_EVENT_DIR.mkdir(exist_ok=True)
+
+BINDING_SCHEMA = "BG_ROOT_M001_CONSUMER_BINDING_EVENT_R001"
+
+def _emit_binding_event(consumer_id: str, status: str, evidence: Dict[str, Any], event_id: str = None) -> Dict[str, Any]:
+    """Emit a consumer binding event for durability."""
+    if event_id is None:
+        event_id = f"BINDING_{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S%f')[:-3]}_{uuid.uuid4().hex[:8].upper()}"
+    
+    event = {
+        "schema": BINDING_SCHEMA,
+        "event_id": event_id,
+        "consumer_id": consumer_id,
+        "status": status,
+        "evidence": evidence,
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "authority_effect": "NONE",
+        "native_root_accepted": False,
+        "protected_effects": 0,
+        "selected_source_modified": False,
+    }
+    
+    event_file = BINDING_EVENT_DIR / f"{event_id}.json"
+    with event_file.open("w", encoding="utf-8") as f:
+        json.dump(event, f, ensure_ascii=False, indent=2)
+    
+    log_file = BINDING_EVENT_DIR / "binding_event_log.jsonl"
+    with log_file.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(event, ensure_ascii=False) + "\n")
+    
+    return event
+
+def _load_module(module_path: Path, module_name: str):
+    """Load a Python module from file.""" 
+    spec = spec_from_file_location(module_name, module_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"MODULE_SPEC_FAILED: {module_path}")
+    mod = module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+def _canonical_bytes(obj: Any) -> bytes:
+    """Return canonical JSON bytes for fingerprinting (sorted keys, no whitespace)."""
+    return json.dumps(obj, ensure_ascii=True, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8')
+
+def _sha_bytes(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest().upper()
+
+def _formatted_json(obj: Any) -> str:
+    """Return formatted JSON string for human-readable storage."""
+    return json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=True)
+
+
+# Unified intake/PPD successor. The scanner runs in a child process because its
+# offline scope intentionally patches socket operations in that process.
+UNIFIED_PPD_SOURCE = PPD_FACET.parent.parent / "ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106" / "r002_tandem_unified_r176_r177_candidate_r003.py"
+UNIFIED_PPD_SHA = "eb8e4634133eb55ac5bfdd53c98a26f56a1b9cf63c370eeffeaa8dbc5d320755"
+PPD_ACK_LEDGER = PPD_FACET.parent.parent / "A14/ROOT_M060_LIBRARIAN_ACK_CANDIDATE_R001_20261104/librarian_ack_ledger.json"
+def _unified_ppd_readback(path, expected_sha):
+    path=Path(path)
+    if path.parent!=UNIFIED_PPD_SOURCE.parent or path.is_symlink() or path.is_junction() or path.stat().st_nlink!=1:
+        raise ValueError("UNIFIED_GENERATION_PATH")
+    raw=path.read_bytes()
+    if _sha_bytes(raw)!=expected_sha.upper():raise ValueError("UNIFIED_GENERATION_BYTES")
+    g=json.loads(raw)
+    material=g["material"];gen=g["semantic_generation_sha256"]
+    if path.name!="R002_TANDEM_UNIFIED_R176_R177_R002_GENERATION_"+gen[:24].upper()+".json" or _sha_bytes(_canonical_bytes(material)).lower()!=gen:
+        raise ValueError("UNIFIED_GENERATION_IDENTITY")
+    if g["status"]!="PASS_ASSIMILATED_INTAKE_TYPED_WORK_PPD_CANDIDATE" or g["native_root_accepted"] is not False or g["authority_effect"]!="NONE":
+        raise ValueError("UNIFIED_GENERATION_SCOPE")
+    ppd=material["full_ppd_projection"];payload={k:v for k,v in ppd.items() if k!="semantic_sha256"}
+    if _sha_bytes(_canonical_bytes(payload))!=ppd["semantic_sha256"] or ppd["native_root_accepted"] is not False or ppd["authority_effect"]!="NONE" or ppd["operation_permitted_for_any_indexed_card"] is not False:
+        raise ValueError("UNIFIED_PPD_SCOPE_OR_DIGEST")
+    if ppd["portfolio"]["source_indexed_not_admitted"]!=material["contract_count"]:
+        raise ValueError("UNIFIED_PPD_COUNT")
+    return {"path":str(path),"sha256":expected_sha.lower(),"value":g}
+def _unified_ppd_generation():
+    if _sha_bytes(UNIFIED_PPD_SOURCE.read_bytes()).lower()!=UNIFIED_PPD_SHA:raise ValueError("UNIFIED_SUCCESSOR_SOURCE_DRIFT")
+    child=subprocess.run([sys.executable,"-I","-B",str(UNIFIED_PPD_SOURCE),"inspect"],capture_output=True,text=True)
+    if child.returncode:raise RuntimeError("UNIFIED_SUCCESSOR_EXECUTION:"+child.stderr[-1200:])
+    result=json.loads(child.stdout.splitlines()[-1])
+    if result["status"]!="PASS_ASSIMILATED_INTAKE_TYPED_WORK_PPD_CANDIDATE" or _sha_bytes(UNIFIED_PPD_SOURCE.read_bytes()).lower()!=UNIFIED_PPD_SHA:raise ValueError("UNIFIED_SUCCESSOR_RESULT")
+    return _unified_ppd_readback(result["path"],result["sha256"])
+def _require_ppd_generation(generation=None):
+    if generation is None:return _unified_ppd_generation()
+    if "error" in generation:raise RuntimeError(generation["error"])
+    return _unified_ppd_readback(generation["path"],generation["sha256"])
+def _unified_ppd_delivery(generation):
+    g=_require_ppd_generation(generation);p=g["value"]["material"]["full_ppd_projection"]
+    if _sha_bytes(UNIFIED_PPD_SOURCE.read_bytes()).lower()!=UNIFIED_PPD_SHA:raise ValueError("UNIFIED_SUCCESSOR_SOURCE_DRIFT")
+    projection=dict(p,schema="BG_ROOT_M001_PPD_COMPLETE_SOURCE_PROJECTION_R001",source_ref=g["path"],source_sha256=UNIFIED_PPD_SHA.upper(),source_main_ref="WORKTREE_HEAD:"+g["value"]["material"]["source_head"]["head"],source_generation=g["value"]["semantic_generation_sha256"],native_librarian_ack="NOT_ESTABLISHED",selected_source_modified=False,protected_effects=0,unified_generation_sha256=g["sha256"])
+    raw=_canonical_bytes(projection);pin=_sha_bytes(raw);path=PPD_PROJECTION_DIR/("ppd_complete_projection_"+pin+".json")
+    try:
+        with path.open("xb") as out:out.write(raw)
+    except FileExistsError:pass
+    if path.read_bytes()!=raw:raise ValueError("PPD_PROJECTION_COLLISION")
+    lri=_load_module(LIBRARIAN_RECIPIENT,"unified_ppd_librarian")
+    integrated=lri.integrate_qualified_knowledge(path,UNIFIED_PPD_SOURCE,PPD_ACK_LEDGER,generation=projection["source_generation"])
+    if integrated["status"]!="PASS_OWNER_LOCAL_LIBRARIAN_RECIPIENT_ACK_COLD_READBACK":raise ValueError("PPD_RECIPIENT_READBACK")
+    return p,projection,path,pin,integrated
+
+
+def _observe_unified_ppd_evolution(g):
+    from fabrica_ultima_operating_cycle import run_cycle
+    m=g["value"]["material"];base=UNIFIED_PPD_SOURCE.parent
+    defect=base/"R002_TANDEM_R177_ACTIVITY_SOURCE_RECONCILIATION_R001_20261212.json"
+    receipt=base/"R002_TANDEM_UNIFIED_PPD_CONSUMER_BINDING_QUALIFICATION_R001_20261212.json"
+    def ev(ok,*refs):return {"verified":bool(ok),"refs":list(refs)}
+    defect_ok=defect.is_file()
+    qual_ok=receipt.is_file() and _sha_bytes(receipt.read_bytes()).lower()=="0b0946a33c09c866611d55fa56569e849cb432d488e89aa2c4b68da381661a08"
+    archive=Path(r"R:\BlueprintGenesis\ROOT_M001_SUCCESSOR_EVOLUTION_R176_R177_5304FEF8F5AFBBF32C6A4840\SOURCE_CUSTODY_MANIFEST.json")
+    arch_ok=False;restore_ok=False;archive_ref=str(archive)
+    try:
+        a=json.loads(archive.read_bytes());rows=a["entries"]
+        arch_ok=len(rows)==4 and all(_sha_bytes((archive.parent/x["name"]).read_bytes()).lower()==x["sha256"] for x in rows)
+        restore_ok=arch_ok and a.get("restore_verified") is True
+        archive_ref+=":"+_sha_bytes(archive.read_bytes())
+    except (OSError,ValueError,KeyError,TypeError):pass
+    refs=[str(UNIFIED_PPD_SOURCE)+":"+UNIFIED_PPD_SHA,g["path"]+":"+g["sha256"]]
+    # No inference of full adoption, global absence of references, retirement
+    # or learning from one candidate receipt.
+    o={"schema":"BG_FABRICA_SUCCESSOR_EVOLUTION_OBSERVATION_V1","case_id":"ROOT_M001:R176_R177:UNIFIED_SUCCESSOR","active_predecessor_refs":None,"evidence":{
+      "defect_observed":ev(defect_ok,str(defect)),
+      "capabilities_recovered":ev(True,*refs),
+      "successor_built":ev(True,*refs),
+      "qualification_verified":ev(qual_ok,str(receipt),*refs),
+      "archive_verified":ev(arch_ok,archive_ref),
+      "restore_verified":ev(restore_ok,archive_ref),
+      "consumer_adoption_verified":ev(False),
+      "dependency_census_complete":ev(False),
+      "effect_custody_reconciled":ev(False),
+      "retirement_verified":ev(False),
+      "learning_verified":ev(False)}}
+    cycle=run_cycle([o],[])
+    return cycle["successor_evolution"][0]
+
+def bind_ppd_facet(event: Dict[str, Any], _generation=None) -> Dict[str, Any]:
+    consumer_id="PPD_R002_FACET"
+    try:
+        g=_require_ppd_generation(_generation);ppd=g["value"]["material"]["full_ppd_projection"];p=ppd["portfolio"]
+        evidence={"facet_path":str(UNIFIED_PPD_SOURCE),"project_function_invoked":True,"source_dependency":"UNIFIED_R176_R177_R002","status":"PPD_PROJECT_INVOKED","ppd_output_schema":ppd["schema"],"ppd_classification":ppd["classification"],"ppd_current_graph_not_live":True,"generation_sha256":g["value"]["semantic_generation_sha256"],"generation_file_sha256":g["sha256"],"missing_evidence_count":len(ppd["missing_evidence_frontier"]),"source_only_prefix_priority_review_count":len(ppd["source_only_prefix_priority_review"]),"portfolio_summary":{"contracts":p["source_indexed_not_admitted"],"work_identities":p["source_hashed_work_ids"],"priority_classes":p["declared_priority_classes"],"hard_precedence_edges":p["declared_hard_work_precedence_edges"],"unresolved_edges":p["unresolved_declared_hard_work_edges"],"exact_work_id_joins":p["R015_exact_work_id_joins"]}}
+        evidence["successor_evolution"]=_observe_unified_ppd_evolution(g)
+        ack="ACK_PPD_PROJECT_EXECUTED"
+    except Exception as exc:
+        evidence={"error":type(exc).__name__,"message":str(exc)};ack="HOLD_INVOCATION_ERROR"
+    return {"consumer_id":consumer_id,"native_ack":ack,"evidence":evidence,"binding_event":_emit_binding_event(consumer_id,ack,evidence)}
+
+
+def _qualified_faculty_source(relative_path, expected, name):
+    path=UNIFIED_PPD_SOURCE.parent.parent/relative_path
+    if not path.is_file() or path.is_symlink() or path.is_junction() or path.stat().st_nlink!=1:
+        raise ValueError("FACULTY_SOURCE_SCOPE:"+name)
+    raw=path.read_bytes()
+    if _sha_bytes(raw).lower()!=expected:raise ValueError("FACULTY_SOURCE_DRIFT:"+name)
+    spec=spec_from_file_location(name,path)
+    mod=module_from_spec(spec);sys.modules[spec.name]=mod
+    exec(compile(raw,str(path),"exec"),mod.__dict__)
+    if path.read_bytes()!=raw:raise ValueError("FACULTY_SOURCE_MOVED:"+name)
+    return mod
+
+def _current_cyclops_projection(generation):
+    g=_require_ppd_generation(generation);material=g["value"]["material"];ppd=material["full_ppd_projection"]
+    retained=material["graph"]
+    if retained["status"]!="PASS":raise ValueError("R015_GENERATION_UNAVAILABLE")
+    value=retained["value"]
+    root=_qualified_faculty_source("ROOT_M001_LANE_GRAPH_R001_R015_R176_R177_R247_20261118_P6W2/r001_existing_lanes_readonly.py","e985685bff4bf6081dd7f820da88357eb8ea3a9e6779655b36ff01705ecf7fae","cyclops_existing_graph_reader")
+    lanes=_qualified_faculty_source("ROOT_M001_LANE_GRAPH_R002_TYPED_CURRENTNESS_OVERLAY_20261118_J7P4/r002_typed_lanes.py","25076224cd487b5aceb302573794bcd2bdae2d3672ad7edec09c034079dfe7cf","cyclops_existing_typed_projection")
+    pointer,pin=root.source(root.R015)
+    if pin!=value["pointer_sha256"]:raise ValueError("R015_POINTER_GENERATION_CHANGED")
+    name=pointer["graph_snapshot_name"]
+    if root.GRAPH_RE.fullmatch(name) is None:raise ValueError("R015_GRAPH_NAME")
+    path=root.R015.parent/name
+    if str(path).casefold()!=str(pointer["graph_snapshot_path"]).casefold():raise ValueError("R015_GRAPH_PATH")
+    raw=root.safe_bytes(path)
+    if root.sha(raw)!=value["snapshot_sha256"] or pointer["graph_snapshot_sha256"]!=value["snapshot_sha256"]:raise ValueError("R015_GRAPH_DIGEST")
+    graph=root.parsed(raw)
+    if graph["counts"]!=pointer["graph_counts"] or graph["root_native_accepted"] is not False:raise ValueError("R015_GRAPH_SCOPE")
+    derived=lanes.typed_r015(graph)
+    if _canonical_bytes(derived)!=_canonical_bytes(value["typed_projection"]):raise ValueError("R015_TYPED_PROJECTION_MISMATCH")
+    if root.sha(root.safe_bytes(root.R015))!=pin or root.safe_bytes(path)!=raw:raise ValueError("R015_SOURCE_MOVED")
+    counts={"nodes":len(derived["node_views"]),"ordered_dependency_evidence":len(derived["ordered_dependency_evidence"]),"frontier_capability_sets":len(derived["frontier_capability_requirements"]),"result_causal_receipts":len(derived["source_result_causal_receipts"])}
+    portfolio=ppd["portfolio"]
+    if counts!={"nodes":portfolio["R015_causal_or_architecture_nodes"],"ordered_dependency_evidence":portfolio["R015_ordered_gate_dependency_evidence"],"frontier_capability_sets":portfolio["R015_frontier_capability_sets"],"result_causal_receipts":portfolio["R015_result_causal_receipts"]}:raise ValueError("R015_PPD_COUNTS_MISMATCH")
+    out={"status":"PASS_CYCLOPS_CURRENT_GENERATION_SOURCE_PROJECTION","generation_sha256":g["sha256"],"ppd_semantic_sha256":ppd["semantic_sha256"],"graph_snapshot_sha256":value["snapshot_sha256"],"graph_pointer_sha256":pin,"counts":counts,"frontier_capability_requirements":derived["frontier_capability_requirements"],"ordered_dependency_evidence":derived["ordered_dependency_evidence"],"classification":"RETAINED_GRAPH_INDEPENDENTLY_REDERIVED_NOT_LIVE_EXECUTION_AUTHORITY","authority_effect":"NONE","native_root_accepted":False,"dispatchable":False}
+    out["projection_sha256"]=_sha_bytes(_canonical_bytes(out))
+    return out
+
+def _current_anima_projection(generation):
+    from collections import Counter
+    g=_require_ppd_generation(generation);material=g["value"]["material"];ppd=material["full_ppd_projection"]
+    constitutional=ANIMA_CONSTITUTIONAL.read_bytes()
+    if _sha_bytes(constitutional)!="357DBB3C92B6D24B26B4B1F2D51EEA0E10BB58E4C5F34A56B82AC92D4C770FDF":raise ValueError("ANIMA_CONSTITUTION_SOURCE_DRIFT")
+    identity=json.loads(constitutional)
+    if identity["authority_effect"]!="NONE":raise ValueError("ANIMA_CONSTITUTION_SCOPE")
+    rows={row["source_folder"]:row for row in material["typed_work"]["indexed_work_contracts"]}
+    gaps={}
+    for row in ppd["missing_evidence_frontier"]:
+        key=row["source_folder"]
+        if key in gaps or key not in rows or row["work_id"]!=rows[key]["work_id"]:raise ValueError("ANIMA_FRONTIER_IDENTITY")
+        codes=row["missing_or_unqualified"]
+        if not codes or len(codes)!=len(set(codes)):raise ValueError("ANIMA_FRONTIER_GRAIN")
+        gaps[key]=sorted(codes)
+    counts=Counter(code for codes in gaps.values() for code in codes)
+    # Existing review order is advisory only. Explain the missing-evidence
+    # objective for one actual card; never infer that these are execution prerequisites.
+    candidates=[row for row in ppd["source_only_prefix_priority_review"] if row["source_folder"] in gaps]
+    if not candidates:raise ValueError("ANIMA_NO_SCOPED_REVIEW_TARGET")
+    target=candidates[0];key=target["source_folder"];codes=gaps[key]
+    if rows[key]["source_hash"]!=target["source_sha256"]:raise ValueError("ANIMA_TARGET_FINGERPRINT")
+    work=UNIFIED_PPD_SOURCE.parent.parent
+    source=work/key/"ROOT_WORK.json"
+    if source.parent.parent!=work or source.parent.is_symlink() or source.parent.is_junction() or source.is_symlink() or source.is_junction() or source.stat().st_nlink!=1:raise ValueError("ANIMA_TARGET_SCOPE")
+    if _sha_bytes(source.read_bytes())!=target["source_sha256"]:raise ValueError("ANIMA_TARGET_SOURCE_MOVED")
+    lens=_qualified_faculty_source("ROOT_M001_R007_DEPENDENCY_BACKCHAIN_SEED_TREE_20261122_V8J4/r007_source_bound_backchain_lens.py","db410caac2944127063a0c2ef33b7349a6d1c9168d0a5e50ca8176c41262eb2a","anima_existing_r007_backchain")
+    original=lens.load_original()
+    focus="COMPLETE_SCOPED_PPD_METADATA_EVIDENCE"
+    mapping={"EVIDENCE_"+str(i+1):code for i,code in enumerate(codes)}
+    def node(ident,acceptance):
+        return {"id":ident,"owner":"ORIGINAL_ROOT_M001","priority":0,"evidence_level":"NOT_DONE","source_integrity":"UNKNOWN","evidence_ref":target["source_sha256"],"resource_state":"UNKNOWN","collision_state":"UNKNOWN","optional_hardware_assurance":False,"acceptance":acceptance}
+    graph={"schema":original.SCHEMA,"mission":"ORIGINAL_ROOT_M001_FABRICA_RECONSTRUCTION","classification":"SCOPED_METADATA_COMPLETENESS_QUESTION_NOT_WORK_PREREQUISITES","authority_effect":"NONE","native_root_accepted":False,"dispatchable":False,"nodes":[node(focus,"Resolve all recorded metadata gaps for this one advisory work card")]+[node(k,"Obtain qualified evidence resolving "+v) for k,v in mapping.items()],"requirements":[{"target":focus,"kind":"ALL_OF","for_modes":["ENGINEERING"],"inputs":[{"work_id":k,"minimum_level":"SOURCE_VERIFIED"} for k in mapping]}]}
+    view=lens.analyze(graph,"ENGINEERING",focus,original)
+    unresolved={x["canonical_id"] for x in view["unresolved_frontier_by_canonical_id"]}
+    if unresolved!=set(mapping) or set(view["structurally_mandatory_ancestors_not_duration_critical_path"])!=set(mapping) or view["new_canonical_entities_created"]!=0:raise ValueError("ANIMA_BACKCHAIN_SCOPE_OR_FRONTIER")
+    if lens.analyze(graph,"ENGINEERING",focus,original)!=view:raise ValueError("ANIMA_BACKCHAIN_REPLAY")
+    out={"status":"PASS_ANIMA_CURRENT_GENERATION_SCOPED_CAUSAL_JUSTIFICATION","generation_sha256":g["sha256"],"ppd_semantic_sha256":ppd["semantic_sha256"],"constitutional_source_sha256":_sha_bytes(constitutional),"review_target":target,"determination":"RECOVER_MISSING_METADATA_EVIDENCE_NOT_EXECUTION_PREREQUISITES","missing_evidence_card_count":len(gaps),"missing_evidence_category_counts":dict(sorted(counts.items())),"question_mapping":mapping,"backchain":view,"priority_zero_is_schema_placeholder":True,"global_priority_rank":None,"native_root_accepted":False,"authority_effect":"NONE","dispatchable":False}
+    out["justification_sha256"]=_sha_bytes(_canonical_bytes(out))
+    return out
+
+def bind_cyclops_reconciliation(event: Dict[str, Any], _generation=None) -> Dict[str, Any]:
+    consumer_id="CYCLOPS_R015_CONSULTATION"
+    try:
+        evidence=_current_cyclops_projection(_generation);ack="ACK_CYCLOPS_CURRENT_GENERATION_PROJECTED"
+    except Exception as exc:
+        evidence={"error":type(exc).__name__,"message":str(exc)};ack="HOLD_INVOCATION_ERROR"
+    return {"consumer_id":consumer_id,"native_ack":ack,"evidence":evidence,"binding_event":_emit_binding_event(consumer_id,ack,evidence)}
+
+def bind_anima(event: Dict[str, Any], _generation=None) -> Dict[str, Any]:
+    consumer_id="ANIMA_CONSTITUTIONAL"
+    try:
+        evidence=_current_anima_projection(_generation);ack="ACK_ANIMA_CURRENT_GENERATION_JUSTIFIED"
+    except Exception as exc:
+        evidence={"error":type(exc).__name__,"message":str(exc)};ack="HOLD_INVOCATION_ERROR"
+    return {"consumer_id":consumer_id,"native_ack":ack,"evidence":evidence,"binding_event":_emit_binding_event(consumer_id,ack,evidence)}
+
+def bind_librarian_ack(event: Dict[str, Any], _generation=None) -> Dict[str, Any]:
+    consumer_id="LIBRARIAN_RECIPIENT"
+    try:
+        ppd,projection,path,pin,result=_unified_ppd_delivery(_generation)
+        evidence={"status":result["status"],"artifact_sha256_canonical":pin,"artifact_sha256_stored_formatted":_sha_bytes(path.read_bytes()),"fingerprint_match_canonical_vs_stored":True,"durable_projection_path":str(path),"semantic_fingerprint":ppd["semantic_sha256"],"missing_evidence_count":len(ppd["missing_evidence_frontier"]),"priority_review_count":len(ppd["source_only_prefix_priority_review"]),"portfolio_summary":ppd["portfolio"],"delivery_descriptor":result["delivery_descriptor"],"recipient_ack":result["recipient_ack"],"fabrica_access":result["fabrica_access"],"fabrica_access_readback":result["fabrica_access_readback"],"routes":list(result["fabrica_access"]["routes"])}
+        ack="ACK_LIBRARIAN_RECIPIENT_INTEGRATION_COMPLETE"
+    except Exception as exc:
+        evidence={"error":type(exc).__name__,"message":str(exc)};ack="HOLD_INVOCATION_ERROR"
+    return {"consumer_id":consumer_id,"native_ack":ack,"evidence":evidence,"binding_event":_emit_binding_event(consumer_id,ack,evidence)}
+
+# Active reconciliation seam: the earlier implementation remains historical
+# source, while this selected definition consumes the incumbent interfaces and
+# keeps semantic/canonical/exact-byte fingerprints distinct.
+def _reconcile_actual_incumbent_trigger_delta(event: Dict[str, Any]) -> Dict[str, Any]:
+    """Use recovered original source-owned content/breath/Pneuma triggers on a real event.
+
+    This is an observational branch of the existing materialized-event consumer,
+    not a new trigger daemon, scheduler, repair issuer or worker. An exact
+    source generation hold stays scoped to this branch; the R057 causal learning
+    and other existing faculties may continue independently.
+    """
+    event_id = event.get("event_id")
+    if not isinstance(event_id, str) or not event_id or event_id == "TEMP":
+        return {"status": "HOLD_MATERIALIZED_EVENT_ID_REQUIRED",
+                "native_root_accepted": False, "authority_effect": "NONE"}
+    output = event.get("output")
+    if not isinstance(output, dict) or not output:
+        return {"status": "HOLD_ACTUAL_MATERIALIZED_OUTPUT_REQUIRED",
+                "native_root_accepted": False, "authority_effect": "NONE"}
+    from importlib.util import spec_from_file_location, module_from_spec
+    work_root = LIBRARIAN_RECIPIENT.parent.parent
+    qa = work_root / "ROOT_M001_SPARTAN_GADFLY_SCM_R029_OWNER_LOCAL_WORKER_HANDOFF_R001_20261211"
+    evidence = qa / "R069_RECOVERED_EXISTING_FABRICA_TRIGGER_CAUSAL_EVIDENCE.json"
+    expected_evidence_sha256 = "1BC30E6E6A3A793EA1BCC0E6AC1D943FF1E25E2295EE47D8D072D0454D30A260"
+    observed_evidence_raw = evidence.read_bytes()
+    if _sha_bytes(observed_evidence_raw) != expected_evidence_sha256:
+        return {"status": "HOLD_RECOVERED_TRIGGER_EVIDENCE_SOURCE_GENERATION_CHANGED",
+                "native_root_accepted": False, "authority_effect": "NONE"}
+    recovered = json.loads(observed_evidence_raw.decode("utf-8-sig"))
+    source_map = recovered["existing_trigger_sources"]
+    source_names = {
+        "CONTENT_DELTA": work_root / "ROOT_M001_SELF_HEALING_APPEND_ONLY_REPAIR_R001_20261204" / "self_healing_contract_engine.py",
+        "EVENT_BREATH_DECISION_SOURCE": work_root / "ROOT_M001_SELF_HEALING_APPEND_ONLY_REPAIR_R001_20261204" / "successors" / "GEN_EVENT_DRIVEN_BREATH_R002_20261204" / "event_driven_breath_candidate.py",
+        "REPAIR_CONTRACT_AND_IDEMPOTENCE": work_root / "ROOT_M001_SPARTAN_CONTINUOUS_SELF_REPAIR_ORCHESTRATOR_R001_20261201" / "repair_planner.py",
+        "PNEUMA_STATE_MATERIAL_CHANGE": LIBRARIAN_RECIPIENT.parent / "pneuma_continuity.py",
+    }
+    for source_name, path in source_names.items():
+        expected = source_map[source_name]["exact_sha256"]
+        if not path.is_file() or path.is_symlink() or _sha_bytes(path.read_bytes()) != expected:
+            return {"status": "HOLD_TRIGGER_DEPENDENCY_SOURCE_GENERATION_CHANGED",
+                    "source_id": source_name,
+                    "native_root_accepted": False, "authority_effect": "NONE"}
+    def _load(name, path):
+        spec = spec_from_file_location("existing_root_material_trigger_" + name, path)
+        if spec is None or spec.loader is None:
+            raise ImportError("EXISTING_TRIGGER_IMPORT_SPEC_UNAVAILABLE:" + name)
+        mod = module_from_spec(spec)
+        sys.modules[spec.name] = mod
+        spec.loader.exec_module(mod)
+        return mod
+    healed = _load("selfhealing", source_names["CONTENT_DELTA"])
+    breathe = _load("breath", source_names["EVENT_BREATH_DECISION_SOURCE"])
+    planner = _load("planner", source_names["REPAIR_CONTRACT_AND_IDEMPOTENCE"])
+    pneuma = _load("pneuma", source_names["PNEUMA_STATE_MATERIAL_CHANGE"])
+    actual_ledger = LIBRARIAN_RECIPIENT.parent / "output_ledger.jsonl"
+    previous = None
+    event_found = False
+    with actual_ledger.open("r", encoding="utf-8-sig") as source:
+        for raw in source:
+            if not raw.strip():
+                continue
+            rec = json.loads(raw)
+            if rec.get("event_id") == event_id:
+                event_found = True
+                break
+            if (isinstance(rec.get("output"), dict)
+                    and isinstance(rec["output"].get("closure"), dict)):
+                previous = rec
+    if not event_found:
+        return {"status": "HOLD_EVENT_NOT_IN_SELECTED_ORIGINAL_PORTAL_LEDGER",
+                "native_root_accepted": False, "authority_effect": "NONE"}
+    if previous is None:
+        return {"status": "BASELINE_NO_PREVIOUS_MATERIALIZED_EVENT",
+                "actual_event_id": event_id,
+                "pulse_eligible": False,
+                "wall_clock_required": False,
+                "native_root_accepted": False, "authority_effect": "NONE"}
+    def _actual_material_view(ev):
+        o = ev["output"]
+        closure = o.get("closure") if isinstance(o.get("closure"), dict) else {}
+        canonical = o.get("canonical_envelope") if isinstance(o.get("canonical_envelope"), dict) else {}
+        scm = canonical.get("scm") if isinstance(canonical.get("scm"), dict) else {}
+        gadfly = canonical.get("gadfly") if isinstance(canonical.get("gadfly"), dict) else {}
+        semantic = o.get("semantic") if isinstance(o.get("semantic"), dict) else {}
+        route = o.get("provider_route") if isinstance(o.get("provider_route"), dict) else {}
+        return {
+            "semantic_generation": semantic.get("generation"),
+            "source_backend": route.get("backend"),
+            "inference_status": o.get("inference_status"),
+            "model_called": o.get("model_called"),
+            "scm_disposition": scm.get("disposition"),
+            "gadfly_status": gadfly.get("status"),
+            "core_ack": closure.get("anima_cyclops_ppd"),
+            "librarian_ack": closure.get("native_librarian"),
+            "downstream_ack": closure.get("downstream_acceptance")}
+    before = _actual_material_view(previous)
+    after = _actual_material_view(event)
+    original_delta = healed.event_delta(before, after)
+    breath_decision = breathe.decide_breath(before, after, schedule_requested=False)
+    prior_digest = _sha_bytes(_canonical_bytes(before))
+    current_digest = _sha_bytes(_canonical_bytes(after))
+    previous_frame = pneuma.build_continuity_frame(
+        previous["event_id"], prior_digest,
+        {"operational_generation_digest": prior_digest,
+         "adjudication_digest": before.get("scm_disposition")})
+    current_frame = pneuma.build_continuity_frame(
+        event_id, current_digest,
+        {"operational_generation_digest": current_digest,
+         "adjudication_digest": after.get("scm_disposition")},
+        previous_anchor=previous_frame["frame_sha256"])
+    closed_frame = pneuma.close_cycle(previous_frame, current_frame)
+    real_change = original_delta["status"] == "PASS_CONTENT_EVENT_DELTA"
+    if (real_change != (breath_decision["pulse_eligible"] is True)
+            or real_change != (closed_frame["material_change_signal"] == "MATERIAL_CHANGE")
+            or breath_decision["wall_clock_required"] is not False
+            or original_delta["wall_clock_required"] is not False):
+        return {"status": "HOLD_SOURCE_OWNED_TRIGGER_FACULTY_CONTRADICTION",
+                "original_trigger_status": original_delta["status"],
+                "breath_disposition": breath_decision["disposition"],
+                "pneuma_signal": closed_frame["material_change_signal"],
+                "native_root_accepted": False, "authority_effect": "NONE"}
+    activity_id = "ORIGINAL_M001_EVENT_DELTA:" + event_id
+    candidates = [
+        {"action_id": activity_id,
+         "scope": "OWNER_LOCAL_READ_ONLY",
+         "preimage_verified": True, "rollback_defined": True,
+         "readback_defined": True, "collision_free": True,
+         "phase": 0, "priority": 0},
+        {"action_id": "UNQUALIFIED_NATIVE_REPAIR_FROM_OBSERVATION",
+         "scope": "OWNER_LOCAL_STAGED",
+         "preimage_verified": False, "rollback_defined": False,
+         "readback_defined": False, "collision_free": False,
+         "phase": 0, "priority": 1},
+        {"action_id": "PROTECTED_NATIVE_ROOT_EFFECT",
+         "scope": "PROTECTED_NATIVE", "requires_native": True,
+         "preimage_verified": False, "rollback_defined": False,
+         "readback_defined": False, "collision_free": False,
+         "phase": 0, "priority": 2}]
+    plan = planner.plan_cycle(
+        candidates,
+        completed=set() if real_change else {activity_id})
+    if real_change and (plan["next_action"] or {}).get("action_id") != activity_id:
+        return {"status": "HOLD_EXISTING_SELF_HEALING_OWNER_LOCAL_PLAN_DISAGREEMENT",
+                "native_root_accepted": False, "authority_effect": "NONE"}
+    if not real_change and (plan.get("status") != "NO_ELIGIBLE_ACTION"
+                            or not plan.get("stable_replays")):
+        return {"status": "HOLD_EXISTING_REPAIR_PLANNER_STABLE_REPLAY_NOT_CLOSED",
+                "native_root_accepted": False, "authority_effect": "NONE"}
+    return {
+        "status": "PASS_EXISTING_ROOT_STATE_TRIGGER_RECOVERED_AND_CLASSIFIED",
+        "actual_current_event_id": event_id,
+        "actual_previous_materialized_event_id": previous["event_id"],
+        "actual_source_recovery_readmodel_sha256": expected_evidence_sha256,
+        "source_trigger_sha256": source_map["CONTENT_DELTA"]["exact_sha256"],
+        "actual_before_operational_digest": prior_digest,
+        "actual_after_operational_digest": current_digest,
+        "self_healing_trigger_status": original_delta["status"],
+        "actual_content_event_id": original_delta.get("event_id"),
+        "existing_breath_disposition": breath_decision["disposition"],
+        "existing_breath_next_action": breath_decision["next_action"],
+        "existing_Pneuma_material_status": closed_frame["material_change_signal"],
+        "existing_Pneuma_resume_frame_sha256": current_frame["frame_sha256"],
+        "existing_repair_planner_status": plan["status"],
+        "eligible_readonly_repair_qualification": real_change,
+        "unqualified_automatic_native_repair_executed": False,
+        "new_scheduler_or_wall_clock_trigger": False,
+        "pulse_eligible": real_change,
+        "new_glory_awarded": 0,
+        "native_root_accepted": False,
+        "protected_effects": 0,
+        "authority_effect": "NONE"}
+
+
+def _consume_source_bound_causal_learning_for_event(event: Dict[str, Any]) -> Dict[str, Any]:
+    """Apply retained Root causal rules as bounded evidence for a materialized event.
+
+    One existing Librarian-route faculty operation: observe current lineage,
+    select a rule using structured event status, run incumbent Spartan/Fabrica/
+    Pneuma, and return read-only evidence to the original binding event.
+    An observed claim or rule never grants protected effect authority.
+    """
+    event_id = event.get("event_id")
+    if not isinstance(event_id, str) or not event_id or event_id == "TEMP":
+        return {"status": "HOLD_MATERIALIZED_EVENT_ID_REQUIRED",
+                "authority_effect": "NONE", "native_root_accepted": False}
+    output = event.get("output")
+    if not isinstance(output, dict) or not output:
+        return {"status": "HOLD_ACTUAL_MATERIALIZED_OUTPUT_REQUIRED",
+                "authority_effect": "NONE", "native_root_accepted": False}
+    if output.get("native_root_accepted") is True:
+        return {"status": "HOLD_INBOUND_EVENT_NATIVE_AUTHORITY_OVERCLAIM",
+                "authority_effect": "NONE", "native_root_accepted": False}
+    from lineage_learning import _learning_lock_path
+    from shared_custody_lock import InterprocessCustodyLock
+    from spartan_full_faculty_causal_loop import challenge_model_claim, verified_glory_eligibility
+    from fabrica_ultima_operating_cycle import run_cycle as existing_fabrica_cycle
+    from pneuma_continuity import build_continuity_frame
+    idx_path = LIBRARIAN_RECIPIENT.parent / "lineage_learning_index.json"
+    with InterprocessCustodyLock(_learning_lock_path(idx_path)):
+        source = idx_path.read_bytes()
+    index = json.loads(source.decode("utf-8-sig"))
+    if not isinstance(index, dict) or index.get("totals", {}).get("proof_accounting_invariant") is not True:
+        return {"status": "HOLD_EXISTING_LINEAGE_ACCOUNTING_NOT_ESTABLISHED",
+                "authority_effect": "NONE", "native_root_accepted": False}
+    prefix = "BG:ROOT:M001:CAUSAL_RULE:R057:"
+    learned = {}
+    for text in index.get("learning_rules", []):
+        if not isinstance(text, str) or not text.startswith(prefix) or " | " not in text:
+            continue
+        name = text.split(" | ", 1)[0][len(prefix):]
+        if not name or name in learned:
+            return {"status": "HOLD_DUPLICATE_LEARNED_CAUSAL_RULE_ID",
+                    "authority_effect": "NONE", "native_root_accepted": False}
+        learned[name] = _sha_bytes(text.encode("utf-8"))
+    if not learned:
+        return {"status": "HOLD_NO_EXISTING_SOURCE_BOUND_CAUSAL_RULES",
+                "authority_effect": "NONE", "native_root_accepted": False}
+    closure = output.get("closure") if isinstance(output.get("closure"), dict) else {}
+    status = str(output.get("inference_status", "UNKNOWN"))
+    scm = (output.get("canonical_envelope") or {}).get("scm") or {}
+    scm_status = str(scm.get("disposition", "UNKNOWN"))
+    if status.startswith("HOLD_") and "SCOPED_FACULTY_CONTINUITY" in learned:
+        selected = "SCOPED_FACULTY_CONTINUITY"
+    elif ("SOURCE" in scm_status or "PIN" in scm_status) and "SOURCE_GENERATION_PROVENANCE" in learned:
+        selected = "SOURCE_GENERATION_PROVENANCE"
+    elif closure.get("downstream_acceptance") == "ACK_DOWNSTREAM_COMPOSITE_ACTIVE" and "INCUMBENT_CAUSAL_PROOF_AND_REWARD" in learned:
+        selected = "INCUMBENT_CAUSAL_PROOF_AND_REWARD"
+    else:
+        return {"status": "HOLD_NO_TYPED_LESSON_MATCH_FOR_EVENT",
+                "observed_learning_index_sha256": _sha_bytes(source),
+                "available_rule_ids": sorted(learned),
+                "authority_effect": "NONE", "native_root_accepted": False}
+    source_digest = _sha_bytes(source)
+    refs = [source_digest, learned[selected], "EVENT:" + event_id]
+    challenge = challenge_model_claim(
+        "A scoped unqualified facet must not veto independently eligible owner-local effects.",
+        refs, "READ_ONLY_QA")
+    if challenge.get("disposition") != "CANDIDATE_FOR_SCM_PROOF":
+        return {"status": "HOLD_SPARTAN_SOURCE_CHALLENGE_NOT_QUALIFIED",
+                "authority_effect": "NONE", "native_root_accepted": False}
+    actions = [
+        {"action_id": "CONSUME_EXISTING_CAUSAL_RULE_IN_CURRENT_EVENT", "effect_scope": "READ_ONLY_QA",
+         "source_generation_verified": True, "preimage_hash": source_digest,
+         "rollback": "NO_SELECTED_SOURCE_WRITE", "readback": "INCUMBENT_BINDING_EVENT",
+         "collision": False, "phase": 0, "priority": 0},
+        {"action_id": "AUTOMATIC_UNQUALIFIED_R024_SOURCE_PROMOTION", "effect_scope": "REVERSIBLE_SOURCE",
+         "source_generation_verified": False, "preimage_hash": None,
+         "rollback": None, "readback": None, "collision": True, "phase": 0, "priority": 1},
+        {"action_id": "PROTECTED_NATIVE_ROOT_PROMOTION", "effect_scope": "PROTECTED_EFFECT",
+         "source_generation_verified": False, "preimage_hash": None,
+         "rollback": None, "readback": None, "collision": False, "phase": 0, "priority": 2}]
+    chosen = existing_fabrica_cycle([{"event_id": event_id, "observed_status": status}], actions)
+    if (chosen.get("selected_action") != "CONSUME_EXISTING_CAUSAL_RULE_IN_CURRENT_EVENT"
+            or chosen["actions"][1]["classification"] != "HOLD_MISSING_PREDICATE"):
+        return {"status": "HOLD_INCUMBENT_FABRICA_ACTION_SELECTION_UNQUALIFIED",
+                "authority_effect": "NONE", "native_root_accepted": False}
+    motive = verified_glory_eligibility({
+        "instance_id": event_id, "glory_scope": "INSTANCE",
+        "verified_fix": False, "effectful_action": False,
+        "independent_readback": False, "evidence_refs": refs})
+    if motive["glory_units"] != 0:
+        return {"status": "HOLD_CAUSAL_PROJECTION_UNVERIFIED_GLORY",
+                "authority_effect": "NONE", "native_root_accepted": False}
+    semantic = output.get("semantic") if isinstance(output.get("semantic"), dict) else {}
+    generation = str(semantic.get("generation") or "UNBOUND")
+    material_frontier = {
+        "operational_generation_digest": generation,
+        "consumer_ack_digest": _sha_bytes(_canonical_bytes(closure)),
+        "adjudication_digest": scm_status,
+        "new_evidence_digest": learned[selected]}
+    pneuma = build_continuity_frame(event_id, generation, material_frontier)
+    try:
+        recovered_trigger = _reconcile_actual_incumbent_trigger_delta(event)
+    except Exception as exc:
+        recovered_trigger = {"status": "HOLD_ORIGINAL_RECOVERED_TRIGGER_SOURCE_OR_EVENT",
+                             "reason": type(exc).__name__ + ":" + str(exc)[:220],
+                             "native_root_accepted": False, "authority_effect": "NONE"}
+    return {
+        "status": "PASS_INCUMBENT_POST_EVENT_CAUSAL_RULE_CONSUMED",
+        "actual_event_id": event_id,
+        "current_selected_learning_index_sha256": source_digest,
+        "available_rule_ids": sorted(learned),
+        "selected_rule_id": selected,
+        "selected_rule_sha256": learned[selected],
+        "actual_observed_inference_status": status,
+        "actual_observed_scm_disposition": scm_status,
+        "actual_source_generation": generation,
+        "actual_existing_Fabrica_selected_action": chosen["selected_action"],
+        "actual_existing_Spartan_challenge": challenge["disposition"],
+        "actual_existing_Pneuma_resume_frame_sha256": pneuma["frame_sha256"],
+        "actual_existing_Pneuma_resume_anchor": pneuma["resume_anchor"],
+        "unqualified_R024_source_mutation_performed": False,
+        "new_glory_awarded": 0,
+        "native_selected_effect_executed": False,
+        "source_bound_lesson_not_auto_repair": True,
+        "recovered_original_root_state_triggers": recovered_trigger,
+        "authority_effect": "NONE", "native_root_accepted": False,
+        "protected_effects": 0}
+
+
+def exercise_librarian_routes(event: Dict[str, Any], _generation=None) -> Dict[str, Any]:
+    """Consume retained PPD knowledge through incumbent faculty interfaces."""
+    consumer_id = "LIBRARIAN_ROUTE_EXERCISE"
+    try:
+        event_id = event.get("event_id", "UNKNOWN")
+        if event_id == "TEMP":
+            evidence = {"status": "HOLD_EVENT_NOT_MATERIALIZED", "event_id": event_id}
+            binding_event = _emit_binding_event(consumer_id, evidence["status"], evidence)
+            return {"consumer_id": consumer_id, "native_ack": evidence["status"], "evidence": evidence, "binding_event": binding_event}
+        try:
+            causal_learning = _consume_source_bound_causal_learning_for_event(event)
+        except Exception as exc:
+            causal_learning = {"status": "HOLD_CAUSAL_RULE_CONSUMER_SOURCE_OR_EVENT",
+                               "reason": type(exc).__name__ + ":" + str(exc)[:200],
+                               "authority_effect": "NONE", "native_root_accepted": False}
+        import importlib.util
+        sys.path.insert(0, str(LIBRARIAN_RECIPIENT.parent))
+        import librarian_recipient_integration as lri
+        generation=_require_ppd_generation(_generation)
+        ppd,projection,durable,canonical_sha,integrated=_unified_ppd_delivery(generation)
+        access = integrated["fabrica_access"]
+        artifact_path = Path(access["knowledge_artifact"]["path"])
+        stored_raw = artifact_path.read_bytes(); retrieved = json.loads(stored_raw.decode("utf-8-sig"))
+        exact_sha = _sha_bytes(stored_raw)
+        retrieved_canonical_sha = _sha_bytes(_canonical_bytes(retrieved))
+        exact_ok = exact_sha == access["knowledge_artifact"]["sha256"]
+        canonical_ok = retrieved_canonical_sha == canonical_sha
+        semantic_ok = retrieved.get("semantic_sha256") == ppd["semantic_sha256"]
+        routes = access.get("routes", {})
+        results = {}
+        # Spartan/SCM: actual incumbent hybrid adapter call, non-effect scope.
+        try:
+            sys.path.insert(0, str(HYBRID_ADAPTER.parent)); import hybrid_adapter
+            rec = hybrid_adapter.build_hybrid_record(
+                {"proposition":"PPD projection is advisory evidence, not authority.",
+                 "premises":["semantic:"+ppd["semantic_sha256"]],
+                 "uncertainties":["source-only; native admission false"],
+                 "suggested_next_step":"reconcile evidence through incumbent consumers"},
+                [ppd["semantic_sha256"], exact_sha], ppd["semantic_sha256"], "NONE", "SOURCE_BOUND")
+            results["spartan_scm"]={"consumed":True,"interface":"hybrid_adapter.build_hybrid_record","scm":rec.get("scm"),"gadfly":rec.get("gadfly")}
+        except Exception as exc: results["spartan_scm"]={"consumed":False,"hold":type(exc).__name__+":"+str(exc)}
+        # Anima and Cyclops: actual current-generation source-bound projections.
+        try:
+            ar=_current_anima_projection(generation)
+            results["anima"]={"consumed":ar["ppd_semantic_sha256"]==ppd["semantic_sha256"],"interface":"existing_R007_backchain_current_PPD","projection":ar}
+        except Exception as exc: results["anima"]={"consumed":False,"hold":type(exc).__name__+":"+str(exc)}
+        try:
+            cr=_current_cyclops_projection(generation)
+            results["cyclops"]={"consumed":cr["ppd_semantic_sha256"]==ppd["semantic_sha256"],"interface":"existing_R015_typed_projection_current_PPD","projection":cr}
+        except Exception as exc: results["cyclops"]={"consumed":False,"hold":type(exc).__name__+":"+str(exc)}
+        # PPD: independent source re-read and semantic join.
+        ppd2=_require_ppd_generation(generation)["value"]["material"]["full_ppd_projection"]; results["ppd"]={"consumed":ppd2.get("semantic_sha256")==ppd["semantic_sha256"],"interface":"unified_generation_independent_byte_readback","semantic_sha256":ppd2.get("semantic_sha256")}
+        # Pneuma: incumbent continuity frame builder.
+        try:
+            pneuma_path=Path(__file__).with_name("pneuma_continuity.py"); spec=importlib.util.spec_from_file_location("pneuma_route_consumer",pneuma_path); pm=importlib.util.module_from_spec(spec); sys.modules[spec.name]=pm; spec.loader.exec_module(pm)
+            frame=pm.build_materializer_acceptance_frame(event_id,{"status":"PASS_RETAINED_KNOWLEDGE_READBACK","materialization_performed":False,"execution_locality":"OWNER_LOCAL","privacy_classification":"PROJECT_PRIVATE","item_count":len(ppd["missing_evidence_frontier"]),"total_bytes":len(stored_raw)},[exact_sha],ppd["semantic_sha256"])
+            results["pneuma"]={"consumed":True,"interface":"build_materializer_acceptance_frame","schema":frame.get("schema")}
+        except Exception as exc: results["pneuma"]={"consumed":False,"hold":type(exc).__name__+":"+str(exc)}
+        # Bestiary/TraceGap: incumbent classifier over the actual dispatched event.
+        try:
+            from achievement_loop import classify_event
+            ar=classify_event(event); results["bestiary_tracegap"]={"consumed":True,"interface":"achievement_loop.classify_event","monsters":len(ar.get("monsters",[])),"treasures":len(ar.get("treasures",[]))}
+        except Exception as exc: results["bestiary_tracegap"]={"consumed":False,"hold":type(exc).__name__+":"+str(exc)}
+        # Hermes: incumbent access projection readback.
+        rb=lri.readback_access_projection(access); results["hermes_portal"]={"consumed":rb.get("status")=="PASS_FABRICA_ACCESS_PROJECTION_READBACK","interface":"readback_access_projection","readback":rb}
+        expected=set(routes); consumed={k for k,v in results.items() if v.get("consumed") is True}
+        evidence={"event_id":event_id,"routes_declared":sorted(expected),"routes_consumed":sorted(consumed),"route_results":results,"all_routes_available":all(routes[k].get("status")=="AVAILABLE_OWNER_LOCAL_READONLY_CANDIDATE" for k in expected),"all_routes_consumed":consumed==expected,"semantic_fingerprint":ppd["semantic_sha256"],"semantic_fingerprint_verified":semantic_ok,"canonical_representation_fingerprint":canonical_sha,"canonical_fingerprint_verified":canonical_ok,"exact_artifact_byte_fingerprint":exact_sha,"expected_exact_artifact_byte_fingerprint":access["knowledge_artifact"]["sha256"],"exact_fingerprint_verified":exact_ok,"access_projection_readback":integrated.get("fabrica_access_readback")}
+        evidence["causal_learning"] = causal_learning
+        if evidence["all_routes_available"] and evidence["all_routes_consumed"] and semantic_ok and canonical_ok and exact_ok: ack="ACK_LIBRARIAN_ROUTES_CONSUMED_VERIFIED"
+        elif evidence["all_routes_available"] and semantic_ok and canonical_ok and exact_ok: ack="HOLD_FACULTY_ROUTE_CONSUMPTION_INCOMPLETE"
+        else: ack="HOLD_FACULTY_ROUTE_FINGERPRINT_OR_ACCESS_UNVERIFIED"
+        binding_event=_emit_binding_event(consumer_id,ack,evidence)
+        return {"consumer_id":consumer_id,"native_ack":ack,"evidence":evidence,"binding_event":binding_event}
+    except Exception as exc:
+        evidence={"error":type(exc).__name__,"message":str(exc),"traceback":traceback.format_exc(),"causal_learning":locals().get("causal_learning",{"status":"NOT_REACHED"})}; binding_event=_emit_binding_event(consumer_id,"HOLD_INVOCATION_ERROR",evidence)
+        return {"consumer_id":consumer_id,"native_ack":"HOLD_INVOCATION_ERROR","evidence":evidence,"binding_event":binding_event}
+
+
+def exercise_ppd_driven_correction(event: Dict[str, Any], _generation=None) -> Dict[str, Any]:
+    consumer_id="PPD_DRIVEN_CORRECTION"
+    try:
+        g=_require_ppd_generation(_generation);m=g["value"]["material"];ppd=m["full_ppd_projection"]
+        review=list(ppd["source_only_prefix_priority_review"])
+        if not review:raise ValueError("NO_CORRECTIVE_TARGETS_IDENTIFIED")
+        review.sort(key=lambda x:(x["declared_band"],x["source_folder"]));target=review[0];lane=target["declared_band"]
+        folder=UNIFIED_PPD_SOURCE.parent.parent/target["source_folder"]
+        if folder.parent!=UNIFIED_PPD_SOURCE.parent.parent or folder.is_symlink() or folder.is_junction():raise ValueError("TARGET_SCOPE")
+        path=folder/"ROOT_WORK.json"
+        if path.is_symlink() or path.is_junction() or path.stat().st_nlink!=1:raise ValueError("TARGET_SCOPE")
+        hash_ok=_sha_bytes(path.read_bytes())==target["source_sha256"].upper()
+        same=_require_ppd_generation(g)["sha256"]==g["sha256"]
+        evidence={"status":"PASS_SOURCE_BOUND_CORRECTIVE_READBACK" if hash_ok and same else "HOLD_CORRECTIVE_READBACK","determination":{"selected_lane":lane,"candidate_count_in_selected_lane":sum(x["declared_band"]==lane for x in review),"selected_target":target,"comparison_basis":"existing declared_band, source_folder tie-break; advisory only","priority_policy_ratified":False,"authorization":"NOT_GRANTED_BY_SOURCE_PROJECTION"},"ppd_semantic_fingerprint_before":ppd["semantic_sha256"],"ppd_semantic_fingerprint_after":ppd["semantic_sha256"] if same else None,"selected_contract_hash_verified":hash_ok,"retained_generation_unchanged":same,"whole_live_source_unchanged":"NOT_ESTABLISHED","action_executed":False,"effect_scope":"NONE","protected_effects":0,"learning_status":"NOT_ADMITTED_NO_EFFECTFUL_CORRECTION"}
+        ack="ACK_PPD_DETERMINATION_READBACK" if hash_ok and same else "HOLD_PPD_DETERMINATION_READBACK"
+    except Exception as exc:
+        evidence={"error":type(exc).__name__,"message":str(exc)};ack="HOLD_INVOCATION_ERROR"
+    return {"consumer_id":consumer_id,"native_ack":ack,"evidence":evidence,"binding_event":_emit_binding_event(consumer_id,ack,evidence)}
+
+def bind_downstream_acceptance(event: Dict[str, Any]) -> Dict[str, Any]:
+    """Check downstream acceptance by connecting to actual composite OS consumers for THIS event."""
+    consumer_id = "DOWNSTREAM_ACCEPTANCE"
+    
+    try:
+        event_id = event.get("event_id", "UNKNOWN")
+        
+        output_ledger = Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\output_ledger.jsonl")
+        if not output_ledger.exists():
+            evidence = {"status": "OUTPUT_LEDGER_NOT_FOUND", "event_id": event_id}
+            binding_event = _emit_binding_event(consumer_id, "HOLD_SOURCE_MISSING", evidence)
+            return {"consumer_id": "DOWNSTREAM_ACCEPTANCE", "native_ack": "HOLD_SOURCE_MISSING", "evidence": evidence, "binding_event": binding_event}
+        
+        # Find the specific event in the ledger
+        event_output = None
+        with output_ledger.open("r", encoding="utf-8") as f:
+            for line in f:
+                try:
+                    entry = json.loads(line)
+                    if entry.get("event_id") == event_id:
+                        event_output = entry.get("output", {})
+                        break
+                except:
+                    pass
+        
+        if not event_output:
+            evidence = {"status": "EVENT_NOT_IN_LEDGER", "event_id": event_id}
+            binding_event = _emit_binding_event(consumer_id, "HOLD_EVENT_NOT_FOUND", evidence)
+            return {"consumer_id": "DOWNSTREAM_ACCEPTANCE", "native_ack": "HOLD_EVENT_NOT_FOUND", "evidence": evidence, "binding_event": binding_event}
+        
+        # Check for composite OS execution results for THIS event
+        composite_runtime = event_output.get("composite_runtime")
+        closure_handoff = event_output.get("closure_first_handoff")
+        handoff_readback = event_output.get("handoff_readback") or event_output.get("closure_first_handoff_readback")
+        composite_binding = event_output.get("composite_binding")
+        
+        # Connect actual consumers for each stage
+        stage_consumers = {}
+        if composite_runtime:
+            stages = composite_runtime.get("stages", {})
+            for stage_name, stage_data in stages.items():
+                if isinstance(stage_data, dict):
+                    stage_consumers[stage_name] = {
+                        "consumer": stage_data.get("consumer", "unknown"),
+                        "status": stage_data.get("status", "unknown"),
+                        "has_result": "result" in stage_data or "output" in stage_data,
+                    }
+        
+        evidence = {
+            "event_id": event_id,
+            "output_ledger_path": str(output_ledger),
+            "has_composite_runtime": composite_runtime is not None,
+            "has_closure_first_handoff": closure_handoff is not None,
+            "has_handoff_readback": handoff_readback is not None,
+            "has_composite_binding": composite_binding is not None,
+            "composite_runtime_schema": composite_runtime.get("schema") if isinstance(composite_runtime, dict) else None,
+            "handoff_readback_status": handoff_readback.get("status") if isinstance(handoff_readback, dict) else None,
+            "stage_consumers": stage_consumers,
+            "status": "DOWNSTREAM_COMPOSITE_FOR_EVENT_PRESENT" if composite_runtime else "NO_COMPOSITE_FOR_EVENT"
+        }
+        
+        # ACK only if this specific event has composite runtime with all stages
+        if composite_runtime and closure_handoff and handoff_readback:
+            handoff_status = handoff_readback.get("status") if isinstance(handoff_readback, dict) else "UNKNOWN"
+            if handoff_status == "PASS_COLD_HANDOFF_READBACK":
+                native_ack = "ACK_DOWNSTREAM_COMPOSITE_ACTIVE"
+            else:
+                native_ack = "HOLD_HANDOFF_READBACK_FAILED"
+        elif composite_runtime:
+            native_ack = "HOLD_DOWNSTREAM_INCOMPLETE"
+        else:
+            native_ack = "HOLD_NO_COMPOSITE_FOR_EVENT"
+        
+        binding_event = _emit_binding_event(consumer_id, native_ack, evidence)
+        return {"consumer_id": "DOWNSTREAM_ACCEPTANCE", "native_ack": native_ack, "evidence": evidence, "binding_event": binding_event}
+        
+    except Exception as e:
+        evidence = {"error": type(e).__name__, "message": str(e)}
+        binding_event = _emit_binding_event(consumer_id, "HOLD_INVOCATION_ERROR", evidence)
+        return {"consumer_id": "DOWNSTREAM_ACCEPTANCE", "native_ack": "HOLD_INVOCATION_ERROR", "evidence": evidence, "binding_event": binding_event}
+
+def exercise_pneuma_continuity(event: Dict[str, Any]) -> Dict[str, Any]:
+    """Exercise Pneuma continuity by emitting inference continuity event for THIS event."""
+    consumer_id = "PNEUMA_CONTINUITY"
+    
+    try:
+        import sys
+        sys.path.insert(0, r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201")
+        from portal_chat import emit_inference_continuity_event
+        
+        event_id = event.get("event_id", "UNKNOWN")
+        PORTAL_ID = 'human-local-hybrid-portal-001'
+        
+        # Get canonical output envelope
+        output = event.get("output", {})
+        canonical = output.get("canonical_envelope", {})
+        
+        gadfly_status = canonical.get("gadfly", {}).get("status") if canonical.get("gadfly") else None
+        scm_disposition = canonical.get("scm", {}).get("disposition") if canonical.get("scm") else None
+        semantic_generation = output.get("semantic", {}).get("generation", "UNKNOWN")
+        
+        pneuma_event = emit_inference_continuity_event(
+            PORTAL_ID,
+            {"canonical_output_envelope": canonical},
+            semantic_generation,
+            gadfly_status,
+            scm_disposition
+        )
+        
+        evidence = {
+            "event_id": event_id,
+            "pneuma_event_id": pneuma_event.get("event_id"),
+            "pneuma_event_type": pneuma_event.get("event_type"),
+            "gadfly_status": gadfly_status,
+            "scm_disposition": scm_disposition,
+            "semantic_generation": semantic_generation,
+            "continuity_established": True,
+        }
+        
+        binding_event = _emit_binding_event(consumer_id, "ACK_PNEUMA_CONTINUITY_ESTABLISHED", evidence)
+        return {"consumer_id": "PNEUMA_CONTINUITY", "native_ack": "ACK_PNEUMA_CONTINUITY_ESTABLISHED", "evidence": evidence, "binding_event": binding_event}
+        
+    except Exception as e:
+        import traceback
+        evidence = {"error": type(e).__name__, "message": str(e), "traceback": traceback.format_exc()}
+        binding_event = _emit_binding_event(consumer_id, "HOLD_INVOCATION_ERROR", evidence)
+        return {"consumer_id": "PNEUMA_CONTINUITY", "native_ack": "HOLD_INVOCATION_ERROR", "evidence": evidence, "binding_event": binding_event}
+
+def bind_all_consumers(event: Dict[str, Any]) -> Dict[str, Any]:
+    """Bind all consumers and return updated faculty acknowledgments."""
+    # One generation for the complete consumer batch; unrelated faculties continue on failure.
+    try: generation=_unified_ppd_generation()
+    except Exception as exc: generation={"error":type(exc).__name__+":"+str(exc)}
+    # Core faculty bindings
+    ppd_result = bind_ppd_facet(event,generation)
+    cyclops_result = bind_cyclops_reconciliation(event,generation)
+    anima_result = bind_anima(event,generation)
+    librarian_result = bind_librarian_ack(event,generation)
+    librarian_routes_result = exercise_librarian_routes(event,generation)
+    downstream_result = bind_downstream_acceptance(event)
+    ppd_correction_result = exercise_ppd_driven_correction(event,generation)
+    
+    # Pneuma continuity (only if event has output with canonical envelope)
+    if event.get("output", {}).get("canonical_envelope"):
+        pneuma_result = exercise_pneuma_continuity(event)
+    else:
+        pneuma_result = {"native_ack": "HOLD_NO_CANONICAL_ENVELOPE", "evidence": {}}
+    
+    faculties = {
+        "anima": {
+            "status": "CURRENT_GENERATION_CAUSAL_JUSTIFICATION" if anima_result["native_ack"].startswith("ACK_") else "ANIMA_OBSERVATION_UNAVAILABLE",
+            "consumer": "Anima constitutional/learning path",
+            "native_ack": anima_result.get("native_ack", "NOT_ESTABLISHED")
+        },
+        "cyclops": {
+            "status": "CURRENT_GENERATION_GRAPH_OBSERVED" if cyclops_result["native_ack"].startswith("ACK_") else "CYCLOPS_OBSERVATION_UNAVAILABLE",
+            "consumer": "existing Cyclops causal frontier",
+            "native_ack": cyclops_result.get("native_ack", "NOT_ESTABLISHED")
+        },
+        "ppd": {
+            "status": "CANDIDATE_PRIORITY_INPUT",
+            "consumer": "existing PPD priority/read-through path (project() invoked)",
+            "native_ack": ppd_result.get("native_ack", "NOT_ESTABLISHED")
+        },
+        "librarian": {
+            "status": "LIBRARIAN_RECIPIENT_INTEGRATION_COMPLETE",
+            "consumer": "incumbent Librarian recipient mechanism with complete PPD knowledge",
+            "native_ack": librarian_result.get("native_ack", "NOT_ESTABLISHED")
+        },
+        "librarian_routes": {
+            "status": "LIBRARIAN_ROUTES_EXERCISED",
+            "consumer": "7 faculty access routes (Spartan/SCM, Anima, Cyclops, PPD, Pneuma, Bestiary/TraceGap, Hermes)",
+            "native_ack": librarian_routes_result.get("native_ack", "NOT_ESTABLISHED")
+        },
+        "dispatcher": {
+            "status": "SINGLE_PORTAL_DISPATCH_CANDIDATE",
+            "consumer": "existing canonical output ledger",
+            "idempotent": True
+        },
+        "downstream": {
+            "status": "DOWNSTREAM_ACCEPTANCE_CHECK",
+            "consumer": "incumbent downstream composite OS (event-specific)",
+            "native_ack": downstream_result.get("native_ack", "NOT_ESTABLISHED")
+        },
+        "ppd_correction": {
+            "status": "PPD_DRIVEN_CORRECTIVE_DEVELOPMENT",
+            "consumer": "PPD missing evidence -> corrective execution via R002 re-read + SCM/Gadfly",
+            "native_ack": ppd_correction_result.get("native_ack", "NOT_ESTABLISHED")
+        },
+        "pneuma": {
+            "status": "PNEUMA_CONTINUITY_CHECK",
+            "consumer": "Pneuma inference continuity event emission",
+            "native_ack": pneuma_result.get("native_ack", "NOT_ESTABLISHED")
+        }
+    }
+    
+    return {
+        "faculties": faculties,
+        "binding_results": {
+            "ppd": ppd_result,
+            "cyclops": cyclops_result,
+            "anima": anima_result,
+            "librarian": librarian_result,
+            "librarian_routes": librarian_routes_result,
+            "downstream": downstream_result,
+            "ppd_correction": ppd_correction_result,
+            "pneuma": pneuma_result
+        },
+        "unified_generation_ref": {"path":generation["path"],"sha256":generation["sha256"]} if "error" not in generation else {"error":generation["error"]},
+        "all_bound": all(r.get("native_ack", "").startswith("ACK_") for r in [
+            ppd_result, cyclops_result, anima_result, librarian_result, 
+            librarian_routes_result, downstream_result, ppd_correction_result, pneuma_result
+        ])
+    }
+
+if __name__ == "__main__":
+    test_event = {"event_id": "TEST_BINDING", "timestamp_utc": datetime.now(timezone.utc).isoformat()}
+    result = bind_all_consumers(test_event)
+    print(json.dumps(result, indent=2))

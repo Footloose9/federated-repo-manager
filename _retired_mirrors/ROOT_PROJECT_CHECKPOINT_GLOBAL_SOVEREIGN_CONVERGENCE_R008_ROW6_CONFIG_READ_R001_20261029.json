@@ -1,0 +1,174 @@
+{
+  "schema": "BLUEPRINT_GENESIS_GLOBAL_SOVEREIGN_CONVERGENCE_R008_ROW6_CONFIG_READ_V1",
+  "checkpoint_id": "ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R008_ROW6_CONFIG_READ_R001_20261029",
+  "date": "2026-10-29",
+  "classification": "NONCANONICAL_OWNER_LOCAL_READ_ONLY_ISOLATED_L0_CANDIDATE",
+  "status": "PASS_SOURCE_CANDIDATE_ONLY",
+  "purpose": "Advance the independently eligible Desktop Commander row-6 get_config operation with a bounded nonsecret configuration-read candidate after R007A proved that no existing row-6 implementation qualified.",
+  "predecessors": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R007C_PB_LEGACY_RUNTIME_LOCATOR_R001_20261029.json",
+      "sha256": "3974020E9F28E48FE2E6BABDB2F31E946CBC43463657E20D71A6875E809F3E87"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R007A_ROW6_CONFIG_READ_PREFLIGHT_20261029.json",
+      "sha256": "EFC1DC112C98B9C64A17EF00AFEDE01FB6B99417DAEDDC9CFDCA798FB8C314F9"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R007C_HF_SHADOW_PB_ATTACHMENT_GATE_20261029.json",
+      "sha256": "9BCBF789F272AC7D9A0D08A156EA09ED0D9F3C137D4B6AE042C0D5E5572E73B7"
+    }
+  ],
+  "fresh_root_readback": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "authority_granted": false,
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "continuity_match": true,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "existing_stage_b_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "issuer_custody_verified": false,
+    "monotonic_witness_verified": false,
+    "protected_store_mutation": false
+  },
+  "pb_legacy_runtime_check": {
+    "locator_checkpoint_sha256": "3974020E9F28E48FE2E6BABDB2F31E946CBC43463657E20D71A6875E809F3E87",
+    "epoch_label": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "manifest_sha256": "0E659597483280C4437F9ECDFC32DD90BD004AF27BDDE7C137B5495D62DD5F79",
+    "store_sha256": "A85375FCB35B0ED6CDD1A3F854065E157902854D288DF99279AB7A8C55DD4BE3",
+    "claim_sha256": "A4C068FA876E1E098521F28D140677D1A51A88299575039E51194309AAFAAEA5",
+    "scheduler_sha256": "E08E4E15E79B51B96F35B5A639F07634ED619EF1F4C33D3F015C8081D706A3F6",
+    "historical_internal_hash_consistency": true,
+    "current_pb_authority": "NOT_ESTABLISHED",
+    "action_taken": "NO_REACTIVATION_NO_COPY_NO_REBIND_NO_PROMOTION",
+    "r008": "UNKNOWN_NOT_EMPTY"
+  },
+  "bounded_current_attachment_recheck": {
+    "scope": "Only the four exact historical Epoch-024 paths recorded by R007C; no discovery, activation, copy, rebind or promotion",
+    "exact_paths_checked": 4,
+    "recorded_hashes_match": true,
+    "canonical_owner_head": "82268637e6dc9019b57dc48fa5e4f0faee6346ba",
+    "recorded_owner_head": "82268637e6dc9019b57dc48fa5e4f0faee6346ba",
+    "owner_head_unchanged": true,
+    "new_authenticated_pb_attachment": false,
+    "disposition": "UNCHANGED_HISTORICAL_CUSTODY_NO_CURRENT_PB_ATTACHMENT"
+  },
+  "row6_source_reconciliation": {
+    "vendor_operation": "get_config",
+    "root_semantic_target": "root_device_adapter_config_read",
+    "tier": "L0",
+    "existing_implementation_before_candidate": "ABSENT_PER_R007A",
+    "reused_contracts": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\sealed-package\\candidate\\tools\\root_dev_native.py",
+        "sha256": "36FF3565957F6294A85175F14D2628A0A1D55B2A0BEA41C04EF75CEC455C6463",
+        "scope": "Existing R041 bounded developer custody; no row-6 action"
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\ROOT_M054_OWNER_DELEGATED_FIRST_PARTY_R001_ISOLATED\\READ_FIRST_M054.md",
+        "sha256": "732C99C4660BA92D9AF89BF330D10BCB86A332D8D46ACB777B19C39ED6A2FEF3",
+        "scope": "Existing M054 owner-delegated development boundary"
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\ROOT_M056_NATIVE_ARTIFACT_DISCOVERY_R001_ISOLATED\\READ_FIRST_M056.md",
+        "sha256": "B1104389A3ADD5D91BA8A168B82F3B4478A46F32FB72886507BF3D256C882F94",
+        "scope": "Existing M056 local read-only candidate boundary"
+      }
+    ],
+    "candidate_directory": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_L0_ROW6_CONFIG_READ_R001_ISOLATED",
+    "candidate_source": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_L0_ROW6_CONFIG_READ_R001_ISOLATED\\root_device_adapter_config_read.py",
+      "sha256": "26A5BBBFE8A0AC48B747B16BDE3B438753B5B86B808A749360838A78793A2066"
+    },
+    "contract": {
+      "fixed_source": "one adapter_config.json below an explicitly selected non-reparse fixture root",
+      "allowlisted_top_level": ["schema", "adapter_id", "device_id", "transport_kind", "source_identity", "source_generation", "allowed_actor_id", "capabilities", "safe_fields"],
+      "allowlisted_safe_fields": ["interface_version", "locale", "region", "read_only", "max_payload_bytes"],
+      "identity": "source_identity plus deterministic source SHA-256",
+      "generation": "positive integer; request and candidate current_generation must match",
+      "freshness": "source mtime compared with bounded injected/read clock; future and stale source refused",
+      "scope": "exact actor_id and device_id equality",
+      "replay": "per-process nonce set; duplicate request nonce refused",
+      "authority": "NONE; read-only source candidate; no Root or PB admission"
+    },
+    "positive_and_negative_tests": {
+      "test_file": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_L0_ROW6_CONFIG_READ_R001_ISOLATED\\test_root_device_adapter_config_read.py",
+      "test_sha256": "6F5DBBAAFAD7BBF3AAF336AB58831C3402C13E89A46205AC6BA4790CD5B824C8",
+      "tests_run": 10,
+      "passed": 10,
+      "failed": 0,
+      "cases": [
+        "allowlisted positive read with source hash, generation, freshness and actor/device scope",
+        "missing configuration",
+        "modified configuration digest mismatch",
+        "stale generation",
+        "unauthorized actor",
+        "wrong device scope",
+        "secret-looking field and non-disclosure",
+        "unallowlisted field",
+        "duplicate nonce replay",
+        "symlink/path substitution"
+      ],
+      "result": "PASS"
+    },
+    "cold_process_positive": {
+      "process": "separate Python process",
+      "result": "PASS",
+      "authority_effect": "NONE",
+      "source_generation": 7,
+      "safe_fields_returned": ["interface_version", "locale", "max_payload_bytes", "read_only"]
+    },
+    "source_manifest": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_L0_ROW6_CONFIG_READ_R001_ISOLATED\\SHA256_MANIFEST.json",
+      "sha256": "F579092BABC2A179D196B3E23FF9BACC8B8A322789F4715997D79CEF44AB851E",
+      "entries": 11,
+      "verified": 11,
+      "failed": 0
+    },
+    "qualification": {
+      "source_candidate_tests": "QUALIFIED",
+      "windows_dev_qualified": false,
+      "root_native_parity_accepted": false,
+      "remote_root_parity_accepted": false,
+      "formal_desktop_commander_parity": "0/29"
+    }
+  },
+  "global_portfolio_delta": {
+    "Root": "READ_ONLY/NONE/NOT_ESTABLISHED; issuer and witness unqualified",
+    "PB": "Epoch-024 historical custody only; current attachment unavailable; R008 UNKNOWN_NOT_EMPTY",
+    "Fabrica": "PRIVATE_ROOT_FACET preserved",
+    "Hyperfabric": "separate disposable shadow PASS; persistent child and Root admission NO_GO; paper-only",
+    "personal_xrpl_bot": "EXTERNAL; paper-only; no wallet or trading effects",
+    "H1": "distinct-host recovery unqualified",
+    "device": "row-6 source candidate tests qualified; formal parity remains 0/29",
+    "I1": "HOLD_NOT_RELEASE_READY",
+    "B1": "source-level only; runtime work not reopened",
+    "ZeroBreach": "P2 source-only; not installed or run",
+    "SoHo": "federated/customer-isolated",
+    "mesh_reticulum": "physical offline peers unqualified",
+    "chat_custody": "partial; full provider restore unqualified"
+  },
+  "effects": {
+    "root_store_mutation": false,
+    "pb_store_mutation": false,
+    "protected_config_read": false,
+    "secrets_read_or_exposed": false,
+    "persistent_service_or_scheduler": false,
+    "worker_or_lease_created": false,
+    "credentials_or_tpm_access": false,
+    "vendor_disconnected": false,
+    "wallet_or_trading_effect": false,
+    "publication": false
+  },
+  "human_gate": {
+    "actionable_now": "NONE",
+    "future": [
+      "Owner-authorized protected configuration source, if ever needed; this candidate intentionally does not read it",
+      "Qualified Windows/device acceptance and independent review before any parity claim",
+      "Root issuer/witness, H1 distinct host, PB current attachment, I1 release, vendor exit and trading remain separately gated"
+    ]
+  },
+  "rollback": "Remove only ROOT_L0_ROW6_CONFIG_READ_R001_ISOLATED; preserve R007A, R007C, R041/M054/M056 sources, PB historical runtime, dirty trees, vendor fallbacks and protected Root/PB state.",
+  "next_eligible_work": "Do not rerun unchanged PB discovery or row-6 source tests. Advance a genuinely changed owner-authoritative PB attachment only if exposed; otherwise continue exact-existing-M001 issuer/witness source qualification or H1 preparation. Row 6 next requires real Windows device acceptance and independent review before any parity update."
+}

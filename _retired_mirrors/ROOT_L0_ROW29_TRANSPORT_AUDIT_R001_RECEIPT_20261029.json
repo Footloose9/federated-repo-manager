@@ -1,0 +1,138 @@
+{
+  "schema": "ROOT_L0_ROW29_TRANSPORT_AUDIT_R001_RECEIPT",
+  "classification": "NONCANONICAL_OWNER_LOCAL_READ_ONLY_ENGINEERING_EVIDENCE",
+  "recorded_utc": "2026-10-29T10:31:24.7719789Z",
+  "operation": "get_recent_tool_calls",
+  "semantic_target": "root_transport_audit_read",
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "control_plane": "READ_ONLY",
+    "authority": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "protected_mutation": false
+  },
+  "row_28_source_audit": {
+    "status": "SOURCE_UNAVAILABLE_NOT_QUALIFIED",
+    "searched_owner_local_sources": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_DEVICE_CAPABILITY_MATRIX_R001.md",
+        "sha256": "3EB04AFA3C34452A26406BA656E7ADD3DCB9125E3CF4BB0678982E4A70C583FB",
+        "finding": "row 28 remains SOURCE_ONLY"
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_DESKTOP_COMMANDER_PARITY_LEDGER_R002.md",
+        "sha256": "D9BF11F2E8F4C2B74F2B773BC71AF9FBEE246DDC546A274CB84B921FADFDDDB6",
+        "finding": "row 28 remains SOURCE_ONLY; local transport telemetry required"
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_DESKTOP_COMMANDER_BRIDGE_OBSERVATION_R001_20261029.json",
+        "sha256": "C97EA7302DB423A2E3F341DC93B464B42B1D49AFE98C543E4DF6F614F5893E68",
+        "finding": "historical vendor observation only"
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_DESKTOP_COMMANDER_L0_QUALIFICATION_R001_20261029.json",
+        "sha256": "2C8BDE9E48A6E43BA8688D83F02163C9CE86B967274D10CC4B71A76E7D3507F0",
+        "finding": "vendor resource/usage observation, not Root-owned accounting"
+      }
+    ],
+    "local_accounting_source": "NOT_FOUND",
+    "required_missing_evidence": [
+      "Root-owned append-only usage receipt source",
+      "authenticated accounting window and generation",
+      "success/failure denominators owned by the local Root transport",
+      "unique-tool and category coverage source"
+    ],
+    "historical_vendor_observation": {
+      "source_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_DESKTOP_COMMANDER_BRIDGE_OBSERVATION_R001_20261029.json",
+      "observed_utc": "2026-10-29T01:20:48.948Z",
+      "total_tool_calls": 86742,
+      "successful_tool_calls": 86258,
+      "failed_tool_calls": 484,
+      "ownership": "DESKTOP_COMMANDER_VENDOR_OWNED_NOT_ROOT_ACCOUNTING",
+      "disposition": "NOT_EXTRAPOLATED_OR_PROMOTED"
+    }
+  },
+  "row_29_candidate": {
+    "status": "WINDOWS_DEV_QUALIFIED_OWNER_LOCAL_FIXTURE_ONLY",
+    "source_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_transport_audit_read_r001.py",
+    "source_sha256": "1C4AB38E9C092F35934FA868BC2E409D730F73A7AC5662C3B3C30BA288CDCD49",
+    "source_bytes": 11782,
+    "test_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_transport_audit_read_r001.py",
+    "test_sha256": "FC045D4D66DFBFA9ADA6C129436282CF5DCEBDA7BFB9FE4BA4D0573E0E9BB984",
+    "test_bytes": 8150,
+    "tests": {
+      "result": "6/6 PASS",
+      "cases": [
+        "deterministic bounded metadata/digest projection with raw arguments and payloads excluded",
+        "duplicate operation identifier refusal",
+        "source substitution and unavailable source refusal",
+        "stale source, malformed event and sequence-reset refusal",
+        "caller scope, generation, limit and source-pin refusal",
+        "cold-process readback with SQLite and head hash preservation"
+      ]
+    },
+    "reused_source_contracts": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_job_receipt_read_r006.py",
+        "sha256": "ECBC95C882A39EB1A46FA069B7926E4AFDE690004D5569D67ADD76A55B404266",
+        "reuse": "read-only R041 receipt/caller/generation semantics"
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\candidate\\tools\\root_dev_native.py",
+        "sha256": "36FF3565957F6294A85175F14D2628A0A1D55B2A0BEA41C04EF75CEC455C6463",
+        "reuse": "existing R041 custody and hash-chain source contract"
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\fixtures-run8\\test_cross_process_cas_exactly0\\control\\developer-grants.sqlite",
+        "sha256": "2DF26D3F2E75E33932CAF9B08211F5F35FC3DD731371480184B6ECE6FF86D163",
+        "bytes": 32768,
+        "source_mtime_utc": "2026-10-23T22:27:25.492868Z"
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\fixtures-run8\\test_cross_process_cas_exactly0\\control\\state-head.json",
+        "sha256": "17D88CD3955F63C8F79277E1D4E458EC8CB8A94A3CFA7032F437A06AAEEFB5E9",
+        "bytes": 251
+      }
+    ],
+    "actual_probe": {
+      "result": "OK",
+      "source_id": "R041_FIXTURE_RUN8",
+      "source_records": 4,
+      "returned_records": 4,
+      "statuses": {
+        "COMPLETED": 3,
+        "FAILED": 1,
+        "PENDING": 0
+      },
+      "source_age_seconds": 475430,
+      "counter_semantics": "AUDIT_SEQ_ONLY_NOT_VENDOR_CUMULATIVE_COUNTER",
+      "partial_coverage": "ONLY_KNOWN_R041_SOURCE_AND_CALLS_WITHIN_AGE_LIMIT",
+      "audit_chain_verified": true,
+      "audit_head_mac_verified": false,
+      "raw_arguments_or_payloads": "NOT_EXPOSED",
+      "authority_effect": "NONE",
+      "control_plane_effect": "READ_ONLY"
+    },
+    "not_qualified": [
+      "Root-native currentness or authenticated Root delegation",
+      "remote transport parity",
+      "Desktop Commander formal parity",
+      "vendor-owned cumulative usage statistics",
+      "complete historical or cross-provider coverage",
+      "audit-head MAC qualification"
+    ]
+  },
+  "authority_boundary": {
+    "root_store_mutation": false,
+    "pb_store_mutation": false,
+    "credentials_or_secrets": false,
+    "persistent_service_or_scheduler": false,
+    "process_control": false,
+    "vendor_disconnect": false,
+    "notifications_or_automations_changed": false
+  },
+  "rollback": "Remove only the additive row-29 candidate, test and receipt; preserve R018, R041, R006, all protected Stores and vendor fallbacks.",
+  "next_resume": "Independent review of the row-29 candidate or another genuinely unqualified L0 operation; do not repeat row-28 source discovery unless a new Root-owned usage source appears."
+}

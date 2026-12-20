@@ -1,0 +1,138 @@
+{
+  "schema": "BG_ROOT_R100_CAPABILITY_EVENT_INTEGRITY_CHECKPOINT_V1",
+  "created_at_utc": "2026-11-08T07:34:09.4773314Z",
+  "classification": "OWNER_LOCAL_INTEGRITY_SUCCESSOR_NOT_NATIVE_ADMISSION",
+  "predecessor": {
+    "r099_checkpoint_sha256": "04E687A6F56856A6FBEE916F4D99A4BD9C13A54F02EBF8480CE85A931EEA26EE",
+    "r099_predecessor_commit": "02a06d9866ad753fed75d89c1891be24f502b6e4"
+  },
+  "integration": {
+    "commit": "7faf9094cb384f98a0c5e0aad51a12f7f41ca1b7",
+    "working_tree_clean_before_checkpoint": true,
+    "protected_state_modified": false,
+    "authority_effect": "NONE",
+    "root_native_accepted": false,
+    "pb_native_accepted": false
+  },
+  "r100_evidence": {
+    "evidence_index": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_R100_R099_CAPABILITY_EVENT_MEMBERSHIP_COLD_ASSURANCE_20261108_C5J7\\R100_EVIDENCE_INDEX.json",
+      "sha256": "483BA26C05492E1254411EAAFB1F98A468BA35C7FB424574A25F53E7B1E1C107"
+    },
+    "source_owner_handoff": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_R100_R099_CAPABILITY_EVENT_MEMBERSHIP_COLD_ASSURANCE_20261108_C5J7\\R100_SELECTED_R099_CAPABILITY_SOURCE_OWNER_INTEGRITY_HANDOFF.md",
+      "sha256": "ADEBF8AFB834742D48D224675F6CD6B909B1E1CB64C4831A15685DB897AF27F4"
+    },
+    "broker_handoff": {
+      "candidate_id": "M054PortalMCP6843065d2eb44f39",
+      "filename": "R100_R099_ACTIVATION_EVENT_ASSURANCE_HANDOFF.json",
+      "sha256": "2535163F6C0E0CEAF550CAF700238EF33AD736D88491E80FA93AFBE505FB5E0D"
+    }
+  },
+  "selected_sources": {
+    "src/target_capability_activation.py": {
+      "sha256": "A2EB540DBBB8D8741882C03ABFF264EA5ACD4ECED1750007B31EDD01D381833C",
+      "role": "R100_transaction_snapshot_activation_retrieval_guard"
+    },
+    "src/root_capability_graph.py": {
+      "sha256": "5F37D244851B20EA714FEDBA4CC489B6E634984BFD9D98C67865F3AF2912FAD2",
+      "role": "R100_successor_lineage_graph_consumer"
+    },
+    "src/root_fabrica_source_baton_r006.py": {
+      "sha256": "995BF23952DA05B6477ADE50D6BEE836AF606AE970AC70308D46F964332E5071",
+      "role": "R100_selected_source_closure_pin"
+    },
+    "src/root_owner_dev_broker_evidence_r046.py": {
+      "sha256": "C0211AB384631A38945D9DE9E98AD833B8A4F486DC636B10E0209FE81E90617C",
+      "role": "R100_preflight_source-custody_ordering_repair"
+    },
+    "src/root_baton_mcp_candidate.py": {
+      "sha256": "DC794232FAAD7AB292DE8B1D33838F96AC715E973088C25991E66139E3CD8C55",
+      "role": "R100_dependency_closure_successor"
+    },
+    "src/root_baton_r033_combined_candidate_r048.py": {
+      "sha256": "A6948926F99E24538F043DE2D297B5E5C78D2255194362F63598B074ADC58371",
+      "role": "R100_35_tool_combined_candidate_closure"
+    },
+    "src/root_baton_r033_modern_discovery_r051.py": {
+      "sha256": "8DC30E0A1454E209ADC110B2409128D7FEBB05AC07F2BE22B137D7D9AC17A6E9",
+      "role": "R100_modern_discovery_successor_closure"
+    },
+    "evidence/R100_SOURCE_LINEAGE_RECONCILIATION_SUCCESSOR.json": {
+      "sha256": "3063C72660FAADC68D2695A83171FDF072DB1C4DC51BB14DDF191308B1CC30DA",
+      "role": "additive_successor_of_immutable_R075_lineage"
+    },
+    "tests/test_r099_capability_activation_consumer.py": {
+      "sha256": "7ECECA13DDE723C114C5E7621633DC4CCCD61E958D460ED58C6964463E6F5DD6",
+      "role": "permanent_R100_adversarial_and_cold_tests"
+    },
+    "tests/r022_current_source_offline_worker.py": {
+      "sha256": "7D70A479A5670EA7B2EDE2E3E610524A32BA1899959D2421A037F2EE9CBA0666",
+      "role": "offline_source_closure_successor"
+    }
+  },
+  "behavior_closed": [
+    "unissued_activation_row_refused_without_issuance_event",
+    "unselected_shadow_activation_refused",
+    "source_hash_mutation_refused",
+    "consumer_and_scope_mutation_refused",
+    "duplicate_issuance_event_refused",
+    "canonical_event_chain_and_payload_recomputed_in_one_snapshot",
+    "activation_id_recomputed_from_selected_source_and_consumer_basis",
+    "independent_stdlib_cold_reader_accepts_only_bound_state",
+    "R046_archive_root_substitution_refused_before_live_ledger_read",
+    "35_tool_and_offline_source_closure_preserved"
+  ],
+  "verification": {
+    "r100_direct_consumer_tests": "10 passed",
+    "dependent_integrated_suite_after_r100": "57 passed, 13 subtests passed",
+    "source_closure_and_35_tool_impact_suite": "45 passed",
+    "full_suite": {
+      "result": "471 passed, 3 failed, 6 warnings, 67 subtests",
+      "failures": 3,
+      "failure_scope": "pre-existing R083 live-process census checks; observed Windows process parent/script mismatch and one unavailable WMI observation; no R100-dependent failure"
+    },
+    "full_suite_excluding_environment_bound_R083": "459 passed, 6 warnings, 64 subtests",
+    "diff_check": "PASS",
+    "cold_process": "PASS independent stdlib reader and existing 35-tool/offline subprocess paths"
+  },
+  "native_readback": {
+    "root_status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "root_authority_effect": "NONE",
+    "root_cryptographic_currentness": "NOT_ESTABLISHED",
+    "root_required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS",
+    "pb_status": "CURRENT",
+    "pb_runtime_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "pb_store_hash_match": true,
+    "pb_store_hash_prefix": "efaa6d8614e5",
+    "pb_ready_work": 0,
+    "pb_foreman": "PASS",
+    "pb_hive": "PASS",
+    "pb_provider_calls": false,
+    "m059": "DISABLED",
+    "native_c04_acknowledgment": "NOT_ESTABLISHED",
+    "native_librarian_acknowledgment": "NOT_ESTABLISHED",
+    "protected_state_mutation": false
+  },
+  "preservation": {
+    "historical_R075_manifest": "UNCHANGED",
+    "r099_checkpoint": "PRESERVED",
+    "r018_source_owner_adoption": "NOT_ESTABLISHED",
+    "root_m001": "PRESERVED",
+    "pb_epoch_024_store": "PRESERVED",
+    "r043_selected_runtime": "PRESERVED",
+    "credentials_services_tasks_leases": "UNCHANGED"
+  },
+  "rollback": {
+    "code_rollback_commit": "02a06d9866ad753fed75d89c1891be24f502b6e4",
+    "protected_runtime_rollback_required": false,
+    "release_adoption_performed": false,
+    "reversible": true
+  },
+  "next_high_value_work": {
+    "primary": "Qualify the actual C04 selected effect-owner resolver and recipient-generated native acknowledgment; keep R100 retrieval guards in place.",
+    "exact_gate": "C04_NATIVE_EFFECT_OWNER_RESOLVER_NOT_ESTABLISHED",
+    "secondary": "Reconcile the three R083 host-observation failures through a fresh source-bound process observation without changing live transport.",
+    "not_blocking_root": "PB issuer, Hive release adoption, native Librarian acknowledgment and Root cryptographic attestation remain separate gates and do not block owner-local Root engineering."
+  }
+}

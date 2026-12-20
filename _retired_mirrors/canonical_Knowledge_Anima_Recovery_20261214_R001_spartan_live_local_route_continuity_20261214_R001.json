@@ -1,0 +1,23 @@
+{
+  "schema": "SPARTAN_LOCAL_ROUTE_DURABLE_CONTINUITY_V1",
+  "adoption": {
+    "sha256": "92ce32f725d21fb70a660115836bf5edbe76ee77f15b3eb8588218eba777fc2c",
+    "size": 8530
+  },
+  "observation": {
+    "sha256": "11757fba8971a8c8c391e292cad6065ac35b3f2ee5ff16aa8b0e8d73be9b6286",
+    "size": 4966
+  },
+  "checkpoint": {
+    "sha256": "0feddfabf68cbbfc7ee4f3a683a9d291648a5e8cd6ae21921847be8d3218565c",
+    "size": 7025
+  },
+  "selected": [
+    "deepseek-r1:1.5b",
+    "nemotron-3-nano:4b"
+  ],
+  "deferred": 9,
+  "cold_restore_in_new_facade": true,
+  "event_id": "2d8a8021475f4c9195e89b84b517f008",
+  "scope": "native live observational route selection and durable continuity, not inference or provisioning"
+}

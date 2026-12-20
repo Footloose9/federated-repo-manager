@@ -1,0 +1,105 @@
+{
+  "schema": "BG_ROOT_MESH_SEC011_OFFLINE_R006_TIME_SCOPE_GUARD_R043",
+  "checkpoint_compatibility": "ROOT_PROJECT_CHECKPOINT_R001",
+  "receipt_type": "new_noncanonical_authorization_boundary_test",
+  "created_utc": "2026-10-28T13:25:00-04:00",
+  "status": "PASS_2_OF_2_NONCANONICAL_OFFLINE_SCOPE",
+  "selected_bounded_task": {
+    "objective": "Add and cold-run distinct signed-delta guards for invalid time windows and authorization-scope mutation without changing the adapter implementation.",
+    "scope": "isolated_test_only",
+    "command": "python -I -m pytest -q .\\work\\test_root_mesh_sec011_r006_time_scope_guard.py",
+    "runner": "pytest",
+    "cold_process": true,
+    "network_used": false,
+    "credentials_handled": false,
+    "device_accessed": false,
+    "root_store_accessed": false,
+    "project_brain_store_accessed": false,
+    "protected_mutation": false,
+    "authority_granted": false
+  },
+  "root_observation_gate": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "protected_store_mutation": false,
+    "existing_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "existing_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225"
+  },
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_MESH_SEC011_OFFLINE_R005_PERSISTED_IDENTITY_GUARD_R042.json",
+    "sha256": "4D5531DB4ECADFA09BFB8F2F676BF4293F7B027D8DE285A6568B17046175B515",
+    "preserved_unchanged": true
+  },
+  "source_lineage": {
+    "implementation": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_signed_delta_poc_r001.py",
+      "sha256": "DC9543177E013984672F4C2D140111DC93E4CF05ABEE072E354BBBD197A272C4",
+      "schema": "BG_ROOT_SOVEREIGN_MESH_SIGNED_DELTA_R001",
+      "implementation_changed": false
+    },
+    "test": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_mesh_sec011_r006_time_scope_guard.py",
+      "sha256": "FAF7F78935423AEE20D95B37C0FFB7ED5DDF62A4F11B1DC2B6382AF495AFA03B"
+    },
+    "prior_persistence_extension": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_MESH_SEC011_OFFLINE_R005_PERSISTED_IDENTITY_GUARD_R042.json",
+      "sha256": "4D5531DB4ECADFA09BFB8F2F676BF4293F7B027D8DE285A6568B17046175B515"
+    }
+  },
+  "test_receipt": {
+    "collected": 2,
+    "passed": 2,
+    "failed": 0,
+    "duration_seconds": 0.15,
+    "output": ".. [100%]\\n2 passed in 0.15s",
+    "cases": [
+      {
+        "name": "test_created_after_expiry_fails_closed_without_head_mutation",
+        "result": "PASS",
+        "meaning": "A created_at value later than expires_at is rejected as INVALID_TIME_WINDOW and cannot advance the receiver head."
+      },
+      {
+        "name": "test_authorization_scope_mutation_fails_closed_without_head_mutation",
+        "result": "PASS",
+        "meaning": "A mutated authorization scope is rejected as AUTHORITY_SCOPE_REJECTED and cannot populate accepted state."
+      }
+    ]
+  },
+  "acceptance": {
+    "software_behavior": "ACCEPTED_AS_NONCANONICAL_AUTHORIZATION_BOUNDARY_EVIDENCE",
+    "implementation_mutation": "NONE",
+    "physical_usb": "NOT_TESTED",
+    "physical_ble": "NOT_TESTED",
+    "physical_reticulum_lora": "NOT_TESTED",
+    "sec011_authoritative_parent": "NOT_VERIFIED",
+    "root_currentness": "NOT_ESTABLISHED",
+    "desktop_commander_parity": "UNCHANGED_NOT_ACCEPTED",
+    "transport_authority_inheritance": "NONE"
+  },
+  "pending_work_ledger": {
+    "completed_task": "New cold-process time/scope guard passed 2/2; only a noncanonical test file was added and hashed.",
+    "next_eligible_task": "A behaviorally distinct offline case or authorized physical transport qualification when hardware/proximity is available; PB source mapping remains separate.",
+    "blocked_task": "SEC-011 parent/adoption, native PB integration, and physical USB/BLE/Reticulum/Meshtastic qualification remain blocked or untested.",
+    "independent_safe_tasks": [
+      "Preserve R043 and earlier evidence without production source mutation.",
+      "Select another distinct test only when it covers an uncovered behavior.",
+      "Continue Root-first observation and connector diagnostics."
+    ],
+    "exact_human_action": "NONE"
+  },
+  "rollback": {
+    "action": "Remove only this R043 receipt and the added noncanonical test file; no production adapter or protected state changed.",
+    "preserve": ["root_mesh_signed_delta_poc_r001.py", "R040", "R041", "R042", "Root Store", "PB Store", "recovery paths"],
+    "protected_state_unchanged": true
+  },
+  "independent_review": {
+    "method": "Fresh Python -I pytest process against the exact test/source pair; temporary state was confined to TemporaryDirectory and cleaned up.",
+    "disposition": "ACCEPTED_AS_NONCANONICAL_OFFLINE_AUTHORIZATION_EVIDENCE",
+    "authority_boundary": "This test does not establish physical transport, Root currentness, SEC-011 adoption, or production readiness."
+  },
+  "next_resume": "Use R043 as the current software-only time/scope boundary extension. Resume only with a behaviorally distinct test or an authorized physical transport gate."
+}

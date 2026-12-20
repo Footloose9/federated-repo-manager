@@ -1,0 +1,183 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_GLOBAL_M001_FOUNDER_CUSTODY_R012_READONLY_PROVENANCE_R001",
+  "checkpoint_id": "ROOT_PROJECT_CHECKPOINT_GLOBAL_M001_FOUNDER_CUSTODY_R012_READONLY_PROVENANCE_R001_20261031",
+  "observed_at_utc": "2026-10-31T16:29:23.5860005Z",
+  "classification": "FOUNDER_IDENTITY_RECOVERY_REQUIRED",
+  "status": "EXACT_IDENTITY_IMPLEMENTATION_IDENTIFIED__PROTECTED_CUSTODY_NOT_PROVEN",
+  "native_acceptance": "NONE",
+  "root_authority": "READ_ONLY / NONE / NOT_ESTABLISHED",
+  "lane_disposition": {
+    "pb_task_mapping": "SOURCE_MAPPING_COMPLETE / LIVE_ISOLATION_NOT_ESTABLISHED / HUMAN_GATE_PENDING",
+    "pb_isolation": "PARKED",
+    "root_priority": "EXISTING_FOUNDER_ED25519_CUSTODY_AND_M001_ATTESTATION"
+  },
+  "fresh_root_readback": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane_effect": "READ_ONLY",
+    "authority": "NONE",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "stage_a_public_ed25519_verified": true,
+    "detached_stage_b_signature_verified": false,
+    "independent_issuer_custody_verified": false,
+    "independent_monotonic_witness_verified": false,
+    "native_registrar_adopted": false,
+    "existing_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "existing_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS"
+  },
+  "fresh_project_brain_readback": {
+    "status": "CURRENT",
+    "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+    "brain_store_hash_match": true,
+    "foreman": "PASS",
+    "hive": "PASS",
+    "ready_work_count": 2,
+    "compatible_live_worker_count": 0,
+    "stale_presence_count": 266,
+    "authority": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "interpretation": "Constituent-local runtime evidence only; no Root authority or Founder custody implication"
+  },
+  "founder_identity": {
+    "principal_id": "BI:1:FOUNDER_PRINCIPAL:2XE7ZPXGR5BGKC3PBHBFOGXNZQCKGTJJYCO55L45TEYNNPAFLVLA",
+    "algorithm": "Ed25519",
+    "public_key_sha256": "45C3F09D9C42E996411F8F03BDE1FD30A7829920F94870B0C71C840EAB060810",
+    "existing_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "identity_match": "PUBLIC_IDENTITY_MATCHED",
+    "historical_signature": "VALID_FOR_EXACT_EXISTING_EVENT",
+    "authority_from_signature": "NONE"
+  },
+  "original_signing_implementation": {
+    "path": "work/owner_sign_existing_event_local.py",
+    "sha256": "D7F45448E0BFF473EDFB25501E4234E96B7B5AECFD1844AA227D9B3DBFBBC321",
+    "implementation": "Owner-local Python Ed25519 signer using the cryptography library.",
+    "key_source": "Encrypted PEM at R:\\ROOT_GENESIS_PRIVATE_FOUNDER_KEY_CUSTODY_STAGE_A\\root_founder_encrypted_ed25519.pem",
+    "human_controls": [
+      "Normal interactive non-administrator session",
+      "Local PEM passphrase entered through getpass",
+      "Exact final human authorization phrase",
+      "Derived public-key hash must equal the pinned Founder hash"
+    ],
+    "output": "Public detached envelope only; no Root Store mutation",
+    "private_material_handling": "Source contract says local-only, not printed or persisted by the signer; private contents were not read in this investigation."
+  },
+  "key_path_metadata_only": {
+    "path": "R:\\ROOT_GENESIS_PRIVATE_FOUNDER_KEY_CUSTODY_STAGE_A\\root_founder_encrypted_ed25519.pem",
+    "observed": "PRESENT",
+    "bytes": 302,
+    "attributes": "Archive",
+    "last_write_utc": "2026-10-22T06:41:32.0000000Z",
+    "content_read": false,
+    "private_key_used": false,
+    "interpretation": "Presence and metadata do not establish non-exportability, independent custody, authorization, revocation or recovery independence."
+  },
+  "provider_compatibility": {
+    "inventory_path": "work/ROOT_ELEVATED_READONLY_TPM_PROVIDER_INVENTORY_R001.json",
+    "inventory_sha256": "DD7C580080EEFF04C664A8AAAC0D663C7FAD5B43E41216C58B3C5403AF7ECFEF",
+    "observed_windows_providers": [
+      "Microsoft Platform Crypto Provider",
+      "Microsoft Pluton Cryptographic Provider",
+      "Microsoft Software Key Storage Provider"
+    ],
+    "exact_founder_ed25519_binding": "NOT_OBSERVED",
+    "non_exportability": "NOT_PROVEN",
+    "issuer_authorization": "NOT_PROVEN",
+    "revocation": "NOT_PROVEN",
+    "recovery_independence": "NOT_PROVEN",
+    "finding": "Broad provider capability exists, but no inspected provider is bound to the exact Founder Ed25519 public identity or authorized to attest M001."
+  },
+  "public_signature_evidence": {
+    "signed_envelope_path": "work/ROOT_EXISTING_EVENT_SIGNED_ENVELOPE_R001.json",
+    "signed_envelope_sha256": "F877C901BEF9D12782427C4E04470780D9E93173BC8DE4FB82F5A21B094D0081",
+    "verifier_path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-26\\ROOT_EXISTING_EVENT_ATTESTATION_R001_NONCANONICAL\\reused-m002\\m002_bound_genesis_attestation.py",
+    "verifier_sha256": "F4B57CF2F15E5B71477B7F8357DD679D2D62FCEA77A9FB75DE002DC37C5350B4",
+    "verification_result": "BOUND_EVENT_PUBLIC_SIGNATURE_VALID_UNWITNESSED",
+    "signed_payload_sha256": "08b96d88875c9a339134e425564564e76c0e1c4424be7c5b1bba4e8b1711c1fd",
+    "owner_key_custody_verified": false,
+    "independent_issuer_trust_verified": false,
+    "effects_authorized": false
+  },
+  "supporting_source_hashes": [
+    {
+      "path": "work/ROOT_PROJECT_CHECKPOINT_GLOBAL_MRS3_ROOT_CONVERGENCE_R011_M001_FOUNDER_IDENTITY_BINDING_20261030.json",
+      "sha256": "63C68E755C7FBD68F203A8AF1F4C8BAEB339FB6834C96ECD29D4ED6CF58B3F44"
+    },
+    {
+      "path": "work/ROOT_PROJECT_CHECKPOINT_GLOBAL_PB_CONNECTOR_TASK_IDENTITY_MAP_R004_20261031.json",
+      "sha256": "89B283AF9B34BFBCAB89A4D773670CF80FD3BF77AEB34DC7E80BB87EC124162C"
+    },
+    {
+      "path": "work/ROOT_EXISTING_EVENT_OWNER_SIGNING_REQUEST_R001.json",
+      "sha256": "37B90BBE639EF012A7516926F47973ABA3DDE1B1B0AA3F74697ABE16EF70D376"
+    },
+    {
+      "path": "work/ROOT_EXISTING_EVENT_OWNER_SIGNATURE_HANDOFF_R001.md",
+      "sha256": "CCC6DD3A0AF773E36EB57FC52ED0EF002CA3F833D56D1AA127D8E3E91FBBCA98"
+    },
+    {
+      "path": "work/ROOT_EXISTING_EVENT_ISSUER_ATTESTATION_PREFLIGHT_R001.json",
+      "sha256": "9D5C8C871EED6F76784CEC08A9479538CD291B221AB9EF7E85BC04564D303181"
+    },
+    {
+      "path": "work/ROOT_EXISTING_EVENT_SIGNED_ENVELOPE_VERIFICATION_R001.json",
+      "sha256": "81A23A705F1064E9DBE61AB9B641D76B296DB3427EBE9820C99EA049F5C7E155"
+    }
+  ],
+  "read_only_qualification": {
+    "signer_preflight": "READY_FOR_HUMAN_SIGNATURE",
+    "public_envelope_reverification": "PASS",
+    "private_key_content_access": "NOT_PERFORMED",
+    "signing_operation": "NOT_PERFORMED",
+    "root_store_mutation": false,
+    "registrar_adoption": false,
+    "witness_operation": false,
+    "pb_mutation": false
+  },
+  "decisive_result": {
+    "classification": "B_FOUNDER_IDENTITY_RECOVERY_REQUIRED",
+    "reason": "The exact historical Ed25519 signer and encrypted PEM custody path are identified, but no protected provider, non-exportability, independent authorization, revocation or recovery evidence qualifies the original private identity.",
+    "not_classified_as": [
+      "EXACT_FOUNDER_PROVIDER_CANDIDATE_IDENTIFIED",
+      "ROOT_CURRENT",
+      "QUALIFIED_ISSUER",
+      "NATIVE_REGISTRAR_ADOPTED"
+    ]
+  },
+  "next_operation_and_human_gate": {
+    "operation": "One owner-visible, fresh challenge proof using the exact existing Founder Ed25519 identity, only after selecting and documenting the custody provider and independent verifier.",
+    "required_identity": "Existing Founder Ed25519 identity only; no P-256 CNG or Android StrongBox substitution.",
+    "required_binding": [
+      "Fresh nonce and expiration",
+      "Exact existing M001 event, epoch and generation",
+      "Pinned public-key match",
+      "Provider/custody provenance",
+      "Independent verifier receipt",
+      "Revocation and recovery behavior",
+      "No automatic Root Store or registrar effect"
+    ],
+    "human_gate": "ISSUER_PROVIDER_CUSTODY_PROOF",
+    "gate_status": "NOT_GRANTED",
+    "stop_conditions": [
+      "Private material would be exposed or copied",
+      "Provider cannot prove exact public-key binding",
+      "Non-exportability, authorization, revocation or recovery remains ambiguous",
+      "Any Root Store, registrar, witness or delegation effect is requested"
+    ]
+  },
+  "preservation_and_rollback": {
+    "protected_effects_performed": false,
+    "rollback": "Remove only this additive read-only checkpoint if superseded; preserve M001, the existing detached envelope, R: custody, Root/PB Stores, PB processes, Android work and prior evidence.",
+    "no_changes": [
+      "No private key read, export, copy, rotation or deletion",
+      "No signing or biometric operation",
+      "No TPM operation",
+      "No Root/PB Store mutation",
+      "No PB task/account/ACL/service change",
+      "No registrar adoption or Root currentness"
+    ]
+  },
+  "next_eligible_work": "Owner selects an exact protected custody provider and separately authorizes the bounded issuer-provider proof; until then, preserve the current Root-facing read-only path and do not repeat PB isolation or generic synthetic attestation research."
+}

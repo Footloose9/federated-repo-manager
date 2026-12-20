@@ -1,0 +1,50 @@
+{
+  "scope": "Private source custody; exact historical research, not new operational authority or publication consent.",
+  "records": [
+    {
+      "name": "READ_FIRST_UD_R001.md",
+      "sha256": "b0cde5721dbe2d60f92de6696a39eb569619d97d89943f03e1e0fabbf8a340c9",
+      "bytes": 790
+    },
+    {
+      "name": "UD_R004_UNIFIED_TRUTH_AND_RECURSIVE_DIFFERENTIATION.md",
+      "sha256": "3d63b61f168b853e1c2a200a5c482990d5910f212cc5c2a4ecac066cc80e3aed",
+      "bytes": 12407
+    },
+    {
+      "name": "UD_R005_HISTORY_PERSPECTIVE_AND_SCALE.md",
+      "sha256": "c374d40e3246f3e2c28c5dfe7dfe76487734d97f1ba35fad9ce114408dcb04ef",
+      "bytes": 11540
+    },
+    {
+      "name": "UD_R006_RELATIONAL_THEORY_OF_ACTUALITY.md",
+      "sha256": "b5416270d6284db8fa7d7f884e6c80d3fa7c874f905b4dd401bd8cd658b4ef79",
+      "bytes": 14032
+    },
+    {
+      "name": "UD_R007_RECURSIVE_SPIRAL_AND_NONREPEATING_RETURN.md",
+      "sha256": "5cdf3850ab16df8601725abc91e17083b62b495fb683384a0b9bfb10b0942109",
+      "bytes": 14783
+    },
+    {
+      "name": "UD_R008_HERE_AND_NOW_RECURSIVE_ORIENTATION.md",
+      "sha256": "8ce71c1129ee8bb70d9c4be935b694a3a6714394a7d2bd14dd473317b1ee2251",
+      "bytes": 16428
+    },
+    {
+      "name": "UD_R009_EMBEDDED_OBSERVATION_AND_ONTOLOGICAL_RECIPROCITY.md",
+      "sha256": "194476d118c00e37f99a19d021ce3eae357df77a72c1215af7c099a386854b27",
+      "bytes": 17936
+    },
+    {
+      "name": "UD_R010_UNIFIED_SEMANTIC_BRIDGE.md",
+      "sha256": "0da079d6873349c823577e767c4d0f2c50a26371f3f356fa08ea7861532957d5",
+      "bytes": 15106
+    },
+    {
+      "name": "UNIFIED_DUALITY_MATHEMATICAL_SPECIFICATION.md",
+      "sha256": "59716b27f5ddb88bded0c0887019f4d796358432cdb95524bf6c64179e0e7e56",
+      "bytes": 19827
+    }
+  ]
+}

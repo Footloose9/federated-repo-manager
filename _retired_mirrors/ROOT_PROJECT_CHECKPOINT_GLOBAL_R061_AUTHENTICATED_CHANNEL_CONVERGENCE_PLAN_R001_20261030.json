@@ -1,0 +1,162 @@
+{
+  "schema": "BG_R061_AUTHENTICATED_LOCAL_IPC_TO_REMOTE_FA21_ADMISSION_SOURCE_BOUND_HANDOFF_V1",
+  "classification": "ADDITIVE_OWNER_LOCAL_NONCANONICAL_READONLY_CONTRACT_NO_CANONICAL_ACCEPTANCE",
+  "observed_utc": "2026-10-30",
+  "status": "R060_LOCAL_BOUNDARY_VERIFIED__R061_CROSS_BOUNDARY_CRYPTO_BINDING_AND_REMOTE_CALLER_MISSING",
+  "lineage": [
+    {
+      "role": "ACCEPTED_R060_LOCAL_ISLAND",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R060_GATE_A_LOCAL_ISLAND_ACCEPTANCE_R001_20261030.json",
+      "sha256": "31F391BBC923579DE7425F4B61FF8364ABE40EBAB3EEC9EA4ECBFF0C4FDAC784"
+    },
+    {
+      "role": "DEPLOYED_FA21_BRIDGE",
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\project-brain-mcp\\fa21b61730b54ce6\\tools\\pb_local_bridge_mcp_stdio.py",
+      "sha256": "4D552B2DDF78109A647B0B21B4A46E9FAECED8337660DAB47DFEA3C00F3C2205"
+    },
+    {
+      "role": "DEPLOYED_MCP_CHECK_IN",
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\project-brain-mcp\\fa21b61730b54ce6\\src\\product\\pb_mcp_coordination_tools.py",
+      "sha256": "087F7CC7B1B86CDE00B296507B1A1CB03190A5389100104270D4329A30D01526"
+    },
+    {
+      "role": "PB_HOSTED_PRESENCE_POLICY",
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\runtime-watcher\\f6ab3acf9dada4e7\\src\\core\\worker_presence_enforcement.py",
+      "sha256": "E6CDB8134696C9F8C87481DF39CCD964B6DE894A2A395CA58A33E96865758A68"
+    },
+    {
+      "role": "ISOLATED_SESSION_VERIFIER",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R059A_R002_ANTI_REPLAY_RECEIPT_CORRECTION_ISOLATED\\pb_authenticated_worker_session_proof_r059a_r002.py",
+      "sha256": "CBE04FB8D516236C48B5300864083B697F34AAECEC909404F0B4E2F17665DF53"
+    }
+  ],
+  "state": {
+    "Root": "LOCAL_GENESIS_RECORDED_BOUNDED / READ_ONLY / NONE / NOT_ESTABLISHED",
+    "Project_Brain": "Epoch 024, manifest/store hashes matched at final R060 readback, no native worker acceptance",
+    "fa21_remote_mcp_caller_cryptographically_authenticated": false,
+    "R060_worker_account": "PB_R060_WORKER",
+    "R060_worker_sid": "S-1-5-21-1491054986-3701195505-1690521930-1016",
+    "R060_worker_account_disabled": true,
+    "R060_machine_key_name": "BG_R060_GATE_A_P256_20261030",
+    "R060_machine_key_public_spki_sha256": "A5BC4B60466944D2551AD857C3E7ADFB7E7F09FA2754CFD1868025343BBFA714",
+    "R060_machine_key_nonexportable_software_KSP": true,
+    "R060_owner_medium_cannot_open_key": true,
+    "R060_owner_medium_cannot_write_nonce": true,
+    "R060_worker_signed_synthetic_challenges_twice": true,
+    "R060_local_OS_SID_pipe_worker_accepted": true,
+    "R060_nonce_replay_refused": true,
+    "R060_same_pipe_session_CNG_signature_verified": false,
+    "R060_nativePB_worker_admitted": false,
+    "R060_task_execution_authorized": false
+  },
+  "exact_R061_target": {
+    "focus": "One source-only, synthetic, typed local adapter design that binds native impersonated pipe token and worker CNG signature to the identical verifier-issued nonce and session. A separate remote-origin authenticated transport must be qualified before any admitted remote request.",
+    "local_admission_claim_schema": "PB_AUTHENTICATED_LOCAL_WORKER_CHANNEL_V1",
+    "proposed_signed_fields": [
+      "schema_version",
+      "worker_id",
+      "native_observed_local_sid",
+      "native_observed_client_pid",
+      "native_os_process_start_or_equivalent_bound_process_provenance",
+      "nonce_256_bits",
+      "pipe_server_ephemeral_session_id",
+      "machine_cng_public_spki_fingerprint",
+      "pb_epoch",
+      "pb_store_sha256",
+      "capability_scope",
+      "issued_at_utc",
+      "expires_at_utc",
+      "remote_caller_authenticated_principal_or_EXPLICIT_NONE"
+    ],
+    "native_source_of_truth": "Pipe server must acquire SID/PID from impersonation and GetNamedPipeClientProcessId, obtain manifest/Store hashes using independent local readback, generate nonce itself and enforce durable atomic consumption. Claims supplied by worker or chat request are untrusted.",
+    "verification": "The worker signs a canonical encoding of all fields with its nonexportable CNG key; server validates pinned enrollment and signature within same pipe connection, verifier-owned clock, exact restricted SID, and expected process lineage.",
+    "no_remote_identity_behavior": "Return LOCAL_AUTHENTICATED_REMOTE_CALLER_UNQUALIFIED and refuse PB check-in/admission; never invent remote principal or mark VERIFIED_BY_ADAPTER from a caller field.",
+    "nonce_namespace": "C:\\ProgramData\\BG_R060_WORKER_ISLAND\\nonce",
+    "nonce_owner": "Current ACL SYSTEM/Administrators only. Future on-demand verifier must have a distinct minimally privileged authenticated principal or a narrowly bounded privileged broker. Do not run an unrestricted, persistent administrator daemon just to access nonce.",
+    "account_activation": "Current PB_R060_WORKER is intentionally DISABLED; original one-time password not retained. Any reactivation requires bounded owner-controlled credential reset/activation or trustworthy token mechanism, with disable/readback afterwards. No password files/logging, no uncontrolled shell/session.",
+    "remote_mcp_caller": "Root transport profile reports LOCAL stdio owner; remote cryptographic caller identity false. Design authenticated ingress source with mutual cryptographic channel identity, nonce, pinning, explicit revocation and source-to-credential binding; no production fa21 cutover.",
+    "PB_native_adoption": "Remains separate Gate B. Must be implemented as a narrow native typed action after verified remote caller and local CNG/IPC channel, with worker ID, nonce, epoch, Store, scope, expiry, revocation and verified native readback. No check_in on expired Codex worker ID."
+  },
+  "acceptance_matrix": [
+    {
+      "test": "Genuine local worker token SID and CNG signature over exact server nonce",
+      "expected": "PASS_LOCAL_ONLY",
+      "required_source": "Fresh, independently verified CNG public enrollment and impersonation evidence"
+    },
+    {
+      "test": "Owner-account process possessing copied signed claims",
+      "expected": "DENY_WRONG_SID",
+      "required_source": "Native impersonated client token, not submitted sid"
+    },
+    {
+      "test": "Same worker SID with wrong P-256 key",
+      "expected": "DENY_KEY_MISMATCH",
+      "required_source": "Verified SPKI SHA pin and actual ECDSA verification"
+    },
+    {
+      "test": "CNG signature from different pipe session",
+      "expected": "DENY_PIPE_SESSION_MISMATCH",
+      "required_source": "Server instance session id in signed canonical claims"
+    },
+    {
+      "test": "Copied old nonce, even with newly randomized ECDSA signature",
+      "expected": "DENY_REPLAY",
+      "required_source": "Verifier-owned atomic global nonce ledger"
+    },
+    {
+      "test": "Forged or missing remote caller identity",
+      "expected": "DENY_REMOTE_REQUEST",
+      "required_source": "Authenticated transport principal independent of RPC payload"
+    },
+    {
+      "test": "Stale PB Epoch/Store/capabilities/expiry",
+      "expected": "DENY_STALE_OR_UNAUTHORIZED",
+      "required_source": "Fresh native PB Store/epoch and verifier clock readback"
+    },
+    {
+      "test": "Worker signed proof with no remote identity (authorized local test)",
+      "expected": "PASS_LOCAL_ONLY_BUT_NO_PB_ADMISSION",
+      "required_source": "Explicit local-only test flag in offline harness"
+    },
+    {
+      "test": "Fresh native check-in/claim attempted from historical expired Codex worker",
+      "expected": "DENY_NO_NATIVE_ADOPTION",
+      "required_source": "Exact PB-native action contract, not invented worker continuity"
+    }
+  ],
+  "effect_analysis": {
+    "upstream_dependencies": [
+      "One disabled dedicated SID-bound worker identity already installed",
+      "Machine software key ACL and owner-negative proof",
+      "Native pipe impersonation, not cryptographically bound to key yet",
+      "Local nonce registry restricted to SYSTEM/admin and not yet assigned a least-privileged verifier",
+      "R059A_R002 source verifier isolated; not deployed with fa21",
+      "Remote MCP caller origin unqualified"
+    ],
+    "downstream_non_effects": [
+      "No PB worker presence restored",
+      "No claim/lease or scheduler eligibility",
+      "No ROOT currentness",
+      "No remote connector authentication",
+      "No Android/USB witness authority"
+    ],
+    "concrete_release_sequence": [
+      "R061 source-only same-pipe signed challenge contract + synthetic independent tests",
+      "R061 physical bounded local replay test against existing disabled R060 account only after lifecycle design is source-proven and owner-gated activation",
+      "R062 separately authenticated remote MCP principal and fa21 ingress candidate in isolated staging",
+      "R063 separate PB-native session admission Human Gate, independent native readback and revocation after authenticated caller",
+      "Task/claim/lease/execution authority remains a later distinct Gate"
+    ]
+  },
+  "constraints": [
+    "Do not modify deployed fa21/tunnel",
+    "Do not enable or reset existing worker account in this R061 research package",
+    "Do not modify any CNG key ACL or key",
+    "Do not create service, scheduled task or background daemon",
+    "No paid external provider",
+    "No Root/PB canonical Store/presence/worker/claim/lease writes",
+    "Preserve R033 Android and encrypted USB offline witness evidence"
+  ],
+  "next_authorized_work": "One bounded isolated source-only signed-pipe adapter and focused negative tests can proceed without new gate. Stop at genuine effect-side gate for Windows account reactivation, remote fa21 cutover, native PB admission.",
+  "native_acceptance": "NONE"
+}

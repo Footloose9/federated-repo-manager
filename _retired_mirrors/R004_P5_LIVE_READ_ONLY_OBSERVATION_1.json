@@ -1,0 +1,46 @@
+{
+  "schema": "BG_LIVE_READ_ONLY_OBSERVATION_R004",
+  "classification": "TOOL_READ_ONLY_OBSERVATION_UNATTESTED",
+  "authority_effect": "NONE",
+  "observation_time_kind": "CLIENT_CAPTURED_UNATTESTED",
+  "sources": [
+    {"surface": "root", "tool": "root_bounded_status", "success": true},
+    {"surface": "pb", "tool": "brain_currentness", "success": true},
+    {"surface": "hive", "tool": "brain_hive_status", "success": true},
+    {"surface": "ready", "tool": "brain_ready_work", "success": true}
+  ],
+  "root": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "server_version": "0.3.5-r043-discovery-compat",
+    "authority_effect": "NONE",
+    "authority_granted": false,
+    "currentness": "NOT_ESTABLISHED",
+    "event_epoch": 1,
+    "event_generation": 0,
+    "protected_store_mutation": false,
+    "native_registrar_adopted": false
+  },
+  "pb": {
+    "status": "CURRENT",
+    "store_match": true,
+    "epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "canonical_main": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+    "store_hash_prefix": "efaa6d8614e5"
+  },
+  "hive": {
+    "status": "PASS",
+    "catalog_id": "PB_PORTFOLIO_READY_WORK_CATALOG:520d2b542e8b0d73cf9e826097d72fab9ed2e3f8e3abceca1076c75685d77145",
+    "active_intents": 0,
+    "healthy_occupied_count": 0,
+    "stale_recovery_candidate_count": 0,
+    "provider_calls_performed": false,
+    "reconciliation_required": false
+  },
+  "ready": {
+    "status": "PASS",
+    "catalog_id": "PB_PORTFOLIO_READY_WORK_CATALOG:520d2b542e8b0d73cf9e826097d72fab9ed2e3f8e3abceca1076c75685d77145",
+    "currentness_match": true,
+    "ready_count": 0,
+    "items": []
+  }
+}

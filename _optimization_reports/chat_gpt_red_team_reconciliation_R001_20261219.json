@@ -1,0 +1,94 @@
+{
+  "reconciliation_timestamp": "2026-12-19T00:xx:xxZ",
+  "summary": "Chat GPT red team investigation files reconciliation",
+  "files_analyzed": 7,
+  "total_size_bytes": 144140781,
+  "file_breakdown": {
+    "checkpoint_scan_large": {
+      "path": "checkpoints\\checkpoint_scan_C__Users__iamhu__Documents__ChatGPT__Root Brain__work_latest.json",
+      "size_bytes": 140379067,
+      "size_mb": 133.9,
+      "structure": "phase-based scan with stats, seen_hashes, seen_names, components",
+      "role": "full chat GPT session scan/artifact inventory",
+      "status": "primary_scan"
+    },
+    "checkpoint_scan_small": {
+      "path": "checkpoints\\checkpoint_scan_C_Users_iamhu_Documents_ChatGPT_Root Brain_work_latest.json",
+      "size_bytes": 3668572,
+      "size_mb": 3.5,
+      "structure": "phase-based scan with stats, seen_hashes, seen_names, components",
+      "role": "compressed/summary version of large scan",
+      "status": "summary_derivative"
+    },
+    "gadfly_liaison_plain": {
+      "path": "_retired_mirrors\\canonical_quarantine_HistoricalAgents_20261213_chatgpt_gadfly_liaison_text_capture_20261213_R001.json",
+      "size_bytes": 21473,
+      "size_kb": 21.0,
+      "structure": "scope, records, errors fields",
+      "role": "gadfly liaison text capture (unencrypted)",
+      "status": "primary"
+    },
+    "gadfly_liaison_encrypted": {
+      "path": "_retired_mirrors\\canonical_encrypted_quarantine_HistoricalAgents_20261213_chatgpt_gadfly_liaison_text_capture_20261213_R001.json",
+      "size_bytes": 21473,
+      "size_kb": 21.0,
+      "structure": "scope, records, errors fields",
+      "role": "gadfly liaison text capture (encrypted counterpart)",
+      "status": "encrypted_duplicate"
+    },
+    "skill_assimilation_plain": {
+      "path": "_retired_mirrors\\canonical_quarantine_HistoricalAgents_20261213_chatgpt_native_skill_assimilation_sources_20261213_R001.json",
+      "size_bytes": 3330,
+      "size_kb": 3.3,
+      "structure": "summary, records, unresolved fields",
+      "role": "native skill assimilation sources (unencrypted)",
+      "status": "primary"
+    },
+    "skill_assimilation_encrypted": {
+      "path": "_retired_mirrors\\canonical_encrypted_quarantine_HistoricalAgents_20261213_chatgpt_native_skill_assimilation_sources_20261213_R001.json",
+      "size_bytes": 3330,
+      "size_kb": 3.3,
+      "structure": "summary, records, unresolved fields",
+      "role": "native skill assimilation sources (encrypted counterpart)",
+      "status": "encrypted_duplicate"
+    },
+    "tpm_nv_report": {
+      "path": "_retired_mirrors\\ROOT_TPM_NV_PUBLIC_R008_REPORT_FOR_CHATGPT.txt",
+      "size_bytes": 22063,
+      "size_kb": 21.5,
+      "structure": "TPM2_NV_ReadPublic forensic report with SHA256, attempt ID, result",
+      "role": "TPM non-volatile memory public read report",
+      "status": "qualified_forensic_report"
+    }
+  },
+  "reconciliation_findings": {
+    "deduplication_opportunity": {
+      "large_scan": "137MB full scan - keep as primary archive",
+      "small_scan": "3.7MB summary derivative - can be regenerated from large scan",
+      "relationship": "small_scan appears to be a derived/compressed view of large_scan",
+      "action": "retain large_scan as source of truth; small_scan can be regenerated"
+    },
+    "encryption_duplicates": {
+      "gadfly": "encrypted and plain versions both exist - likely sequential capture",
+      "skill_assimilation": "encrypted and plain versions both exist - likely sequential capture",
+      "action": "keep plain as primary; encrypted as backup if needed for forensic Chain of Custody"
+    },
+    "tpm_nv_findings": {
+      "sha256": "E3DC1E39C0A3B9E402E4FB60504EB3B8836A3D559E134509FBD5C669E20356B1",
+      "command": "TPM2_NV_ReadPublic (0x00000169)",
+      "result": "PROCESS_EXIT_ (clean exit, no errors)",
+      "authority_effect": "NONE (no native root authority established)",
+      "status": "PUBLIC_METADATA_READ_COMPLETED_NOT_WITNESS_QUALIFIED",
+      "implication": "TPM NV public read completed but not yet witness-qualified for root authority inference",
+      "action": "consistent with Launchpad native_root_accepted=false - both indicate root authority pending inference"
+    }
+  },
+  "recommended_actions": [
+    "1. Retain checkpoint_scan_C__Users__iamhu__Documents__ChatGPT__Root Brain__work_latest.json as the primary archive (137MB full scan)",
+    "2. The smaller checkpoint_scan can be regenerated; consider removing or marking as derivative",
+    "3. Keep plain gadfly liaison and skill assimilation sources as primary; encrypted versions as forensic backup",
+    "4. TPM NV report (R008) is consistent with Launchpad/native root status - both show NOT_YET fully established",
+    "5. All 7 files are now reconciled and their relationships documented",
+    "6. These reconciled files can be safely archived or pruned if disk space is needed"
+  ]
+}

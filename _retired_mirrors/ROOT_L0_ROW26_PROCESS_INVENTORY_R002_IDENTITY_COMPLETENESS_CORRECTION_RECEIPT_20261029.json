@@ -1,0 +1,95 @@
+{
+  "schema": "ROOT_L0_ROW26_PROCESS_INVENTORY_R002_IDENTITY_COMPLETENESS_CORRECTION_RECEIPT",
+  "recorded_utc": "2026-10-29T10:31:00Z",
+  "classification": "ADDITIVE_NONCANONICAL_OWNER_LOCAL_WINDOWS_CORRECTION",
+  "predecessor": {
+    "r017_checkpoint_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R017_ROW26_PROCESS_INVENTORY_WINDOWS_FIXTURE_R001_20261029.json",
+    "r017_checkpoint_sha256": "EC07909031C321C198BB102C494E04A4F59A95C908D48FB1711F00CEB09F00DF",
+    "r017_qa_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R017_ROW26_IDENTITY_COMPLETENESS_NEGATIVE_QA_R001_20261029.json",
+    "r017_qa_sha256": "3BCA8C311696B679947EDAE5DBD1CD01F64C10A71240ED23E0175AAA56B408CD",
+    "negative_finding": "two observations lacking both creation time and executable identity were treated as stable and returned resource metrics"
+  },
+  "source_lineage": {
+    "parent_source_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_device_process_inventory_r001.py",
+    "parent_source_sha256": "5721D6FF7974CEA519DD08A720BC094CE8351EFA5CC20B09BD780BB8426045A8",
+    "successor_source_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_device_process_inventory_r002.py",
+    "successor_source_sha256": "3066CB09F0D4B15574C1BED7C67B669B34570B37AEE1AA41089997376A8933F8",
+    "successor_source_bytes": 16508,
+    "test_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_device_process_inventory_r002.py",
+    "test_sha256": "39FBED4D3AD3C5A2923496B7352F4B7E7104ADD587E9038F240C10C1D2660D5A",
+    "test_bytes": 10729
+  },
+  "root_observation_gate": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "control_plane": "READ_ONLY",
+    "authority": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "issuer_custody": false,
+    "monotonic_witness": false,
+    "protected_mutation": false
+  },
+  "correction_contract": {
+    "complete_identity_required": "creation_time_100ns observed and executable identity path hash observed in both samples",
+    "incomplete_identity_result": "IDENTITY_INCOMPLETE, identity_stable false, no resource metrics",
+    "partial_resource_fields": "may remain PARTIAL only when complete identity is present; unavailable fields remain explicit",
+    "churn_or_reuse": "PID_REUSE_OR_CHURN or PROCESS_CHURN_OR_INACCESSIBLE, no identity-bound metrics",
+    "path_hash_semantics": "CASEFOLDED_PATH_SHA256_NOT_BINARY_CONTENT_HASH",
+    "replay": "PROCESS_LOCAL_ONLY_NOT_DURABLE"
+  },
+  "verification": {
+    "command": "C:\\Python312\\python.exe -I -S -B test_root_device_process_inventory_r002.py",
+    "fixture_tests": "11/11 PASS",
+    "tests_cover": [
+      "both identity fields absent",
+      "one identity field missing",
+      "partial API fields",
+      "same PID with changed creation time",
+      "same PID with changed executable identity",
+      "stable complete identity",
+      "access-denied transition",
+      "stale observation",
+      "caller and generation scope",
+      "process-local replay",
+      "resource limit and privacy exclusion"
+    ],
+    "cold_process_candidate_probe": "PASS",
+    "fresh_windows_probe": {
+      "command": "C:\\Python312\\python.exe -I -S -B root_device_process_inventory_r002.py --probe --generation windows-r002 --request-id windows-r002 --max-processes 512",
+      "scope": "OWNER_LOCAL_WINDOWS_ONLY",
+      "records": 491,
+      "status_counts": {
+        "OK": 299,
+        "ACCESS_DENIED_OR_EXITED": 192
+      },
+      "identity_incomplete": 0,
+      "forbidden_content_fields_present": false,
+      "path_hash_semantics": "CASEFOLDED_PATH_SHA256_NOT_BINARY_CONTENT_HASH"
+    }
+  },
+  "qualification": {
+    "row_26_owner_local_windows_correction": "PASS",
+    "root_native_parity": "NOT_ACCEPTED",
+    "remote_parity": "NOT_ACCEPTED",
+    "formal_desktop_commander_parity": "0/29",
+    "remaining_limits": [
+      "Windows-local actor is not authenticated Root transport identity",
+      "generation remains constructor-supplied and unwitnessed",
+      "replay protection is not durable across restart",
+      "no cross-host or remote qualification",
+      "no complete vendor outcome parity claim"
+    ]
+  },
+  "effects": {
+    "process_started": false,
+    "process_terminated": false,
+    "memory_inspected_or_modified": false,
+    "persistent_service_or_scheduler": false,
+    "protected_store_mutation": false,
+    "credentials_or_secrets": false,
+    "automation_changed": false
+  },
+  "rollback": "Remove or archive only this additive R002 source, harness and receipt if rejected. Preserve R017 source/receipt, R017 QA, R016, R041/M057 contracts, protected stores and fallbacks.",
+  "next_eligible_work": "Inspect row-2 who_am_i implementation and identity evidence; distinguish local Windows SID/integrity from authenticated Root principal, device, session and transport identity before any acceptance claim."
+}

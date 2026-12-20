@@ -1,0 +1,97 @@
+{
+  "schema": "BG_R057A_EXISTING_OS_IDENTITY_AND_PIPE_GATE_PRECONDITIONS_V1",
+  "classification": "NONCANONICAL_OWNER_LOCAL_READONLY_GATE_ADDENDUM_NO_OS_OR_PROTECTED_MUTATIONS",
+  "observed_date_utc": "2026-10-30",
+  "status": "R057_ISOLATION_HUMAN_GATE_REQUIRED__EXISTING_OS_PRINCIPALS_NOT_QUALIFIED_FOR_PB",
+  "verified_predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R057_WORKER_ISOLATION_CHANNEL_CONVERGENCE_R001_20261030.json",
+    "sha256": "AA7EAD3A6623C2CDCB6C758787D847E1C30E342BB6B0933053204486BC4405F6"
+  },
+  "additional_source_lineage": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R056B_PROVISIONAL_CNG_CREDENTIAL_EXPERIMENT_R001_20261030.json",
+      "sha256": "B42ADAEF28395013F3AC6352A2AD56A93FCAF4B7E191A18DAF30D504D9924920"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R056C_WORKER_PRINCIPAL_CHANNEL_FEASIBILITY_R001_20261030.json",
+      "sha256": "0188C55476D36040807B1CDFFEC6A53713D78E71BFE537DB051865E610187D77"
+    }
+  ],
+  "root_status": "LOCAL_GENESIS_RECORDED_BOUNDED / READ_ONLY / NONE / NOT_ESTABLISHED",
+  "pb_current": {
+    "epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "manifest_sha256": "882CD80E717981AEC2FC1194EABC4B82BB46C35E06AEB15CEB9AEED1A9CF146F",
+    "store_sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3",
+    "runtime_and_store_hashes_matched_during_live_readback": true,
+    "native_worker_count_accepted": 0,
+    "worker_credential_binding": false,
+    "native_claim": false,
+    "native_lease": false,
+    "native_execution_authority": false
+  },
+  "os_identity_census": {
+    "user_inventory_read_only": "Get-LocalUser enabled accounts; current owner plus three distinct local accounts",
+    "current_owner": "THE_LAUNCHPAD\\iamhu",
+    "owner_sid": "S-1-5-21-1491054986-3701195505-1690521930-1001",
+    "other_enabled_accounts": [
+      {
+        "name": "CodexSandboxOffline",
+        "sid": "S-1-5-21-1491054986-3701195505-1690521930-1010",
+        "classification": "CODEX_MANAGED_ORIGIN_UNVERIFIED_DO_NOT_REPURPOSE"
+      },
+      {
+        "name": "CodexSandboxOnline",
+        "sid": "S-1-5-21-1491054986-3701195505-1690521930-1011",
+        "classification": "CODEX_MANAGED_ORIGIN_UNVERIFIED_DO_NOT_REPURPOSE"
+      },
+      {
+        "name": "DevToolsUser",
+        "sid": "S-1-5-21-1491054986-3701195505-1690521930-1006",
+        "classification": "OTHER_ORIGIN_UNKNOWN_UNAVAILABLE_FOR_AUTOMATIC_REUSE"
+      }
+    ],
+    "observed_local_group_membership": "CodexSandboxOffline/Online listed in Users, none of three listed in Administrators; DevToolsUser group/custody not independently established",
+    "scheduled_task_run_as_matches": 0,
+    "windows_services_run_as_matches": 0,
+    "existing_task_census": "17 Project Brain-related scheduled tasks observed under iamhu; no separate PB-specific service in name/path filter",
+    "process_owner_census": "NOT_QUALIFIED: Get-Process -IncludeUserName requires elevation; absence of matching process cannot be inferred",
+    "effective_admin_rights": "Windows Administrators SID present as deny-only; current shell not elevated, OS account creation requires explicit owner elevation/authorization",
+    "account_or_acl_modified": false
+  },
+  "recommended_human_gate": {
+    "title": "R058 disposable dedicated PB worker principal and bounded named-pipe authentication",
+    "state": "PROPOSED_NOT_AUTHORIZED",
+    "target_host": "The_Launchpad",
+    "historical_pb_worker_id": "PB_WORKER:CODEX:REPLACEABLE:d2b4aed269854adc92eb",
+    "historical_binding_claim": "NO HISTORICAL PRINCIPAL_CONTINUITY_ASSERTED",
+    "pilot_security_principal": "PROPOSED NEW LIMITED LOCAL ACCOUNT PB_R058_PILOT, must collision-check and prove local SID before use",
+    "avoid_existing_accounts": "Do not borrow existing CodexSandboxOffline, CodexSandboxOnline or DevToolsUser without their independent ownership and interference review.",
+    "no_provider_credentials_in_chat": true,
+    "on_demand_only": true,
+    "pipe": "One disposable named pipe with explicit DACL restricted to broker owner SID and new worker SID; PIPE_REJECT_REMOTE_CLIENTS; verify actual client token with ImpersonateNamedPipeClient and OpenThreadToken after a read; check return values and always RevertToSelf; no default anonymous/Everyone broad access.",
+    "pilot_challenge": "One synthetic fresh server-issued nonce and authenticated local client-token binding; wrong SID, same-user owner, remote, replay, expired, spoofed process or substitution fail closed.",
+    "key_policy": "Do not open, use, change ACL, rotate or delete provisional R056B CNG key in this first pilot. Credential binding remains independent later gate.",
+    "forbidden": "No production bridge replacement, no new service/scheduler/daemon, no remote fa21 cutover, no native check-in, presence mutation, PB claim, lease, task authority, typed return, Android/TPM/Root/PB Store effects.",
+    "owner_os_gate": "Require explicit human approval and local elevation/secure password handling using native OS controls; stop if inability to create/manage principal safely.",
+    "rollback": "Stop test process/pipe and remove only pilot account/artifacts after independent account SID and no-other-use checks under explicit cleanup terms, preserve accurate receipts; keep R056B key and all protected state.",
+    "success_label": "OS_PRINCIPAL_AND_LOCAL_CHANNEL_PILOT_VERIFIED only if strict negative tests and independent receipt pass; worker authentication/fa21/PB-native custody remain unestablished until separately accepted"
+  },
+  "external_security_references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/namedpipeapi/nf-namedpipeapi-createnamedpipew",
+    "https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-security-and-access-rights",
+    "https://learn.microsoft.com/en-us/windows/win32/api/namedpipeapi/nf-namedpipeapi-impersonatenamedpipeclient"
+  ],
+  "effects": {
+    "account_created": false,
+    "key_accessed": false,
+    "credential_created": false,
+    "pipe_deployed": false,
+    "acl_changed": false,
+    "process_spawned_as_other_user": false,
+    "root_or_pb_store_changed": false,
+    "worker_activated": false,
+    "claim_or_lease": false,
+    "authority_effect": "NONE"
+  },
+  "native_acceptance": "NONE"
+}

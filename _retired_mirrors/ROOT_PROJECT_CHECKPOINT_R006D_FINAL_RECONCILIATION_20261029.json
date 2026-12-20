@@ -1,0 +1,140 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_R001",
+  "project": "Root",
+  "checkpoint_id": "ROOT_PROJECT_CHECKPOINT_R006D_FINAL_RECONCILIATION_20261029",
+  "generation": 2,
+  "recorded_at": "2026-10-29T00:06:25.0413870Z",
+  "source_handoff": {
+    "path": "C:\\Users\\iamhu\\.codex\\attachments\\dbb64e49-80ee-4adb-b8e8-b44a00d8eb13\\Pasted text.txt",
+    "sha256": "8E428F0E78C88F9DA866A69D4A977A2B10274212E63658FE4842F50AD8BA7EA3",
+    "bytes": 8835,
+    "classification": "USER_PROVIDED_NONCANONICAL_DIRECTIVE"
+  },
+  "predecessors": [
+    {
+      "path": "work/ROOT_PROJECT_CHECKPOINT_R006C_ROOT_NATIVE_DISCOVERY_20261028.json",
+      "sha256": "8CD1FEA14D98CFD8E0DB68EE13EC608B64A56788F07EFF47731E6066F2216CBF",
+      "historical_observation_preserved": true
+    },
+    {
+      "path": "work/ROOT_PROJECT_CHECKPOINT_R006D_ROOT_FOREMAN_SELECTION_20261029.json",
+      "sha256": "1D1C64B5C0CDF8227E0A1697EF452C5EFB9C5833511E68EAAB0CFBF3668FC182",
+      "historical_observation_preserved": true
+    }
+  ],
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "continuity_match": true,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "protected_store_mutation": false,
+    "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS"
+  },
+  "completed_task": {
+    "task": "Integrate and verify Root-native deterministic Foreman selection, execute the selected R1 source-custody reconciliation, and prove deterministic successor reselection.",
+    "selected_candidate": "ROOT-WORK-73021E80B607C87D9F92",
+    "selected_title": "R1: Repository, artifact, chat, and recovery evidence spine",
+    "selected_action": "Reconcile census scope, exclusions, timestamps, traversal errors, and coverage",
+    "r1_receipt": {
+      "path": "work/ROOT_PROJECT_CHECKPOINT_R006D_R1_SCOPE_RECONCILIATION_R001.json",
+      "sha256": "BF4EF359CCD1C52F887AB3A4F28F5FCA014E95ACC5895C9D678DF47A5EEE7D2B",
+      "result": "PASS",
+      "source_population": 4,
+      "hashes_equal": true,
+      "protected_mutated": false
+    },
+    "selection_receipt": {
+      "path": "work/ROOT_PROJECT_CHECKPOINT_R006D_ROOT_FOREMAN_SELECTION_R002.json",
+      "sha256": "4BDCF3D745B724DFC4A07FDC56F797D872D32EBFFB356B24CD57B8B776D82006",
+      "result": "PASS",
+      "selected_candidate": "ROOT-WORK-73021E80B607C87D9F92",
+      "selection_digest": "1874D86E6FD47AFA3A6F75F9B58DE8D077922D86D9F110C04553B796B62EDC5E",
+      "candidate_count": 12,
+      "engineering_eligible_count": 1
+    },
+    "implementation": {
+      "selector": {
+        "path": "work/root_foreman_selection_r001.py",
+        "sha256": "1248B85707F0831464F6E30D36E1BE1F2CCAF2EED1200ED38BF46F623877C3D0",
+        "bytes": 8320
+      },
+      "lifecycle": {
+        "path": "work/root_readonly_work_lifecycle_r001.py",
+        "sha256": "B76F7A7159A039B0E273B25AD038884D9946966DB6EB45ABE845048C12F9DFD1",
+        "bytes": 7090
+      },
+      "selector_test": {
+        "path": "work/test_root_foreman_selection_r001.py",
+        "sha256": "33FDE854EFFBEA7F58B7D6AD018E05ED317FCC37DE354C5CDB06CCB93F6B7884",
+        "bytes": 3396
+      }
+    }
+  },
+  "verification": {
+    "py_compile": "PASS",
+    "focused_command": "python -m unittest -q test_root_mesh_checkpoint_lineage_verifier_r001.py test_root_mesh_cockpit_packet_consumer_r001.py test_root_readonly_work_lifecycle_r001.py test_root_owned_work_discovery_r001.py test_root_foreman_selection_r001.py",
+    "focused_result": "PASS",
+    "focused_tests": 21,
+    "cold_process_reopen": {
+      "status": "PASS",
+      "receipt_sha256": "4BDCF3D745B724DFC4A07FDC56F797D872D32EBFFB356B24CD57B8B776D82006",
+      "receipt_selected_candidate_id": "ROOT-WORK-73021E80B607C87D9F92",
+      "receipt_selection_digest": "1874D86E6FD47AFA3A6F75F9B58DE8D077922D86D9F110C04553B796B62EDC5E",
+      "inputs_unchanged": true,
+      "protected_store_mutated": false
+    },
+    "successor_reselection": {
+      "status": "PASS",
+      "completed_workstreams": ["R0", "R1"],
+      "completed_candidate_ids": ["ROOT-WORK-73021E80B607C87D9F92"],
+      "selected_candidate_id": "ROOT-WORK-EC26E5855B0FAA5368AE",
+      "selection_digest": "2D60A027E2475C5F5AB55097C095F4E2656A94278CA7C8534FAB0DE9D957FAF4",
+      "engineering_eligible_count": 1
+    },
+    "tests_proven": [
+      "deterministic candidate identities across cold processes",
+      "idempotent selection",
+      "dependency-aware reselection after R1 completion",
+      "active-owner collision handling",
+      "stale or empty discovery refusal",
+      "unauthorized protected dispatch refusal",
+      "selective rollback preserving unrelated accepted increments"
+    ]
+  },
+  "source_reconciliation": {
+    "live_root_map_sha256": "E52F6DEEEFBCD85B4D450D61E568A398DFC010884D23647D42192CDC7C5F9EA8",
+    "live_process_register_sha256": "D44662F907C50BF162CA3A24A7FB2F71F31F05D8D83B0A4CFA27E8B6DA467982",
+    "stale_r004_preserved": true,
+    "stale_r004_rewritten": false,
+    "stale_r004_disposition": "Historical R004 source declarations remain preserved and rejected for the recorded two embedded source-hash mismatches; live Root bytes remain the accepted source lineage for this derived receipt."
+  },
+  "authority_boundary": {
+    "root_native_accepted": false,
+    "root_currentness": "NOT_ESTABLISHED",
+    "canonical_root_mutation": false,
+    "protected_store_mutation": false,
+    "project_brain_runtime_invoked": false,
+    "pb_dispatch": false,
+    "openclaw_invoked": false,
+    "worker_or_scheduler_created": false,
+    "external_transport_invoked": false,
+    "publication_or_external_cost": false
+  },
+  "pending_work_ledger": {
+    "completed_task": "R006D Root Foreman selection plus R1 source-custody reconciliation completed and independently verified.",
+    "next_eligible_task": "Execute R2 cause/effect, capability, skill, connector, plugin and projection reconciliation for ROOT-WORK-EC26E5855B0FAA5368AE within bounded analysis/proposal scope, then independently verify and reselect.",
+    "blocked_task": "Root-native currentness, issuer/witness qualification, native admission, PB-native dispatch, protected effects and OpenClaw recovery remain separately blocked or unestablished.",
+    "independent_safe_tasks": [
+      "Perform the R2 source-backed reconciliation without protected mutation or external dispatch.",
+      "Continue exact-lineage cockpit and capability evidence reconciliation.",
+      "Re-observe OpenClaw only after a materially changed service condition."
+    ],
+    "exact_human_action": "None for the completed local engineering cycle. Human action is required only before interrupting or rebinding OpenClaw, changing its inbound firewall rule, or crossing a protected Root/PB effect boundary."
+  },
+  "rollback": "Remove only the derived R006D final checkpoint, selector module/tests, lifecycle integration and derived receipts if rollback is required; preserve R006B/R006C sources and receipts, historical R004 evidence, the R006D predecessor checkpoint, the R1 receipt and unrelated accepted increments.",
+  "next_resume": "Execute ROOT-WORK-EC26E5855B0FAA5368AE as the next bounded R2 source-backed reconciliation. Do not create a lease, scheduler, worker, PB dispatch, protected effect or OpenClaw intervention."
+}

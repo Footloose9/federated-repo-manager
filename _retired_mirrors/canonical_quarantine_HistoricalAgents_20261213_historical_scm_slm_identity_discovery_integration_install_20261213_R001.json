@@ -1,0 +1,10 @@
+{
+  "prepared_receipt": "R:\\FabricaUltima\\quarantine\\HistoricalAgents_20261213\\historical_scm_slm_identity_discovery_integration_20261213_R001.json",
+  "prepared_sha256": "4422bad6acdefad75c7f6f1a269b8e22f51c3c0e1d1b89ed8ef48556c0727ed0",
+  "installed_sha256": "8d4d83e3399aa52016a5795472f89b9aec6cfbfed20864e154c8fa92f4dabd32",
+  "canonical_sha256": "594f39e6f96fd7e293e410f2e632d88849a1f5a58c0e5e45ed581af192312c40",
+  "commit": "543e5ec4338a915f5f1efef25116d0a6014a2682",
+  "status": "M Faculties/pneuma_continuity.py\n?? Core/events.py\n?? Faculties/scm_slm/\n?? Tests/test_scm_slm.py",
+  "disposition": "INSTALLED_READBACK_VERIFIED",
+  "qualification": "Documentation only; no model or executable acceptance claimed"
+}

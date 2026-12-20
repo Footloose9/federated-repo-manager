@@ -1,0 +1,118 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_R001",
+  "checkpoint_id": "ROOT_PROJECT_CHECKPOINT_PRODUCT_RELEASE_QUALIFICATION_R001_20261029",
+  "generated_at_utc": "2026-10-29T05:31:00Z",
+  "disposition": "PB_PRODUCT_RELEASE_QUALIFICATION_LOCAL_CANDIDATE_PASS_NOT_RELEASED",
+  "source_lineage": {
+    "investor_readiness_input": "work/PB_INVESTOR_EVALUATION_AND_EXTERNAL_BETA_READINESS_R001_20261029.md",
+    "investor_readiness_input_sha256": "9C836BFD26F43612D7EF869A2646555F3956DBF9DCCA158EECFB7551357882DF",
+    "canonical_repository": "C:\\Users\\iamhu\\OpenClaw\\project-brain-control-plane",
+    "canonical_head": "82268637e6dc9019b57dc48fa5e4f0faee6346ba",
+    "canonical_branch": "pb-runtime-bound-work-intent-r001",
+    "canonical_worktree": "DIRTY_PRESERVED",
+    "canonical_builder": "tools/pb_build_release_zip.py",
+    "canonical_builder_sha256": "0C8C3E967DFBF10A590015E54E2CA1F6B6DFE75569019A46CF186EF7BE9B0292",
+    "isolated_candidate_builder": "work/PB_RELEASE_BUILDER_CANDIDATE_R001.py",
+    "isolated_candidate_builder_sha256": "E9A3E955B7EE965130BF54EDB51C8BF8950A63F6ADDC21ED16F7D87C829E0FA5"
+  },
+  "demonstrated_packaging_gap": {
+    "baseline_artifact": "work/PB_RELEASE_ORIGINAL_BASELINE_R001.zip",
+    "baseline_sha256": "24D67271B555C739CE11B52DF065925A30EF6D187D82FCFFA3C05A59932530A6",
+    "failure": "Start-ProjectBrain.cmd references omitted tools/pb_human_wrapper.py; extracted baseline printed a missing-helper error.",
+    "candidate_repair": "Exclude legacy developer wrappers and add direct generic project_brain.py launchers for init/start/status/stop.",
+    "canonical_tree_mutated": false
+  },
+  "candidate_build": {
+    "artifact": "work/PB_RELEASE_CANDIDATE_R001.zip",
+    "sha256": "837EEF224B71C590A547B2345F3A6AB4F9E8ED61E86306F8BCED19589C27842B",
+    "rebuild_sha256": "837EEF224B71C590A547B2345F3A6AB4F9E8ED61E86306F8BCED19589C27842B",
+    "reproducible": true,
+    "manifest_file_count": 23,
+    "zip_integrity": "PASS",
+    "manifest_hashes": "ALL_23_PASS",
+    "distribution_privacy_gate": "PASS",
+    "identity_neutral_seed": true,
+    "private_runtime_state_included": false,
+    "domain_modules_included": [],
+    "release_class": "PREVIEW_ALPHA_CANDIDATE_NOT_PUBLIC"
+  },
+  "synthetic_clean_extraction": {
+    "extraction_root": "work/PB_CLEANHOST_CANDIDATE_R001",
+    "synthetic_data_root": "work/PB_SYNTHETIC_CANDIDATE_DATA_R001/ProjectBrain",
+    "init": "PASS_EXIT_0_STATUS_INITIALIZED",
+    "status": "PASS_EXIT_0",
+    "start": "PASS_EXIT_0_STATUS_STARTED_LIFECYCLE_RUNNING",
+    "status_while_running": "PASS_EXIT_0",
+    "stop": "PASS_EXIT_0_STATUS_STOPPED_LIFECYCLE_STOPPED",
+    "authority_effect": "NONE",
+    "control_plane_effect": "PRODUCT_SHELL_ONLY",
+    "external_effect": false
+  },
+  "cockpit_product_roadmap": {
+    "I0_investor_guided_demo": {
+      "status": "LOCAL_SYNTHETIC_DEMO_CAPABILITY_OBSERVED",
+      "qualification": "CANDIDATE_NOT_EXTERNAL"
+    },
+    "I1_investor_evaluation_build": {
+      "status": "FUNCTIONAL_LOCAL_CLEAN_EXTRACTION_CANDIDATE",
+      "qualification": "NOT_ACCEPTED_UNTIL_INDEPENDENT_FRESH_HOST_VERIFICATION"
+    },
+    "M5_local_alpha": {
+      "status": "PARTIAL",
+      "blocker": "Independent technical-user operation, backup/recovery and upgrade acceptance remain open."
+    },
+    "M6_private_beta": {
+      "status": "FUTURE_NOT_ELIGIBLE",
+      "blocker": "Signed/versioned release, compatibility, terms, invitee testing and critical privacy/security review remain open."
+    },
+    "M7_commercial": {
+      "status": "FUTURE_NOT_ELIGIBLE",
+      "blocker": "Licensing, rights/IP, support, updates, retention and commercial acceptance remain open."
+    },
+    "future_independent_user_owned_sovereign_brain": {
+      "status": "FUTURE_DESIGN_ONLY",
+      "boundary": "Requires a new Principal, identity, Store, custody, recovery and scopes; Founder Root bytes and authority are excluded."
+    }
+  },
+  "minimum_investor_evaluation_build": {
+    "artifact": "PB_RELEASE_CANDIDATE_R001.zip",
+    "contents": "23 manifest-listed generic files, direct lifecycle launchers, README, NOTICE, product registry and exact manifest.",
+    "required_label": "PRIVATE_PREVIEW_OR_ALPHA; NOT_PUBLIC_RELEASE",
+    "remaining_acceptance": [
+      "independent fresh-host install and lifecycle verification",
+      "synthetic backup/recovery/rollback and denial proof",
+      "owner review and explicit release approval before any distribution"
+    ]
+  },
+  "independent_worker_review": {
+    "worker_id": "01a18625-7b77-7211-b40d-3423b4b3a95d",
+    "disposition": "LOCAL_CANDIDATE_PASS_NOT_RELEASED",
+    "candidate_zip_sha256_reconfirmed": "837EEF224B71C590A547B2345F3A6AB4F9E8ED61E86306F8BCED19589C27842B",
+    "rebuild_sha256_reconfirmed": "837EEF224B71C590A547B2345F3A6AB4F9E8ED61E86306F8BCED19589C27842B",
+    "manifest_sha256": "3E4B9F856F857EBF17A3CC69877552F04F1033A9BA094B7F7F78F622CC5E3F97",
+    "zip_entries": 24,
+    "manifest_payload_hashes": "23/23 PASS",
+    "unmanifested_payloads": false,
+    "private_or_root_paths_in_payload": false,
+    "external_network_dependency_observed": false,
+    "remaining_blocker": "INDEPENDENT_FRESH_HOST_VERIFICATION_REQUIRED",
+    "review_scope": "Read-only; canonical PB repository not edited, published, signed or distributed."
+  },
+  "portfolio_boundaries": {
+    "original_root": "Preserved private; no Root bytes, authority, keys, personal data or protected Store included.",
+    "fabrica": "Private Root facet; no generic package inheritance.",
+    "project_brain": "Generic product lane; release candidate only.",
+    "pb_runtime_materialization": "PR122 remains event-gated; no R008 probe repeated.",
+    "issuer_witness_h1": "Continued independently; not blocked by product candidate.",
+    "hyperfabric_personal_bot": "Separate delegated paper-only lane; no trading.",
+    "public_distribution": false,
+    "signing": false,
+    "external_cost": false
+  },
+  "human_gate": {
+    "currently_actionable": false,
+    "future_release_gate": "Explicit owner release approval is required before any investor download or external distribution."
+  },
+  "rollback": "Delete only the isolated candidate ZIP, extraction directories, synthetic data and this additive checkpoint; preserve the dirty canonical repository and all Root/PB state.",
+  "next_resume": "Run the same manifest and lifecycle test on an independent fresh host, then prepare the smallest owner-reviewed I1 preview package. Do not publish or sign."
+}

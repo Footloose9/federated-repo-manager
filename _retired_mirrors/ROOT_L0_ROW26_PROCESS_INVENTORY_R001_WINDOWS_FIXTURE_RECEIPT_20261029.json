@@ -1,0 +1,126 @@
+{
+  "schema": "ROOT_L0_ROW26_PROCESS_INVENTORY_R001_WINDOWS_FIXTURE_RECEIPT",
+  "recorded_utc": "2026-10-29T10:20:00Z",
+  "classification": "ADDITIVE_NONCANONICAL_OWNER_LOCAL_WINDOWS_OBSERVATION",
+  "operation": {
+    "vendor": "list_processes",
+    "root_semantic_target": "root_device_process_inventory",
+    "tier": "L0",
+    "scope": "read-only owner-local Windows process metadata"
+  },
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R016_M056_OWNER_REQUALIFICATION_UF_G0060_20261029.json",
+    "sha256": "FE4CCC4CC6092996871ECE5322058D3D916615FA5EBCE87BE6FAFC4DBCCF6ECE",
+    "bytes": 9260
+  },
+  "source_pins": [
+    {
+      "label": "row-26 candidate",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_device_process_inventory_r001.py",
+      "sha256": "5721D6FF7974CEA519DD08A720BC094CE8351EFA5CC20B09BD780BB8426045A8",
+      "bytes": 15100
+    },
+    {
+      "label": "independent test harness",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_device_process_inventory_r001.py",
+      "sha256": "7C110226F513A08E1C3648B1A395EC51C5799D9C4FEBBFEC71932A51F11C89C8",
+      "bytes": 7742
+    },
+    {
+      "label": "R041 native custody source contract",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\candidate\\tools\\root_dev_native.py",
+      "sha256": "36FF3565957F6294A85175F14D2628A0A1D55B2A0BEA41C04EF75CEC455C6463",
+      "bytes": 28844
+    },
+    {
+      "label": "M057 owned-process source contract",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\ROOT_M058_FABRICA_ARTIFACT_CUSTODY_R001_ISOLATED\\M057_PAYLOAD\\m057_jobs_mcp.py",
+      "sha256": "7B5A74D857F5520534C0779E5F6BF742567336BCD1D46298A68C1A6829E20599",
+      "bytes": 13762
+    },
+    {
+      "label": "device capability matrix",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_DEVICE_CAPABILITY_MATRIX_R001.md",
+      "sha256": "3EB04AFA3C34452A26406BA656E7ADD3DCB9125E3CF4BB0678982E4A70C583FB",
+      "bytes": 4676
+    },
+    {
+      "label": "Desktop Commander parity ledger",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_DESKTOP_COMMANDER_PARITY_LEDGER_R002.md",
+      "sha256": "D9BF11F2E8F4C2B74F2B773BC71AF9FBEE246DDC546A274CB84B921FADFDDDB6",
+      "bytes": 4756
+    }
+  ],
+  "prior_state_check": {
+    "row_26_prior_disposition": "SOURCE_ONLY",
+    "newer_qualified_row_26_implementation": false,
+    "active_row_26_assignment": false,
+    "related_m057_scope": "owned process handles only; not general list_processes equivalence",
+    "desktop_commander_formal_parity_before": "0/29"
+  },
+  "root_observation_gate": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "control_plane": "READ_ONLY",
+    "authority": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "issuer_custody": false,
+    "monotonic_witness": false,
+    "protected_mutation": false
+  },
+  "implementation_contract": {
+    "enumeration": "bounded EnumProcesses with deterministic PID/identity ordering",
+    "identity": "PID plus handle-observed creation time and executable path identity hash",
+    "resource_fields": ["working_set_bytes", "private_bytes", "cpu_time_100ns", "measurement_timestamp"],
+    "churn_and_reuse": "two observations per PID; identity mismatch becomes PID_REUSE_OR_CHURN and omits metrics",
+    "access_denied": "explicit ACCESS_DENIED_OR_EXITED record with unavailable field status",
+    "stale_observation": "max-age refusal for stale or invalid observation timestamps",
+    "caller_scope": "local actor equality check only; not Root-authenticated",
+    "generation": "constructor/request-bound; not independently witnessed",
+    "replay": "process-local request-id rejection only; no durable ledger",
+    "excluded": ["command_line", "environment", "credentials", "memory_content", "handles", "process_launch", "process_kill", "memory_modification", "persistent_daemon"]
+  },
+  "verification": {
+    "command": "C:\\Python312\\python.exe -I -S -B test_root_device_process_inventory_r001.py",
+    "fixture_tests": "7/7 PASS",
+    "cold_process_test": "PASS; harness invoked candidate with python -I -S -B",
+    "real_windows_probe": {
+      "command": "C:\\Python312\\python.exe -I -S -B root_device_process_inventory_r001.py --probe --generation windows-real-r001 --request-id windows-real-r001 --max-processes 512",
+      "status": "PASS",
+      "device_scope": "OWNER_LOCAL_WINDOWS_ONLY",
+      "records": 496,
+      "status_counts": {
+        "OK": 302,
+        "ACCESS_DENIED_OR_EXITED": 194
+      },
+      "forbidden_content_fields_present": false
+    }
+  },
+  "qualification": {
+    "owner_local_windows_observation": "PASS",
+    "fixture_negative_coverage": "PASS",
+    "windows_dev_qualified": true,
+    "root_native_parity_accepted": false,
+    "remote_root_parity_accepted": false,
+    "formal_desktop_commander_parity": "0/29",
+    "limitations": [
+      "caller identity is Windows-local observation, not authenticated Root transport",
+      "generation is constructor-supplied and not independently witnessed",
+      "replay protection is process-local and not durable across restart",
+      "no cross-host or remote qualification",
+      "no claim of complete Desktop Commander outcome parity"
+    ]
+  },
+  "effects": {
+    "process_started": false,
+    "process_terminated": false,
+    "process_memory_modified": false,
+    "persistent_service_or_daemon": false,
+    "protected_root_or_pb_store_read": false,
+    "credential_or_secret_handling": false,
+    "vendor_disconnect": false
+  },
+  "rollback": "Remove or archive only this additive candidate, test harness and receipt if rejected. Preserve R016, M057, R041, the parity ledgers and all protected stores/fallbacks.",
+  "next_eligible_work": "Continue a distinct existing Root L0/H1 no-effects task; do not repeat row 26 or stale M001/PB discovery unless changed qualified evidence appears."
+}

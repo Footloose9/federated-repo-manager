@@ -1,0 +1,129 @@
+{
+  "schema": "BG_ROOT_R075_ROOT_CAPABILITY_LINEAGE_ACTIVATION_CHECKPOINT_V1",
+  "release": "R075",
+  "classification": "OWNER_LOCAL_FUNCTIONAL_SOURCE_BOUND_NONAUTHORITATIVE",
+  "predecessor": {
+    "checkpoint": "R074_ROOT_DEPENDENCY_NEXT_WORK_CHECKPOINT.json",
+    "sha256": "C24A89B2DF4A0783AE8C4D962993E598F0E8C9ECE77360A8E381658F7AF30577",
+    "source_commit": "de568d9377120d317c1d926a6b0b649b9af62130"
+  },
+  "source_commit": "cdb2ea36c00d7d46e48a4572bd5205c25c7555a3",
+  "objective": "Close the Root source-lineage edge and connect one existing Fabrica capability consumer to the current disposable Root Store without importing older custody regressions or native authority.",
+  "fresh_native_check_in": {
+    "root": {
+      "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+      "authority_effect": "NONE",
+      "cryptographic_currentness": "NOT_ESTABLISHED",
+      "event_epoch": 1,
+      "event_generation": 0,
+      "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS",
+      "protected_store_mutation": false
+    },
+    "project_brain": {
+      "status": "CURRENT",
+      "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "store_hash_match": true,
+      "ready_work": 0,
+      "role": "SUBORDINATE_TYPED_CONSTITUENT",
+      "root_authority_substitution": false
+    }
+  },
+  "implemented": {
+    "source_lineage_reconciliation": {
+      "manifest": "evidence/R075_SOURCE_LINEAGE_RECONCILIATION.json",
+      "manifest_sha256": "244F3A47ABC87ABE13E493BBE1B64A25A4BD4D6A199FCE40E661BBB19B9DDFE2",
+      "historical_records_modified": false,
+      "historical_pin_repaired": 1,
+      "newly_exactly_pinned_sources": 2,
+      "current_successor_bindings": 2,
+      "source_integrity_result": "24_MATCH_5_SUCCESSOR_BOUND_0_DRIFT_0_UNHASHED"
+    },
+    "capability_activation": {
+      "source": "src/target_capability_activation.py",
+      "source_sha256": "CE372D097877470CACF5B4195A10858B99CF034E1E9DC182BDB048BC29789D9A",
+      "store": "existing TARGET_DISPOSABLE_* Store contract",
+      "consumer": "EXISTING_R006_ROADMAP_LEARNING_HUD_CONSUMER",
+      "projection": "TARGET_CAPABILITY_ACTIVATION_PROJECTION_V1",
+      "result": "OWNER_LOCAL_CAPABILITY_ACTIVATED",
+      "retrieval": "COLD_CAPABILITY_ACTIVATION_VERIFIED",
+      "idempotence": "PASS",
+      "shadow_librarian_refusal": "PASS",
+      "tampered_digest_refusal": "PASS",
+      "authority_effect": "NONE",
+      "native_root_accepted": false,
+      "pb_native_accepted": false
+    },
+    "hud_trace_join": {
+      "capability_activation_projection": true,
+      "trace_gap_code": "CAPABILITY_CONSUMER_NOT_NATIVE_ACCEPTED",
+      "native_ack_claimed": false
+    }
+  },
+  "root_next_work_acceptance": {
+    "graph_status": "PASS_SOURCE_BOUND_PROJECTION_WITH_SUCCESSOR_LINEAGE",
+    "proposal_status": "PROPOSAL_ONLY",
+    "candidate_count": 6,
+    "next_candidate": "C01",
+    "dispatchable": false,
+    "authority_effect": "NONE",
+    "pb_ready_work_consulted": false,
+    "native_root_accepted": false,
+    "scoped_runtime_decision": "EMPTY_SCOPED_CANDIDATE"
+  },
+  "cold_process_verification": {
+    "fresh_processes": 2,
+    "same_proposal": true,
+    "next_candidate_both_processes": "C01",
+    "successor_bound_count_both_processes": 5,
+    "provider_calls": 0,
+    "pb_dependency": false,
+    "disposable_state": true
+  },
+  "tests": {
+    "focused_integration": "21 passed",
+    "full_selected_source_suite": "383 passed, 6 warnings, 61 subtests passed",
+    "full_suite_duration_seconds": 102.04,
+    "negative_coverage": [
+      "historical source drift is not relabeled as original MATCH",
+      "invalid or unpinned historical digest requires explicit successor binding",
+      "shadow Librarian capability cannot activate",
+      "tampered activation digest is refused",
+      "duplicate activation is idempotent",
+      "PB L0 source pin and Root-first boundary remain enforced",
+      "proposal remains non-dispatching and non-authoritative"
+    ]
+  },
+  "source_hashes": {
+    "src/greenfield_root.py": "021989F7D64213D0388EB93AE44A51A4E70693E18D675AAE701BD4962B1C46B1",
+    "src/target_capability_activation.py": "CE372D097877470CACF5B4195A10858B99CF034E1E9DC182BDB048BC29789D9A",
+    "src/root_capability_graph.py": "3B5DBE897AF39B9E06BEB93E2E6CD68668A2B4E32DD70FDB60BDF23F117F4432",
+    "src/root_facing_consumer_adapter.py": "C91511FC48E040748D574BA15B3C33DC84370C51722BF1166B6DF1A4C1A5DCE1",
+    "src/root_baton_mcp_candidate.py": "F6156C3BAA7422D138086B54B8B6E4D125342CBE1150B0B5BBF72333E27ED6E5",
+    "src/root_baton_r033_combined_candidate_r048.py": "EC2838398E13A008E1E02D765AE0C32FAE38A05D08597C4991EE63802807D531",
+    "src/root_baton_r033_modern_discovery_r051.py": "7240F0A0C3DD7AA1A02227E5656E993C4796008175DE85BF1E585E8E5F7A88B9",
+    "src/root_pb_l0_jsonl_binding_r077.py": "3418E2F977C6147B74B386FD28F0D37D88E34C8066399B7B54253197DC2F135A",
+    "src/target_evidence_import.py": "CA1D10D5CDCD08BE3A638703E925B07F11BC5F1209489D517F9C78DBC08D6CAB",
+    "tests/test_r075_target_capability_activation.py": "2F3D8C9FE35F46F8217C4B3DCBE90C684C0AD0F82B90060AE1F38A077FB06E62"
+  },
+  "protected_boundaries": {
+    "root_m001": "PRESERVED",
+    "project_brain_store": "PRESERVED",
+    "r043_transport": "PRESERVED",
+    "workers_leases_credentials_services": "PRESERVED",
+    "native_root_authority": "NOT_ESTABLISHED",
+    "protected_effects": "NONE"
+  },
+  "next_high_value_root_work": {
+    "candidate": "C01",
+    "scope": "source identity and selected runtime provenance",
+    "mode": "proposal-only until separately scoped owner-local authorization",
+    "acceptance": "Read selected runtime provenance through Root-owned source evidence, preserve PB as constituent evidence, and independently verify a bounded receipt without changing protected runtime state.",
+    "pb_is_not_a_prerequisite": true,
+    "native_root_authority_required": false
+  },
+  "rollback": {
+    "predecessor_source_commit": "43891fad4f106451db02466978cd2c42544cd3bb",
+    "protected_runtime_changed": false,
+    "reversible": true
+  }
+}

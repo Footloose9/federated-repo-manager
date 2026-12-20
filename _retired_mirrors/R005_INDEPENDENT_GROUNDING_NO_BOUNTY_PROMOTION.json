@@ -1,0 +1,19 @@
+{
+  "Root_native_accepted": false,
+  "authority_effect": "NONE",
+  "bounty_payout": false,
+  "deployed_version_verified": false,
+  "hypotheses": [],
+  "independent_runtime_exploit_proven": false,
+  "mechanically_grounded": 0,
+  "model_hypotheses": 0,
+  "model_raw_sha256": "BC8D461AFB2024B3AFC996D382E5B63AF28BC20F0548416942028ACBA9C2E95D",
+  "next_action": "Only test a source-grounded case with a disposable local mock or recognized fork, and verify scope, impact and deployment. Otherwise discard.",
+  "program_duplication_checked": false,
+  "protected_Original_Root_change": false,
+  "repo_commit": "2a91ebca7d7d3437cd2c42a79748095e42d5ab5a",
+  "report_ready": false,
+  "schema": "BG_R005_INDEPENDENT_LOCAL_MODEL_FABRICA_GAP_AUDIT_V1",
+  "status": "HOLD_NO_USABLE_LOCAL_MODEL_RESPONSE",
+  "utc": "2026-11-10T23:40:14.349385+00:00"
+}

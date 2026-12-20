@@ -1,0 +1,13 @@
+{
+  "adoption": {
+    "sha256": "c61068bb2e6e9ee3ac1e2ea554c7096e34ecaf9d5724ec862e4e84df52ba8a42",
+    "size": 6679
+  },
+  "prior": {
+    "sha256": "d0332354c37acd82dc6f46938239f0ba423f6654db61a863d51ca67d17190829",
+    "size": 3590
+  },
+  "question": "What does compare_local_cognition do? Explain its purpose and one limitation.",
+  "model": "nemotron-3-nano:4b",
+  "scope": "same question corrective replay; not a held-out evaluation"
+}

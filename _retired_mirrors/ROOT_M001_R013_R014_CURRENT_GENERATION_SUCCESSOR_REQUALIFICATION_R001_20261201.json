@@ -1,0 +1,60 @@
+{
+  "schema": "BG_ROOT_M001_R013_R014_CURRENT_GENERATION_SUCCESSOR_REQUALIFICATION_R001_20261201",
+  "status": "PASS_CURRENT_GENERATION_C04_M060_SOURCE_SAFE_REQUALIFICATION_NATIVE_LIBRARIAN_ADMISSION_PENDING",
+  "current_generation": {
+    "R176_sha256": "5A482D825CFA1B4886BAA9F495ACA8E0AE8756AD088695CF97B198E0BFC328D9",
+    "R177_sha256": "68A5C5D34A72AB895BDB47AA9567C4F7EA9291414095E497AA4B88ED7A95EB62",
+    "R176_contract_count": 2879,
+    "R023_pointer_count": 2879,
+    "declared_work_id_counts": {
+      "match": 781,
+      "differ": 1716,
+      "absent": 382
+    },
+    "duplicate_content_groups": [
+      3,
+      2
+    ]
+  },
+  "qualification": {
+    "R013_tests": "6/6 PASS",
+    "R014_tests": "7/7 PASS",
+    "M060_ack_mode": "ACK_ACCEPTED_NONCANONICAL / ALREADY_ACKNOWLEDGED on replay",
+    "native_librarian_ack": false,
+    "published": false,
+    "authority_effect": "NONE",
+    "selected_source_modified": false,
+    "protected_effects": 0
+  },
+  "next_boundary": {
+    "id": "C04_M060_NATIVE_RECEIVER_ADMISSION",
+    "requires": [
+      "selected native receiver",
+      "effect owner resolver",
+      "source/generation binding",
+      "durable native ACK store",
+      "independent cold readback",
+      "replay/conflict/rollback proof",
+      "later changed behavior"
+    ],
+    "human_authorization_needed": true
+  },
+  "source_refs": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R013_CURRENT_GENERATION_SUCCESSOR_R002_20261201\\r013_existing_generation_semantic_join.py",
+      "sha256": "173A50E3615B8D3B0D23D54A2BF2815BCBC841F9C0F9F81BDF442ACD41F838AA"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R014_CURRENT_GENERATION_SUCCESSOR_R001_20261201\\r014_exact_identity_generation_admission.py",
+      "sha256": "56413CDDA3AC140EE10227ECE09B71E785F48650B05046B9565674350BC7DAB4"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R021_CURRENT_GENERATION_COHERENCE_AUDIT_CANDIDATE_R001_20261201.json",
+      "sha256": "092ED41E164415671C2A89EF9DB0D5948470295091B859B1EC841544F72DFCC7"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_R023_CURRENT_GENERATION_POINTER_CANDIDATE_R001_20261201.json",
+      "sha256": "9FB8533D9E33058A082F3DA9F927998768C6A1A2E636FD3D49EBCD4808133696"
+    }
+  ]
+}

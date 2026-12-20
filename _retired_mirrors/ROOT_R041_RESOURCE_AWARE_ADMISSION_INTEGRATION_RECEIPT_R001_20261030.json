@@ -1,0 +1,164 @@
+{
+  "schema": "BG_R041_RESOURCE_AWARE_ADMISSION_INTEGRATION_RECEIPT_R001",
+  "created_utc": "2026-10-30T01:19:55.5027975Z",
+  "status": "ACCEPTED_AS_ADDITIVE_OWNER_LOCAL_COORDINATION_EVIDENCE",
+  "task": "Integrate bounded physical-resource observations with existing worker-capacity and lifecycle decision points without creating a supervisor, daemon, lease, assignment, process action or protected mutation.",
+  "authority": {
+    "root_status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "continuity_match": true,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "protected_store_mutation": false
+  },
+  "directive": {
+    "path": "C:\\Users\\iamhu\\.codex\\attachments\\00af2c79-8599-4684-9a2f-039256d37c74\\Pasted text.txt",
+    "sha256": "FAECD8A564FC0BD038E444B2458D416204CAD09985F025C9C27DDC1463BF4D3F"
+  },
+  "reused_contracts": [
+    {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-control-plane\\src\\core\\worker_capacity.py",
+      "sha256": "37E04DDEE30ECCFA81EA8AB30BB33A63F7ACC6747D63E9146E5559A22806E25E",
+      "role": "Existing PB constituent-local capacity evaluator; consumed read-only. No assignment or lease authority."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-control-plane\\src\\core\\local_hive_supervisor.py",
+      "sha256": "F9E4934FDFE50181F883474E4AD2A45589045A7FA22A4F805B1CEBCE48D41EFC",
+      "role": "Existing no-exec lifecycle planner; not duplicated or activated."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-control-plane\\src\\core\\service_owned_presence.py",
+      "sha256": "C2936E9E4C8F5498058E9FD8F03A0A45D821A2FD9B098613C5182B0E5EB9FB9C",
+      "role": "Existing presence contract; does not establish worker ownership or authority."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-26\\referenced-chatgpt-conversation-this-is-an\\work\\root-worker-ram-reconciliation-r001\\root_worker_ram_reconciliation.py",
+      "sha256": "9815DD7A4CDEA40C0C600AAAAD5D5247585D4BF464AEC28F773751AFA4CD3FFD",
+      "role": "Existing fail-closed process-custody classifier; invoked only with cleanup_authorized=false."
+    }
+  ],
+  "r003_source_custody": {
+    "root": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-29\\RAM_RESOURCE_CONSOLIDATION_R003_ISOLATED",
+    "manifest_sha256": "EC9A03A5B2F42DCE463499AB3858B340172C9B77AF75810996DA5FF2D1736E9D",
+    "manifest_status": "READ_ONLY_EVIDENCE_PREPARED_QB_HANDOFF_NOT_DISPATCHED",
+    "members": [
+      {"name": "R003_CAPTURE_READONLY.ps1", "sha256": "C554022D9B86A77703A1AEB7CA9F70C428E829B3FDED8CD7ABBA79AA8C31766F", "bytes": 4588},
+      {"name": "R003_FRESH_HOST_CENSUS.json", "sha256": "4B0E8C55E4DFE424CCF2DA44A05305E069671957B8BBC12BA5F7B5DD3455B653", "bytes": 53812},
+      {"name": "R003_STATUS_AND_GATES.md", "sha256": "56953440102F6BC6101163577B5FB909EA0BA36F857140EC4495FFE3F7B1DA4F", "bytes": 5860},
+      {"name": "R003_QB_INTEGRATION_HANDOFF.md", "sha256": "FC7A15273E309FDC3A23CD235E93D43343AD7699305D0980BF1D63C7956A4E6B", "bytes": 8728},
+      {"name": "R003_CANDIDATE_REGISTER.json", "sha256": "161A20F9C85EE1ED18596387F4703C3F167210944C64A35D000DA8B14D549B30", "bytes": 3145}
+    ],
+    "historical_physical_reclaimed_mib": 0.0,
+    "protected_mutation": false,
+    "ubuntu_started": false
+  },
+  "new_source": {
+    "adapter_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_r041_resource_aware_admission_r001.py",
+    "adapter_sha256": "C965CC55E1F40658A117DF85EED8D981BCB7ABCE35335F6FEE6153868871DC42",
+    "test_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_r041_resource_aware_admission_r001.py",
+    "test_sha256": "855CAAB75D2D05243AB001FF85795455021E8579D3FE3EB7A0A606B09D028204",
+    "scope": "Noncanonical owner-local additive adapter; no canonical PB checkout modification, resident service, scheduler or broker."
+  },
+  "fresh_host_observation": {
+    "host": "THE_LAUNCHPAD",
+    "source": "WINDOWS_CIM_BOUNDED_READ",
+    "observed_at_utc": "2026-10-30T01:17:24Z",
+    "sample_count": 3,
+    "total_visible_mib": 7835.52,
+    "available_physical_mib": [994.74, 987.50, 982.88],
+    "minimum_available_physical_mib": 982.88,
+    "committed_mib": [13287.87, 13233.62, 13237.92],
+    "commit_limit_mib": 32411.52,
+    "nonpaged_pool_mib": [793.96, 793.92, 793.30],
+    "hard_page_reads_per_sec": [99.0, 3.0, 7.0],
+    "hard_page_writes_per_sec": [0.0, 0.0, 0.0],
+    "process_groups": {
+      "ChatGPT.exe": {"process_count": 17, "private_resident_mib": 2048.83, "private_committed_mib": 3527.17},
+      "MsMpEng": {"process_count": 1, "private_resident_mib": 163.01},
+      "codex": {"process_count": 2, "private_resident_mib": 128.07},
+      "pythonw": {"process_count": 9, "private_resident_mib": 85.53},
+      "node": {"process_count": 28, "private_resident_mib": 71.52}
+    },
+    "sensitive_process_content_read": false,
+    "process_action_performed": false
+  },
+  "consumer_invocation": {
+    "work_id": "R041:HEAVY_NONCRITICAL:LIVE",
+    "workload_class": "HEAVY",
+    "criticality": "NONCRITICAL",
+    "mutation_class": "READ_ONLY",
+    "active_reservations_mib": 256.0,
+    "expected_private_resident_mib": 512.0,
+    "expected_private_commit_mib": 1024.0,
+    "resource_pressure": "CRITICAL",
+    "available_after_mib": 214.88,
+    "commit_after_mib": 7153.0,
+    "worker_capacity_status": "CAPACITY_AVAILABLE",
+    "decision": "DEFER_INSUFFICIENT_PHYSICAL_HEADROOM",
+    "execution_performed": false,
+    "assignment_created": false,
+    "lease_created": false,
+    "authority_effect": "NONE",
+    "control_plane_effect": "COORDINATION_ONLY"
+  },
+  "verification": {
+    "focused_suite": "python -m pytest -q work/test_root_r041_resource_aware_admission_r001.py",
+    "focused_result": "12 passed in 0.18s",
+    "cold_process": "PASS; fresh interpreter imported adapter and reproduced pressure defer decision",
+    "adversarial_coverage": [
+      "expired observation",
+      "malformed observation",
+      "unqualified process custody preserves active work",
+      "capacity-full deferral",
+      "control-plane preservation under pressure",
+      "no release reports zero reclaimed",
+      "Ubuntu sustained-headroom and active-work gate",
+      "no assignment, lease, process action or authority effect"
+    ],
+    "source_manifest_recheck": "PASS; R003 manifest and all five listed payload hashes matched"
+  },
+  "resource_effects": {
+    "physical_ram_reclaimed_mib": 0.0,
+    "release_performed": false,
+    "processes_terminated": 0,
+    "processes_restarted": 0,
+    "services_changed": 0,
+    "ubuntu_started": false,
+    "credentials_or_protected_stores_touched": false
+  },
+  "ubuntu_gate": {
+    "proposed_floor_mib": 3072.0,
+    "observed_minimum_available_mib": 982.88,
+    "status": "BLOCKED_INSUFFICIENT_PHYSICAL_HEADROOM",
+    "expected_ubuntu_mib": 2048.0,
+    "windows_reserve_mib": 1024.0,
+    "launch_performed": false,
+    "separate_authorization_required": true
+  },
+  "custody_and_release": {
+    "current_safe_release_candidate": "NONE_QUALIFIED",
+    "chatgpt_candidate": "HIGH_YIELD_OBSERVATION_ONLY",
+    "reason": "App/session ownership, lease/task/heartbeat/session binding and recovery custody are not independently qualified; no close/restart/release was attempted.",
+    "rollback": "Remove only this additive adapter, test, receipt and successor checkpoint; preserved R003/R040 and canonical PB checkout remain unchanged."
+  },
+  "preserved_predecessors": {
+    "r040_checkpoint": {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R040_AUTHENTICATED_CALLER_JOB_PRODUCER_SUTURE_R001_20261030.json", "sha256": "864236AA605DFE6AC7BDEDF96773A8A84D91CA11D0831C5F0FA09D4FF9F7819D"},
+    "r040_receipt": {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_R040_AUTHENTICATED_CALLER_JOB_PRODUCER_SUTURE_RECEIPT_R001_20261030.json", "sha256": "FFE4C76B054387F6D538832EF4C17FBDA444A0B396E11512842C17508685508D"}
+  },
+  "next_resume": {
+    "eligible": [
+      "Qualify exact app/session custody and recoverability before any owner-approved application release.",
+      "Continue R040 authenticated caller/job-producer evidence or M001 issuer/witness work if genuinely changed evidence appears.",
+      "Keep H1 distinct-host recovery and L0 no-effects work independent."
+    ],
+    "blocked": [
+      "Ubuntu/WSL/Docker/trading launch: sustained headroom gate not met.",
+      "OS process cleanup or app restart: no safe custody/rollback qualification.",
+      "Native Root/PB adoption: protected authority and currentness remain unqualified."
+    ],
+    "human_gate": "NONE_CURRENTLY_ACTIONABLE; any future ChatGPT close/restart must be a specific owner-approved app-level operation with exact recovery identifiers, expected impact and rollback.",
+    "root_currentness": "NOT_ESTABLISHED",
+    "r008": "UNKNOWN_NOT_EMPTY"
+  }
+}

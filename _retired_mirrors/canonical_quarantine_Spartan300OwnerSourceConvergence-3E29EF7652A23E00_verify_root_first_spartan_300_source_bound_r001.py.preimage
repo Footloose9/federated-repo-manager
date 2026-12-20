@@ -1,0 +1,102 @@
+"""R006 scoped dynamic Human Principal source verifier (existing M001 owner directive).
+
+Reuses original historical Root-first contract verifier for document semantics,
+binds current AGENTS & R065 exact source, never grants Root/PB protected authority.
+"""
+from __future__ import annotations
+import hashlib,importlib.util,json,pathlib
+ROOT=pathlib.Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain")
+LEGACY=ROOT/"work"/"ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106"/"verify_root_first_worker_ingress_r065.py"
+LEGACY_SHA="6DFA7CD0C25A5D5CEE3FC6548FF1F1CC9FAFC1F0AAFC65FABDB46A82F82EC37E"
+MANIFEST=ROOT/"docs"/"ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_CURRENT.json"
+MANIFEST_SHA="7D62D10CBD4CDB9C8D5B2D398E15E018CA8CA4DE82050A613E12887E24635263"
+OWNER=ROOT/"SPARTAN_300_AGENTS.md"
+OWNER_SHA="918DEC3B2F03A55F80D5522AFDB187A3034A56572A9C339009D5F13AF10B71B0"
+R065=ROOT/"work"/"ROOT_M001_R065_PB_NATIVE_ABSORPTION_20261123_N7K4"/"READ_FIRST_R065_ROOT_ABSORBS_ALL_NATIVE_PROJECT_BRAIN.md"
+R065_SHA="40BFA2A90ACAD997ABDD6FCEFCD481D758E7E4175772A600F02E44AD59414883"
+class DynamicOwnerRefused(ValueError):pass
+def need(ok,msg):
+ if not ok:raise DynamicOwnerRefused(msg)
+def h(data):return hashlib.sha256(data).hexdigest().upper()
+def exact(path,pin):
+ path=pathlib.Path(path)
+ need(path.is_file() and not path.is_symlink() and not getattr(path,"is_junction",lambda:False)() and path.stat().st_nlink==1,"OWNER_INPUT_NOT_PLAIN_FILE")
+ a=path.stat();data=path.read_bytes();b=path.stat()
+ need(len(data)==a.st_size==b.st_size and a.st_mtime_ns==b.st_mtime_ns,"OWNER_SOURCE_CHANGED_DURING_READ")
+ need(h(data)==pin,"OWNER_SOURCE_GENERATION_REQUALIFICATION_REQUIRED:"+path.name)
+ return data
+def owner_semantics(raw):
+ try:doc=raw.decode("utf-8-sig")
+ except Exception as e:raise DynamicOwnerRefused("OWNER_INSTRUCTION_ENCODING") from e
+ # Exact current generation is bound above. These are semantic crosschecks,
+ # not a text substitute for issuer keys, lease, or protected effect admission.
+ need(doc.startswith("# Original Root M001 / Fabrica Ultima"),"OWNER_M001_NOT_FIRST")
+ for phrase in ("The **GOVERNING Sovereign Human Principal = ACTOR:HUMAN_PRINCIPAL** is the single authority-bearing human actor",
+  "The **Sovereign Human Principle** is the governing doctrine",
+  "## One coherent operating system, one authority",
+  "Within the standing owner-authorized composite scope",
+  "observe → interpret → challenge → generate → verify → adopt",
+  "A changed source hash means",
+  "Never request, store, infer, expose, or use passwords",
+  "It is not itself an autonomous authority issuer"):
+  need(phrase in doc,"OWNER_CONSTITUTIONAL_CLAUSE_MISSING:"+phrase[:46])
+ need(doc.index("## Constitutional source") < doc.index("## One coherent operating system, one authority"),"OWNER_CONSTITUTIONAL_PRECEDENCE")
+ need(doc.index("## One coherent operating system, one authority") < doc.index("## Evidence, recovery, and boundaries"),"OWNER_EFFECT_BOUNDARY_ORDER")
+ return {"owner_first":True,"Root_M001_existing":True,"owner_local_development_authorized":True,
+    "protected_effects_require_exact_owner":True,
+    "source_generation":h(raw),"authority_effect":"NONE"}
+def historical_contract(root):
+ # Import canonical existing verifier module by exact source SHA; reuse its
+ # parse_contract to avoid writing a second policy and preserve lineage.
+ exact(LEGACY,LEGACY_SHA)
+ spec=importlib.util.spec_from_file_location("owner_r065_historical_contract_reader",LEGACY)
+ need(spec is not None and spec.loader is not None,"ORIGINAL_OWNER_VERIFIER_UNAVAILABLE")
+ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ manifest=json.loads(exact(root/"docs"/"ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_CURRENT.json",MANIFEST_SHA))
+ need(manifest.get("schema")=="BG_ROOT_OWNER_FIRST_CURRENT_CONTRACT_MANIFEST_V1"
+     and manifest.get("native_root_admission") is False
+     and manifest.get("accepted_runtime")=="NONE"
+     and manifest.get("authority_effect")=="NONE"
+     and manifest.get("predecessor_agent_sha256")=="999068EFDA03A7A9AA93549015E6D3AB69639305629127F79B4D646F0A1A5BBD",
+     "HISTORICAL_MANIFEST_AUTHORITY_OR_LINEAGE")
+ docs=manifest.get("documents")
+ need(type(docs) is list and len(docs)==2,"HISTORICAL_DOC_PAIR_INVALID")
+ seen=set();parsed=None;doc_md=""
+ for entry in docs:
+  path=entry.get("path") if isinstance(entry,dict) else None
+  need(type(path) is str and path.startswith("docs/ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106.")
+       and ".." not in pathlib.Path(path).parts and path not in seen
+       and path.endswith((".md",".json")),"HISTORICAL_DOC_PATH_INVALID")
+  seen.add(path)
+  raw=exact(root/path,entry["sha256"])
+  need(len(raw)==entry["bytes"],"HISTORICAL_DOC_SIZE_MISMATCH")
+  if path.endswith(".json"):
+   parsed=m.parse_contract(json.loads(raw.decode("utf-8-sig")))
+  else:doc_md=raw.decode("utf-8-sig")
+ need(parsed is not None and "Project Brain is a small, subordinate" in doc_md,"HISTORICAL_OWNER_DOCS_INVALID")
+ return {"manifest_sha256":MANIFEST_SHA,"historical_contract":parsed,"historical_pb_relationship_superseded_by_R065":True}
+def verify(root=ROOT):
+ root=pathlib.Path(root).resolve()
+ need(root==ROOT.resolve(),"EXACT_OWNER_ROOT_ONLY")
+ src=exact(root/"SPARTAN_300_AGENTS.md",OWNER_SHA)
+ owner=owner_semantics(src)
+ r065=exact(R065,R065_SHA).decode("utf-8")
+ r065_text=r065.replace("**","")
+ need("complete native Project Brain absorption directive" in r065_text
+      and "Project Brain is a *migration source*" in r065_text
+      and "not a signed M001 policy event" in r065_text
+      and "per module" in r065_text,"R065_OWNER_SUPERSESSION_INVALID")
+ old=historical_contract(root)
+ # Non-authoritative owner-local bootstrap; Root crypto and all affected effect
+ # grants remain NONE. Do not confuse history's PB relationship with current.
+ return {"schema":"BG_ROOT_OWNER_FIRST_OFFLINE_COLD_WORKER_READ_V1",
+   "status":"PASS_OWNER_LOCAL_COLD_BOOTSTRAP",
+   "current_owner_directive_sha256":OWNER_SHA,
+   "current_owner_semantics":owner,
+   "r065_absorption_sha256":R065_SHA,
+   "historical_manifest_sha256":old["manifest_sha256"],
+   "historical_contract_validated":True,
+   "historical_PB_role":"SUPERSEDED_FOR_PRIVATE_M001_BY_R065",
+   "effect_scope":"SOURCE_GENERATION_QUALIFICATION_ONLY",
+   "native_acceptance":False,"native_root_accepted":False,
+   "authority_effect":"NONE","protected_effects":0}

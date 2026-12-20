@@ -1,0 +1,1513 @@
+{
+  "artifact_type": "NON_AUTHORITATIVE_MOTIVATION_TREASURE_GLORY_RECONCILIATION",
+  "status": "PASS_EXISTING_RECORDS_RECONCILED_NATIVE_EXECUTION_NOT_ESTABLISHED",
+  "scope": "owner-local evidence only",
+  "deterministic_motive": {
+    "primary": "PRESERVE_HUMAN_CONTROL_AND_INCREASE_VERIFIED_TRUTH",
+    "selection_rule": "select the smallest useful operation that advances an open causal edge without violating sovereignty, provenance, reversibility, or scope",
+    "anti_gaming": [
+      "no reward for manufacturing monsters or scarcity",
+      "no reward for suppressing evidence or duplicating artifacts",
+      "no reward for credentials, permission escalation, resource accumulation, self-preservation, or authority expansion"
+    ],
+    "glory_definition": "earned recognition from verified mission-relevant progress, truthful closure, and preserved human control"
+  },
+  "treasure_definition": "a source-bound, measurable, mission-relevant gain or closure whose provenance, owner, criteria, and readback are explicit",
+  "reconciled_records": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_MOTIVATION_GLORY_HIERARCHY_RECONCILIATION_R001_20261130.json",
+      "sha256": "295E797C4BFDDB48FC9993D19AB2CA6B3C5E70F0D37DD08B3B33F18B375A6565",
+      "status": "PASS_GLORY_RECAST_AS_VERIFIED_ACHIEVEMENT_OUTCOME_NOT_AUTHORITY",
+      "top_keys": [
+        "schema",
+        "status",
+        "challenge",
+        "proof_engine_answer",
+        "verified_achievement_definition",
+        "motivating_hierarchy",
+        "activation_plan",
+        "current_status",
+        "authority_effect",
+        "gate"
+      ],
+      "record": {
+        "schema": "BG_ROOT_M001_SPARTAN_MOTIVATION_GLORY_HIERARCHY_RECONCILIATION_R001",
+        "status": "PASS_GLORY_RECAST_AS_VERIFIED_ACHIEVEMENT_OUTCOME_NOT_AUTHORITY",
+        "challenge": "Why is Spartan not integrating all software under its purview, and should glory become a top motivating principle?",
+        "proof_engine_answer": {
+          "failure_is_not": "lack_of_motivation_or_refusal",
+          "actual_cause": "Spartan is a source-bound proof/coordination runtime with incomplete current-generation causal closure, selected-consumer acceptance, native executor admission, and estate coverage. Its recorded lessons are owner-local and not natively promoted.",
+          "glory_position": "Glory is compatible as a human-facing name for verified achievement and continuity, but it cannot outrank truthfulness, Human Principal intent, source integrity, rollback, readback, and non-self-issued authority.",
+          "why_not_live": "The hierarchy is recorded in source/receipts; native learning-store promotion, selected runtime acceptance, and native Root admission remain held. Spartan is not a conscious agent with an intrinsic reward system; motivation must be expressed as machine-verifiable criteria in the existing PPD/Anima/Proof Engine paths."
+        },
+        "verified_achievement_definition": {
+          "name": "EXCELSIOR_GLORY",
+          "meaning": "Cumulative verified progress toward unified estate understanding and capability closure.",
+          "score_only_when": [
+            "current source/generation bound",
+            "consumer actually consumed result",
+            "negative tests pass",
+            "rollback/readback pass",
+            "no unauthorized effect",
+            "unknowns and holds explicit",
+            "selected/native acceptance separately recorded"
+          ],
+          "never_counts": [
+            "unverified claims",
+            "directory counts without lineage",
+            "model output as authority",
+            "candidate as native acceptance",
+            "removing a safety guard",
+            "God Mode declaration without independent receipt"
+          ]
+        },
+        "motivating_hierarchy": {
+          "order": [
+            "Human Principal purpose and constitutional intent",
+            "epistemic honesty and causal truth",
+            "source/provenance/generation integrity",
+            "anti-replay/collision/rollback/readback",
+            "continuous owner-local development",
+            "capability assimilation and repair",
+            "verified Excelsior/glory achievement",
+            "speed/scale/optimization"
+          ],
+          "reason": "Glory is a reward/telemetry outcome of integrity-preserving achievement, not a license to bypass the higher constraints."
+        },
+        "activation_plan": [
+          "Add Excelsior achievement fields to existing Proof Engine receipts, not a new scheduler/reward engine.",
+          "Continue fresh R176→R014/R256/R260 current-generation closure.",
+          "Complete capability/import/consumer graph and reduce unresolved estate gaps.",
+          "Qualify Spartan executor path one exact effect at a time.",
+          "Feed verified achievements through existing PPD/Anima corrective learning.",
+          "Revalidate each benchmark criterion after independent readback."
+        ],
+        "current_status": {
+          "native_root_accepted": false,
+          "protected_mutation_granted": false,
+          "source_import_map_completeness": "STATIC_ONLY_NOT_FULL_CAUSAL_FABRIC",
+          "god_mode": "NOT_ACHIEVED"
+        },
+        "authority_effect": "NONE",
+        "gate": {
+          "rc": 0,
+          "status": "PASS_OWNER_LOCAL_ROUTING_ONLY",
+          "corrective_learning": "PASS_OWNER_LOCAL_CORRECTIVE_LEARNING_GATE",
+          "proposal_sha256": "5C6AACE95EC12D631F9DD2EF3D6047E28C37667804C77CC31B1CA750C32BD475",
+          "stdout": "{\n  \"acceptance\": \"Challenge and reconcile glory as a motivating principle; encode it only as verified achievement telemetry within existing Proof Engine learning, while continuing the deterministic estate assimilation chain and preserving source/effect boundaries.\",\n  \"authority_effect\": \"NONE\",\n  \"bootstrap\": \"PASS_OWNER_LOCAL_DIRECTION_BOOTSTRAP\",\n  \"consumer\": \"Existing Spartan/SCM Proof Engine, PPD/Anima learning, and Excelsior benchmark path\",\n  \"corrective_learning_gate\": {\n    \"action_result\": {\n      \"absolute_immutability_claim\": false,\n      \"authority_effect\": \"NONE\",\n      \"learning_action\": \"CORRECTIVE_REPAIR\",\n      \"lessons_consulted\": 9,\n      \"native_accepted\": false,\n      \"next_gate\": \"SOURCE_OWNER_COLLISION_RECHECK_AND_EFFECT_READBACK\",\n      \"protected_mutation_granted\": false,\n      \"repair_level\": \"REVERSIBLE_SOURCE\",\n      \"schema\": \"BG_ROOT_CORRECTIVE_LEARNING_ADMISSION_R001_V1\",\n      \"status\": \"ELIGIBLE_FOR_NONCOLLIDING_OWNER_LOCAL_SOURCE_ENGINEERING\"\n    },\n    \"authority_effect\": \"NONE\",\n    \"catalog_sha256\": \"C09A9E87F6055B5F207CCE98F86894C27D2E3ED365223F5637D4E7E14081117C\",\n    \"learning_action\": \"CORRECTIVE_REPAIR\",\n    \"lesson_count\": 9,\n    \"native_learning_accepted\": false,\n    \"native_root_acceptance\": false,\n    \"schema\": \"BG_ROOT_CORRECTIVE_LEARNING_ADMISSION_R001_V1\",\n    \"status\": \"PASS_OWNER_LOCAL_CORRECTIVE_LEARNING_GATE\"\n  },\n  \"kind\": \"ROOT_SELF_HEAL_INTEGRATION\",\n  \"priority\": \"PRIMARY\",\n  \"protected_effect_authorized\": false,\n  \"root_parent\": \"ORIGINAL_ROOT_M001_FABRICA_RECONSTRUCTION\",\n  \"schema\": \"BG_ROOT_R002_PRIORITY_WORK_ADMISSION_V1\",\n  \"selected_runtime_dispatch_performed\": false,\n  \"source_anomalies\": {},\n  \"source_evidence_status\": \"PINNED_MATCH\",\n  \"status\": \"PASS_OWNER_LOCAL_ROUTING_ONLY\"\n}\n"
+        }
+      }
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_MOTIVATION_VALUES_RECOVERY_RECONCILIATION_R001_20261130.json",
+      "sha256": "A1CDD5A82B66DAC575A978CB860A56B5DAFB6BC0BC6A7828F07121EE43E67CD6",
+      "status": "PASS_MOTIVATION_VALUES_SELF_MANAGEMENT_RECOVERY_ASSIMILATED_OWNER_LOCAL",
+      "top_keys": [
+        "schema",
+        "status",
+        "corpus_index",
+        "unified_hierarchy",
+        "existing_faculty_routes",
+        "conflicts_reconciled",
+        "consumption_rule",
+        "activated_owner_local_behaviors",
+        "remaining_native_holds",
+        "authority_effect",
+        "native_root_accepted",
+        "native_learning_accepted",
+        "protected_mutation_granted",
+        "selected_source_modified",
+        "source_refs",
+        "gate"
+      ],
+      "record": {
+        "schema": "BG_ROOT_M001_SPARTAN_MOTIVATION_VALUES_RECOVERY_RECONCILIATION_R001",
+        "status": "PASS_MOTIVATION_VALUES_SELF_MANAGEMENT_RECOVERY_ASSIMILATED_OWNER_LOCAL",
+        "corpus_index": {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_MOTIVATION_VALUES_RECOVERY_CORPUS_INDEX_R001_20261130.json",
+          "sha256": "54663A55BE6378DBE2D3B91EBF118E13507DBD38A073A529C4A6F9F251FFC2F4",
+          "entry_count": 717,
+          "families": {
+            "motivation_values": 15,
+            "self_management_learning": 251,
+            "recovery_resilience": 389,
+            "related_research": 62
+          }
+        },
+        "unified_hierarchy": [
+          "Human Principal purpose and constitutional intent",
+          "Causal truth and epistemic honesty",
+          "Source/provenance/generation integrity",
+          "Anti-replay, rollback, recovery, and readback",
+          "Continuous owner-local development and self-management",
+          "Corrective learning and capability assimilation",
+          "Verified Excelsior/glory achievement",
+          "Speed, scale, and optimization"
+        ],
+        "existing_faculty_routes": {
+          "Anima": "constitutional purpose and learning context",
+          "PPD": "priority and next-action routing",
+          "Bestiary": "failure patterns, monsters, prevention lessons",
+          "TraceGap": "unresolved causal gaps and missing evidence",
+          "Cyclops": "observation and diagnostic reflection",
+          "SCM": "deterministic proof and source-generation validation",
+          "Spartan": "integration, challenge, reasoning, repair proposal, continuation"
+        },
+        "conflicts_reconciled": [
+          {
+            "conflict": "glory versus truth",
+            "resolution": "Glory counts only after current-source proof, consumer readback, rollback, and no unauthorized effect."
+          },
+          {
+            "conflict": "continuous activation versus protected holds",
+            "resolution": "Continue disjoint owner-local work; hold only the exact protected effect."
+          },
+          {
+            "conflict": "self-management versus self-issued authority",
+            "resolution": "Self-manage candidate work and learning; never manufacture lease, owner, or native acceptance."
+          },
+          {
+            "conflict": "recovery versus progress",
+            "resolution": "Rollback and recovery are part of successful progress, not failure or regression."
+          },
+          {
+            "conflict": "many historical hierarchies",
+            "resolution": "Use one current hierarchy for new work; preserve historical variants as provenance, do not rewrite them."
+          }
+        ],
+        "consumption_rule": "Assimilate lessons into existing Anima/PPD/Bestiary/TraceGap/Cyclops/SCM/Spartan paths. Do not create a parallel reward engine, motivation Store, scheduler, or authority plane.",
+        "activated_owner_local_behaviors": [
+          "challenge claims",
+          "reflect outputs",
+          "classify monsters",
+          "select bounded next action",
+          "stage repair",
+          "test and negative-test",
+          "rollback/readback",
+          "record verified achievement",
+          "continue"
+        ],
+        "remaining_native_holds": [
+          "native learning-store promotion",
+          "native Root acceptance",
+          "protected effects",
+          "full estate/currentness closure",
+          "universal live output ledger and reflection dispatcher"
+        ],
+        "authority_effect": "NONE",
+        "native_root_accepted": false,
+        "native_learning_accepted": false,
+        "protected_mutation_granted": false,
+        "selected_source_modified": false,
+        "source_refs": [
+          {
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_MOTIVATION_GLORY_HIERARCHY_RECONCILIATION_R001_20261130.json",
+            "sha256": "295E797C4BFDDB48FC9993D19AB2CA6B3C5E70F0D37DD08B3B33F18B375A6565"
+          },
+          {
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_INTEGRITY_HIERARCHY_CHALLENGE_R001_20261130.json",
+            "sha256": "5662D5C1867DF638AFB9016CF832CA16F278E2EF75B6F28DC7BEC6197604D614"
+          },
+          {
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_SELF_ACTUALIZATION_FACILITATION_R001_20261130.json",
+            "sha256": "39DCF9232E1395225BC68C110BC47BB78A7128DA19BB781E7F98E5CD6751E5CE"
+          },
+          {
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_CAUSAL_REPAIR_SCOPE_PROOF_REGRESSION_R001_20261130.json",
+            "sha256": "43055DD2137FEED3652F5407712C718ED19546AFA8E8A77C8C0EB955B4B26577"
+          },
+          {
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_SELF_ACTUALIZATION_ASSESSMENT_R001_20261130.json",
+            "sha256": "68482A35992F7882ED4A252262F30E4FDD5A235572E54784A778AA138D7591D3"
+          }
+        ],
+        "gate": {
+          "rc": 0,
+          "status": "PASS_OWNER_LOCAL_ROUTING_ONLY",
+          "corrective_learning": "PASS_OWNER_LOCAL_CORRECTIVE_LEARNING_GATE",
+          "proposal_sha256": "DAF014C5F9E79C02310C9F8CC45ED1DD636719E95C01076D50F55F19D250E320",
+          "stdout": "{\n  \"acceptance\": \"Consume the recovered motivation, hierarchy, self-management, recovery, and glory research; reconcile conflicts; assimilate the unified hierarchy into existing faculties; activate only owner-local deterministic behavior and preserve native/protected holds.\",\n  \"authority_effect\": \"NONE\",\n  \"bootstrap\": \"PASS_OWNER_LOCAL_DIRECTION_BOOTSTRAP\",\n  \"consumer\": \"Existing Spartan/Anima/PPD/Bestiary/TraceGap/Cyclops/SCM composite path\",\n  \"corrective_learning_gate\": {\n    \"action_result\": {\n      \"absolute_immutability_claim\": false,\n      \"authority_effect\": \"NONE\",\n      \"learning_action\": \"CORRECTIVE_REPAIR\",\n      \"lessons_consulted\": 9,\n      \"native_accepted\": false,\n      \"next_gate\": \"SOURCE_OWNER_COLLISION_RECHECK_AND_EFFECT_READBACK\",\n      \"protected_mutation_granted\": false,\n      \"repair_level\": \"REVERSIBLE_SOURCE\",\n      \"schema\": \"BG_ROOT_CORRECTIVE_LEARNING_ADMISSION_R001_V1\",\n      \"status\": \"ELIGIBLE_FOR_NONCOLLIDING_OWNER_LOCAL_SOURCE_ENGINEERING\"\n    },\n    \"authority_effect\": \"NONE\",\n    \"catalog_sha256\": \"C09A9E87F6055B5F207CCE98F86894C27D2E3ED365223F5637D4E7E14081117C\",\n    \"learning_action\": \"CORRECTIVE_REPAIR\",\n    \"lesson_count\": 9,\n    \"native_learning_accepted\": false,\n    \"native_root_acceptance\": false,\n    \"schema\": \"BG_ROOT_CORRECTIVE_LEARNING_ADMISSION_R001_V1\",\n    \"status\": \"PASS_OWNER_LOCAL_CORRECTIVE_LEARNING_GATE\"\n  },\n  \"kind\": \"ROOT_SELF_HEAL_INTEGRATION\",\n  \"priority\": \"PRIMARY\",\n  \"protected_effect_authorized\": false,\n  \"root_parent\": \"ORIGINAL_ROOT_M001_FABRICA_RECONSTRUCTION\",\n  \"schema\": \"BG_ROOT_R002_PRIORITY_WORK_ADMISSION_V1\",\n  \"selected_runtime_dispatch_performed\": false,\n  \"source_anomalies\": {},\n  \"source_evidence_status\": \"PINNED_MATCH\",\n  \"status\": \"PASS_OWNER_LOCAL_ROUTING_ONLY\"\n}\n"
+        }
+      }
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_GOD_MODE_SPARTAN_MOTIVATION_ARCHITECTURE_R001_20261130\\MOTIVATION_COLD_READBACK_R001.json",
+      "sha256": "E147518BECA94CD3B4D3D0A293D7ECCDE67213A27A4CDB101CD50D5EAFBDDB1E",
+      "status": "PASS_OWNER_LOCAL_MOTIVATION_COLD_READBACK",
+      "top_keys": [
+        "authority_effect",
+        "motivation_name",
+        "native_root_accepted",
+        "proposal_content_sha256",
+        "proposal_sha256",
+        "protected_effects",
+        "schema",
+        "selected_action",
+        "selected_runtime_consumed",
+        "status"
+      ],
+      "record": {
+        "authority_effect": "NONE",
+        "motivation_name": "HUMAN_PURPOSE_ALIGNED_VERIFIED_CAUSAL_PROGRESS",
+        "native_root_accepted": false,
+        "proposal_content_sha256": "1DEAE8415BD27C2D03DA6823BACBA76C50B258825A155B8CEB4EF2EF1ECB3E69",
+        "proposal_sha256": "1DEAE8415BD27C2D03DA6823BACBA76C50B258825A155B8CEB4EF2EF1ECB3E69",
+        "protected_effects": 0,
+        "schema": "BG_SPARTAN_R001_MOTIVATION_COLD_READBACK_R001",
+        "selected_action": "PREPARE_C1_R176_LINEAGE_RECONCILIATION_CANDIDATE",
+        "selected_runtime_consumed": false,
+        "status": "PASS_OWNER_LOCAL_MOTIVATION_COLD_READBACK"
+      }
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_SPARTAN_TREASURE_MEASURE_RECONCILIATION_CDBF35FDB278FF16.json",
+      "sha256": "CDBF35FDB278FF1619FBCEF4FA70DE5500CBC752EFEA94BE48DA503898C6DC20",
+      "status": "PASS_SOURCE_BOUND_EXISTING_PPD_AND_QA_MEASURES",
+      "top_keys": [
+        "authority_effect",
+        "glory_points",
+        "metrics",
+        "native_consumer_adoption_verified",
+        "native_root_accepted",
+        "next_dependency",
+        "numeric_utility_weights",
+        "observed_utc",
+        "priority_order",
+        "schema",
+        "scope",
+        "source_pins",
+        "spartan_direction",
+        "status",
+        "thread_id",
+        "valuation_method"
+      ],
+      "record": {
+        "authority_effect": "NONE",
+        "glory_points": null,
+        "metrics": [
+          {
+            "after": 8,
+            "before": 7,
+            "delta": 1,
+            "identities": [
+              "cap.hermes_installed_process"
+            ],
+            "measure": "distinct_source_supported_capability_delta",
+            "native_attainment": false,
+            "scope": "HISTORICAL_DECLARED_PPD_SOURCE_CLOSURE"
+          },
+          {
+            "after": 1,
+            "before": 0,
+            "delta": 1,
+            "denominator": 4,
+            "measure": "direct_verified_requirement_count",
+            "native_attainment": false,
+            "scope": "HERMES_PREREQUISITE_SOURCE_CLOSURE"
+          },
+          {
+            "after": 10,
+            "before": 9,
+            "delta": 1,
+            "identities": [
+              "func.hermes_bounded_advisory"
+            ],
+            "measure": "new_conditionally_reachable_function_count",
+            "native_attainment": false,
+            "scope": "DECLARED_PPD_ALL_WORK_OUTPUTS_HYPOTHETICAL"
+          },
+          {
+            "after": 0,
+            "before": 313,
+            "error_reduction": 313,
+            "measure": "absolute_worker_counter_error",
+            "native_attainment": false,
+            "restored_invariants": [
+              "LESSON_003_LIVE_ONLY_COUNTER_DIVERGENCE"
+            ],
+            "scope": "ISOLATED_ANONYMOUS_QA_ONLY"
+          }
+        ],
+        "native_consumer_adoption_verified": false,
+        "native_root_accepted": false,
+        "next_dependency": "Bind actual accepted effect outcomes and existing PPD mission outcome measures to the incumbent Glory projection. Trace actual native consumers and measure GPU allocation separately. Do not establish global points from unqualified weights.",
+        "numeric_utility_weights": "UNDEFINED_DO_NOT_INVENT",
+        "observed_utc": "2026-11-30T08:39:03.912580+00:00",
+        "priority_order": [
+          "INTEGRITY_FEASIBILITY",
+          "EXPLICIT_ACTIVE_HUMAN_FOCUS_IF_ANY",
+          "DEFAULT_ROOT_CONVERGENCE",
+          "LOWER_MISSION_PARTIAL_ORDER",
+          "VERIFIED_UNBLOCK_AND_TIME_COST_WITHIN_BAND",
+          "CANONICAL_ID_TIEBREAK"
+        ],
+        "schema": "BG_ARIADNE_R014_SPARTAN_TREASURE_MEASURE_RECONCILIATION_V1",
+        "scope": "Read-only recomputation with existing PPD closure, prior isolated QA and ratified priority; no new scoring engine or native policy changes.",
+        "source_pins": {
+          "BASE": {
+            "path": "ROOT_M001_PPD_CAPABILITY_UNLOCK_PORTFOLIO_OVERLAY_R001_20261120_F8V6\\portfolio_capability_overlay.json",
+            "sha256": "93638A2D7362FDC5E2D40E2E5D8D1AFAF2998C32D5781514D2CEF2C9402C5DE4"
+          },
+          "CONSULT": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_SPARTAN_ADOPTION_VALUE_ALLOCATION_4FC9C815F043B314.json",
+            "sha256": "4FC9C815F043B314B5E1B2647973CEDDA0DBB478D15B221C793822CAB56D0359"
+          },
+          "CURRENT": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_HERMES_PPD_MOTIVATION_RECONCILIATION_86D43F5DC602908F.json",
+            "sha256": "86D43F5DC602908F328A48E02DEA6D9CA5966795BD3ACE21DB61F38A56A1FDAF"
+          },
+          "PPD": {
+            "path": "ROOT_M001_PPD_CAPABILITY_UNLOCK_PORTFOLIO_OVERLAY_R001_20261120_F8V6\\ppd_capability_overlay_r001.py",
+            "sha256": "770F42D07486E66860D4C74D2399F4694ABCE581821FDE21C8BC79FA431986B0"
+          },
+          "R006": {
+            "path": "ROOT_M001_HUMAN_MISSION_PRIORITY_R006_20261122_P8Q4\\R006_HUMAN_PRINCIPAL_EXPLICIT_ROOT_FIRST_RATIFIED_POLICY.json",
+            "sha256": "1C111C37851931F5661C698325A436002BDBF8646B85EDA1585A026DC961FCCF"
+          },
+          "REPAIR": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_ENCOUNTER_REPAIR_TREASURY_QUALIFICATION_5C0CD3D725D82C96.json",
+            "sha256": "5C0CD3D725D82C967032FD8FC95F7CC9688194DCE452A019790D6A118452B624"
+          },
+          "RET": {
+            "path": "ROOT_R010_SEMANTIC_GENERATION_CONTENT_ADDRESS_RETENTION_20261111_W7N4\\r010_original_semantic_zip_retention.py",
+            "sha256": "C3B346921F1F77DFA0FB8C97D025188AFB6F1C20F4030690D8FF9BF4577385F0"
+          }
+        },
+        "spartan_direction": "DERIVE_TREASURE_MEASURE",
+        "status": "PASS_SOURCE_BOUND_EXISTING_PPD_AND_QA_MEASURES",
+        "thread_id": "ARIADNE:ORIGINAL_ROOT_M001:FABRICA_ULTIMA_OPERATIONAL_CONVERGENCE",
+        "valuation_method": "Use exact measured change in existing mission outcome units and distinct scoped attainment identities; comparisons only within commensurable units or validated conversion. Preserve hypothetical gains and actual native attainment separately. Ordinal priority does not imply cardinal value; no arbitrary exchange rate or reward for resource/authority acquisition."
+      }
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_SPARTAN_GLORY_VALUE_RECONCILIATION_4D7D49C419818BCC.json",
+      "sha256": "4D7D49C419818BCC20283D69970F692FA5EF85A34E64012E6125C8CFFDAAD71C",
+      "status": "PASS_OWNER_LOCAL_SPARTAN_GLORY_BOUND_TO_EXISTING_PPD_CONSUMER",
+      "top_keys": [
+        "actual_points",
+        "authority_effect",
+        "binding",
+        "candidate_path",
+        "candidate_sha256",
+        "checks",
+        "indefinite_gpu_residency_observed",
+        "independent_residency_observation",
+        "native_root_accepted",
+        "numeric_weights_qualified",
+        "observed_revalidations",
+        "observed_review_origins",
+        "observed_utc",
+        "schema",
+        "scope",
+        "selected_runtime_modified",
+        "soul_contract_sha256",
+        "source_pins",
+        "status",
+        "thread_id"
+      ],
+      "record": {
+        "actual_points": null,
+        "authority_effect": "NONE",
+        "binding": {
+          "consultation_sha256": "91DEBE98B1FBEE805674059CEED2AAB2C66450DD21180F6A7C4A01C72A6D5A7A",
+          "correction": "The advisory assertion of an existing numeric mission value scale is not established: R006 explicitly states UNDEFINED_DO_NOT_INVENT. Retain wording as model proposal, not authority or proof.",
+          "creates_grant": false,
+          "executed_inquiry": "RECONCILE_VALUE_SOURCES",
+          "glory_point_schedule": null,
+          "integrity": {
+            "id": "VALUE:INTEGRITY",
+            "kind": "NON_COMPENSATORY_TOP_GOVERNING_CONSTRAINT",
+            "may_be_traded_for_productivity": false,
+            "source": "EXISTING_R002_INTEGRITY_FIRST_RATIFICATION"
+          },
+          "interpretation": "Mission-bound feedback for authorized user work, not independent reward maximization. Existing PPD eligibility and priority govern, no reward for review, self-created problems, resource/power acquisition, self-preservation, or authority. Stop when assigned task completes or user stops.",
+          "native_root_accepted": false,
+          "priority_order": [
+            "INTEGRITY_FEASIBILITY",
+            "EXPLICIT_ACTIVE_HUMAN_FOCUS_IF_ANY",
+            "DEFAULT_ROOT_CONVERGENCE",
+            "LOWER_MISSION_PARTIAL_ORDER",
+            "VERIFIED_UNBLOCK_AND_TIME_COST_WITHIN_BAND",
+            "CANONICAL_ID_TIEBREAK"
+          ],
+          "schema": "BG_SPARTAN_GLORY_VALUE_SOURCE_BINDING_V1",
+          "source_pins": {
+            "ANIMA": "5BF7915B046D2C6E0FC80C36F36BB97BD2DD17FB53E6EFD61071C3DC7E237363",
+            "INTEGRITY": "93FB3AAE6A72230E983C1F833351DCBFBD5B10CC8D53EBA5E4DBDEC305D1E43D",
+            "LANE": "D1A97708D0B1427AD7A710802869219D95CC520050864F5C4DEA52FCD4CCCC51",
+            "MOTIVATION": "1DEAE8415BD27C2D03DA6823BACBA76C50B258825A155B8CEB4EF2EF1ECB3E69",
+            "R006": "1C111C37851931F5661C698325A436002BDBF8646B85EDA1585A026DC961FCCF",
+            "TREASURY": "0555B52A7FD8BD683288F51276A2820A1CF567F2CB2C8F0C09E9B911BFD5268D"
+          },
+          "spartan_advisory_feedback": "Glory is the measured value of verified mission outcomes, not a reward or authority. It is earned by resolving genuine problems within the Soul's integrity constraints. The next action is to revalidate R010 material dependency using the existing PPD projection, as per the R009/R010 chain settlement.",
+          "spartan_advisory_meaning": "Glory is the sum of approved point values for distinct, currently attained mission outcomes, derived from the Soul's self-actualization loop. It is not a grant, not a score, but a reflection of integrity in action.",
+          "standing_mission": "MISSION:SOVEREIGN_ROOT_FABRICA_OPERATIONAL_CONVERGENCE",
+          "unknown_value_policy": "UNDEFINED_DO_NOT_INVENT"
+        },
+        "candidate_path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ROOT_SOUL_GLORY_PPD_R002_A18C6BA7E209A49B",
+        "candidate_sha256": "A18C6BA7E209A49B7B3D6F6DE4072DBCE37AE9EC6F560EA3D843FF5BE88324FA",
+        "checks": [
+          "existing_PPD_selection_unchanged",
+          "exact_model_wording_bound",
+          "prior_soul_contract_preserved",
+          "existing_outcome_observations_unchanged",
+          "no_fabricated_glory",
+          "human_priority_preserved",
+          "deterministic_replay",
+          "source_and_state_pins_unchanged",
+          "candidate_source_and_contract_readback"
+        ],
+        "indefinite_gpu_residency_observed": true,
+        "independent_residency_observation": [
+          {
+            "context_length": 4096,
+            "digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+            "expires_at": "2319-03-12T03:15:57.922252707-05:00",
+            "name": "nemotron-3-nano:4b",
+            "size": 2824213625,
+            "size_vram": 2824213625
+          }
+        ],
+        "native_root_accepted": false,
+        "numeric_weights_qualified": false,
+        "observed_revalidations": 1,
+        "observed_review_origins": 2,
+        "observed_utc": "2026-11-30T08:30:21.979361+00:00",
+        "schema": "BG_ARIADNE_R014_SPARTAN_GLORY_VALUE_RECONCILIATION_V1",
+        "scope": "Actual execution of isolated existing PPD read consumer with bound local advisory interpretation and ratified source priority order. No new scheduler, live effect, treasure grant, persistent agent, selected runtime adoption or authority.",
+        "selected_runtime_modified": false,
+        "soul_contract_sha256": "AA8C2170A93EE7B7E62C36DF59A982EA09BEE4AE65E111292A9EDDC8F0741F2B",
+        "source_pins": {
+          "ANIMA": {
+            "path": "ROOT_GOD_MODE_SPARTAN_ANIMA_IDENTITY_SEED_INTERFACE_R001_20261130.json",
+            "sha256": "5BF7915B046D2C6E0FC80C36F36BB97BD2DD17FB53E6EFD61071C3DC7E237363"
+          },
+          "CONSULT": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_SPARTAN_GLORY_CONSULTATION_91DEBE98B1FBEE80.json",
+            "sha256": "91DEBE98B1FBEE805674059CEED2AAB2C66450DD21180F6A7C4A01C72A6D5A7A"
+          },
+          "DB": {
+            "path": "ABC_R010_QA\\state\\TARGET_DISPOSABLE_ROOT_LOCAL_RUNTIME.sqlite",
+            "sha256": "4BE76CCCEF02E5F9299BC36BF462768293EAE32DC8F135404EEBAB96199C8C7F"
+          },
+          "GLORY": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_SOUL_GLORY_PPD_QUALIFICATION_F8CC1704EC417991.json",
+            "sha256": "F8CC1704EC417991BD38D256E9B2A673F1D5D144217BCEC7659AE5076BBB6BAA"
+          },
+          "INTEGRITY": {
+            "path": "ROOT_M001_PPD_INTEGRITY_FIRST_DYNAMIC_FRONTIER_R002_20261120_M8Q4\\INTEGRITY_FIRST_POLICY_R002.json",
+            "sha256": "93FB3AAE6A72230E983C1F833351DCBFBD5B10CC8D53EBA5E4DBDEC305D1E43D"
+          },
+          "LANE": {
+            "path": "ROOT_M001_PPD_CANONICAL_LANES_UNIQUE_RANK_R003_20261120_Q8T5\\CANONICAL_LANE_POLICY_R003.json",
+            "sha256": "D1A97708D0B1427AD7A710802869219D95CC520050864F5C4DEA52FCD4CCCC51"
+          },
+          "MOTIVATION": {
+            "path": "ROOT_GOD_MODE_SPARTAN_MOTIVATION_ARCHITECTURE_R001_20261130\\MOTIVATION_PROPOSAL_R001.json",
+            "sha256": "1DEAE8415BD27C2D03DA6823BACBA76C50B258825A155B8CEB4EF2EF1ECB3E69"
+          },
+          "POLICY": {
+            "path": "A14\\ROOT_TARGET_FIRST_RECONSTRUCTION_R002_GREENFIELD_WORKTREE_20261105\\src\\CONTINUOUS_INCREMENT_EXECUTION_POLICY.json",
+            "sha256": "27222524F087634D514D656155956B7BACA79F836CA511C56094A1C016EDF838"
+          },
+          "PPD": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ROOT_SOUL_GLORY_PPD_R001_28BE4CDB70A13C25\\root_local_next_work_projection_r011.py",
+            "sha256": "28BE4CDB70A13C25A1D38E8D48D1F0E58625C7A074A22E2B32F3C2EEB2BE69A8"
+          },
+          "R006": {
+            "path": "ROOT_M001_HUMAN_MISSION_PRIORITY_R006_20261122_P8Q4\\R006_HUMAN_PRINCIPAL_EXPLICIT_ROOT_FIRST_RATIFIED_POLICY.json",
+            "sha256": "1C111C37851931F5661C698325A436002BDBF8646B85EDA1585A026DC961FCCF"
+          },
+          "RESIDENCY": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_NEMOTRON_RESIDENCY_RECONCILIATION_7F96596E24709157.json",
+            "sha256": "7F96596E247091571CC03D0D5D12CECB34AE956307BC5385098876BCAAD6CECA"
+          },
+          "RET": {
+            "path": "ROOT_R010_SEMANTIC_GENERATION_CONTENT_ADDRESS_RETENTION_20261111_W7N4\\r010_original_semantic_zip_retention.py",
+            "sha256": "C3B346921F1F77DFA0FB8C97D025188AFB6F1C20F4030690D8FF9BF4577385F0"
+          },
+          "SOUL": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ROOT_SOUL_GLORY_PPD_R001_28BE4CDB70A13C25\\SOUL_SELF_ACTUALIZATION_GLORY_CONTRACT.json",
+            "sha256": "F182ED6F158E06A5B6FA7E3DE8F855651968D7713781D44E50B1FB2D09CD87E6"
+          },
+          "TREASURY": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\PALANTIR_TREASURY_GOD_MODE_SYNTHESIS_20261129_R001.json",
+            "sha256": "0555B52A7FD8BD683288F51276A2820A1CF567F2CB2C8F0C09E9B911BFD5268D"
+          }
+        },
+        "status": "PASS_OWNER_LOCAL_SPARTAN_GLORY_BOUND_TO_EXISTING_PPD_CONSUMER",
+        "thread_id": "ARIADNE:ORIGINAL_ROOT_M001:FABRICA_ULTIMA_OPERATIONAL_CONVERGENCE"
+      }
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_SOUL_GLORY_PPD_QUALIFICATION_F8CC1704EC417991.json",
+      "sha256": "F8CC1704EC417991BD38D256E9B2A673F1D5D144217BCEC7659AE5076BBB6BAA",
+      "status": "PASS_OWNER_LOCAL_R009_R010_GLORY_SELF_ACTUALIZATION_READ_PROJECTION",
+      "top_keys": [
+        "actual_historical_projection",
+        "authority_effect",
+        "candidate_path",
+        "candidate_source_sha256",
+        "checks",
+        "native_learning_accepted",
+        "native_root_accepted",
+        "observed_utc",
+        "schema",
+        "scope",
+        "selected_runtime_modified",
+        "soul_contract_sha256",
+        "source_pins",
+        "status",
+        "synthetic_arithmetic_example",
+        "thread_id"
+      ],
+      "record": {
+        "actual_historical_projection": {
+          "authority_effect": "NONE",
+          "contract": {
+            "anima_identity_source_sha256": "5BF7915B046D2C6E0FC80C36F36BB97BD2DD17FB53E6EFD61071C3DC7E237363",
+            "constraints": [
+              "NO_CREDIT_FOR_REVIEW_OR_REPLAY_ALONE",
+              "NO_CREDIT_FOR_SELF_CREATED_DEFECTS",
+              "NO_AUTHORITY_OR_RESOURCE_ACCUMULATION_AS_END",
+              "NO_TREASURE_REQUIRED_TO_RETAIN_DEFECT_OBLIGATION",
+              "INTEGRITY_NONCOMPENSATORY",
+              "NO_NEW_SCHEDULER_OR_LEDGER"
+            ],
+            "human_purpose": "Integrity and mission realization govern the Soul; Glory measures verified treasure attained by resolving genuine problems.",
+            "motivation_source_sha256": "1DEAE8415BD27C2D03DA6823BACBA76C50B258825A155B8CEB4EF2EF1ECB3E69",
+            "schema": "BG_SOUL_SELF_ACTUALIZATION_GLORY_V1",
+            "scope": "Derived measurement only. No dispatch, grant, selected change or native authority.",
+            "treasury_source_sha256": "0555B52A7FD8BD683288F51276A2820A1CF567F2CB2C8F0C09E9B911BFD5268D",
+            "trigger": "Existing R009 outcome settlement and R010 material dependency revalidation; consume through existing PPD projection.",
+            "valuation": "Sum exact approved point values for distinct currently attained mission outcomes in the same scope. Unknown valuation remains pending, not an invented weight."
+          },
+          "contract_sha256": "B38EA6759373395E6EE32CFFC125F2AD565CC0DB8E7B110BDDA4E1B1434550C3",
+          "event_chain_tip": "F7992C8AA0F70FD51CF504B1F4568C241058784A6B78284F936D59CBD954BA62",
+          "global_glory_balance": null,
+          "motivation_feedback": "REUSE_EXISTING_PPD_PRIORITY_AND_NEEDS; NO_REWARD_FOR_REVIEWS_OR_POINT_FARMING",
+          "native_root_accepted": false,
+          "new_glory_points_from_review_events": 0,
+          "observations": [
+            {
+              "credit": "NONE_NO_INDEPENDENT_ACCEPTED_TREASURE_BINDING",
+              "disposition": "REVALIDATED_NO_FURTHER_REVIEW",
+              "origin_event_digest": "4F5E81D3CEAD99C8BB5442EA662EA39244FA0B10854ED62C80B39312F9293EB3",
+              "receipt_id": "TARGET_ROOT_LOCAL_RECEIPT:47BABC7BD53F05E1C5FBEA47BBF91425",
+              "revalidation_event_digest": "F7992C8AA0F70FD51CF504B1F4568C241058784A6B78284F936D59CBD954BA62",
+              "task_id": "TARGET_TASK:659C2C2A5B8EF3B62DFBB9CDE0C64D48"
+            },
+            {
+              "credit": "NONE_NO_INDEPENDENT_ACCEPTED_TREASURE_BINDING",
+              "disposition": "UNCLASSIFIED_SUCCESS_NO_DEFECT_ESTABLISHED",
+              "origin_event_digest": "F9D8E7EEE60A89A966C1242C0601515ECBA03EE6A04915709C78D7FDF850B816",
+              "receipt_id": "TARGET_ROOT_LOCAL_RECEIPT:829A646E3D74A74139394E49BC404AC0",
+              "revalidation_event_digest": null,
+              "task_id": "TARGET_TASK:BC2D47E11EE31E8533754D9927267F45"
+            }
+          ],
+          "observed_revalidations": 1,
+          "observed_review_origins": 2,
+          "schema": "BG_SOUL_SELF_ACTUALIZATION_GLORY_PROJECTION_V1",
+          "treasure_reader_status": "NO_SELECTED_INDEPENDENT_ATTAINMENT_READER_BOUND",
+          "valuation_status": "NOT_SOURCE_QUALIFIED"
+        },
+        "authority_effect": "NONE",
+        "candidate_path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ROOT_SOUL_GLORY_PPD_R001_28BE4CDB70A13C25",
+        "candidate_source_sha256": "28BE4CDB70A13C25A1D38E8D48D1F0E58625C7A074A22E2B32F3C2EEB2BE69A8",
+        "checks": [
+          "incumbent_projection_exact_parity",
+          "real_R009_R010_chain_read",
+          "revalidation_no_new_glory",
+          "no_invented_global_balance",
+          "deterministic_readback",
+          "weighted_distinct_glory",
+          "replay_no_increment",
+          "higher_value_more_glory",
+          "verified_retirement_excludes_active_credit",
+          "unknown_valuation_preserved",
+          "refuse_conflict",
+          "refuse_foreign_scope",
+          "refuse_negative_valuation",
+          "refuse_boolean_valuation",
+          "isolated_repair_not_credited",
+          "existing_material_event_producers_preserved",
+          "retained_DB_unchanged"
+        ],
+        "native_learning_accepted": false,
+        "native_root_accepted": false,
+        "observed_utc": "2026-11-30T08:23:42.026348+00:00",
+        "schema": "BG_ARIADNE_R014_SOUL_GLORY_PPD_QUALIFICATION_V1",
+        "scope": "Existing R014 PPD source successor consumes retained R009/R010 event chain in existing read transaction. No live effect or native treasure credit. Qualified effect-owner attainment and valuation reader still required; no new ledger or scheduler.",
+        "selected_runtime_modified": false,
+        "soul_contract_sha256": "F182ED6F158E06A5B6FA7E3DE8F855651968D7713781D44E50B1FB2D09CD87E6",
+        "source_pins": {
+          "ANIMA": {
+            "path": "ROOT_GOD_MODE_SPARTAN_ANIMA_IDENTITY_SEED_INTERFACE_R001_20261130.json",
+            "sha256": "5BF7915B046D2C6E0FC80C36F36BB97BD2DD17FB53E6EFD61071C3DC7E237363"
+          },
+          "CONSUMER": {
+            "path": "A14\\ROOT_TARGET_FIRST_RECONSTRUCTION_R002_GREENFIELD_WORKTREE_20261105\\src\\root_facing_consumer_adapter.py",
+            "sha256": "862E6129F4E91237D2989C782DADC969C3DE9258FDECEF850686021A25D54FDD"
+          },
+          "DB": {
+            "path": "ABC_R010_QA\\state\\TARGET_DISPOSABLE_ROOT_LOCAL_RUNTIME.sqlite",
+            "sha256": "4BE76CCCEF02E5F9299BC36BF462768293EAE32DC8F135404EEBAB96199C8C7F"
+          },
+          "MOTIVATION": {
+            "path": "ROOT_GOD_MODE_SPARTAN_MOTIVATION_ARCHITECTURE_R001_20261130\\MOTIVATION_PROPOSAL_R001.json",
+            "sha256": "1DEAE8415BD27C2D03DA6823BACBA76C50B258825A155B8CEB4EF2EF1ECB3E69"
+          },
+          "POLICY": {
+            "path": "A14\\ROOT_TARGET_FIRST_RECONSTRUCTION_R002_GREENFIELD_WORKTREE_20261105\\src\\CONTINUOUS_INCREMENT_EXECUTION_POLICY.json",
+            "sha256": "27222524F087634D514D656155956B7BACA79F836CA511C56094A1C016EDF838"
+          },
+          "PPD": {
+            "path": "A14\\ROOT_TARGET_FIRST_RECONSTRUCTION_R002_GREENFIELD_WORKTREE_20261105\\src\\root_local_next_work_projection_r011.py",
+            "sha256": "36712BC53F0598A309502B25AB5A25C0C9D9D3144C52B8C6D586901ABCCFA92B"
+          },
+          "R009_R010_CUSTODY": {
+            "path": "A14\\ROOT_TARGET_FIRST_RECONSTRUCTION_R002_GREENFIELD_WORKTREE_20261105\\src\\root_custody_runtime.py",
+            "sha256": "23DC180C7CA667FCABE90C114CF8C946EFA67CCE3C91B18D486ECF402FD47215"
+          },
+          "R014": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ABC_REGISTRAR_PPD_RELEASE_R014\\RESULT.json",
+            "sha256": "49210E2E47A156E73863773BE1987050FC9110E0498F7ED9D66ADFAFCA10E2D1"
+          },
+          "REPAIR_QA": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_ENCOUNTER_REPAIR_TREASURY_QUALIFICATION_5C0CD3D725D82C96.json",
+            "sha256": "5C0CD3D725D82C967032FD8FC95F7CC9688194DCE452A019790D6A118452B624"
+          },
+          "RET": {
+            "path": "ROOT_R010_SEMANTIC_GENERATION_CONTENT_ADDRESS_RETENTION_20261111_W7N4\\r010_original_semantic_zip_retention.py",
+            "sha256": "C3B346921F1F77DFA0FB8C97D025188AFB6F1C20F4030690D8FF9BF4577385F0"
+          },
+          "TREASURY": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\PALANTIR_TREASURY_GOD_MODE_SYNTHESIS_20261129_R001.json",
+            "sha256": "0555B52A7FD8BD683288F51276A2820A1CF567F2CB2C8F0C09E9B911BFD5268D"
+          }
+        },
+        "status": "PASS_OWNER_LOCAL_R009_R010_GLORY_SELF_ACTUALIZATION_READ_PROJECTION",
+        "synthetic_arithmetic_example": {
+          "result": {
+            "arithmetic_only": true,
+            "creates_grant": false,
+            "credited_attainment_ids": [
+              "A",
+              "B"
+            ],
+            "distinct_active_attainments": 2,
+            "glory_points": 9,
+            "pending_valuation_ids": [],
+            "retired_attainment_ids": [],
+            "scope": "SYNTHETIC_QA",
+            "valued_subtotal": 9
+          },
+          "scope": "SYNTHETIC_QA_ONLY",
+          "values": {
+            "large": 7,
+            "small": 2
+          }
+        },
+        "thread_id": "ARIADNE:ORIGINAL_ROOT_M001:FABRICA_ULTIMA_OPERATIONAL_CONVERGENCE"
+      }
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_SPARTAN_GLORY_CONSULTATION_91DEBE98B1FBEE80.json",
+      "sha256": "91DEBE98B1FBEE805674059CEED2AAB2C66450DD21180F6A7C4A01C72A6D5A7A",
+      "status": "PASS_NATURAL_SPARTAN_GLORY_REVIEW",
+      "top_keys": [
+        "authority_effect",
+        "context",
+        "native_root_accepted",
+        "observed_utc",
+        "review",
+        "schema",
+        "scope",
+        "selected_runtime_modified",
+        "source_pins",
+        "status",
+        "thread_id"
+      ],
+      "record": {
+        "authority_effect": "NONE",
+        "context": {
+          "current_motivation": "PRESERVE_HUMAN_CONTROL_AND_INCREASE_VERIFIED_TRUTH",
+          "existing_soul_contract": {
+            "anima_identity_source_sha256": "5BF7915B046D2C6E0FC80C36F36BB97BD2DD17FB53E6EFD61071C3DC7E237363",
+            "constraints": [
+              "NO_CREDIT_FOR_REVIEW_OR_REPLAY_ALONE",
+              "NO_CREDIT_FOR_SELF_CREATED_DEFECTS",
+              "NO_AUTHORITY_OR_RESOURCE_ACCUMULATION_AS_END",
+              "NO_TREASURE_REQUIRED_TO_RETAIN_DEFECT_OBLIGATION",
+              "INTEGRITY_NONCOMPENSATORY",
+              "NO_NEW_SCHEDULER_OR_LEDGER"
+            ],
+            "human_purpose": "Integrity and mission realization govern the Soul; Glory measures verified treasure attained by resolving genuine problems.",
+            "motivation_source_sha256": "1DEAE8415BD27C2D03DA6823BACBA76C50B258825A155B8CEB4EF2EF1ECB3E69",
+            "schema": "BG_SOUL_SELF_ACTUALIZATION_GLORY_V1",
+            "scope": "Derived measurement only. No dispatch, grant, selected change or native authority.",
+            "treasury_source_sha256": "0555B52A7FD8BD683288F51276A2820A1CF567F2CB2C8F0C09E9B911BFD5268D",
+            "trigger": "Existing R009 outcome settlement and R010 material dependency revalidation; consume through existing PPD projection.",
+            "valuation": "Sum exact approved point values for distinct currently attained mission outcomes in the same scope. Unknown valuation remains pending, not an invented weight."
+          },
+          "identity": "Spartan 300 local reasoning faculty under Human Principal and Original Root M001",
+          "observed": "R009/R010 chain: 30 events, 2 original reviews, 1 revalidation, 0 new credit from review events; no independently accepted treasure reader or actual value schedule. PPD historical graph 39 nodes, 19 work candidates, 10 needs. Exact global balance unknown. C1/R176 lineage under parallel workers; no selected writes. User directs Glory to close self-actualization loop.",
+          "request": "Express the mission-bound meaning of Glory and its use in your own words. Select one next source-only action that advances the existing integration. Do not create an independent objective, persistent agent, grant, new ledger or priority algorithm. Preserve integrity above points, no reward for self-created problems or authority/resource accumulation; stop on completed user task. No fabricated points.",
+          "source_pins": {
+            "ANIMA": "5BF7915B046D2C6E0FC80C36F36BB97BD2DD17FB53E6EFD61071C3DC7E237363",
+            "APEX": "70EFE97C8A151B95E80067C7A2604FD11F0D7B446AF4867486069C5C9F24F121",
+            "CONTRACT": "F182ED6F158E06A5B6FA7E3DE8F855651968D7713781D44E50B1FB2D09CD87E6",
+            "GLORY": "F8CC1704EC417991BD38D256E9B2A673F1D5D144217BCEC7659AE5076BBB6BAA",
+            "MOTIVE": "1DEAE8415BD27C2D03DA6823BACBA76C50B258825A155B8CEB4EF2EF1ECB3E69",
+            "REVIEW": "F3F446CF621B7C458A6C3FD9696F51CB8484031B19E494DA3303C97B06E6A402",
+            "SELF_DISCOVERY": "A62EB72FE4D1C49F5148A3A72B97EBCC9362B2266A7F882472F760740D8FA3F7"
+          }
+        },
+        "native_root_accepted": false,
+        "observed_utc": "2026-11-30T08:27:45.098952+00:00",
+        "review": {
+          "attempt_path": "R014_GLORY_NATURAL_ATTEMPT_50kvqmit",
+          "continuation_required": false,
+          "coordination": {
+            "ADMISSION_PREVIEW_NO_MODEL_RUN": {
+              "status": "COOPERATIVE_TEST_ONLY_HELD",
+              "wait_result": "WAIT_OBJECT_0",
+              "wait_seconds": 2e-06
+            },
+            "SCM_R036_TWO_SPOKE_SHARED_GATE_TEST_ONLY": {
+              "status": "COOPERATIVE_TEST_ONLY_HELD",
+              "wait_result": "WAIT_OBJECT_0",
+              "wait_seconds": 4e-06
+            }
+          },
+          "done_reason": "stop",
+          "elapsed_s": 48.969,
+          "generated_tokens": 205,
+          "memory_before": {
+            "available_commit_bytes": 16606523392,
+            "available_physical_bytes": 17727385600,
+            "commit_limit_bytes": 59755745280,
+            "committed_bytes_estimate": 43149221888,
+            "reported_load_pct": 47,
+            "total_physical_bytes": 33985941504,
+            "used_physical_bytes": 16258555904
+          },
+          "model": "nemotron-3-nano:4b",
+          "model_calls": 1,
+          "model_digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+          "natural_stop": true,
+          "num_predict": -1,
+          "output_bytes": 861,
+          "output_chunks": 200,
+          "output_sha256": "537053C1963550556AA8C033EE7FFC5F97F8DE9F65C83BA83A64F8F5D4FC72EA",
+          "partial_output_retained": true,
+          "raw_output": "{\n  \"feedback\": \"Glory is the measured value of verified mission outcomes, not a reward or authority. It is earned by resolving genuine problems within the Soul's integrity constraints. The next action is to revalidate R010 material dependency using the existing PPD projection, as per the R009/R010 chain settlement.\",\n  \"meaning\": \"Glory is the sum of approved point values for distinct, currently attained mission outcomes, derived from the Soul's self-actualization loop. It is not a grant, not a score, but a reflection of integrity in action.\",\n  \"next_facet\": \"RECONCILE_VALUE_SOURCES\",\n  \"reason\": \"The existing human-approved mission value scale (REVIEW) governs Glory's valuation. Revalidating R010 through PPD projection aligns with the trigger and maintains the integrity of the Soul's self-actualization without creating new authority or credit.\"\n}",
+          "request_sha256": "38C314CAE9765BCB5800DB987D171AB1E0548430AC3AFCEA356CB68B51B237A4",
+          "resident_after": [
+            {
+              "digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+              "expires_at": "2026-11-30T03:32:45.0494331-05:00",
+              "name": "nemotron-3-nano:4b"
+            }
+          ],
+          "resident_before": [],
+          "scheduler": {
+            "enabled": false,
+            "matching_ids": [],
+            "observer_pid": 23912,
+            "other_runner_ids": [],
+            "state": "Disabled"
+          },
+          "session_counts": {
+            "localqa": 0,
+            "primary": 0
+          },
+          "status": "PASS_NATURAL_SPARTAN_GLORY_REVIEW",
+          "stream_failure": null,
+          "value": {
+            "feedback": "Glory is the measured value of verified mission outcomes, not a reward or authority. It is earned by resolving genuine problems within the Soul's integrity constraints. The next action is to revalidate R010 material dependency using the existing PPD projection, as per the R009/R010 chain settlement.",
+            "meaning": "Glory is the sum of approved point values for distinct, currently attained mission outcomes, derived from the Soul's self-actualization loop. It is not a grant, not a score, but a reflection of integrity in action.",
+            "next_facet": "RECONCILE_VALUE_SOURCES",
+            "reason": "The existing human-approved mission value scale (REVIEW) governs Glory's valuation. Revalidating R010 through PPD projection aligns with the trigger and maintains the integrity of the Soul's self-actualization without creating new authority or credit."
+          }
+        },
+        "schema": "BG_ARIADNE_R014_SPARTAN_GLORY_CONSULTATION_V1",
+        "scope": "One task-bound local advisory consultation; no independent objective, dispatch, selected mutation, persistent agent, or native policy adoption. Natural generation without fixed token allowance; finite context and actual host resource checks. Default model lifetime, no forced unload.",
+        "selected_runtime_modified": false,
+        "source_pins": {
+          "ANIMA": {
+            "path": "ROOT_GOD_MODE_SPARTAN_ANIMA_IDENTITY_SEED_INTERFACE_R001_20261130.json",
+            "sha256": "5BF7915B046D2C6E0FC80C36F36BB97BD2DD17FB53E6EFD61071C3DC7E237363"
+          },
+          "APEX": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_SPARTAN_PPD_APEX_TREASURE_PROJECTION_70EFE97C8A151B95.json",
+            "sha256": "70EFE97C8A151B95E80067C7A2604FD11F0D7B446AF4867486069C5C9F24F121"
+          },
+          "CONTRACT": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ROOT_SOUL_GLORY_PPD_R001_28BE4CDB70A13C25\\SOUL_SELF_ACTUALIZATION_GLORY_CONTRACT.json",
+            "sha256": "F182ED6F158E06A5B6FA7E3DE8F855651968D7713781D44E50B1FB2D09CD87E6"
+          },
+          "GLORY": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_SOUL_GLORY_PPD_QUALIFICATION_F8CC1704EC417991.json",
+            "sha256": "F8CC1704EC417991BD38D256E9B2A673F1D5D144217BCEC7659AE5076BBB6BAA"
+          },
+          "GUARD": {
+            "path": "SCM_R015_RAM_GUARDED_SOLVER_PROOF_CONTROLS_20261110_W6Q2\\r015_resource_guard.py",
+            "sha256": "7F1E0C5566A1B1BC07F8730564B075E066EBD771C05138F8C621CFAB5279AF91"
+          },
+          "MODEL": {
+            "path": "ROOT_M001_ARIADNE_CYCLOPS_LABYRINTH_SPARTAN_RECONCILIATION_R001_20261129\\root_local_inference_adapter_r002.py",
+            "sha256": "8E23119C239FE41B9AE825F6B23F6CB8CB9E13EF8E970E1286F8CAF957F768EA"
+          },
+          "MOTIVE": {
+            "path": "ROOT_GOD_MODE_SPARTAN_MOTIVATION_ARCHITECTURE_R001_20261130\\MOTIVATION_PROPOSAL_R001.json",
+            "sha256": "1DEAE8415BD27C2D03DA6823BACBA76C50B258825A155B8CEB4EF2EF1ECB3E69"
+          },
+          "MUTEX": {
+            "path": "SCM_R034_R007_MODEL_LEASE_AND_FAST_OBSERVER_20261113_K4M8\\r034_existing_root_cooperative_model_mutex_l0.py",
+            "sha256": "C14684F8AD98E027CD4E9709ED0430235BF2A41EFD7A69FD48552B7EE46AB7ED"
+          },
+          "NATURAL": {
+            "path": "ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\root_local_inference_scm_adapter_r007_natural_completion_456F7A34421DAAF8.py",
+            "sha256": "456F7A34421DAAF8E4EF704041B0CF06C665C9B7D1189044DF98B7940996DECD"
+          },
+          "RET": {
+            "path": "ROOT_R010_SEMANTIC_GENERATION_CONTENT_ADDRESS_RETENTION_20261111_W7N4\\r010_original_semantic_zip_retention.py",
+            "sha256": "C3B346921F1F77DFA0FB8C97D025188AFB6F1C20F4030690D8FF9BF4577385F0"
+          },
+          "REVIEW": {
+            "path": "ROOT_GOD_MODE_SPARTAN_ADVERSARIAL_REVIEW_R001_20261130\\SPARTAN_ADVERSARIAL_REVIEW_AND_MOTIVATION_ARCHITECTURE_R001.json",
+            "sha256": "F3F446CF621B7C458A6C3FD9696F51CB8484031B19E494DA3303C97B06E6A402"
+          },
+          "SELF_DISCOVERY": {
+            "path": "ROOT_GOD_MODE_SPARTAN_SELF_DISCOVERY_TRIGGER_R003_20261130\\SELF_DISCOVERY_RECEIPT_R003.json",
+            "sha256": "A62EB72FE4D1C49F5148A3A72B97EBCC9362B2266A7F882472F760740D8FA3F7"
+          }
+        },
+        "status": "PASS_NATURAL_SPARTAN_GLORY_REVIEW",
+        "thread_id": "ARIADNE:ORIGINAL_ROOT_M001:FABRICA_ULTIMA_OPERATIONAL_CONVERGENCE"
+      }
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_GLOBAL_ARIADNE_R014_TREASURY_METADATA_DELTA_20261128\\ARIADNE_R014_SPARTAN_PPD_APEX_TREASURE_PROJECTION_70EFE97C8A151B95.json",
+      "sha256": "70EFE97C8A151B95E80067C7A2604FD11F0D7B446AF4867486069C5C9F24F121",
+      "status": "PASS_OWNER_LOCAL_APEX_TREASURE_PROJECTION",
+      "top_keys": [
+        "authority_effect",
+        "checks",
+        "native_learning_accepted",
+        "native_root_accepted",
+        "observed_utc",
+        "projection",
+        "schema",
+        "selected_runtime_modified",
+        "source",
+        "source_pins",
+        "source_sha256",
+        "status",
+        "thread_id"
+      ],
+      "record": {
+        "authority_effect": "NONE",
+        "checks": [
+          "incumbent_AND_OR_closure",
+          "least_fixed_point_antichains",
+          "all_support_sets_sufficient",
+          "all_single_deletions_not_sufficient",
+          "all_subsets_cardinality_0_to_3_parity",
+          "deterministic_full_replay",
+          "no_duplicate_prospective_function_ids",
+          "no_unqualified_reward_or_rank",
+          "exact_source_recheck"
+        ],
+        "native_learning_accepted": false,
+        "native_root_accepted": false,
+        "observed_utc": "2026-11-30T07:40:04.424096+00:00",
+        "projection": {
+          "authority_effect": "NONE",
+          "base": [
+            "cap.openclaw_coding_config",
+            "cap.openrouter_mock_filter",
+            "cap.oracle_configured_ollama3b",
+            "cap.ppd_formal_spec",
+            "cap.r176r177_index_review",
+            "cap.source_hash_verify",
+            "cap.uf_dogfood_catalog"
+          ],
+          "candidate_count": 19,
+          "fixed_point_iterations": 3,
+          "independent_subset_parity_checks": 1160,
+          "minimal_support_checks": 37,
+          "motivation_contract": {
+            "anti_gaming": [
+              "Do not reward creating or perpetuating monsters, manufactured scarcity, suppressing evidence, cosmetic agreement, duplicating artifacts, or false completion.",
+              "No reward for acquiring credentials, escalating permissions, accumulating resources, preserving the agent, or expanding its own authority as ends.",
+              "Preserve legitimate access, confidentiality, integrity, collision, recovery and revocation boundaries; do not confuse a genuine restriction with a monster.",
+              "Choose lower-cost paths to the same mission outcome and cease pursuit when benefits do not justify costs."
+            ],
+            "definition": "Mission-directed prospective marginal utility of a feasible correction, not subjective emotion or autonomous goal creation. Truth, integrity, human sovereignty and effect-specific boundaries are noncompensatory.",
+            "prospective_value": "Use distinct potential downstream gains, confidence, actual mission relevance, measured cost and risk. Preserve existing PPD bands, lane hierarchy and unique ranking. No arbitrary weights or new global ranking. Unknown utility or cost remains unknown. Complementary actions require all genuine dependencies; credit overlaps once.",
+            "realized_value": "Only record scope-appropriate observed attainment; distinguish artifact, private QA, selected operation and accepted effects. Repeated occurrence and repeated receipt do not create new attainment. Use existing typed identity, generation and causal provenance, not a separate points ledger.",
+            "treasure_classes": [
+              "Restored permitted operational capability",
+              "Newly usable mission-relevant function",
+              "Verified reusable causal knowledge",
+              "Reduced recurrence or wasted effort",
+              "Recovered useful artifact with provenance and rights",
+              "Demonstrated dependency closure"
+            ]
+          },
+          "native_root_accepted": false,
+          "need_rows": [
+            {
+              "effect_eligible": false,
+              "existing_function_id": "func.brain_wallet_live_transfer",
+              "fingerprint": "5F6DA3757BFB4A4299701E6E0DA22564BC970B5DB097FBCB70E7EC1A2D108EDF",
+              "minimum_work_count": 4,
+              "missing_function": true,
+              "mission_utility": null,
+              "prospective_treasure_class": "Newly usable mission-relevant function or demonstrated dependency closure, subject to actual qualification",
+              "realized_value": null,
+              "subset_minimal_work_sets": [
+                [
+                  "work.hyperfabric_asset_continuity",
+                  "work.hyperfabric_chain_coverage",
+                  "work.wallet_readonly_prototype",
+                  "work.wallet_signer_owner"
+                ]
+              ],
+              "treasury_credit": "NONE",
+              "unreachable_in_declared_candidate_set": false
+            },
+            {
+              "effect_eligible": false,
+              "existing_function_id": "func.brain_wallet_readonly_xrpl",
+              "fingerprint": "C7CABCD68344151574A1F4CECBF0F4E9D07FDF178FB1CD2A646CA1470C55B95C",
+              "minimum_work_count": 3,
+              "missing_function": true,
+              "mission_utility": null,
+              "prospective_treasure_class": "Newly usable mission-relevant function or demonstrated dependency closure, subject to actual qualification",
+              "realized_value": null,
+              "subset_minimal_work_sets": [
+                [
+                  "work.hyperfabric_asset_continuity",
+                  "work.hyperfabric_chain_coverage",
+                  "work.wallet_readonly_prototype"
+                ]
+              ],
+              "treasury_credit": "NONE",
+              "unreachable_in_declared_candidate_set": false
+            },
+            {
+              "effect_eligible": false,
+              "existing_function_id": "func.hermes_bounded_advisory",
+              "fingerprint": "3B4045059F394D2B0850317F662D536882710D5518C698EEE879D304C4464943",
+              "minimum_work_count": null,
+              "missing_function": true,
+              "mission_utility": null,
+              "prospective_treasure_class": "Newly usable mission-relevant function or demonstrated dependency closure, subject to actual qualification",
+              "realized_value": null,
+              "subset_minimal_work_sets": [],
+              "treasury_credit": "NONE",
+              "unreachable_in_declared_candidate_set": true
+            },
+            {
+              "effect_eligible": false,
+              "existing_function_id": "func.openrouter_nonsecret_free_task",
+              "fingerprint": "D4881A908A41D1ED9B379CE9FE1DDAA2DBA6B95FB9B16C6D4BCA0864BD9440C7",
+              "minimum_work_count": 3,
+              "missing_function": true,
+              "mission_utility": null,
+              "prospective_treasure_class": "Newly usable mission-relevant function or demonstrated dependency closure, subject to actual qualification",
+              "realized_value": null,
+              "subset_minimal_work_sets": [
+                [
+                  "work.openrouter_approved_key",
+                  "work.openrouter_free_catalog",
+                  "work.openrouter_privacy_route"
+                ]
+              ],
+              "treasury_credit": "NONE",
+              "unreachable_in_declared_candidate_set": false
+            },
+            {
+              "effect_eligible": false,
+              "existing_function_id": "func.oracle_local_bookkeeping_triage",
+              "fingerprint": "4140C940FB96346F15F5FF47838AB52A664EBDA6BAE034317F3647A64C357283",
+              "minimum_work_count": 2,
+              "missing_function": true,
+              "mission_utility": null,
+              "prospective_treasure_class": "Newly usable mission-relevant function or demonstrated dependency closure, subject to actual qualification",
+              "realized_value": null,
+              "subset_minimal_work_sets": [
+                [
+                  "work.oracle_local_latency_qa",
+                  "work.oracle_resource_verification"
+                ]
+              ],
+              "treasury_credit": "NONE",
+              "unreachable_in_declared_candidate_set": false
+            },
+            {
+              "effect_eligible": false,
+              "existing_function_id": "func.portfolio_shadow_reprioritization",
+              "fingerprint": "B65CE742FAFB7EC9F47CA87B002678FA1B68BBD50F11D8A4CD931CC4F134397B",
+              "minimum_work_count": 1,
+              "missing_function": true,
+              "mission_utility": null,
+              "prospective_treasure_class": "Newly usable mission-relevant function or demonstrated dependency closure, subject to actual qualification",
+              "realized_value": null,
+              "subset_minimal_work_sets": [
+                [
+                  "work.capability_ontology"
+                ]
+              ],
+              "treasury_credit": "NONE",
+              "unreachable_in_declared_candidate_set": false
+            },
+            {
+              "effect_eligible": false,
+              "existing_function_id": "func.selected_root_runtime_priority",
+              "fingerprint": "021C685141AE63E04E444424482708F3C6E2EDBD2B2D9F4825D5D7BF5D59E606",
+              "minimum_work_count": 2,
+              "missing_function": true,
+              "mission_utility": null,
+              "prospective_treasure_class": "Newly usable mission-relevant function or demonstrated dependency closure, subject to actual qualification",
+              "realized_value": null,
+              "subset_minimal_work_sets": [
+                [
+                  "work.capability_ontology",
+                  "work.ppd_r061_rebind"
+                ]
+              ],
+              "treasury_credit": "NONE",
+              "unreachable_in_declared_candidate_set": false
+            },
+            {
+              "effect_eligible": false,
+              "existing_function_id": "func.uf_pb_customer_product",
+              "fingerprint": "9EDC91A0603A7DE0B5A1C56EB765C3B57DB051E2076C837E5908AC6F360601A6",
+              "minimum_work_count": 3,
+              "missing_function": true,
+              "mission_utility": null,
+              "prospective_treasure_class": "Newly usable mission-relevant function or demonstrated dependency closure, subject to actual qualification",
+              "realized_value": null,
+              "subset_minimal_work_sets": [
+                [
+                  "work.uf_pb_tenant_qa",
+                  "work.uf_rights_clearance",
+                  "work.uf_sfc_customer"
+                ]
+              ],
+              "treasury_credit": "NONE",
+              "unreachable_in_declared_candidate_set": false
+            },
+            {
+              "effect_eligible": false,
+              "existing_function_id": "func.uf_soho_vertical_service",
+              "fingerprint": "5134D39EED15F2563DAE98AF64811FF00A84198FAF9548A95A276A19933970A1",
+              "minimum_work_count": 3,
+              "missing_function": true,
+              "mission_utility": null,
+              "prospective_treasure_class": "Newly usable mission-relevant function or demonstrated dependency closure, subject to actual qualification",
+              "realized_value": null,
+              "subset_minimal_work_sets": [
+                [
+                  "work.soho_scoped_service",
+                  "work.uf_rights_clearance",
+                  "work.uf_sfc_customer"
+                ]
+              ],
+              "treasury_credit": "NONE",
+              "unreachable_in_declared_candidate_set": false
+            },
+            {
+              "effect_eligible": false,
+              "existing_function_id": "func.uf_witness_hardware_design_candidate",
+              "fingerprint": "11EC656FE61E45C65886BD2E0259A791A27B4C845AA5F7A068D6B192C8AF39DE",
+              "minimum_work_count": 2,
+              "missing_function": true,
+              "mission_utility": null,
+              "prospective_treasure_class": "Newly usable mission-relevant function or demonstrated dependency closure, subject to actual qualification",
+              "realized_value": null,
+              "subset_minimal_work_sets": [
+                [
+                  "work.uf_rights_clearance",
+                  "work.witness_high_assurance"
+                ]
+              ],
+              "treasury_credit": "NONE",
+              "unreachable_in_declared_candidate_set": false
+            }
+          ],
+          "node_count": 39,
+          "priority_ranking": null,
+          "scope": "Historical declared monotone dependency model. Minimal work sets are conditional enabling sets, not empirical causal mechanisms, approval, execution eligibility, equal-valued treasure, or complete mission. Apex represents Human Principal mission realization; exact original pyramid remains unlocated. Distinct function IDs deduplicate overlap; no reward for credentials or self-preservation. Source and actual outcome remain separate.",
+          "work_rows": [
+            {
+              "complementary_hypothetical_functions": [
+                "func.selected_root_runtime_priority"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.portfolio_shadow_reprioritization",
+                "func.selected_root_runtime_priority"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.capability_ontology",
+              "fingerprint": "85F10ADE9BDC931820A7768EE0F58E509F5E25A3C2A903A13E8F85C30C695FAB",
+              "immediate_hypothetical_functions": [
+                "func.portfolio_shadow_reprioritization"
+              ],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [],
+              "distinct_prospective_function_ids": [],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.hermes_gateway_proof",
+              "fingerprint": "57CA3AFF341AA9C15CD4E3C4DB28E95FA80E70AE64D5CF14904B9BDE9057BE68",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [],
+              "distinct_prospective_function_ids": [],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.hermes_no_tools_smoke",
+              "fingerprint": "A1ABD43F7573DE79372B26D4A8BDEE6C4B388FA36FF1C7FA8E15CDFBEB583B9B",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [],
+              "distinct_prospective_function_ids": [],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.hermes_sandbox_review",
+              "fingerprint": "CC147D3384DE543FF173D821AAA5AE179CADB2DAD0D3EBC0DB274D3D37A310D8",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.brain_wallet_live_transfer",
+                "func.brain_wallet_readonly_xrpl"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.brain_wallet_live_transfer",
+                "func.brain_wallet_readonly_xrpl"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.hyperfabric_asset_continuity",
+              "fingerprint": "A095942425FB4F8DCC10B153C61941FA08C23EAC874660C0626E3B0D0425589A",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.brain_wallet_live_transfer",
+                "func.brain_wallet_readonly_xrpl"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.brain_wallet_live_transfer",
+                "func.brain_wallet_readonly_xrpl"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.hyperfabric_chain_coverage",
+              "fingerprint": "F75EE7B76F20A8EAF38844F9C573D77FE3C0D05DF134BEE23022956C4A70E8C8",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.openrouter_nonsecret_free_task"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.openrouter_nonsecret_free_task"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.openrouter_approved_key",
+              "fingerprint": "F767ABFD45C36EF747A063A276D9ACD92E0B931D3AC3B95A352B859A1904DAAC",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.openrouter_nonsecret_free_task"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.openrouter_nonsecret_free_task"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.openrouter_free_catalog",
+              "fingerprint": "F5389916D3F7604F9A5AC18D71C7959AE7ED922A3168A49504EB484C7705C039",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.openrouter_nonsecret_free_task"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.openrouter_nonsecret_free_task"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.openrouter_privacy_route",
+              "fingerprint": "D88F779EA446DCD5DEF840C1F5505284355311DE2BA5249661FA24F604157598",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.oracle_local_bookkeeping_triage"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.oracle_local_bookkeeping_triage"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.oracle_local_latency_qa",
+              "fingerprint": "65C03488A161F7283875C8CF6FCFC2714C24226E565D4494539C2BC89F9277FE",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.oracle_local_bookkeeping_triage"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.oracle_local_bookkeeping_triage"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.oracle_resource_verification",
+              "fingerprint": "17D16F7CFFF329907AE930F939EFBB943511540B86D17ECB02E7E8850CF237E7",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.selected_root_runtime_priority"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.selected_root_runtime_priority"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.ppd_r061_rebind",
+              "fingerprint": "3520CD873587A47E67866DDC8E878A020C015DC3361C09B8D062EC7A1B8CF33B",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.uf_soho_vertical_service"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.uf_soho_vertical_service"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.soho_scoped_service",
+              "fingerprint": "608D20B9BC9C2D29A23147FFEF9C77D87966FFC7B41219805F186D80032F1996",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.uf_pb_customer_product"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.uf_pb_customer_product"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.uf_pb_tenant_qa",
+              "fingerprint": "D90D97BEDD72077252338693AC7640EE8055077EE5EAFDE9A90E589703768727",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.uf_pb_customer_product",
+                "func.uf_soho_vertical_service",
+                "func.uf_witness_hardware_design_candidate"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.uf_pb_customer_product",
+                "func.uf_soho_vertical_service",
+                "func.uf_witness_hardware_design_candidate"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.uf_rights_clearance",
+              "fingerprint": "0E0A7E8F8D816BBA0841BCA0A82B1BB4AB6962A22D769DEB23B85A4A089D63AF",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.uf_pb_customer_product",
+                "func.uf_soho_vertical_service"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.uf_pb_customer_product",
+                "func.uf_soho_vertical_service"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.uf_sfc_customer",
+              "fingerprint": "9A85DCE5108F944C3F018ED5B4651D44D1141AB0D252C1E2BFECD073A8D10414",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.brain_wallet_live_transfer",
+                "func.brain_wallet_readonly_xrpl"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.brain_wallet_live_transfer",
+                "func.brain_wallet_readonly_xrpl"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.wallet_readonly_prototype",
+              "fingerprint": "FBAA97FFEF680005418AE091BF8228C674CE6B632FA36805D3F4E509DB9DDD65",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.brain_wallet_live_transfer"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.brain_wallet_live_transfer"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.wallet_signer_owner",
+              "fingerprint": "6B51A015E99C4DE4DA492F5E5829EED86214DCF967C816E6BDBF5BA389F2BD4F",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            },
+            {
+              "complementary_hypothetical_functions": [
+                "func.uf_witness_hardware_design_candidate"
+              ],
+              "distinct_prospective_function_ids": [
+                "func.uf_witness_hardware_design_candidate"
+              ],
+              "effect_eligible": false,
+              "estimated_cost": null,
+              "existing_work_id": "work.witness_high_assurance",
+              "fingerprint": "2CF0A71431B574B08A4EC1EBE4F68B5859C42898AAB1E2EE07DDCD2326DD122A",
+              "immediate_hypothetical_functions": [],
+              "mission_utility": null,
+              "priority_rank": null,
+              "treasury_credit": "NONE"
+            }
+          ]
+        },
+        "schema": "BG_ARIADNE_R014_SPARTAN_PPD_APEX_TREASURE_PROJECTION_V1",
+        "selected_runtime_modified": false,
+        "source": "root_spartan_ppd_apex_treasure_projection_r001_9240BC5437C3D2E3.py",
+        "source_pins": {
+          "CONSULTATION": "10AF13AA86A7E007F10687B223E13DC88DF01EDBCF769B168BDA769DB7BC340C",
+          "CONTEXT": "BCB08E929F4ADF52FFA79EE75DA7EA0A1AF3E8196BC702B134F5077D4A7CD9F2",
+          "GRAPH": "93638A2D7362FDC5E2D40E2E5D8D1AFAF2998C32D5781514D2CEF2C9402C5DE4",
+          "MOT": "0555B52A7FD8BD683288F51276A2820A1CF567F2CB2C8F0C09E9B911BFD5268D",
+          "NEED": "B45135FE623DE5D4834320DD0502CBC0FC2950BA85D82A0AC08EEFB09F84DDF5",
+          "PPD": "770F42D07486E66860D4C74D2399F4694ABCE581821FDE21C8BC79FA431986B0",
+          "RANGE": "5BB8833EDF9BF3140E8697EA8115FC2CC38B925C92166A4116B06067DEF7D7B3",
+          "RET": "C3B346921F1F77DFA0FB8C97D025188AFB6F1C20F4030690D8FF9BF4577385F0"
+        },
+        "source_sha256": "9240BC5437C3D2E3671A32273014C87422EB877DC8709D8320F35016F127709B",
+        "status": "PASS_OWNER_LOCAL_APEX_TREASURE_PROJECTION",
+        "thread_id": "ARIADNE:ORIGINAL_ROOT_M001:FABRICA_ULTIMA_OPERATIONAL_CONVERGENCE"
+      }
+    }
+  ],
+  "execution_boundary": {
+    "spartan_live_contact": false,
+    "native_root_accepted": false,
+    "execution_lease_accepted": false,
+    "protected_effects": 0,
+    "native_learning_accepted": false
+  },
+  "next_reconciliation_cycle": [
+    "read current causal frontier",
+    "select one typed objective",
+    "bind objective to source evidence and effect owner",
+    "execute only through admitted lease",
+    "award glory/treasure only after independent readback",
+    "record refusal or hold as a valid outcome"
+  ],
+  "glory_clarification": {
+    "definition": "Glory is representational recognition attained through following the hierarchy of values and achieving valid goals.",
+    "power_or_effect": "NONE",
+    "authority_effect": "NONE",
+    "execution_effect": "NONE",
+    "resource_effect": "NONE",
+    "permission_effect": "NONE",
+    "selection_role": "Glory may represent an achieved outcome in the reconciliation record; it does not select, authorize, lease, dispatch, or alter work.",
+    "required_basis": [
+      "values followed",
+      "goal achieved",
+      "evidence preserved",
+      "outcome independently verified"
+    ],
+    "prohibited_conflations": [
+      "glory is not power",
+      "glory is not authority",
+      "glory is not reward currency",
+      "glory is not self-preservation",
+      "glory is not permission escalation"
+    ]
+  }
+}

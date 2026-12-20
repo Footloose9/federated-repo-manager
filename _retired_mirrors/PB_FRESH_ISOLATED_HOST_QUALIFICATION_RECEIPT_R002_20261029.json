@@ -1,0 +1,72 @@
+{
+  "backup_restore": "PASS",
+  "candidate": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_RELEASE_CANDIDATE_R002_CLEAN_PINNED.zip",
+  "candidate_sha256": "7e61c4cf9a1a40918dc1bdffe7856e450b3aad05249a3ecfc30e70f95b8f6b54",
+  "classification": "OWNER_LOCAL_ISOLATED_RUNTIME_PASS_NOT_SECOND_HOST",
+  "durable_end_user_workflow": {
+    "capability": "source-backed memory registration, provenance retrieval, versioned correction and replay-safe event",
+    "denials": {
+      "event_identity_collision": "event_identity_collision",
+      "stale_state_version": "state_version_mismatch",
+      "unknown_provenance_source": "unknown_source_id"
+    },
+    "source_id": "SRC:48bc7aa50dd4242bd76efc447da39898700ddcf916187a7b8608f6708ae4ff6a",
+    "state_version_after_correction": 2,
+    "status": "PASS"
+  },
+  "founder_state_inheritance": "NOT_OBSERVED",
+  "fresh_isolated_environment": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_FRESH_ISOLATED_HOST_R002\\fixture",
+  "instance_ids_unique": true,
+  "lifecycle": {
+    "final_stop": {
+      "exit": 0,
+      "lifecycle_state": "STOPPED",
+      "status": "STOPPED"
+    },
+    "restart": {
+      "exit": 0,
+      "lifecycle_state": "RUNNING",
+      "status": "STARTED"
+    },
+    "start": {
+      "exit": 0,
+      "lifecycle_state": "RUNNING",
+      "status": "STARTED"
+    },
+    "status_restarted": {
+      "exit": 0,
+      "lifecycle_state": "RUNNING",
+      "status": "READY"
+    },
+    "status_running": {
+      "exit": 0,
+      "lifecycle_state": "RUNNING",
+      "status": "READY"
+    },
+    "stop": {
+      "exit": 0,
+      "lifecycle_state": "STOPPED",
+      "status": "STOPPED"
+    }
+  },
+  "manifest_hashes": "ALL_PASS",
+  "manifest_payload_count": 23,
+  "os_acl_permission_denial": "NOT_TESTED",
+  "physical_second_host": "NOT_TESTED",
+  "provider_or_network_integration": "NOT_INCLUDED",
+  "python_runtime": "Python 3.12.6",
+  "remaining_acceptance": [
+    "distinct physical or separately administered host verification",
+    "OS ACL denial and out-of-scope filesystem policy qualification",
+    "owner review before any distribution"
+  ],
+  "rollback": "PASS",
+  "root_or_pb_native_authority": "NOT_CLAIMED",
+  "schema": "PB_FRESH_ISOLATED_HOST_QUALIFICATION_RECEIPT_R001",
+  "source_ref": "project-brain-control-plane@82268637e6dc9019b57dc48fa5e4f0faee6346ba-clean-pinned",
+  "source_substitution_detection": "PASS",
+  "sqlite_runtime": "3.45.3",
+  "worker_continuity": "NOT_EXPOSED_BY_GENERIC_PACKAGE; NO_WORKER_CUSTODY_CLAIM",
+  "zip_entries": 24,
+  "zip_integrity": "PASS"
+}

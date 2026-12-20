@@ -1,0 +1,36 @@
+{
+  "source": {
+    "sha256": "10c42420a68267a3cdb649dd52c85d18614657a4a3e3b715040063b324aa2e89",
+    "bytes": 8519
+  },
+  "results": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@joshwooding+vite-plugin-re_cad790133c9a06667e5f1133339ceaa9\\node_modules\\@joshwooding\\vite-plugin-react-docgen-typescript\\package.json",
+      "length": 271,
+      "expected": {
+        "sha256": "3fa58844ee6c89f892921290aa181b980c41551b57f11db95dc2794533483c96",
+        "bytes": 922
+      },
+      "observed": {
+        "sha256": "3fa58844ee6c89f892921290aa181b980c41551b57f11db95dc2794533483c96",
+        "bytes": 922
+      },
+      "status": "EXACT_CURRENT_MANIFEST"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@radix-ui+react-use-control_d278618b86c81b0639a590dbb168baee\\node_modules\\@radix-ui\\react-use-controllable-state\\package.json",
+      "length": 261,
+      "expected": {
+        "sha256": "218e5d780291d242f54435dcfd93698dc0a4d8534218dd7e8cb02b6f1ae69d5c",
+        "bytes": 1611
+      },
+      "observed": {
+        "sha256": "218e5d780291d242f54435dcfd93698dc0a4d8534218dd7e8cb02b6f1ae69d5c",
+        "bytes": 1611
+      },
+      "status": "EXACT_CURRENT_MANIFEST"
+    }
+  ],
+  "authority_effect": "NONE",
+  "native_root_accepted": false
+}

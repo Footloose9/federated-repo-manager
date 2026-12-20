@@ -1,0 +1,168 @@
+{
+  "summary": {
+    "importer": "packages/v1-name-shapes",
+    "files": 5,
+    "parsed": 5,
+    "parse_or_read_errors": 0,
+    "source_readback_errors": 0,
+    "directory_errors": 0,
+    "references": 8,
+    "dispositions": {
+      "RELATIVE_OR_ABSOLUTE": 7,
+      "IMPORTER_DECLARATION_MATCH": 1
+    },
+    "declared_names": 2,
+    "referenced_declared_names": 1,
+    "unreferenced_declared_names": [
+      "typescript"
+    ]
+  },
+  "graph_source": {
+    "sha256": "06583a768ea2a32850550c24b64e32f3d153ebace451c114ea3fee6fbe96b843",
+    "bytes": 4941022
+  },
+  "mapping_source": {
+    "sha256": "d64e9aa596dbd13ac6fda37090a328df381c166792111024b68680ecf49575fe",
+    "bytes": 696971
+  },
+  "parser_source": {
+    "sha256": "82d72e197e27bf909ae10ffc8d1a969aeb94fe96ec96c4e9cb685a0a8229e40c",
+    "bytes": 513377
+  },
+  "records": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\v1-name-shapes\\src\\index.ts",
+      "refs": [
+        {
+          "kind": "reexport",
+          "specifier": "./types",
+          "line": 10,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./tabs",
+          "line": 9,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./shapes",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        }
+      ],
+      "sha256": "32b8651113bdd50e2da3461030ddc054e26309b477d4f7fcaad34f78aac44d78",
+      "bytes": 279,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\v1-name-shapes\\src\\shapes.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./tabs",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./shapes",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.2)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.2)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_8d62ab582282780ede388e231115212e\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "9fbd50929877dd810ee386c3d43164b8475c4a398992dead29f957f0c605e0bc",
+      "bytes": 4669,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\v1-name-shapes\\src\\shapes.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./types",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        }
+      ],
+      "sha256": "5fe62ede77a07e2792704e20e978544ffbeeaa98f4ab012420e7d4f1b97add92",
+      "bytes": 17102,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\v1-name-shapes\\src\\tabs.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./types",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        }
+      ],
+      "sha256": "a88e3d92cdd898aa585be3af0e9ee113f3027efd197eb45cb602a3d743ccbfc2",
+      "bytes": 3133,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\v1-name-shapes\\src\\types.ts",
+      "refs": [],
+      "sha256": "11c2138604d086e62abd7fd15fa071ed70b98006575d8be7ab1cc0b021d982ba",
+      "bytes": 6283,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    }
+  ],
+  "directory_errors": [],
+  "scope": "Current historical checkout source AST observations; syntactic require may be shadowed; aliases, dynamic expressions and actual runtime execution unresolved. No application code executed.",
+  "authority_effect": "NONE",
+  "native_root_accepted": false
+}

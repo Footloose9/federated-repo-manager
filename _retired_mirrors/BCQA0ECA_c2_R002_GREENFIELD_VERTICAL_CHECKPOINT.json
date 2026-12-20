@@ -1,0 +1,94 @@
+{
+  "schema": "BG_TARGET_FIRST_GREENFIELD_VERTICAL_CHECKPOINT_R002",
+  "classification": "OWNER_LOCAL_VERIFIED_NONAUTHORITATIVE_CANDIDATE",
+  "authority_effect": "NONE",
+  "worktree": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_TARGET_FIRST_RECONSTRUCTION_R002_GREENFIELD_WORKTREE_20261105",
+    "branch": "codex/greenfield-root-r001",
+    "selected_live_runtime_changed": false,
+    "protected_root_changed": false,
+    "protected_pb_changed": false,
+    "network_calls": 0,
+    "paid_provider_calls": 0
+  },
+  "verified_inputs": {
+    "handoff": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_TARGET_FIRST_RECONSTRUCTION_R001_20261105\\R001_NEXT_QB_PARALLEL_GREENFIELD_IMPLEMENTATION_HANDOFF.md",
+      "sha256": "620499899B89EAD1C85436CB62399147904C77C3C580D22AD4FA21132F05ED51"
+    },
+    "target_contract": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_TARGET_FIRST_RECONSTRUCTION_R001_20261105\\ROOT_PARALLEL_REPLACEMENT_TARGET_R001.json",
+      "sha256": "E89AD148880DE0D8D36420E8E4C3CF1A0E3931391F266BA2D8CBF70CD1895E8E"
+    },
+    "legacy_mapping": "A4454B7CC9BE02790F67579E9C31F04AA2C83803439CEFD97B473F0349E9E992",
+    "r036d_security_counterexample": "0563E2B564384FD892949DBF0DA218F200581E1123088897B761AB2E6610D549"
+  },
+  "implemented_vertical": {
+    "flow": "owner intent -> source/cause evidence -> typed proposal -> signed test-only authorization -> simulated bounded effect -> receipt -> learning ACK -> cold retrieval -> next-work projection",
+    "source_files": {
+      "src/greenfield_root.py": "20DBB1257E019ECEEDE4A45A2FB8ED08E43D912CEA6510E9B515606FCF62DF98",
+      "src/__init__.py": "5690034D07FA1B37C084AF1ECCFADDE38F8A522C5E4AA6025B3F485E2104D2FE",
+      "tests/test_greenfield_root.py": "C6A7923E705AD4EE0116F1489B9EC047863652684D80700E01D33C2DEFD0B3E0",
+      "cold_read.py": "F2B1A6F75E0DC07F402C63FCFDEE6599C8C2542233013C98E401F93A27CBBC9D"
+    },
+    "security_properties": [
+      "Ed25519 signed test-only authorization",
+      "exact task, domain, privacy, effect and generation binding",
+      "issuer signature, expiry, revocation and replay checks",
+      "source-bound intent and causal edge recording",
+      "atomic receipt plus learning acknowledgment",
+      "event hash chain with tamper refusal",
+      "strict disposable database path guard",
+      "no legacy PB grant writer or canonical Store dependency"
+    ]
+  },
+  "verification": {
+    "supplied_contract_validator": "PASS_OWNER_LOCAL_ONLY; 14 logical modules; 11 typed edges; 5 source pins",
+    "supplied_target_tests": "22/22 PASS",
+    "new_greenfield_tests": "5/5 PASS",
+    "python_compile": "PASS",
+    "negative_cases": [
+      "wrong issuer/signature",
+      "expired authorization",
+      "cross-domain retrieval",
+      "protected effect refusal",
+      "interrupted transaction rollback",
+      "event-chain tamper",
+      "duplicate intent idempotency"
+    ],
+    "cold_process": {
+      "status": "PASS",
+      "database": "C:\\Users\\iamhu\\AppData\\Local\\Temp\\root-target-bmz85_rr\\TARGET_DISPOSABLE_0b1ad27d20f748629e1361d40cd99a0a.sqlite",
+      "task_id": "TARGET_TASK:99AF900DFB5A85869D96519BC16D65AC",
+      "receipt_id": "TARGET_RECEIPT:D8A4BED0324326FC3749AAC199DD1D1C",
+      "ack_digest": "0A9F7BE9BED388459665B46EE095489317AEC9A9BB882526E7C9674E5E172C41",
+      "event_count": 4,
+      "event_chain_last_digest": "E09688D2740BDC120121000715AE62B7CB41BD2D21E59428EB49A9BA90DC068D",
+      "native_acceptance": false
+    }
+  },
+  "resource_measurement": {
+    "test_elapsed_seconds": 0.562,
+    "shell_elapsed_seconds": 0.750,
+    "rss_bytes": null,
+    "rss_status": "UNAVAILABLE_FROM_PYTHON_RUNTIME",
+    "resident_service_started": false
+  },
+  "acceptance": {
+    "owner_local_verified": true,
+    "host_effect_verified": false,
+    "pb_native_accepted": false,
+    "root_native_accepted": false,
+    "simulated_effects_only": true,
+    "reason": "The candidate deliberately has no native effect owner, live service, protected Store, or external provider integration."
+  },
+  "remaining_gaps": [
+    "test-only in-memory issuer must be replaced or qualified through an actual effect owner",
+    "migration from frozen legacy snapshots is not implemented",
+    "shadow comparison against legacy runtime is not implemented",
+    "real owner-local device effect remains unqualified",
+    "native cutover, independent recovery authority, and legacy retirement remain gated"
+  ],
+  "next_executable_task": "Implement P3 source-pinned migration from frozen legacy evidence into the target schemas, with contradiction quarantine, idempotent mapping, cold replay, and shadow comparison; do not write either canonical runtime.",
+  "rollback": "Remove or archive this additive worktree branch and its disposable databases; the selected Root/PB services, M001 identity, PB Epoch 024 Store, tasks, leases, and credentials were not changed."
+}

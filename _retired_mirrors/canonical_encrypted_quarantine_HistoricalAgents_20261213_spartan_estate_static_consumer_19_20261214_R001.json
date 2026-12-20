@@ -1,0 +1,1469 @@
+{
+  "summary": {
+    "importer": "packages/utils",
+    "files": 41,
+    "parsed": 41,
+    "parse_or_read_errors": 0,
+    "source_readback_errors": 0,
+    "directory_errors": 0,
+    "references": 63,
+    "dispositions": {
+      "RELATIVE_OR_ABSOLUTE": 27,
+      "IMPORTER_DECLARATION_MATCH": 36
+    },
+    "declared_names": 9,
+    "referenced_declared_names": 7,
+    "unreferenced_declared_names": [
+      "@types/react",
+      "typescript"
+    ]
+  },
+  "graph_source": {
+    "sha256": "06583a768ea2a32850550c24b64e32f3d153ebace451c114ea3fee6fbe96b843",
+    "bytes": 4941022
+  },
+  "mapping_source": {
+    "sha256": "d64e9aa596dbd13ac6fda37090a328df381c166792111024b68680ecf49575fe",
+    "bytes": 696971
+  },
+  "parser_source": {
+    "sha256": "82d72e197e27bf909ae10ffc8d1a969aeb94fe96ec96c4e9cb685a0a8229e40c",
+    "bytes": 513377
+  },
+  "records": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\dnssec.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./dnssec",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "d4a054f76f3bffd879a04e054c6369bd4ef6de5087506fe3c7bccf109d7d8400",
+      "bytes": 1630,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\dnssec.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs/utils",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs@5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs@5.2.12_@e_8c1771aa7d098f372e3a017c61fb01d7\\node_modules\\@ensdomains\\ensjs"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "43c909a7d33b7b99bbe14e5a197fe4fab76f2dcfa5638d943029a7f763484ff0",
+      "bytes": 1022,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\formatGasEth.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./formatGasEth",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "20ba3e03908eab26c0d884a23d875af999de49450641ae83bc19c2715736b43a",
+      "bytes": 514,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\formatGasEth.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "4b43e058dec0674eee2a03c064db5baa5ded1b56b838d5b1e9c70e80236dfafa",
+      "bytes": 315,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\gasAffordability.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./gasAffordability",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "6de960d20476f1980891972bb7a023bd64d028ec6a4f51afe07de975ff38fbcc",
+      "bytes": 4311,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\gasAffordability.ts",
+      "refs": [],
+      "sha256": "67acf22a02f7b6a9131ce890c33bd88cdbd788aa746467d4785661ed4dd1d680",
+      "bytes": 4700,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\gracePeriod.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./gracePeriod",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "373f7beb3a1f2f80728186086c12f42b295b0aa2dac6f09aea40fc4149a95043",
+      "bytes": 1345,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\gracePeriod.ts",
+      "refs": [],
+      "sha256": "2b3c5e25840362fa240fec3197fa42878cc4b23afa05db8923c2d7c0718bce8b",
+      "bytes": 1410,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\hasResolvedRecords.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./hasResolvedRecords",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "32f67781a8b8d80ce197e09702236afb6ab34f50d73e746302202b618435a7a9",
+      "bytes": 779,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\hasResolvedRecords.ts",
+      "refs": [],
+      "sha256": "a495bdf0cab1ce9eff335b054f263d713243e5983bf22c791143380daf914b90",
+      "bytes": 649,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\logger.ts",
+      "refs": [],
+      "sha256": "45e0b80f3f6fc4fff9b5e9d28e19a7a737f26a23997e850a05ccb089229d30d4",
+      "bytes": 1068,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\neverthrow.ts",
+      "refs": [
+        {
+          "kind": "reexport",
+          "specifier": "./neverthrow/type-utilities.js",
+          "line": 49,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./neverthrow/result-helpers.js",
+          "line": 41,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./neverthrow/generator-functions.js",
+          "line": 33,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./neverthrow/error-classes.js",
+          "line": 27,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        }
+      ],
+      "sha256": "ee05189c0add4dd49c48212017b5d5359571f3105beee40665f2ac5c3a6b22eb",
+      "bytes": 1549,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\neverthrow\\__tests__\\error-classes.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "../error-classes",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "85029d837580811b0e1f2b460a87c22ccdb82a8230d278d582ffea4d9c177d19",
+      "bytes": 3593,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\neverthrow\\__tests__\\generator-functions.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "../generator-functions",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "neverthrow",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "neverthrow",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "8.2.0",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "neverthrow@8.2.0"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\neverthrow@8.2.0\\node_modules\\neverthrow"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "cf608e9b7354f8d57b0a6bb99e680e73ca0624c6cd0e19c858c7880eeed140a4",
+      "bytes": 5081,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\neverthrow\\__tests__\\result-helpers.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "../result-helpers",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "neverthrow",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "neverthrow",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "8.2.0",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "neverthrow@8.2.0"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\neverthrow@8.2.0\\node_modules\\neverthrow"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "bab02c78a563bd78c988a95dc2d6b4227a34bfa0ecd2f86772f100194b8eac79",
+      "bytes": 1330,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\neverthrow\\error-classes.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "neverthrow",
+          "line": 7,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "neverthrow",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "8.2.0",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "neverthrow@8.2.0"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\neverthrow@8.2.0\\node_modules\\neverthrow"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "20db7427ce7c654fdb2b20f3a9f5dd871407bc683379b8ef49a2e1fa863f72cf",
+      "bytes": 4539,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\neverthrow\\generator-functions.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "neverthrow",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "neverthrow",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "8.2.0",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "neverthrow@8.2.0"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\neverthrow@8.2.0\\node_modules\\neverthrow"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "9d4547ba216274149cd5e4f7b9d9b53ccfbe10f6778125c526c4a0d31df83988",
+      "bytes": 3612,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\neverthrow\\result-helpers.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "neverthrow",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "neverthrow",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "8.2.0",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "neverthrow@8.2.0"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\neverthrow@8.2.0\\node_modules\\neverthrow"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "2da955d067dc0f114d0e5481ddf2a48509202fa3af57d277a5cac1ca91209254",
+      "bytes": 2189,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\neverthrow\\type-utilities.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "neverthrow",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "neverthrow",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "8.2.0",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "neverthrow@8.2.0"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\neverthrow@8.2.0\\node_modules\\neverthrow"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "eb1c8fe59d74429cddd8f84d38073449b914e4ce36db588aeeaa2209a01cc457",
+      "bytes": 2128,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\normalizePastedNameSearch.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./normalizePastedNameSearch",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "3471302cd7fddb8eb99a19758f943df00e0df6d6e43d339555d1b034cbe2d98f",
+      "bytes": 2219,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\normalizePastedNameSearch.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "react",
+          "line": 2,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "react",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "19.3.1",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "react@19.3.1"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\react@19.3.1\\node_modules\\react"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs/utils",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs@5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs@5.2.12_@e_8c1771aa7d098f372e3a017c61fb01d7\\node_modules\\@ensdomains\\ensjs"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "4af9a05e74dc048011e92e7c63c097d406926f3616ebb6d6a00d37d86f6cc7f3",
+      "bytes": 2384,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\posthog\\analyticsConsent.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "react",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "react",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "19.3.1",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "react@19.3.1"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\react@19.3.1\\node_modules\\react"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "d7ce966eb980ba937413c18b62feaa1db02d11aec12d00ebcb6e370f9252f6f7",
+      "bytes": 1752,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\posthog\\noticeBanner.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./noticeBanner",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "3c25dd72e7ffea5c4b5360b2e8295d3948fe4ba6c438322720f2c68503cad7eb",
+      "bytes": 1519,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\posthog\\noticeBanner.ts",
+      "refs": [],
+      "sha256": "7aeab1406a2f112413c5b89f33b2fb6e3cfd2292a1f96fcbc5992bd457f4ff1a",
+      "bytes": 1700,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\posthog\\noticeDismissal.ts",
+      "refs": [],
+      "sha256": "40e9ebae12f3308cda415b389b619d1a760e6d5d68155d480634ef5c23bb85ad",
+      "bytes": 602,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\referrer.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "0d2c968cc3a0a8fbfc4cff3390957a5d7485494c6f74c851e72d6109c2369763",
+      "bytes": 870,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\sleep.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./sleep",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "47ea24d1e7c97005f7120cb68bef243aa54c310715cf61dc9359add68fd644de",
+      "bytes": 1252,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\sleep.ts",
+      "refs": [],
+      "sha256": "cfd5d7a8a38820afb8b51e530e08195a89cf5d0d665e14ba154f06d84850abd0",
+      "bytes": 340,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\tanstack-query\\neverthrow.ts",
+      "refs": [
+        {
+          "kind": "reexport",
+          "specifier": "./neverthrow/shared",
+          "line": 4,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./neverthrow/query",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./neverthrow/mutation",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./neverthrow/infiniteQuery",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        }
+      ],
+      "sha256": "5291cc588da1dc82d8a3fc0cd263592bc64afb7f33ef5fa9ae1c0eae88387b6a",
+      "bytes": 156,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\tanstack-query\\neverthrow\\infiniteQuery.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./shared",
+          "line": 8,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./query",
+          "line": 7,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "@tanstack/react-query",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@tanstack/react-query",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.104.4(@types/react@19.3.0)(react@19.3.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@tanstack/react-query@5.104.4(@types/react@19.3.0)(react@19.3.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@tanstack+react-query@5.104_a615ed461b5bf3fdd66ba67e34a0d2bb\\node_modules\\@tanstack\\react-query"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "86dd1f6a22fea07db6c530eafe400632b3f5c867de9e8920890d2ca9a15e8e4d",
+      "bytes": 1337,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\tanstack-query\\neverthrow\\mutation.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./shared",
+          "line": 8,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "neverthrow",
+          "line": 7,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "neverthrow",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "8.2.0",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "neverthrow@8.2.0"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\neverthrow@8.2.0\\node_modules\\neverthrow"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@tanstack/react-query",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "@tanstack/react-query",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.104.4(@types/react@19.3.0)(react@19.3.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@tanstack/react-query@5.104.4(@types/react@19.3.0)(react@19.3.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@tanstack+react-query@5.104_a615ed461b5bf3fdd66ba67e34a0d2bb\\node_modules\\@tanstack\\react-query"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "3e25c741076800d4c85aa8e34ed26f93019130eb9c740d5f3360845e325a8b9a",
+      "bytes": 2246,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\tanstack-query\\neverthrow\\query.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./query",
+          "line": 9,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "../queryKey",
+          "line": 8,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 7,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "neverthrow",
+          "line": 6,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "neverthrow",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "8.2.0",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "neverthrow@8.2.0"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\neverthrow@8.2.0\\node_modules\\neverthrow"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@tanstack/react-query",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "@tanstack/react-query",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.104.4(@types/react@19.3.0)(react@19.3.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@tanstack/react-query@5.104.4(@types/react@19.3.0)(react@19.3.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@tanstack+react-query@5.104_a615ed461b5bf3fdd66ba67e34a0d2bb\\node_modules\\@tanstack\\react-query"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "07c0eda7b5222519b4e9f22d3b3ebe96b0b14b620a936c726072eac40954affb",
+      "bytes": 1479,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\tanstack-query\\neverthrow\\query.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./shared",
+          "line": 14,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "neverthrow",
+          "line": 13,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "neverthrow",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "8.2.0",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "neverthrow@8.2.0"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\neverthrow@8.2.0\\node_modules\\neverthrow"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@tanstack/react-query",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "@tanstack/react-query",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.104.4(@types/react@19.3.0)(react@19.3.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@tanstack/react-query@5.104.4(@types/react@19.3.0)(react@19.3.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@tanstack+react-query@5.104_a615ed461b5bf3fdd66ba67e34a0d2bb\\node_modules\\@tanstack\\react-query"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "5233221e685b59ca5bd51ba8347b023710b2349a5ec14153815699e10e69f11c",
+      "bytes": 3896,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\tanstack-query\\neverthrow\\shared.ts",
+      "refs": [],
+      "sha256": "2e1b1d127df9138397c2ae3fbae7e03617b52b864800641fd15d5a754364cf0a",
+      "bytes": 114,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\tanstack-query\\queryKey.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./queryKey",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "470941da585ee31b846a88deeb8787c63716111331e9858ca90f7ef764749db7",
+      "bytes": 456,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\tanstack-query\\queryKey.ts",
+      "refs": [],
+      "sha256": "05ddefb6f009fd1a7a69832cb7aabf830f21fcfa84631a787e1bb65153f04012",
+      "bytes": 2266,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\time-travel\\anvilTime.ts",
+      "refs": [],
+      "sha256": "5652b1e56934d6647d0dee6fa0f41e3a52b53ebb7cf3eab8180eb85179c5344d",
+      "bytes": 2795,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\time-travel\\installChainClock.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./anvilTime.js",
+          "line": 19,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        }
+      ],
+      "sha256": "311f8b662a464395320c7e8eda2df54c1d8d1c1ee77b3377e548404f23d3bdaf",
+      "bytes": 4680,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\useCssHeightVariable.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "react",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "react",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "19.3.1",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "react@19.3.1"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\react@19.3.1\\node_modules\\react"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "afeb92dd1b39a13859a053c41f31587859bdc4719f092e392883b7490124fbbc",
+      "bytes": 755,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\useMediaQuery.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "react",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "react",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "19.3.1",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "react@19.3.1"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\react@19.3.1\\node_modules\\react"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "4a150f86aa7fa2cb25b115f6fc00cac154762e1d0779ab3f46dec9edcdc3b86d",
+      "bytes": 633,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils\\src\\xstate\\neverthrow.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "xstate",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "xstate",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.33.3(patch_hash=e93cf3ef96ce4349c3662071e9d49d95ca4d654a3d2cb90112d8abe588a5db38)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "xstate@5.33.3(patch_hash=e93cf3ef96ce4349c3662071e9d49d95ca4d654a3d2cb90112d8abe588a5db38)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\xstate@5.33.3_patch_hash=e9_5645112e2688eb3a6ee23d390c96c49c\\node_modules\\xstate"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "neverthrow",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "neverthrow",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "8.2.0",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "neverthrow@8.2.0"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\neverthrow@8.2.0\\node_modules\\neverthrow"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "742456833e56e559951ea2147ea567a91f2f764a8e34d8cf147da2ae6bd139bc",
+      "bytes": 3348,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    }
+  ],
+  "directory_errors": [],
+  "scope": "Current historical checkout source AST observations; syntactic require may be shadowed; aliases, dynamic expressions and actual runtime execution unresolved. No application code executed.",
+  "authority_effect": "NONE",
+  "native_root_accepted": false
+}

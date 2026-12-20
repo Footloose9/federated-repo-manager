@@ -1,0 +1,98 @@
+{
+  "all_downstream_consumers_verified": false,
+  "archive_path": "R:\\FabricaUltima\\quarantine\\Spartan300OwnerSourceConvergence-3E29EF7652A23E00",
+  "authority_effect": "NONE",
+  "bootstrap_cold": {
+    "result": {
+      "anchors_sha256": {
+        "astral_synthesis": "057A1A62A7A74DC8C5ACD35B72639D8724B4A6DA4CF3B8FE9218C3EF00206A23",
+        "bounded_census": "FA6C79F9EC52B586EDAD709590C1D4782B938D3F1038587065B1D5D298CC274E",
+        "first_root_cycle": "5889B3F0CB9BEB9D9C0AFC1FD809DF421EB9E2CFB241C982DA7E527FD7E52DF1",
+        "root_master": "F05ACE5ACBFE3556D888B6A5EB1FA6C7A471B078D2E93CFAB742937075B4B183"
+      },
+      "direction": "ROOT_INDEPENDENCE_PRIMARY",
+      "global_census_complete": false,
+      "live_selected_worker_adoption_verified": false,
+      "native_authority_granted": false,
+      "owner_local_root_cycle_available_as_donor": true,
+      "pb": "OPTIONAL_DONOR_AND_TYPED_CONSTITUENT_NOT_ROOT_GOVERNOR",
+      "root_identity": "EXISTING_M001_NOT_SECOND_GENESIS",
+      "schema": "BG_ROOT_R002_PRIORITY_ADMISSION_V1",
+      "source_anomalies": {},
+      "source_evidence_status": "PINNED_MATCH",
+      "status": "PASS_OWNER_LOCAL_DIRECTION_BOOTSTRAP"
+    },
+    "returncode": 0,
+    "stderr": ""
+  },
+  "gate_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\root_mission_priority_gate_r002.py",
+  "gate_predecessor_sha256": "B6A5F4BE8C5D5696D55A038E22D85B756D8D9936CBD3CF7FB89270E0D9E73C24",
+  "gate_sha256": "3CB2E2F67050EE5161F0A3B9BA9A5A056DB3A962D24C4251BAC9D7F174EA9A15",
+  "historical_predecessor_retained_pending_reference_reconciliation": true,
+  "loaded_long_running_consumers_verified": false,
+  "native_root_accepted": false,
+  "new_process_cold_readback": true,
+  "observed_utc": "2026-12-13T02:03:55.214006+00:00",
+  "owner_document_modified": false,
+  "owner_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\SPARTAN_300_AGENTS.md",
+  "owner_sha256": "3E29EF7652A23E00A646D3C26A19DFFCF721BF7BD5DABDB75B8519597D1CAC16",
+  "protected_effects": 0,
+  "rollback": "If installed gate still matches successor SHA, restore exact archived gate preimage by atomic replacement; preserve current owner document and new verifier evidence. No automatic rollback of unrelated edits.",
+  "schema": "BG_ROOT_M001_SPARTAN_300_OWNER_SOURCE_CONVERGENCE_R002",
+  "selected_source_modified": true,
+  "staged_receipt_sha256": "9F3F84F9362707B133FD6FB41F91681CA0D64CB1C15A0AE5EE573F8260F702DF",
+  "status": "PASS_INSTALLED_OWNER_LOCAL_GOVERNANCE_CONSUMER_COLD_READBACK",
+  "verifier_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_300_SELECTED_CONSUMER_SOURCE_RECONCILIATION_R001_20261206\\verify_root_first_spartan_300_source_bound_r002.py",
+  "verifier_predecessor_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_300_SELECTED_CONSUMER_SOURCE_RECONCILIATION_R001_20261206\\verify_root_first_spartan_300_source_bound_r001.py",
+  "verifier_predecessor_sha256": "1D520F58EC84BDF9FFD48601644A4CB3F83BAD0B131593B55DFB728412B1F0D4",
+  "verifier_sha256": "BBCD9358E990EB40B56DB20C9E61AE89022DBE3C1010EF90905E1FBB35D0BE58",
+  "work_admission_cold": {
+    "result": {
+      "acceptance": "Cold hash and semantic source provenance, correct open-world/temporal/causal/n-ary roles/conflicts; source-level minimal proofsets, reject forged evidence/digest, no gold answers in model input, deterministic repeatability, separate exploratory vs confirmatory, bounded model and total cost, independent verifier; no Root-native authority claim",
+      "authority_effect": "NONE",
+      "bootstrap": "PASS_OWNER_LOCAL_DIRECTION_BOOTSTRAP",
+      "consumer": "Small Concept Model query-time external reasoning capability; experimental isolated source-to-evidence-packet delivery and A-D causal RAG benchmark compatibility",
+      "corrective_learning_gate": {
+        "action_result": {
+          "authority_effect": "NONE",
+          "current_lineage_rule_guard": {
+            "historical_to_current_rule_mapping": "NOT_ESTABLISHED",
+            "index_sha256": "1A24FED837158655C3D25FFA78136DF3859DB3FB50DC5B6DD6C1D8871F54BD49",
+            "invariants_applied": [
+              "preserve exact source/hash provenance",
+              "never promote model prose to truth or authority",
+              "make proof accounting total and classification-complete; strict legacy counters remain compatible while extended classes and unaccounted outcomes are explicit",
+              "classify each attached checkpoint statement as historical evidence, proposal, current readback, or native acceptance before assimilating it"
+            ],
+            "rule_count": 15,
+            "status": "PASS_CURRENT_LINEAGE_RULES_CONSUMED"
+          },
+          "learning_action": "GENERAL_ROOT_WORK",
+          "matched_lessons": [],
+          "native_learning_accepted": false,
+          "schema": "BG_ROOT_CORRECTIVE_LEARNING_ADMISSION_R001_V1",
+          "status": "PASS_OWNER_LOCAL_PREVENTION_CHECK"
+        },
+        "authority_effect": "NONE",
+        "catalog_sha256": "C09A9E87F6055B5F207CCE98F86894C27D2E3ED365223F5637D4E7E14081117C",
+        "learning_action": "GENERAL_ROOT_WORK",
+        "lesson_count": 9,
+        "native_learning_accepted": false,
+        "native_root_acceptance": false,
+        "schema": "BG_ROOT_CORRECTIVE_LEARNING_ADMISSION_R001_V1",
+        "status": "PASS_OWNER_LOCAL_CORRECTIVE_LEARNING_GATE"
+      },
+      "kind": "ROOT_CAPABILITY_INTEGRATION",
+      "priority": "PRIMARY",
+      "protected_effect_authorized": false,
+      "root_parent": "ORIGINAL_ROOT_M001_FABRICA_RECONSTRUCTION",
+      "schema": "BG_ROOT_R002_PRIORITY_WORK_ADMISSION_V1",
+      "selected_runtime_dispatch_performed": false,
+      "source_anomalies": {},
+      "source_evidence_status": "PINNED_MATCH",
+      "status": "PASS_OWNER_LOCAL_ROUTING_ONLY"
+    },
+    "returncode": 0,
+    "stderr": ""
+  }
+}

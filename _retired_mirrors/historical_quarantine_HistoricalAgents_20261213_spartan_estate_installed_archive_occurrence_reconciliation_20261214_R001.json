@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "package_occurrences": 112,
+    "package_dispositions": {
+      "COMPLETE_WITH_OBSERVATIONS": 111,
+      "PARTIAL_SCOPE_EXCEPTIONS": 1
+    },
+    "file_dispositions": {
+      "EXACT_PATH_BYTES_MATCH": 3017,
+      "EXTRA_INSTALLED_FILE": 31
+    },
+    "distinct_exact_installed_content": 2484,
+    "distinct_new_deviation_payloads": 30,
+    "new_deviation_bytes": 71688,
+    "historical_member_identities_in_examined_packages": 2307,
+    "scope": "Exact current path/content comparison within 112 locally SRI-verified archive packages; no atomic snapshot, runtime consumer binding or retirement authority."
+  },
+  "journal": {
+    "sha256": "02710a7e77cf8767738e6fdd09f6a2c01a3621518638af6f63a8b09665b992c8",
+    "bytes": 1914806
+  },
+  "observation": {
+    "sha256": "f0fa2fdd65f3fe9d5ee16ce35113453a2d2840d5d45b5067a9adc7e0a41d1211",
+    "bytes": 957
+  },
+  "checkpoint": {
+    "sha256": "7db7dc693e2079997738dad7c70c782446bfebcd449189c4ae25be606bffdcf3",
+    "bytes": 558726
+  },
+  "cold_readback": true
+}

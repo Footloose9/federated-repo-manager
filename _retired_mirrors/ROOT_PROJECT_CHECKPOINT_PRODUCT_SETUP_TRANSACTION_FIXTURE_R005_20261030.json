@@ -1,0 +1,133 @@
+{
+  "accepted_predecessors": [
+    {
+      "label": "R004_QUICK_SETUP_UI",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_PRODUCT_SETUP_QUICK_UI_R004_20261030.json",
+      "sha256": "526CDFF57D23BFD2510C2ED373565A88196229FC24AD77CEC05B1569EAEFE273"
+    },
+    {
+      "label": "R003_APPROVAL_AUTONOMY",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_PRODUCT_SETUP_BATCH_AUTONOMY_R003_20261030.json",
+      "sha256": "AECACD15E11A73C8066EA41E7A2ABDEC03861E8AFD1FE0AF56A73FD65BBF179C"
+    },
+    {
+      "label": "R007_IMMUTABLE_ZIP",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_RELEASE_CANDIDATE_R007_SAFE_ROOT_INTEGRATED_CLEAN_PINNED.zip",
+      "sha256": "E1F864AF3ED7C6B41FD843921BA109D66D4689AC8D5C8856858F901B554CF640"
+    }
+  ],
+  "architecture": {
+    "customer_owned_brain_instance": "NOT_CREATED",
+    "desktop_commander": "PRESERVED_AS_FALLBACK",
+    "existing_root_mcp_plugin": "PRESERVED_UNCHANGED",
+    "ios_or_android_build": "NOT_TOUCHED",
+    "project_brain_standalone_connectors": "FOUNDER_HOLD",
+    "root_authority": "NONE",
+    "root_control_plane": "READ_ONLY",
+    "root_cryptographic_currentness": "NOT_ESTABLISHED",
+    "root_status": "LOCAL_GENESIS_RECORDED_BOUNDED"
+  },
+  "checkpoint_id": "ROOT_PROJECT_CHECKPOINT_PRODUCT_SETUP_TRANSACTION_FIXTURE_R005_20261030",
+  "classification": "OWNER_LOCAL_NONCANONICAL_ADDITIVE_PRODUCT_QA_NOT_RELEASE",
+  "cross_chat_dispatch": "NOT_PERFORMED_FILE_HANDOFF_ONLY",
+  "date": "2026-10-30",
+  "effects": {
+    "api_spend_usd": "0.00",
+    "chatgpt_configuration_changed": false,
+    "disposable_test_marker_writes_cleaned": true,
+    "external_downloads": 0,
+    "external_network_requests": 0,
+    "new_plugin_or_tunnel": false,
+    "new_worker_or_scheduler": false,
+    "os_account_created": false,
+    "program_installed": false,
+    "project_brain_store_mutation": false,
+    "public_release": false,
+    "r004_ui_source_changed": false,
+    "root_store_mutation": false,
+    "sealed_r007_changed": false
+  },
+  "founder_product_requirement": "One review of all itemized effects, one batch approval, bounded automated local setup with durable effect receipts; independent OS/ChatGPT host approval only when unavoidable.",
+  "independent_qa": {
+    "cold_qa_receipt_sha256": "39B9DE1CCBC3D931BE17DF8EEBE8A092C7236A0F36356206ABFAA69B191D90B2",
+    "cross_process_invocations": 16,
+    "cross_process_receipt_sha256": "6FEDCA6492E90A566737DB5C8AE2D1F1483F746D381E568141AAB23DE4A37E3B",
+    "cross_process_scenarios": 4,
+    "cross_process_verdicts": {
+      "clean_install_retry_rollback": "PASS_SYNTHETIC_ONLY",
+      "effect_before_journal_crash": "PASS_FAIL_CLOSED",
+      "modified_file_detection": "PASS_FAIL_CLOSED",
+      "partial_journal_crash": "PASS_FAIL_CLOSED"
+    },
+    "fixture_scopes_cleaned": true,
+    "unit_cold_runs": 2,
+    "unit_focused_tests_each_run": 38,
+    "unit_normalized_log_hash_both": "82F6011F0017FE68656A5DC0E24BDEAD8FCC3A078DD7CD2BECBD715A0AF278E9",
+    "unit_total_executions": 76
+  },
+  "native_acceptance": "NONE",
+  "new_source_files": [
+    {
+      "name": "fixture_install_transaction_r005.py",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS2_QUICK_SETUP_EFFECT_SANDBOX_R005_ISOLATED\\fixture_install_transaction_r005.py",
+      "sha256": "60BFF082EBA10689E2FC915A1DABC295F1D1272A9BD498FBA0F3BC2F3E8CB5A6"
+    },
+    {
+      "name": "test_fixture_install_transaction_r005.py",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS2_QUICK_SETUP_EFFECT_SANDBOX_R005_ISOLATED\\test_fixture_install_transaction_r005.py",
+      "sha256": "05DF6AA205D975041875A42F723772AB54FB5B5588980C4F0A5A12B1A0E4D1D3"
+    },
+    {
+      "name": "fixture_driver_r005.py",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS2_QUICK_SETUP_EFFECT_SANDBOX_R005_ISOLATED\\fixture_driver_r005.py",
+      "sha256": "1EDEF9F030FD5EF8C7D5A36AE964DEE868F127A2F28908DA7AB597B0920B46A4"
+    },
+    {
+      "name": "run_cross_process_cold_r005.py",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS2_QUICK_SETUP_EFFECT_SANDBOX_R005_ISOLATED\\run_cross_process_cold_r005.py",
+      "sha256": "F941F7A4CA29C077EAF5A43590C4F16033EAEC8245BC01049184D8795D81EB0C"
+    },
+    {
+      "name": "cold_acceptance_r005.py",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS2_QUICK_SETUP_EFFECT_SANDBOX_R005_ISOLATED\\cold_acceptance_r005.py",
+      "sha256": "8B48DBE98CDDE302C3723EA20EE9C841DA5C8190F47DAAC7118BE6AE27EF2669"
+    },
+    {
+      "name": "R005_CROSS_PROCESS_COLD_RECEIPT.json",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS2_QUICK_SETUP_EFFECT_SANDBOX_R005_ISOLATED\\R005_CROSS_PROCESS_COLD_RECEIPT.json",
+      "sha256": "6FEDCA6492E90A566737DB5C8AE2D1F1483F746D381E568141AAB23DE4A37E3B"
+    },
+    {
+      "name": "R005_INDEPENDENT_SOURCE_AND_COLD_QA_RECEIPT.json",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS2_QUICK_SETUP_EFFECT_SANDBOX_R005_ISOLATED\\R005_INDEPENDENT_SOURCE_AND_COLD_QA_RECEIPT.json",
+      "sha256": "39B9DE1CCBC3D931BE17DF8EEBE8A092C7236A0F36356206ABFAA69B191D90B2"
+    },
+    {
+      "name": "R005_PRODUCT_INSTALLER_TRANSACTION_BOUNDARY_AND_HANDOFF.md",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS2_QUICK_SETUP_EFFECT_SANDBOX_R005_ISOLATED\\R005_PRODUCT_INSTALLER_TRANSACTION_BOUNDARY_AND_HANDOFF.md",
+      "sha256": "A35AB60613F90307F020C6DDBB7D26F80196AD1C5F122C0338CA3AAA754F0968"
+    },
+    {
+      "name": "seal_checkpoint_r005.py",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS2_QUICK_SETUP_EFFECT_SANDBOX_R005_ISOLATED\\seal_checkpoint_r005.py",
+      "sha256": "EF56950726CD2311C3FCB2E47517DC3022E392372C6CEB1F177BF1A181C17970"
+    }
+  ],
+  "next_noncolliding_task": "Existing Root Developer QB: consume R005 as sandbox-only proof, check active collisions, then harden exact installer runner transaction semantics: single-writer/lease, write-ahead postconditions and signed OS user approval for one disposable least-privileged real local fixture. Only later bind R004 UI to effect runner and R007 installation after independent I1 host/principal/ACL acceptance. Preserve R009 Android work separately.",
+  "production_gates": [
+    "REAL_OS_AND_APP_AUTHENTICATED_USER_BATCH_CONSENT_NOT_IMPLEMENTED",
+    "CROSS_PROCESS_CONCURRENCY_LOCK_OR_LEASE_NOT_TESTED",
+    "ATOMIC_WRITE_AHEAD_INTENT_AND_RECOVERY_NOT_QUALIFIED",
+    "REAL_VENDOR_SIGNATURE_AND_BINARY_HASH_INSTALLATION_NOT_IMPLEMENTED",
+    "R007_WINDOWS_DIFFERENT_HOST_SECOND_PRINCIPAL_ACL_SECURITY_GATE_OPEN",
+    "R004_GUI_ACTUAL_HOST_BROWSER_RUNTIME_NOT_QUALIFIED",
+    "CHATGPT_HOST_USER_APPROVAL_AND_TOOL_DISCOVERY_NOT_QUALIFIED",
+    "FOUNDERS_FINAL_SIGNING_AND_DISTRIBUTION_APPROVAL_NOT_GRANTED"
+  ],
+  "r004_actual_browser_preview": "NOT_ESTABLISHED",
+  "r004_ui_effect": "IN_MEMORY_SIMULATION_ONLY",
+  "r004_ui_source_hash_verification": "5/5 PASS",
+  "rollback": "Remove only isolated R005 fixture source directory and this additive checkpoint if superseded, preserving R004/R003/R007 and Root/PB services.",
+  "schema": "BG_ROOT_PROJECT_CHECKPOINT_PRODUCT_SETUP_TRANSACTION_FIXTURE_R005_20261030",
+  "status": "R005_TRANSACTION_FIXTURE_SAFE_PASS__REAL_INSTALLER_AND_CONSENT_NOT_YET_IMPLEMENTED"
+}

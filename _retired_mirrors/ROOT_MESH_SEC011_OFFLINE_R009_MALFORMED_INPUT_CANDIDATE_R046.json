@@ -1,0 +1,107 @@
+{
+  "schema": "BG_ROOT_MESH_SEC011_OFFLINE_R009_MALFORMED_INPUT_CANDIDATE_R046",
+  "checkpoint_compatibility": "ROOT_PROJECT_CHECKPOINT_R001",
+  "receipt_type": "isolated_noncanonical_candidate_repair",
+  "created_utc": "2026-10-28T14:10:00-04:00",
+  "status": "CANDIDATE_PASS_2_OF_2_NOT_INTEGRATED",
+  "selected_bounded_task": {
+    "objective": "Prepare and cold-run the smallest isolated wrapper that converts malformed authorization shapes into structured rejection while preserving the existing valid-envelope contract.",
+    "scope": "isolated_candidate_only",
+    "command": "python -I -m pytest -q .\\work\\test_root_mesh_sec011_r009_malformed_input_candidate.py",
+    "runner": "pytest",
+    "cold_process": true,
+    "network_used": false,
+    "credentials_handled": false,
+    "device_accessed": false,
+    "root_store_accessed": false,
+    "project_brain_store_accessed": false,
+    "protected_mutation": false,
+    "authority_granted": false,
+    "integrated_into_current_adapter": false
+  },
+  "root_observation_gate": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "protected_store_mutation": false,
+    "existing_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "existing_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225"
+  },
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_MESH_SEC011_OFFLINE_R008_MALFORMED_SHAPE_GAP_R045.json",
+    "sha256": "1203CE38C811FFB169C9BE59FC2089E8242B784B305EB071AC9D377BBA968442",
+    "preserved_unchanged": true
+  },
+  "candidate_lineage": {
+    "candidate_module": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_signed_delta_malformed_input_candidate_r001.py",
+      "sha256": "6BBC03430465E394A033601B0883ABD952A7578D4A44B87789D18945147875A5",
+      "behavior": "Returns MALFORMED_ENVELOPE or MALFORMED_AUTHORIZATION before calling the existing validator; delegates valid shapes to the unchanged base implementation."
+    },
+    "candidate_test": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_mesh_sec011_r009_malformed_input_candidate.py",
+      "sha256": "81C0BDC6D5955D95E6057DD0564E8235DE0D1B08E35297E8CCBB21B9411496E1"
+    },
+    "unchanged_base_module": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_signed_delta_poc_r001.py",
+      "sha256": "DC9543177E013984672F4C2D140111DC93E4CF05ABEE072E354BBBD197A272C4",
+      "changed": false
+    }
+  },
+  "test_receipt": {
+    "collected": 2,
+    "passed": 2,
+    "failed": 0,
+    "duration_seconds": 0.09,
+    "output": ".. [100%]\\n2 passed in 0.09s",
+    "cases": [
+      {
+        "name": "test_non_mapping_authorization_returns_structured_rejection",
+        "result": "PASS",
+        "meaning": "authorization=[] becomes (False, MALFORMED_AUTHORIZATION) without invoking the unsafe .get() path."
+      },
+      {
+        "name": "test_valid_envelope_remains_compatible_with_base_contract",
+        "result": "PASS",
+        "meaning": "A valid signed envelope remains (True, VALID) through the candidate wrapper."
+      }
+    ]
+  },
+  "acceptance": {
+    "candidate_behavior": "PASS_2_OF_2",
+    "candidate_integration": "NOT_APPLIED",
+    "security_review": "REQUIRED_BEFORE_ANY_INTEGRATION",
+    "physical_usb": "NOT_TESTED",
+    "physical_ble": "NOT_TESTED",
+    "physical_reticulum_lora": "NOT_TESTED",
+    "sec011_authoritative_parent": "NOT_VERIFIED",
+    "root_currentness": "NOT_ESTABLISHED",
+    "desktop_commander_parity": "UNCHANGED_NOT_ACCEPTED",
+    "transport_authority_inheritance": "NONE"
+  },
+  "pending_work_ledger": {
+    "completed_task": "Isolated malformed-input candidate wrapper passed 2/2 with unchanged production module and explicit source hashes.",
+    "next_eligible_task": "Independent security review of candidate input-shape coverage, then a separately authorized integration decision; no integration is implied by this receipt.",
+    "blocked_task": "SEC-011 parent/adoption, native PB integration, physical transport qualification, and production adapter repair remain blocked or untested.",
+    "independent_safe_tasks": [
+      "Review additional malformed shape classes in the isolated candidate only.",
+      "Preserve R045 failure evidence and R046 candidate evidence.",
+      "Continue Root-first observation and connector diagnostics."
+    ],
+    "exact_human_action": "NONE"
+  },
+  "rollback": {
+    "action": "Remove only the candidate module, candidate test, and R046 receipt; unchanged base module and protected state remain intact.",
+    "preserve": ["root_mesh_signed_delta_poc_r001.py", "R040", "R041", "R042", "R043", "R044", "R045", "Root Store", "PB Store", "recovery paths"],
+    "protected_state_unchanged": true
+  },
+  "independent_review": {
+    "method": "Fresh Python -I pytest process over the candidate wrapper and unchanged base module; no network, device, credential, or Store access.",
+    "disposition": "ACCEPTED_AS_NONCANONICAL_CANDIDATE_REPAIR_EVIDENCE",
+    "authority_boundary": "Candidate capability does not establish Root authority, PB admission, physical transport, SEC-011 adoption, or production readiness."
+  },
+  "next_resume": "Submit the isolated candidate for independent security review; keep the current adapter unchanged until a separately qualified integration path exists."
+}

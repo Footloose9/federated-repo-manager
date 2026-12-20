@@ -1,0 +1,9 @@
+{
+  "adoption": {
+    "sha256": "8e7189c1c1b4bf2d321bbe156f77362f766c15343644553542937bb648c6993a",
+    "size": 2661
+  },
+  "question": "In one sentence, why does a valid machine-readable response not by itself establish the truth of its proposition?",
+  "scope": "New semantic task; one model call, no general effectiveness inference",
+  "model": "nemotron-3-nano:4b"
+}

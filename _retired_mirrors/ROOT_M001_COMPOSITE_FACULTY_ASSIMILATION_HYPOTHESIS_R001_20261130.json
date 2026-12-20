@@ -1,0 +1,54 @@
+{
+  "schema": "BG_ROOT_M001_COMPOSITE_FACULTY_ASSIMILATION_HYPOTHESIS_R001",
+  "status": "PASS_OWNER_LOCAL_ASSIMILATION_HYPOTHESIS_RECONCILED",
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "selected_source_modified": false,
+  "hypothesis": "Use the existing Ariadne Observe→Understand→Prioritize→Execute→Evaluate→Learn→Assimilate→Continue cycle as the one composite operating-system orchestration pattern; Spartan 300/Proof Engine supplies deterministic causal proof; the named faculties remain roles and existing consumers, not new agents or control planes.",
+  "faculty_map": {
+    "Cyclops": "existing causal observation/frontier; source-only diagnostic with explicit holds",
+    "Doctor": "existing operational regression/repair diagnosis; reuse existing repair paths",
+    "Bestiary_ABC_DE_Y": "effect-context disambiguation and corrective classification; owner-local, not native learning",
+    "TraceGap": "causal dependency and source-consumer gap mapping; private cold requalifications pass, selected consumer binding remains incomplete",
+    "Anima": "constitutional identity/values/self-model/reflective learning; declared/proven source evidence, native acceptance absent",
+    "PPD": "priority/admission planning; source-only/current planning evidence, selected reader/dispatch hold remains",
+    "Skeleton_Key": "qualified scoped resolution mechanism; not execution authority; exact effect scope/rollback required",
+    "Pneuma": "existing assimilation candidate retained; current executable receipt not observed in bounded package, so not promoted",
+    "worker_infrastructure": "existing PPD/Foreman/Hive/Baton/consumer routes; adaptive dispatch remains effect-specific and no new scheduler is created",
+    "Spartan_300": "deterministic proof, source custody, negative controls, causal learning and hold classification core"
+  },
+  "cycle_execution_model": [
+    "OBSERVE Cyclops",
+    "UNDERSTAND Doctor/TraceGap/Stitch",
+    "PRIORITIZE PPD/Skeleton Key",
+    "EXECUTE existing authorized owner-local executor",
+    "EVALUATE ABC-DE-Y",
+    "LEARN Bestiary/Librarian",
+    "ASSIMILATE Anima/Registrar/Obituary paths",
+    "CONTINUE existing Spiral/R003 chain"
+  ],
+  "proof_reconciliation": {
+    "priority_gate": "PASS_OWNER_LOCAL_ROUTING_ONLY",
+    "corrective_learning": "PASS_OWNER_LOCAL_CORRECTIVE_LEARNING_GATE",
+    "repair_level": "REVERSIBLE_SOURCE",
+    "native_learning_accepted": false,
+    "protected_effect_authorized": false,
+    "proposal_sha256": "58619F86D6AA69626E265E9AEDFA2A9466151DFB876131CCE0DBCD4279751FC7"
+  },
+  "current_monsters_and_treasure": {
+    "R024_R313": "source-generation/release-pin drift; bounded action none or disposable successor; treasure verified artifact; no task start",
+    "R182": "current helper candidate owner-local pass; native librarian ACK absent",
+    "PPD_selected_reader": "AGENTS/source pin drift hold; no dispatch",
+    "effect_context": "global-block classification slain; exact target scope retained",
+    "single_step_misclassification": "chain policy corrected; successive eligible work admitted"
+  },
+  "next_logical_action": "Use the existing Ariadne fixed-intent local read-only/owner-local cycle with the freshest R176/R177 source vector, then requalify the R182/R313 selected consumer seam through existing source-CAS and cold rollback. Continue independent faculty assimilation in the same chain; hold only selected/protected effects.",
+  "source_hashes": {
+    "ariadne_cycle": "3572C962B16AFA09B996C4999021417961086BD2595AAC8530E060859B5BBDCA",
+    "spartan_understanding": "120B75E62EC7C30CC840C0AC6CD921152F0890DB08CCAF55A131D698E9E1E179",
+    "bestiary": "467F4D9431A53FB709E3AC63F8C5225637BCD792FB1E2DEBEAFAACDF7CC072F7",
+    "ppd": "F24B18D4C631D0E93ED920FFCF4EAF86F3DD18D51FAE3E68BE09B9CDCF07027E",
+    "tracegap": "02D6C92BC065EDE08A9ABD3B0ED9CAF5A1F35B9C5ACE57EC18BD91158EE5E762",
+    "proposal": "58619F86D6AA69626E265E9AEDFA2A9466151DFB876131CCE0DBCD4279751FC7"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "BG_SCM_R045_OWNER_LOCAL_RECOVERY_POINTER_V1",
+  "status": "PASS_RECOVERABLE_CANDIDATE_SELECTED_CMD_HOLD_R054_RESTORED",
+  "date_local": "2026-11-15",
+  "workdir": "SCM_R045_ACTUAL_SELECTED_BRAIN_CODE_EVIDENCE_CUTOVER_20261115_Q7L4",
+  "final_file": "R045_FINAL_OWNER_LOCAL_SOURCE_AND_ROLLBACK_CUSTODY.json",
+  "final_sha256": "0BDCF01C2B8CEE0B663DAC82D3630B8CA198E2F5763E9F3AF77CFAD70AFBCADB",
+  "current_selected_launcher_sha256": "A284A98D3333E3187BD174C7ECDB9D357147D2C936099E630B8E13F48FFF8DC8",
+  "model_calls_new": 0,
+  "root_native_accepted": false,
+  "authority_effect": "NONE",
+  "instruction": "Read final manifest and handoff; verify files and original installed R054 SHA before any retry. No automatic promotion or install."
+}

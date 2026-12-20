@@ -1,0 +1,109 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_R001",
+  "checkpoint_id": "ROOT_PROJECT_CHECKPOINT_PRODUCT_RELEASE_QUALIFICATION_R002_20261029",
+  "generated_at_utc": "2026-10-29T06:02:00Z",
+  "predecessor_checkpoint": {
+    "path": "work/ROOT_PROJECT_CHECKPOINT_PRODUCT_RELEASE_QUALIFICATION_R001_20261029.json",
+    "sha256": "1DF6589ABC85468626844868ECFB982AF720D60D0EF29E9D4A1EBF573D50AFA6"
+  },
+  "disposition": "PB_PRODUCT_RELEASE_QUALIFICATION_LOCAL_ISOLATED_PASS_NOT_RELEASED",
+  "source_lineage": {
+    "canonical_repository": "C:\\Users\\iamhu\\OpenClaw\\project-brain-control-plane",
+    "canonical_head": "82268637e6dc9019b57dc48fa5e4f0faee6346ba",
+    "canonical_worktree": "DIRTY_PRESERVED",
+    "clean_pinned_source_archive": "work/PB_PINNED_SOURCE_ARCHIVE_R001.zip",
+    "clean_pinned_source_archive_sha256": "37D6053BCB85775AC4EE1A808D60FDAD31A40F974958156EAF3127E14A847D45",
+    "candidate_builder": "work/PB_RELEASE_BUILDER_CANDIDATE_R001.py",
+    "candidate_builder_sha256": "E9A3E955B7EE965130BF54EDB51C8BF8950A63F6ADDC21ED16F7D87C829E0FA5",
+    "qualification_harness": "work/PB_FRESH_ISOLATED_HOST_QUALIFICATION_R001.py",
+    "qualification_harness_sha256": "BEBEF0DE2E7C670707C446DE91B3626B7E2B42B89BFC24CD762D8A8C45F1751D",
+    "candidate_r001_preserved": {
+      "path": "work/PB_RELEASE_CANDIDATE_R001.zip",
+      "sha256": "837EEF224B71C590A547B2345F3A6AB4F9E8ED61E86306F8BCED19589C27842B"
+    },
+    "candidate_r002": {
+      "path": "work/PB_RELEASE_CANDIDATE_R002_CLEAN_PINNED.zip",
+      "sha256": "7E61C4CF9A1A40918DC1BDFFE7856E450B3AAD05249A3ECFC30E70F95B8F6B54",
+      "source_ref": "project-brain-control-plane@82268637e6dc9019b57dc48fa5e4f0faee6346ba-clean-pinned"
+    },
+    "isolated_receipt": {
+      "path": "work/PB_FRESH_ISOLATED_HOST_QUALIFICATION_RECEIPT_R002_20261029.json",
+      "sha256": "266D03604EFE0854C157A8EDA08A3D62DDC722087EAF24BCC39BE87533DC53B2"
+    }
+  },
+  "clean_source_rebuild": {
+    "status": "PASS",
+    "pinned_commit": "82268637e6dc9019b57dc48fa5e4f0faee6346ba",
+    "pinned_project_brain_sha256": "17E17221B1AEE409AAEF97BF19C2F8DBC259C252B501DCAD8DBD49A4D3D0014D",
+    "current_canonical_project_brain_sha256": "17E17221B1AEE409AAEF97BF19C2F8DBC259C252B501DCAD8DBD49A4D3D0014D",
+    "dirty_tree_used_for_build": false,
+    "candidate_reproducibility": "R002 built from clean pinned source; independent same-byte rebuild on a separate clean fixture remains open"
+  },
+  "immutable_candidate_qualification": {
+    "zip_integrity": "PASS",
+    "zip_entries": 24,
+    "manifest_payload_count": 23,
+    "manifest_hashes": "ALL_PASS",
+    "python_runtime": "Python 3.12.6",
+    "sqlite_runtime": "3.45.3",
+    "clean_install": "PASS into empty extracted install root",
+    "unique_instance_identity": "PASS; two isolated instances received distinct IDs",
+    "lifecycle": "PASS init/status/start/stop/restart/status/stop",
+    "durable_end_user_workflow": {
+      "status": "PASS",
+      "capability": "synthetic source registration, durable memory object, provenance-backed retrieval, versioned correction and replay-safe event",
+      "corrected_state_version": 2,
+      "source_provenance_preserved": true
+    },
+    "negative_tests": {
+      "stale_state_version": "REFUSED state_version_mismatch",
+      "unknown_provenance_source": "REFUSED unknown_source_id",
+      "event_identity_collision": "REFUSED event_identity_collision",
+      "source_substitution_detection": "PASS",
+      "founder_state_inheritance": "NOT_OBSERVED"
+    },
+    "backup_restore": "PASS; post-work state and provenance counts recovered",
+    "rollback": "PASS; pre-work snapshot restored with zero synthetic objects",
+    "authority_effect": "NONE",
+    "control_plane_effect": "PRODUCT_SHELL_ONLY",
+    "root_or_pb_native_authority": "NOT_CLAIMED"
+  },
+  "explicit_unknowns_and_unavailable": {
+    "physical_second_host": "NOT_TESTED",
+    "separately_administered_host": "NOT_TESTED",
+    "os_acl_permission_denial": "NOT_TESTED",
+    "out_of_scope_filesystem_policy": "NOT_EXPOSED_BY_GENERIC_PACKAGE",
+    "worker_continuity": "NOT_EXPOSED_BY_GENERIC_PACKAGE; no worker custody claimed",
+    "provider_or_network_integration": "NOT_INCLUDED",
+    "Root_native_parity": "NOT_CLAIMED",
+    "PB_runtime_materialization": "PR122 event-gated; R008 remains UNKNOWN"
+  },
+  "roadmap": {
+    "I0_investor_guided_demo": "LOCAL_SYNTHETIC_WORKFLOW_PASS; not external",
+    "I1_investor_evaluation_build": "IMPROVED_PRIVATE_PREVIEW_CANDIDATE; not accepted until second-host, ACL and owner gates",
+    "M5_local_alpha": "PARTIAL; durable store/provenance/correction demonstrated, operational acceptance incomplete",
+    "M6_private_beta": "FUTURE_NOT_ELIGIBLE",
+    "M7_commercial": "FUTURE_NOT_ELIGIBLE",
+    "future_independent_user_owned_sovereign_brain": "FUTURE_DESIGN_ONLY; new Principal, identity, Store and custody required"
+  },
+  "owner_review_package": [
+    "work/PB_RELEASE_CANDIDATE_R001.zip",
+    "work/PB_RELEASE_CANDIDATE_R002_CLEAN_PINNED.zip",
+    "work/PB_FRESH_ISOLATED_HOST_QUALIFICATION_RECEIPT_R002_20261029.json",
+    "work/PB_FRESH_ISOLATED_HOST_QUALIFICATION_R001.py"
+  ],
+  "portfolio_boundaries": {
+    "original_root": "Private and unchanged; no Root authority, keys, private data or protected Store mutation",
+    "issuer_witness_h1": "Independent lanes preserved",
+    "hyperfabric_personal_bot": "Separate delegated paper-only lane; no trading",
+    "public_distribution": false,
+    "signing": false,
+    "external_cost": false
+  },
+  "human_gate": {
+    "currently_actionable": false,
+    "future_release_gate": "Explicit owner release approval before any investor download or external distribution"
+  },
+  "rollback": "Remove only R002 candidate, isolated environments, fixtures, harness and this additive checkpoint; preserve R001, canonical dirty tree, Root/PB state and all prior receipts.",
+  "next_resume": "Qualify on a distinct or separately administered host, add OS ACL/out-of-scope denial evidence, then prepare owner release decision; do not publish or distribute automatically."
+}

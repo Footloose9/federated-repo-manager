@@ -24,6 +24,14 @@ except ImportError:
     GadflyCounterexampleSuite = None
 
 
+MEM_LIMIT_BYTES = 3 * 1024 * 1024 * 1024  # 3GB chunk limit (guard fires promptly)  # 5GB chunk memory limit for restart (bounded per chunk; reduces restart frequency)
+
+
+class MemoryLimitRestart(Exception):
+    """Raised when process memory exceeds the chunk limit; caller should restart with resume=True."""
+    pass
+
+
 class ComponentStatus(Enum):
     ACTIVE = 'active'
     ASSIMILATED = 'assimilated'
@@ -129,6 +137,7 @@ class StreamingAssimilationEngine:
         (self.r_drive / 'historical').mkdir(exist_ok=True)
         self.seen_hashes: Dict[str, str] = {}
         self.seen_names: Dict[str, List[str]] = defaultdict(list)
+        self._processed_rels: set = set()  # scan cursor: rel_paths already processed (for efficient resume)
         self.components: Dict[str, EstateComponent] = {}
         self.stats = {
             'scanned': 0, 'stored_f': 0, 'stored_r': 0, 'deduped': 0,
@@ -137,7 +146,7 @@ class StreamingAssimilationEngine:
             'by_drive': defaultdict(int)
         }
         self.census_priors = self._load_census_priors()
-        self.checkpoint_interval = 1000
+        self.checkpoint_interval = 100  # tight checkpoint interval to bound memory accumulation window (was 1000)
 
         # R002 Research Integration
         self._r002_available = R002_AVAILABLE
@@ -426,17 +435,40 @@ class StreamingAssimilationEngine:
         count = 0
         skip = {'.git', '__pycache__', 'node_modules', '.venv', 'venv', 'env',
                 'cache', 'pruned', '.pytest_cache', 'dist', 'build', '.cache', 'Objects', 'openai-math.git'}
+        store_roots = {str(self.f_drive / 'canonical'), str(self.f_drive / 'historical'),
+                       str(self.r_drive / 'canonical_encrypted')}
         for dirpath, dirnames, filenames in os.walk(root):
-            dirnames[:] = [d for d in dirnames if d not in skip]
+            dirnames[:] = [d for d in dirnames if d not in skip
+                           and os.path.join(dirpath, d) not in store_roots]
             for f in filenames:
                 full = os.path.join(dirpath, f)
                 rel = os.path.relpath(full, root)
+                if rel in self._processed_rels:
+                    continue  # scan cursor: skip already-processed (resumed) files - no re-process/re-dedup/re-log
                 self.process_file(full, root, rel)
                 count += 1
                 if count % 1000 == 0:
                     print(f'  [{root}] Scanned: {count} | F: {self.stats["stored_f"]} R: {self.stats["stored_r"]} Dedup: {self.stats["deduped"]} Ret: {self.stats["retired"]} Err: {self.stats["errors"]}')
+                if count % 25 == 0:  # FREQUENT memory guard (every 25 new files) - bounds memory promptly (was firing every 100, overshooting to 7.5GB)
+                    try:
+                        import psutil
+                        _rss = psutil.Process().memory_info().rss
+                        if _rss > MEM_LIMIT_BYTES:
+                            raise MemoryLimitRestart(f'RSS {_rss} > {MEM_LIMIT_BYTES} (frequent 25-file check) at count {count}')
+                    except ImportError:
+                        pass
                 if count % self.checkpoint_interval == 0:
+                    self._vector_cache.clear()  # bound memory: clear per-file vector cache at each checkpoint
+                    import gc as _gc; _gc.collect()  # release accumulated garbage
                     self.save_checkpoint(f'scan_{root.replace(":", "").replace("/", "_").replace("\\", "_")}')
+                    # Memory guard: if RSS exceeds limit, stop this chunk and signal caller to restart with resume=True
+                    try:
+                        import psutil
+                        _rss = psutil.Process().memory_info().rss
+                        if _rss > MEM_LIMIT_BYTES:
+                            raise MemoryLimitRestart(f'RSS {_rss} > {MEM_LIMIT_BYTES} at count {count}')
+                    except ImportError:
+                        pass  # psutil not available; rely on checkpoint_interval only
         return count
 
     def resolve_name_collisions_streaming(self):
@@ -494,6 +526,7 @@ class StreamingAssimilationEngine:
         for cid, cd in data.get('components', {}).items():
             self.components[cid] = EstateComponent.from_dict(cd)
         print(f'  [RESUME] Loaded {phase}: {len(self.components)} components, {len(self.seen_hashes)} hashes')
+        self._processed_rels = {c.metadata.get('rel_path', '') for c in self.components.values()}  # scan cursor for efficient resume
         return True
 
     
@@ -531,6 +564,8 @@ class StreamingAssimilationEngine:
                     for v in vecs:
                         int_vecs.append([int(x) if isinstance(x, (int, float)) else hash(str(x)) % 1000 for x in v])
                     self._vector_cache[cache_key] = int_vecs
+                    if len(self._vector_cache) > 400:  # bound cache size to prevent memory growth
+                        self._vector_cache.clear()
                     return int_vecs
         except Exception:
             pass
@@ -541,6 +576,8 @@ class StreamingAssimilationEngine:
                 text = f.read(5000)
             vecs = self._text_to_vectors(text)
             self._vector_cache[cache_key] = vecs
+            if len(self._vector_cache) > 400:  # bound cache size to prevent memory growth
+                self._vector_cache.clear()
             return vecs
         except Exception:
             return None
@@ -623,4 +660,4 @@ if __name__ == '__main__':
         'R:/ROOT_GENESIS_RECOVERY_STAGING_NONCANONICAL',
     ]
     engine = StreamingAssimilationEngine()
-    engine.run_streaming(roots, resume=True)
+    run_streaming(engine, roots, resume=True)

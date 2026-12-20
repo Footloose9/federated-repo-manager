@@ -1,0 +1,49 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_R001",
+  "project": "Root",
+  "checkpoint_id": "TPM_NV_TYPE_REPAIR_R001",
+  "generation": 1,
+  "observation_time": "2026-10-27T04:58:30-04:00",
+  "decision": "ACCEPTED_RESULT",
+  "task": "Correct the noncanonical TPM NV metadata interpretation and verify the ordinary-versus-counter type validation offline.",
+  "source_lineage": [
+    {
+      "path": "work/ROOT_TPM_NV_READPUBLIC_REPAIR_CHECKPOINT_R007.json",
+      "sha256": "8D52A6FC2C9CA01101822EB02089693550B3CE96D2C8230B1B6FC565CAEA9382",
+      "freshness": "fresh"
+    },
+    {
+      "path": "work/ROOT_TPM_R006_LIVE_OUTPUT.txt",
+      "sha256": "825EE9B4E84A0108D519DBD59A4A9209A3D98CC17F369D22D1A819D9AFE5F171",
+      "freshness": "fresh"
+    },
+    {
+      "path": "work/test_tpm_nv_type_validation_r002.py",
+      "sha256": "51EEDA2C1AF8465F2C2EA565060FC69ECB2217668FE5DAA5E6616108DDC3E22C",
+      "freshness": "fresh"
+    }
+  ],
+  "tests": [
+    {
+      "command": "py work/test_tpm_nv_type_validation_r002.py",
+      "result": "pass",
+      "evidence": "3 tests passed; exit code 0"
+    }
+  ],
+  "authority_gate": "protected_gate_blocked",
+  "rollback": "No TPM command was issued in this repair cycle. Preserve R006 raw output; delete only this noncanonical checkpoint and the repaired R007 interpretation if rollback is required.",
+  "next_resume": "Identify a real TPM_NT_COUNTER candidate or prepare a separately authorized isolated provisioning path; do not treat the four ordinary indexes as counters.",
+  "unknowns": [
+    "No independent monotonic witness is qualified.",
+    "Root cryptographic currentness remains NOT_ESTABLISHED.",
+    "Registrar adoption, delegation, and constituent admission remain unavailable."
+  ],
+  "root_adoption": false,
+  "root_readback": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "continuity_match": true,
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C"
+  }
+}

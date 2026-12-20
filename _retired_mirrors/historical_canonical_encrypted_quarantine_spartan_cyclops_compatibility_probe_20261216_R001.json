@@ -1,0 +1,31 @@
+{
+  "artifact": "SPARTAN_CYCLOPS_COMPATIBILITY_PROBE_20261216_R001",
+  "authority_effect": "NONE",
+  "production_mutation": false,
+  "status": "COMPATIBILITY_GATE_CONFIRMED",
+  "source_hashes": {
+    "system.py": {
+      "sha256": "0d8dbaac924854e52a55a73030564485e7479f1663cbd1ddf61ea591e156ca28",
+      "bytes": 127391
+    },
+    "god_mode.py": {
+      "sha256": "7b7591214ed8216b1aa068577f0720f51e7acfd2ce6fe9cc157869caaa99a6b1",
+      "bytes": 16784
+    },
+    "Faculties/cyclops.py": {
+      "sha256": "bc667175a510ae8a4bccd7e3cd88395dbae29000e9ec83d86bd9e461bd7e7f6c",
+      "bytes": 4160
+    }
+  },
+  "receiver_contract": {
+    "system_set_ground_truth_reader": true,
+    "cyclops_set_ground_truth_reader": false,
+    "cyclops_set_reader": true
+  },
+  "facade_wrapper_works": true,
+  "godmode_bootstrap_error": {
+    "type": "AttributeError",
+    "error": "'AutonomousReconciliationEngine' object has no attribute 'bind_activity'"
+  },
+  "interpretation": "FabricaUltima exposes set_ground_truth_reader; Cyclops exposes set_reader. GodMode calls the wrapper on the wrong receiver."
+}

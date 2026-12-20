@@ -1,0 +1,37 @@
+{
+  "actual_tool_execution_process": 27076,
+  "actual_tool_result": {
+    "authority_effect": "NONE",
+    "gate_sha256": "3CB2E2F67050EE5161F0A3B9BA9A5A056DB3A962D24C4251BAC9D7F174EA9A15",
+    "manifest_sha256": "67CE1AEF1A0C175C0127B106523675A8FE3C95827D2315A4373B29DE05264BD9",
+    "negative_source_mismatch": "R049_SOURCE_OR_WORK_CHANGED_FROM_CALLER_FINGERPRINT",
+    "protected_effects": 0,
+    "r049_source_sha256": "37281D065E489981A9BEF7A17F881CE74850DE67418DD35D355049673B898461",
+    "r200_loaded_runtime_verified": false,
+    "r200_source_sha256": "CB7C8D6EDAD95346E85ADEABC1B95021A375F25589568A942EE43B8CE29C8EF8",
+    "r200_static_pins": {
+      "original": true,
+      "owner": true,
+      "profile": true
+    },
+    "source_job_started": false,
+    "source_sha256": "A585C012247296A46B068BA20DEF07AB7725EFCEB98D3442A462C886CCCB3581",
+    "status": "PASS_EXISTING_R049_EXACT_SOURCE_WORK_VALIDATION"
+  },
+  "limits": [
+    "Cold R049 validation only; no job started",
+    "R200 source pins only; no live tunnel invocation",
+    "Updated lineage index consumed by gate; specific new lesson application not demonstrated",
+    "No executable modifications or native acceptance"
+  ],
+  "prior_event_id": "PROOF:SPARTAN300_OWNER_SOURCE_CONVERGENCE:110851B380E40C1AA1C5A4BF",
+  "schema": "BG_SPARTAN_OWNER_SOURCE_OUTWARD_VALIDATION_R001",
+  "subsequent_gate_readback": {
+    "lineage_index_sha256_observed": "A4C7820CA61AC8940F382678DD88433A8A98095118143E7228D77F5C1443C14A",
+    "process": 11492,
+    "rule_count": 15,
+    "source_anomalies": {},
+    "source_evidence_status": "PINNED_MATCH",
+    "status": "PASS_OWNER_LOCAL_ROUTING_ONLY"
+  }
+}

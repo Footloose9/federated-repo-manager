@@ -1,0 +1,121 @@
+{
+  "schema": "ROOT_L0_ROW25_JOB_SESSION_LIST_R002_CORRECTION_RECEIPT_V1",
+  "recorded_utc": "2026-10-29T22:04:55.9659775Z",
+  "operation": {
+    "vendor": "list_sessions",
+    "root_target": "root_job_session_list",
+    "classification": "OWNER_LOCAL_NARROWER_NO_EFFECT_CORRECTIVE_SUCCESSOR",
+    "formal_device_parity": "0/29_UNCHANGED"
+  },
+  "predecessors": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R021_ROW25_SESSION_METADATA_R001_20261029.json",
+      "sha256": "A1EB173BFDC08CCB84D4181E511A2640C082726AF25FCBBA54B321FED0EC536E",
+      "role": "R021_FROZEN_SOURCE"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R021_ROW25_INDEPENDENT_SEMANTIC_NEGATIVE_QA_R001_20261029.json",
+      "sha256": "89849DA13AAE3D454C36A93BAAEDBCBEBEC98109C4261DD041C7A299A0263B21",
+      "role": "INDEPENDENT_QA_FINDINGS"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_L0_ROW25_JOB_SESSION_LIST_R001_RECEIPT_20261029.json",
+      "sha256": "FF7B1866A6861116504AA29CE5D00B933AC524D97A416F62F021DE488F2D0621",
+      "role": "R021_RECEIPT_FROZEN"
+    }
+  ],
+  "root_observation": {
+    "this_cycle_status": "OBSERVATION_UNAVAILABLE_MCP_TIMEOUT",
+    "this_cycle_continuity": "NOT_OBSERVED_MCP_TIMEOUT",
+    "last_successful_inherited_status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "last_successful_inherited_control": "READ_ONLY",
+    "last_successful_inherited_authority": "NONE",
+    "last_successful_inherited_currentness": "NOT_ESTABLISHED",
+    "last_successful_inherited_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "protected_store_mutation": false
+  },
+  "source_manifest": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_job_session_list_r002.py",
+      "sha256": "84C2398F078830503CF9F6D352CC155BE2A45FF8C8B125DA071E84019ED7926F",
+      "bytes": 18154,
+      "role": "ROW25_CORRECTIVE_CANDIDATE"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_job_session_list_r002.py",
+      "sha256": "AE02F62B52B1D574726E22226ED821261D1E780E6A5533B6E1D52104021B8B82",
+      "bytes": 10822,
+      "role": "ROW25_CORRECTIVE_TESTS"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\ROOT_M058_FABRICA_ARTIFACT_CUSTODY_R001_ISOLATED\\M057_PAYLOAD\\m057_jobs_mcp.py",
+      "sha256": "7B5A74D857F5520534C0779E5F6BF742567336BCD1D46298A68C1A6829E20599",
+      "role": "PINNED_M057_SOURCE"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\ROOT_M058_FABRICA_ARTIFACT_CUSTODY_R001_ISOLATED\\M057_PAYLOAD\\test_m057.py",
+      "sha256": "48657C378ECBE716FCD7319D9CAFD300462FD1C06AE46026B0DEDDC65F869AD3",
+      "role": "PINNED_M057_TESTS"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\ROOT_M058_FABRICA_ARTIFACT_CUSTODY_R001_ISOLATED\\M057_PAYLOAD\\m057_independent_readback.py",
+      "sha256": "8831F33CB12FF74AAB70A3F8273D4CC9922B04FC4F4478B54D656EB03DBDC3DD",
+      "role": "PINNED_M057_READBACK"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\ROOT_M058_FABRICA_ARTIFACT_CUSTODY_R001_ISOLATED\\M057_PAYLOAD\\job_child.py",
+      "sha256": "AE12F8416815589813A01DEB215E14C7F1F9A8843387B6D15E6390ECE4E4967A",
+      "role": "PINNED_M057_CHILD"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\ROOT_M058_FABRICA_ARTIFACT_CUSTODY_R001_ISOLATED\\M057_PAYLOAD\\M057_SHA256_MANIFEST.txt",
+      "sha256": "375A301CBF719D30F4B7714850761C8883C4CC3C89EBD8B73854C6556FA5E3D5",
+      "role": "PINNED_M057_MANIFEST"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\candidate\\tools\\root_dev_native.py",
+      "sha256": "36FF3565957F6294A85175F14D2628A0A1D55B2A0BEA41C04EF75CEC455C6463",
+      "role": "PINNED_R041_HANDLE_CUSTODY"
+    }
+  ],
+  "correction": {
+    "test_result": "14/14 PASS",
+    "cold_process": "PASS; fresh -I -S -B process reproduced deterministic source projection",
+    "duplicate_session": "DUPLICATE_SESSION_OBSERVATION refusal for repeated ID, including identical identity",
+    "job_lifecycle": [
+      "RUNNING_JOB_HAS_END refusal",
+      "RUNNING_JOB_HAS_EXIT refusal",
+      "RUNNING_JOB_TIMED_OUT refusal",
+      "JOB_TERMINAL_FIELDS_INCOMPLETE refusal",
+      "explicit lifecycle_state for accepted records"
+    ],
+    "malformed_types": "Dictionaries and arrays in state fields produce SESSION_STATE_TYPE_INVALID, not parser/runtime exceptions",
+    "negative_methodology": "Unique request IDs, isolated fixture source and exact refusal-code assertions; replay cannot mask target validators",
+    "historical_m057_ambiguity": "LOCAL_SESSION_STARTED remains unbound to caller/generation; LOCAL_SESSION_STOPPED remains unbound to session ID",
+    "r041_custody": "Unchanged; Win32 handle, DACL and exact source digest remain required",
+    "privacy": "No command lines, environment, credentials, job output or arbitrary process contents returned"
+  },
+  "qualification_boundary": {
+    "result": "NARROWER_OWNER_LOCAL_FIXTURE_QUALIFICATION_ONLY",
+    "full_vendor_semantics": "NOT_SUPPORTED",
+    "authenticated_caller": "NOT_ESTABLISHED",
+    "pid_creation_executable_binding": "NOT_PROVIDED_BY_M057",
+    "cross_restart_replay": "NOT_ESTABLISHED",
+    "windows_source": "NO_GENUINELY_BOUND_OWNER_AUTHORIZED_SESSION_SOURCE_FOUND",
+    "root_native_parity": "NOT_ACCEPTED",
+    "remote_parity": "NOT_ACCEPTED"
+  },
+  "authority_boundary": {
+    "protected_root_mutation": false,
+    "pb_store_mutation": false,
+    "process_launch": false,
+    "process_control": false,
+    "persistent_service": false,
+    "scheduler_change": false,
+    "external_cost": false,
+    "publication": false,
+    "trading": false
+  },
+  "rollback": "Remove only the additive R002 candidate, test and receipt; preserve R021, R020, M057, R041 and protected C:/R: custody unchanged.",
+  "next_resume": "Independent review of R002; if no real bound Windows session source appears, stop repeating row-25 discovery and choose another no-effects L0 task."
+}

@@ -1,0 +1,21 @@
+--- m059_artifact_outbox.py (pinned incumbent)
++++ m059_artifact_outbox.py (R003 FAIRNESS CANDIDATE ONLY)
+@@ -172,7 +172,17 @@
+             if time.time()-p.stat().st_mtime<2:continue
+             try:enqueue(p);summary["enqueued"]+=1
+             except (OSError,ValueError) as e:summary["errors"].append("ENQUEUE_"+type(e).__name__)
+-    tasks=sorted(directory("outbox").glob("M059_*.job.json"))[:max_jobs]
++    # Fairness: give undelivered artifacts priority, then audit completed receipts.
++    # Do not starve later arrivals behind the first 20 immutable completed jobs.
++    all_jobs=sorted(directory("outbox").glob("M059_*.job.json"))
++    delivered_dir=directory("delivered")
++    to_deliver=[]
++    to_recheck=[]
++    for p in all_jobs:
++        receipt=delivered_dir/(p.name[:-len(".job.json")]+".receipt.json")
++        if receipt.exists():to_recheck.append(p)
++        else:to_deliver.append(p)
++    tasks=(to_deliver+to_recheck)[:max_jobs]
+     for path in tasks:
+         sh=path.name[5:69]
+         try:

@@ -1,0 +1,144 @@
+{
+  "schema": "BG_ROOT_R054_CONNECTED_HOST_RELEASE_ADMISSION_V1",
+  "classification": "OWNER_LOCAL_SOURCE_AND_INCUMBENT_CONNECTED_HOST_VERIFIED_SUCCESSOR_ADMISSION_UNQUALIFIED",
+  "observed_at_local": "2026-11-07T19:43:32.6687044-05:00",
+  "observed_at_utc": "2026-11-08T00:43:32.6750952Z",
+  "predecessor_checkpoint": {
+    "path": "evidence/R053_CONNECTED_HOST_RELEASE_OWNERSHIP_CHECKPOINT.json",
+    "sha256": "2D1F92DDAEDDF87722490528EE887DC6B23F03684237E533AC9685331816C9ED"
+  },
+  "qb_source": {
+    "commit": "9d8a302bfc7bcab956334dc19dc65f5fd7be293b",
+    "worktree_clean_at_observation": true,
+    "collision_observation": "target worktree clean; other worktrees preserved and not modified"
+  },
+  "fresh_native_checkin": {
+    "root_status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "root_authority": "NONE",
+    "root_cryptographic_currentness": "NOT_ESTABLISHED",
+    "root_authority_effect": "NONE",
+    "root_existing_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "pb_status": "CURRENT",
+    "pb_runtime_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "pb_store_hash_match": true,
+    "protected_mutation": false
+  },
+  "source_and_compatibility": {
+    "r048_join_sha256": "7D0DAC941F94F0C5CCA84F2753300CE1D879C1B71B9D88E172206511B954D979",
+    "current_baton_sha256": "444B9ACB7763EEC41F5E57E4303DEF54C00AF17081A89176F18727A5AB2A6E04",
+    "r051_modern_discovery_sha256": "8F6CCFA4B08D7922652F941C078EDB87867CBC085ECE4D8431075EEEDCCE547C",
+    "current_tool_fingerprint": "F2ADB26C4CD978B4F41202587F100D7683683B2F7DCA00DE0705922D808FCD29",
+    "selected_r043_entrypoint_sha256": "C27635E36C97473E315F42F971F46C8B1C192C470FBCC4610D563CAD082B7387",
+    "selected_r043_profile_sha256": "CE8B24BEEAAC55252A1F114DA5F4ED32663EF1D868A5393693F2C34905EF8452",
+    "selected_r043_profile_owner": "THE_LAUNCHPAD\\iamhu",
+    "selected_r043_startup_wrapper_sha256": "B3BD5C34FCF3625C4A02EC4274215767AADF73DDAE3D6C517631A9E30EDE4741",
+    "selected_r043_task_xml_sha256": "0A1366AB53D13D51BBB8B0473BDEFF6B85761F2BA2542157B4F32BE70BD2CD27"
+  },
+  "live_incumbent": {
+    "task": "OriginalRootBrainMCP-AtLogon",
+    "task_state": "Ready",
+    "task_run_as": "THE_LAUNCHPAD\\iamhu",
+    "task_run_level": "Limited",
+    "task_last_result": 0,
+    "pid": 17528,
+    "parent_pid": 9892,
+    "executable": "C:\\Users\\iamhu\\AppData\\Local\\ProjectBrain\\tunnel-client\\tunnel-client.exe",
+    "profile": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\ROOT_M038_PERMANENT_TUNNEL_BINDING_ISOLATED\\original-root-brain.yaml",
+    "selected_release": "R043",
+    "startup_observation": "ALREADY_RUNNING_ROOT_CLIENT count=1",
+    "ownership_classification": "DETACHED_PROCESS_ACTIVE; TASK_INVOCATION_OWNERSHIP_NOT_PROVEN",
+    "production_changed": false
+  },
+  "connected_host": {
+    "control_plane": "https://api.openai.com",
+    "tunnel_id": "tunnel_6adcd6e10fa08191bfbcfbaf96627830",
+    "healthz": { "status": 200, "body": "live" },
+    "readyz": { "status": 200, "body": "ready" },
+    "incumbent_read_only_call": "root_bounded_status",
+    "tools_call_metric_before": 2674,
+    "tools_call_metric_after": 2675,
+    "connected_server_version": "0.3.5-r043-discovery-compat",
+    "result": "INCUMBENT_CONNECTED_READ_ONLY_TRAFFIC_VERIFIED",
+    "successor_35_tool_discovery": "NOT_ESTABLISHED",
+    "remote_caller_cryptographic_identity": false
+  },
+  "supported_client_observations": {
+    "binary": "C:\\Users\\iamhu\\AppData\\Local\\ProjectBrain\\tunnel-client\\tunnel-client.exe",
+    "binary_version": "0.0.14+0f870e50a973fa820d4c409000059e181e8d242b",
+    "runtimes_list": {
+      "aliases_observed": ["bg-r062-r005-stage"],
+      "production_r043_alias_observed": false,
+      "staging_alias_tunnel_id": "tunnel_6ae5e1f6da4081919c2bd9d811cb91fe",
+      "staging_runtime_state": "stopped",
+      "staging_health": "not_populated",
+      "staging_remote_lookup": "not_attempted"
+    },
+    "runtimes_status": {
+      "local_control": "read_only_status_available",
+      "live_admin_ui_snapshot": "not_found",
+      "remote_lookup": "skipped",
+      "remote_lookup_reason": "environment variable OPENAI_ADMIN_KEY is not set",
+      "mutation_performed": false
+    },
+    "admin_tunnels_get": {
+      "operation": "read_only_metadata_lookup",
+      "result": "BLOCKED",
+      "exact_reason": "admin key is required; set --admin-key or OPENAI_ADMIN_KEY",
+      "mutation_performed": false
+    },
+    "codex_bridge": {
+      "state": "ready",
+      "app_server_supported": true,
+      "plugin_installed": false,
+      "health_probe": "PASS when supplied the URL contents from the local health-url file"
+    },
+    "supported_operations_observed": [
+      "local profile add/edit/list",
+      "local runtime list/status/connect/stop",
+      "health/readyz/ui local probes",
+      "admin tunnel metadata lookup with admin credential"
+    ],
+    "unsupported_or_unexposed_for_this_worker": [
+      "registered-host refresh/reconnect selector operation",
+      "production R043 release selection",
+      "production tunnel ownership transfer",
+      "connected-host 35-tool acceptance without changing the selected live source"
+    ]
+  },
+  "release_and_rollback": {
+    "source_closed_successor": "R052-qualified 35-tool owner-local candidate; no new package created in R054",
+    "limited_host": "PASS_R052_DISPOSABLE_LIMITED_35_TOOL_MODERN_DISCOVERY",
+    "local_recovery": "PASS_R049_R050_DISPOSABLE_RESTART_AND_COLD_REJOIN",
+    "byte_exact_r043_rollback_preimages": "PRESERVED",
+    "connected_successor_adoption": "NOT_EXECUTED",
+    "live_selected_after_check": "R043_34_TOOLS_UNCHANGED"
+  },
+  "acceptance_ladder": {
+    "SOURCE": "PASS_R052_SOURCE_CLOSED_CURRENT_BATON_AND_R043_PREIMAGES",
+    "TEST": "PASS_R052_328_REGRESSIONS_PLUS_R051_LIMITED_ADAPTER",
+    "REAL_LIMITED_HOST": "PASS_DISPOSABLE_SUCCESSOR",
+    "CONNECTED_HOST": "PASS_INCUMBENT_READ_ONLY_ONLY; SUCCESSOR_NOT_ESTABLISHED",
+    "LIVE_SELECTED": "R043_UNCHANGED",
+    "ROOT_NATIVE": "NONE_NOT_ESTABLISHED",
+    "RECOVERY": "PASS_LOCAL_DISPOSABLE; LIVE_TRANSFER_NOT_TESTED"
+  },
+  "exact_remaining_gate": {
+    "classification": "SUPPORTED_CONNECTED_HOST_RELEASE_ADMISSION_AND_EFFECT_OWNER_UNAVAILABLE",
+    "missing_predicates": [
+      "authenticated release owner for selecting the successor source/profile",
+      "supported registered-host refresh or reconnect procedure for the selected successor",
+      "verifiable ownership/authorization to stop, restart, or transfer PID 17528",
+      "connected-client postcondition showing all 35 tools after successor selection"
+    ],
+    "supported_resolution": "Use the existing tunnel administration/connector management surface with the required administrator credential or product UI action; this worker must not invent or substitute that control path.",
+    "human_gate_scope": "Authorize one controlled R043-to-35-tool transition only after the release owner and host reconnect path are identified; permit expected interruption, require connected-client 35-tool readback, and require byte-exact restoration of R043 profile/ACL/task/process on failure.",
+    "prohibited_without_gate": [
+      "stop PID 17528",
+      "edit original-root-brain.yaml",
+      "disconnect the registered connector",
+      "modify the production task registration",
+      "disturb PB PID 10040 or PB protected state"
+    ]
+  },
+  "next_noncolliding_work": "Obtain the supported administrator/UI release-owner path, then run the predeclared R043-to-35-tool transaction; until then preserve R043 and continue Root-local work independent of connected-host admission."
+}

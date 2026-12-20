@@ -1,0 +1,32 @@
+{
+  "summary": {
+    "distinct_events": 712,
+    "recorded_classifications": {
+      "NO_RECORDED_PROOF_OUTCOME": 142,
+      "PASS_WITH_HOLD": 25,
+      "PASS": 300,
+      "UNCERTAIN": 6,
+      "UNCERTAINTY": 118,
+      "PASS_WITH_CORRECTION": 13,
+      "PASS_CORRECTED_READBACK": 14,
+      "REFUSED": 1,
+      "CONTRADICTION": 85,
+      "FAILURE": 6,
+      "HOLD_SOURCE_CURRENTNESS": 1,
+      "HOLD_NATIVE_LEARNING": 1
+    },
+    "review_observations": 243,
+    "native_review_selection": 243,
+    "source_documents": 9,
+    "scope": "Historical reported proof classifications and source-bound review obligations; not current defect count, independent proof adjudication, policy adoption or behavioral learning."
+  },
+  "observation": {
+    "sha256": "3c8534600704e2728024d4cdc7e037182631b184bc19a4ccfe66a68bfdfb0ba2",
+    "bytes": 511273
+  },
+  "checkpoint": {
+    "sha256": "aad8fbb70e1f5b9f89949ba6af61033bc99d6474eed449c1b2b0a0ebac36f0de",
+    "bytes": 546294
+  },
+  "cold_readback": true
+}

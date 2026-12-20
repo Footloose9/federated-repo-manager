@@ -1,0 +1,80 @@
+{
+  "schema": "BG_TARGET_P5_BEHAVIORAL_SHADOW_V1",
+  "status": "BEHAVIORAL_DIFFERENCE_OBSERVED",
+  "classification": "OWNER_LOCAL_READ_ONLY_SHADOW",
+  "matched_input_digest": "4F21B58981486C1D4133B1240A4522265D72676C857A7F6BC5A78ABB76B82043",
+  "matched_request": {
+    "schema": "BG_TARGET_MATCHED_INPUT_V1",
+    "domain": "BLUEPRINT_GENESIS",
+    "intent": "select the next safe noncolliding work",
+    "effect": "NONE",
+    "privacy_class": "OWNER_LOCAL"
+  },
+  "target_projection": {
+    "root_status": "CANDIDATE_ONLY",
+    "authority": "NONE",
+    "planner_status": "PROPOSAL_ONLY",
+    "proposal_count": 0,
+    "selected_native_work": false
+  },
+  "legacy_observation": {
+    "root_currentness": "NOT_ESTABLISHED",
+    "root_authority_granted": false,
+    "pb_status": "CURRENT",
+    "pb_store_match": true,
+    "ready_count": 0,
+    "hive_active_intents": 0,
+    "catalog_id": "PB_PORTFOLIO_READY_WORK_CATALOG:520d2b542e8b0d73cf9e826097d72fab9ed2e3f8e3abceca1076c75685d77145"
+  },
+  "comparisons": [
+    {
+      "field": "authority_effect",
+      "target": "NONE",
+      "legacy": "NONE",
+      "status": "MATCH"
+    },
+    {
+      "field": "work_selection",
+      "target": "PROPOSAL_ONLY",
+      "legacy": "NATIVE_READY_WORK",
+      "status": "SEMANTICALLY_DIFFERENT",
+      "reason": "same request, different control-plane semantics"
+    },
+    {
+      "field": "ready_count",
+      "target": 0,
+      "legacy": 0,
+      "status": "NOT_COMPARABLE",
+      "reason": "a target proposal is not a native Ready Work item"
+    },
+    {
+      "field": "pb_currentness",
+      "target": "UNOBSERVABLE_IN_TARGET_CANDIDATE",
+      "legacy": "CURRENT",
+      "status": "UNKNOWN"
+    },
+    {
+      "field": "hive_catalog_and_intents",
+      "target": "UNOBSERVABLE_IN_TARGET_CANDIDATE",
+      "legacy": {
+        "catalog_id": "PB_PORTFOLIO_READY_WORK_CATALOG:520d2b542e8b0d73cf9e826097d72fab9ed2e3f8e3abceca1076c75685d77145",
+        "active_intents": 0
+      },
+      "status": "UNKNOWN"
+    }
+  ],
+  "discrepancies": [
+    "WORK_SELECTION_SEMANTICS_NOT_EQUIVALENT",
+    "TARGET_DOES_NOT_MODEL_PB_CURRENTNESS_OR_HIVE_CUSTODY"
+  ],
+  "unknowns": [
+    "target native Ready Work registration",
+    "target Hive/catalog lifecycle binding",
+    "target PB currentness readback"
+  ],
+  "behavioral_equivalence_established": false,
+  "cryptographically_attested_authority": false,
+  "native_ready_work_created": false,
+  "protected_effects": 0,
+  "authority_effect": "NONE"
+}

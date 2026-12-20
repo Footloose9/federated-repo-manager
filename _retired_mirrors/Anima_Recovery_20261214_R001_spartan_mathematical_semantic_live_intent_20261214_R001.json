@@ -1,0 +1,19 @@
+{
+  "adoption": {
+    "sha256": "f50d9e7574787f295c6c4bb06d7ef319b7bd1ba58e0c7c64dc917791cd150517",
+    "size": 2713
+  },
+  "question": "In the retained two-runner observation, does positive shared GPU memory together with zero dedicated GPU memory support treating provider-reported allocation as a separate dedicated memory pool? Explain why the computed difference is not proof of additional free memory. Use the supplied exact arithmetic rather than recalculating it.",
+  "model": "nemotron-3-nano:4b",
+  "mathematical_context": [
+    {
+      "sha256": "48d42f10120aa565275384247789b02d67a31c635e03df22c6f68ac486492faf",
+      "size": 2155
+    },
+    {
+      "sha256": "6898bd583c816beacb0111f87b50d606520ba379651b1b64bb65dff6bea8a052",
+      "size": 911
+    }
+  ],
+  "scope": "Assisted interpretation of previously encountered evidence, not independent arithmetic or prospective holdout"
+}

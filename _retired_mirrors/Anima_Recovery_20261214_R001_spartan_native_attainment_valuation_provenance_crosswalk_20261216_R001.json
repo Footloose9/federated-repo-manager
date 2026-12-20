@@ -1,0 +1,596 @@
+{
+  "review": {
+    "sha256": "585592d5e4fcec9f97c0e8e5b27c3aea59f81f7a76035e8cfe4a587f0b9b73ce",
+    "bytes": 15012
+  },
+  "checkpoint": {
+    "sha256": "a3aafe3288bf89cb6c83848ce7e5c9bce02ec2cb426514f36b904e45786e24dc",
+    "bytes": 371851
+  },
+  "cold_verified": true,
+  "material": {
+    "contract": "native_attainment_valuation_provenance_crosswalk_v1",
+    "prior": {
+      "sha256": "f6c1d03f201c724a266f14712bce310762fc36b9e54cb8a019fc6ec5d589e470",
+      "bytes": 364224
+    },
+    "data": {
+      "historical_recovery_ref": {
+        "sha256": "104ff6db546f65d1514a791c3ae791fb491b084d7bfc6867a1b3a005491c7e5e",
+        "bytes": 2489
+      },
+      "previous_projection_receipt": {
+        "sha256": "2e706952b6f90c9bee2a12c2abcc7b83652e75c84b18e554784ac9ba2d38fcf5",
+        "bytes": 12349
+      },
+      "backup_evidence": [
+        {
+          "source": {
+            "bytes": 1744304,
+            "sha256": "a0a3c9cd795b942a4215d9fc44d895c58a1adc2e0c22370bebdd41f79474c532"
+          },
+          "rows": 303,
+          "positive_top_level_awards": [
+            {
+              "line": 4,
+              "event_id": "SEMANTIC_SCOPE_FIX:BE9D021BA13FA2AAC765E864",
+              "points": 1,
+              "status": "VERIFIED_DEFECT_FIX"
+            }
+          ],
+          "glory_status_counts": {
+            "NOT_AWARDED_UNVERIFIED_OR_OUTPUT_ONLY": 76,
+            "NOT_AWARDED_NATIVE_ACCEPTANCE_PENDING": 1,
+            "VERIFIED_DEFECT_FIX": 1,
+            "NOT_AWARDED_PROOF_RETENTION_IS_NOT_EFFECTFUL_SUCCESS": 211,
+            "HELD_NO_NEW_INSTANCE_GLORY": 4,
+            "NOT_AWARDED_CANDIDATE_READMODEL_NO_EFFECTFUL_REPAIR": 1,
+            "NOT_AWARDED_SOURCE_BINDING_CORRECTION_NO_EFFECTFUL_REPAIR": 1,
+            "NOT_AWARDED_READ_ONLY_QA_NO_EFFECTFUL_REPAIR": 1,
+            "NOT_AWARDED_CANDIDATE_CONSUMER_READBACK_NO_NATIVE_EFFECT": 1,
+            "NOT_AWARDED_READ_ONLY_TRIGGER_AUDIT": 1,
+            "NOT_AWARDED_TRIGGER_CLASSIFICATION_NO_EFFECTFUL_CHANGE": 1,
+            "NOT_AWARDED_CANDIDATE_SUCCESSOR_NO_NATIVE_EFFECT": 1,
+            "NOT_AWARDED_SOURCE_OWNER_PROBES_NO_NATIVE_EFFECT": 1,
+            "NOT_AWARDED_READBACK_ONLY_NO_EVENT_PUBLICATION": 1,
+            "NOT_AWARDED_CANDIDATE_CURSOR_READBACK_NO_NATIVE_EFFECT": 1
+          }
+        },
+        {
+          "source": {
+            "bytes": 1233766,
+            "sha256": "231235dc09dcfa97a99a13bb897a5d7be7212ecbae8c894a693019fb3eca37a4"
+          },
+          "rows": 157,
+          "positive_top_level_awards": [
+            {
+              "line": 4,
+              "event_id": "SEMANTIC_SCOPE_FIX:BE9D021BA13FA2AAC765E864",
+              "points": 1,
+              "status": "VERIFIED_DEFECT_FIX"
+            }
+          ],
+          "glory_status_counts": {
+            "NOT_AWARDED_UNVERIFIED_OR_OUTPUT_ONLY": 32,
+            "NOT_AWARDED_NATIVE_ACCEPTANCE_PENDING": 1,
+            "VERIFIED_DEFECT_FIX": 1,
+            "NOT_AWARDED_PROOF_RETENTION_IS_NOT_EFFECTFUL_SUCCESS": 123
+          }
+        },
+        {
+          "source": {
+            "bytes": 1249382,
+            "sha256": "e37f53743aff38b27504769d428d3d5f74f797e6c695d228617dd7cbb9e24eeb"
+          },
+          "rows": 163,
+          "positive_top_level_awards": [
+            {
+              "line": 4,
+              "event_id": "SEMANTIC_SCOPE_FIX:BE9D021BA13FA2AAC765E864",
+              "points": 1,
+              "status": "VERIFIED_DEFECT_FIX"
+            }
+          ],
+          "glory_status_counts": {
+            "NOT_AWARDED_UNVERIFIED_OR_OUTPUT_ONLY": 34,
+            "NOT_AWARDED_NATIVE_ACCEPTANCE_PENDING": 1,
+            "VERIFIED_DEFECT_FIX": 1,
+            "NOT_AWARDED_PROOF_RETENTION_IS_NOT_EFFECTFUL_SUCCESS": 127
+          }
+        },
+        {
+          "source": {
+            "bytes": 1275796,
+            "sha256": "add2cb2785d00dbd4135fa1313ffe26d44cbd5f7deaf164071f382bf2566ca65"
+          },
+          "rows": 170,
+          "positive_top_level_awards": [
+            {
+              "line": 4,
+              "event_id": "SEMANTIC_SCOPE_FIX:BE9D021BA13FA2AAC765E864",
+              "points": 1,
+              "status": "VERIFIED_DEFECT_FIX"
+            }
+          ],
+          "glory_status_counts": {
+            "NOT_AWARDED_UNVERIFIED_OR_OUTPUT_ONLY": 34,
+            "NOT_AWARDED_NATIVE_ACCEPTANCE_PENDING": 1,
+            "VERIFIED_DEFECT_FIX": 1,
+            "NOT_AWARDED_PROOF_RETENTION_IS_NOT_EFFECTFUL_SUCCESS": 134
+          }
+        },
+        {
+          "source": {
+            "bytes": 1486087,
+            "sha256": "ec4de1cd5468268ab5d83ce808ed3c29d82683b62590ffe8a1339bd2749bba74"
+          },
+          "rows": 200,
+          "positive_top_level_awards": [
+            {
+              "line": 4,
+              "event_id": "SEMANTIC_SCOPE_FIX:BE9D021BA13FA2AAC765E864",
+              "points": 1,
+              "status": "VERIFIED_DEFECT_FIX"
+            }
+          ],
+          "glory_status_counts": {
+            "NOT_AWARDED_UNVERIFIED_OR_OUTPUT_ONLY": 34,
+            "NOT_AWARDED_NATIVE_ACCEPTANCE_PENDING": 1,
+            "VERIFIED_DEFECT_FIX": 1,
+            "NOT_AWARDED_PROOF_RETENTION_IS_NOT_EFFECTFUL_SUCCESS": 164
+          }
+        }
+      ],
+      "award_conservation": {
+        "backup_count": 5,
+        "total_positive_occurrences": 5,
+        "distinct_event_awards": {
+          "SEMANTIC_SCOPE_FIX:BE9D021BA13FA2AAC765E864": 1
+        }
+      },
+      "attainment_evidence": [
+        {
+          "receipt": {
+            "sha256": "428b47224af95b03c3d209f798f73bb6dba8d8b69946a4f872eb15287ef41d97",
+            "bytes": 3412
+          },
+          "record": {
+            "attainment_sha256": "30a9dd968a0a6b1ae5a491a8cd54e90bc94322cedc0476f15cf8c136d7a70f5b",
+            "disposition": "SCOPED_FORMAT_ATTAINMENT_NOT_GENERAL_EFFICACY",
+            "glory_credit": "NOT_ESTABLISHED",
+            "kind": "observed_reusable_method_application",
+            "outcome_ref": {
+              "bytes": 4517,
+              "sha256": "5b1e1c2fd91a4039c0f7966a02f04be9f7840a110e3a310541e1ac6647b98742"
+            },
+            "scope": "semantic_structured_proposal",
+            "valuation": null
+          },
+          "outcome_verified": true,
+          "outcome_subject": "semantic_proposal:semantic_language:9d660714a871b9d268f599dbb4218f4af23e0143cba93fbcaa7fb45109af5bf8",
+          "action_executed": false,
+          "method_prior_effectiveness": "NOT_ESTABLISHED",
+          "inference_ref": {
+            "bytes": 6926,
+            "sha256": "524b2f4756da3d49c18bd21332b1a8dcc7238626c8211a56671300b908b5fad0"
+          }
+        },
+        {
+          "receipt": {
+            "sha256": "e03d73dee7a29cb5cc103a95ba2df5ab08a4e8dec38f880d5e1c6601ab868adf",
+            "bytes": 4406
+          },
+          "record": {
+            "attainment_sha256": "a7f42dccd32ac90422ef52d06734aa175ede3debed0d61871ac87bcebc1b0414",
+            "disposition": "SCOPED_FORMAT_ATTAINMENT_NOT_GENERAL_EFFICACY",
+            "glory_credit": "NOT_ESTABLISHED",
+            "kind": "observed_reusable_method_application",
+            "outcome_ref": {
+              "bytes": 4252,
+              "sha256": "34aed4152683396a0b94c0c20ebe00a7140b7a7419c8f54edec396a7a6916dc9"
+            },
+            "scope": "semantic_structured_proposal",
+            "valuation": null
+          },
+          "outcome_verified": true,
+          "outcome_subject": "semantic_proposal:semantic_language:51e1fef63cfa8523336f9e66f5c536ab905510fe45fb8283e067eb8571ba4210",
+          "action_executed": false,
+          "method_prior_effectiveness": "NOT_ESTABLISHED",
+          "inference_ref": {
+            "bytes": 5510,
+            "sha256": "32f50b39a363f4a3d0a937f733ed1d102b4aed2d936d8ef5297c76a4ab4c5891"
+          }
+        }
+      ],
+      "effort_evidence": {
+        "content": {
+          "sha256": "2cb4ff3071f441aa67aa63ff4bc951844ac54ccd88dc83d8cc6c7c222f9b8e47",
+          "bytes": 683
+        },
+        "material": {
+          "authority_effect": "NONE",
+          "contract": "native_operation_effort_v1",
+          "difficulty": null,
+          "elapsed_ns": 2718998000,
+          "estimated_future_effort": null,
+          "operation": "independent_frozen_forecast_review",
+          "process_cpu_ns": 2000000000,
+          "review_ref": {
+            "bytes": 4090,
+            "sha256": "d5e04d8c5a8fcb795318e3b0f582c26f494a2fc4f8b7fafedd30af17d888e8c8"
+          },
+          "sample_count": 1,
+          "scope": "One in-process review including prior restore and independent evidence recomputation; excludes adoption, later indexing and checkpoint costs"
+        }
+      },
+      "native_recomputation": {
+        "contract": "realized_glory_reconciliation_v1",
+        "recovery_ref": {
+          "sha256": "104ff6db546f65d1514a791c3ae791fb491b084d7bfc6867a1b3a005491c7e5e",
+          "bytes": 2489
+        },
+        "ledger_rows": 684,
+        "historical_awards": {
+          "SEMANTIC_SCOPE_FIX:BE9D021BA13FA2AAC765E864": 1
+        },
+        "historical_glory": {
+          "scope": "HISTORICAL_PORTAL_LEDGER_RECORDED_AWARDS",
+          "distinct_active_attainments": 1,
+          "valued_subtotal": 1,
+          "glory_points": 1,
+          "credited_attainment_ids": [
+            "SEMANTIC_SCOPE_FIX:BE9D021BA13FA2AAC765E864"
+          ],
+          "pending_valuation_ids": [],
+          "retired_attainment_ids": [],
+          "arithmetic_only": true,
+          "creates_grant": false
+        },
+        "historical_backups": [
+          {
+            "source": "treasure_monster_ledger.jsonl.BEFORE_BESTIARY_RECURRENCE_A0A3C9CD795B942A.bak",
+            "rows": 303,
+            "recorded_glory": 1,
+            "source_ref": {
+              "sha256": "a0a3c9cd795b942a4215d9fc44d895c58a1adc2e0c22370bebdd41f79474c532",
+              "bytes": 1744304
+            }
+          },
+          {
+            "source": "treasure_monster_ledger.jsonl.R093_PREIMAGE_231235DC09DC.bak",
+            "rows": 157,
+            "recorded_glory": 1,
+            "source_ref": {
+              "sha256": "231235dc09dcfa97a99a13bb897a5d7be7212ecbae8c894a693019fb3eca37a4",
+              "bytes": 1233766
+            }
+          },
+          {
+            "source": "treasure_monster_ledger.jsonl.R099_ADVERSARIAL_PREIMAGE_E37F53743AFF.bak",
+            "rows": 163,
+            "recorded_glory": 1,
+            "source_ref": {
+              "sha256": "e37f53743aff38b27504769d428d3d5f74f797e6c695d228617dd7cbb9e24eeb",
+              "bytes": 1249382
+            }
+          },
+          {
+            "source": "treasure_monster_ledger.jsonl.R100_PREIMAGE_ADD2CB2785D0.bak",
+            "rows": 170,
+            "recorded_glory": 1,
+            "source_ref": {
+              "sha256": "add2cb2785d00dbd4135fa1313ffe26d44cbd5f7deaf164071f382bf2566ca65",
+              "bytes": 1275796
+            }
+          },
+          {
+            "source": "treasure_monster_ledger.jsonl.R101_PREIMAGE_EC4DE1CD5468.bak",
+            "rows": 200,
+            "recorded_glory": 1,
+            "source_ref": {
+              "sha256": "ec4de1cd5468268ab5d83ce808ed3c29d82683b62590ffe8a1339bd2749bba74",
+              "bytes": 1486087
+            }
+          }
+        ],
+        "instance_views": {
+          "monster_projection": {
+            "SEMANTIC_SCOPE_FIX:BE9D021BA13FA2AAC765E864": 1
+          },
+          "treasure_projection": {
+            "SEMANTIC_SCOPE_FIX:BE9D021BA13FA2AAC765E864": 1
+          }
+        },
+        "instance_ids": {
+          "monster_projection": "MONSTER_INSTANCE:D95EB0CB1BFBDA129C4B20D390DAEFFA530F5DB25CFB927EEB96A3993DDF92C8",
+          "treasure_projection": "TREASURE_INSTANCE:B60F6CD312E9F501F144EEE056CAA42A1EF8CA6AB9FEC027A95B03124A078557"
+        },
+        "original_combined_view_total": 2,
+        "distinct_event_total": 1,
+        "duplicated_across_views": [
+          "SEMANTIC_SCOPE_FIX:BE9D021BA13FA2AAC765E864"
+        ],
+        "legacy_diagnostic_units": 17,
+        "synthetic_qa_points": 9,
+        "historical_gain_predicate_replay": [
+          {
+            "id": "T01",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T02",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T03",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T04",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T05",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T06",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T07",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T08",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T09",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T10",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T11",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T12",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T13",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T14",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T15",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T16",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "T17",
+            "reported_predicate_replay": "MEASURED_GAIN_PROVENANCE_ONLY",
+            "support_count": 3,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "source_generation_verified",
+              "consumer_accepted",
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "SEMANTIC_SCOPE_FIX:BE9D021BA13FA2AAC765E864",
+            "reported_predicate_replay": "RETAIN_CANONICAL_VERIFIED_EVENT_GLORY",
+            "support_count": 5,
+            "required_count": 7,
+            "unresolved_predicates": [
+              "rollback_readback_verified",
+              "causal_instance_attributed"
+            ]
+          },
+          {
+            "id": "SYNTHETIC_QA_EXAMPLE",
+            "reported_predicate_replay": "SYNTHETIC_QA_NOT_GLORY",
+            "support_count": 7,
+            "required_count": 7,
+            "unresolved_predicates": []
+          }
+        ],
+        "clean_observed_attainments_pending_valuation": {
+          "scope": "CLEAN_SEMANTIC_METHOD_OBSERVED_ATTAINMENTS",
+          "distinct_active_attainments": 3,
+          "valued_subtotal": 0,
+          "glory_points": null,
+          "credited_attainment_ids": [],
+          "pending_valuation_ids": [
+            "30a9dd968a0a6b1ae5a491a8cd54e90bc94322cedc0476f15cf8c136d7a70f5b",
+            "a7f42dccd32ac90422ef52d06734aa175ede3debed0d61871ac87bcebc1b0414",
+            "fb311f40de10fbad1978dbc9fd3f27aab4a97fe7f4f33d56b7dfd9b04604aeed"
+          ],
+          "retired_attainment_ids": [],
+          "arithmetic_only": true,
+          "creates_grant": false
+        },
+        "global_glory_balance": null,
+        "new_glory_credit": 0,
+        "authority_effect": "NONE",
+        "scope": "Historical recorded-credit reconciliation; source flags not independently adjudicated; separate clean pending valuation."
+      },
+      "native_recomputation_error": null,
+      "native_recomputation_event_delta": 0
+    },
+    "challenges": [
+      {
+        "observation": {
+          "sha256": "7fe6acbefc6e4105a5468ca30c15f0d5cf36a172eb657194663ba327a8ecb6b9",
+          "bytes": 679
+        },
+        "event": "c2c58ebb2c77435aac2b0f4bc38a0517",
+        "supported": false
+      },
+      {
+        "observation": {
+          "sha256": "1aa7525db5f1846c86f89826dcede7a24131b8f69e375c6fa1cad253f314fd2b",
+          "bytes": 2254
+        },
+        "event": "42d74f63ea454250a1fd911fbd90d1ec",
+        "supported": false
+      },
+      {
+        "observation": {
+          "sha256": "4bc26cce401cefb3bf2fcaab77359936dd8ed5159c4aace4bfeb22a19dd5453c",
+          "bytes": 1040
+        },
+        "event": "84bdca2b6d414ac9a2a65bab9b3ffb16",
+        "supported": false
+      }
+    ],
+    "authority_effect": "NONE",
+    "new_glory_credit": null,
+    "limitations": [
+      "scoped five backup records, not global award census",
+      "raw outcome identity verified, not independent semantic efficacy adjudication",
+      "no numeric owner weights or new difficulty inferred",
+      "native recomputation explicitly non-retaining; only new research evidence retained"
+    ]
+  }
+}

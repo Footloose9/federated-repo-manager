@@ -1,0 +1,74 @@
+{
+  "schema": "BG_ROOT_R089_C04_SELECTED_RECEIVER_AUTHENTICATION_CHECKPOINT_V1",
+  "status": "OWNER_LOCAL_AUTHENTICATION_REPAIR_QUALIFIED_SELECTED_RECEIVER_ABSENT",
+  "selected_source_commit": "e252385f710f12653b945488545a3767c5f96865",
+  "fresh_native_checkin": {
+    "root_status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "root_authority_effect": "NONE",
+    "root_cryptographic_currentness": "NOT_ESTABLISHED",
+    "pb_runtime_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "pb_currentness": "CURRENT",
+    "pb_store_hash_match": true,
+    "pb_ready_work_count": 0,
+    "pb_hive": "PASS",
+    "pb_foreman": "PASS",
+    "pb_worker_presence": {
+      "registered_count": 296,
+      "live_count": 0,
+      "expired_count": 296,
+      "stale_count": 296,
+      "active_count_projection": 296
+    },
+    "lease_inspection": "FAIL_CLOSED_EXACTLY_ONE_SELECTOR_REQUIRED"
+  },
+  "receiver_discovery": {
+    "selected_receiver_identity": "NOT_ESTABLISHED",
+    "selected_effect_owner": "NOT_ESTABLISHED",
+    "receiver_authentication_verified": false,
+    "receiver_grant_qualified": false,
+    "root_c04_method_surface_count": 0,
+    "m059_task_enabled": false,
+    "m060_shadow_selected": false,
+    "r067_selected_registration_scan": "NO_SELECTED_REGISTRATION_PROVEN_BY_SCAN"
+  },
+  "consumed_source_evidence": {
+    "r013_final_checkpoint_sha256": "143E7027194AFE3E492BF68A54D9634F42F1ABFF44A4BDB868E883478088287E",
+    "r014_final_checkpoint_sha256": "A6DCD0E82D55D24AB8F45DD57D2EDE12B51A4A2BDA91528703204895E2A7E404",
+    "r015_evidence_index_sha256": "1692F262966D3702CDCF28B5FDADE41B13991BBC6C94E6E64E56CBAA79E6D497",
+    "r015_ack_gate_source_sha256": "EF2C8824046C729BC7B4052A7C2D0193F09F295EBEE7AFC17E93C194075587CF",
+    "r015_source_closed_ack_gate_sha256": "F801058F4C47709E7AAF8CB2515DBF970AA2F1D482AC5E012CCA0140C4664077"
+  },
+  "repair": {
+    "source": "src/root_c04_selected_receiver_gate.py",
+    "source_sha256": "9BFBF201773F425BF19AC7442B851A8B7A2C27ED0D9DDF9B807E6921D48DA544",
+    "test_source_sha256": "20B0AF46493BACAAC31B644A9306D97609B67C01DAF397AD7B75CA0388C26387",
+    "behavior": "REQUIRES_CRYPTOGRAPHIC_ATTESTATION_AND_EXTERNAL_NATIVE_EFFECT_OWNER_CONTEXT_BEFORE_ANY_ACK_PATH",
+    "caller_boolean_claims_accepted": false,
+    "test_only_signature_accepted_as_native": false,
+    "native_store_mutation": false,
+    "native_ack_issued": false,
+    "new_consumer_created": false,
+    "m059_enabled": false,
+    "protected_state_changed": false
+  },
+  "tests": {
+    "focused_c04_tests": 7,
+    "focused_c04_subtests": 3,
+    "focused_c04_and_c01_tests": 25,
+    "focused_c04_and_c01_subtests": 3,
+    "full_greenfield_regression_tests": 429,
+    "full_greenfield_subtests": 67,
+    "cold_process_refusal": "PASS",
+    "forged_selection_flags": "PASS",
+    "test_only_signature": "PASS",
+    "attestation_payload_tamper": "PASS"
+  },
+  "durable_native_ack": false,
+  "independent_ack_cold_retrieval": false,
+  "native_librarian_acceptance": false,
+  "root_cryptographic_currentness": "NOT_ESTABLISHED",
+  "root_native_accepted": false,
+  "authority_effect": "NONE",
+  "next_exact_predicate": "SELECTED_C04_EFFECT_OWNER_MUST_AUTHENTICATE_A_LIFECYCLE_OWNED_RECEIVER_AND_ISSUE_COLD_RETRIEVABLE_DURABLE_ACK",
+  "classification": "OWNER_LOCAL_REPAIR_VERIFIED_NOT_NATIVE_ACCEPTED"
+}

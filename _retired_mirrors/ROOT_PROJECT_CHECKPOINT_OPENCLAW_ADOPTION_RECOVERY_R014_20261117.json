@@ -1,0 +1,121 @@
+{
+    "schema":  "ROOT_PROJECT_CHECKPOINT_R001",
+    "project":  "FABRICA_ULTIMA_OPEN_SOURCE_GITHUB",
+    "checkpoint_id":  "OPENCLAW_ORIGINAL_PUBLICATION_RECOVERY_R014_20261117",
+    "observed_utc":  "2026-11-18T00:26:58.6519370Z",
+    "status":  "PASS_PRIVATE_ORIGINAL_UPSTREAM_ADOPTION_AND_RECOVERY_BRANCH_REPRO",
+    "classification":  "OWNER_LOCAL_PRIVATE_RESEARCH_AND_CONDITIONAL_REPRO_NOT_OFFICIAL_INCIDENT",
+    "parent":  {
+                   "path":  "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_OPENCLAW_WORKER_R011_20261117.json",
+                   "sha256":  "CBA7268A14B5FD2121E06130668CB82A1A146B6D2210A332EE6C4CB1E44A038A"
+               },
+    "r011_coverage_correction":  {
+                                     "path":  "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_OPENCLAW_WORKER_R011_COVERAGE_QUALIFICATION_R001_20261117.json",
+                                     "sha256":  "E61D1E1188221C3442CDFE106476ED6C89F94292F90CBD3A238C9C914F3DF457"
+                                 },
+    "tested_upstream_commit":  "91614b5c377897783779a55ad82f3e6cb594cb2a",
+    "private_lab_commit":  "52caa9d35f52935b994d7f47585c70ecdde8f6d1",
+    "original_source_pin_count":  2,
+    "original_source_git_blobs":  [
+                                      {
+                                          "path":  "src/agents/prepared-model-runtime.configured-refresh.ts",
+                                          "git_blob_sha1":  "54d3401802712299c0478aa431194b9ed9b8de66"
+                                      },
+                                      {
+                                          "path":  "src/agents/prepared-model-runtime.refresh-scope.ts",
+                                          "git_blob_sha1":  "b3e9a60d20d5ec7316814a543b9560c6a8045583"
+                                      }
+                                  ],
+    "artifact_receipt_count":  10,
+    "artifact_receipts":  [
+                              {
+                                  "role":  "r012_harness",
+                                  "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\verify-upstream-catalog-adoption-r012.mjs",
+                                  "sha256":  "457A4020B04B9D7FD999C625E2797288928B839D584F3A2AF8F171C5A72E8871",
+                                  "bytes":  12815
+                              },
+                              {
+                                  "role":  "r012_initial",
+                                  "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R012_CATALOG_ADOPTION_ATTEMPT_1.stdout.json",
+                                  "sha256":  "1B854AE5EDED4AAF15DDA885ADF63E2A2BA7FD6A8C1DDE367502C0CC511F9CFF",
+                                  "bytes":  10100
+                              },
+                              {
+                                  "role":  "r012_cold_a",
+                                  "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R012_CATALOG_ADOPTION_COLD_A.stdout.json",
+                                  "sha256":  "1B854AE5EDED4AAF15DDA885ADF63E2A2BA7FD6A8C1DDE367502C0CC511F9CFF",
+                                  "bytes":  10100
+                              },
+                              {
+                                  "role":  "r012_cold_b",
+                                  "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R012_CATALOG_ADOPTION_COLD_B.stdout.json",
+                                  "sha256":  "1B854AE5EDED4AAF15DDA885ADF63E2A2BA7FD6A8C1DDE367502C0CC511F9CFF",
+                                  "bytes":  10100
+                              },
+                              {
+                                  "role":  "r013_harness",
+                                  "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\verify-upstream-committed-catalog-refresh-r013.mjs",
+                                  "sha256":  "F444E7453CA0399172C98069FFCFEF8C314D26E94C2BAA48E51A96E87B66E466",
+                                  "bytes":  7618
+                              },
+                              {
+                                  "role":  "r013_initial",
+                                  "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R013_COMMITTED_REFRESH_ATTEMPT_1.stdout.json",
+                                  "sha256":  "E78D93344C18F524CC6FDC2A6B39C2BC4E7FC672E2BEC0FFA5762C979BB299DE",
+                                  "bytes":  5724
+                              },
+                              {
+                                  "role":  "r013_cold_a",
+                                  "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R013_COMMITTED_REFRESH_COLD_A.stdout.json",
+                                  "sha256":  "E78D93344C18F524CC6FDC2A6B39C2BC4E7FC672E2BEC0FFA5762C979BB299DE",
+                                  "bytes":  5724
+                              },
+                              {
+                                  "role":  "r013_cold_b",
+                                  "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R013_COMMITTED_REFRESH_COLD_B.stdout.json",
+                                  "sha256":  "E78D93344C18F524CC6FDC2A6B39C2BC4E7FC672E2BEC0FFA5762C979BB299DE",
+                                  "bytes":  5724
+                              },
+                              {
+                                  "role":  "private_issue_evidence",
+                                  "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R014_PRIVATE_OPENCLAW_194240_REPRO_EVIDENCE.md",
+                                  "sha256":  "76A37A29F4E81AE93C36C1D484ADDFF5801522A26B1BB5FCC8026FAFCD21ABDE",
+                                  "bytes":  7892
+                              },
+                              {
+                                  "role":  "note_escaped_preimage",
+                                  "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R014_NOTE_ESCAPED_MARKDOWN_PREIMAGE.txt",
+                                  "sha256":  "F360154D425CE8A5E9D087CFD3ED69F96E7738A7039481CFA0E883DB4BE72229",
+                                  "bytes":  7980
+                              }
+                          ],
+    "original_publisher_test_scenarios":  9,
+    "original_recovery_gate_scenarios":  9,
+    "independent_cold_R012_byte_identical":  true,
+    "independent_cold_R013_byte_identical":  true,
+    "key_proved_conditional_behavior":  [
+                                            "Original remote catalog adoption may return published and replace a previously published owner with an empty static candidate after a synthetic catalog acquisition rejection",
+                                            "Original remote catalog adoption skips immediate discovery for headless owners with neither catalogInventory nor catalogAttempt",
+                                            "Original committed-provider recovery gate skips headless owners with neither catalogInventory nor catalogAttempt",
+                                            "Original recovery gate logs a rejected changedOnly refresh and does not schedule a second one within the same invocation"
+                                        ],
+    "causal_qualifier":  "Original decision branches execute but provider discovery, candidate owner build, pricing, queue, dispatch, remote publication service, and Gateway integration are deterministic stand-ins. Real release incident and actual Gateway full E2E are not reproduced.",
+    "full_gateway_end_to_end":  false,
+    "official_release_reproduction":  false,
+    "real_provider_http_requests":  0,
+    "live_provider_credentials_read":  false,
+    "upstream_source_modified":  false,
+    "private_lab_clean":  true,
+    "upstream_checkout_clean":  true,
+    "private_lab_remotes":  0,
+    "GitHub_issue_or_PR_comment_created":  false,
+    "public_release":  "NONE",
+    "root_native_accepted":  false,
+    "root_cryptographic_currentness":  "NOT_ESTABLISHED",
+    "root_authority_effect":  "NONE",
+    "shared_root_coordination_log_unmodified":  true,
+    "root_coordination_log_sha256":  "BACD94D10968DC20F37BD6BD471F065F7E666799FB066044939210043B8A2700",
+    "maintainer_gate":  "Open issue #194240 labels needs-info, no-new-fix-pr, needs-maintainer-review",
+    "human_gate":  "Exact outbound bytes, source-license/IP/provenance/secret scan and explicit Human Principal approval required before any public GitHub action",
+    "next_work":  "Do not add a second scheduler or blanket stale-row retention. Reproduce an affected official-release Gateway startup/adoption with captured sanitized acquisition/outcome/owner/projection metrics and compare against pinned main. If confirmed, propose recovery via existing owner with negative tests for authoritative empty catalog, credential revocation, pricing and model entitlement. Otherwise choose an eligible different open-source issue without requiring C04 trust convergence."
+}

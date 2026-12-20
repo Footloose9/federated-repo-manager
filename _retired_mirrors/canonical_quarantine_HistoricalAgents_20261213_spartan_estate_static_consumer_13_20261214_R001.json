@@ -1,0 +1,1526 @@
+{
+  "summary": {
+    "importer": "packages/migration",
+    "files": 19,
+    "parsed": 19,
+    "parse_or_read_errors": 0,
+    "source_readback_errors": 0,
+    "directory_errors": 0,
+    "references": 79,
+    "dispositions": {
+      "IMPORTER_DECLARATION_MATCH": 46,
+      "RELATIVE_OR_ABSOLUTE": 33
+    },
+    "declared_names": 10,
+    "referenced_declared_names": 9,
+    "unreferenced_declared_names": [
+      "typescript"
+    ]
+  },
+  "graph_source": {
+    "sha256": "06583a768ea2a32850550c24b64e32f3d153ebace451c114ea3fee6fbe96b843",
+    "bytes": 4941022
+  },
+  "mapping_source": {
+    "sha256": "d64e9aa596dbd13ac6fda37090a328df381c166792111024b68680ecf49575fe",
+    "bytes": 696971
+  },
+  "parser_source": {
+    "sha256": "82d72e197e27bf909ae10ffc8d1a969aeb94fe96ec96c4e9cb685a0a8229e40c",
+    "bytes": 513377
+  },
+  "records": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\contracts\\abis.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs-abi/v1/nameWrapper",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs-abi",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.0.5",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs-abi@5.0.5"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs-abi@5.0.5\\node_modules\\@ensdomains\\ensjs-abi"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "b2a2fc3400a36f546e1a823ca19345e5688c42bbef6a5d47ade2f0f31c10a008",
+      "bytes": 600,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\contracts\\knownResolvers.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./knownResolvers",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs/chain",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs@5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs@5.2.12_@e_8c1771aa7d098f372e3a017c61fb01d7\\node_modules\\@ensdomains\\ensjs"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "f7e019980fe94c4a6718b2e911a3c35680f8c78bc797a67a86f41e079e4c98ce",
+      "bytes": 2380,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\contracts\\knownResolvers.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 5,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs/chain",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs@5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs@5.2.12_@e_8c1771aa7d098f372e3a017c61fb01d7\\node_modules\\@ensdomains\\ensjs"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "fbe981d3e49cf6620081cceea18e0f93db6ba96068f987814d8fa7530a612a33",
+      "bytes": 3156,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\index.ts",
+      "refs": [
+        {
+          "kind": "reexport",
+          "specifier": "./service/v1Domain",
+          "line": 43,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./service/v1Domain",
+          "line": 42,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./service/subnameMigrationImpact.helpers",
+          "line": 41,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./service/subnameMigrationImpact",
+          "line": 33,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./service/preflightChecks",
+          "line": 28,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./service/classifyNames",
+          "line": 8,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./contracts/knownResolvers",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "reexport",
+          "specifier": "./contracts/abis",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        }
+      ],
+      "sha256": "96f46ac1ff5e726ff5fc53b7eab947ea8b3680bf013674b92298cecc6124c580",
+      "bytes": 1304,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\_fixtures\\index.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "../v1Domain",
+          "line": 11,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "../classifyNames",
+          "line": 4,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem/chains",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 2,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs/chain",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs@5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs@5.2.12_@e_8c1771aa7d098f372e3a017c61fb01d7\\node_modules\\@ensdomains\\ensjs"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "35f28c2a1d85361b3789bd468230b7d8018e47a0cd3df2e6436a28cd117a68e6",
+      "bytes": 3658,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\batchedMulticall.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./batchedMulticall",
+          "line": 5,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./_fixtures",
+          "line": 4,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem/actions",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "1145a9b912f9a45b3a88de1a81ae317ab02855c1a813193dc06a67de4e3245af",
+      "bytes": 4682,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\batchedMulticall.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./withTimeout",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem/actions",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "43a49a0f78e45d819f30705486baec939a09474c58731423d5949e2d0b0cbfd1",
+      "bytes": 1864,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\classifyNames.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./v1Domain",
+          "line": 6,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./constants",
+          "line": 5,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "../contracts/knownResolvers",
+          "line": 4,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs/utils",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs@5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs@5.2.12_@e_8c1771aa7d098f372e3a017c61fb01d7\\node_modules\\@ensdomains\\ensjs"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs/chain",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs@5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs@5.2.12_@e_8c1771aa7d098f372e3a017c61fb01d7\\node_modules\\@ensdomains\\ensjs"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "383a83df97582fa4049fa7d09c7770f37b30de40558f0d20fdf50fe2a746ed34",
+      "bytes": 19844,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\constants.ts",
+      "refs": [],
+      "sha256": "69be3b3441b1feb65ee085da338b91eba557fe1f48f67d4d19af5dd4c06bc2aa",
+      "bytes": 639,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\preflightChecks.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./preflightChecks",
+          "line": 20,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./classifyNames",
+          "line": 19,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./_fixtures",
+          "line": 11,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 10,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem/actions",
+          "line": 9,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "3e201179fd4a731ed0cffcb16e74be77be8f460a185ac6c27583d05518b2eeb1",
+      "bytes": 20016,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\preflightChecks.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./constants",
+          "line": 22,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./classifyNames",
+          "line": 16,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./batchedMulticall",
+          "line": 15,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "../contracts/abis",
+          "line": 14,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 5,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs-abi/v2/permissionedRegistry",
+          "line": 4,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs-abi",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.0.5",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs-abi@5.0.5"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs-abi@5.0.5\\node_modules\\@ensdomains\\ensjs-abi"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs-abi/v1/baseRegistrar",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs-abi",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.0.5",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs-abi@5.0.5"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs-abi@5.0.5\\node_modules\\@ensdomains\\ensjs-abi"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs-abi/registry",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs-abi",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.0.5",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs-abi@5.0.5"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs-abi@5.0.5\\node_modules\\@ensdomains\\ensjs-abi"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/config",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ens-apps/config",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../config",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "380afade0649ac8a3422bd9879902fdf3d38f9595ab957089c97f9fbd773cbef",
+      "bytes": 16154,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\subnameMigrationImpact.helpers.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./subnameMigrationImpact.helpers",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/indexer/bigname",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "@ens-apps/indexer",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../indexer",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "08df3d9368b168d50058631c173a4100109cbd6f1e633b6f281ee11ac8a6ecca",
+      "bytes": 1478,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\subnameMigrationImpact.helpers.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/indexer/bigname",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "@ens-apps/indexer",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../indexer",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "ea5589edb0daeb01fac5173fbb4d8b26f3b852eb324adf21dbfc125ac19405a1",
+      "bytes": 1112,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\subnameMigrationImpact.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./subnameMigrationImpact",
+          "line": 14,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./_fixtures",
+          "line": 13,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 12,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem/chains",
+          "line": 11,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 10,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs/chain",
+          "line": 9,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs@5.2.12(@ensdomains/dnsprovejs@1.0.1)(graphql@17.0.2)(viem@2.57.7(typescript@7.0.2)(zod@4.6.7))"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs@5.2.12_@e_8c1771aa7d098f372e3a017c61fb01d7\\node_modules\\@ensdomains\\ensjs"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/indexer/bigname",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ens-apps/indexer",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../indexer",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "34669d260d025b4fe697f4796883d146a5b2e136661ced4e4f26ea2e09e37ec3",
+      "bytes": 21009,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\subnameMigrationImpact.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./subnameMigrationImpact.helpers",
+          "line": 27,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./classifyNames",
+          "line": 26,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "../contracts/abis",
+          "line": 25,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 16,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "ts-pattern",
+          "line": 15,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "ts-pattern",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.9.2",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "ts-pattern@5.9.2"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\ts-pattern@5.9.2\\node_modules\\ts-pattern"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "neverthrow",
+          "line": 14,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "neverthrow",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "8.2.0",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "neverthrow@8.2.0"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\neverthrow@8.2.0\\node_modules\\neverthrow"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ensdomains/ensjs-abi/registry",
+          "line": 13,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ensdomains/ensjs-abi",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "5.0.5",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "@ensdomains/ensjs-abi@5.0.5"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@ensdomains+ensjs-abi@5.0.5\\node_modules\\@ensdomains\\ensjs-abi"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/utils/neverthrow",
+          "line": 12,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ens-apps/utils",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../utils",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/indexer/bigname",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ens-apps/indexer",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../indexer",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/config",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ens-apps/config",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../config",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "8de6203b00ee421b42b0731977013abb50bcc842399004162395d94985d96a5f",
+      "bytes": 15739,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\v1Domain.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./v1Domain",
+          "line": 5,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "./classifyNames",
+          "line": 4,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 3,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/indexer/bigname",
+          "line": 1,
+          "column": 0,
+          "type_only": true,
+          "builtin": false,
+          "package_candidate": "@ens-apps/indexer",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../indexer",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "abae94b8102b94b48193dcd0203bc6adfb8f30386388e88a574a3e71b8b763f4",
+      "bytes": 9584,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\v1Domain.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "viem",
+          "line": 6,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "viem",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "2.57.7(typescript@7.0.2)(zod@4.6.7)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "viem@2.57.7(typescript@7.0.2)(zod@4.6.7)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\viem@2.57.7_typescript@7.0.2_zod@4.6.7\\node_modules\\viem"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        },
+        {
+          "kind": "import",
+          "specifier": "@ens-apps/indexer/bigname",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "@ens-apps/indexer",
+          "declarations": [
+            {
+              "field": "dependencies",
+              "reference": "link:../indexer",
+              "status": "LOCAL_REFERENCE_UNRESOLVED",
+              "targets": []
+            }
+          ],
+          "mapped_snapshot_folders": [],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "050202129fdc0c49e27663812f72ba625dd628ac4e65f96aa75e63510ffad888",
+      "bytes": 5357,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\withTimeout.test.ts",
+      "refs": [
+        {
+          "kind": "import",
+          "specifier": "./withTimeout",
+          "line": 2,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "status": "RELATIVE_OR_ABSOLUTE"
+        },
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "line": 1,
+          "column": 0,
+          "type_only": false,
+          "builtin": false,
+          "package_candidate": "vitest",
+          "declarations": [
+            {
+              "field": "devDependencies",
+              "reference": "4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)",
+              "status": "UNIQUE_LITERAL_SNAPSHOT",
+              "targets": [
+                "vitest@4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(esbuild@0.28.1)(happy-dom@20.14.6)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)"
+              ]
+            }
+          ],
+          "mapped_snapshot_folders": [
+            "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\vitest@4.1.12_@types+node@2_244abca35f5ecf24a5b1fd9eae44f164\\node_modules\\vitest"
+          ],
+          "status": "IMPORTER_DECLARATION_MATCH"
+        }
+      ],
+      "sha256": "50d112d1208d8071355a330f68608161345b42f6f69701666a8bae6b0f8667ee",
+      "bytes": 863,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration\\src\\service\\withTimeout.ts",
+      "refs": [],
+      "sha256": "c5fc022b161b8d7d5cc8a9df132a67d5d3c4debe41501e0ec6c8a0848a04106b",
+      "bytes": 601,
+      "status": "PARSED",
+      "source_readback": "MATCH"
+    }
+  ],
+  "directory_errors": [],
+  "scope": "Current historical checkout source AST observations; syntactic require may be shadowed; aliases, dynamic expressions and actual runtime execution unresolved. No application code executed.",
+  "authority_effect": "NONE",
+  "native_root_accepted": false
+}

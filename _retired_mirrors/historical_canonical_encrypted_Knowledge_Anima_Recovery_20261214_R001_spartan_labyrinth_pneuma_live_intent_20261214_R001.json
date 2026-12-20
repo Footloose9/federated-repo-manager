@@ -1,0 +1,9 @@
+{
+  "adoption": {
+    "sha256": "ed121575bbdcbd117ac9325887ba30daf95c1fcf5efb6adc489bf8b54d3cde38",
+    "size": 1409
+  },
+  "question": "Why should repeated observation of the same evidence not count as another independently attained result?",
+  "scope": "One new semantic operation with existing in-process event consumer; no repeat request",
+  "model": "nemotron-3-nano:4b"
+}

@@ -1,0 +1,194 @@
+{
+  "source": {
+    "sha256": "d64e9aa596dbd13ac6fda37090a328df381c166792111024b68680ecf49575fe",
+    "bytes": 696971
+  },
+  "exceptions": [
+    {
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@joshwooding+vite-plugin-re_cad790133c9a06667e5f1133339ceaa9\\node_modules\\@joshwooding\\vite-plugin-react-docgen-typescript",
+      "expected": {
+        "sha256": "3fa58844ee6c89f892921290aa181b980c41551b57f11db95dc2794533483c96",
+        "bytes": 922
+      },
+      "checks": [
+        {
+          "path": "C:\\",
+          "reparse": false,
+          "size": 24576
+        },
+        {
+          "path": "C:\\Users",
+          "reparse": false,
+          "size": 4096
+        },
+        {
+          "path": "C:\\Users\\iamhu",
+          "reparse": false,
+          "size": 81920
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents",
+          "reparse": false,
+          "size": 8192
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT",
+          "reparse": false,
+          "size": 4096
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+          "reparse": false,
+          "size": 8192
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work",
+          "reparse": false,
+          "size": 3407872
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2",
+          "reparse": false,
+          "size": 8192
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source",
+          "reparse": false,
+          "size": 8192
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules",
+          "reparse": false,
+          "size": 4096
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm",
+          "reparse": false,
+          "size": 393216
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@joshwooding+vite-plugin-re_cad790133c9a06667e5f1133339ceaa9",
+          "reparse": false,
+          "size": 0
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@joshwooding+vite-plugin-re_cad790133c9a06667e5f1133339ceaa9\\node_modules",
+          "reparse": false,
+          "size": 4096
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@joshwooding+vite-plugin-re_cad790133c9a06667e5f1133339ceaa9\\node_modules\\@joshwooding",
+          "reparse": false,
+          "size": 0
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@joshwooding+vite-plugin-re_cad790133c9a06667e5f1133339ceaa9\\node_modules\\@joshwooding\\vite-plugin-react-docgen-typescript",
+          "reparse": false,
+          "size": 0
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@joshwooding+vite-plugin-re_cad790133c9a06667e5f1133339ceaa9\\node_modules\\@joshwooding\\vite-plugin-react-docgen-typescript\\package.json",
+          "error": "FileNotFoundError",
+          "winerror": 3,
+          "errno": 2
+        }
+      ]
+    },
+    {
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@radix-ui+react-use-control_d278618b86c81b0639a590dbb168baee\\node_modules\\@radix-ui\\react-use-controllable-state",
+      "expected": {
+        "sha256": "218e5d780291d242f54435dcfd93698dc0a4d8534218dd7e8cb02b6f1ae69d5c",
+        "bytes": 1611
+      },
+      "checks": [
+        {
+          "path": "C:\\",
+          "reparse": false,
+          "size": 24576
+        },
+        {
+          "path": "C:\\Users",
+          "reparse": false,
+          "size": 4096
+        },
+        {
+          "path": "C:\\Users\\iamhu",
+          "reparse": false,
+          "size": 81920
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents",
+          "reparse": false,
+          "size": 8192
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT",
+          "reparse": false,
+          "size": 4096
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+          "reparse": false,
+          "size": 8192
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work",
+          "reparse": false,
+          "size": 3407872
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2",
+          "reparse": false,
+          "size": 8192
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source",
+          "reparse": false,
+          "size": 8192
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules",
+          "reparse": false,
+          "size": 4096
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm",
+          "reparse": false,
+          "size": 393216
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@radix-ui+react-use-control_d278618b86c81b0639a590dbb168baee",
+          "reparse": false,
+          "size": 0
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@radix-ui+react-use-control_d278618b86c81b0639a590dbb168baee\\node_modules",
+          "reparse": false,
+          "size": 0
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@radix-ui+react-use-control_d278618b86c81b0639a590dbb168baee\\node_modules\\@radix-ui",
+          "reparse": false,
+          "size": 4096
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@radix-ui+react-use-control_d278618b86c81b0639a590dbb168baee\\node_modules\\@radix-ui\\react-use-controllable-state",
+          "reparse": false,
+          "size": 0
+        },
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\node_modules\\.pnpm\\@radix-ui+react-use-control_d278618b86c81b0639a590dbb168baee\\node_modules\\@radix-ui\\react-use-controllable-state\\package.json",
+          "error": "FileNotFoundError",
+          "winerror": 3,
+          "errno": 2
+        }
+      ]
+    }
+  ],
+  "no_context_roots": {
+    "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2": 17,
+    "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_R007_LOCAL_AUTONOMY_PILOT_R001_20261105": 86
+  },
+  "authority_effect": "NONE",
+  "native_root_accepted": false
+}

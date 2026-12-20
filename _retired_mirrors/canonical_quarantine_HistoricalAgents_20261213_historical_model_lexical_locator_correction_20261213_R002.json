@@ -1,0 +1,491 @@
+{
+  "scope": "Correct source-line extraction to use the original literal newline convention. Preserve the predecessor and distinguish code path bindings from operational classifications. No new acronym expansion asserted.",
+  "predecessor_sha256": "c41a8bdbaac77607f8be0fb1fa82b4ec243551435866a88a8530429c2bc4ee7f",
+  "counts": {
+    "code_binding_not_expansion": 6,
+    "locator_not_verified": 6,
+    "code_expression_not_expansion": 2
+  },
+  "records": [
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\J70JOINT_ACTIVATION_COMPOSITION_R004\\CAP_9o5z0xfb\\r\\work\\ROOT_M001_ARTIFACT_INTAKE_R007_SEMANTIC_CAPACITY_CLOSURE_20261125_G8K4\\R008_DYNAMIC_BINDINGS_20261128\\root_semantic_librarian_r008_dynamic_bindings.py",
+      "sha256": "7f813b5d8c2b60cb3ee0ccab8fd6699903f20cadbdb9b213d0059289bb2ab0f2",
+      "bytes": 9233,
+      "line": 159,
+      "hint": "sem = index",
+      "exact_line": "    sem = index[\"semantic_index\"]",
+      "context": [
+        "    if sum(x is not None for x in (term, classification, object_ref)) != 1:",
+        "        return _fail(\"ONE_LOOKUP_KEY_REQUIRED\")",
+        "    sem = index[\"semantic_index\"]",
+        "    if term is not None:",
+        "        if not isinstance(term, str) or len(term) > 512:"
+      ],
+      "classification": "code_binding_not_expansion",
+      "prior_classification": "variable_binding_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "02dc260043ab85c7b29b487bec8539597ca957bf8ac4fdadc6547d29d949598a",
+        "claim_subject": "lexical-expansion:7f813b5d8c2b60cb3ee0ccab8fd6699903f20cadbdb9b213d0059289bb2ab0f2:159:sem = index",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 9233,
+            "locator": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\J70JOINT_ACTIVATION_COMPOSITION_R004\\CAP_9o5z0xfb\\r\\work\\ROOT_M001_ARTIFACT_INTAKE_R007_SEMANTIC_CAPACITY_CLOSURE_20261125_G8K4\\R008_DYNAMIC_BINDINGS_20261128\\root_semantic_librarian_r008_dynamic_bindings.py:159",
+            "qualification": {
+              "exact_line_match": true,
+              "line": 159,
+              "line_method": "literal newline split"
+            },
+            "sha256": "7f813b5d8c2b60cb3ee0ccab8fd6699903f20cadbdb9b213d0059289bb2ab0f2"
+          }
+        ],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_ARTIFACT_INTAKE_R007_SEMANTIC_CAPACITY_CLOSURE_20261125_G8K4\\R008_DYNAMIC_BINDINGS_20261128\\root_semantic_librarian_r008_dynamic_bindings.py",
+      "sha256": "79b18977190ea64c0293374f4c2f6aa9c0c76898a51f381c46bb8c1f915fe13b",
+      "bytes": 9233,
+      "line": 159,
+      "hint": "sem = index",
+      "exact_line": "    sem = index[\"semantic_index\"]",
+      "context": [
+        "    if sum(x is not None for x in (term, classification, object_ref)) != 1:",
+        "        return _fail(\"ONE_LOOKUP_KEY_REQUIRED\")",
+        "    sem = index[\"semantic_index\"]",
+        "    if term is not None:",
+        "        if not isinstance(term, str) or len(term) > 512:"
+      ],
+      "classification": "code_binding_not_expansion",
+      "prior_classification": "variable_binding_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "399e89d7d9398907600ca28b704dc097a8ab98f15ee8a660a22028f7da72be5a",
+        "claim_subject": "lexical-expansion:79b18977190ea64c0293374f4c2f6aa9c0c76898a51f381c46bb8c1f915fe13b:159:sem = index",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 9233,
+            "locator": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_ARTIFACT_INTAKE_R007_SEMANTIC_CAPACITY_CLOSURE_20261125_G8K4\\R008_DYNAMIC_BINDINGS_20261128\\root_semantic_librarian_r008_dynamic_bindings.py:159",
+            "qualification": {
+              "exact_line_match": true,
+              "line": 159,
+              "line_method": "literal newline split"
+            },
+            "sha256": "79b18977190ea64c0293374f4c2f6aa9c0c76898a51f381c46bb8c1f915fe13b"
+          }
+        ],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LIBRARIAN_FULL_CONTENT_RECONCILIATION_R001_20261204\\content\\LIBRARIAN_FILE_0008.txt",
+      "sha256": "bc99945985aaefe79bc0bf693bdceb7a86150378788334e98bd59b0678c89398",
+      "bytes": 29033,
+      "line": 28,
+      "hint": "SEM=PEER",
+      "exact_line": "",
+      "context": [
+        "",
+        " from __future__ import annotations",
+        "",
+        "-import hashlib,importlib.util,json,os,sys",
+        ""
+      ],
+      "classification": "locator_not_verified",
+      "prior_classification": "operational_classification_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "98ee6af2f27301ccfdae3b26be0f86224ea85f0a08f6f54b5823f3de1dbe10d7",
+        "claim_subject": "lexical-expansion:bc99945985aaefe79bc0bf693bdceb7a86150378788334e98bd59b0678c89398:28:SEM=PEER",
+        "evidence_state": "unknown",
+        "opposing": [],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LIBRARIAN_FULL_CONTENT_RECONCILIATION_R001_20261204\\content\\LIBRARIAN_FILE_0008.txt",
+      "sha256": "bc99945985aaefe79bc0bf693bdceb7a86150378788334e98bd59b0678c89398",
+      "bytes": 29033,
+      "line": 134,
+      "hint": "sem=index",
+      "exact_line": "",
+      "context": [
+        "",
+        "+B9F6_ARCHIVE=WORK/\"ROOT_R176_SEMANTIC_EXISTING_PULSE_STAGE_R001_20261111_B9F6\"/\"GENERATIONS\"/\"BDF6EBD43CB890EE2F48342CDAFBC62EE15B41202BBB22DC5720D1D9FC58C3EB.zip\"",
+        "",
+        "+B9F6_PREIMAGE=HERE/\"B9F6_ARCHIVE_PREIMAGE.zip\"",
+        ""
+      ],
+      "classification": "locator_not_verified",
+      "prior_classification": "variable_binding_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "754c226c054626eca052a13efdc75454ef45218487e27ae86f968f39bf08b1fa",
+        "claim_subject": "lexical-expansion:bc99945985aaefe79bc0bf693bdceb7a86150378788334e98bd59b0678c89398:134:sem=index",
+        "evidence_state": "unknown",
+        "opposing": [],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\SPARTAN_R088_S0_TYPED_CLOSURE_CONSUMER_20261125_F8M2\\spartan_r088_orientation_r011.py",
+      "sha256": "6a94b13d36ceca2f8605d261b655ec02d3e8e8c1566e43816b03fed6a8a8ab59",
+      "bytes": 77855,
+      "line": 1114,
+      "hint": "scm=engine",
+      "exact_line": "    scm=engine(\"proof\")",
+      "context": [
+        "        and not ({x[\"id\"] for x in contract[\"correction\"][\"demoted\"]}",
+        "            & set(rank[\"observed_capabilities\"])),\"CAPABILITY_STALE_CLAIM_INFLUENCE\")",
+        "    scm=engine(\"proof\")",
+        "    for item in receipt[\"scm_proofs\"]:",
+        "        c=item[\"case\"];p=item[\"packet\"]"
+      ],
+      "classification": "code_binding_not_expansion",
+      "prior_classification": "variable_binding_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "26071de1ff92f80c9d80fe456dada5cc54009b070d7142834c5ec993ba2143a5",
+        "claim_subject": "lexical-expansion:6a94b13d36ceca2f8605d261b655ec02d3e8e8c1566e43816b03fed6a8a8ab59:1114:scm=engine",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 77855,
+            "locator": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\SPARTAN_R088_S0_TYPED_CLOSURE_CONSUMER_20261125_F8M2\\spartan_r088_orientation_r011.py:1114",
+            "qualification": {
+              "exact_line_match": true,
+              "line": 1114,
+              "line_method": "literal newline split"
+            },
+            "sha256": "6a94b13d36ceca2f8605d261b655ec02d3e8e8c1566e43816b03fed6a8a8ab59"
+          }
+        ],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CORRECTIVE_LEARNING_AND_REPAIR_ADMISSION_R001_20261108_F8L2\\root_learning_catalog_verifier_r001.py",
+      "sha256": "3b9216c8c9e6f32298a1fa0752422316121dbbea031ccd8ec358865bb81afffd",
+      "bytes": 10922,
+      "line": 98,
+      "hint": "type(sem)",
+      "exact_line": "            require(type(sem) is dict and set(sem)=={\"scope\",\"operation\",\"predicate\",\"cause\"} and all(type(x) is str and re.fullmatch(r\"[A-Z][A-Z0-9_:-]*\",x) for x in sem.values()),\"LEARNING_SEMANTIC_RULE_IDENTITY\")",
+      "context": [
+        "            require(type(sd) is dict and set(sd)=={\"semantic\",\"assessment\",\"lesson_family_id\"} and sd[\"assessment\"]==\"QUALIFIED\",\"LEARNING_SEMANTIC_RULE_FIELDS\")",
+        "            sem=sd[\"semantic\"]",
+        "            require(type(sem) is dict and set(sem)=={\"scope\",\"operation\",\"predicate\",\"cause\"} and all(type(x) is str and re.fullmatch(r\"[A-Z][A-Z0-9_:-]*\",x) for x in sem.values()),\"LEARNING_SEMANTIC_RULE_IDENTITY\")",
+        "            key=\"ABC:LESSON_FAMILY:\"+sha256(canonical({\"semantic\":sem,\"assessment\":\"QUALIFIED\"})).hexdigest().upper()",
+        "            require(sd[\"lesson_family_id\"]==key,\"LEARNING_SEMANTIC_FAMILY_DRIFT\")"
+      ],
+      "classification": "code_expression_not_expansion",
+      "prior_classification": "expression_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "36ebd8ab244893a61021e58f2a80f163a1ef1132ffd2c29d05905ed73f50733b",
+        "claim_subject": "lexical-expansion:3b9216c8c9e6f32298a1fa0752422316121dbbea031ccd8ec358865bb81afffd:98:type(sem)",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 10922,
+            "locator": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CORRECTIVE_LEARNING_AND_REPAIR_ADMISSION_R001_20261108_F8L2\\root_learning_catalog_verifier_r001.py:98",
+            "qualification": {
+              "exact_line_match": true,
+              "line": 98,
+              "line_method": "literal newline split"
+            },
+            "sha256": "3b9216c8c9e6f32298a1fa0752422316121dbbea031ccd8ec358865bb81afffd"
+          }
+        ],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CORRECTIVE_LEARNING_AND_REPAIR_ADMISSION_R001_20261108_F8L2\\root_learning_catalog_verifier_r001.py",
+      "sha256": "3b9216c8c9e6f32298a1fa0752422316121dbbea031ccd8ec358865bb81afffd",
+      "bytes": 10922,
+      "line": 98,
+      "hint": "is dict and set(sem)",
+      "exact_line": "            require(type(sem) is dict and set(sem)=={\"scope\",\"operation\",\"predicate\",\"cause\"} and all(type(x) is str and re.fullmatch(r\"[A-Z][A-Z0-9_:-]*\",x) for x in sem.values()),\"LEARNING_SEMANTIC_RULE_IDENTITY\")",
+      "context": [
+        "            require(type(sd) is dict and set(sd)=={\"semantic\",\"assessment\",\"lesson_family_id\"} and sd[\"assessment\"]==\"QUALIFIED\",\"LEARNING_SEMANTIC_RULE_FIELDS\")",
+        "            sem=sd[\"semantic\"]",
+        "            require(type(sem) is dict and set(sem)=={\"scope\",\"operation\",\"predicate\",\"cause\"} and all(type(x) is str and re.fullmatch(r\"[A-Z][A-Z0-9_:-]*\",x) for x in sem.values()),\"LEARNING_SEMANTIC_RULE_IDENTITY\")",
+        "            key=\"ABC:LESSON_FAMILY:\"+sha256(canonical({\"semantic\":sem,\"assessment\":\"QUALIFIED\"})).hexdigest().upper()",
+        "            require(sd[\"lesson_family_id\"]==key,\"LEARNING_SEMANTIC_FAMILY_DRIFT\")"
+      ],
+      "classification": "code_expression_not_expansion",
+      "prior_classification": "expression_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "3a679d268b3fe8f6af282fe00a1af8b67a9eeab038a0141f6c37843eaaaac364",
+        "claim_subject": "lexical-expansion:3b9216c8c9e6f32298a1fa0752422316121dbbea031ccd8ec358865bb81afffd:98:is dict and set(sem)",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 10922,
+            "locator": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CORRECTIVE_LEARNING_AND_REPAIR_ADMISSION_R001_20261108_F8L2\\root_learning_catalog_verifier_r001.py:98",
+            "qualification": {
+              "exact_line_match": true,
+              "line": 98,
+              "line_method": "literal newline split"
+            },
+            "sha256": "3b9216c8c9e6f32298a1fa0752422316121dbbea031ccd8ec358865bb81afffd"
+          }
+        ],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LIBRARIAN_FULL_CONTENT_RECONCILIATION_R001_20261204\\content\\LIBRARIAN_FILE_0442.txt",
+      "sha256": "6a4441d79313353858814649b880ffe8409591e68a6fbecdeb666c29fc8b76af",
+      "bytes": 9125,
+      "line": 156,
+      "hint": "sem = index",
+      "exact_line": "    sem = index[\"semantic_index\"]",
+      "context": [
+        "    if sum(x is not None for x in (term, classification, object_ref)) != 1:",
+        "        return _fail(\"ONE_LOOKUP_KEY_REQUIRED\")",
+        "    sem = index[\"semantic_index\"]",
+        "    if term is not None:",
+        "        if not isinstance(term, str) or len(term) > 512:"
+      ],
+      "classification": "code_binding_not_expansion",
+      "prior_classification": "variable_binding_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "9290af96320033423805e53639eb4e38fd1fb71a8042ef0d0a3b9fa3c26540c5",
+        "claim_subject": "lexical-expansion:6a4441d79313353858814649b880ffe8409591e68a6fbecdeb666c29fc8b76af:156:sem = index",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 9125,
+            "locator": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LIBRARIAN_FULL_CONTENT_RECONCILIATION_R001_20261204\\content\\LIBRARIAN_FILE_0442.txt:156",
+            "qualification": {
+              "exact_line_match": true,
+              "line": 156,
+              "line_method": "literal newline split"
+            },
+            "sha256": "6a4441d79313353858814649b880ffe8409591e68a6fbecdeb666c29fc8b76af"
+          }
+        ],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LIBRARIAN_FULL_CONTENT_RECONCILIATION_R001_20261204\\content\\LIBRARIAN_FILE_0135.txt",
+      "sha256": "8bdd8063b6807333e4257a50babff0f333691c71fae3686e5ca540150d0ba444",
+      "bytes": 10763,
+      "line": 74,
+      "hint": "sem=index",
+      "exact_line": "    sem=index[\"semantic_index\"]; bindings={x[\"object_ref\"]:x for x in sem[\"object_bindings\"]};r=[]",
+      "context": [
+        "    print(\"CAPACITY_FIXTURE_PREPARED\",flush=True)",
+        "def check_targets(index,donor):",
+        "    sem=index[\"semantic_index\"]; bindings={x[\"object_ref\"]:x for x in sem[\"object_bindings\"]};r=[]",
+        "    for d,mp,receipt_name in [(R004,\"R004_SOURCE_MANIFEST.json\",\"R004_NATIVE_WRITER_RECEIPT.json\"),(R005,\"R005_SOURCE_MANIFEST.json\",\"R005_ACTUAL_TOOL_RECEIPT.json\")]:",
+        "        card=strict(raw(d/\"ROOT_WORK.json\"));manifest=strict(raw(d/mp))"
+      ],
+      "classification": "code_binding_not_expansion",
+      "prior_classification": "variable_binding_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "ad941656ddead5cd45541d3834edb419a13b4cb40ca52f74fa006b6cecbbcb7e",
+        "claim_subject": "lexical-expansion:8bdd8063b6807333e4257a50babff0f333691c71fae3686e5ca540150d0ba444:74:sem=index",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 10763,
+            "locator": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LIBRARIAN_FULL_CONTENT_RECONCILIATION_R001_20261204\\content\\LIBRARIAN_FILE_0135.txt:74",
+            "qualification": {
+              "exact_line_match": true,
+              "line": 74,
+              "line_method": "literal newline split"
+            },
+            "sha256": "8bdd8063b6807333e4257a50babff0f333691c71fae3686e5ca540150d0ba444"
+          }
+        ],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LIBRARIAN_FULL_CONTENT_RECONCILIATION_R001_20261204\\content\\LIBRARIAN_FILE_0168.txt",
+      "sha256": "59a60efde83a71c14f8147b912a5c76635245264c5116ccce3c116290546c6b8",
+      "bytes": 13301,
+      "line": 19,
+      "hint": "SEM=PEER",
+      "exact_line": "",
+      "context": [
+        "from pathlib import Path",
+        "",
+        "",
+        "",
+        "HERE=Path(__file__).resolve().parent"
+      ],
+      "classification": "locator_not_verified",
+      "prior_classification": "operational_classification_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "a138efebe7fa967b4adb2d0c2e9557879977c5b387827977e59b945443692e37",
+        "claim_subject": "lexical-expansion:59a60efde83a71c14f8147b912a5c76635245264c5116ccce3c116290546c6b8:19:SEM=PEER",
+        "evidence_state": "unknown",
+        "opposing": [],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LIBRARIAN_FULL_CONTENT_RECONCILIATION_R001_20261204\\content\\LIBRARIAN_FILE_0168.txt",
+      "sha256": "59a60efde83a71c14f8147b912a5c76635245264c5116ccce3c116290546c6b8",
+      "bytes": 13301,
+      "line": 90,
+      "hint": "sem=index",
+      "exact_line": "",
+      "context": [
+        "",
+        " require(a.st_size==len(b)==z.st_size and a.st_mtime_ns==z.st_mtime_ns,\"SOURCE_RACED:\"+path.name)",
+        "",
+        " return b",
+        ""
+      ],
+      "classification": "locator_not_verified",
+      "prior_classification": "variable_binding_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "665dbbd9b5ac12be895b96ad8a8f6d9db954fc8a992142badc40f28fcd24d0b4",
+        "claim_subject": "lexical-expansion:59a60efde83a71c14f8147b912a5c76635245264c5116ccce3c116290546c6b8:90:sem=index",
+        "evidence_state": "unknown",
+        "opposing": [],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LIBRARIAN_FULL_CONTENT_RECONCILIATION_R001_20261204\\content\\LIBRARIAN_FILE_0187.txt",
+      "sha256": "78f8fd9fde737deefd3b340ef76d9019d48470378d777010a3f1addfd571ccf8",
+      "bytes": 39680,
+      "line": 29,
+      "hint": "SEM=PEER",
+      "exact_line": "",
+      "context": [
+        "",
+        "+",
+        "",
+        "",
+        "+Reuses exact published R176/R177 snapshots, existing R006/R008 joins, the"
+      ],
+      "classification": "locator_not_verified",
+      "prior_classification": "operational_classification_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "20886bf7e30f62b9e58640200ffb6f43521cef78275dc86f8fe6e25acaa64f21",
+        "claim_subject": "lexical-expansion:78f8fd9fde737deefd3b340ef76d9019d48470378d777010a3f1addfd571ccf8:29:SEM=PEER",
+        "evidence_state": "unknown",
+        "opposing": [],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LIBRARIAN_FULL_CONTENT_RECONCILIATION_R001_20261204\\content\\LIBRARIAN_FILE_0187.txt",
+      "sha256": "78f8fd9fde737deefd3b340ef76d9019d48470378d777010a3f1addfd571ccf8",
+      "bytes": 39680,
+      "line": 143,
+      "hint": "sem=index",
+      "exact_line": "",
+      "context": [
+        "",
+        "-def sha(b):return hashlib.sha256(b).hexdigest().upper()",
+        "",
+        "",
+        "-def source_file(path,cap=1000000):"
+      ],
+      "classification": "locator_not_verified",
+      "prior_classification": "variable_binding_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "d68455226525c3735d79d9ec189ec57d9cfc4effbdc1e6276aa5dbf442c33a04",
+        "claim_subject": "lexical-expansion:78f8fd9fde737deefd3b340ef76d9019d48470378d777010a3f1addfd571ccf8:143:sem=index",
+        "evidence_state": "unknown",
+        "opposing": [],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LIBRARIAN_FULL_CONTENT_RECONCILIATION_R001_20261204\\content\\LIBRARIAN_FILE_0469.txt",
+      "sha256": "6d48719dcef4b3f7c685dd5f2bb40a9e17a2aafa8e9f1d94575d2df21a9fb1d7",
+      "bytes": 9219,
+      "line": 15,
+      "hint": "SEM=WORK",
+      "exact_line": "SEM=WORK/\"ROOT_PB_SEMANTIC_LIBRARIAN_PORT_R001_20261111_L8Q6\"/\"R001_ROOT_CENSUS_SEMANTIC_INDEX.json\"",
+      "context": [
+        "WORK=P.parent",
+        "HIST=WORK/\"ROOT_CENSUS_LIBRARIAN_REGISTRY_FACET_JOIN_R001_20261111_T6B9\"/\"R001_ROOT_CENSUS_FACET_CROSSWALK_2FA33588569EB6A39D1F.json\"",
+        "SEM=WORK/\"ROOT_PB_SEMANTIC_LIBRARIAN_PORT_R001_20261111_L8Q6\"/\"R001_ROOT_CENSUS_SEMANTIC_INDEX.json\"",
+        "CURRENT=WORK/\"ROOT_R176_AUTOMATED_LOCAL_EVIDENCE_INTAKE_20261109_D6P4\"/\"R176_LATEST_AUTOMATIC_INTAKE.json\"",
+        "R015=WORK/\"ROOT_SYNERGY_R015_EVENT_PULSE_HEARTBEAT_GRAPH_CONVERGENCE_20261110_N8F4\""
+      ],
+      "classification": "code_binding_not_expansion",
+      "prior_classification": "operational_classification_not_expansion",
+      "prior_context_changed": false,
+      "evidence": {
+        "claim": "e19b7e209bd2298eeaaba21f45c53e85fcf6cb9d16aa053281ea73eb67e4b297",
+        "claim_subject": "lexical-expansion:6d48719dcef4b3f7c685dd5f2bb40a9e17a2aafa8e9f1d94575d2df21a9fb1d7:15:SEM=WORK",
+        "evidence_state": "opposition_only",
+        "opposing": [
+          {
+            "bytes": 9219,
+            "locator": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LIBRARIAN_FULL_CONTENT_RECONCILIATION_R001_20261204\\content\\LIBRARIAN_FILE_0469.txt:15",
+            "qualification": {
+              "exact_line_match": true,
+              "line": 15,
+              "line_method": "literal newline split"
+            },
+            "sha256": "6d48719dcef4b3f7c685dd5f2bb40a9e17a2aafa8e9f1d94575d2df21a9fb1d7"
+          }
+        ],
+        "scope": {
+          "scope": "exact line and immediate source context"
+        },
+        "supporting": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "ABSOLUTE_DEFIANCE_R024_VIDEO_CATALOG_V1",
+  "generated_on": "2026-10-19",
+  "complete_inventory": false,
+  "publication_approved": false,
+  "ingest_authority": "ISOLATED_LOCAL_SOURCE_ONLY",
+  "source_index": [
+    "R009_CASE_MEDIA_RESEARCH_20261019",
+    "R020_VERIFIED_VIDEO_SEED_INDEX.json",
+    "R022_MASTER_CONVERSATION_CHECKPOINT.md"
+  ],
+  "owner_channel_id": "UC-hOsgWsqw-56vj0aV4IqWw",
+  "metadata_export_received": false,
+  "items": [
+    {
+      "video_id": "XP4sHEvzAtk",
+      "original_publisher_title": "Full (Pro Se) Trial: Not Guilty",
+      "title_evidence": "R009 historical creator-channel register via R020 seed",
+      "source_class": "OWNER_CHANNEL_REPORTED_PENDING_LIVE_METADATA",
+      "publisher": "Absolute Defiance (R009 register; refresh pending)",
+      "channel_id": "UC-hOsgWsqw-56vj0aV4IqWw",
+      "canonical_url": "https://www.youtube.com/watch?v=XP4sHEvzAtk",
+      "thumbnail_url": "https://i.ytimg.com/vi/XP4sHEvzAtk/hqdefault.jpg",
+      "duration_seconds": null,
+      "upload_date": null,
+      "event_date": null,
+      "playlist_ids": [],
+      "case_ids": [
+        "traffic-registration-unresolved"
+      ],
+      "topic_tags": [
+        "court",
+        "traffic"
+      ],
+      "privacy_visibility": "UNVERIFIED",
+      "description_snapshot": null,
+      "rights_review": "ORIGINAL_UPLOAD_HISTORICALLY_REPORTED",
+      "review_state": "SEED_NOT_OWNER_REFRESHED",
+      "note": "Reported favorable result in creator testimony; certified docket has not yet been matched."
+    },
+    {
+      "video_id": "gxYDqyLV4Mk",
+      "original_publisher_title": null,
+      "title_evidence": null,
+      "source_class": "THIRD_PARTY_ORIGIN_UNCONFIRMED",
+      "publisher": null,
+      "channel_id": null,
+      "canonical_url": "https://www.youtube.com/watch?v=gxYDqyLV4Mk",
+      "thumbnail_url": null,
+      "duration_seconds": null,
+      "upload_date": null,
+      "event_date": null,
+      "related_event_date": "2021-10-13",
+      "playlist_ids": [
+        "PL1vaFhJlqkdD2o61TIpULX4YhAwQPB48f"
+      ],
+      "case_ids": [
+        "executive-council-2021"
+      ],
+      "topic_tags": [
+        "public-meeting",
+        "trial"
+      ],
+      "privacy_visibility": "UNVERIFIED",
+      "description_snapshot": null,
+      "rights_review": "THIRD_PARTY_PERMISSION_NOT_ESTABLISHED",
+      "review_state": "REFERENCE_ONLY_EXCLUDED_FROM_OWNER_CATALOG",
+      "note": "User-supplied external trial recording. Do not create or imply an original publisher title."
+    }
+  ],
+  "public_featured_creator_upload_count": 1,
+  "presentation_disposition": "ONE_CREATOR_VIDEO_FEATURED; THIRD_PARTY_TRIAL_REFERENCE_SEPARATE"
+}

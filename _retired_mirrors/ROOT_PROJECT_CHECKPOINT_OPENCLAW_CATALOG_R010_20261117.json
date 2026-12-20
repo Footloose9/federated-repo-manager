@@ -1,0 +1,143 @@
+{
+    "schema":  "ROOT_PROJECT_CHECKPOINT_R001",
+    "project":  "FABRICA_ULTIMA_OPEN_SOURCE_GITHUB",
+    "checkpoint_id":  "OPENCLAW_CATALOG_ACQUISITION_R010_20261117",
+    "observed_utc":  "2026-11-17T23:59:07.6474238Z",
+    "status":  "PASS_ORIGINAL_CATALOG_ACQUISITION_BRANCH_ISOLATED_NO_LIVE_REPRO",
+    "classification":  "OWNER_LOCAL_PRIVATE_SOURCE_BOUNDED_QA",
+    "previous_checkpoint":  {
+                                "path":  "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_OPENCLAW_LADDER_R009_20261117.json",
+                                "sha256":  "833A88AC78A4CF51DBE88E8382EFD21A7D44021A28ADE9A863969FA53075CF86"
+                            },
+    "original_upstream_sha":  "91614b5c377897783779a55ad82f3e6cb594cb2a",
+    "private_lab_git_head":  "52caa9d35f52935b994d7f47585c70ecdde8f6d1",
+    "executed_original_source_blobs":  [
+                                           {
+                                               "path":  "src/agents/prepared-model-runtime.scoped-catalog.ts",
+                                               "git_blob_sha1":  "f2cc9aa105fcd740b4720025e81542e7f446ea17"
+                                           },
+                                           {
+                                               "path":  "src/plugins/provider-catalog-outcome.ts",
+                                               "git_blob_sha1":  "81151fd984670ba6d61b02bdf2028ac39d1c43a4"
+                                           },
+                                           {
+                                               "path":  "packages/model-catalog-core/src/provider-id.ts",
+                                               "git_blob_sha1":  "07278f5052d2be88c2244bd25b6bd265e6fb4cfd"
+                                           },
+                                           {
+                                               "path":  "packages/normalization-core/src/string-coerce.ts",
+                                               "git_blob_sha1":  "445a9cc4f8daff07f033c3958baf2b798e240e9d"
+                                           }
+                                       ],
+    "supporting_inspected_original_source_blobs":  [
+                                                       {
+                                                           "path":  "src/agents/prepared-model-catalog.worker.ts",
+                                                           "git_blob_sha1":  "300b84f7e3d6117bc7484f8a579866f224d2a75f",
+                                                           "status":  "INSPECTED_NOT_EXECUTED"
+                                                       },
+                                                       {
+                                                           "path":  "src/agents/prepared-model-runtime.full-catalog.ts",
+                                                           "git_blob_sha1":  "a5cb30a384bfe97bd6a592da8b02e56c614fc7fc",
+                                                           "status":  "INSPECTED_NOT_EXECUTED"
+                                                       },
+                                                       {
+                                                           "path":  "src/agents/prepared-model-runtime.remote-publication.test.ts",
+                                                           "git_blob_sha1":  "f75cb6df21ab43551c68d3ab96635be3ca5fd790",
+                                                           "status":  "INSPECTED_NOT_EXECUTED"
+                                                       },
+                                                       {
+                                                           "path":  "src/plugins/provider-catalog.types.ts",
+                                                           "git_blob_sha1":  "21734f88e805e0759c081badcc84fc603428e00e",
+                                                           "status":  "INSPECTED_NOT_EXECUTED"
+                                                       }
+                                                   ],
+    "private_harness_logs_and_failed_verification_preimages":  [
+                                                                   {
+                                                                       "name":  "verify-upstream-catalog-acquisition-r010.mjs",
+                                                                       "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\verify-upstream-catalog-acquisition-r010.mjs",
+                                                                       "sha256":  "F5FCEFAD9D816679D4A7D595A046B2845BC3E34DC02D7EAC01F13044C4BEF9EE",
+                                                                       "bytes":  12073
+                                                                   },
+                                                                   {
+                                                                       "name":  "R010_CATALOG_ACQUISITION_RUN_1.stdout.json",
+                                                                       "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R010_CATALOG_ACQUISITION_RUN_1.stdout.json",
+                                                                       "sha256":  "5CEFF713CB48F6B0049774BAF18D1C889C951F6830090EAE04DA97300967E778",
+                                                                       "bytes":  9976
+                                                                   },
+                                                                   {
+                                                                       "name":  "R010_CATALOG_ACQUISITION_INDEPENDENT_COLD.stdout.json",
+                                                                       "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R010_CATALOG_ACQUISITION_INDEPENDENT_COLD.stdout.json",
+                                                                       "sha256":  "5CEFF713CB48F6B0049774BAF18D1C889C951F6830090EAE04DA97300967E778",
+                                                                       "bytes":  9976
+                                                                   },
+                                                                   {
+                                                                       "name":  "R010_CORRECTED_BASELINE_UNIT.stdout.log",
+                                                                       "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R010_CORRECTED_BASELINE_UNIT.stdout.log",
+                                                                       "sha256":  "75BB2939A4C4778ACD4EFD97043E1D418BFCBCBF980069DBA2F9F9980D2CFBFA",
+                                                                       "bytes":  1696
+                                                                   },
+                                                                   {
+                                                                       "name":  "R010_CORRECTED_BASELINE_AUDIT.stdout.log",
+                                                                       "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R010_CORRECTED_BASELINE_AUDIT.stdout.log",
+                                                                       "sha256":  "D3A975C4588F58B3FCC42EE394E3CC3FE7F6B4087C969828F41977CAB0129BCA",
+                                                                       "bytes":  376
+                                                                   },
+                                                                   {
+                                                                       "name":  "R010_BASELINE_UNIT.stdout.log",
+                                                                       "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R010_BASELINE_UNIT.stdout.log",
+                                                                       "sha256":  "D42CF00CBB1416C225EF1A2EA514665C5994F529D9A1DDCA44810F28EB58C3FE",
+                                                                       "bytes":  402
+                                                                   },
+                                                                   {
+                                                                       "name":  "R010_BASELINE_PUBLICATION_PRECHECK.stderr.log",
+                                                                       "path":  "C:\\Users\\iamhu\\OpenSourceContributions\\provider-fallback-conformance-r001\\.local\\R010_BASELINE_PUBLICATION_PRECHECK.stderr.log",
+                                                                       "sha256":  "1941F3E7514DEFD18D292F12CC87FA40E8F798C146FC8AAAE7C231B9EA073D01",
+                                                                       "bytes":  2440
+                                                                   }
+                                                               ],
+    "executed_original_entrypoints":  [
+                                          "prepareAgentCatalogSource",
+                                          "isModelInCredentialListing",
+                                          "normalizeProviderId",
+                                          "normalizeLowercaseStringOrEmpty"
+                                      ],
+    "synthetic_cases_passed":  11,
+    "cold_replay_exact_identical":  true,
+    "corrected_existing_lab_unit_tests_passed":  13,
+    "corrected_publication_precheck_passed":  true,
+    "unqualified_first_verification":  "Initial node --test ran unrelated Desktop Commander package tests and relative audit path failed because working directory was wrong; initial logs retained, corrected absolute source test and audit paths passed",
+    "observed_catalog_evidence":  [
+                                      "Ready with model listing is distinct from ready with accepted empty listing",
+                                      "Unavailable and catalog-specific auth-rejected are distinguishable from successful ready-empty",
+                                      "Unobserved empty catalog may be returned from persisted fallback when no publishedSource is provided",
+                                      "Thrown synthetic acquisition error propagated from original prepareAgentCatalogSource rather than silently returning empty",
+                                      "Original outcome recording normalizes and deduplicates by provider and profile ID"
+                                  ],
+    "observational_gap":  "No live or full-worker discovery failure reproduced; synthetic provider acquisition and persisted-store services cannot prove reported empty-window mechanism",
+    "required_next_evidence":  [
+                                   "generation fingerprint and source build hash",
+                                   "exact provider and scope without credentials",
+                                   "acquisition attempted vs not attempted",
+                                   "provider outcome ready/auth-rejected/unavailable or throw",
+                                   "number of listed model IDs only, no private model catalog disclosure",
+                                   "modelsJson source publication result vs persisted fallback",
+                                   "published catalog revision before and after adoption",
+                                   "reader filter and entitlement projection result"
+                               ],
+    "issue_url":  "https://github.com/openclaw/openclaw/issues/194240",
+    "issue_status_at_check":  "OPEN_NEEDS_INFO_NO_NEW_FIX_PR",
+    "actual_full_gateway_e2e":  false,
+    "actual_provider_http_calls":  0,
+    "actual_private_credentials_accessed":  false,
+    "actual_source_code_modified":  false,
+    "new_scheduler_created":  false,
+    "GitHub_comment_issue_or_PR_created":  false,
+    "external_publication":  "NONE",
+    "native_root_accepted":  false,
+    "protected_effects":  0,
+    "lab_git_clean":  true,
+    "lab_has_no_remotes":  true,
+    "upstream_checkout_clean":  true,
+    "release_gate":  "Separate exact Human Principal approval, IP/license/provenance/secret review, and upstream maintainer no-new-fix-pr release",
+    "next_resume":  "Continue private OpenClaw catalog issue #194240 via observed failure and exact source currentness. Prefer existing prepared-model-runtime original discovery owner and synthetic credential-free worker context. Do not implement second scheduler or invent retained-row fix without a failing acquisition or publication reproduction. If no real failing path can be qualified, preserve needs-info and select another noncolliding open-source candidate. C04 Root crypto trust is not a prerequisite for this research."
+}

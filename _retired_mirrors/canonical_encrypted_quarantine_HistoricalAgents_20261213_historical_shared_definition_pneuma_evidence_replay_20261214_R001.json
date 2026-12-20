@@ -1,0 +1,506 @@
+{
+  "scope": "Source-bound record presence only; not truth, adoption or independent corroboration. Isolated current clean functions.",
+  "parents": [
+    {
+      "sha256": "2c4a9c6882bbfdae959162bf13ef1b88954ab366e1fb89b754171e0cc1baea36",
+      "bytes": 2043240
+    },
+    {
+      "sha256": "45c8a95cac8cb9c59f0c85638d0889c966c1e9a25fcba5f3f9ee4cf74aea7173",
+      "bytes": 25757145
+    }
+  ],
+  "summary": {
+    "concepts": 20,
+    "checks": {
+      "add_reference": 20,
+      "reordered_duplicate": 20,
+      "withdraw_one": 20,
+      "withdraw_all": 20,
+      "preserve_polarity": 20,
+      "empty_is_unknown": 20
+    }
+  },
+  "records": [
+    {
+      "concept_id": "CANDIDATE_ANIMA:1E8FB4FA5D2815B3FC8A72BD",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_ANIMA:5E1F586516945874EACC0CF8",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_ANIMA:6B3A5B32A9A11CE2AE617965",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_ANIMA:A9ED7D153723FF7E72EC94EA",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:013F54400C82DA08037759AD",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:1A48940A9383BE191A715F95",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:2534E2DE1DEC24FEDAB4C002",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:2C70E12B7A0646F92279F427",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:3A3164C33769627996E9B76E",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:41F61127028258D5384BC7AB",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:436C976DB60D5A1F1DA65FCD",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:55EA09E5715D0A8D9D94018D",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:74AE323F9B9ABCFF9669A5A3",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:8F4A0AAA62C4CEEF88578B1B",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:A4DD76661553983CBEEAD435",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:B23A6A8439C0DDE5515893E7",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:BB31E02C2564258A13468901",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:BEAAFA510BCC774B1BE0C7F3",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:EAD6EF03D61EE60C533D6D45",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    },
+    {
+      "concept_id": "CANDIDATE_BESTIARY:F74C8ABD0099BCC79D771BBA",
+      "checks": {
+        "add_reference": true,
+        "reordered_duplicate": true,
+        "withdraw_one": true,
+        "withdraw_all": true,
+        "preserve_polarity": true,
+        "empty_is_unknown": true
+      },
+      "states": [
+        "support_only",
+        "support_only",
+        "support_only",
+        "support_only",
+        "unknown"
+      ],
+      "changes": [
+        "changed",
+        "unchanged",
+        "changed",
+        "changed"
+      ]
+    }
+  ]
+}

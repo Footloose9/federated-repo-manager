@@ -1,0 +1,59 @@
+{
+  "schema": "BG_ROOT_PI013_FRESH_WORKER_REPLAY_CHECKPOINT_R001",
+  "recorded_at": "2026-10-27T22:20:33.7983920Z",
+  "task": "fresh_worker_replay_of_fail_closed_qualification_successor",
+  "process_register": "PI-013/R001",
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "protected_store_mutation": false
+  },
+  "source_lineage": {
+    "successor_source": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-26\\ROOT_EXISTING_EVENT_QUALIFICATION_SUCCESSOR_R001_NONCANONICAL\\existing_event_qualification.py",
+    "successor_source_sha256": "23ECB3AF111E5F9BE806AB46E7AFD1CA164B5F879ECFE1E3892BDCD8BDFCB453",
+    "replay_harness": "work/replay_qualification_successor_r002.py",
+    "replay_harness_sha256": "5AD516C3F4B6A51A20EC697BAB4E39C7FFBFA5214F88D04BC54402BA5108D434",
+    "repair_manifest": "work/ROOT_QUALIFICATION_SUCCESSOR_REPAIR_MANIFEST_R002.json",
+    "repair_manifest_sha256": "805ECC2D019AF405AEB235993D59C16922095E26D2661759831194510542EE51"
+  },
+  "replay": {
+    "command": "python work/replay_qualification_successor_r002.py",
+    "result": "BLOCKED_INCONCLUSIVE",
+    "reason": "RECOVERY_COPY_MISSING",
+    "live_store_path": "C:\\Users\\iamhu\\AppData\\Local\\RootBrainGenesis\\lifecycle\\original_root_stage_b.sqlite",
+    "live_store_exists": true,
+    "live_store_sha256": "FBF6DFBC2DA727C585C993354E0A4326B7775BDD8E5B6DDD1B3C26F49EBE1E8A",
+    "recovery_path": "R:\\ROOT_GENESIS_RECOVERY_STAGING_NONCANONICAL\\M001_POST_GENESIS_BACKUP_20261024\\stage_b_original_root.sqlite",
+    "recovery_path_visible": false,
+    "recovery_observation": "R: drive is not currently available to this process; no recovery copy was read or modified.",
+    "effect": "NONE",
+    "qualification_status": "NOT_ESTABLISHED",
+    "issuer_custody": "NOT_ESTABLISHED",
+    "monotonic_witness": "NOT_ESTABLISHED",
+    "root_currentness": "NOT_ESTABLISHED",
+    "signing": "NOT_EXECUTED",
+    "store_mutation": false
+  },
+  "process_improvement": {
+    "finding": "The fresh-worker replay correctly fails closed when the pinned recovery copy is unavailable, but the prior process record did not distinguish a missing mount from a changed or invalid recovery artifact.",
+    "falsifier": "A fresh replay with the exact pinned recovery path visible and byte/hash-equal to the live Store must pass the Store-pair stage; otherwise the recovery evidence remains unverified.",
+    "next_safe_test": "Re-run the unchanged harness only after the existing R: recovery path is made visible; do not substitute the live Store for recovery and do not create a new copy.",
+    "reuse_target": "Update the learning/process card to classify RECOVERY_COPY_MISSING as unavailable transport evidence, not as proof of Store absence or proof of qualification."
+  },
+  "pending_work_ledger": {
+    "completed_task": "Fresh-worker PI-013 replay attempted from the durable harness; fail-closed blocker recorded with exact source and path evidence.",
+    "next_eligible_task": "Restore visibility of the existing pinned recovery path, then rerun the same harness unchanged and record the result.",
+    "blocked_task": "Completing PI-013 replay acceptance and any downstream qualification review while the pinned recovery copy is unavailable.",
+    "independent_safe_tasks": [
+      "Continue R1 census-scope reconciliation and other noncanonical Root evidence work",
+      "Review and improve the process card without changing Root, Store, issuer, witness, registrar, delegation, admission, or production state"
+    ],
+    "exact_human_action": "Make the already-existing R: recovery volume/path available to the local process, or identify an already-existing authorized recovery copy; do not create or overwrite a replacement and do not provide credentials in chat."
+  },
+  "rollback": "No mutation performed. The replay harness, live Store, and all existing recovery evidence remain unchanged; this checkpoint is additive noncanonical evidence.",
+  "next_resume": "Begin with a fresh Root readback, verify the exact recovery path is visible and its hash matches the live Store, then rerun PI-013 once. If unavailable again, preserve this blocked classification and continue an independent noncanonical task."
+}

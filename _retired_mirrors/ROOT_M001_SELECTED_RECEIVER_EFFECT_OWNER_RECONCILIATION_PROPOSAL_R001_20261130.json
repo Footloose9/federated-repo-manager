@@ -1,0 +1,37 @@
+{
+  "schema": "BG_ROOT_R002_PRIMARY_EXECUTION_QUANTUM",
+  "work_id": "ROOT_M001_SELECTED_RECEIVER_EFFECT_OWNER_RECONCILIATION_R001_20261130",
+  "parent": "ORIGINAL_ROOT_M001_FABRICA_RECONSTRUCTION",
+  "kind": "ROOT_CAPABILITY_INTEGRATION",
+  "priority": "PRIMARY",
+  "consumer": "Existing selected OneHub/Brain Code/TraceGap/M060 receiver path",
+  "acceptance": "Qualify the existing selected receiver lifecycle, source-CAS binding, native registration, durable acknowledgment, rollback and cold readback; do not self-create an effect owner or activate a scheduled/protected target from a candidate receipt.",
+  "claims_root_native_acceptance": false,
+  "claims_global_census_complete": false,
+  "requires_pb_as_root_control_plane": false,
+  "paid_api_request": false,
+  "root_runs_without_pb": true,
+  "root_work_continues_independently": true,
+  "authority_effect": "NONE",
+  "protected_effect_authorized": false,
+  "no_selected_source_writes": true,
+  "selected_root_source_modified": false,
+  "new_scheduler": false,
+  "rollback": "Preserve selected target preimage and existing R043/task/runtime state; candidate is owner-local only.",
+  "learning_action": {
+    "operation": "CORRECTIVE_REPAIR",
+    "effect": {
+      "level": "SELECTED_OWNER_LOCAL",
+      "scope": "existing selected receiver lifecycle / OneHub Brain Code TraceGap M060 path",
+      "consumer": "existing selected receiver and durable ACK store",
+      "rollback_defined": true,
+      "source_preimage_verified": true
+    }
+  },
+  "current_evidence": {
+    "r088": "evidence/R088_C04_SELECTED_RECEIVER_ADMISSION_GATE_CHECKPOINT.json",
+    "r089": "evidence/R089_C04_SELECTED_RECEIVER_AUTHENTICATION_CHECKPOINT.json",
+    "r094": "evidence/R094_C04_SELECTED_INTEGRATION_CHECKPOINT.json"
+  },
+  "workspace": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SELECTED_RECEIVER_EFFECT_OWNER_RECONCILIATION_R001_20261130"
+}

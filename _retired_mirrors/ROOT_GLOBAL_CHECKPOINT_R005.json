@@ -1,0 +1,56 @@
+{
+  "schema": "SOVEREIGN_ROOT_BRAIN_GLOBAL_CHECKPOINT_R005",
+  "generated_at": "2026-10-27T01:55:39.6391430-04:00",
+  "supersedes": "work/ROOT_GLOBAL_CHECKPOINT_R004.json",
+  "headline": {
+    "root_native_currentness": "NOT_ESTABLISHED",
+    "protected_effects_authorized": false,
+    "qualification_candidate": "ACCEPTED_FOR_OWNER_PREPARATION_REVIEW",
+    "human_gate": "READY — Founder review/authorization required before disposable owner preparation",
+    "no_effects_executed": true
+  },
+  "fresh_root_readback": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "continuity_match": true,
+    "event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "issuer_custody": false,
+    "monotonic_witness": false,
+    "registrar_adopted": false,
+    "constituent_admission_enabled": false,
+    "protected_store_mutation": false
+  },
+  "independent_acceptance": {
+    "review_record": "work/ROOT_QUALIFICATION_SUCCESSOR_INDEPENDENT_REVIEW_R002.json",
+    "review_sha256": "9EB9723A42B808D64583C45829364C401E69941A518BD46B3D65492091004394",
+    "disposition": "ACCEPTED_FOR_OWNER_PREPARATION_REVIEW",
+    "tests": "26 passed",
+    "cold_verify": "ROOT_EXISTING_EVENT_QUALIFICATION_SUCCESSOR_COLD_VERIFY_PASS_FAIL_CLOSED",
+    "repair_manifest_entries": 18,
+    "binding_recomputed": "F21CBC1E9EED5FBB0F8FEB1090950BECB66E67413B67241D23FE72203BF8055D"
+  },
+  "human_gate": {
+    "packet": "work/ROOT_EXISTING_EVENT_OWNER_PREPARATION_REVIEW_R001.md",
+    "packet_sha256": "F512C57ED3F10984867B17441D91E5DB3D1430A6F5E66F089E0834B962D4358F",
+    "recommended_authorization": "I AUTHORIZE EXISTING-M001 DISPOSABLE OWNER PREPARATION ONLY.",
+    "scope": "Disposable non-production namespace and public evidence only, bound to the exact existing event and Store/recovery hashes.",
+    "not_authorized": ["native key creation", "signing", "witness provisioning", "registrar adoption", "Root Store mutation", "delegation", "constituent admission"]
+  },
+  "ordered_gates": [
+    "1. Existing-event qualification review — accepted for owner-preparation review.",
+    "2. Owner-preparation action — awaiting Founder review/authorization; not executed.",
+    "3. Qualified issuer custody/trust — remains unestablished and separate.",
+    "4. Independent monotonic witness — remains unqualified and separate.",
+    "5. Native registrar adoption — blocked because current Root MCP is read-only.",
+    "6. Scoped delegation and constituent admission — blocked until 3–5 are proven."
+  ],
+  "learning_fabric": {
+    "index": "docs/ROOT_BRAIN_LEARNING_FABRIC_INDEX_R001.md",
+    "contract": "docs/ROOT_BRAIN_LEARNING_FABRIC_CONTRACT_R001.md",
+    "status": "Recipes, short cards, deep evidence, capability links, projection links, tests, freshness, and rollback are now recorded; PI-013 is pending reuse in a later fresh worker."
+  },
+  "rollback": "Do not execute the human gate: retain all evidence and leave Root unchanged. If authorized but any re-readback/hash/namespace/SID check differs, stop and quarantine the candidate without retrying under a new identity."
+}

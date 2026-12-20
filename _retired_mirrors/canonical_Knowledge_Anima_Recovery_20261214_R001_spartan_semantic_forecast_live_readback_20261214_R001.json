@@ -1,0 +1,182 @@
+{
+  "status": "LIVE_PROSPECTIVE_READBACK",
+  "forecast": {
+    "contract": "semantic_format_probability_v1",
+    "lesson_ref": {
+      "sha256": "460a5a1676c964dd7303d6f6bf904e10806f02b4c2a36549da3a09d0ff1ff523",
+      "bytes": 2180
+    },
+    "model": "nemotron-3-nano:4b",
+    "requested_context": 65536,
+    "response_format": {
+      "type": "object",
+      "properties": {
+        "proposition": {
+          "type": "string"
+        },
+        "premises": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "suggested_next_step": {
+          "type": "string"
+        },
+        "action_class": {
+          "type": "string",
+          "enum": [
+            "NO_ACTION",
+            "CLARIFY",
+            "PROPOSE"
+          ]
+        }
+      },
+      "required": [
+        "proposition",
+        "premises",
+        "uncertainties",
+        "suggested_next_step",
+        "action_class"
+      ],
+      "additionalProperties": false
+    },
+    "forecasts": [
+      {
+        "model_digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+        "observed_context": 65536,
+        "success_ids": [
+          "32f50b39a363f4a3d0a937f733ed1d102b4aed2d936d8ef5297c76a4ab4c5891",
+          "524b2f4756da3d49c18bd21332b1a8dcc7238626c8211a56671300b908b5fad0"
+        ],
+        "failure_ids": [],
+        "outcome_events": [
+          "92c5f7eb09a34a7bbf96c1a341a4422d",
+          "cbaf551dd82445f794ebfc1cc73fef05"
+        ],
+        "probability": "3/4"
+      }
+    ],
+    "unresolved": [],
+    "empty_cohort_prior": "1/2",
+    "scope": "Format acceptance only, conditional on matching method and actual model identity/context",
+    "assumptions": "Beta(1,1) prior and exchangeability; varied prompts and unrecorded decoding settings limit comparability; no causal efficacy or calibration established",
+    "authority_effect": "NONE"
+  },
+  "assessment": {
+    "status": "SCORED_FORMAT_ONLY",
+    "predicted_probability": "3/4",
+    "actual": 1,
+    "squared_error": "1/16",
+    "semantic_correctness": "NOT_ADJUDICATED",
+    "calibration": "NOT_ESTABLISHED_BY_SINGLE_OUTCOME"
+  },
+  "revised": {
+    "contract": "semantic_format_probability_v1",
+    "lesson_ref": {
+      "sha256": "460a5a1676c964dd7303d6f6bf904e10806f02b4c2a36549da3a09d0ff1ff523",
+      "bytes": 2180
+    },
+    "model": "nemotron-3-nano:4b",
+    "requested_context": 65536,
+    "response_format": {
+      "type": "object",
+      "properties": {
+        "proposition": {
+          "type": "string"
+        },
+        "premises": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "suggested_next_step": {
+          "type": "string"
+        },
+        "action_class": {
+          "type": "string",
+          "enum": [
+            "NO_ACTION",
+            "CLARIFY",
+            "PROPOSE"
+          ]
+        }
+      },
+      "required": [
+        "proposition",
+        "premises",
+        "uncertainties",
+        "suggested_next_step",
+        "action_class"
+      ],
+      "additionalProperties": false
+    },
+    "forecasts": [
+      {
+        "model_digest": "d94b6dfae26d340fd16599d8cd5301945bb42b6bd7a7c70f2078559562f60cbe",
+        "observed_context": 65536,
+        "success_ids": [
+          "32f50b39a363f4a3d0a937f733ed1d102b4aed2d936d8ef5297c76a4ab4c5891",
+          "524b2f4756da3d49c18bd21332b1a8dcc7238626c8211a56671300b908b5fad0",
+          "e1a60ecf66d7a7c04bfb5de2b0d37c53c25309d0569b17d223f1168257d96943"
+        ],
+        "failure_ids": [],
+        "outcome_events": [
+          "92c5f7eb09a34a7bbf96c1a341a4422d",
+          "cbaf551dd82445f794ebfc1cc73fef05",
+          "da59c05f1f6e4aec84c0bf6a0173f54b"
+        ],
+        "probability": "4/5"
+      }
+    ],
+    "unresolved": [],
+    "empty_cohort_prior": "1/2",
+    "scope": "Format acceptance only, conditional on matching method and actual model identity/context",
+    "assumptions": "Beta(1,1) prior and exchangeability; varied prompts and unrecorded decoding settings limit comparability; no causal efficacy or calibration established",
+    "authority_effect": "NONE"
+  },
+  "result": {
+    "sha256": "54ee3e4c9654d5c16260792a95f903d6cfe09e3e59f4953c433dbbda50a3f9f8",
+    "size": 3874
+  },
+  "checkpoint": {
+    "sha256": "9acb91b387902246f209277853247bfb222d15101c90b5350aae6295ee25f1b4",
+    "size": 222441
+  },
+  "semantic_result": {
+    "action_executed": false,
+    "proposal": {
+      "action_class": "CLARIFY",
+      "premises": [],
+      "proposition": "A forecast must be retained before observing an outcome so that the forecast can be compared to the actual outcome to evaluate predictive accuracy.",
+      "suggested_next_step": "Clarify the role of retaining forecasts in evaluating predictive accuracy.",
+      "uncertainties": [
+        "Omitted lexical records cannot be treated as uncertainty about ordinary language."
+      ]
+    },
+    "status": "STRUCTURED_PROPOSAL"
+  },
+  "cold_restore": true,
+  "new_model_requests": 1,
+  "adoption": {
+    "sha256": "e49dd41b6f6f4fe163730af2f4bea6de6f5ea11930f4183b7fa2cc0e3d94e826",
+    "size": 3102
+  },
+  "intent": {
+    "sha256": "10d6122f2eaffbb70b3aa8ff93d639a2305c75547c06a587d24684f1dcab50af",
+    "size": 2387
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "BG_ROOT_M001_SPARTAN_CONVERSATION_RECONCILIATION_R001_20261201",
+  "mode": "SPARTAN_LOCAL_INFERENCE_CANDIDATE",
+  "scope": "DURABLE_WORKSTREAMS_IN_THREE_BOUNDED_BATCHES_NOT_FULL_TRANSCRIPT",
+  "semantic_transcript_ingestion": "HOLD_PROOF_ROUTE_DOES_NOT_ACCEPT_FULL_CHAT_TRANSCRIPT",
+  "reconciliation": {
+    "mode": "SPARTAN_LOCAL_INFERENCE_CANDIDATE",
+    "model": "nemotron-3-nano:4b",
+    "proof": {
+      "authority_effect": "NONE",
+      "model_calls": 0,
+      "native_root_accepted": false,
+      "reason": "QUESTION_LENGTH_OR_CONTROL_REFUSED",
+      "schema": "SPARTAN_R001_HOLD_V1",
+      "status": "HOLD",
+      "transport": "DIRECT_LOCAL_PINNED_PROOF",
+      "process_returncode": 3
+    },
+    "reply": "**VERIFIED:** none  \n**PROPOSED:** Reconcile workstreams into a composite Root Brain OS using lineage‑aware rollback, immutable predecessor, parent‑generation, consumer closure, effect scope, independent readback, reversible staged execution.  \n**HOLD:** current status HOLD (reason: QUESTION_LENGTH_OR_CONTROL_REFUSED).  \n**QUESTION:** Which workstream should be reconciled first?  \n\n**Root causes:** UNKNOWN  \n**Dependency order:** UNKNOWN  \n**Smallest next safe increment:** UNKNOWN"
+  },
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "protected_effects": 0,
+  "selected_source_modified": false,
+  "batch_reconciliation": [
+    {
+      "batch": "interface_authority_execution",
+      "returncode": 0,
+      "result": {
+        "mode": "SPARTAN_LOCAL_INFERENCE_CANDIDATE",
+        "model": "nemotron-3-nano:4b",
+        "proof": {
+          "authority_effect": "NONE",
+          "model_calls": 0,
+          "native_root_accepted": false,
+          "reason": "QUESTION_LENGTH_OR_CONTROL_REFUSED",
+          "schema": "SPARTAN_R001_HOLD_V1",
+          "status": "HOLD",
+          "transport": "DIRECT_LOCAL_PINNED_PROOF",
+          "process_returncode": 3
+        },
+        "reply": "**QUESTION:** What is the specific decision needed from the Human Principal to resolve the HOLD?  \n\n**ROOT CAUSE:** UNKNOWN  \n**DEPENDENCY ORDER:** UNKNOWN  \n**SMALLEST SAFE INCREMENT:** UNKNOWN"
+      }
+    },
+    {
+      "batch": "lineage_rollback_system",
+      "returncode": 0,
+      "result": {
+        "mode": "SPARTAN_LOCAL_INFERENCE_CANDIDATE",
+        "model": "nemotron-3-nano:4b",
+        "proof": {
+          "authority_effect": "NONE",
+          "model_calls": 0,
+          "native_root_accepted": false,
+          "reason": "QUESTION_LENGTH_OR_CONTROL_REFUSED",
+          "schema": "SPARTAN_R001_HOLD_V1",
+          "status": "HOLD",
+          "transport": "DIRECT_LOCAL_PINNED_PROOF",
+          "process_returncode": 3
+        },
+        "reply": "**VERIFIED:** none  \n**PROPOSED:** none  \n**HOLD:** all workstreams (universal lineage‑aware rollback, previous versions & predecessor generations, source/currentness/consumer closure, Project Brain as subordinate child‑brain, native self‑actualization gap, local model‑client lease gap)  \n**QUESTION:** root cause, dependency order, smallest safe increment  \n\n**root cause:** UNKNOWN  \n**dependency order:** UNKNOWN  \n**smallest safe increment:** UNKNOWN"
+      }
+    },
+    {
+      "batch": "faculties_external_lineage",
+      "returncode": 0,
+      "result": {
+        "mode": "SPARTAN_LOCAL_INFERENCE_CANDIDATE",
+        "model": "nemotron-3-nano:4b",
+        "proof": {
+          "authority_effect": "NONE",
+          "model_calls": 0,
+          "native_root_accepted": false,
+          "reason": "QUESTION_LENGTH_OR_CONTROL_REFUSED",
+          "schema": "SPARTAN_R001_HOLD_V1",
+          "status": "HOLD",
+          "transport": "DIRECT_LOCAL_PINNED_PROOF",
+          "process_returncode": 3
+        },
+        "reply": "**VERIFIED:** UNKNOWN  \n**PROPOSED:** UNKNOWN  \n**HOLD:** ALL workstreams (causal loops & self‑reflection; GADFLY; smart recovery & positive psychology; motivation/glory hierarchy; GitHub & Hyperfabric/crypto/physics lineage; Blender/bridges; local model candidates)  \n**QUESTION:** QUESTION_LENGTH_OR_CONTROL_REFUSED  \n**root cause:** QUESTION_LENGTH_OR_CONTROL_REFUSED  \n**dependency order:** UNKNOWN  \n**smallest safe increment:** UNKNOWN"
+      }
+    }
+  ],
+  "batch_count": 3
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "BG_ROOT_R075_SOURCE_LINEAGE_RECONCILIATION_V1",
+  "classification": "OWNER_LOCAL_SUCCESSOR_LINEAGE_NOT_NATIVE_ADMISSION",
+  "successor_of": {
+    "path": "evidence/R075_SOURCE_LINEAGE_RECONCILIATION.json",
+    "sha256": "244F3A47ABC87ABE13E493BBE1B64A25A4BD4D6A199FCE40E661BBB19B9DDFE2"
+  },
+  "historical_records_unchanged": true,
+  "bindings": [
+    {
+      "component_id": "COG-GRAPH-PROJECTION",
+      "historical_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_I1_RELEASE_CANDIDATE_R006_CLEAN_PINNED_SOURCE\\src\\core\\work_graph_analysis.py",
+      "historical_declared_sha256": "FFA44441EA96F549C9E0337C68FF05D9E744D50290BFC25FCF3ED08537E0D46",
+      "observed_sha256": "FFA44441EA96F549C9E0337C68FF05D9E744D50290BFC25FCF3ED08537E0D46E",
+      "successor_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_I1_RELEASE_CANDIDATE_R006_CLEAN_PINNED_SOURCE\\src\\core\\work_graph_analysis.py",
+      "successor_sha256": "FFA44441EA96F549C9E0337C68FF05D9E744D50290BFC25FCF3ED08537E0D46E",
+      "resolution": "HISTORICAL_PIN_REPAIRED_INVALID_LENGTH_DECLARATION"
+    },
+    {
+      "component_id": "COG-MEMORY-FOCUS",
+      "historical_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_I1_RELEASE_CANDIDATE_R006_CLEAN_PINNED_SOURCE\\docs\\architecture\\PB_MEMORY_LIFECYCLE_AND_RECURSIVE_COMPACTION_V1.md",
+      "historical_declared_sha256": "NOT_HASHED_IN_THIS_QUANTUM",
+      "observed_sha256": "74480F083766D2A2E6F70C00010B751FE62B028619F4D57C195C7D8A063C5AC5",
+      "successor_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_I1_RELEASE_CANDIDATE_R006_CLEAN_PINNED_SOURCE\\docs\\architecture\\PB_MEMORY_LIFECYCLE_AND_RECURSIVE_COMPACTION_V1.md",
+      "successor_sha256": "74480F083766D2A2E6F70C00010B751FE62B028619F4D57C195C7D8A063C5AC5",
+      "resolution": "CURRENT_SOURCE_NOW_EXACTLY_PINNED"
+    },
+    {
+      "component_id": "COG-TRACE-CONTEXT",
+      "historical_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_I1_RELEASE_CANDIDATE_R006_CLEAN_PINNED_SOURCE\\schemas\\developer\\provider-neutral-trace-context-v1.schema.json",
+      "historical_declared_sha256": "NOT_HASHED_IN_THIS_QUANTUM",
+      "observed_sha256": "BE000912245FBBF99026681052F3CDFF3BFCDC64978DCDF7C0ADFCF2205B73A4",
+      "successor_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\PB_I1_RELEASE_CANDIDATE_R006_CLEAN_PINNED_SOURCE\\schemas\\developer\\provider-neutral-trace-context-v1.schema.json",
+      "successor_sha256": "BE000912245FBBF99026681052F3CDFF3BFCDC64978DCDF7C0ADFCF2205B73A4",
+      "resolution": "CURRENT_SOURCE_NOW_EXACTLY_PINNED"
+    },
+    {
+      "component_id": "ROOT-TARGET-CAPABILITY-ACTIVATION",
+      "historical_path": "C:\\Users\\iamhu\\.codex\\worktrees\\owner-local-cycle-r001\\ROOT_TARGET_FIRST_RECONSTRUCTION_R002_GREENFIELD_WORKTREE_20261105\\src\\target_capability_activation.py",
+      "historical_declared_sha256": "7681FC620B5084BA6B4AE4C63E97570DEB1C723B43D2F325A51513575150537B",
+      "observed_sha256": "5AB59094A025715246EFCBEBC61BE328F2E8876EAC440A13C3D8FB84E9607E46",
+      "successor_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_TARGET_FIRST_RECONSTRUCTION_R002_GREENFIELD_WORKTREE_20261105\\src\\target_capability_activation.py",
+      "successor_sha256": "A2EB540DBBB8D8741882C03ABFF264EA5ACD4ECED1750007B31EDD01D381833C",
+      "resolution": "R100_ACTIVATION_EVENT_MEMBERSHIP_INTEGRITY_SUCCESSOR"
+    },
+    {
+      "component_id": "ROOT-TARGET-CAPABILITY-ACTIVATION",
+      "historical_path": "C:\\Users\\iamhu\\.codex\\worktrees\\owner-local-cycle-r001\\ROOT_TARGET_FIRST_RECONSTRUCTION_R002_GREENFIELD_WORKTREE_20261105\\src\\greenfield_root.py",
+      "historical_declared_sha256": "48206E644E4062C43C4FA54A4842E4347F45235345F30100E4CDE71687052A90",
+      "observed_sha256": "C53DEB5FE4661D4A23B5349B972489D66F8AB0316B99AB5D02DFD742285077C3",
+      "successor_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_TARGET_FIRST_RECONSTRUCTION_R002_GREENFIELD_WORKTREE_20261105\\src\\greenfield_root.py",
+      "successor_sha256": "021989F7D64213D0388EB93AE44A51A4E70693E18D675AAE701BD4962B1C46B1",
+      "resolution": "CURRENT_STORE_COMPATIBLE_SUCCESSOR_INTEGRATED"
+    }
+  ],
+  "authority_effect": "NONE",
+  "root_native_accepted": false,
+  "pb_native_accepted": false,
+  "protected_state_modified": false
+}

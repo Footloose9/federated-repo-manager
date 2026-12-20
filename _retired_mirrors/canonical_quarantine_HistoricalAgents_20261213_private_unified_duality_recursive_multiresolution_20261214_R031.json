@@ -1,0 +1,65 @@
+{
+  "summary": {
+    "recursive_fixtures": 24,
+    "local_blocks": 816,
+    "quartic_moment_checks": 816,
+    "depths": [
+      1,
+      2,
+      3
+    ],
+    "exact_reconstruction": true,
+    "quadratic_norm_identity": true,
+    "modular_equivariance": true,
+    "quantum_projector_ranks": [
+      1,
+      8
+    ],
+    "nonlinear_coarse_graining_counterexample": true,
+    "scope": "Exact candidate multiresolution decomposition on existing nine-branch address tree. Equal-weight counting measure; linear reversible decomposition, nonlinear quartic correction, distinct quantum mode decomposition. Not a physical law or general quantum dynamics."
+  },
+  "sources": {
+    "centers": {
+      "sha256": "b00d716fcfa9bde757331855db38a5ca422d23ce1400c4cb158b1e0e6d9eb253",
+      "bytes": 4450
+    },
+    "vortex": {
+      "sha256": "481e1a069d45a49fa0bf9d45083ce4f5d2cd2780bf942ebe3ba48b6180fc4644",
+      "bytes": 2979
+    },
+    "quantum": {
+      "sha256": "a314fc726f0141fb402758973bac82e5129dc2a263fbaaf1f2bd56970f7e455b",
+      "bytes": 2512
+    },
+    "nonlinear": {
+      "sha256": "d018f0b765121eb066cb0380a570756fdfcf8ff06edfd5b7aa602ea74483d21d",
+      "bytes": 4098
+    },
+    "frontier": {
+      "sha256": "6c4829b870d6b2b9a623b721ff01ec73433c0770cdecfbc43ee67728c25f368d",
+      "bytes": 280329
+    },
+    "continuity": {
+      "sha256": "96bea55a5a0a58844643e225b0034a5ce63352c13164f45a16692cfbea859abb",
+      "bytes": 17265
+    }
+  },
+  "construction": {
+    "classical": "For each parent w, m_w=(1/9)sum_r x_wr; d_wr=x_wr-m_w; sum_r d_wr=0. Inverse x_wr=m_w+d_wr. Iterate. Weighted norm identity ||x||^2=|m_root|^2+sum_depth 9^-depth sum_w |d_w|^2.",
+    "nonlinear": "Mean fourth power equals m^4+6m^2 mu2+4m mu3+mu4; mu_k=mean residual^k. Quartic interaction between distinct fields additionally requires mixed moments. Means alone not sufficient.",
+    "quantum": "On C^9, P=|s><s|, |s>=sum_r |r>/3; Q=I-P. Rank 1+8 orthogonal invariant splitting; both commute with modular permutation D. Do not equate |s> with |0> (central position). Reversible direct-sum decomposition, not quantum copying.",
+    "geometry": "Nested local center, geometric central branch, coherent uniform mode, and mean state are distinct typed meanings. Only explicit maps relate them.",
+    "counterexamples": "Zero vector versus opposite +1,-1 branches have identical mean but mean quartic 0 versus 2/9. A center sample of 9 with all other samples 0 has mean 1. No general equality of geometric center and mean or coherent quantum mode."
+  },
+  "frontier_preserved": {
+    "sha256": "6c4829b870d6b2b9a623b721ff01ec73433c0770cdecfbc43ee67728c25f368d",
+    "bytes": 280329
+  },
+  "remaining": [
+    "General nonlinear interacting quantum Hamiltonian and physical interpretation",
+    "Recover original maps and source lineage",
+    "Reconcile 2270 unresolved secondary references and all other continuity obligations"
+  ],
+  "authority_effect": "NONE",
+  "native_root_accepted": false
+}

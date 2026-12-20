@@ -1,0 +1,39 @@
+{
+  "schema": "ROOT_BRAIN_MILESTONE_CHECKPOINT_R002",
+  "classification": "NONCANONICAL_DERIVED_CHECKPOINT",
+  "supersedes": "work/ROOT_MILESTONE_CHECKPOINT_R001.json",
+  "observed_at_utc": "2026-10-27T00:00:00Z",
+  "root_status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+  "root_currentness": "NOT_ESTABLISHED",
+  "continuity_match": true,
+  "authority_granted": false,
+  "protected_store_mutation": false,
+  "review": {
+    "independent_review": "bounded GPT-6 Astra architecture review",
+    "review_result": "roadmap justified; explicit dependencies and acceptance criteria required",
+    "reviewer_scope": "noncanonical evidence review; no file or external state mutation"
+  },
+  "milestones": {
+    "R0": "VERIFIED_BOUNDED_CURRENTNESS_NOT_ESTABLISHED",
+    "R1": "ACTIVE_SCOPE_RECONCILIATION",
+    "R2": "ACTIVE_PROCESS_IMPROVEMENT",
+    "R3": "PENDING_BOUNDED_ENGINEERING",
+    "R4": "PENDING_DEPENDS_ON_R1_R3",
+    "R5": "ACTIVE_HYPERFABRIC_RECONSTRUCTION",
+    "R6": "ACTIVE_COCKPIT_PROJECTION",
+    "R7": "PENDING_RECONSTRUCTION_TRIAL",
+    "R8a": "NOT_ESTABLISHED",
+    "R8b": "NOT_ESTABLISHED",
+    "R8c": "NOT_ESTABLISHED"
+  },
+  "evidence": {
+    "docs/ROOT_BRAIN_MILESTONE_MAP_R002.md": "E74F5F0F05639B142624689427C36C612C45883A29E7DD7B69551E88FD53F0F3",
+    "docs/GHOST_OPENCLAW_RECOVERY_MANIFEST_R001.md": "8C889D12988615C74E3A08700D98909A835494DBF59D4009BE2683ECF56013E4",
+    "docs/HYPERFABRIC_OPENCLAW_CONVERGENCE_MANIFEST_R001.md": "AF33C2108B6CF1AFC2C19197711F58BF83160743C278ED8F4A5BCD45E9E6C5AC",
+    "docs/ROOT_BRAIN_PROCESS_IMPROVEMENT_REGISTER_R001.md": "53EF863A78CC0C79B4FE12EC3995A1ABB6C6F64E1BF0EEC544E4A5DBC3250B01",
+    "docs/CAPABILITY_CAUSAL_RECONCILIATION_POLICY_R001.md": "9C0EFB1DC6ED9119A859664E02F078DE6E884968741B95CC1E8BA14004BB5121"
+  },
+  "next_transition": "R1_OBSERVATION_SEMANTICS_AND_ONE_SMALL_RECONSTRUCTION_TRIAL",
+  "human_action_required": false,
+  "rollback": "Retain all repositories and prior checkpoints; supersession changes only this derived index."
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "BG_ROOT_R002_PRIMARY_EXECUTION_QUANTUM",
+  "work_id": "ROOT_M001_SPARTAN_PROOF_ENGINE_UNKNOWN_STATE_EXTENSION_R001_20261201",
+  "parent": "ORIGINAL_ROOT_M001_FABRICA_RECONSTRUCTION",
+  "kind": "ROOT_SELF_HEAL_INTEGRATION",
+  "priority": "PRIMARY",
+  "consumer": "Existing Root Brain/Fabrica/Spartan/SCM/GADFLY/PPD composite path",
+  "acceptance": "Extend the Proof Engine with typed unknown states, evidence graph, deterministic read-only probe planning, faculty adapters, explicit closure criteria, and an authority firewall; preserve unknown as unknown and continue independent safe work.",
+  "claims_root_native_acceptance": false,
+  "claims_global_census_complete": false,
+  "requires_pb_as_root_control_plane": false,
+  "paid_api_request": false,
+  "root_runs_without_pb": true,
+  "root_work_continues_independently": true,
+  "authority_effect": "NONE",
+  "protected_effect_authorized": false,
+  "protected_mutation_granted": false,
+  "no_selected_source_writes": true,
+  "selected_root_source_modified": false,
+  "new_scheduler": false,
+  "rollback": "Extension plan only; no proof-engine source or protected runtime mutation.",
+  "learning_action": {
+    "operation": "CORRECTIVE_REPAIR",
+    "effect": {
+      "level": "REVERSIBLE_SOURCE",
+      "scope": "proof-engine unknown-state extension",
+      "consumer": "existing Spartan composite path",
+      "rollback_defined": true,
+      "source_preimage_verified": true
+    }
+  }
+}

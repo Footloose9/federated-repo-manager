@@ -1,0 +1,27 @@
+{
+  "artifact": "SPARTAN_GODMODE_RECEIVER_ALIAS_SIMULATION_20261216_R001",
+  "candidate": "R021",
+  "candidate_path": "R:\\FabricaUltima\\quarantine\\Objects\\R021_candidate_autonomous_integration_e7bf60f795adecb06bd69766a2e353ee52df990eb34dd1e5b30a0c870e7ae976.py",
+  "authority_effect": "NONE",
+  "production_mutation": false,
+  "simulation_only": true,
+  "candidate_sha256": "e7bf60f795adecb06bd69766a2e353ee52df990eb34dd1e5b30a0c870e7ae976",
+  "status": "BOOTSTRAP_ADVANCED_UNDER_ALIAS",
+  "receiver_before": {
+    "set_ground_truth_reader": false,
+    "set_reader": true
+  },
+  "receiver_after_in_memory": {
+    "set_ground_truth_reader": true,
+    "set_reader": true
+  },
+  "bootstrap": {
+    "system_created": true,
+    "engine_created": true,
+    "daemon_created": true,
+    "shared_bus": true,
+    "activity_enabled": true,
+    "daemon_running": false
+  },
+  "next_gate": "No exception occurred before daemon construction."
+}

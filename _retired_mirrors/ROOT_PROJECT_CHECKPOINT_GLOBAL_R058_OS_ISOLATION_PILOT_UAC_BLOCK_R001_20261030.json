@@ -1,0 +1,99 @@
+{
+  "schema": "BG_GLOBAL_R058_OS_ISOLATION_PILOT_UAC_BLOCK_R001",
+  "classification": "ADDITIVE_OWNER_LOCAL_NONCANONICAL_PREPARED_EXECUTION_CONSENT_GATE_NO_OS_OR_PB_PROTECTED_EFFECT",
+  "observed_at_utc": "2026-10-30T12:13:09.7920305Z",
+  "status": "BLOCKED_WINDOWS_UAC_OWNER_ELEVATION_NOT_ACCEPTED__NO_PILOT_EFFECT",
+  "owner_authorization": "User expressly approved R058 disposable OS principal and named-pipe synthetic pilot; no authorization to bypass Windows elevation or unattended privileged execution.",
+  "predecessors": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R057_WORKER_ISOLATION_CHANNEL_CONVERGENCE_R001_20261030.json",
+      "sha256": "AA7EAD3A6623C2CDCB6C758787D847E1C30E342BB6B0933053204486BC4405F6"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R057A_EXISTING_OS_IDENTITIES_AND_PILOT_GATE_R001_20261030.json",
+      "sha256": "1AFC14F1973DE0853F011C794849CF0980879B01BC538809B24FF1F71325D523"
+    }
+  ],
+  "prepared_isolated_artifacts": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R058_OS_IPC_PILOT_ISOLATED\\R058PipeProof.cs",
+      "sha256": "37FB556BF55B834CDAEFB2B01F9B080545AE7A3470E590B960619E37507029D4",
+      "disposition": "C# Windows native pipe adapter with explicit DACL, remote-client rejection flag, client impersonated token, single-use challenge. Not physically run."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R058_OS_IPC_PILOT_ISOLATED\\R058PipeProof.exe",
+      "sha256": "18C16CB50AE8AAAF3D5CB7E5EFDA06A3516C94AA394B0D3B37CB06B58DDE2AFE",
+      "disposition": "Cold compiled and preflight executed without account or native effects."
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R058_OS_IPC_PILOT_ISOLATED\\R058_Run_Approved_Pilot.ps1",
+      "sha256": "E5AE3CA73AEB6712116A69B8675E0F4E72D4B3B751F27B4D224A7DFE03A30350",
+      "disposition": "Syntax-checked 0 parse errors, elevated-only, collision and manifest gates, disposable account, IPC test and finally cleanup; not physically run."
+    }
+  ],
+  "observed_root": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "effect": "READ_ONLY",
+    "authority": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED"
+  },
+  "pb_native": {
+    "epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "manifest_sha256": "882CD80E717981AEC2FC1194EABC4B82BB46C35E06AEB15CEB9AEED1A9CF146F",
+    "store_sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3",
+    "manifest_and_store_hashes_current": true,
+    "worker_authentication": false,
+    "claim": false,
+    "lease": false,
+    "execution_authority": false,
+    "native_acceptance": "NONE"
+  },
+  "os_attempt": {
+    "os": "Microsoft Windows 11 Home",
+    "current_owner": "THE_LAUNCHPAD\\iamhu",
+    "current_shell_admin_effective": false,
+    "uac_enabled": true,
+    "runas_launch_attempt_count": 1,
+    "runas_launcher_pid": 21136,
+    "uac_consent_pid_observed": 2828,
+    "uac_acceptance": "NOT_OBTAINED",
+    "runas_launcher_terminated_by_own_tool": true,
+    "runas_launcher_alive_after_termination": false,
+    "consent_ui_process_still_observed_at_readback": true,
+    "remediation": "Owner should dismiss any existing UAC dialog, then run the verified one-shot script once in an elevated interactive PowerShell on The_Launchpad.",
+    "pilot_account_name": "PB_R058_PILOT",
+    "pilot_account_created": false,
+    "pilot_account_exists_after_attempt": false,
+    "pilot_runtime_folder_created": false,
+    "pilot_runtime_folder_exists_after_attempt": false,
+    "pilot_executable_running": false,
+    "pilot_evidence_receipt_created": false,
+    "credential_or_private_key_access": false,
+    "owner_approval_still_needed_for_elevation_interaction": true,
+    "unattended_elevation_bypass": false
+  },
+  "security_and_rollback": {
+    "no_new_worker_identity": true,
+    "no_new_durable_service_or_scheduled_task": true,
+    "no_key_create_sign_modify_delete": true,
+    "r056b_provisional_key_preserved": true,
+    "no_root_or_pb_store_effect": true,
+    "no_fa21_cutover": true,
+    "r033_preserved": true,
+    "risk": "UAC consent.exe remained visible after terminating the originating non-elevated launcher; no elevated pilot process observed. Recheck and dismiss consent before any manual rerun."
+  },
+  "next_exact_action": {
+    "owner": "On The_Launchpad, cancel the previous Windows UAC dialog if visible. Open Windows PowerShell as Administrator and execute R058_Run_Approved_Pilot.ps1 once, or approve Windows native UAC when interactively launching the same pinned script. Do not run parallel duplicates.",
+    "checkpoints": "After completion independently inspect R058_OS_IPC_PILOT_RECEIPT.json, pilot local-user absence, pilot ProgramData folder absence, OS token/channel test results, native PB/Root hashes and resource effects.",
+    "conditional": "If elevation cannot be granted or source/manifest pins drift, stop. No account, process, pipe or key should be treated as authenticated."
+  },
+  "effects": {
+    "protected_root_or_pb_mutation": false,
+    "os_account_created": false,
+    "pipe_deployed": false,
+    "credential_read_or_mutated": false,
+    "worker_or_daemon_started": false,
+    "lease_or_claim": false,
+    "spend_usd": 0
+  }
+}

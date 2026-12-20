@@ -1,0 +1,1049 @@
+{
+    "schema":  "BG_FABRICA_R011_NODE_RUNTIME_COHORT_INVENTORY_V1",
+    "timestamp_utc":  "2026-11-02T13:05:47.8762862Z",
+    "host":  "The_Launchpad",
+    "classification":  "READ_ONLY_PROCESS_METADATA_OWNER_LOCAL_NONCANONICAL",
+    "command_lines_stored":  false,
+    "raw_credentials_read_or_printed":  false,
+    "authority_effect":  "NONE",
+    "processes_terminated":  0,
+    "total_physical_mib":  7835.52,
+    "available_physical_mib":  345.47,
+    "node_exe_count":  30,
+    "node_repl_exe_count":  16,
+    "node_exe_private_mib":  1664.85,
+    "node_exe_working_mib":  97.56,
+    "measurement_cautions":  [
+                                 "Committed private bytes are not equal to recoverable physical RAM",
+                                 "Working sets can be trimmed and shared/overlap",
+                                 "Same process command does not prove same session or disposable work",
+                                 "No startup command line text stored, only SHA256"
+                             ],
+    "groups":  [
+                   {
+                       "command_group_hash":  "FF5F13A27AD78F6DD7273399161D834B6478C80A289FAE2C4B2D190CC1F9C8C3",
+                       "exe":  "node_repl.exe",
+                       "script":  "NONE",
+                       "count":  10,
+                       "pids":  [
+                                    19820,
+                                    7396,
+                                    20356,
+                                    14040,
+                                    3144,
+                                    4752,
+                                    21336,
+                                    4800,
+                                    7200,
+                                    25224
+                                ],
+                       "private_mib":  34.48,
+                       "working_set_mib":  0.23,
+                       "owner_trees":  [
+                                           "CHATGPT_DESCENDANT"
+                                       ]
+                   },
+                   {
+                       "command_group_hash":  "3C46F49A40403BBE6818A4A2D72577938CAFD4742DA59FA728E39C04F6406F68",
+                       "exe":  "node.exe",
+                       "script":  "server.mjs",
+                       "count":  6,
+                       "pids":  [
+                                    4028,
+                                    11044,
+                                    15320,
+                                    10656,
+                                    10116,
+                                    21256
+                                ],
+                       "private_mib":  119.77,
+                       "working_set_mib":  0.12,
+                       "owner_trees":  [
+                                           "CHATGPT_DESCENDANT"
+                                       ]
+                   },
+                   {
+                       "command_group_hash":  "F8F3FC5132447F75C05D76C8A87B11FEEBA688B4F3FC86F070F6EA08D3AD62DB",
+                       "exe":  "node_repl.exe",
+                       "script":  "NONE",
+                       "count":  6,
+                       "pids":  [
+                                    18392,
+                                    15328,
+                                    9352,
+                                    6768,
+                                    8132,
+                                    22092
+                                ],
+                       "private_mib":  28.23,
+                       "working_set_mib":  5,
+                       "owner_trees":  [
+                                           "CHATGPT_DESCENDANT"
+                                       ]
+                   },
+                   {
+                       "command_group_hash":  "C921CB736AA8A988D5F64477B76A4A704AD2EE2C841419C64A0D0A45CC0FCE4A",
+                       "exe":  "node.exe",
+                       "script":  "server.mjs",
+                       "count":  6,
+                       "pids":  [
+                                    21600,
+                                    19952,
+                                    15092,
+                                    3508,
+                                    20532,
+                                    6492
+                                ],
+                       "private_mib":  184.91,
+                       "working_set_mib":  0.12,
+                       "owner_trees":  [
+                                           "CHATGPT_DESCENDANT"
+                                       ]
+                   },
+                   {
+                       "command_group_hash":  "CD1B2A9786719C469BA06A6BA1393F396D5E93D209DD73ACCC7A4F6F054C4522",
+                       "exe":  "node.exe",
+                       "script":  "cua-repl.mjs",
+                       "count":  6,
+                       "pids":  [
+                                    19308,
+                                    20852,
+                                    13388,
+                                    16168,
+                                    28268,
+                                    22296
+                                ],
+                       "private_mib":  125.04,
+                       "working_set_mib":  0.12,
+                       "owner_trees":  [
+                                           "CHATGPT_DESCENDANT"
+                                       ]
+                   },
+                   {
+                       "command_group_hash":  "1D46353C50BCC297484C30BC786E7FC9AFBAC2DBA82D04D5F946963244ABBEE8",
+                       "exe":  "node.exe",
+                       "script":  "launch.mjs",
+                       "count":  6,
+                       "pids":  [
+                                    20736,
+                                    12472,
+                                    23380,
+                                    21796,
+                                    23956,
+                                    24616
+                                ],
+                       "private_mib":  421.02,
+                       "working_set_mib":  0.12,
+                       "owner_trees":  [
+                                           "CHATGPT_DESCENDANT"
+                                       ]
+                   },
+                   {
+                       "command_group_hash":  "57655FB7E6A2864936D4F129D54CF3837F29EB4F0907FE7F6B562BA711AD70DE",
+                       "exe":  "node.exe",
+                       "script":  "trusted-worker.js",
+                       "count":  1,
+                       "pids":  [
+                                    14448
+                                ],
+                       "private_mib":  132.35,
+                       "working_set_mib":  6.91,
+                       "owner_trees":  [
+                                           "CHATGPT_DESCENDANT"
+                                       ]
+                   },
+                   {
+                       "command_group_hash":  "ADAE69F9DC1E83434A475CCA89674269736F62A31D9647174D8236824B2DDA7F",
+                       "exe":  "node.exe",
+                       "script":  "kernel.js",
+                       "count":  1,
+                       "pids":  [
+                                    15404
+                                ],
+                       "private_mib":  65.03,
+                       "working_set_mib":  0.02,
+                       "owner_trees":  [
+                                           "CHATGPT_DESCENDANT"
+                                       ]
+                   },
+                   {
+                       "command_group_hash":  "58688AC7C08F7A8BB0D55B7C224724F8EC83EA81903107AE63F6014FA7CC159B",
+                       "exe":  "node.exe",
+                       "script":  "index.js",
+                       "count":  1,
+                       "pids":  [
+                                    7716
+                                ],
+                       "private_mib":  204.47,
+                       "working_set_mib":  58.59,
+                       "owner_trees":  [
+                                           "OTHER"
+                                       ]
+                   },
+                   {
+                       "command_group_hash":  "7B8BCC50DAF5D73D350B382D994B023FBAA22AECFCF79764DAD68B5F9ECC56BE",
+                       "exe":  "node.exe",
+                       "script":  "npx-cli.js",
+                       "count":  1,
+                       "pids":  [
+                                    18108
+                                ],
+                       "private_mib":  83.62,
+                       "working_set_mib":  0.02,
+                       "owner_trees":  [
+                                           "OTHER"
+                                       ]
+                   },
+                   {
+                       "command_group_hash":  "FA90D8546B82A177F9A457C2C0F7C42081AFA6EB592D7B19B95D395CC2AF180A",
+                       "exe":  "node.exe",
+                       "script":  "host-daemon.mjs",
+                       "count":  1,
+                       "pids":  [
+                                    6672
+                                ],
+                       "private_mib":  101.66,
+                       "working_set_mib":  0.02,
+                       "owner_trees":  [
+                                           "CHATGPT_DESCENDANT"
+                                       ]
+                   },
+                   {
+                       "command_group_hash":  "713D7A0D882C074207B6F6A14310212D7EC3918AE3485720E364BC4565E7BD19",
+                       "exe":  "node.exe",
+                       "script":  "index.js",
+                       "count":  1,
+                       "pids":  [
+                                    14812
+                                ],
+                       "private_mib":  226.98,
+                       "working_set_mib":  31.52,
+                       "owner_trees":  [
+                                           "OTHER"
+                                       ]
+                   }
+               ],
+    "processes":  [
+                      {
+                          "pid":  3508,
+                          "ppid":  19440,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "C921CB736AA8A988D5F64477B76A4A704AD2EE2C841419C64A0D0A45CC0FCE4A",
+                          "script_basename":  "server.mjs",
+                          "role_markers":  [
+                                               "codex",
+                                               "server"
+                                           ],
+                          "created":  "2026-10-29T21:06:12.0757545-04:00",
+                          "private_mib":  30.93,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.56,
+                          "ancestry":  "node.exe:3508 \u003e cmd.exe:19440 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  4028,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "3C46F49A40403BBE6818A4A2D72577938CAFD4742DA59FA728E39C04F6406F68",
+                          "script_basename":  "server.mjs",
+                          "role_markers":  [
+                                               "mcp",
+                                               "server"
+                                           ],
+                          "created":  "2026-10-30T01:47:05.7852294-04:00",
+                          "private_mib":  19.98,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.33,
+                          "ancestry":  "node.exe:4028 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  6492,
+                          "ppid":  28788,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "C921CB736AA8A988D5F64477B76A4A704AD2EE2C841419C64A0D0A45CC0FCE4A",
+                          "script_basename":  "server.mjs",
+                          "role_markers":  [
+                                               "codex",
+                                               "server"
+                                           ],
+                          "created":  "2026-11-01T04:16:13.6266228-05:00",
+                          "private_mib":  31.94,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.45,
+                          "ancestry":  "node.exe:6492 \u003e cmd.exe:28788 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  6672,
+                          "ppid":  15440,
+                          "parent_name":  "ChatGPT.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "FA90D8546B82A177F9A457C2C0F7C42081AFA6EB592D7B19B95D395CC2AF180A",
+                          "script_basename":  "host-daemon.mjs",
+                          "role_markers":  [
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T20:52:42.2803662-04:00",
+                          "private_mib":  101.66,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  4.92,
+                          "ancestry":  "node.exe:6672 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  7716,
+                          "ppid":  18464,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "OTHER",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "58688AC7C08F7A8BB0D55B7C224724F8EC83EA81903107AE63F6014FA7CC159B",
+                          "script_basename":  "index.js",
+                          "role_markers":  [
+                                               "desktop",
+                                               "npm"
+                                           ],
+                          "created":  "2026-10-29T20:57:24.1573678-04:00",
+                          "private_mib":  204.47,
+                          "working_set_mib":  58.59,
+                          "cpu_seconds_total":  330.14,
+                          "ancestry":  "node.exe:7716 \u003e cmd.exe:18464 \u003e node.exe:18108 \u003e powershell.exe:20076 \u003e explorer.exe:1856"
+                      },
+                      {
+                          "pid":  10116,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "3C46F49A40403BBE6818A4A2D72577938CAFD4742DA59FA728E39C04F6406F68",
+                          "script_basename":  "server.mjs",
+                          "role_markers":  [
+                                               "mcp",
+                                               "server"
+                                           ],
+                          "created":  "2026-10-31T11:40:16.4693169-04:00",
+                          "private_mib":  19.96,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.27,
+                          "ancestry":  "node.exe:10116 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  10656,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "3C46F49A40403BBE6818A4A2D72577938CAFD4742DA59FA728E39C04F6406F68",
+                          "script_basename":  "server.mjs",
+                          "role_markers":  [
+                                               "mcp",
+                                               "server"
+                                           ],
+                          "created":  "2026-10-30T01:47:05.8090729-04:00",
+                          "private_mib":  19.95,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.28,
+                          "ancestry":  "node.exe:10656 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  11044,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "3C46F49A40403BBE6818A4A2D72577938CAFD4742DA59FA728E39C04F6406F68",
+                          "script_basename":  "server.mjs",
+                          "role_markers":  [
+                                               "mcp",
+                                               "server"
+                                           ],
+                          "created":  "2026-10-30T01:47:05.7956600-04:00",
+                          "private_mib":  19.94,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.27,
+                          "ancestry":  "node.exe:11044 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  12472,
+                          "ppid":  12084,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "1D46353C50BCC297484C30BC786E7FC9AFBAC2DBA82D04D5F946963244ABBEE8",
+                          "script_basename":  "launch.mjs",
+                          "role_markers":  [
+                                               "codex",
+                                               "mcp"
+                                           ],
+                          "created":  "2026-10-30T01:47:05.9755406-04:00",
+                          "private_mib":  69.95,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.86,
+                          "ancestry":  "node.exe:12472 \u003e cmd.exe:12084 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  13388,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "CD1B2A9786719C469BA06A6BA1393F396D5E93D209DD73ACCC7A4F6F054C4522",
+                          "script_basename":  "cua-repl.mjs",
+                          "role_markers":  [
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.3106051-04:00",
+                          "private_mib":  20.98,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.36,
+                          "ancestry":  "node.exe:13388 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  14448,
+                          "ppid":  22092,
+                          "parent_name":  "node_repl.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "57655FB7E6A2864936D4F129D54CF3837F29EB4F0907FE7F6B562BA711AD70DE",
+                          "script_basename":  "trusted-worker.js",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-11-01T18:03:31.2338825-05:00",
+                          "private_mib":  132.35,
+                          "working_set_mib":  6.91,
+                          "cpu_seconds_total":  9.06,
+                          "ancestry":  "node.exe:14448 \u003e node_repl.exe:22092 \u003e node.exe:22296 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  14812,
+                          "ppid":  7716,
+                          "parent_name":  "node.exe",
+                          "owner_tree":  "OTHER",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "713D7A0D882C074207B6F6A14310212D7EC3918AE3485720E364BC4565E7BD19",
+                          "script_basename":  "index.js",
+                          "role_markers":  [
+                                               "desktop",
+                                               "npm"
+                                           ],
+                          "created":  "2026-10-29T20:57:34.1885355-04:00",
+                          "private_mib":  226.98,
+                          "working_set_mib":  31.52,
+                          "cpu_seconds_total":  405.67,
+                          "ancestry":  "node.exe:14812 \u003e node.exe:7716 \u003e cmd.exe:18464 \u003e node.exe:18108 \u003e powershell.exe:20076 \u003e explorer.exe:1856"
+                      },
+                      {
+                          "pid":  15092,
+                          "ppid":  16644,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "C921CB736AA8A988D5F64477B76A4A704AD2EE2C841419C64A0D0A45CC0FCE4A",
+                          "script_basename":  "server.mjs",
+                          "role_markers":  [
+                                               "codex",
+                                               "server"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.7181934-04:00",
+                          "private_mib":  31.88,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.91,
+                          "ancestry":  "node.exe:15092 \u003e cmd.exe:16644 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  15320,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "3C46F49A40403BBE6818A4A2D72577938CAFD4742DA59FA728E39C04F6406F68",
+                          "script_basename":  "server.mjs",
+                          "role_markers":  [
+                                               "mcp",
+                                               "server"
+                                           ],
+                          "created":  "2026-10-30T01:47:05.8046155-04:00",
+                          "private_mib":  19.91,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.27,
+                          "ancestry":  "node.exe:15320 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  15404,
+                          "ppid":  22092,
+                          "parent_name":  "node_repl.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "ADAE69F9DC1E83434A475CCA89674269736F62A31D9647174D8236824B2DDA7F",
+                          "script_basename":  "kernel.js",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-11-01T18:03:31.2221446-05:00",
+                          "private_mib":  65.03,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.86,
+                          "ancestry":  "node.exe:15404 \u003e node_repl.exe:22092 \u003e node.exe:22296 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  16168,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "CD1B2A9786719C469BA06A6BA1393F396D5E93D209DD73ACCC7A4F6F054C4522",
+                          "script_basename":  "cua-repl.mjs",
+                          "role_markers":  [
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.3454724-04:00",
+                          "private_mib":  20.73,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.41,
+                          "ancestry":  "node.exe:16168 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  18108,
+                          "ppid":  20076,
+                          "parent_name":  "powershell.exe",
+                          "owner_tree":  "OTHER",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "7B8BCC50DAF5D73D350B382D994B023FBAA22AECFCF79764DAD68B5F9ECC56BE",
+                          "script_basename":  "npx-cli.js",
+                          "role_markers":  [
+                                               "desktop",
+                                               "npm"
+                                           ],
+                          "created":  "2026-10-29T20:57:06.7821289-04:00",
+                          "private_mib":  83.62,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  2.58,
+                          "ancestry":  "node.exe:18108 \u003e powershell.exe:20076 \u003e explorer.exe:1856"
+                      },
+                      {
+                          "pid":  19308,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "CD1B2A9786719C469BA06A6BA1393F396D5E93D209DD73ACCC7A4F6F054C4522",
+                          "script_basename":  "cua-repl.mjs",
+                          "role_markers":  [
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:09.6081414-04:00",
+                          "private_mib":  20.81,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.55,
+                          "ancestry":  "node.exe:19308 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  19952,
+                          "ppid":  6616,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "C921CB736AA8A988D5F64477B76A4A704AD2EE2C841419C64A0D0A45CC0FCE4A",
+                          "script_basename":  "server.mjs",
+                          "role_markers":  [
+                                               "codex",
+                                               "server"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.6721120-04:00",
+                          "private_mib":  29.77,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.55,
+                          "ancestry":  "node.exe:19952 \u003e cmd.exe:6616 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  20532,
+                          "ppid":  21548,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "C921CB736AA8A988D5F64477B76A4A704AD2EE2C841419C64A0D0A45CC0FCE4A",
+                          "script_basename":  "server.mjs",
+                          "role_markers":  [
+                                               "codex",
+                                               "server"
+                                           ],
+                          "created":  "2026-10-31T11:40:16.8152355-04:00",
+                          "private_mib":  29.75,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.73,
+                          "ancestry":  "node.exe:20532 \u003e cmd.exe:21548 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  20736,
+                          "ppid":  3912,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "1D46353C50BCC297484C30BC786E7FC9AFBAC2DBA82D04D5F946963244ABBEE8",
+                          "script_basename":  "launch.mjs",
+                          "role_markers":  [
+                                               "codex",
+                                               "mcp"
+                                           ],
+                          "created":  "2026-10-30T01:47:05.9666192-04:00",
+                          "private_mib":  70.25,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.77,
+                          "ancestry":  "node.exe:20736 \u003e cmd.exe:3912 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  20852,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "CD1B2A9786719C469BA06A6BA1393F396D5E93D209DD73ACCC7A4F6F054C4522",
+                          "script_basename":  "cua-repl.mjs",
+                          "role_markers":  [
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.2016089-04:00",
+                          "private_mib":  20.96,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.31,
+                          "ancestry":  "node.exe:20852 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  21256,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "3C46F49A40403BBE6818A4A2D72577938CAFD4742DA59FA728E39C04F6406F68",
+                          "script_basename":  "server.mjs",
+                          "role_markers":  [
+                                               "mcp",
+                                               "server"
+                                           ],
+                          "created":  "2026-11-01T04:16:13.4840836-05:00",
+                          "private_mib":  20.03,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.19,
+                          "ancestry":  "node.exe:21256 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  21600,
+                          "ppid":  16772,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "C921CB736AA8A988D5F64477B76A4A704AD2EE2C841419C64A0D0A45CC0FCE4A",
+                          "script_basename":  "server.mjs",
+                          "role_markers":  [
+                                               "codex",
+                                               "server"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.5383629-04:00",
+                          "private_mib":  30.64,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.55,
+                          "ancestry":  "node.exe:21600 \u003e cmd.exe:16772 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  21796,
+                          "ppid":  22008,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "1D46353C50BCC297484C30BC786E7FC9AFBAC2DBA82D04D5F946963244ABBEE8",
+                          "script_basename":  "launch.mjs",
+                          "role_markers":  [
+                                               "codex",
+                                               "mcp"
+                                           ],
+                          "created":  "2026-10-30T01:47:07.1146203-04:00",
+                          "private_mib":  69.93,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.81,
+                          "ancestry":  "node.exe:21796 \u003e cmd.exe:22008 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  22296,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "CD1B2A9786719C469BA06A6BA1393F396D5E93D209DD73ACCC7A4F6F054C4522",
+                          "script_basename":  "cua-repl.mjs",
+                          "role_markers":  [
+                                               "codex"
+                                           ],
+                          "created":  "2026-11-01T04:16:13.3767610-05:00",
+                          "private_mib":  20.94,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.2,
+                          "ancestry":  "node.exe:22296 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  23380,
+                          "ppid":  4672,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "1D46353C50BCC297484C30BC786E7FC9AFBAC2DBA82D04D5F946963244ABBEE8",
+                          "script_basename":  "launch.mjs",
+                          "role_markers":  [
+                                               "codex",
+                                               "mcp"
+                                           ],
+                          "created":  "2026-10-30T01:47:06.0522569-04:00",
+                          "private_mib":  70.43,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.81,
+                          "ancestry":  "node.exe:23380 \u003e cmd.exe:4672 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  23956,
+                          "ppid":  20732,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "1D46353C50BCC297484C30BC786E7FC9AFBAC2DBA82D04D5F946963244ABBEE8",
+                          "script_basename":  "launch.mjs",
+                          "role_markers":  [
+                                               "codex",
+                                               "mcp"
+                                           ],
+                          "created":  "2026-10-31T11:40:19.8520963-04:00",
+                          "private_mib":  70.45,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.77,
+                          "ancestry":  "node.exe:23956 \u003e cmd.exe:20732 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  24616,
+                          "ppid":  23556,
+                          "parent_name":  "cmd.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "1D46353C50BCC297484C30BC786E7FC9AFBAC2DBA82D04D5F946963244ABBEE8",
+                          "script_basename":  "launch.mjs",
+                          "role_markers":  [
+                                               "codex",
+                                               "mcp"
+                                           ],
+                          "created":  "2026-11-01T04:16:13.6742981-05:00",
+                          "private_mib":  70.01,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.56,
+                          "ancestry":  "node.exe:24616 \u003e cmd.exe:23556 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  28268,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node.exe",
+                          "cmd_sha256":  "CD1B2A9786719C469BA06A6BA1393F396D5E93D209DD73ACCC7A4F6F054C4522",
+                          "script_basename":  "cua-repl.mjs",
+                          "role_markers":  [
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-31T11:40:16.4794065-04:00",
+                          "private_mib":  20.62,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.34,
+                          "ancestry":  "node.exe:28268 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  3144,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "FF5F13A27AD78F6DD7273399161D834B6478C80A289FAE2C4B2D190CC1F9C8C3",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.3048964-04:00",
+                          "private_mib":  5.25,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  1.64,
+                          "ancestry":  "node_repl.exe:3144 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  4752,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "FF5F13A27AD78F6DD7273399161D834B6478C80A289FAE2C4B2D190CC1F9C8C3",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.3140807-04:00",
+                          "private_mib":  2.12,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.22,
+                          "ancestry":  "node_repl.exe:4752 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  4800,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "FF5F13A27AD78F6DD7273399161D834B6478C80A289FAE2C4B2D190CC1F9C8C3",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.3526959-04:00",
+                          "private_mib":  5.36,
+                          "working_set_mib":  0.05,
+                          "cpu_seconds_total":  1.53,
+                          "ancestry":  "node_repl.exe:4800 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  6768,
+                          "ppid":  13388,
+                          "parent_name":  "node.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "F8F3FC5132447F75C05D76C8A87B11FEEBA688B4F3FC86F070F6EA08D3AD62DB",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:12.1534317-04:00",
+                          "private_mib":  3.66,
+                          "working_set_mib":  0.46,
+                          "cpu_seconds_total":  2.12,
+                          "ancestry":  "node_repl.exe:6768 \u003e node.exe:13388 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  7200,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "FF5F13A27AD78F6DD7273399161D834B6478C80A289FAE2C4B2D190CC1F9C8C3",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-31T11:40:16.4413658-04:00",
+                          "private_mib":  2.12,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.05,
+                          "ancestry":  "node_repl.exe:7200 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  7396,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "FF5F13A27AD78F6DD7273399161D834B6478C80A289FAE2C4B2D190CC1F9C8C3",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.1455422-04:00",
+                          "private_mib":  5.39,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  1.67,
+                          "ancestry":  "node_repl.exe:7396 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  8132,
+                          "ppid":  28268,
+                          "parent_name":  "node.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "F8F3FC5132447F75C05D76C8A87B11FEEBA688B4F3FC86F070F6EA08D3AD62DB",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-31T11:40:17.2229107-04:00",
+                          "private_mib":  2.7,
+                          "working_set_mib":  0.47,
+                          "cpu_seconds_total":  0.61,
+                          "ancestry":  "node_repl.exe:8132 \u003e node.exe:28268 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  9352,
+                          "ppid":  20852,
+                          "parent_name":  "node.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "F8F3FC5132447F75C05D76C8A87B11FEEBA688B4F3FC86F070F6EA08D3AD62DB",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:12.0772373-04:00",
+                          "private_mib":  3.64,
+                          "working_set_mib":  0.47,
+                          "cpu_seconds_total":  2.25,
+                          "ancestry":  "node_repl.exe:9352 \u003e node.exe:20852 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  14040,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "FF5F13A27AD78F6DD7273399161D834B6478C80A289FAE2C4B2D190CC1F9C8C3",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.2092603-04:00",
+                          "private_mib":  2.1,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.17,
+                          "ancestry":  "node_repl.exe:14040 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  15328,
+                          "ppid":  16168,
+                          "parent_name":  "node.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "F8F3FC5132447F75C05D76C8A87B11FEEBA688B4F3FC86F070F6EA08D3AD62DB",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.8624401-04:00",
+                          "private_mib":  3.68,
+                          "working_set_mib":  0.49,
+                          "cpu_seconds_total":  2.05,
+                          "ancestry":  "node_repl.exe:15328 \u003e node.exe:16168 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  18392,
+                          "ppid":  19308,
+                          "parent_name":  "node.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "F8F3FC5132447F75C05D76C8A87B11FEEBA688B4F3FC86F070F6EA08D3AD62DB",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.1384607-04:00",
+                          "private_mib":  3.63,
+                          "working_set_mib":  0.46,
+                          "cpu_seconds_total":  1.88,
+                          "ancestry":  "node_repl.exe:18392 \u003e node.exe:19308 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  19820,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "FF5F13A27AD78F6DD7273399161D834B6478C80A289FAE2C4B2D190CC1F9C8C3",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.1384631-04:00",
+                          "private_mib":  2.14,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.23,
+                          "ancestry":  "node_repl.exe:19820 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  20356,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "FF5F13A27AD78F6DD7273399161D834B6478C80A289FAE2C4B2D190CC1F9C8C3",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.1933805-04:00",
+                          "private_mib":  5.16,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  1.53,
+                          "ancestry":  "node_repl.exe:20356 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  21336,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "FF5F13A27AD78F6DD7273399161D834B6478C80A289FAE2C4B2D190CC1F9C8C3",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-10-29T21:06:11.3488232-04:00",
+                          "private_mib":  2.16,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.16,
+                          "ancestry":  "node_repl.exe:21336 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  22092,
+                          "ppid":  22296,
+                          "parent_name":  "node.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "F8F3FC5132447F75C05D76C8A87B11FEEBA688B4F3FC86F070F6EA08D3AD62DB",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-11-01T04:16:14.1669113-05:00",
+                          "private_mib":  10.92,
+                          "working_set_mib":  2.65,
+                          "cpu_seconds_total":  2.09,
+                          "ancestry":  "node_repl.exe:22092 \u003e node.exe:22296 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      },
+                      {
+                          "pid":  25224,
+                          "ppid":  9164,
+                          "parent_name":  "codex.exe",
+                          "owner_tree":  "CHATGPT_DESCENDANT",
+                          "process_type":  "node_repl.exe",
+                          "cmd_sha256":  "FF5F13A27AD78F6DD7273399161D834B6478C80A289FAE2C4B2D190CC1F9C8C3",
+                          "script_basename":  "NONE",
+                          "role_markers":  [
+                                               "node_repl",
+                                               "codex"
+                                           ],
+                          "created":  "2026-11-01T04:16:13.3557651-05:00",
+                          "private_mib":  2.68,
+                          "working_set_mib":  0.02,
+                          "cpu_seconds_total":  0.17,
+                          "ancestry":  "node_repl.exe:25224 \u003e codex.exe:9164 \u003e ChatGPT.exe:15440"
+                      }
+                  ]
+}

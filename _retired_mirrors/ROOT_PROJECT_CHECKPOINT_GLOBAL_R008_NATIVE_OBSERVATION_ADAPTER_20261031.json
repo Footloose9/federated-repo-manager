@@ -1,0 +1,94 @@
+{
+  "schema": "BG_ROOT_PROJECT_CHECKPOINT_GLOBAL_R008_NATIVE_OBSERVATION_ADAPTER",
+  "checkpoint_id": "R008_NATIVE_OBSERVATION_ADAPTER_20261031",
+  "created_at_utc": "2026-10-31T21:24:22.9759751Z",
+  "status": "PASS_ISOLATED_SOURCE_BOUND_ADAPTER_UNKNOWN_ROOT_TIMESTAMP_NO_LIVE_SUBSCRIPTION",
+  "predecessors": {
+    "r007b_checkpoint": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R007B_RELEASE_INTEGRITY_ARCHITECTURE_COVERAGE_20261031.json",
+      "sha256": "469523F0F2BA0EB0B5292D1C6D249F8BC9144B577C4C370E1F19F13CFB740887"
+    },
+    "r007a_checkpoint": "C5CAC1DDCE16E690D1D0AB987D34A3A688C548A685971C8185A0EDD50E53AC69"
+  },
+  "successor_package": {
+    "directory": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_ROOT_NATIVE_OBSERVATION_ADAPTER_R008_ISOLATED",
+    "source": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_ROOT_NATIVE_OBSERVATION_ADAPTER_R008_ISOLATED\\root_native_observation_adapter_r008.py",
+      "sha256": "CB83155E13A76D65FACFE6B403E5AD5C5AB297BBA8219F6EA7808487F380DA7C"
+    },
+    "test": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS4_ROOT_NATIVE_OBSERVATION_ADAPTER_R008_ISOLATED\\test_root_native_observation_adapter_r008.py",
+      "sha256": "B3F30A7D3FB9124510DACA544E9E5F26782E3AB95424383BFDFA7BF557AF1209"
+    }
+  },
+  "native_sources_observed": {
+    "root": {
+      "source_id": "Original Root Brain MCP v0.3.0",
+      "callable_read_interfaces": ["root_bounded_status", "root_existing_event_readiness", "root_transport_profile"],
+      "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+      "currentness": "NOT_ESTABLISHED",
+      "authority": "NONE",
+      "timestamp_contract": "MISSING_PROVIDER_TIMESTAMP",
+      "disposition": "UNKNOWN_NOT_RETIMESTAMPED",
+      "tool_count": 8,
+      "live_subscription": false
+    },
+    "project_brain": {
+      "source_id": "Project Brain Portal",
+      "callable_read_interfaces": ["brain_currentness", "brain_status", "brain_ready_work", "brain_worker_presence"],
+      "status": "CURRENT",
+      "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+      "brain_store_hash_match": true,
+      "observed_at_utc": "2026-10-31T21:22:44.779375Z",
+      "repository_observation_status": "UNAVAILABLE",
+      "execution_capacity": "UNOBSERVED",
+      "ready_work_count": 2,
+      "worker_presence_records": 268,
+      "current_worker_presence_records": 0,
+      "expired_worker_presence_records": 268,
+      "authority": "NONE"
+    }
+  },
+  "adapter_contract": {
+    "schema": "BG_ROOT_NATIVE_OBSERVATION_ADAPTER_R008",
+    "source_identity_required": true,
+    "provider_timestamp_required": true,
+    "retimestamping": false,
+    "root_pb_generation_merging": false,
+    "unknown_stale_disagreement_preserved": true,
+    "live_subscription": false,
+    "task_claim_lease_grant_execution": false,
+    "root_authority": "READ_ONLY / NONE / NOT_ESTABLISHED"
+  },
+  "cold_qa": {
+    "runner": "python -I -B -m pytest -q",
+    "cold_runs": 2,
+    "tests_per_run": 7,
+    "passing_executions": 14,
+    "failed_executions": 0,
+    "positive_source_bound_read": "PASS",
+    "missing_timestamp_unknown": "PASS",
+    "wrong_source_identity_refusal": "PASS",
+    "stale_source_unknown": "PASS",
+    "forged_authority_disagreement_refusal": "PASS",
+    "generation_collision_refusal": "PASS",
+    "cold_deterministic_capture": "PASS"
+  },
+  "remaining_interface_gap": {
+    "root_provider_timestamp": "Required for fresh/stale classification; current Root tools omit it.",
+    "live_subscription": "Not exposed by either interface; current adapter is caller-driven snapshot composition.",
+    "pb_repository_sync": "Unavailable in native observation.",
+    "pb_execution_capacity": "Unobserved; Ready Work is not execution evidence.",
+    "authenticated_worker_custody": "Not established."
+  },
+  "protected_boundaries": {
+    "live_connector_changed": false,
+    "stores_mutated": false,
+    "task_claim_lease_grant_execution": false,
+    "signing_or_key_operation": false,
+    "native_acceptance": "NONE"
+  },
+  "rollback": "Discard only the additive R008 package and checkpoint; preserve R006/R007/R007A/R007B, live Root MCP, PB runtime, Stores, identities, services and historical evidence.",
+  "next_eligible_work": "Qualify a Root provider timestamp/read-envelope or retain the adapter snapshot-bound; separately resolve the R007B unmatched Windows authentication component without weakening fail-closed coverage."
+}

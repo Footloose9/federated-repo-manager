@@ -1,0 +1,17 @@
+{
+  "authority_effect": "NONE",
+  "date": "2026-11-13",
+  "final_custody_file": "R033_FINAL_OWNER_LOCAL_CUSTODY.json",
+  "final_custody_sha256": "EFE30DB199475B320D15C8402A58EFD28AAF906F16F263597EB78E232AC3236D",
+  "four_original_provider_wire_reconciliation_sha256": "8259F94D605893352CEB8BBC2091F002D024A17589A726B6B3C3EA3193F674EC",
+  "model_exclusive_lease_qualified": false,
+  "native_root_accepted": false,
+  "owner": "HUMAN_PRINCIPAL",
+  "recovery": "Run python -I -S -B r033_finalize_source_custody.py verify in target folder; read R033_SOURCE_BOUND_OWNER_HANDOFF.md. No model auto-run.",
+  "root": "ORIGINAL_ROOT_M001",
+  "schema": "BG_ORIGINAL_ROOT_M001_SCM_R033_OWNER_LOCAL_RECOVERY_POINTER_V1",
+  "target_folder": "SCM_R033_BM25_RECALL_AND_QUERY_ONLY_20261113_V7S3",
+  "two_cold_QA_sha256": "5255B75846508191702ECC495D64D0FF5983C85613D2D1D283A24F421E5C573D",
+  "verifier_file": "r033_finalize_source_custody.py",
+  "verifier_sha256": "33175360AAD8A2ED7346CECFD764E5B64FBB23AB8D9CE40ED58A48981A7F04FB"
+}

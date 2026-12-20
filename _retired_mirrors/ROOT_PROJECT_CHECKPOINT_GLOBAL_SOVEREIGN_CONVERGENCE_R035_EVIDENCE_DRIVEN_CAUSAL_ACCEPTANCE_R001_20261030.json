@@ -1,0 +1,1180 @@
+{
+  "adversarial": {
+    "dependency_cycle_and_collision": "FAIL_CLOSED_BY_EXISTING_ENGINES",
+    "duplicate_acceptance": "REJECTED_BY_DERIVED_COMPLETION_REEVALUATION",
+    "expired_binding": "FAIL_CLOSED_BY_TRACE_GAP",
+    "forged_correction": "FAIL_CLOSED_IN_TEST_HARNESS",
+    "manual_completion_without_receipt": "NOT_ACCEPTED",
+    "missing_causal_evidence": "FAIL_CLOSED_BY_TRACE_GAP",
+    "selective_rollback": "DERIVED_RECEIPTS_ONLY; UNRELATED_PREDECESSORS_PRESERVED",
+    "valid_empty_claim_state": "PRESERVED_AS_VALID_EMPTY_STATE; NOT_DEFECT_BY_AGE",
+    "wrong_path_or_hash": "FAIL_CLOSED_IN_TEST_HARNESS"
+  },
+  "authority": {
+    "pb_runtime_mutated": false,
+    "protected_gate": "No selector cutover, Store/claim/scheduler mutation or service restart performed.",
+    "root": "READ_ONLY/NONE/NOT_ESTABLISHED"
+  },
+  "causal_flow": {
+    "capability_convergence": {
+      "authority_effect": "NONE",
+      "authority_granted": false,
+      "blockers": [],
+      "certificate_ref": "PB_CAPABILITY_CONVERGENCE:c27197796b5a6719f8c270eb2813876b79040c6d35f157422943e1bdd694e1fb",
+      "control_plane_effect": "ANALYSIS_ONLY",
+      "generation_ref": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "mutation_performed": false,
+      "operation_class": "R031_EVIDENCE_DRIVEN_ACCEPTANCE",
+      "requirements": [
+        {
+          "current": true,
+          "evidence_refs": [
+            "R031_CORRECTION"
+          ],
+          "observed_generation_ref": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+          "reasons": [],
+          "requirement": "EVIDENCE_DRIVEN_REEVALUATION"
+        },
+        {
+          "current": true,
+          "evidence_refs": [
+            "R031_TRACE"
+          ],
+          "observed_generation_ref": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+          "reasons": [],
+          "requirement": "EVIDENCE_DRIVEN_TRACE"
+        }
+      ],
+      "schema": "PB_CAPABILITY_CONVERGENCE_CERTIFICATE_V1",
+      "status": "CONVERGED"
+    },
+    "capability_inventory": {
+      "authoritative_registry": false,
+      "authority_effect": "NONE",
+      "authority_granted": false,
+      "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+      "capabilities": [
+        {
+          "advancement_state": "READY_FOR_NEXT_TRANSITION",
+          "authority_requirement_refs": [],
+          "blockers": [],
+          "capability_id": "EVIDENCE_DRIVEN_REEVALUATION",
+          "connection_refs": [],
+          "currentness_state": "CURRENT",
+          "custody_refs": [],
+          "dependency_refs": [
+            "EVIDENCE_DRIVEN_TRACE"
+          ],
+          "domain_id": null,
+          "downstream_capability_refs": [],
+          "evidence_refs": [
+            "R031_CORRECTION"
+          ],
+          "human_gate_refs": [],
+          "lifecycle_state": "IMPLEMENTED",
+          "limb_refs": [],
+          "next_lifecycle_state": "VALIDATED",
+          "next_transition_requirements": [],
+          "resource_refs": []
+        },
+        {
+          "advancement_state": "READY_FOR_NEXT_TRANSITION",
+          "authority_requirement_refs": [],
+          "blockers": [],
+          "capability_id": "EVIDENCE_DRIVEN_TRACE",
+          "connection_refs": [],
+          "currentness_state": "CURRENT",
+          "custody_refs": [],
+          "dependency_refs": [],
+          "domain_id": null,
+          "downstream_capability_refs": [],
+          "evidence_refs": [
+            "R031_TRACE"
+          ],
+          "human_gate_refs": [],
+          "lifecycle_state": "VALIDATED",
+          "limb_refs": [],
+          "next_lifecycle_state": "CANONICAL",
+          "next_transition_requirements": [],
+          "resource_refs": []
+        }
+      ],
+      "control_plane_effect": "ANALYSIS_ONLY",
+      "dependency_order": [
+        "EVIDENCE_DRIVEN_TRACE",
+        "EVIDENCE_DRIVEN_REEVALUATION"
+      ],
+      "derived_projection": true,
+      "inventory_ref": "PB_CAPABILITY_INVENTORY:41d0b82442c593fbae630ce0d6aa92b0c81f071b488f197af895efc17e823a76",
+      "schema": "PB_CAPABILITY_INVENTORY_ADVANCEMENT_V1",
+      "status": "PASS",
+      "store_hash": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3",
+      "summary": {
+        "blocked_advancement_count": 0,
+        "capability_count": 2,
+        "operational_count": 0,
+        "unfinished_count": 2
+      }
+    },
+    "cause_effect": {
+      "affected_objects": [
+        "R031_ACCEPTANCE_CONSUMER"
+      ],
+      "authority_effect": "NONE",
+      "authority_granted": false,
+      "causal_claim_policy": {
+        "CORRELATION": "association only",
+        "PROVEN": "requires evidence-backed directed causal edge",
+        "STRONGLY_SUPPORTED_HYPOTHESIS": "candidate cause; not promoted to fact",
+        "UNKNOWN": "insufficient causal evidence"
+      },
+      "causal_edges": [
+        {
+          "cause": "RECEIPT_HASH_RECORDING_ERROR",
+          "confidence": "STRONGLY_SUPPORTED_HYPOTHESIS",
+          "effect": "R031_ADAPTER_HASH_DISCREPANCY",
+          "evidence_refs": [
+            "CORRECTION",
+            "R031"
+          ]
+        },
+        {
+          "cause": "SOURCE_BYTES_CHANGED_OR_MUTATED",
+          "confidence": "STRONGLY_SUPPORTED_HYPOTHESIS",
+          "effect": "R031_ADAPTER_HASH_DISCREPANCY",
+          "evidence_refs": [
+            "CURRENT_ADAPTER",
+            "R031"
+          ]
+        }
+      ],
+      "control_plane_effect": "ANALYSIS_ONLY",
+      "correlations": [],
+      "mutation_performed": false,
+      "projection_ref": "PB_ROOT_CAUSE_EFFECT_PROJECTION:c83850ec8f730078d5c0d7455960aea700bcebbbb2985aece74a4318f89529f0",
+      "remediations": [
+        {
+          "authority_required": false,
+          "remediation_id": "R031_CORRECTION_ACCEPTANCE",
+          "targets": [
+            "R031_HASH_RECORD"
+          ],
+          "unlocks": [
+            "R031_ACCEPTANCE_CONSUMER"
+          ],
+          "verification_refs": [
+            "0B365A00A7766AC39975DA994D0C20B3DB2B80BE7E9F5D8FAD78706C6F24C9DD",
+            "CORRECTION"
+          ]
+        }
+      ],
+      "root_causes": [],
+      "schema": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1",
+      "status": "PASS",
+      "strong_hypotheses": [
+        "RECEIPT_HASH_RECORDING_ERROR",
+        "SOURCE_BYTES_CHANGED_OR_MUTATED"
+      ],
+      "symptom": {
+        "object_id": "R031_ADAPTER_HASH_DISCREPANCY",
+        "source_ref": "R031"
+      }
+    },
+    "incremental_convergence": {
+      "authority_effect": "NONE",
+      "authority_granted": false,
+      "control_plane_effect": "ANALYSIS_ONLY",
+      "convergence_ref": "PB_INCREMENTAL_CONVERGENCE:1f229a5bcaff818e56e13a2856f16c2f470b83d28734e2780c86c8d39fd7a90d",
+      "dependency_edges": [
+        {
+          "downstream": "R031_REEVALUATE_CONSUMER",
+          "upstream": "R031_VERIFY_CORRECTION_RECEIPT"
+        }
+      ],
+      "evidence_reuse": true,
+      "execute_component_ids": [
+        "R031_REEVALUATE_CONSUMER"
+      ],
+      "execution_authorized": false,
+      "incremental_cutover": true,
+      "incremental_reconciliation": true,
+      "incremental_validation": true,
+      "invariant": "DO_NOT_REBUILD_REVALIDATE_REAPPLY_OR_REVERSE_WHEN_IDENTITY_INPUTS_DEPENDENCIES_AUTHORITY_AND_CURRENTNESS_REMAIN_VALID",
+      "mutation_performed": false,
+      "overlapping_delta_work_refs": [],
+      "preserved_independent_work_refs": [],
+      "rejected_evidence_refs": [],
+      "requested_component_ids": [
+        "R031_REEVALUATE_CONSUMER"
+      ],
+      "required_dependency_closure": [
+        "R031_REEVALUATE_CONSUMER",
+        "R031_VERIFY_CORRECTION_RECEIPT"
+      ],
+      "reusable_evidence_refs": [
+        "R031_CORRECTION"
+      ],
+      "reused_component_ids": [
+        "R031_VERIFY_CORRECTION_RECEIPT"
+      ],
+      "schema": "PB_INCREMENTAL_CONVERGENCE_V1",
+      "semantic_work_deduplication": true,
+      "status": "DELTA_READY",
+      "suppressed_duplicate_work_refs": [
+        "R031"
+      ],
+      "transition_id": "R031_EVIDENCE_DRIVEN_CORRECTION",
+      "unresolved_similarity_work_refs": [],
+      "validate_component_ids": [
+        "R031_REEVALUATE_CONSUMER"
+      ],
+      "work_classifications": [
+        {
+          "disposition": "SUPPRESS_DUPLICATE_EXECUTION",
+          "overlap_component_ids": [],
+          "relation": "EXACT_DUPLICATE",
+          "semantic_identity": "sealed_r031",
+          "work_ref": "R031"
+        }
+      ]
+    },
+    "root_reconciliation": {
+      "authority_boundary": {
+        "authority_effect": "NONE",
+        "dispatch_authorized": false,
+        "openclaw_invoked": false,
+        "project_brain_runtime_invoked": false,
+        "protected_effects_authorized": false,
+        "protected_store_mutation": false,
+        "root_native_currentness": "NOT_ESTABLISHED",
+        "scheduler_created": false
+      },
+      "capabilities": [
+        {
+          "capability_key": "R031_EVIDENCE_DRIVEN_CORRECTION",
+          "evidence_ids": [
+            "CORRECTION",
+            "CURRENT_ADAPTER",
+            "R031"
+          ],
+          "features": [
+            "current_hash_binding",
+            "receipt_validation"
+          ],
+          "implementations": [
+            "BG_ROOT_ADAPTER_SOURCE_PROVENANCE_CORRECTION_R001"
+          ],
+          "status": "PARTIAL"
+        }
+      ],
+      "dependencies": {
+        "cycles": [],
+        "edges": {},
+        "status": "ACYCLIC"
+      },
+      "duplicate_groups": {},
+      "equivalence": [],
+      "relations": [
+        {
+          "classification": "UNKNOWN",
+          "contradiction_ids": [],
+          "correlation_evidence_ids": [],
+          "counterevidence_ids": [],
+          "relation_id": "R031_ACCEPTED_CORRECTION_BINDS_CURRENT",
+          "source": "R031_EVIDENCE_DRIVEN_CORRECTION",
+          "supporting_evidence_ids": [
+            "CORRECTION",
+            "CURRENT_ADAPTER"
+          ],
+          "target": "CURRENT_ADAPTER",
+          "validation": {
+            "endpoint_errors": [
+              "TARGET_ENDPOINT_UNREGISTERED"
+            ],
+            "endpoint_status": "UNKNOWN",
+            "evidence_errors": [],
+            "evidence_status": "PASS",
+            "mechanism_proof_errors": [],
+            "mechanism_proof_evidence_ids": [],
+            "mechanism_proof_status": "NOT_ESTABLISHED",
+            "missing_evidence": []
+          },
+          "verified_mechanism": false
+        }
+      ],
+      "remediation_rule": "Only PROVEN relations may drive a remediation proposal; all other labels remain non-authoritative evidence.",
+      "result_digest": "1A5ACA774EF27DF54016113D09E7160431FC85178BDA0DC586196DC0F9E40029",
+      "schema": "BG_ROOT_CAUSAL_CAPABILITY_RECONCILIATION_R001",
+      "source_verification": {
+        "sources": [
+          {
+            "bytes": 12747,
+            "evidence_id": "R031",
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R031_CAUSAL_INTELLIGENCE_OPERATIONAL_INTEGRATION_R001_20261030.json",
+            "sha256": "2BF705BA2BC813E3E54D1F565DF2CAC82AFCA3247CF0B8EF498A48289310454C"
+          },
+          {
+            "bytes": 1275,
+            "evidence_id": "CORRECTION",
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_R031_ADAPTER_SOURCE_PROVENANCE_CORRECTION_R001_20261030.json",
+            "sha256": "8C118209C13C8A29449B020F5B7A662F3309A2B83BA9D3719E3665DBD2F6C27A"
+          },
+          {
+            "bytes": 12893,
+            "evidence_id": "CURRENT_ADAPTER",
+            "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_causal_operational_integration_r001.py",
+            "sha256": "0B365A00A7766AC39975DA994D0C20B3DB2B80BE7E9F5D8FAD78706C6F24C9DD"
+          }
+        ],
+        "status": "PASS",
+        "verified_evidence_ids": [
+          "CORRECTION",
+          "CURRENT_ADAPTER",
+          "R031"
+        ]
+      },
+      "status": "PASS"
+    },
+    "source_provenance": {
+      "after": {
+        "downstream": {
+          "authority_effect": "NONE",
+          "authorized": false,
+          "binding": {
+            "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+            "expires_at_utc": "2026-10-30T01:30:00Z",
+            "observed_at_utc": "2026-10-30T00:30:00Z",
+            "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+            "source_ref": "R031_ADAPTER_SOURCE",
+            "source_sha256": "0b365a00a7766ac39975da994d0c20b3db2b80be7e9f5d8fad78706c6f24c9dd",
+            "store_sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3"
+          },
+          "collision_scopes": [
+            "R031_SOURCE"
+          ],
+          "context": {
+            "session_id": "R031_FULL_LOOP_R002",
+            "work_id": "R031_SOURCE_LINEAGE_DISCREPANCY",
+            "worker_id": "ROOT_QUARTERBACK_OWNER_LOCAL"
+          },
+          "control_plane_effect": "ANALYSIS_ONLY",
+          "coverage": {
+            "authority_effect": "NONE",
+            "boundaries": [],
+            "bounded_traversal_complete": false,
+            "conclusion": "NO_GAP_OBSERVED",
+            "entity_count": 4,
+            "evaluated_expectation_count": 1,
+            "expectation_count": 1,
+            "finite_observation_closed": false,
+            "gap_candidate_count": 0,
+            "global_completeness_proven": false,
+            "missing_root_count": 0,
+            "relationship_count": 2,
+            "revisit_count": 0,
+            "satisfied_expectation_count": 1,
+            "schema": "PB_TRACE_COVERAGE_V1",
+            "scope_ids": [
+              "R031_SOURCE_SCOPE"
+            ],
+            "termination": "QUEUE_EXHAUSTED",
+            "traversed_relationship_count": 1,
+            "unresolved_relationship_count": 0,
+            "visited_entity_count": 2
+          },
+          "direction": "DOWNSTREAM",
+          "entities": [
+            {
+              "object_id": "R031_ACCEPTANCE_CONSUMER",
+              "object_type": "root_acceptance_consumer",
+              "source_ref": "ROOT_WORK_LIFECYCLE"
+            },
+            {
+              "object_id": "R031_ADAPTER_CURRENT_BYTES",
+              "object_type": "current_source_bytes",
+              "source_ref": "CURRENT_ADAPTER"
+            }
+          ],
+          "gaps": [],
+          "limitations": [
+            "INPUT_DISCLOSURE_MUST_BE_AUTHORIZED_BY_EXISTING_SECURITY_PROJECTION",
+            "SOURCE_CLOSURE_ATTESTATION_IS_NOT_INDEPENDENTLY_VERIFIED",
+            "COVERAGE_IS_NOT_GLOBAL_COMPLETENESS"
+          ],
+          "relationships": [
+            {
+              "binding": {
+                "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+                "expires_at_utc": "2026-10-30T01:30:00Z",
+                "observed_at_utc": "2026-10-30T00:30:00Z",
+                "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+                "source_ref": "R031_ADAPTER_SOURCE",
+                "source_sha256": "0b365a00a7766ac39975da994d0c20b3db2b80be7e9f5d8fad78706c6f24c9dd",
+                "store_sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3"
+              },
+              "collision_scopes": [
+                "R031_SOURCE"
+              ],
+              "context": {
+                "session_id": "R031_FULL_LOOP_R002",
+                "work_id": "R031_SOURCE_LINEAGE_DISCREPANCY",
+                "worker_id": "ROOT_QUARTERBACK_OWNER_LOCAL"
+              },
+              "edge_id": "R031-EDGE-CURRENT-CONSUMER",
+              "from_object_id": "R031_ADAPTER_CURRENT_BYTES",
+              "provenance_refs": [
+                "8C118209C13C8A29449B020F5B7A662F3309A2B83BA9D3719E3665DBD2F6C27A"
+              ],
+              "relation_type": "DOWNSTREAM_ACCEPTANCE",
+              "to_object_id": "R031_ACCEPTANCE_CONSUMER"
+            }
+          ],
+          "result_id": "PB_TRACE_RESULT:aa6af98faa2ca5bc1ce2303fc879026e26aba7db8e15f3431505b45cc8b94120",
+          "roots": [
+            "R031_ADAPTER_CURRENT_BYTES"
+          ],
+          "satisfied_expectation_ids": [
+            "R031-EXPECT-ACCEPTED-CORRECTION-BINDING"
+          ],
+          "schema": "PB_TRACE_RESULT_V1",
+          "status": "PASS",
+          "unresolved_relationships": []
+        },
+        "relationship_count": 2,
+        "upstream": {
+          "authority_effect": "NONE",
+          "authorized": false,
+          "binding": {
+            "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+            "expires_at_utc": "2026-10-30T01:30:00Z",
+            "observed_at_utc": "2026-10-30T00:30:00Z",
+            "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+            "source_ref": "R031_ADAPTER_SOURCE",
+            "source_sha256": "0b365a00a7766ac39975da994d0c20b3db2b80be7e9f5d8fad78706c6f24c9dd",
+            "store_sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3"
+          },
+          "collision_scopes": [
+            "R031_SOURCE"
+          ],
+          "context": {
+            "session_id": "R031_FULL_LOOP_R002",
+            "work_id": "R031_SOURCE_LINEAGE_DISCREPANCY",
+            "worker_id": "ROOT_QUARTERBACK_OWNER_LOCAL"
+          },
+          "control_plane_effect": "ANALYSIS_ONLY",
+          "coverage": {
+            "authority_effect": "NONE",
+            "boundaries": [],
+            "bounded_traversal_complete": false,
+            "conclusion": "NO_GAP_OBSERVED",
+            "entity_count": 4,
+            "evaluated_expectation_count": 1,
+            "expectation_count": 1,
+            "finite_observation_closed": false,
+            "gap_candidate_count": 0,
+            "global_completeness_proven": false,
+            "missing_root_count": 0,
+            "relationship_count": 2,
+            "revisit_count": 0,
+            "satisfied_expectation_count": 1,
+            "schema": "PB_TRACE_COVERAGE_V1",
+            "scope_ids": [
+              "R031_SOURCE_SCOPE"
+            ],
+            "termination": "QUEUE_EXHAUSTED",
+            "traversed_relationship_count": 1,
+            "unresolved_relationship_count": 0,
+            "visited_entity_count": 2
+          },
+          "direction": "UPSTREAM",
+          "entities": [
+            {
+              "object_id": "R031_ADAPTER_CURRENT_BYTES",
+              "object_type": "current_source_bytes",
+              "source_ref": "CURRENT_ADAPTER"
+            },
+            {
+              "object_id": "R031_CORRECTION_RECEIPT",
+              "object_type": "accepted_correction_receipt",
+              "source_ref": "CORRECTION"
+            }
+          ],
+          "gaps": [],
+          "limitations": [
+            "INPUT_DISCLOSURE_MUST_BE_AUTHORIZED_BY_EXISTING_SECURITY_PROJECTION",
+            "SOURCE_CLOSURE_ATTESTATION_IS_NOT_INDEPENDENTLY_VERIFIED",
+            "COVERAGE_IS_NOT_GLOBAL_COMPLETENESS"
+          ],
+          "relationships": [
+            {
+              "binding": {
+                "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+                "expires_at_utc": "2026-10-30T01:30:00Z",
+                "observed_at_utc": "2026-10-30T00:30:00Z",
+                "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+                "source_ref": "R031_ADAPTER_SOURCE",
+                "source_sha256": "0b365a00a7766ac39975da994d0c20b3db2b80be7e9f5d8fad78706c6f24c9dd",
+                "store_sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3"
+              },
+              "collision_scopes": [
+                "R031_SOURCE"
+              ],
+              "context": {
+                "session_id": "R031_FULL_LOOP_R002",
+                "work_id": "R031_SOURCE_LINEAGE_DISCREPANCY",
+                "worker_id": "ROOT_QUARTERBACK_OWNER_LOCAL"
+              },
+              "edge_id": "R031-EDGE-CORRECTION-CURRENT",
+              "from_object_id": "R031_CORRECTION_RECEIPT",
+              "provenance_refs": [
+                "8C118209C13C8A29449B020F5B7A662F3309A2B83BA9D3719E3665DBD2F6C27A",
+                "0B365A00A7766AC39975DA994D0C20B3DB2B80BE7E9F5D8FAD78706C6F24C9DD"
+              ],
+              "relation_type": "CORRECTION_BINDS_CURRENT_BYTES",
+              "to_object_id": "R031_ADAPTER_CURRENT_BYTES"
+            }
+          ],
+          "result_id": "PB_TRACE_RESULT:ad937b5edfe76f53875fa434b6c28630a821130669e7c8ea6ec34d0c500a6dcf",
+          "roots": [
+            "R031_ADAPTER_CURRENT_BYTES"
+          ],
+          "satisfied_expectation_ids": [
+            "R031-EXPECT-ACCEPTED-CORRECTION-BINDING"
+          ],
+          "schema": "PB_TRACE_RESULT_V1",
+          "status": "PASS",
+          "unresolved_relationships": []
+        }
+      },
+      "after_gap_count": 0,
+      "before": {
+        "downstream": {
+          "authority_effect": "NONE",
+          "authorized": false,
+          "binding": {
+            "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+            "expires_at_utc": "2026-10-30T01:30:00Z",
+            "observed_at_utc": "2026-10-30T00:30:00Z",
+            "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+            "source_ref": "R031_ADAPTER_SOURCE",
+            "source_sha256": "0b365a00a7766ac39975da994d0c20b3db2b80be7e9f5d8fad78706c6f24c9dd",
+            "store_sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3"
+          },
+          "collision_scopes": [],
+          "context": {
+            "session_id": "R031_FULL_LOOP_R002",
+            "work_id": "R031_SOURCE_LINEAGE_DISCREPANCY",
+            "worker_id": "ROOT_QUARTERBACK_OWNER_LOCAL"
+          },
+          "control_plane_effect": "ANALYSIS_ONLY",
+          "coverage": {
+            "authority_effect": "NONE",
+            "boundaries": [],
+            "bounded_traversal_complete": false,
+            "conclusion": "GAP_CANDIDATES_FOUND",
+            "entity_count": 4,
+            "evaluated_expectation_count": 1,
+            "expectation_count": 1,
+            "finite_observation_closed": false,
+            "gap_candidate_count": 1,
+            "global_completeness_proven": false,
+            "missing_root_count": 0,
+            "relationship_count": 0,
+            "revisit_count": 0,
+            "satisfied_expectation_count": 0,
+            "schema": "PB_TRACE_COVERAGE_V1",
+            "scope_ids": [
+              "R031_SOURCE_SCOPE"
+            ],
+            "termination": "QUEUE_EXHAUSTED",
+            "traversed_relationship_count": 0,
+            "unresolved_relationship_count": 0,
+            "visited_entity_count": 1
+          },
+          "direction": "DOWNSTREAM",
+          "entities": [
+            {
+              "object_id": "R031_ADAPTER_CURRENT_BYTES",
+              "object_type": "current_source_bytes",
+              "source_ref": "CURRENT_ADAPTER"
+            }
+          ],
+          "gaps": [
+            {
+              "authority_effect": "NONE",
+              "authorized": false,
+              "classification": "OBSERVED_MISSING",
+              "confidence": "LIMITED",
+              "consequence": "The accepted correction must bind the current source bytes without rewriting historical R031.",
+              "derived_expectation_is_observed_fact": false,
+              "expectation_basis": [
+                "R031"
+              ],
+              "expectation_binding": {
+                "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+                "expires_at_utc": "2026-10-30T01:30:00Z",
+                "observed_at_utc": "2026-10-30T00:30:00Z",
+                "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+                "source_ref": "R031_ADAPTER_SOURCE",
+                "source_sha256": "0b365a00a7766ac39975da994d0c20b3db2b80be7e9f5d8fad78706c6f24c9dd",
+                "store_sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3"
+              },
+              "expectation_id": "R031-EXPECT-ACCEPTED-CORRECTION-BINDING",
+              "expected": {
+                "context": {
+                  "session_id": "R031_FULL_LOOP_R002",
+                  "work_id": "R031_SOURCE_LINEAGE_DISCREPANCY",
+                  "worker_id": "ROOT_QUARTERBACK_OWNER_LOCAL"
+                },
+                "from_object_id": "R031_CORRECTION_RECEIPT",
+                "relation_type": "CORRECTION_BINDS_CURRENT_BYTES",
+                "to_object_id": "R031_ADAPTER_CURRENT_BYTES"
+              },
+              "gap_id": "PB_GAP:828a1164de086503a3125b0e99eb8a8559d02897edec787c2051d096746d1a17",
+              "gap_is_defect": false,
+              "invariant_ref": "R031_CORRECTION_MUST_BIND_CURRENT_BYTES",
+              "limitations": [
+                "SOURCE_CLOSURE_IS_NOT_GLOBAL",
+                "SOURCE_EXHAUSTIVENESS_NOT_ESTABLISHED"
+              ],
+              "observation_binding": {
+                "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+                "expires_at_utc": "2026-10-30T01:30:00Z",
+                "observed_at_utc": "2026-10-30T00:30:00Z",
+                "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+                "source_ref": "R031_ADAPTER_SOURCE",
+                "source_sha256": "0b365a00a7766ac39975da994d0c20b3db2b80be7e9f5d8fad78706c6f24c9dd",
+                "store_sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3"
+              },
+              "observation_evidence": [
+                "R031",
+                "CORRECTION"
+              ],
+              "observation_scope": "R031_SOURCE_SCOPE",
+              "schema": "PB_GAP_CANDIDATE_V1"
+            }
+          ],
+          "limitations": [
+            "INPUT_DISCLOSURE_MUST_BE_AUTHORIZED_BY_EXISTING_SECURITY_PROJECTION",
+            "SOURCE_CLOSURE_ATTESTATION_IS_NOT_INDEPENDENTLY_VERIFIED",
+            "COVERAGE_IS_NOT_GLOBAL_COMPLETENESS"
+          ],
+          "relationships": [],
+          "result_id": "PB_TRACE_RESULT:92f434ca37621d0877c22c98b236f0d7c8f29e89737f4e73c33b05d30e612a95",
+          "roots": [
+            "R031_ADAPTER_CURRENT_BYTES"
+          ],
+          "satisfied_expectation_ids": [],
+          "schema": "PB_TRACE_RESULT_V1",
+          "status": "PASS",
+          "unresolved_relationships": []
+        },
+        "relationship_count": 0,
+        "upstream": {
+          "authority_effect": "NONE",
+          "authorized": false,
+          "binding": {
+            "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+            "expires_at_utc": "2026-10-30T01:30:00Z",
+            "observed_at_utc": "2026-10-30T00:30:00Z",
+            "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+            "source_ref": "R031_ADAPTER_SOURCE",
+            "source_sha256": "0b365a00a7766ac39975da994d0c20b3db2b80be7e9f5d8fad78706c6f24c9dd",
+            "store_sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3"
+          },
+          "collision_scopes": [],
+          "context": {
+            "session_id": "R031_FULL_LOOP_R002",
+            "work_id": "R031_SOURCE_LINEAGE_DISCREPANCY",
+            "worker_id": "ROOT_QUARTERBACK_OWNER_LOCAL"
+          },
+          "control_plane_effect": "ANALYSIS_ONLY",
+          "coverage": {
+            "authority_effect": "NONE",
+            "boundaries": [],
+            "bounded_traversal_complete": false,
+            "conclusion": "GAP_CANDIDATES_FOUND",
+            "entity_count": 4,
+            "evaluated_expectation_count": 1,
+            "expectation_count": 1,
+            "finite_observation_closed": false,
+            "gap_candidate_count": 1,
+            "global_completeness_proven": false,
+            "missing_root_count": 0,
+            "relationship_count": 0,
+            "revisit_count": 0,
+            "satisfied_expectation_count": 0,
+            "schema": "PB_TRACE_COVERAGE_V1",
+            "scope_ids": [
+              "R031_SOURCE_SCOPE"
+            ],
+            "termination": "QUEUE_EXHAUSTED",
+            "traversed_relationship_count": 0,
+            "unresolved_relationship_count": 0,
+            "visited_entity_count": 1
+          },
+          "direction": "UPSTREAM",
+          "entities": [
+            {
+              "object_id": "R031_ADAPTER_CURRENT_BYTES",
+              "object_type": "current_source_bytes",
+              "source_ref": "CURRENT_ADAPTER"
+            }
+          ],
+          "gaps": [
+            {
+              "authority_effect": "NONE",
+              "authorized": false,
+              "classification": "OBSERVED_MISSING",
+              "confidence": "LIMITED",
+              "consequence": "The accepted correction must bind the current source bytes without rewriting historical R031.",
+              "derived_expectation_is_observed_fact": false,
+              "expectation_basis": [
+                "R031"
+              ],
+              "expectation_binding": {
+                "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+                "expires_at_utc": "2026-10-30T01:30:00Z",
+                "observed_at_utc": "2026-10-30T00:30:00Z",
+                "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+                "source_ref": "R031_ADAPTER_SOURCE",
+                "source_sha256": "0b365a00a7766ac39975da994d0c20b3db2b80be7e9f5d8fad78706c6f24c9dd",
+                "store_sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3"
+              },
+              "expectation_id": "R031-EXPECT-ACCEPTED-CORRECTION-BINDING",
+              "expected": {
+                "context": {
+                  "session_id": "R031_FULL_LOOP_R002",
+                  "work_id": "R031_SOURCE_LINEAGE_DISCREPANCY",
+                  "worker_id": "ROOT_QUARTERBACK_OWNER_LOCAL"
+                },
+                "from_object_id": "R031_CORRECTION_RECEIPT",
+                "relation_type": "CORRECTION_BINDS_CURRENT_BYTES",
+                "to_object_id": "R031_ADAPTER_CURRENT_BYTES"
+              },
+              "gap_id": "PB_GAP:828a1164de086503a3125b0e99eb8a8559d02897edec787c2051d096746d1a17",
+              "gap_is_defect": false,
+              "invariant_ref": "R031_CORRECTION_MUST_BIND_CURRENT_BYTES",
+              "limitations": [
+                "SOURCE_CLOSURE_IS_NOT_GLOBAL",
+                "SOURCE_EXHAUSTIVENESS_NOT_ESTABLISHED"
+              ],
+              "observation_binding": {
+                "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+                "expires_at_utc": "2026-10-30T01:30:00Z",
+                "observed_at_utc": "2026-10-30T00:30:00Z",
+                "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+                "source_ref": "R031_ADAPTER_SOURCE",
+                "source_sha256": "0b365a00a7766ac39975da994d0c20b3db2b80be7e9f5d8fad78706c6f24c9dd",
+                "store_sha256": "a85375fcb35b0ed6cdd1a3f854065e157902854d288df99279ab7a8c55dd4be3"
+              },
+              "observation_evidence": [
+                "R031",
+                "CORRECTION"
+              ],
+              "observation_scope": "R031_SOURCE_SCOPE",
+              "schema": "PB_GAP_CANDIDATE_V1"
+            }
+          ],
+          "limitations": [
+            "INPUT_DISCLOSURE_MUST_BE_AUTHORIZED_BY_EXISTING_SECURITY_PROJECTION",
+            "SOURCE_CLOSURE_ATTESTATION_IS_NOT_INDEPENDENTLY_VERIFIED",
+            "COVERAGE_IS_NOT_GLOBAL_COMPLETENESS"
+          ],
+          "relationships": [],
+          "result_id": "PB_TRACE_RESULT:6e941673711cffd4a191565291f206b53fb1f296bf4a99b6797e0166624efbaf",
+          "roots": [
+            "R031_ADAPTER_CURRENT_BYTES"
+          ],
+          "satisfied_expectation_ids": [],
+          "schema": "PB_TRACE_RESULT_V1",
+          "status": "PASS",
+          "unresolved_relationships": []
+        }
+      },
+      "before_gap_count": 1
+    },
+    "work_graph": {
+      "analysis_id": "PB_WORK_GRAPH_ANALYSIS:b3bd36a2ae26d33183bf41044df92c755713f9cbf3c17ca9c0a1c58b5371c7e3",
+      "authority_effect": "NONE",
+      "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+      "control_plane_effect": "ANALYSIS_ONLY",
+      "opaque_score_emitted": false,
+      "rows": [
+        {
+          "collision_peer_ids": [
+            "R031_VERIFY_CORRECTION_RECEIPT"
+          ],
+          "collision_pressure": 1,
+          "collision_scopes": [
+            "R031_SOURCE"
+          ],
+          "critical_path_membership": true,
+          "cross_domain_ids": [],
+          "cross_domain_reach": 0,
+          "dependency_ids": [
+            "R031_VERIFY_CORRECTION_RECEIPT"
+          ],
+          "dependent_ids": [],
+          "descendant_ids": [],
+          "direct_blocked_count": 0,
+          "domain_id": "ROOT",
+          "external_dependency_ids": [],
+          "fan_in": 1,
+          "fan_out": 0,
+          "goal_refs": [
+            "R031_SOURCE_CUSTODY"
+          ],
+          "graph_role": "CRITICAL_PATH",
+          "hint_basis": {
+            "conflict_resolution_value": {
+              "collision_peer_count": 1,
+              "join_waiter_count": 0
+            },
+            "cross_domain_unlock_value": {
+              "graph_max_reachable_domain_count": 1,
+              "reachable_domain_count": 0
+            },
+            "dependency_leverage": {
+              "descendant_count": 0,
+              "graph_max_descendant_count": 1
+            },
+            "goal_relevance": {
+              "active_goal_match": true,
+              "declared_goal_ref_count": 1
+            }
+          },
+          "join_pressure": 0,
+          "parent_work_id": null,
+          "state": "ELIGIBLE",
+          "transitive_blocked_count": 0,
+          "value_vector_hints": {
+            "conflict_resolution_value": 1.0,
+            "cross_domain_unlock_value": 0.0,
+            "dependency_leverage": 0.0,
+            "goal_relevance": 1.0
+          },
+          "work_id": "R031_REEVALUATE_CONSUMER"
+        },
+        {
+          "collision_peer_ids": [
+            "R031_REEVALUATE_CONSUMER"
+          ],
+          "collision_pressure": 1,
+          "collision_scopes": [
+            "R031_SOURCE"
+          ],
+          "critical_path_membership": true,
+          "cross_domain_ids": [
+            "ROOT"
+          ],
+          "cross_domain_reach": 1,
+          "dependency_ids": [],
+          "dependent_ids": [
+            "R031_REEVALUATE_CONSUMER"
+          ],
+          "descendant_ids": [
+            "R031_REEVALUATE_CONSUMER"
+          ],
+          "direct_blocked_count": 0,
+          "domain_id": "ROOT",
+          "external_dependency_ids": [],
+          "fan_in": 0,
+          "fan_out": 1,
+          "goal_refs": [
+            "R031_SOURCE_CUSTODY"
+          ],
+          "graph_role": "CRITICAL_PATH",
+          "hint_basis": {
+            "conflict_resolution_value": {
+              "collision_peer_count": 1,
+              "join_waiter_count": 0
+            },
+            "cross_domain_unlock_value": {
+              "graph_max_reachable_domain_count": 1,
+              "reachable_domain_count": 1
+            },
+            "dependency_leverage": {
+              "descendant_count": 1,
+              "graph_max_descendant_count": 1
+            },
+            "goal_relevance": {
+              "active_goal_match": true,
+              "declared_goal_ref_count": 1
+            }
+          },
+          "join_pressure": 0,
+          "parent_work_id": null,
+          "state": "COMPLETED",
+          "transitive_blocked_count": 0,
+          "value_vector_hints": {
+            "conflict_resolution_value": 1.0,
+            "cross_domain_unlock_value": 1.0,
+            "dependency_leverage": 1.0,
+            "goal_relevance": 1.0
+          },
+          "work_id": "R031_VERIFY_CORRECTION_RECEIPT"
+        }
+      ],
+      "schema": "PB_WORK_GRAPH_ANALYSIS_V1",
+      "status": "PASS",
+      "work_count": 2
+    }
+  },
+  "consumer_and_cascade": {
+    "completion_record": {
+      "accepted": true,
+      "accepted_result_sha256": "8C118209C13C8A29449B020F5B7A662F3309A2B83BA9D3719E3665DBD2F6C27A",
+      "derivation": "Candidate ID came from actual Root discovery output and was accepted only after correction receipt validation; no caller-supplied completion ID.",
+      "derived_candidate_id": "ROOT-WORK-98873596233A91779D75"
+    },
+    "discovery": {
+      "accepted_sources": [
+        {
+          "bytes": 12747,
+          "candidate_count": 1,
+          "expected_sha256": "2BF705BA2BC813E3E54D1F565DF2CAC82AFCA3247CF0B8EF498A48289310454C",
+          "generation": null,
+          "last_write_utc": "2026-10-30T00:13:41.990644+00:00",
+          "occurrence": 1,
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R031_CAUSAL_INTELLIGENCE_OPERATIONAL_INTEGRATION_R001_20261030.json",
+          "sha256": "2BF705BA2BC813E3E54D1F565DF2CAC82AFCA3247CF0B8EF498A48289310454C",
+          "source_kind": "R031"
+        },
+        {
+          "bytes": 1275,
+          "candidate_count": 0,
+          "expected_sha256": "8C118209C13C8A29449B020F5B7A662F3309A2B83BA9D3719E3665DBD2F6C27A",
+          "generation": null,
+          "last_write_utc": "2026-10-30T00:25:21.134361+00:00",
+          "occurrence": 1,
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_R031_ADAPTER_SOURCE_PROVENANCE_CORRECTION_R001_20261030.json",
+          "sha256": "8C118209C13C8A29449B020F5B7A662F3309A2B83BA9D3719E3665DBD2F6C27A",
+          "source_kind": "R031_CORRECTION"
+        }
+      ],
+      "authority_boundary": {
+        "dispatch_authorized": false,
+        "openclaw_invoked": false,
+        "project_brain_runtime_invoked": false,
+        "protected_effects_authorized": false,
+        "root_currentness": "NOT_ESTABLISHED",
+        "scheduler_created": false
+      },
+      "candidate_count": 1,
+      "candidates": [
+        {
+          "acceptance": "{'fresh_root_observation_and_continuity': 'PASS', 'existing_causal_reconciler_consumed': 'PASS', 'existing_root_selector_consumed': 'PASS', 'bounded_candidate_selected': 'PASS', 'active_owner_collision_re_evaluated': 'PASS_BLOCKED_DUPLICATE', 'pb_quarterback_diagnostic_completed': 'PASS', 'worker_receipt_independently_hash_verified': 'PASS', 'live_selector_re_read_verified': 'PASS', 'causal_currentness_repair': 'BLOCKED_NO_AUTHORIZED_EFFECT', 'root_native_authority': 'NOT_ESTABLISHED', 'cold_recovery': 'PASS_FOR_LOCAL_OPERATIONAL_RECEIPT; PB_RUNTIME_COLD_RECOVERY_NOT_CLAIMED'}",
+          "action": "Read-only producer/consumer map and non-effecting preflight for the existing runtime_epoch_successor/current_nonempty_scheduler_observation path, using the corrected live selector binding.",
+          "authority_gate": "",
+          "candidate_id": "ROOT-WORK-98873596233A91779D75",
+          "classification": "DISCOVERED",
+          "dependencies": "",
+          "eligibility": {
+            "bounded_engineering_eligible": true,
+            "discoverable": true,
+            "dispatch_authorized": false,
+            "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+            "protected_effect_eligible": false
+          },
+          "goal": "Root-owned source-bound work",
+          "problem": "",
+          "provenance": [
+            {
+              "bytes": 12747,
+              "expected_sha256": "2BF705BA2BC813E3E54D1F565DF2CAC82AFCA3247CF0B8EF498A48289310454C",
+              "last_write_utc": "2026-10-30T00:13:41.990644+00:00",
+              "occurrence": 1,
+              "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R031_CAUSAL_INTELLIGENCE_OPERATIONAL_INTEGRATION_R001_20261030.json",
+              "record_id": "pending_work_ledger",
+              "sha256": "2BF705BA2BC813E3E54D1F565DF2CAC82AFCA3247CF0B8EF498A48289310454C",
+              "source_kind": "R031"
+            }
+          ],
+          "provenance_count": 1,
+          "rollback": "{'action': 'Remove only this additive checkpoint and ROOT_CAUSAL_INTELLIGENCE_OPERATIONAL_INTEGRATION_R001_20261029.json; preserve all predecessor sources, PB runtime artifacts, watcher state and worker receipt.', 'verified': True, 'protected_state_changed': False}",
+          "source_kind": "R031",
+          "title": "R031: next eligible work",
+          "work_key": "98873596233A91779D7510E399BECE31F2510BDF9BD5F7FED653F6181CC98FB2"
+        }
+      ],
+      "rejected_source_count": 0,
+      "rejected_sources": [],
+      "rollback": "Remove only this derived discovery receipt or harness; preserve all source files and predecessor checkpoints.",
+      "schema": "BG_ROOT_OWNED_WORK_DISCOVERY_R001",
+      "source_count": 2,
+      "status": "PASS"
+    },
+    "pb_after_gap_count": 3,
+    "pb_before_gap_count": 4,
+    "pb_remaining_expectations": [
+      "PB-EXPECT-CLAIM-SCHEDULER",
+      "PB-EXPECT-SELECTOR-SCHEDULER",
+      "PB-EXPECT-SOURCE-PR122"
+    ],
+    "selection_after": {
+      "authority_boundary": {
+        "dispatch_authorized": false,
+        "openclaw_invoked": false,
+        "project_brain_runtime_invoked": false,
+        "protected_effects_authorized": false,
+        "root_native_currentness": "NOT_ESTABLISHED",
+        "scheduler_created": false
+      },
+      "candidate_count": 1,
+      "classifications": [
+        {
+          "candidate_id": "ROOT-WORK-98873596233A91779D75",
+          "classification": "DUPLICATE_OR_CONVERGED",
+          "dependency_state": "NONE",
+          "dependency_tokens": [],
+          "provenance_count": 1,
+          "reason": "CANDIDATE_ALREADY_ACCEPTED",
+          "score": null
+        }
+      ],
+      "engineering_eligible_count": 0,
+      "rollback": "Remove only this derived selection receipt and selector module; preserve discovery sources, predecessor receipts and unrelated accepted increments.",
+      "schema": "BG_ROOT_FOREMAN_SELECTION_R001",
+      "selected": null,
+      "selection_digest": "38BD6A46D8384BCE88DAB4F97AFC5BECE70F9304F4E4EA263A5991B3467C2FBD",
+      "status": "BLOCKED"
+    },
+    "selection_before": {
+      "authority_boundary": {
+        "dispatch_authorized": false,
+        "openclaw_invoked": false,
+        "project_brain_runtime_invoked": false,
+        "protected_effects_authorized": false,
+        "root_native_currentness": "NOT_ESTABLISHED",
+        "scheduler_created": false
+      },
+      "candidate_count": 1,
+      "classifications": [
+        {
+          "candidate_id": "ROOT-WORK-98873596233A91779D75",
+          "classification": "ENGINEERING_ELIGIBLE",
+          "dependency_state": "NONE",
+          "dependency_tokens": [],
+          "provenance_count": 1,
+          "reason": "SOURCE_CURRENT_AND_BOUNDED_ENGINEERING_SCOPE",
+          "score": 29
+        }
+      ],
+      "engineering_eligible_count": 1,
+      "rollback": "Remove only this derived selection receipt and selector module; preserve discovery sources, predecessor receipts and unrelated accepted increments.",
+      "schema": "BG_ROOT_FOREMAN_SELECTION_R001",
+      "selected": {
+        "candidate_id": "ROOT-WORK-98873596233A91779D75",
+        "classification": "ENGINEERING_ELIGIBLE",
+        "dispatch_authorized": false,
+        "dispatch_refusal": "ROOT_NATIVE_AUTHORITY_NOT_ESTABLISHED",
+        "operation_scope": "BOUNDED_REVERSIBLE_SOURCE_BOUND_ENGINEERING",
+        "ownership": "ROOT_EXECUTIVE_ENGINEERING",
+        "resource_estimate": {
+          "cpu_seconds_upper_bound": 2,
+          "external_cost": false,
+          "network": false,
+          "ram_kb_upper_bound": 256
+        },
+        "score": 29,
+        "successor_reselection_required": true,
+        "verification_required": true
+      },
+      "selection_digest": "F843F3BCC34FE3B237583ADC96C59A9522295787137D275B1EA571FC721C2423",
+      "status": "PASS"
+    },
+    "source_consumer_result": "PASS_DUPLICATE_OR_CONVERGED_AFTER_RECEIPT_ACCEPTANCE"
+  },
+  "next": "Named read-only preflight for runtime_epoch_successor/current_nonempty_scheduler_observation; activation remains separately gated by effect-side authorization and same-generation post-apply evidence.",
+  "producer_consumer_map": {
+    "current_nonempty_scheduler_observation": {
+      "current_sha256": "B984416541C1E9ED246888017A1CCFAEF32D85F026C887C36BEB7EF093ED2306",
+      "pinned_main_sha256": "EB6A37868FFCDE86B0281CC1D545AC78C3C12F611F10863E671C9C9A2307E313",
+      "role": "read-only recompute plus protected apply path",
+      "source": "src/bootstrap/current_nonempty_scheduler_observation.py"
+    },
+    "current_source_state_bundle": {
+      "current_sha256": "68762E928AFDA5A5C09639537404683B410DE10F0B4C94FD55A2DAE279BEF434",
+      "pinned_main_sha256": "77907C813EE6EF1B3B86C73B0724119182488283187DF38005C7830C7882A494",
+      "role": "read-only bounded stable window; cross_source_atomic=false",
+      "source": "src/core/current_source_state_bundle.py"
+    },
+    "current_state_runtime_attachment": {
+      "pinned_main_sha256": "38FCBBF6BA37AD57EB63FC807748635B7E74B0D1CDEE9CE1C4E611E46DE97239",
+      "role": "explicit_path_attachment_reader; caller fields not authenticated",
+      "source": "src/bootstrap/current_state_runtime_attachment.py"
+    },
+    "runtime_epoch_successor": {
+      "current_sha256": "35B1DA02E525942EA45175416F41CB86CDAF0FB9515F54CF4F57527C62B84993",
+      "pinned_main_sha256": "AEE7070E049E6600DDC1B85C043C36FB3776AC118D3A5F5DF58E909E6E436",
+      "role": "plan/materialize/apply/rollback; pointer switch requires decision",
+      "source": "src/bootstrap/runtime_epoch_successor.py"
+    },
+    "task_claim_controller": {
+      "current_hash": "NOT_RECORDED_IN_ACCEPTED_CURRENTNESS_RECEIPT",
+      "role": "external JSON claim validation/advance; no SQLite transaction coupling",
+      "source": "src/core/task_claim_controller.py"
+    }
+  },
+  "r034_timestamp_correction": {
+    "classification": "DECLARED_TIME_DIFFERS_FROM_FILESYSTEM_METADATA; HISTORICAL_TIMESTAMP_PRESERVED",
+    "declared_created_at_utc": "2026-10-30T00:40:00Z",
+    "filesystem_creation_time_utc": "2026-10-30T00:27:23.341204Z",
+    "filesystem_last_write_time_utc": "2026-10-30T00:27:23.341204Z"
+  },
+  "rollback": "Remove only this derived receipt and the remote-readback projection; preserve R031-R034, correction receipt, PB runtime and worker receipt.",
+  "schema": "BG_EVIDENCE_DRIVEN_CAUSAL_ACTIVATION_R001",
+  "source": {
+    "correction": {
+      "current_hash": "0B365A00A7766AC39975DA994D0C20B3DB2B80BE7E9F5D8FAD78706C6F24C9DD",
+      "historical_hash": "085B3504F2F1F67FABE47BCC10828FA0BCBFE35BE0D164CE49816B524BF65ED5",
+      "predecessor_sha256": "2BF705BA2BC813E3E54D1F565DF2CAC82AFCA3247CF0B8EF498A48289310454C",
+      "reasons": [],
+      "receipt_sha256": "8C118209C13C8A29449B020F5B7A662F3309A2B83BA9D3719E3665DBD2F6C27A",
+      "record": {
+        "authority_boundary": {
+          "authority_effect": "NONE",
+          "control_plane_effect": "READ_ONLY",
+          "mutation_performed": false,
+          "root_currentness": "NOT_ESTABLISHED"
+        },
+        "interpretation": "R031 source lineage is stale relative to current bytes; this correction records current custody without rewriting R031 or altering source bytes.",
+        "predecessor": {
+          "disposition": "PRESERVED_UNCHANGED",
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R031_CAUSAL_INTELLIGENCE_OPERATIONAL_INTEGRATION_R001_20261030.json",
+          "sha256": "2BF705BA2BC813E3E54D1F565DF2CAC82AFCA3247CF0B8EF498A48289310454C"
+        },
+        "rollback": "Remove only this derived correction receipt; preserve R031 and the current adapter source.",
+        "schema": "BG_ROOT_ADAPTER_SOURCE_PROVENANCE_CORRECTION_R001",
+        "source": {
+          "actual_sha256": "0B365A00A7766AC39975DA994D0C20B3DB2B80BE7E9F5D8FAD78706C6F24C9DD",
+          "bytes": 12893,
+          "discrepancy": "PASS_DETECTED",
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_causal_operational_integration_r001.py",
+          "recorded_sha256": "085B3504F2F1F67FABE47BCC10828FA0BCBFE35BE0D164CE49816B524BF65ED5"
+        },
+        "status": "PASS"
+      },
+      "valid": true
+    },
+    "current_adapter": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_causal_operational_integration_r001.py",
+      "sha256": "0B365A00A7766AC39975DA994D0C20B3DB2B80BE7E9F5D8FAD78706C6F24C9DD"
+    },
+    "pb_remote_readback": {
+      "observed_at_utc": "2026-10-30T00:30:52.3042417Z",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_PB_EPOCH024_REMOTE_READBACK_R001_20261030.json",
+      "sha256": "79B8A6D8676B11DE4502D4BB1EC6FFCEE8E848D9B1612ECFC23E3E93CD273185"
+    },
+    "pb_worker_receipt": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Project Brain \u2014 Constituent Engineering\\ROOT_PROJECT_CHECKPOINT_R001_PB_EPOCH024_CURRENTNESS_CAUSAL_DIAGNOSTIC_20261030_0015.md",
+      "sha256": "E358EF567EF2371BDA7F16F09AEACB953C6CDD9FD56BD77D8BA271FF6212FB89"
+    },
+    "r031": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R031_CAUSAL_INTELLIGENCE_OPERATIONAL_INTEGRATION_R001_20261030.json",
+      "sha256": "2BF705BA2BC813E3E54D1F565DF2CAC82AFCA3247CF0B8EF498A48289310454C"
+    }
+  },
+  "status": "PASS_WITH_PB_PROTECTED_GATE"
+}

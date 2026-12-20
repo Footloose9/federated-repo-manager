@@ -1,0 +1,555 @@
+import argparse,json,urllib.request,hashlib,time,sys,os
+import datetime as dt
+from pathlib import Path
+INTERFACE_DIR=Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\ROOT_M001_SPARTAN_NATIVE_LOCAL_INTERFACE_R001_20261201")
+sys.path.insert(0,str(INTERFACE_DIR))
+from spartan_model_binding import MODEL,EXPECTED_DIGEST,verify_local_model,BINDING,BASE
+from inference_trigger import should_trigger,canonical_hash
+from hybrid_adapter import build_hybrid_record
+from semantic_scope_reconciler import reconcile_scope, NON_EFFECT_SCOPES
+DIGEST=EXPECTED_DIGEST
+def shared_model_keep_alive(model=MODEL,context_plan=None):
+    """Read-only model-occupancy check, preserving loaded model ownership.
+
+    If the bound model is indefinitely loaded, keep it indefinitely;
+    otherwise preserve approximately its remaining TTL. Never unload a
+    different model, never claim a provider lease, and fail closed on drift.
+    """
+    endpoint='http://127.0.0.1:11434/api/ps'
+    req=urllib.request.Request(endpoint,method='GET',headers={'Accept':'application/json'})
+    opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with opener.open(req,timeout=6) as response:
+        if response.status!=200 or response.geturl()!=endpoint:
+            raise RuntimeError('HOLD_OLLAMA_PROVIDER_PS_ROUTE')
+        raw=response.read(120000)
+    value=json.loads(raw)
+    rows=value.get('models')
+    if not isinstance(rows,list) or any(type(x) is not dict for x in rows):
+        raise RuntimeError('HOLD_OLLAMA_PROVIDER_PS_SCHEMA')
+    if context_plan is not None:
+        return native_resource_lifecycle(model,context_plan,rows)
+    other=[x.get('name') for x in rows if x.get('name')!=model]
+    if other:
+        raise RuntimeError('HOLD_SHARED_PROVIDER_OTHER_MODEL_LOADED')
+    if not rows:
+        return {'loaded':False,'occupancy':'EMPTY','keep_alive':0}
+    if len(rows)!=1 or rows[0].get('name')!=model:
+        raise RuntimeError('HOLD_AMBIGUOUS_SHARED_MODEL_OCCUPANCY')
+    expiration=rows[0].get('expires_at')
+    if not isinstance(expiration,str):
+        raise RuntimeError('HOLD_MODEL_LIFECYCLE_EXPIRY_UNKNOWN')
+    try:
+        at=dt.datetime.fromisoformat(expiration)
+        if at.tzinfo is None:raise ValueError('NO_TZ')
+        remaining=(at-dt.datetime.now(dt.timezone.utc)).total_seconds()
+    except (ValueError,TypeError,OverflowError):
+        raise RuntimeError('HOLD_MODEL_LIFECYCLE_EXPIRY_MALFORMED')
+    if remaining<=1:
+        raise RuntimeError('HOLD_LOADED_MODEL_ALREADY_EXPIRING')
+    if remaining>365*86400:
+        keep=-1
+    else:
+        keep=max(1,int(remaining))
+    return {'loaded':True,'occupancy':'BOUND_MODEL_LOADED','keep_alive':keep}
+
+def native_resource_lifecycle(model,context_plan,rows):
+    """Owner-local non-effect inference planning using installed Hermes resource
+    functions and existing R042 Win32 observations. Ollama retains its scheduler.
+    No global lease, manual eviction, or authority is created by this plan.
+    """
+    import subprocess, importlib.util, dataclasses
+    if model not in BINDING['models']:
+        raise ValueError('MODEL_NOT_BOUND')
+    selected=[r for r in rows if r.get('name')==model]
+    if len(selected)>1:
+        raise RuntimeError('AMBIGUOUS_SELECTED_MODEL_RESIDENCY')
+    resident=selected[0] if selected else None
+    if resident and resident.get('digest')!=BINDING['models'][model]['digest']:
+        raise RuntimeError('SELECTED_RESIDENT_IDENTITY_CHANGED')
+    target=context_plan['target_tokens']
+    if resident:
+        current=resident.get('context_length')
+        if type(current) is not int or current<=0:
+            raise RuntimeError('SELECTED_CONTEXT_UNKNOWN')
+        target=max(target,current)
+    if target>BINDING['models'][model]['context_length']:
+        raise ValueError('CONTEXT_EXCEEDS_BOUND_MODEL_CAPACITY')
+    cp,est,gguf,hardware=installed_hermes_resource_policy()
+    modules=(cp,est,gguf,hardware)
+    donor=INTERFACE_DIR.parent/'ROOT_M001_SPARTAN_NEMOTRON_ADAPTIVE_RESOURCE_R001_20261125_V8K3'/'profile_existing_resident.py'
+    donor_digest=hashlib.sha256(donor.read_bytes()).hexdigest().upper()
+    if donor_digest!='B2153237A1D1A80AE16EA0F0D1CEA7252164741E1037A363C4E5F91FE42958EB':
+        raise RuntimeError('EXISTING_WINDOWS_OBSERVER_RECONCILIATION_REQUIRED')
+    spec=importlib.util.spec_from_file_location('_native_r018_windows_observer',donor)
+    obs=importlib.util.module_from_spec(spec);sys.modules[spec.name]=obs;spec.loader.exec_module(obs)
+    shown=obs.request('/api/show',{'model':model})
+    lines=[x[5:].strip().strip(chr(34)) for x in shown.get('modelfile','').splitlines() if x.startswith('FROM ')]
+    if len(lines)!=1:
+        raise RuntimeError('BOUND_MODEL_WEIGHT_REFERENCE_UNKNOWN')
+    weight=Path(lines[0])
+    if not weight.is_absolute() or not weight.name.startswith('sha256-') or not weight.is_file():
+        raise RuntimeError('BOUND_LOCAL_GGUF_REFERENCE_UNAVAILABLE')
+    profile=est.profile_from_gguf(gguf.read_gguf_header(weight))
+    if profile.n_ctx_train!=BINDING['models'][model]['context_length']:
+        raise RuntimeError('MODEL_NATIVE_CONTEXT_METADATA_DISAGREEMENT')
+    budget=hardware.probe_budget(planning=False)
+    loaded=est.as_loaded(profile,budget)
+    full=est.footprint_bytes(loaded,target,flash_attention=False,overhead_bytes=cp.RUNTIME_OVERHEAD_BYTES)
+    context_bytes=est.ctx_bytes(loaded,target,flash_attention=False)
+    warm=resident is not None and resident['context_length']==target
+    # Distinguish same-estimator context growth, observed residency and peak
+    # replacement demand. Ollama reloads runners when context options change.
+    # A resident byte count does not prove those bytes are reclaimable.
+    prior_context=resident['context_length'] if resident else None
+    prior_resident_bytes=int(resident.get('size',0)) if resident else 0
+    prior_estimated_full=est.footprint_bytes(loaded,prior_context,flash_attention=False,overhead_bytes=cp.RUNTIME_OVERHEAD_BYTES) if resident else 0
+    prior_estimated_context=est.ctx_bytes(loaded,prior_context,flash_attention=False) if resident else 0
+    context_growth=max(0,context_bytes-prior_estimated_context)
+    estimated_steady_growth=max(0,full-prior_estimated_full)
+    mixed_source_difference=max(0,full-prior_resident_bytes)
+    # Retain the existing conservative replacement check until a measured
+    # release/peak envelope is available. No forced unload or foreign credit.
+    incremental=max(cp.RUNTIME_OVERHEAD_BYTES,mixed_source_difference) if warm else full
+    replacement={'prior_context_tokens':prior_context,
+      'observed_resident_bytes':prior_resident_bytes,
+      'estimated_prior_full_bytes':prior_estimated_full,
+      'estimated_context_growth_bytes':context_growth,
+      'estimated_steady_state_growth_bytes':estimated_steady_growth,
+      'estimated_target_minus_observed_resident_bytes':mixed_source_difference,
+      'estimated_full_replacement_bytes':full if not warm else None,
+      'credited_released_resident_bytes':0,
+      'measured_replacement_peak_bytes':None,
+      'scope':'ESTIMATED_STEADY_STATE_NOT_MEASURED_PEAK',
+      'admission_basis':'INCUMBENT_WARM_REUSE_ESTIMATE' if warm else 'FULL_ALLOCATION_WITHOUT_UNPROVEN_RELEASE_CREDIT'}
+    handle=obs.k.CreateMemoryResourceNotification(0)
+    if not handle:
+        raise RuntimeError('WINDOWS_RESOURCE_NOTIFICATION_UNAVAILABLE')
+    try:memory=obs.memory(handle)
+    finally:obs.k.CloseHandle(handle)
+    available=budget.usable_vram_bytes+budget.ram_available_bytes
+    # Reobserve identities at effect time. This is not global reservation proof.
+    now=obs.request('/api/ps')['models']
+    def identities(items):
+        return sorted((r.get('name'),r.get('digest'),r.get('context_length'),r.get('size')) for r in items)
+    stable=identities(now)==identities(rows)
+    if not stable:status='RECONCILE_CHANGED_PROVIDER_RESIDENCY'
+    elif memory['low_memory_notification']:status='DEFER_ACTUAL_WINDOWS_MEMORY_PRESSURE'
+    elif incremental>available or incremental>memory['commit']:status='RECONCILE_ESTIMATED_ALLOCATION_DEMAND'
+    else:status='ELIGIBLE_NATIVE_PROVIDER_QUEUE_RESOURCE_ESTIMATE'
+    plan={'status':status,'effective_context_tokens':target,'native_context_ladder':cp.ladder(profile.n_ctx_train),
+          'estimated_context_bytes':context_bytes,'estimated_full_allocation_bytes':full,
+          'estimated_incremental_bytes':incremental,'estimated_available_bytes':available,
+          'replacement_observation':replacement,
+          'live_physical_bytes':memory['physical'],'live_commit_bytes':memory['commit'],
+          'windows_low_memory_notification':memory['low_memory_notification'],
+          'native_budget':dataclasses.asdict(budget),'operation':'WARM_REUSE' if warm else ('CONTEXT_GROWTH' if resident else 'COLD_LOAD'),
+          'residents':[{k:r.get(k) for k in ('name','digest','context_length','size')} for r in now],
+          'estimator_scope':'HERMES_LLAMA_CPP_GGUF_ESTIMATE_NOT_MEASURED_OLLAMA_ALLOCATION',
+          'residency_stable':stable,'global_reservations':'NOT_ESTABLISHED',
+          'queue_owner':'OLLAMA_NATIVE','no_explicit_foreign_unload':True,
+          'source_refs':[{'path':str(Path(m.__file__)),'sha256':hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest().upper()} for m in modules]+[{'path':str(donor),'sha256':donor_digest}]}
+    keep=None
+    if resident:
+        try:
+            expiry=dt.datetime.fromisoformat(resident['expires_at'])
+            remaining=(expiry-dt.datetime.now(dt.timezone.utc)).total_seconds()
+            if remaining>365*86400:keep=-1
+            elif remaining>0:keep=max(1,int(remaining))
+        except (KeyError,ValueError,TypeError,OverflowError):
+            # Unknown expiry uses the provider's native default, never force unload.
+            keep=None
+    return {'loaded':resident is not None,'occupancy':'SHARED_NATIVE_QUEUE' if len(rows)>1 or (rows and resident is None) else ('BOUND_MODEL_LOADED' if resident else 'EMPTY'),
+            'keep_alive':keep,'eligible':status=='ELIGIBLE_NATIVE_PROVIDER_QUEUE_RESOURCE_ESTIMATE','resource_plan':plan}
+
+
+# Human Principal context contract: Hermes floor and adaptive native ladder.
+GENERATION_CONTEXT_FLOOR=65536
+NATIVE_SYSTEM_PROMPT='You are a non-authoritative local inference faculty. Return JSON only with keys proposition,premises,uncertainties,suggested_next_step. Do not execute effects.'
+
+def installed_hermes_resource_policy():
+ import subprocess
+ package=subprocess.run(['powershell.exe','-NoProfile','-Command',
+  "[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); (Get-AppxPackage -Name NousResearchInc.HermesAgent).InstallLocation"],
+  capture_output=True,check=True).stdout.decode('utf-8-sig').strip()
+ source=Path(package)/'app/resources/agent-payload/hermes-agent'
+ if not (source/'hermes_cli/local_runtime/context_policy.py').is_file():raise RuntimeError('INSTALLED_HERMES_RESOURCE_POLICY_UNAVAILABLE')
+ sys.path.insert(0,str(source))
+ try:
+  from hermes_cli.local_runtime import context_policy as cp, estimator as est, gguf, hardware
+ finally:sys.path.remove(str(source))
+ if any(not Path(m.__file__).resolve().is_relative_to(source.resolve()) for m in (cp,est,gguf,hardware)):raise RuntimeError('HERMES_RESOURCE_SOURCE_IDENTITY_MISMATCH')
+ if cp.FLOOR!=GENERATION_CONTEXT_FLOOR:raise RuntimeError('GENERATION_CONTEXT_POLICY_RECONCILIATION_REQUIRED')
+ return cp,est,gguf,hardware
+
+def resolve_native_context(prompt, requested=None, model=MODEL):
+ import math
+ cp,*_=installed_hermes_resource_policy()
+ explicit=int(requested) if requested is not None else None
+ configured=os.environ.get('SPARTAN_LOCAL_CONTEXT')
+ configured=int(configured) if configured is not None else None
+ if any(x is not None and x<=0 for x in (explicit,configured)):raise ValueError('REQUESTED_CONTEXT_MUST_BE_POSITIVE')
+ capacity=BINDING['models'][model]['context_length']
+ if capacity<cp.FLOOR:raise ValueError('MODEL_NATIVE_CAPACITY_BELOW_GENERATION_FLOOR')
+ input_bytes=len(prompt.encode('utf-8'))+len(NATIVE_SYSTEM_PROMPT.encode('utf-8'))
+ demand=max(cp.FLOOR,explicit or 0,configured or 0,math.ceil(input_bytes/cp._GROW_AT_OCCUPANCY))
+ if demand>capacity:raise ValueError('CONTEXT_DEMAND_EXCEEDS_MODEL_ARCHITECTURE_RETRIEVAL_OR_MODEL_SWITCH_REQUIRED')
+ ladder=cp.ladder(capacity);target=next(x for x in ladder if x>=demand)
+ return {'minimum_tokens':cp.FLOOR,'requested_tokens':explicit,'configured_tokens':configured,'target_tokens':target,'native_capacity':capacity,'native_context_ladder':ladder,'input_bytes_proxy':input_bytes,'token_count_exact':False,'allocation_observed':False,'policy_source':'INSTALLED_HERMES_CONTEXT_POLICY','growth_occupancy':cp._GROW_AT_OCCUPANCY,'output_ceiling':'NATIVE_PROVIDER_AND_AVAILABLE_CONTEXT_NO_ARBITRARY_CAP'}
+
+def prepare_native_generation(payload, requested=None):
+ model=payload['model'];verify_local_model(model)
+ options=dict(payload.get('options',{}))
+ demand=requested if requested is not None else options.get('num_ctx')
+ content=json.dumps({k:payload[k] for k in ('messages','prompt','system','tools','format','images','suffix') if k in payload},ensure_ascii=False,separators=(',',':'))
+ plan=resolve_native_context(content,demand,model)
+ lifecycle=shared_model_keep_alive(model,plan)
+ if not lifecycle['eligible']:raise RuntimeError(lifecycle['resource_plan']['status'])
+ effective=lifecycle['resource_plan']['effective_context_tokens']
+ if effective<plan['target_tokens'] or effective>plan['native_capacity']:raise RuntimeError('NATIVE_RESOURCE_CONTEXT_POLICY_MISMATCH')
+ options['num_ctx']=effective
+ result=dict(payload,options=options)
+ if lifecycle['keep_alive'] is not None and 'keep_alive' not in result:result['keep_alive']=lifecycle['keep_alive']
+ return result,plan,lifecycle
+
+def native_context_readback(model,requested):
+ try:
+  with urllib.request.urlopen(BASE+'/api/ps',timeout=10) as response:live=json.load(response)
+  resident=next((v for v in live.get('models',[]) if v.get('name')==model and v.get('digest')==BINDING['models'][model]['digest']),None)
+  actual=resident.get('context_length') if resident else None
+ except (OSError,ValueError):actual=None
+ return {'post_call_context':actual,'requested_context':requested,'minimum_context':GENERATION_CONTEXT_FLOOR,
+  'context_compliance':'UNKNOWN_NO_POST_CALL_RESIDENCY' if actual is None else ('OBSERVED_POST_CALL_AT_OR_ABOVE_REQUEST' if actual>=requested else 'OBSERVED_POST_CALL_BELOW_REQUEST')}
+
+def invoke_native_generation(payload,endpoint='/api/chat',requested=None,timeout=None):
+ if endpoint not in ('/api/chat','/api/generate'):raise ValueError('INVALID_NATIVE_GENERATION_ROUTE')
+ payload,plan,lifecycle=prepare_native_generation(payload,requested)
+ req=urllib.request.Request(BASE+endpoint,data=json.dumps(payload,ensure_ascii=False).encode('utf-8'),headers={'Content-Type':'application/json'})
+ with urllib.request.urlopen(req,timeout=timeout) as response:out=json.load(response)
+ if out.get('error') or not out.get('done') or out.get('done_reason') not in ('stop',None):raise RuntimeError('INCOMPLETE_NATIVE_GENERATION:'+str(out.get('error') or out.get('done_reason')))
+ observation=native_context_readback(payload['model'],payload['options']['num_ctx'])
+ if observation['context_compliance']=='OBSERVED_POST_CALL_BELOW_REQUEST':raise RuntimeError('NATIVE_CONTEXT_BELOW_REQUEST:'+str(observation))
+ return out,{'context_plan':plan,'resource_plan':lifecycle['resource_plan'],**observation,'prompt_tokens':out.get('prompt_eval_count'),'generated_tokens':out.get('eval_count')}
+
+def build_native_request(prompt):
+ binding=verify_local_model()
+ plan=resolve_native_context(prompt)
+ options={'temperature':0,'num_ctx':plan['target_tokens']}
+ payload={'model':MODEL,'messages':[{'role':'system','content':NATIVE_SYSTEM_PROMPT},{'role':'user','content':prompt}], 'stream':True,'format':'json','options':options}
+ if 'thinking' in binding['capabilities']:payload['think']=BINDING.get('default_think_mode',False)
+ return payload
+
+def call_model(prompt):
+ payload,context_plan,lifecycle=prepare_native_generation(build_native_request(prompt))
+ raw_prompt=json.dumps(payload,sort_keys=True,separators=(',',':'),ensure_ascii=False)
+ req=urllib.request.Request(BASE+'/api/chat',data=raw_prompt.encode(),headers={'Content-Type':'application/json'})
+ t=time.monotonic();chunks=[];content=[];final={}
+ with urllib.request.urlopen(req,timeout=None) as r:
+  for line in r:
+   if not line.strip():continue
+   chunks.append(line);obj=json.loads(line)
+   if obj.get('error'):raise RuntimeError(str(obj['error']))
+   content.append(obj.get('message',{}).get('content',''))
+   if obj.get('done'):final=obj;break
+ if not final.get('done') or final.get('done_reason')!='stop':raise RuntimeError('INCOMPLETE_NATIVE_RESPONSE:'+str(final.get('done_reason')))
+ result=json.loads(''.join(content))
+ if not isinstance(result,dict) or not isinstance(result.get('proposition'),str) or not isinstance(result.get('premises'),list) or not isinstance(result.get('uncertainties'),list) or not isinstance(result.get('suggested_next_step'),str):raise ValueError('NATIVE_TYPED_RESPONSE_INVALID')
+ runtime={'provider':'OLLAMA_NATIVE','context_plan':context_plan,'resource_plan':lifecycle['resource_plan'],'minimum_context':GENERATION_CONTEXT_FLOOR,'requested_context':payload['options'].get('num_ctx'),'prompt_tokens':final.get('prompt_eval_count'),'generated_tokens':final.get('eval_count'),'done_reason':final.get('done_reason')}
+ runtime.update(native_context_readback(MODEL,payload['options']['num_ctx']))
+ if runtime['context_compliance']=='OBSERVED_POST_CALL_BELOW_REQUEST':raise RuntimeError('NATIVE_CONTEXT_BELOW_REQUEST:'+str(runtime))
+ return result,b''.join(chunks),raw_prompt,round((time.monotonic()-t)*1000),runtime
+
+def semantic_count_observations(envelope):
+ """Derive scoped representation counts from existing semantic source rows.
+ This is a content-bound task observation, not proof of real-world execution,
+ upstream source authenticity, or a natural-language entailment engine.
+ """
+ c=envelope.get('semantic_context')
+ if not isinstance(c,dict) or not isinstance(c.get('declared_relationships'),list):return None
+ projection=c.get('inference_projection')
+ if not isinstance(projection,dict):return None
+ generation=envelope.get('source_generation')
+ if not isinstance(generation,str) or not generation.startswith('SEMANTIC_FACULTY_SNAPSHOT:'):return None
+ rows=c['declared_relationships']; aliases=projection['alias_to_identity']
+ view=projection['model_view']['relationships']; seen=[]
+ for group in view:
+  for i in group['source_rows']:
+   if type(i) is not int or not 0<=i<len(rows):raise ValueError('SEMANTIC_RELATION_SOURCE_ROW_INDEX')
+   row=rows[i];seen.append(i)
+   if not (aliases[group['from']]==row['from'] and aliases[group['to']]==row['to'] and
+           all(group[k]==row[k] for k in ('relation','confidence','proposed_causal_relationship'))):
+    raise ValueError('SEMANTIC_RELATION_SOURCE_ROW_JOIN')
+ if sorted(seen)!=list(range(len(rows))):raise ValueError('SEMANTIC_RELATION_SOURCE_ROW_COVERAGE')
+ material={'source_generation':generation,'declared_relationships':rows,'relationship_projection':view,'alias_to_identity':aliases}
+ pin=canonical_hash(material)
+ scope='RETRIEVED_RELATIONSHIP_SOURCE_ROWS'
+ groups={scope:rows}
+ # Each directed endpoint/relation group is independently addressable.
+ for g in view:
+  key='RELATION:'+canonical_hash({'from':g['from'],'to':g['to'],'relation':g['relation']})
+  groups.setdefault(key,[]).extend(rows[i] for i in g['source_rows'])
+ observations=[]
+ for scope,subset in groups.items():
+  declarations=[r for r in subset if r['proposed_causal_relationship']=='SOURCE_DECLARED_CAPABILITY_TRANSFER_NOT_OBSERVED_EXECUTION']
+  counts={'RELATIONSHIP_ROW_COUNT':len(subset),
+          'ROWS_MARKED_PROVEN':sum(r['confidence']=='PROVEN' for r in subset),
+          'ROWS_MARKED_UNKNOWN':sum(r['confidence']=='UNKNOWN' for r in subset),
+          'DECLARED_NOT_OBSERVED_TRANSFER_ROW_COUNT':len(declarations),
+          'DECLARED_NOT_OBSERVED_TRANSFER_ROWS_MARKED_PROVEN':sum(r['confidence']=='PROVEN' for r in declarations)}
+  observations.extend({'kind':kind,'value':value,'scope':scope,'evidence_sha256':pin,'source_generation':generation} for kind,value in counts.items())
+ return {'schema':'BG_SPARTAN_SCOPED_SEMANTIC_COUNT_OBSERVATIONS_V1','material_sha256':pin,
+         'source_generation':generation,'observations':observations,
+         'scope':'RETAINED_REPRESENTATION_ONLY_NOT_WORLD_EXECUTION',
+         'source_row_join_verified':True}
+
+def software_semantic_results(envelope, binding):
+ """Use existing SLM exact-label records and deterministic count observations.
+ Preserve declarations, conflicting definitions and scope; do not infer truth.
+ The neural model is not the calculator or issuer of these observations.
+ """
+ c=envelope.get('semantic_context')
+ if not isinstance(c,dict):return None
+ generation=envelope.get('source_generation')
+ if generation!='SEMANTIC_FACULTY_SNAPSHOT:'+str(c.get('snapshot_sha256')):return None
+ records=c.get('records',[]);hits=c.get('exact_label_matches',{})
+ if not isinstance(records,list) or not isinstance(hits,dict):return None
+ ids={x for values in hits.values() for x in values}
+ definitions=[]
+ for i,row in enumerate(records):
+  if row.get('concept_id') not in ids:continue
+  digest=row.get('readmodel_sha256')
+  if not isinstance(digest,str) or len(digest)!=64 or any(x not in '0123456789abcdefABCDEF' for x in digest):continue
+  definitions.append({'source_row':i,**{k:row.get(k) for k in ('concept_id','preferred_term','definition','definition_state','epistemic_state','readmodel_sha256','index_ref','evidence_refs')}})
+ counts={}
+ if binding is not None:
+  for x in binding['observations']:counts.setdefault(x['scope'],{})[x['kind']]=x['value']
+ payload={'schema':'BG_SPARTAN_SOFTWARE_SEMANTIC_RESULTS_V1','source_generation':generation,
+          'scope':'EXACT_RETRIEVED_REPRESENTATION_NOT_WORLD_EXECUTION',
+          'definitions':definitions,'relationship_counts':counts,
+          'count_material_sha256':binding['material_sha256'] if binding is not None else None,
+          'source_gaps':c.get('source_gaps',[]),'unresolved_terms':c.get('unresolved_terms',[]),
+          'semantic_equivalence':'NOT_INFERRED','native_truth_claim':False,'authority_effect':'NONE'}
+ return dict(payload,result_sha256=canonical_hash(payload))
+
+def semantic_count_claim_prompt(prompt, binding):
+ if binding is None:return prompt
+ # Give the model the actual software results, not a list of empty claim slots.
+ counts={}
+ for x in binding['observations']:counts.setdefault(x['scope'],{})[x['kind']]=x['value']
+ return (prompt+'\n\nDeterministic software results (retrieved representation only, not world execution). '
+         'Use these computed counts directly. Do not estimate them or count the source rows again. '
+         'If citing a numerical relationship premise, include semantic_count_claims as an array of objects '
+         'with exactly kind, scope, value. Copy the corresponding computed value. '
+         'A relationship marked proven is not proof of another relationship. '
+         'If no numerical premise is needed, use an empty array. Unstructured prose is not verified by this count check.\n'
+         +json.dumps(counts,separators=(',',':'),ensure_ascii=True))
+
+
+def bind_semantic_count_claims(envelope, model_output, binding):
+ refs=list(envelope.get('evidence_refs',[]))
+ if envelope.get('typed_premises') is not None or envelope.get('typed_observations') is not None:
+  return refs,envelope.get('typed_premises'),envelope.get('typed_observations'),{'status':'EXPLICIT_TYPED_INPUT_PRESERVED'}
+ if binding is None:return refs,None,None,{'status':'NO_QUALIFIED_SEMANTIC_COUNT_CONTEXT'}
+ claims=model_output.get('semantic_count_claims')
+ refs=list(dict.fromkeys(refs+[binding['material_sha256']]))
+ report={**binding,'natural_language_entailment_established':False,'automatic_scope':'MODEL_EXPLICIT_STRUCTURED_CLAIMS_VS_DETERMINISTIC_SOURCE_ROW_COUNTS'}
+ if claims is None:
+  return refs,None,None,{**report,'status':'NO_EXPLICIT_MODEL_COUNT_CLAIMS'}
+ lookup={(x['kind'],x['scope']):x for x in binding['observations']}
+ mapped=[];unmapped=[]
+ for i,claim in enumerate(claims if isinstance(claims,list) else [claims]):
+  match=None
+  if isinstance(claim,dict) and set(claim)=={'kind','scope','value'} and isinstance(claim['kind'],str) and isinstance(claim['scope'],str) and type(claim['value']) is int and claim['value']>=0:
+   match=lookup.get((claim['kind'],claim['scope']))
+  if match is None:
+   mapped.append({'unmapped_claim':claim});unmapped.append(i)
+  else:mapped.append(dict(match,value=claim['value']))
+ return refs,mapped,binding['observations'],{**report,'status':'STRUCTURED_COUNT_CLAIMS_BOUND','mapped_count':len(mapped)-len(unmapped),'unmapped_indices':unmapped,'typed_premises':mapped}
+
+
+def _existing_compute_module(relative_path, expected_sha, module_name):
+ """Load only a source-bound existing implementation, never a model-selected path."""
+ import importlib.util
+ path=INTERFACE_DIR.parent/relative_path
+ raw=path.read_bytes()
+ if hashlib.sha256(raw).hexdigest().upper()!=expected_sha:raise ValueError('EXISTING_COMPUTE_GENERATION_RECONCILIATION')
+ if module_name in sys.modules:
+  module=sys.modules[module_name]
+  if Path(module.__file__)!=path or getattr(module,'_spartan_bound_sha256',None)!=expected_sha:raise ValueError('EXISTING_COMPUTE_IMPORT_IDENTITY')
+  return module
+ spec=importlib.util.spec_from_file_location(module_name,path)
+ module=importlib.util.module_from_spec(spec)
+ sys.modules[module_name]=module
+ try:
+  # Execute the exact verified bytes, not a second unverified source read.
+  exec(compile(raw,str(path),'exec'),module.__dict__)
+  module._spartan_bound_sha256=expected_sha
+ except BaseException:
+  sys.modules.pop(module_name,None)
+  raise
+ return module
+
+def compose_scoped_dependencies(actions,known,target,trace):
+ """Use the incumbent R007/R001 causal lens for a finite declared pure computation.
+ Actions are software-owned callables, never caller/model-supplied code.
+ The view selects relevant unresolved prerequisites; it grants no authority.
+ """
+ lens=_existing_compute_module('ROOT_M001_R007_DEPENDENCY_BACKCHAIN_SEED_TREE_20261122_V8J4/r007_source_bound_backchain_lens.py','DB410CAAC2944127063A0C2EF33B7349A6D1C9168D0A5E50CA8176C41262EB2A','spartan_existing_r007_compute_backchain')
+ original=lens.load_original()
+ values=dict(known)
+ if set(actions)&set(known):raise ValueError('DUPLICATE_COMPOSITION_NODE')
+ ids=set(actions)|set(known)
+ if target not in ids:raise ValueError('COMPOSITION_TARGET_MISSING')
+ requirements=[]
+ for ident,(parents,_) in actions.items():
+  if not set(parents)<=ids:raise ValueError('COMPOSITION_DEPENDENCY_MISSING')
+  if parents:requirements.append({'target':ident,'kind':'ALL_OF','for_modes':['ENGINEERING'],'inputs':[{'work_id':parent,'minimum_level':'SOURCE_VERIFIED'} for parent in parents]})
+ while target not in values:
+  graph={'schema':original.SCHEMA,'mission':'ORIGINAL_ROOT_M001_FABRICA_RECONSTRUCTION','classification':'SCOPED_PURE_COMPUTATIONAL_DEPENDENCIES','authority_effect':'NONE','native_root_accepted':False,'dispatchable':False,'nodes':[{'id':ident,'owner':'ORIGINAL_ROOT_M001','priority':0,'evidence_level':'SOURCE_VERIFIED' if ident in values else 'NOT_DONE','source_integrity':'MATCH' if ident in values else 'UNKNOWN','evidence_ref':canonical_hash(values[ident]) if ident in values else None,'resource_state':'CLEAR','collision_state':'CLEAR','optional_hardware_assurance':False,'acceptance':'Exact scoped computation and source evidence'} for ident in sorted(ids)],'requirements':requirements}
+  view=lens.analyze(graph,'ENGINEERING',target,original)
+  frontier=[v['canonical_id'] for v in view['unresolved_frontier_by_canonical_id']]
+  eligible=[v for v in frontier if v in actions and v not in values and all(parent in values for parent in actions[v][0])]
+  if not eligible:raise ValueError('COMPOSITION_NO_CAUSAL_PROGRESS')
+  ident=eligible[0]
+  entry={'goal':target,'view_sha256':view['canonical_content_sha256'],'frontier':frontier,'operation':ident,'input_refs':{k:canonical_hash(values[k]) for k in actions[ident][0]}}
+  trace.append(entry)
+  value=actions[ident][1]({k:values[k] for k in actions[ident][0]})
+  values[ident]=value
+  entry['result_sha256']=canonical_hash(value)
+ return values[target]
+
+def compose_exact_matrix_inverse(envelope,task,base):
+ from fractions import Fraction
+ kind=task['kind'];steps=[];trace=[]
+ common={**base,'kind':kind,'task_sha256':canonical_hash(task),'scope':'EXACT_2X2_INTEGER_MATRIX_AND_DECLARED_SCM_RULE_NOT_GENERAL_THEOREM_PROOF','steps':steps,'causal_composition':trace}
+ def run_child(child,status):
+  result=software_compute_task(dict(envelope,software_task=child))
+  steps.append(result)
+  if result['status']!=status:raise ValueError('CHILD_UNRECONCILED:'+result['status'])
+  return result
+ def matrix_input(_):
+  if kind=='MATH_INTEGER_MATRIX_PRODUCT_INVERSE':
+   if set(task)!={'kind','matrix_a','matrix_b'}:raise ValueError('EXACT_MATRIX_PRODUCT_FIELDS')
+   matrix=run_child({'kind':'MATH_INTEGER_MATRIX_PRODUCT','matrix_a':task['matrix_a'],'matrix_b':task['matrix_b']},'PASS_EXACT_MATRIX_CROSS_TRANSFER')['result']
+  else:
+   if set(task)!={'kind','matrix'}:raise ValueError('EXACT_MATRIX_FIELDS')
+   matrix=task['matrix']
+  if type(matrix) is not list or len(matrix)!=2 or any(type(row) is not list or len(row)!=2 or any(type(x) is not int for x in row) for row in matrix):raise ValueError('EXACT_2X2_INTEGER_MATRIX_REQUIRED')
+  return matrix
+ def determinant(v):
+  matrix=v['INPUT_MATRIX'];a,b=matrix[0];c,d=matrix[1]
+  return {'matrix':matrix,'determinant':a*d-b*c,'method':'EXACT_2X2_INTEGER_ARITHMETIC'}
+ def classify(v):
+  obs=v['DETERMINANT'];det=obs['determinant'];pin=canonical_hash(obs)
+  case={'id':'MATRIX_INVERSE:'+pin,'family_id':'EXACT_2X2_MATRIX_INVERSE','kind':'horn','synthetic_only':True,'atoms':['determinant_nonzero','invertible'],'query':'invertible','sources':[{'id':'DETERMINANT:'+pin,'kind':'fact','atom':'determinant_nonzero','value':det!=0},{'id':'DECLARED_NECESSARY_RULE','kind':'implication','if':['invertible'],'then':'determinant_nonzero'},{'id':'DECLARED_SUFFICIENT_RULE','kind':'implication','if':['determinant_nonzero'],'then':'invertible'}]}
+  proof=run_child({'kind':'SCM_FINITE_WORLD','case':case},'PASS_DECLARED_FINITE_WORLD_COMPUTATION')
+  if proof['result']['derived_epistemic_status']!=('YES' if det else 'NO'):raise ValueError('SCM_CONCLUSION_UNRECONCILED')
+  return {'observation':obs,'proof_sha256':proof['result_sha256'],'invertible':det!=0}
+ try:
+  state=compose_scoped_dependencies({'INPUT_MATRIX':([],matrix_input),'DETERMINANT':(['INPUT_MATRIX'],determinant),'INVERTIBILITY':(['DETERMINANT'],classify)},{},'INVERTIBILITY',trace)
+  obs=state['observation'];common.update(observation=obs,observation_sha256=canonical_hash(obs))
+  if not state['invertible']:return {**common,'status':'PASS_EXACT_MATRIX_SINGULAR','result':None}
+  def adjugate(v):
+   mat=v['INVERTIBILITY']['observation']['matrix'];a,b=mat[0];c,d=mat[1]
+   return {'matrix':mat,'adjugate':[[d,-b],[-c,a]],'determinant':v['INVERTIBILITY']['observation']['determinant']}
+  def check(v,reverse=False):
+   state=v['ADJUGATE'];mat=state['matrix'];adj=state['adjugate'];det=state['determinant'];x,y=(adj,mat) if reverse else (mat,adj)
+   product=run_child({'kind':'MATH_INTEGER_MATRIX_PRODUCT','matrix_a':x,'matrix_b':y},'PASS_EXACT_MATRIX_CROSS_TRANSFER')
+   if product['result']!=[[det,0],[0,det]]:raise ValueError('BILATERAL_INVERSE_CHECK_UNRECONCILED')
+   return product['result_sha256']
+  def finish(v):
+   state=v['ADJUGATE'];det=state['determinant']
+   return {'result':[[str(Fraction(n,det)) for n in row] for row in state['adjugate']],'bilateral_scaled_identity':[[det,0],[0,det]]}
+  final=compose_scoped_dependencies({'ADJUGATE':(['INVERTIBILITY'],adjugate),'LEFT_CHECK':(['ADJUGATE'],check),'RIGHT_CHECK':(['ADJUGATE'],lambda v:check(v,True)),'INVERSE_RESULT':(['ADJUGATE','LEFT_CHECK','RIGHT_CHECK'],finish)},{'INVERTIBILITY':state},'INVERSE_RESULT',trace)
+  return {**common,**final,'status':'PASS_EXACT_MATRIX_INVERSE_COMPOSITION'}
+ except (ValueError,RuntimeError,TypeError,KeyError,ImportError,OSError,OverflowError) as exc:
+  return {**common,'status':'COMPUTATION_UNRESOLVED','reason':type(exc).__name__+':'+str(exc)}
+
+def software_compute_task(envelope):
+ """Typed, explicit non-effect work in the incumbent inference envelope.
+ No arbitrary source, expression, code, command or model-generated invocation.
+ Formal input assumptions and real-world claims remain distinct.
+ """
+ task=envelope.get('software_task')
+ if task is None:return None
+ base={'schema':'BG_SPARTAN_SOFTWARE_COMPUTE_RESULT_V1','source_generation':envelope.get('source_generation'),'authority_effect':'NONE','native_root_accepted':False,'protected_effects':0}
+ try:
+  if envelope.get('effect_scope','NONE')!='NONE':raise ValueError('NON_EFFECT_COMPUTATION_SCOPE_REQUIRED')
+  if type(task) is not dict or type(task.get('kind')) is not str:raise ValueError('TYPED_COMPUTE_REQUEST_REQUIRED')
+  kind=task['kind']
+  if kind=='SCM_FINITE_WORLD':
+   if set(task)!={'kind','case'}:raise ValueError('EXACT_FINITE_WORLD_FIELDS')
+   c=task['case']
+   source='SCM_R013_PROOF_CARRYING_CONCEPT_PACKET_20261110/r013_concept_packet_engine.py'
+   source_sha='54993A3DC6D268AB93E32099AD70E6C21E7ECB8A43D08FCD3C6C6ECC14E80AE0'
+   scm=_existing_compute_module(source,source_sha,'spartan_existing_scm_r013')
+   # This solver is qualified only for the declared synthetic DSL. No
+   # unrestricted semantics, real-world facts or authority are inferred.
+   case_sha=scm.digest(c)
+   packet=scm.compile_case(c,case_sha)
+   payload={**base,'status':'PASS_DECLARED_FINITE_WORLD_COMPUTATION','kind':kind,'implementation':source,'implementation_sha256':source_sha,'task_sha256':canonical_hash(task),'result':packet,'scope':'DECLARED_SYNTHETIC_FORMAL_MODEL_NOT_REAL_WORLD_TRUTH'}
+  elif kind in ('MATH_INTEGER_MATRIX_INVERSE','MATH_INTEGER_MATRIX_PRODUCT_INVERSE'):
+   payload=compose_exact_matrix_inverse(envelope,task,base)
+  elif kind=='MATH_INTEGER_MATRIX_PRODUCT':
+   if set(task)!={'kind','matrix_a','matrix_b'}:raise ValueError('EXACT_MATRIX_FIELDS')
+   a,b=task['matrix_a'],task['matrix_b']
+   def shape(x):
+    if type(x) is not list or not x or type(x[0]) is not list or not x[0]:raise ValueError('MATRIX_SHAPE')
+    n=len(x[0])
+    if any(type(row) is not list or len(row)!=n or any(type(v) is not int for v in row) for row in x):raise ValueError('INTEGER_MATRIX_REQUIRED')
+    return len(x),n
+   ar,ac=shape(a);br,bc=shape(b)
+   if ac!=br:raise ValueError('MATRIX_DIMENSION_MISMATCH')
+   source='fabrica_ultima_math_fabric.py';source_sha='88F7D6928A8FB7368085CC6FFCE432851644CAC4120EEF258617F9F14EC8E458'
+   mf=_existing_compute_module(source,source_sha,'spartan_existing_math_fabric')
+   # Exact integer result independent of backend width/rounding.
+   exact=[[sum(x*y for x,y in zip(row,col)) for col in zip(*b)] for row in a]
+   async def compute():
+    bus=mf.PulseBus()
+    engine=mf.NumericalEngine(bus)
+    if not await engine.initialize():return {'success':False,'reason':'INITIALIZATION_NOT_ESTABLISHED'}
+    try:
+     results=await bus.publish(mf.Pulse(pulse_type=mf.PulseType.NUMERICAL_COMPUTE,payload={'operation':'matrix_multiply','matrix_a':a,'matrix_b':b},source='Spartan'))
+     return results[0] if len(results)==1 else {'success':False,'reason':'NUMERICAL_RESULT_NOT_UNIQUE'}
+    finally:await engine.shutdown()
+   import asyncio
+   native=asyncio.run(compute())
+   matched=native.get('success') is True and native.get('result')==exact
+   payload={**base,'status':'PASS_EXACT_MATRIX_CROSS_TRANSFER' if matched else 'EXACT_RESULT_NATIVE_BACKEND_UNRECONCILED','kind':kind,'implementation':source,'implementation_sha256':source_sha,'task_sha256':canonical_hash(task),'result':exact,'native_numerical_result':native,'independent_integer_readback_matches':matched,'scope':'EXACT_INTEGER_MATRIX_PRODUCT_NOT_GENERAL_FORMAL_VERIFICATION'}
+  else:raise ValueError('COMPUTE_KIND_NOT_QUALIFIED')
+ except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError,OverflowError) as exc:
+  payload={**base,'status':'COMPUTATION_UNRESOLVED','reason':type(exc).__name__+':'+str(exc),'scope':'EXACT_REQUEST_ONLY_NO_EFFECT'}
+ return dict(payload,result_sha256=canonical_hash(payload))
+
+def run_cycle(envelope,model_call=call_model):
+ trig=should_trigger(envelope);input_hash=canonical_hash(envelope);base={'schema':'BG_ROOT_M001_AUTOMATIC_LOCAL_INFERENCE_CYCLE_R001','input_hash':input_hash,'trigger':trig,'authority_effect':'NONE','native_root_accepted':False,'protected_effects':0,'selected_source_modified':False}
+ if not trig['trigger']:
+  base['status']='PASS_NO_INFERENCE_NEEDED';base['model_called']=False;base['canonical_output_envelope']={'schema':'BG_ROOT_M001_CANONICAL_INFERENCE_OUTPUT_ENVELOPE_R001','input_envelope_sha256':input_hash,'model_call':'NOT_PERFORMED','source_generation':envelope.get('source_generation'),'evidence_refs':envelope.get('evidence_refs',[]),'effect_scope':envelope.get('effect_scope','NONE'),'semantic_reconciliation':reconcile_scope('OWNER_LOCAL_HYBRID',envelope.get('effect_scope','NONE')),'gadfly':{'status':'NOT_RUN_STABLE_REPLAY'},'scm':{'disposition':'NO_INFERENCE_NEEDED'},'rollback':{'status':'NOT_APPLICABLE_NO_EFFECT'},'readback':{'status':'PASS_INPUT_STABLE_REPLAY'}};return base
+ computed=software_compute_task(envelope)
+ if computed is not None and envelope.get('software_only') is True:
+  # Exact typed software-only request, no fabricated neural response or effect.
+  refs=list(dict.fromkeys(list(envelope.get('evidence_refs',[]))+[computed['result_sha256']]))
+  canonical={'schema':'BG_ROOT_M001_CANONICAL_INFERENCE_OUTPUT_ENVELOPE_R001','input_envelope_sha256':input_hash,'model_called':False,'model_call':'NOT_PERFORMED_SOFTWARE_ONLY','model_output':{},'source_generation':envelope.get('source_generation'),'evidence_refs':refs,'effect_scope':envelope.get('effect_scope','NONE'),'software_compute_result':computed,'gadfly':{'status':'SOFTWARE_COMPUTATION_SCOPE_RECORDED','premise_truth':'FORMAL_SCOPE_ONLY'},'scm':{'disposition':computed['status'],'native_root_accepted':False},'decision_action':{'decision_status':computed['status'],'action_executed':False},'rollback':{'status':'NOT_APPLICABLE_NO_EFFECT'},'readback':{'status':'SOFTWARE_RESULT_CONTENT_BOUND'},'authority_effect':'NONE','native_root_accepted':False,'protected_effects':0}
+  base.update({'status':computed['status'],'model_called':False,'canonical_output_envelope':canonical})
+  return base
+ prompt=envelope.get('question') or envelope.get('prompt') or json.dumps(envelope,ensure_ascii=False)
+ if computed is not None:prompt+='\\n\\nExisting deterministic computation result, scoped evidence not authority: '+json.dumps(computed,ensure_ascii=False,sort_keys=True)
+
+ try:
+  count_binding=semantic_count_observations(envelope)
+ except (KeyError,TypeError,ValueError,IndexError) as exc:
+  count_binding=None;count_binding_error=type(exc).__name__+':'+str(exc)
+ if envelope.get('typed_premises') is None and envelope.get('typed_observations') is None:prompt=semantic_count_claim_prompt(prompt,count_binding)
+ returned=model_call(prompt);model_output,raw,raw_prompt,latency=returned[:4];runtime=returned[4] if len(returned)>4 else {}
+ refs,typed_premises,typed_observations,count_report=bind_semantic_count_claims(envelope,model_output,count_binding)
+ software=software_semantic_results(envelope,count_binding)
+ if software is not None:refs=list(dict.fromkeys(refs+[software['result_sha256']]))
+ if computed is not None:refs=list(dict.fromkeys(refs+[computed['result_sha256']]))
+ if 'count_binding_error' in locals():count_report['context_reconciliation_error']=count_binding_error
+ hybrid=build_hybrid_record(model_output,refs,envelope.get('source_generation','UNBOUND'),envelope.get('effect_scope','NONE'),claim_scope=envelope.get('claim_scope','SOURCE_BOUND'),model=MODEL,model_digest=DIGEST,typed_premises=typed_premises,typed_observations=typed_observations);hybrid['gadfly']['semantic_count_binding']=count_report;hybrid['gadfly']['software_semantic_results']=software;prompt_hash=hashlib.sha256(raw_prompt.encode()).hexdigest().upper();response_hash=hashlib.sha256(raw).hexdigest().upper();canonical={'schema':'BG_ROOT_M001_CANONICAL_INFERENCE_OUTPUT_ENVELOPE_R001','input_envelope_sha256':input_hash,'model_called':True,'latency_ms':latency,'runtime_observation':runtime,'model_name':MODEL,'model_digest':DIGEST,'prompt':prompt,'prompt_sha256':prompt_hash,'response_sha256':response_hash,'model_output':model_output,'source_generation':envelope.get('source_generation','UNBOUND'),'evidence_refs':refs,'effect_scope':envelope.get('effect_scope','NONE'),'gadfly':hybrid['gadfly'],'scm':hybrid['scm'],'decision_action':hybrid['decision_action'],'semantic_reconciliation':hybrid.get('semantic_reconciliation',reconcile_scope('OWNER_LOCAL_HYBRID',envelope.get('effect_scope','NONE'))),'rollback':{'status':'NOT_APPLICABLE_OUTPUT_ONLY' if envelope.get('effect_scope','NONE') in NON_EFFECT_SCOPES else 'REQUIRED_BEFORE_EFFECT'},'readback':{'status':'PASS_RESPONSE_SCHEMA_HASH','response_sha256':response_hash},'authority_effect':'NONE','native_root_accepted':False,'protected_effects':0,'selected_source_modified':False}
+ if computed is not None:canonical['software_compute_result']=computed
+ base.update({'status':'PASS_AUTOMATIC_LOCAL_INFERENCE_TRIGGERED','model_called':True,'model':MODEL,'model_digest':DIGEST,'response_hash':response_hash,'prompt_sha256':prompt_hash,'latency_ms':latency,'runtime_observation':runtime,'hybrid':hybrid,'canonical_output_envelope':canonical});return base
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--input-json',required=True);a=ap.parse_args();env=json.loads(open(a.input_json,encoding='utf-8-sig').read());print(json.dumps(run_cycle(env),ensure_ascii=False,indent=2))
+if __name__=='__main__':
+ try:main()
+ except Exception as e:print(json.dumps({'status':'HOLD_AUTOMATIC_LOCAL_INFERENCE_ERROR','error':type(e).__name__+':'+str(e),'authority_effect':'NONE'},ensure_ascii=False));raise SystemExit(2)

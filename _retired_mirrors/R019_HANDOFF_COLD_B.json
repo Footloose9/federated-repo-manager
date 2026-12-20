@@ -1,0 +1,61 @@
+{
+  "admission": "INDEX_ONLY_UNADMITTED",
+  "authority_effect": "NONE",
+  "consumer_link": {
+    "binding_state": "EVIDENCE_BOUND_WORK_ID_UNBOUND",
+    "claimed_work_id": "R176_SOURCE_VERIFIED:R174_G2SC_ISSUER_SIGNATURE_REVIEW",
+    "contract_sha256": "BB4D67C1459F8E636690A19FBD7B815126FAC5FCBE57ABCE2E9B151F7A8F0D8F",
+    "r177_review_queue_status": "SOURCE_VERIFIED_TEST_ONLY_REVIEW_CANDIDATE",
+    "work_identity_match": false
+  },
+  "evidence_identity": {
+    "admission": "INDEX_ONLY_UNADMITTED",
+    "contract_sha256": "BB4D67C1459F8E636690A19FBD7B815126FAC5FCBE57ABCE2E9B151F7A8F0D8F",
+    "folder": "ROOT_R174_G2SC_ISSUER_SIGNATURE_BOUNDARY_20261109_H8M3",
+    "producer": "R176",
+    "schema": "BG_ROOT_R174_G2SC_ISSUER_SIGNATURE_REAL_BOUNDARY_WORK_V1"
+  },
+  "hard_prerequisites": {
+    "reason": "ABSENT_OR_NOT_QUALIFIED_SOURCE_DECLARATION",
+    "references": null,
+    "source_field_present": false,
+    "state": "UNKNOWN"
+  },
+  "native_acceptance": false,
+  "protected_effects": 0,
+  "schema": "BG_R019_EXISTING_R176_R177_TYPED_HANDOFF_CANDIDATE_V1",
+  "selected_card_keys": [
+    "acceptance",
+    "authority_effect",
+    "claims_global_census_complete",
+    "claims_root_native_acceptance",
+    "collision_scope",
+    "consumer",
+    "disposable_key_material_allowed",
+    "kind",
+    "learning_action",
+    "paid_api_request",
+    "parent",
+    "priority",
+    "protected_effect_authorized",
+    "requires_pb_as_root_control_plane",
+    "root_runs_without_pb",
+    "schema",
+    "test_only"
+  ],
+  "source_hashes": {
+    "r176_sha256": "3422A9CB2F8EC82D45B3C3EE3E8EBD86643070AD5A12669AA9149E09351A4225",
+    "r177_sha256": "E84AD393065FFF3DB13F9CD091E81A54E673FD4447CA072CACD19B44FA25852B",
+    "selected_card_sha256": "BB4D67C1459F8E636690A19FBD7B815126FAC5FCBE57ABCE2E9B151F7A8F0D8F"
+  },
+  "work_grain": {
+    "source_field_present": false,
+    "state": "UNKNOWN",
+    "value": null
+  },
+  "work_identity": {
+    "source_field_present": false,
+    "state": "UNKNOWN",
+    "work_id": null
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "schema": "BG_GLOBAL_R060_GATE_A_PERSISTENT_LOCAL_IDENTITY_BOUNDARY_V1",
+  "classification": "OWNER_LOCAL_NONCANONICAL_PHYSICAL_OS_IDENTITY_INFRASTRUCTURE_AND_EFFECT_BOUNDED_ACCEPTANCE",
+  "observed_utc": "2026-10-30T13:11:09.7123854Z",
+  "status": "R060_GATE_A_LOCAL_SID_CNG_IPC_NONCE_COMPONENTS_VERIFIED__REMOTE_MCP_AND_PB_NATIVE_IDENTITY_NOT_ESTABLISHED",
+  "authorization": {
+    "user_decision": "Affirmative R060 Gate A and subsequent standing authorization to iteratively fix/retry the same bounded physical Gate A until a verified local result.",
+    "scope": "One durable, dedicated nonadministrator worker account, one P256 nonexportable machine CNG key, on-demand signed synthetic worker demonstrations, impersonated-token pipe challenge, verifier-owned nonce register, owner negative ACL tests, rollback.",
+    "excluded": [
+      "Original Root protected changes",
+      "PB Store and worker presence writes",
+      "production fa21/tunnel cutover",
+      "remote MCP credential enrollment",
+      "task claim/lease/authority",
+      "R056B key use/ACL changes",
+      "billed providers"
+    ],
+    "routine_source_repair_requires_new_human_gate": false,
+    "future_protected_expansion_without_approval": false
+  },
+  "lineage": [
+    {
+      "role": "PRIOR_R060_FAILED_ROLLBACK_CHECKPOINT",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R060_GATE_A_FAIL_CLOSED_ROLLBACK_R003_SOURCE_READY_R001_20261030.json",
+      "sha256": "6B9EDEE491F286E1A4E7C6B267B8872A1DE526043DBC0776CAC9681DBDFF66AB"
+    },
+    {
+      "role": "R060_INSTALL_R003_SOURCE",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R060_GATE_A_ISOLATED\\R060_Gate_A_Install_OneShot_R003_SOURCE_ONLY.ps1",
+      "sha256": "AD6087B1D5F95579E4AD25792C21CE7CBFA6F8F28541F0F858D57A37138F3D7D"
+    },
+    {
+      "role": "R060_CNG_CSHARP_SOURCE",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R060_GATE_A_ISOLATED\\R060GateAKey.exe.cs",
+      "sha256": "36299A31B6289BB410FC308A784A2B58E1FF7E70E037113F1048992441CFDA94"
+    },
+    {
+      "role": "R060_CNG_COMPILED_EXECUTABLE",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R060_GATE_A_ISOLATED\\R060GateAKey.exe",
+      "sha256": "75F491848B69EB7016DC5AC36C309A9C94D7C4654DDCF2347B1B04CF55B36477"
+    },
+    {
+      "role": "R060_PUBLIC_SIGNATURE_VERIFIER_SOURCE",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R060_GATE_A_ISOLATED\\R060VerifyPublicProof.py",
+      "sha256": "247824F8802663F8DB29456EA6617ACAB52B2FFCF1E7408DCE7AF03F79F82612"
+    },
+    {
+      "role": "R060_NONCE_COLD_PROCESS_PROBE_SOURCE",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R060_GATE_A_ISOLATED\\R060NonceProbe.py",
+      "sha256": "B261319CE9D17C2350619F62F9B6C2C8067CA081568DB9589724961BCCDE81FF"
+    },
+    {
+      "role": "R060_NONADMIN_POSTCHECK_SOURCE",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R060_GATE_A_ISOLATED\\R060_Gate_A_PostInstall_NonAdmin_Check.ps1",
+      "sha256": "6CCF384CD9F507E9E3B84FBED3305408D94CEBB1C65BD03B07387019529E8584"
+    },
+    {
+      "role": "R060_R003_INSTALL_RECEIPT",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R060_GATE_A_ISOLATED\\R060_GATE_A_INSTALL_R003_RESULT.json",
+      "sha256": "C60D4E1769B803C3D4B4FA01C18B425DC34E259B9F6D42737EE597B463955AEA"
+    },
+    {
+      "role": "R060_OWNER_NONADMIN_ACCESS_RESULT",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R060_GATE_A_ISOLATED\\R060_GATE_A_NONADMIN_POSTCHECK_RESULT.json",
+      "sha256": "F91C2653484CE30787AA37465DBD99D9C2B3BC00F492D8C3E9EB4BAEBF2D0845"
+    },
+    {
+      "role": "R060_OWNER_NONADMIN_CNG_OPEN_PROBE",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R060_GATE_A_ISOLATED\\R060_OWNER_NEGATIVE_KEY_PROBE.txt",
+      "sha256": "D39280F90744DE48730F9DDC64E0EBBA12056643027FB6746A16619AB51FC857"
+    },
+    {
+      "role": "R060_MACHINE_KEY_ENROLLMENT_PUBLIC",
+      "path": "C:\\ProgramData\\BG_R060_WORKER_ISLAND\\admin\\R060_MACHINE_CNG_ENROLLMENT.txt",
+      "sha256": "C237D805A9150D98EAF463B1CBA665CE5F9CB49BFEC6219C92ED5BCE06C8B5A8"
+    },
+    {
+      "role": "R060_WORKER_SIGNED_CHALLENGE_1",
+      "path": "C:\\ProgramData\\BG_R060_WORKER_ISLAND\\io\\R060_WORKER_KEY_SIGN_1.txt",
+      "sha256": "A0073FBD5DE343792EF869F790E4871043F57405363C94B5BDDD7A8DABD5A8D4"
+    },
+    {
+      "role": "R060_WORKER_SIGNED_CHALLENGE_2",
+      "path": "C:\\ProgramData\\BG_R060_WORKER_ISLAND\\io\\R060_WORKER_KEY_SIGN_2.txt",
+      "sha256": "21E7C1ED3C653181F64C3F6E3E7479EB31F8CDA14CF53347993E74B8896CAB98"
+    },
+    {
+      "role": "R060_LOCAL_IPC_SERVER_PROOF",
+      "path": "C:\\ProgramData\\BG_R060_WORKER_ISLAND\\admin\\R060_LOCAL_IPC_SERVER_EVIDENCE.txt",
+      "sha256": "ED546ED2F7E9B29282DE2910F2AE0ADE947C8ED4FAEB836DEB847377DFCD853E"
+    },
+    {
+      "role": "R060_LOCAL_IPC_STDERR",
+      "path": "C:\\ProgramData\\BG_R060_WORKER_ISLAND\\admin\\R060_LOCAL_IPC_SERVER_STDERR.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  ],
+  "physical_effects": {
+    "Windows_account_name": "PB_R060_WORKER",
+    "principal_sid": "S-1-5-21-1491054986-3701195505-1690521930-1016",
+    "account_present": true,
+    "account_enabled": false,
+    "account_is_local_nonadministrator": true,
+    "account_password_not_persisted_by_runner": true,
+    "future_credential_activation_requires_separate_bounded_authorized_method": true,
+    "permanent_service_installed": false,
+    "scheduled_task_installed": false,
+    "resident_R060_process_running": false,
+    "key_name": "BG_R060_GATE_A_P256_20261030",
+    "provider": "Microsoft Software Key Storage Provider",
+    "key_scope": "machine",
+    "key_algorithm": "ECDSA P-256",
+    "key_export_policy": "None",
+    "public_spki_sha256": "A5BC4B60466944D2551AD857C3E7ADFB7E7F09FA2754CFD1868025343BBFA714",
+    "key_declared_security_descriptor": "D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGX;;;S-1-5-21-1491054986-3701195505-1690521930-1016)",
+    "worker_can_sign_synthetic_challenge": true,
+    "worker_two_distinct_signatures_verified_by_python_under_elevated_runner": true,
+    "worker_signatures_independent_after_enrollment_but_not_same_pipe_session": true,
+    "owner_medium_process_can_open_key": false,
+    "owner_medium_process_can_write_nonce": false,
+    "full_machine_admin_can_access_key_as_recovery_authority": true,
+    "no_private_key_material_exported_in_test_receipts": true,
+    "software_only_not_HSM_or_Strongbox": true,
+    "on_demand_pipe_server_not_running": true,
+    "temporary_local_pipe_dacl_explicit": true,
+    "server_pipe_reject_remote_flag": true,
+    "independent_remote_host_rejection_not_tested": true,
+    "pipe_authenticated_client_sid": "S-1-5-21-1491054986-3701195505-1690521930-1016",
+    "pipe_owner_sid": "S-1-5-21-1491054986-3701195505-1690521930-1001",
+    "pipe_wrong_sid_denied": true,
+    "pipe_worker_sid_accepted_once": true,
+    "pipe_nonce_replay_denied": true,
+    "pipe_local_session_signature_cryptographically_bound_to_CNG_key": false,
+    "nonce_registry_path": "C:\\ProgramData\\BG_R060_WORKER_ISLAND\\nonce",
+    "nonce_registry_verifier_owned_admin_acl": true,
+    "nonce_accepted_once_replay_denied_and_distinct_accepted_in_three_cold_python_processes": true,
+    "nonce_true_power_reboot_persistence_not_tested": true,
+    "local_effects_only": true
+  },
+  "final_qualified_observations": {
+    "owner_non_elevated": "THE_LAUNCHPAD\\iamhu; effective_is_admin=false",
+    "negative_key_probe": "DENY_KEY_OPEN",
+    "negative_nonce_file_creation": "UnauthorizedAccessException and no probe left behind",
+    "public_key_SHA256": "A5BC4B60466944D2551AD857C3E7ADFB7E7F09FA2754CFD1868025343BBFA714",
+    "account_disabled_independently": true,
+    "worker_group_memberships_reported_empty_under_nonadmin_queries": true,
+    "service_task_census_empty": true,
+    "zero_R060_worker_or_pipe_processes": true,
+    "R056B_existing_owner_key_preserved": true,
+    "R060_key_acl_persistence_verified_by_two_contexts": "Admin installation returned key exists and worker signatures; medium owner cannot open, but independent post-reboot and native key DACL readback remain unqualified.",
+    "R060_IPC_evidence_independent_log": "PASS; worker attempt SID -1016, one acceptance, one replay rejection, wrong owner denied",
+    "installer_status": "LOCAL_IDENTITY_KEY_IPC_NONCE_PROOFS_PASS_PENDING_UNELEVATED_OWNER_NEGATIVE_READBACK",
+    "nonadmin_postcheck_status": "NONADMIN_OWNER_DENIED_KEY_AND_NONCE_WRITES",
+    "derived_acceptance": "LOCAL_BOUNDARY_VERIFIED_AFTER_INDEPENDENT_NONADMIN_READBACK",
+    "native_pb_admission": "NONE"
+  },
+  "Root_and_PB": {
+    "Root_status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "Root_control_plane_effect": "READ_ONLY",
+    "Root_authority_effect": "NONE",
+    "Root_crypto_currentness": "NOT_ESTABLISHED",
+    "PB_runtime_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "PB_runtime_manifest_sha256": "882CD80E717981AEC2FC1194EABC4B82BB46C35E06AEB15CEB9AEED1A9CF146F",
+    "PB_Store_sha256": "A85375FCB35B0ED6CDD1A3F854065E157902854D288DF99279AB7A8C55DD4BE3",
+    "PB_Store_hash_matches_manifest": true,
+    "PB_native_worker_admission": "NONE",
+    "historical_PB_worker_presence_unexpired_observed_before_R060": 0,
+    "R060_check_in_or_presence_effect": false,
+    "R060_claim_or_lease_effect": false,
+    "R060_Task_execution_effect": false,
+    "production_fa21_changes": false,
+    "R056B_provisional_key_untouched": true,
+    "R033_Android_nonbiometric_lane_untouched": true
+  },
+  "upstream_downstream_trace_gap": [
+    {
+      "boundary": "OWNER_PROCESS_TO_WORKER_OS_PRINCIPAL",
+      "upstream": "Two distinct effective SIDs, dedicated non-admin worker; signed synthetic proof demonstrates key accessible under worker; medium owner key open denied.",
+      "downstream": "Can provide a per-worker local credential substrate for a trusted on-demand adapter, not by itself remote caller identity.",
+      "gap": "No postreboot attestation or automated on-demand secure account activation."
+    },
+    {
+      "boundary": "WORKER_TO_LOCAL_PIPE",
+      "upstream": "Native impersonated pipe token verifies SID -1016 against ACL; wrong owner rejected.",
+      "downstream": "Can identify local worker OS caller at trusted pipe boundary.",
+      "gap": "Pipe challenge is echo-only and not cryptographically bound to same session's P-256 key; new adapter must bind exact nonce/key/SID/process/channel."
+    },
+    {
+      "boundary": "VERIFIER_NONCE_DURABILITY",
+      "upstream": "Owner-medium write denied, admin verifier can create atomic records and deny duplicate across cold processes.",
+      "downstream": "Fail-closed replay registry for future verifier.",
+      "gap": "Final owner of verification daemon/broker not defined; verifier must not run as broad administrator merely to write nonce. Power loss/corruption test not done."
+    },
+    {
+      "boundary": "REMOTE_MCP_CALLER_TO_FA21",
+      "upstream": "Root transport remains stdio_local_owner_machine, remote cryptographic principal not qualified.",
+      "downstream": "Remote caller may not obtain authenticated PB session or inherited worker identity.",
+      "gap": "Authenticated remote caller origin independent of submitted JSON-RPC payload remains missing."
+    },
+    {
+      "boundary": "PROOF_VERIFIED_TO_PB_NATIVE_ACCEPTANCE",
+      "upstream": "R059A_R002 verifier validates synthetic proof, local Gate A artifacts staged.",
+      "downstream": "Native admission must bind real worker/process key, caller, epoch/Store, capabilities, grant, expiry, revocation.",
+      "gap": "No PB-native adoption or scheduler/work-custody authority; remains independently gated."
+    }
+  ],
+  "resource_and_lifecycle": {
+    "low_memory_laptop": true,
+    "free_ram_mib_at_final_local_inventory": 895,
+    "resident_daemon_required": false,
+    "OS_service_or_scheduled_task_installed": false,
+    "persistent_OS_artifacts": "Disabled local worker principal; machine CNG key; bounded ProgramData installation, public proof files, two nonce records.",
+    "no_paid_service": true,
+    "rollback_for_gate_A": "Owner-authorized admin removes only R060 key, user profile/account and ProgramData directory after independent SID/sha readback; never remove R056B or other accounts.",
+    "disabling_worker_prevents_immediate_logon": true
+  },
+  "next_transition": {
+    "label": "R061_BOUNDED_AUTHENTICATED_FA21_CALLER_AND_NATIVE_SESSION_INTERFACE_DESIGN",
+    "allow_read_only_and_isolated_candidate_without_new_gate": true,
+    "must_preserve_boundaries": "No fa21 live cutover, PB Store/presence/claim/lease, Root authority, or reactivation of disabled R060 account.",
+    "first_priorities": [
+      "Bridge cryptographic signature to same local pipe nonce + Windows token and trusted verifier session",
+      "Establish truly authenticated remote MCP caller origin independent of caller data",
+      "Bind authenticated adapter receipt to native PB admission with revocation and expiry, without recovering expired historical worker by check_in",
+      "Design owner-controlled on-demand reactivation without storing passwords/secrets in receipts"
+    ],
+    "new_protected_Human_Gate_for_remote_cutover_and_PB_admission": true,
+    "native_PB_authority_effect": "NONE"
+  },
+  "native_acceptance": "NONE",
+  "noncanonical_Brain_evidence_custody_pending": true
+}

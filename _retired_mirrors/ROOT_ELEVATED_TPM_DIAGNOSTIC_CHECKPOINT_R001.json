@@ -1,0 +1,43 @@
+{
+  "schema": "BG_ROOT_ELEVATED_TPM_DIAGNOSTIC_CHECKPOINT_R001",
+  "status": "TPM_PRESENT_READY_CANDIDATE_NOT_QUALIFIED",
+  "observed_at_utc": "2026-10-27T06:08:23.8050878Z",
+  "diagnostic_output": "work/ROOT_ELEVATED_READONLY_TPM_PROVIDER_INVENTORY_R001.json",
+  "diagnostic_output_sha256": "DD7C580080EEFF04C664A8AAAC0D663C7FAD5B43E41216C58B3C5403AF7ECFEF",
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "continuity_match": true,
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "protected_store_mutation": false,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C"
+  },
+  "tpm": {
+    "present": true,
+    "ready": true,
+    "owned": true,
+    "manufacturer": "INTC",
+    "manufacturer_version": "600.7.45.2411",
+    "enabled": true,
+    "activated": true,
+    "auto_provisioning": 0
+  },
+  "available_provider_names": [
+    "Microsoft Platform Crypto Provider",
+    "Microsoft Pluton Cryptographic Provider",
+    "Microsoft Software Key Storage Provider",
+    "Microsoft Smart Card Key Storage Provider"
+  ],
+  "not_proven": [
+    "qualified issuer custody",
+    "non-exportable issuer key bound to the exact Root event",
+    "TPM NV monotonic counter exists and is policy-bound",
+    "independent witness key and receipt",
+    "replay/rollback rejection",
+    "Root registrar adoption"
+  ],
+  "effects_performed": [],
+  "next_safe_action": "Read-only inventory of TPM NV indexes and local policy capabilities, if an owner-approved diagnostic tool is available; stop before provisioning, incrementing, signing, or Root Store mutation.",
+  "rollback": "No protected state changed; retain or delete this noncanonical checkpoint only."
+}

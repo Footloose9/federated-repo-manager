@@ -1,0 +1,17 @@
+{
+  "schema": "BG_M001_R059_TERMINAL_SCM_ROOT_LOCAL_RECOVERY_POINTER_V1",
+  "status": "PASS_R059_EXACT_26_COHERENT_MERGED_ONE_TERMINAL_12_ACTUAL_ROUTE_8_DENIAL_36_NEGATIVE_TESTS_SOURCE_ONLY",
+  "workspace": "ROOT_BRAIN_TERMINAL_R059_MERGED_SCM_RESOURCE_EXECUTION_20261115_F8K2",
+  "manifest": "R059_FINAL_OWNER_LOCAL_MERGED_SCM_RESOURCE_CUSTODY.json",
+  "manifest_sha256": "37B4CEDFBA409C8C93EF5C63BCF8431B13E4039F9EFFEFCA70F2AC6A1BCF7DAC",
+  "read_first": "R059_READ_FIRST_MERGED_ONE_HUB_SCM_RESOURCE_HANDOFF.md",
+  "stage_manifest": "R059_MERGED_R048_26_SOURCE_COHORT.json",
+  "stage_manifest_sha256": "9234EF30EF91811055FFED54D2999D1D6CD92E67236BFAF06FC1F0CD128F2982",
+  "selected_Hub": "R016",
+  "selected_Brain_Code": "R054",
+  "R059_selected": false,
+  "source_only": true,
+  "root_native_accepted": false,
+  "authority_effect": "NONE",
+  "note": "12/12 actual native fixed routes, 8/8 unauthorized refusals, two 18/18 adversarial suites. No GUI selection. R019 selected healthy; R058 real-desktop focus blocker unresolved. DO NOT replay cutover."
+}

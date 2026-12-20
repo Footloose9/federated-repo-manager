@@ -1,0 +1,154 @@
+{
+  "schema": "ROOT_M001_EXACT_RECOVERY_STORAGE_ACCESS_REVIEW_R001",
+  "classification": "OWNER_LOCAL_NONCANONICAL_ADDITIVE_READ_ONLY_INDEPENDENT_CUSTODY_REVIEW",
+  "observed_date_utc": "2026-10-29",
+  "source_scope": "Original Root Brain M001 existing event; exact declared October 24 recovery file; no substitute source or storage rebind",
+  "predecessor": {
+    "checkpoint_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R004_M001_ACCEPTANCE_PREFLIGHT_20261029.json",
+    "checkpoint_sha256": "D1E80AF65D3FD36320B40BDDD98FC7027924F52E0EF85DA05C3A9D3D188B1BE1",
+    "preserved_unchanged": true
+  },
+  "fresh_original_root": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control": "READ_ONLY",
+    "authority": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "continuity_match": true,
+    "fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "existing_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "issuer_custody_qualified": false,
+    "independent_monotonic_witness_qualified": false,
+    "native_registrar_adopted": false
+  },
+  "historical_custody": {
+    "recovery_file": "R:\\ROOT_GENESIS_RECOVERY_STAGING_NONCANONICAL\\M001_POST_GENESIS_BACKUP_20261024\\stage_b_original_root.sqlite",
+    "recovery_file_length_bytes": 12288,
+    "recovery_file_last_write_utc": "2026-10-24T09:21:28Z",
+    "recovery_file_sha256_when_observed": "FBF6DFBC2DA727C585C993354E0A4326B7775BDD8E5B6DDD1B3C26F49EBE1E8A",
+    "observed_fresh_on": "2026-10-27",
+    "observations": [
+      "ROOT_PROJECT_CHECKPOINT_STORE_RECOVERY_RECONCILIATION_R001.json",
+      "ROOT_STORE_RECOVERY_RECONCILIATION_R003.json",
+      "ROOT_STORE_CURRENTNESS_RECONCILIATION_R001.json"
+    ],
+    "historical_file_volume_identity": "NOT_RECORDED_IN_INSPECTED_SOURCES",
+    "historical_root_storage_provider": "UNKNOWN",
+    "integrity_meaning": "Identical recorded bytes at historical observation, not independent witness or current mounting proof"
+  },
+  "current_observation": {
+    "exact_recovery_file_visible": false,
+    "exact_parent_visible": false,
+    "r_drive_filesystem_provider_visible": false,
+    "r_drive_root_visible": false,
+    "r_drive_mounted_volume_visible": false,
+    "r_drive_subst_mapping_visible": false,
+    "r_drive_net_use_mapping_visible": false,
+    "r_drive_mountvol_device_mapping_visible": false,
+    "r_drive_win32_logicaldisk_visible": false,
+    "r_drive_hklm_mounteddevices_entry_visible": false,
+    "observable_fs_drives": [
+      "C:",
+      "F:",
+      "G:",
+      "I:"
+    ],
+    "other_drive_filesystem_root_inspection": "Root-level only; F removable exFAT, no exact recovery staging root in sampled drive root paths",
+    "live_store_present": true,
+    "live_store_path": "C:\\Users\\iamhu\\AppData\\Local\\RootBrainGenesis\\lifecycle\\original_root_stage_b.sqlite",
+    "live_store_length_bytes": 12288,
+    "live_store_sha256": "FBF6DFBC2DA727C585C993354E0A4326B7775BDD8E5B6DDD1B3C26F49EBE1E8A",
+    "live_store_byte_continuity_pass": true,
+    "exact_recovery_current_hash": "UNKNOWN_UNAVAILABLE",
+    "backup_contents_deleted": "NOT_ESTABLISHED",
+    "original_volume_detached": "POSSIBLE_NOT_PROVEN",
+    "per_user_alias_absent_in_tool_session": "OBSERVED",
+    "no_drive_remount_performed": true,
+    "no_substitute_backup_created": true
+  },
+  "independent_M001_preflight": {
+    "M002": "BOUND_EVENT_PUBLIC_SIGNATURE_VALID_UNWITNESSED",
+    "unittest": "2_OF_2_PASS",
+    "internal_negative_checks": [
+      "source_substitution",
+      "stale_generation",
+      "replay",
+      "counterfeit_issuer",
+      "ordinary_nv_as_counter",
+      "rollback_failure"
+    ],
+    "six_negatives": "FAIL_CLOSED_ALL_SIX",
+    "ordinary_tpm_indexes": "4_OF_4_TPM_NT_ORDINARY_NOT_COUNTERS",
+    "preflight_script_sha256": "BC9401D498DF3E68AA4AAEFEEE50D00A3E406ED9434D3F5F692FFB0AEB293991",
+    "test_script_sha256": "5CA6CAAB1FC604D462309567D4CEA583718B7038E003B1C7FAC8C014188DE53B",
+    "important_preflight_scope": "R002 validate_candidate explicitly refuses recovery_store_present=true or bytes_match=true. If the exact original backup becomes available, this branch is not a general acceptance oracle; create a separately reviewed successor that verifies recovered custody before any gate change. Preserve R002 negative tests."
+  },
+  "source_manifest": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_STORE_RECOVERY_RECONCILIATION_R001.json",
+      "sha256": "B6434036B71DC115E5180EDE7B34A825F057A4A9AD4D00F8A55DE5E5D3EB3B27"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_STORE_CURRENTNESS_RECONCILIATION_R001.json",
+      "sha256": "BC4EA665CF8E202472EBF48BBBEBB97810BB7681098DE8AAF1E4A80BFD544874"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_STORE_RECOVERY_RECONCILIATION_R003.json",
+      "sha256": "138156AEFAFA3A1852548D9613C090CE9F5A3DA61E1C33DCC2110EFED9E6D150"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R004_M001_ACCEPTANCE_PREFLIGHT_20261029.json",
+      "sha256": "D1E80AF65D3FD36320B40BDDD98FC7027924F52E0EF85DA05C3A9D3D188B1BE1"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_M001_ISSUER_WITNESS_ACCEPTANCE_PREFLIGHT_R002_20261029.json",
+      "sha256": "5BE99D64AADDF4E420A6F57A60C5094368F39A8BCB7CEA69573DB0BC854F0CDA"
+    }
+  ],
+  "qualification": {
+    "exact_custody_current": "UNKNOWN_NOT_ACCESSIBLE_FROM_THIS_SESSION",
+    "confidence_about_loss": "NO_LOSS_CONCLUSION_PERMITTED",
+    "issuer_custody": "NOT_QUALIFIED",
+    "witness": "NOT_QUALIFIED",
+    "root_currentness": "NOT_ESTABLISHED",
+    "next_safe_resolution": "Recover original R: storage identity/mount provenance from owner-authoritative evidence, without assigning a letter or fabricating backup; confirm same declared file and qualified custody provenance if the original storage reappears.",
+    "stop_conditions": [
+      "R: mapping provider and original volume identity remain unknown",
+      "Only a similarly named or hash-matching copy is found, not the declared source",
+      "Original file metadata or digest mismatches historical record",
+      "Operation requires mounting, remapping, credentials, TPM, signing, protected Root/PB writes, or deletions without separate authorization"
+    ],
+    "exact_source_reappearance_proof": [
+      "Independently identify original storage provider, volume identity and mapping/attach provenance",
+      "Reobserve exact original declared file, no rename, rebind or synthetic substitute",
+      "Verify length 12288 and historical recorded SHA-256 against original source",
+      "Verify custody domain/rollback isolation separately; matching bytes alone do not establish independence",
+      "Cold-process receipt, separate reviewer and new source-custody acceptance successor; never silently mutate R002 preflight"
+    ]
+  },
+  "parallel_safe_tasks": {
+    "H1": "Distinct-host planning and exact portable source package hashes only; no same-host portability claim",
+    "Project_Brain": "Fresh native current attachment discovery only; R008 UNKNOWN until current manifests/Store/claims/scheduler accepted",
+    "device": "No-effects L0 row parity qualification; formal 0/29 retained",
+    "browser_B1": "R005 source policy PASS; updated Chrome runtime UNKNOWN; no new profile",
+    "hyperfabric_personal_bot": "Separate paper-only, no funded actions",
+    "Fabrica_Ubiquity_SoHo": "Separate source/authority boundaries; no new freshness established"
+  },
+  "effects": {
+    "root_store_mutated": false,
+    "original_recovery_store_mutated": false,
+    "r_drive_mapping_created": false,
+    "original_backup_substituted": false,
+    "key_or_tpm_counter_created": false,
+    "signing_performed": false,
+    "independent_witness_claimed": false,
+    "pb_store_mutated": false,
+    "vendor_fallback_disconnected": false,
+    "trading_performed": false
+  },
+  "human_gate": {
+    "currently_actionable": false,
+    "future_exact_owner_action": "Only after original R: storage device/provider identity is independently established; any mount, device attachment or privileged recovery is separately approved. Signing, issuer provisioning and TPM witness remain separately gated."
+  },
+  "next_work": "Bounded read-only R: storage origin audit using known trusted historical source; if no qualified provenance, stop and select independent Root H1/L0 or PB freshness task. Do not loop M001 preflight against unchanged missing path.",
+  "rollback": "Only this additive review file may be superseded or removed; original source manifests, protected live Store, recovery evidence and vendor fallbacks must remain unchanged."
+}

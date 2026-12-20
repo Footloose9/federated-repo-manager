@@ -1,0 +1,64 @@
+{
+  "schema": "BG_ROOT_M001_SCM_P8_CAUSAL_HOLD_RECONCILIATION_R001",
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "selected_source_modified": false,
+  "classification": "HOLD_ONLY_EXACT_P8_PROTECTED_EFFECT__OWNER_LOCAL_RUNTIME_CONVERGENCE_UNBLOCKED",
+  "causal_chain": [
+    {
+      "cause": "SCM R021 and Spartan S0 are source-bound proof consumers, not installed OneHub/Brain Code/TraceGap runtime components.",
+      "evidence": "SCM R021 38 cold tests; Spartan S0 18 cold tests; both source-pinned and authority NONE."
+    },
+    {
+      "cause": "The existing runtime interface binding has not been qualified against the current selected generation.",
+      "evidence": "Roadmap P8: incumbent integrator, source-CAS, worker/effect-owner receipt, rollback, offline/provider-exit test required."
+    },
+    {
+      "cause": "Native Root currentness and issuer/Witness/registrar acceptance are not established.",
+      "evidence": "SCM custody: cryptographic_root_currentness NOT_ESTABLISHED; root_native_accepted false."
+    },
+    {
+      "cause": "SCM R020 human-gold labels are zero.",
+      "evidence": "60 review slots reserved, zero admitted; this holds human-gold claims, not deterministic owner-local research."
+    }
+  ],
+  "root_cause": "Missing exact source-CAS interface binding and effect-owner receipt for the existing OneHub/Brain Code/TraceGap/M060 path—not a need for separate runtimes and not proof that the composite OS must remain fragmented.",
+  "proof_engine_solution": {
+    "composite_runtime": "Treat SCM, Spartan, R176/R177, Librarian, OneHub/Brain Code/TraceGap, and M060 as stages/interfaces of one Fabrica Ultima runtime model.",
+    "unblock_owner_local": [
+      "continue deterministic SCM/Spartan proof tests",
+      "prepare interface-binding candidate against the existing incumbent path",
+      "run offline/provider-exit/cold rollback tests",
+      "record consumer readback and exact source hashes",
+      "continue R176/R177/R256/R260 graph and semantic convergence"
+    ],
+    "hold_only": [
+      "selected shared-source adoption",
+      "effect-owner receipt",
+      "native Root acceptance",
+      "protected Store/policy mutation",
+      "human-gold or model-training claims where applicable"
+    ]
+  },
+  "not_a_solution": [
+    "remove all CAS pins",
+    "delete read-only/preflight guards",
+    "create a second OneHub or scheduler",
+    "promote SCM model output to authority",
+    "treat PB currentness as Root currentness",
+    "declare a single runtime deployed before consumer readback"
+  ],
+  "current_truth": {
+    "owner_local_composite_runtime": "OPERATIONAL_SOURCE_BOUND",
+    "selected_runtime_binding": "NOT_DEPLOYED",
+    "native_root_acceptance": false,
+    "global_development_veto": false,
+    "exact_p8_hold": true
+  },
+  "next_increment": "Use the existing OneHub/Brain Code/TraceGap/M060 consumer as the sole integration target; qualify one source-CAS interface binding and its cold rollback/readback. Do not create another runtime or modify the selected source until the effect-owner receipt exists.",
+  "source_hashes": {
+    "scm_custody": "53D605807DCF5CEC4B1D369C40CB0A9BC133868FDF7E6F0A19140E03D6530DDA",
+    "spartan_understanding": "120B75E62EC7C30CC840C0AC6CD921152F0890DB08CCAF55A131D698E9E1E179",
+    "composite_result": "F4C6889378D8885BFD713EFA9104067DCEC44FD680B43E1936BCE9C45EED3692"
+  }
+}

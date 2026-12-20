@@ -228,3 +228,58 @@ if __name__ == '__main__':
     print(f"\nVICReg stats Challenge A: {scm.vicreg_stats(repr_a)}")
     print(f"VICReg stats identical: {scm.vicreg_stats([[1,2],[1,2],[1,2]])}")
     print(f"VICReg stats zero: {scm.vicreg_stats([[0,0],[0,0],[0,0]])}")
+
+
+# Import Capability for registration
+from Core.events import Capability
+
+
+def get_capabilities() -> list[Capability]:
+    """Return SCM Faculty capabilities for registration in TransferEngine."""
+    return [
+        Capability(
+            name="scm.gram_matrix_computation",
+            faculty="scm",
+            input_contract="VectorSet",
+            output_contract="GramMatrix",
+            description="Compute exact integer Gram matrices for structural equivalence verification",
+            version="1.0.0",
+            provides=("gram_matrix", "exact_computation"),
+        ),
+        Capability(
+            name="scm.structural_equivalence",
+            faculty="scm",
+            input_contract="RepresentationPair",
+            output_contract="EquivalenceProof",
+            description="Verify structural equivalence between different representations (Challenge A)",
+            version="1.0.0",
+            provides=("structural_equivalence", "challenge_a_verification"),
+        ),
+        Capability(
+            name="scm.collapse_detection",
+            faculty="scm",
+            input_contract="RepresentationSequence",
+            output_contract="CollapseReport",
+            description="Detect representation collapse from excessive assimilation (Challenge B)",
+            version="1.0.0",
+            provides=("collapse_detection", "challenge_b_detection"),
+        ),
+        Capability(
+            name="scm.vicreg_analysis",
+            faculty="scm",
+            input_contract="EmbeddingBatch",
+            output_contract="VICRegMetrics",
+            description="VICReg-style invariance/covariance analysis of representations",
+            version="1.0.0",
+            provides=("vicreg_analysis", "invariance_covariance"),
+        ),
+        Capability(
+            name="scm.orthogonalization",
+            faculty="scm",
+            input_contract="VectorBasis",
+            output_contract="OrthonormalBasis",
+            description="Gram-Schmidt orthogonalization for basis transformation",
+            version="1.0.0",
+            provides=("orthogonalization", "basis_transformation"),
+        ),
+    ]

@@ -1,0 +1,963 @@
+{
+  "scope": "Inventory filename candidates only, not function count or qualification.",
+  "groups": {
+    "fabrica_ultima_math_fabric.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\fabrica_ultima_math_fabric.py",
+        "bytes": 84520
+      }
+    ],
+    "research_handoff_static_mathematics_r001_20261212.md": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\RESEARCH_HANDOFF_STATIC_MATHEMATICS_R001_20261212.md",
+        "bytes": 63872
+      }
+    ],
+    "root_m001_knowledge_landscape_recursive_control_omniscience_architecture_r001_20261201.md": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_KNOWLEDGE_LANDSCAPE_RECURSIVE_CONTROL_OMNISCIENCE_ARCHITECTURE_R001_20261201.md",
+        "bytes": 7490
+      }
+    ],
+    "root_m001_knowledge_landscape_recursive_control_omniscience_reconciliation_r001_20261201.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_KNOWLEDGE_LANDSCAPE_RECURSIVE_CONTROL_OMNISCIENCE_RECONCILIATION_R001_20261201.json",
+        "bytes": 21289
+      }
+    ],
+    "test_math_faculty_assimilation_r004.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_math_faculty_assimilation_r004.py",
+        "bytes": 3978
+      }
+    ],
+    "test_math_runtime_ingestion_r003.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_math_runtime_ingestion_r003.py",
+        "bytes": 3528
+      }
+    ],
+    "mathlib_equiv_defs.lean": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\J70JOINT_ACTIVATION_COMPOSITION_R004\\ARIADNE_R014_CROSS_WORKSTREAM_MODEL_LIFECYCLE_R001_20261129\\R059_DOMAIN_REFERENCE_CANDIDATE\\mathlib_equiv_defs.lean",
+        "bytes": 42273
+      }
+    ],
+    "mathlib_set_defs.lean": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\J70JOINT_ACTIVATION_COMPOSITION_R004\\ARIADNE_R014_CROSS_WORKSTREAM_MODEL_LIFECYCLE_R001_20261129\\R059_DOMAIN_REFERENCE_CANDIDATE\\mathlib_set_defs.lean",
+        "bytes": 11577
+      }
+    ],
+    "r004_independent_source_math_auditor.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_OFFLINE_PREPARATION_R004_20261111_M7C5\\r004_independent_source_math_auditor.py",
+        "bytes": 7641
+      }
+    ],
+    "draft_mathematical_alignment_specification.md": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_GOD_MODE_SOVEREIGN_CORE_DRAFT_R002_20261130\\DRAFT_MATHEMATICAL_ALIGNMENT_SPECIFICATION.md",
+        "bytes": 4108
+      }
+    ],
+    "fixture_math.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_BRAIN_CODE_R066_MULTI_REPO_MODEL_PROPOSAL_TRANSACTION_20261117_J6K9\\admissions\\fixture_math.json",
+        "bytes": 680
+      }
+    ],
+    "r066matha.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_BRAIN_CODE_R066_MULTI_REPO_MODEL_PROPOSAL_TRANSACTION_20261117_J6K9\\contexts\\R066MathA.json",
+        "bytes": 724
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_BRAIN_CODE_R066_MULTI_REPO_MODEL_PROPOSAL_TRANSACTION_20261117_J6K9\\policies\\R066MathA.json",
+        "bytes": 1133
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_BRAIN_CODE_R066_MULTI_REPO_MODEL_PROPOSAL_TRANSACTION_20261117_J6K9\\proposals\\R066MathA.json",
+        "bytes": 894
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_BRAIN_CODE_R066_MULTI_REPO_MODEL_PROPOSAL_TRANSACTION_20261117_J6K9\\reviews\\R066MathA.json",
+        "bytes": 1503
+      }
+    ],
+    "r066mathe.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_BRAIN_CODE_R066_MULTI_REPO_MODEL_PROPOSAL_TRANSACTION_20261117_J6K9\\contexts\\R066MathE.json",
+        "bytes": 724
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_BRAIN_CODE_R066_MULTI_REPO_MODEL_PROPOSAL_TRANSACTION_20261117_J6K9\\policies\\R066MathE.json",
+        "bytes": 1133
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_BRAIN_CODE_R066_MULTI_REPO_MODEL_PROPOSAL_TRANSACTION_20261117_J6K9\\proposals\\R066MathE.json",
+        "bytes": 894
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_BRAIN_CODE_R066_MULTI_REPO_MODEL_PROPOSAL_TRANSACTION_20261117_J6K9\\reviews\\R066MathE.json",
+        "bytes": 1503
+      }
+    ],
+    "r066matha.qualified.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_BRAIN_CODE_R066_MULTI_REPO_MODEL_PROPOSAL_TRANSACTION_20261117_J6K9\\reviews\\R066MathA.qualified.json",
+        "bytes": 478
+      }
+    ],
+    "r066mathe.qualified.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_BRAIN_CODE_R066_MULTI_REPO_MODEL_PROPOSAL_TRANSACTION_20261117_J6K9\\reviews\\R066MathE.qualified.json",
+        "bytes": 478
+      }
+    ],
+    "r018_math_qa.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_FABRICA_BLENDER_R018_RECURSIVE_TRANSFORM_20261126_H8Q4\\R018_MATH_QA.json",
+        "bytes": 1487
+      }
+    ],
+    "unified_duality_mathematical_specification.md": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HUMAN_PRINCIPAL_GOVERNANCE_AUDIT_20261125\\RESEARCH_UNIFIED_DUALITY_R001_20261125\\UNIFIED_DUALITY_MATHEMATICAL_SPECIFICATION.md",
+        "bytes": 19827
+      }
+    ],
+    "math_scm_qualified_knowledge_aba15db923e1f79a50e7bf699e3c1f47f71a85257a559428253b00bb6a757fe5.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\math_scm_qualified_knowledge_ABA15DB923E1F79A50E7BF699E3C1F47F71A85257A559428253B00BB6A757FE5.json",
+        "bytes": 2790
+      }
+    ],
+    "r045_actual_composed_math_portal_diagnostics_20261212.txt": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\R045_ACTUAL_COMPOSED_MATH_PORTAL_DIAGNOSTICS_20261212.txt",
+        "bytes": 3416
+      }
+    ],
+    "r045_actual_composed_math_portal_response_20261212.txt": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\R045_ACTUAL_COMPOSED_MATH_PORTAL_RESPONSE_20261212.txt",
+        "bytes": 228192
+      }
+    ],
+    "root_m001_hybrid_intelligence_math_capability_composition_r044_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\ROOT_M001_HYBRID_INTELLIGENCE_MATH_CAPABILITY_COMPOSITION_R044_20261212.json",
+        "bytes": 10817
+      }
+    ],
+    "root_m001_hybrid_intelligence_math_graph_convergence_r041_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\ROOT_M001_HYBRID_INTELLIGENCE_MATH_GRAPH_CONVERGENCE_R041_20261212.json",
+        "bytes": 4224
+      }
+    ],
+    "root_m001_hybrid_intelligence_math_reciprocal_application_r043_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\ROOT_M001_HYBRID_INTELLIGENCE_MATH_RECIPROCAL_APPLICATION_R043_20261212.json",
+        "bytes": 1691
+      }
+    ],
+    "root_m001_hybrid_intelligence_math_scm_causal_transfer_r042_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\ROOT_M001_HYBRID_INTELLIGENCE_MATH_SCM_CAUSAL_TRANSFER_R042_20261212.json",
+        "bytes": 1688
+      }
+    ],
+    "root_m001_hybrid_intelligence_math_scm_cross_transfer_r033_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\ROOT_M001_HYBRID_INTELLIGENCE_MATH_SCM_CROSS_TRANSFER_R033_20261212.json",
+        "bytes": 2533
+      }
+    ],
+    "root_m001_hybrid_intelligence_math_verification_integrity_r039_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYBRID_SYSTEM_PORTAL_R001_20261201\\ROOT_M001_HYBRID_INTELLIGENCE_MATH_VERIFICATION_INTEGRITY_R039_20261212.json",
+        "bytes": 3178
+      }
+    ],
+    "math_fabric_elastic_retention_successor_candidate_r002_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\math_fabric_elastic_retention_successor_candidate_r002_20261212.py",
+        "bytes": 74914
+      }
+    ],
+    "math_fabric_graph_backend_parity_candidate_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\math_fabric_graph_backend_parity_candidate_r001_20261212.py",
+        "bytes": 81929
+      }
+    ],
+    "math_fabric_graph_ingestion_successor_candidate_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\math_fabric_graph_ingestion_successor_candidate_r001_20261212.py",
+        "bytes": 76432
+      }
+    ],
+    "math_fabric_occurrence_continuity_successor_candidate_r003_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\math_fabric_occurrence_continuity_successor_candidate_r003_20261212.py",
+        "bytes": 76259
+      }
+    ],
+    "math_fabric_occurrence_continuity_successor_candidate_r004_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\math_fabric_occurrence_continuity_successor_candidate_r004_20261212.py",
+        "bytes": 78108
+      }
+    ],
+    "math_fabric_occurrence_continuity_successor_candidate_r005_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\math_fabric_occurrence_continuity_successor_candidate_r005_20261212.py",
+        "bytes": 80433
+      }
+    ],
+    "math_fabric_occurrence_continuity_successor_candidate_r006_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\math_fabric_occurrence_continuity_successor_candidate_r006_20261212.py",
+        "bytes": 82286
+      }
+    ],
+    "r002_tandem_mathematical_assimilation_receipt_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATHEMATICAL_ASSIMILATION_RECEIPT_R001_20261212.json",
+        "bytes": 11098
+      }
+    ],
+    "r002_tandem_mathematical_assimilation_receipt_r002_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATHEMATICAL_ASSIMILATION_RECEIPT_R002_20261212.json",
+        "bytes": 8766
+      }
+    ],
+    "r002_tandem_mathematical_knowledge_projection_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATHEMATICAL_KNOWLEDGE_PROJECTION_R001_20261212.json",
+        "bytes": 37813
+      }
+    ],
+    "r002_tandem_mathematical_knowledge_projection_r002_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATHEMATICAL_KNOWLEDGE_PROJECTION_R002_20261212.json",
+        "bytes": 41049
+      }
+    ],
+    "r002_tandem_mathematical_m060_ledger_r001_historical_preimage_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATHEMATICAL_M060_LEDGER_R001_HISTORICAL_PREIMAGE_20261212.json",
+        "bytes": 1756
+      }
+    ],
+    "r002_tandem_mathematical_m060_ledger_three_ack_preimage_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATHEMATICAL_M060_LEDGER_THREE_ACK_PREIMAGE_20261212.json",
+        "bytes": 5032
+      }
+    ],
+    "r002_tandem_mathematical_m060_ledger_two_ack_preimage_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATHEMATICAL_M060_LEDGER_TWO_ACK_PREIMAGE_20261212.json",
+        "bytes": 3444
+      }
+    ],
+    "r002_tandem_mathematical_m060_scoped_ack_ledger_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATHEMATICAL_M060_SCOPED_ACK_LEDGER_R001_20261212.json",
+        "bytes": 6685
+      }
+    ],
+    "r002_tandem_math_corpus_content_review_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_CORPUS_CONTENT_REVIEW_R001_20261212.json",
+        "bytes": 11949
+      }
+    ],
+    "r002_tandem_math_coverage_adversarial_review_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_COVERAGE_ADVERSARIAL_REVIEW_R001_20261212.json",
+        "bytes": 3205
+      }
+    ],
+    "r002_tandem_math_coverage_custody_r006_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_COVERAGE_CUSTODY_R006_20261212.json",
+        "bytes": 1246
+      }
+    ],
+    "r002_tandem_math_coverage_qualification_r006_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_COVERAGE_QUALIFICATION_R006_20261212.json",
+        "bytes": 1755
+      }
+    ],
+    "r002_tandem_math_cursor_custody_r005_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_CURSOR_CUSTODY_R005_20261212.json",
+        "bytes": 1179
+      }
+    ],
+    "r002_tandem_math_cursor_qualification_r005_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_CURSOR_QUALIFICATION_R005_20261212.json",
+        "bytes": 1619
+      }
+    ],
+    "r002_tandem_math_elastic_retention_qualification_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_ELASTIC_RETENTION_QUALIFICATION_R001_20261212.json",
+        "bytes": 1425
+      }
+    ],
+    "r002_tandem_math_graph_ingestion_qualification_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_GRAPH_INGESTION_QUALIFICATION_R001_20261212.json",
+        "bytes": 26955
+      }
+    ],
+    "r002_tandem_math_lemma_dependency_research_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_LEMMA_DEPENDENCY_RESEARCH_R001_20261212.json",
+        "bytes": 6596
+      }
+    ],
+    "r002_tandem_math_occurrence_journal_qualification_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_OCCURRENCE_JOURNAL_QUALIFICATION_R001_20261212.json",
+        "bytes": 2292
+      }
+    ],
+    "r002_tandem_math_rebase_custody_r004_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_REBASE_CUSTODY_R004_20261212.json",
+        "bytes": 1541
+      }
+    ],
+    "r002_tandem_math_rebase_qualification_r004_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_REBASE_QUALIFICATION_R004_20261212.json",
+        "bytes": 1665
+      }
+    ],
+    "r002_tandem_math_theorem_deductive_research_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_MATH_THEOREM_DEDUCTIVE_RESEARCH_R001_20261212.json",
+        "bytes": 6693
+      }
+    ],
+    "r002_tandem_recursive_mathematics_research_cross_reference_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_RECURSIVE_MATHEMATICS_RESEARCH_CROSS_REFERENCE_20261212.json",
+        "bytes": 31251
+      }
+    ],
+    "r002_tandem_scm_finite_math_abstraction_lattice_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_ABSTRACTION_LATTICE_R001_20261212.py",
+        "bytes": 237707
+      }
+    ],
+    "r002_tandem_scm_finite_math_abstraction_path_closure_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_ABSTRACTION_PATH_CLOSURE_R001_20261212.py",
+        "bytes": 207339
+      }
+    ],
+    "r002_tandem_scm_finite_math_adaptive_inquiry_depth_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_ADAPTIVE_INQUIRY_DEPTH_R001_20261212.py",
+        "bytes": 182498
+      }
+    ],
+    "r002_tandem_scm_finite_math_batch_computation_reuse_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_BATCH_COMPUTATION_REUSE_R001_20261212.json",
+        "bytes": 112427
+      }
+    ],
+    "r002_tandem_scm_finite_math_batch_computation_reuse_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_BATCH_COMPUTATION_REUSE_R001_20261212.py",
+        "bytes": 251450
+      }
+    ],
+    "r002_tandem_scm_finite_math_branching_understanding_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_BRANCHING_UNDERSTANDING_R001_20261212.json",
+        "bytes": 92073
+      }
+    ],
+    "r002_tandem_scm_finite_math_branching_understanding_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_BRANCHING_UNDERSTANDING_R001_20261212.py",
+        "bytes": 275895
+      }
+    ],
+    "r002_tandem_scm_finite_math_branching_understanding_test_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_BRANCHING_UNDERSTANDING_TEST_R001_20261212.py",
+        "bytes": 6717
+      }
+    ],
+    "r002_tandem_scm_finite_math_compositional_sufficiency_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_COMPOSITIONAL_SUFFICIENCY_R001_20261212.py",
+        "bytes": 202673
+      }
+    ],
+    "r002_tandem_scm_finite_math_conditional_inquiry_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_CONDITIONAL_INQUIRY_R001_20261212.py",
+        "bytes": 177601
+      }
+    ],
+    "r002_tandem_scm_finite_math_conservative_composition_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_CONSERVATIVE_COMPOSITION_R001_20261212.py",
+        "bytes": 111651
+      }
+    ],
+    "r002_tandem_scm_finite_math_conservative_dynamics_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_CONSERVATIVE_DYNAMICS_R001_20261212.py",
+        "bytes": 105903
+      }
+    ],
+    "r002_tandem_scm_finite_math_consistent_correspondence_alternatives_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_CONSISTENT_CORRESPONDENCE_ALTERNATIVES_R001_20261212.py",
+        "bytes": 167342
+      }
+    ],
+    "r002_tandem_scm_finite_math_correspondence_network_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_CORRESPONDENCE_NETWORK_R001_20261212.py",
+        "bytes": 162323
+      }
+    ],
+    "r002_tandem_scm_finite_math_cross_domain_distinction_frontier_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_CROSS_DOMAIN_DISTINCTION_FRONTIER_R001_20261212.py",
+        "bytes": 196811
+      }
+    ],
+    "r002_tandem_scm_finite_math_cross_family_synthesis_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_CROSS_FAMILY_SYNTHESIS_R001_20261212.json",
+        "bytes": 68817
+      }
+    ],
+    "r002_tandem_scm_finite_math_cross_family_synthesis_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_CROSS_FAMILY_SYNTHESIS_R001_20261212.py",
+        "bytes": 9117
+      }
+    ],
+    "r002_tandem_scm_finite_math_durable_reference_replay_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_DURABLE_REFERENCE_REPLAY_R001_20261212.json",
+        "bytes": 1140
+      }
+    ],
+    "r002_tandem_scm_finite_math_durable_reference_replay_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_DURABLE_REFERENCE_REPLAY_R001_20261212.py",
+        "bytes": 6637
+      }
+    ],
+    "r002_tandem_scm_finite_math_durable_reference_replay_r002_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_DURABLE_REFERENCE_REPLAY_R002_20261212.json",
+        "bytes": 1622
+      }
+    ],
+    "r002_tandem_scm_finite_math_durable_reference_replay_r002_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_DURABLE_REFERENCE_REPLAY_R002_20261212.py",
+        "bytes": 10033
+      }
+    ],
+    "r002_tandem_scm_finite_math_evidence_inquiry_comparison_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_EVIDENCE_INQUIRY_COMPARISON_R001_20261212.py",
+        "bytes": 143573
+      }
+    ],
+    "r002_tandem_scm_finite_math_faculty_transfer_reference_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_FACULTY_TRANSFER_REFERENCE_20261212.json",
+        "bytes": 79934
+      }
+    ],
+    "r002_tandem_scm_finite_math_frontier_boundary_reuse_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_FRONTIER_BOUNDARY_REUSE_R001_20261212.json",
+        "bytes": 1539
+      }
+    ],
+    "r002_tandem_scm_finite_math_frontier_boundary_reuse_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_FRONTIER_BOUNDARY_REUSE_R001_20261212.py",
+        "bytes": 292271
+      }
+    ],
+    "r002_tandem_scm_finite_math_frontier_boundary_reuse_test_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_FRONTIER_BOUNDARY_REUSE_TEST_R001_20261212.py",
+        "bytes": 5497
+      }
+    ],
+    "r002_tandem_scm_finite_math_hierarchical_contribution_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_HIERARCHICAL_CONTRIBUTION_R001_20261212.py",
+        "bytes": 87838
+      }
+    ],
+    "r002_tandem_scm_finite_math_historical_recoverability_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_HISTORICAL_RECOVERABILITY_R001_20261212.py",
+        "bytes": 122546
+      }
+    ],
+    "r002_tandem_scm_finite_math_information_comparison_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_INFORMATION_COMPARISON_R001_20261212.py",
+        "bytes": 71206
+      }
+    ],
+    "r002_tandem_scm_finite_math_information_complementarity_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_INFORMATION_COMPLEMENTARITY_R001_20261212.py",
+        "bytes": 75604
+      }
+    ],
+    "r002_tandem_scm_finite_math_information_projection_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_INFORMATION_PROJECTION_R001_20261212.py",
+        "bytes": 65764
+      }
+    ],
+    "r002_tandem_scm_finite_math_inquiry_cost_depth_frontier_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_INQUIRY_COST_DEPTH_FRONTIER_R001_20261212.py",
+        "bytes": 187025
+      }
+    ],
+    "r002_tandem_scm_finite_math_learning_reference_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_LEARNING_REFERENCE_20261212.json",
+        "bytes": 78672
+      }
+    ],
+    "r002_tandem_scm_finite_math_lineage_consumption_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_LINEAGE_CONSUMPTION_R001_20261212.json",
+        "bytes": 22791
+      }
+    ],
+    "r002_tandem_scm_finite_math_lineage_consumption_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_LINEAGE_CONSUMPTION_R001_20261212.py",
+        "bytes": 7648
+      }
+    ],
+    "r002_tandem_scm_finite_math_linear_observability_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_LINEAR_OBSERVABILITY_R001_20261212.py",
+        "bytes": 60522
+      }
+    ],
+    "r002_tandem_scm_finite_math_minimal_historical_preservation_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_MINIMAL_HISTORICAL_PRESERVATION_R001_20261212.py",
+        "bytes": 127651
+      }
+    ],
+    "r002_tandem_scm_finite_math_model_correspondence_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_MODEL_CORRESPONDENCE_R001_20261212.py",
+        "bytes": 148794
+      }
+    ],
+    "r002_tandem_scm_finite_math_multilateral_information_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_MULTILATERAL_INFORMATION_R001_20261212.py",
+        "bytes": 79791
+      }
+    ],
+    "r002_tandem_scm_finite_math_multitarget_preservation_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_MULTITARGET_PRESERVATION_R001_20261212.py",
+        "bytes": 133154
+      }
+    ],
+    "r002_tandem_scm_finite_math_nested_conservation_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_NESTED_CONSERVATION_R001_20261212.py",
+        "bytes": 55477
+      }
+    ],
+    "r002_tandem_scm_finite_math_nested_spiral_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_NESTED_SPIRAL_R001_20261212.py",
+        "bytes": 50942
+      }
+    ],
+    "r002_tandem_scm_finite_math_nested_transformation_quotients_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_NESTED_TRANSFORMATION_QUOTIENTS_R001_20261212.py",
+        "bytes": 232043
+      }
+    ],
+    "r002_tandem_scm_finite_math_observation_contribution_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_OBSERVATION_CONTRIBUTION_R001_20261212.py",
+        "bytes": 83073
+      }
+    ],
+    "r002_tandem_scm_finite_math_overlapping_contribution_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_OVERLAPPING_CONTRIBUTION_R001_20261212.py",
+        "bytes": 93762
+      }
+    ],
+    "r002_tandem_scm_finite_math_partial_distinction_frontier_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PARTIAL_DISTINCTION_FRONTIER_R001_20261212.py",
+        "bytes": 191741
+      }
+    ],
+    "r002_tandem_scm_finite_math_path_perspective_preservation_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PATH_PERSPECTIVE_PRESERVATION_R001_20261212.json",
+        "bytes": 11016
+      }
+    ],
+    "r002_tandem_scm_finite_math_path_perspective_preservation_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PATH_PERSPECTIVE_PRESERVATION_R001_20261212.py",
+        "bytes": 282720
+      }
+    ],
+    "r002_tandem_scm_finite_math_path_perspective_preservation_test_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PATH_PERSPECTIVE_PRESERVATION_TEST_R001_20261212.py",
+        "bytes": 5984
+      }
+    ],
+    "r002_tandem_scm_finite_math_perspective_continuity_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PERSPECTIVE_CONTINUITY_R001_20261212.json",
+        "bytes": 5645
+      }
+    ],
+    "r002_tandem_scm_finite_math_perspective_continuity_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PERSPECTIVE_CONTINUITY_R001_20261212.py",
+        "bytes": 286736
+      }
+    ],
+    "r002_tandem_scm_finite_math_perspective_continuity_test_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PERSPECTIVE_CONTINUITY_TEST_R001_20261212.py",
+        "bytes": 6753
+      }
+    ],
+    "r002_tandem_scm_finite_math_provenance_generations_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PROVENANCE_GENERATIONS_R001_20261212.json",
+        "bytes": 25485
+      }
+    ],
+    "r002_tandem_scm_finite_math_provenance_generations_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PROVENANCE_GENERATIONS_R001_20261212.py",
+        "bytes": 261511
+      }
+    ],
+    "r002_tandem_scm_finite_math_provenance_generations_test_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PROVENANCE_GENERATIONS_TEST_R001_20261212.py",
+        "bytes": 7183
+      }
+    ],
+    "r002_tandem_scm_finite_math_provenance_supports_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PROVENANCE_SUPPORTS_R001_20261212.json",
+        "bytes": 6996
+      }
+    ],
+    "r002_tandem_scm_finite_math_provenance_supports_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PROVENANCE_SUPPORTS_R001_20261212.py",
+        "bytes": 256947
+      }
+    ],
+    "r002_tandem_scm_finite_math_provenance_supports_test_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_PROVENANCE_SUPPORTS_TEST_R001_20261212.py",
+        "bytes": 6346
+      }
+    ],
+    "r002_tandem_scm_finite_math_refinement_discovery_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_REFINEMENT_DISCOVERY_R001_20261212.py",
+        "bytes": 155294
+      }
+    ],
+    "r002_tandem_scm_finite_math_relational_decomposition_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_RELATIONAL_DECOMPOSITION_R001_20261212.py",
+        "bytes": 244240
+      }
+    ],
+    "r002_tandem_scm_finite_math_relational_dependencies_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_RELATIONAL_DEPENDENCIES_R001_20261212.py",
+        "bytes": 249028
+      }
+    ],
+    "r002_tandem_scm_finite_math_robust_correspondence_understanding_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_ROBUST_CORRESPONDENCE_UNDERSTANDING_R001_20261212.py",
+        "bytes": 173344
+      }
+    ],
+    "r002_tandem_scm_finite_math_scoped_computation_reuse_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_SCOPED_COMPUTATION_REUSE_R001_20261212.json",
+        "bytes": 1839
+      }
+    ],
+    "r002_tandem_scm_finite_math_scoped_computation_reuse_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_SCOPED_COMPUTATION_REUSE_R001_20261212.py",
+        "bytes": 248397
+      }
+    ],
+    "r002_tandem_scm_finite_math_sequential_observability_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_SEQUENTIAL_OBSERVABILITY_R001_20261212.py",
+        "bytes": 116915
+      }
+    ],
+    "r002_tandem_scm_finite_math_shared_primitives_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_SHARED_PRIMITIVES_R001_20261212.json",
+        "bytes": 1501
+      }
+    ],
+    "r002_tandem_scm_finite_math_shared_primitives_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_SHARED_PRIMITIVES_R001_20261212.py",
+        "bytes": 247502
+      }
+    ],
+    "r002_tandem_scm_finite_math_structure_comparison_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_STRUCTURE_COMPARISON_R001_20261212.py",
+        "bytes": 42989
+      }
+    ],
+    "r002_tandem_scm_finite_math_structure_discovery_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_STRUCTURE_DISCOVERY_R001_20261212.py",
+        "bytes": 47244
+      }
+    ],
+    "r002_tandem_scm_finite_math_target_generation_comparison_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_TARGET_GENERATION_COMPARISON_R001_20261212.py",
+        "bytes": 137975
+      }
+    ],
+    "r002_tandem_scm_finite_math_transformation_network_closure_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_TRANSFORMATION_NETWORK_CLOSURE_R001_20261212.py",
+        "bytes": 213986
+      }
+    ],
+    "r002_tandem_scm_finite_math_transformation_quotient_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_TRANSFORMATION_QUOTIENT_R001_20261212.py",
+        "bytes": 225620
+      }
+    ],
+    "r002_tandem_scm_finite_math_transformation_recurrence_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_TRANSFORMATION_RECURRENCE_R001_20261212.py",
+        "bytes": 219472
+      }
+    ],
+    "r002_tandem_scm_finite_math_understanding_comparison_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_UNDERSTANDING_COMPARISON_R001_20261212.json",
+        "bytes": 65495
+      }
+    ],
+    "r002_tandem_scm_finite_math_understanding_comparison_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_UNDERSTANDING_COMPARISON_R001_20261212.py",
+        "bytes": 265795
+      }
+    ],
+    "r002_tandem_scm_finite_math_understanding_comparison_test_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_UNDERSTANDING_COMPARISON_TEST_R001_20261212.py",
+        "bytes": 7212
+      }
+    ],
+    "r002_tandem_scm_finite_math_understanding_lineage_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_UNDERSTANDING_LINEAGE_R001_20261212.json",
+        "bytes": 62882
+      }
+    ],
+    "r002_tandem_scm_finite_math_understanding_lineage_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_UNDERSTANDING_LINEAGE_R001_20261212.py",
+        "bytes": 270271
+      }
+    ],
+    "r002_tandem_scm_finite_math_understanding_lineage_test_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_UNDERSTANDING_LINEAGE_TEST_R001_20261212.py",
+        "bytes": 6838
+      }
+    ],
+    "r002_tandem_scm_finite_math_understanding_path_classes_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_UNDERSTANDING_PATH_CLASSES_R001_20261212.json",
+        "bytes": 3948
+      }
+    ],
+    "r002_tandem_scm_finite_math_understanding_path_classes_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_UNDERSTANDING_PATH_CLASSES_R001_20261212.py",
+        "bytes": 279271
+      }
+    ],
+    "r002_tandem_scm_finite_math_understanding_path_classes_test_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_UNDERSTANDING_PATH_CLASSES_TEST_R001_20261212.py",
+        "bytes": 5468
+      }
+    ],
+    "r002_tandem_scm_finite_math_varying_perspective_frontier_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_VARYING_PERSPECTIVE_FRONTIER_R001_20261212.json",
+        "bytes": 4855
+      }
+    ],
+    "r002_tandem_scm_finite_math_varying_perspective_frontier_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_VARYING_PERSPECTIVE_FRONTIER_R001_20261212.py",
+        "bytes": 290284
+      }
+    ],
+    "r002_tandem_scm_finite_math_varying_perspective_frontier_test_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_VARYING_PERSPECTIVE_FRONTIER_TEST_R001_20261212.py",
+        "bytes": 6383
+      }
+    ],
+    "r002_tandem_scm_finite_math_weave_exchange_balance_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_FINITE_MATH_WEAVE_EXCHANGE_BALANCE_R001_20261212.py",
+        "bytes": 99936
+      }
+    ],
+    "r002_tandem_scm_r013_finite_math_certificate_verifier_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SCM_R013_FINITE_MATH_CERTIFICATE_VERIFIER_20261212.py",
+        "bytes": 26484
+      }
+    ],
+    "r002_tandem_static_mathematical_research_recovery_catalog_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_STATIC_MATHEMATICAL_RESEARCH_RECOVERY_CATALOG_R001_20261212.json",
+        "bytes": 14689
+      }
+    ],
+    "r002_tandem_synthetic_math_reference_accounting_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SYNTHETIC_MATH_REFERENCE_ACCOUNTING_R001_20261212.json",
+        "bytes": 28945
+      }
+    ],
+    "r002_tandem_synthetic_math_reference_accounting_r001_20261212.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SYNTHETIC_MATH_REFERENCE_ACCOUNTING_R001_20261212.py",
+        "bytes": 2957
+      }
+    ],
+    "r002_tandem_synthetic_math_reference_relation_projection_r001_20261212.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SYNTHETIC_MATH_REFERENCE_RELATION_PROJECTION_R001_20261212.json",
+        "bytes": 20218
+      }
+    ],
+    "scm_finite_math.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\SCM_FINITE_MATH_LIBRARY_R001_20261212\\scm_finite_math.py",
+        "bytes": 40005
+      }
+    ],
+    "test_scm_finite_math.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\SCM_FINITE_MATH_LIBRARY_R001_20261212\\test_scm_finite_math.py",
+        "bytes": 5647
+      }
+    ],
+    "consumer_and_math_challenge.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201\\UNIFIED_DUALITY_FULL_CONTENT_ASSIMILATION_572E24D76A2CE71D\\CONSUMER_AND_MATH_CHALLENGE.json",
+        "bytes": 70735
+      }
+    ],
+    "mathematical_qa.json": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\SHP_RECURSIVE_SCALE_PAPER_R013_C6Q4\\MATHEMATICAL_QA.json",
+        "bytes": 3197
+      }
+    ],
+    "model-math.md": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\public-equity-investing\\skills\\dcf-model-builder\\references\\model-math.md",
+        "bytes": 3208
+      },
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\public-equity-investing\\skills\\three-statement-model-builder\\references\\model-math.md",
+        "bytes": 3445
+      }
+    ],
+    "math_utils.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\public-equity-investing\\skills\\earnings-deep-dive\\scripts\\utils\\math_utils.py",
+        "bytes": 905
+      }
+    ],
+    "event-math-schema.md": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\public-equity-investing\\skills\\event-driven-analyzer\\references\\event-math-schema.md",
+        "bytes": 2424
+      }
+    ],
+    "scenario_math.md": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\public-equity-investing\\skills\\event-driven-analyzer\\references\\scenario_math.md",
+        "bytes": 6789
+      }
+    ],
+    "event_math.py": [
+      {
+        "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\public-equity-investing\\skills\\event-driven-analyzer\\scripts\\event_math.py",
+        "bytes": 11213
+      }
+    ]
+  }
+}

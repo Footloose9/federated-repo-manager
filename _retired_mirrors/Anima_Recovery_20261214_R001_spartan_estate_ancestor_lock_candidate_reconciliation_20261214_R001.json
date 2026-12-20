@@ -1,0 +1,1526 @@
+{
+  "prior": {
+    "sha256": "4ef7c9b812f40052b9abb66cd520508a20750ca17a629aff9ae68312b291a7de",
+    "bytes": 67573
+  },
+  "census_projection": {
+    "sha256": "5b5955122115a95033f4ea286a6c6299cb42ed2542091fd671504177ba4db2c9",
+    "bytes": 4190111
+  },
+  "summary": {
+    "counts": {
+      "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE": 49,
+      "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS": 32
+    },
+    "candidate_relations": 49,
+    "scope": "Recorded same-directory or ancestor lockfile metadata candidates within declared root only; no lock binding, workspace membership, current existence or installed dependency proof."
+  },
+  "candidate_relations": [
+    {
+      "prior_observation": {
+        "sha256": "651b25d28df4b2bc6f409e32c78406d6e9af5389634850764d3472c5319decb5",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R002_ENS_LOCAL_REVIEW_20261110\\ens-metadata-service",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R002_ENS_LOCAL_REVIEW_20261110\\ens-metadata-service\\yarn.lock",
+          "distance": 0,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 247019,
+          "device": 7106279743310500193,
+          "inode": 2251799816370313,
+          "mtime_ns": 1794339288259098200
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "60c143a6d8ea985aa6917190f43f75e651ac2e29b99641da165c7df0cbcce8a0",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R004_ENS_EXACT_DEPENDENCY_TRIAGE_20261110_S6K2\\VERIFIED_NPM_PACKAGE\\package",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "9383c13da9bd9b68dffc1647d82d2098100e2be317600291014758b15523ec11",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R005_ENS_APP_V3_LOCAL_AUDIT_20261110_A5N9\\ens-app-v3",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R005_ENS_APP_V3_LOCAL_AUDIT_20261110_A5N9\\ens-app-v3\\pnpm-lock.yaml",
+          "distance": 0,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 707065,
+          "device": 7106279743310500193,
+          "inode": 281474981105515,
+          "mtime_ns": 1794353655769026400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "4239f769f9be7327094b6044df49efbde911d4788b4c20527698cad165faad79",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 0,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "b13684a4c2d476130d3edf53eab42596b4927cf07237c37e9e7b59087f25e4df",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\apps\\manager",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "8ff5e74f74635df295235e77e1c8aeb7ba8a3d54fe8cd46f145d6421ec8d954d",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\apps\\portal",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "d5d47c31f60e3671a8fb0fdebabe4a582bceddd50a89611a6c83c334294c1033",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\e2e",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 1,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "94efd4eb8dd70354b923366235e0e4c07cc9f5790c274732e07d0f18ffaeec84",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\config",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "d13b9405d3462ef46a8212d9e109d8c255efcfb7d74b208998619978ac3ea35a",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\dev-dqa-overlay",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "6df95c7fec6762d04865c230bc06960cc4ce2dd0976f879a2ed00c9b7e773983",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\dev-migration-tool",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "a52b1347dffc0ac05ef5fb72f30aa871503015fa78cb67b1a58ce61257f9a62a",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\dev-time-travel",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "ca930dc2f9ef385f5afbfbed39d2caeabf34247d45b0f0e084d70ffbd70d7c14",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\dev-tools",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "1a3034224554b5b963384bcf83e4edbd7ffd5be2938bb2f2d3ecf16860643716",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\dqa-server",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "ee2709f2991fa8aa3dff0e3d52c56972122c19ca341421bc9e46050ab77c63c5",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\indexer",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "f1652fc93c17666058f605c2890ca5ba360e0ee69cbd3d06d5e60a44e0398844",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\l2-primary",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "428edadab1513ab0da00640a7cec7467aebd02b03a9822569a892ba214bb9109",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\locales",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "4fefa3400d4f8cb05949afd1f75eb26af7599f8e526ea5f860c24da528087451",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\migration",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "ee6ff791b757642e7e91d9b60b06cc195c7e779eb59308bb95594c22ff785a35",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\og",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "db2e3ea3a74685108756da1bc41916857f4e43ec03c1b397f7f5ed518c15b7bf",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\shared-schema",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "199e631e78ddd11ddd63bd1bf0ee5519b61e0ac757d9b7300421ca7c1ab392c9",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\smart-account",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "18ae853b0f08fbb287c28122d98fef257562535eb8f7d6fa24b8f94feb77e321",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\test-utils",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "3dc7379e1192801542cd2f2ec67291ce9f5404798eab906761acc5c2d7663797",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\transaction-manager",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "829a4a9ddb423a21af8d137c1acb68d4aa7cccbcd4bc85b6c8db14bde379f6ee",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\utils",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "2f8e58a2aebab40901bac3bebcad28b4c81aa14e6c47bfce494f9f690dc5e5d3",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\v1-name-shapes",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "fc7fb462281f179aae758813d7d55803ad90a579635396afed2a2e85fc949d0a",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\packages\\weave-loader",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "a5c45c0ee9d16ba36444b12a9a7a0fbe7b2157876be37462d7c01fa1b8d703f9",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\workers\\api-worker",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\apps-monorepo\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 281474981111829,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "048345e9bb6ef641420811b42bffcde3436b30cfc2dacbf18ff2816d2d6b338f",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\contracts-v2",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "5b7ec95855db16ffe0f127eb1bc1f23a8651ee9f0492d4ada613dcd420b33890",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\contracts-v2-mainnet-v2-deployment-1",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "261fb8afeaa21d5e6ffdbcc2b1d9c412a01c9930d13dbd661582fe0ea0f628e5",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\contracts-v2-mainnet-v2-deployment-1\\contracts",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "655469a5fae4d5514947b8220540489725c1284ad38507d3c9ff7a67bd30dba0",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\contracts-v2-sepolia-2026-09-15",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "01a66a136c007c2ac4c7478227d08c43cf54c803845c4ee21c9e2157228d2e75",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\contracts-v2-sepolia-2026-09-15\\contracts",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "5186e25bcc60aa3a67cba33a8facb66b723077dbc75ac21c4be6eae3514c0150",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R006_ENS_CURRENT_SCOPE_APPS_HCA_20261110_F3M7\\contracts-v2\\contracts",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "aa2d127f7f44bbfea779a74c792c2c8386d8c8379ca2bfe7c94bf7124061df0e",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R007_METADATA_SERVICE_V2_20261110_K6P2\\metadata-service-v2",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R007_METADATA_SERVICE_V2_20261110_K6P2\\metadata-service-v2\\pnpm-lock.yaml",
+          "distance": 0,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 162060,
+          "device": 7106279743310500193,
+          "inode": 562949957831146,
+          "mtime_ns": 1794356669475456200
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "8b42fe64b66d1959b90ba1806bd7d97865d5401414493cc2c919de814a559100",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 0,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "41fabd0c883f83cca41e696522495eed2739f6ed65da092f2f6e289f6166e7c5",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\apps\\manager",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "26556d15a99e1b677fc3accbd83f09e1abc38e754a5f0d9fb9b158714df2d189",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\apps\\portal",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "ec2280e5e335c776e7fec9597bd6d23462b00c8896c7b36259d196b2ce7c2bf3",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\e2e",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 1,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "3c94a0d264fffc79f3f73fe2d3e7b596e23ac324957e9b03da3cc5fe420dbedf",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\config",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "1e7a3f52090168e1d84e778e02c6d12ed3b553aede72f29975cbf38ec3650b3c",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dev-dqa-overlay",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "81768b3c45b4fbee252e995fbbad279bbbedbccb25286977d15a4ac2b97ef6a5",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dev-migration-tool",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "fff5086fd41f742cbe2da62e1b95d3c93ecdc425e456680e65829fa350f9643d",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dev-time-travel",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "4e8401b795c4331ccd333bff0e13e75e08b3595a62a2257d8f08d972b2895ff8",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dev-tools",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "d229e4bd3e5d1a03c36baf500454d410ca1c1108d7efd99d43fb9291c6b32db7",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\dqa-server",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "f22917d5ff6c3429110367ce991e737e3f20213abcd256c2effa1a59e8c82fee",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\indexer",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "abf9aed88e5915125c470edbb0cc7c619cb342fdc5b45d21942c0841f9572c9b",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\l2-primary",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "0281019f6174d7f0650d4ba97b8103cf6a0f0a57cfe7ac50ad2ad71ef1f4dfa6",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\locales",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "a8d3119a323f105c9021593e0c56910192f7a12826e18231c532924db27aa3c9",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\migration",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "64d5c0a204ab95fce78674df6f9717857a6da16963f13193d6fe503cb614e9a9",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\og",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "fe83609fd551256d73f5513808ea6d43fc48577c0fcb99dd68fc95088ec05987",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\shared-schema",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "e286965244854c9bc959ae0b1725cb24957bf3a6a9643b79a2236f43d42fb525",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\smart-account",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "7d2cefed6ec88c68f655818185e0bbb5dddf384a9228f7aec246ee1a14fcae58",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\test-utils",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "41b7d98332b12d8727a14c41241b6d65f689553129d05cad38ae3e4dbb3de2c9",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\transaction-manager",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "5e7d666cd96d45916f6738fba5254b2689ba64a2c2fc6169d98ef46c71ea60f2",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\utils",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "72dca649158e7c6109579b596718940fd70866f1be974aa11bf2730a9da726be",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\v1-name-shapes",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "6615e15414fd19a7cfc701c45c14186561e474f3ba233d8e0ad65f037822b93b",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\packages\\weave-loader",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "c4a329632289c2f65cbeff2a115398a40fbf2456ed2b28baeea4c081f2bfeb9f",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\workers\\api-worker",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [
+        {
+          "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\source\\pnpm-lock.yaml",
+          "distance": 2,
+          "role_candidate": "project_or_other_candidate",
+          "journal": {
+            "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+            "bytes": 647296964
+          },
+          "size": 571219,
+          "device": 7106279743310500193,
+          "inode": 3377699725369783,
+          "mtime_ns": 1794354936972986400
+        }
+      ],
+      "status": "ANCESTOR_OR_ALTERNATE_LOCK_CANDIDATE"
+    },
+    {
+      "prior_observation": {
+        "sha256": "24d25cf245cf1bab0f5faa972c9883f74559dc2659b2e64df986234a57a0552b",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\toolchain\\pnpm\\package",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "ec8c13b56e5f9bbd8f9bf78eb0b3965794d3ca8a163082c5ccbebeb16ba0e474",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\expo\\skills\\expo-cicd-workflows\\scripts",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "39635da3732debc92efee78cb1bb6bcf1c8c72df0a03148045679957dc7585d7",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\plugin-eval",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "bdbc8a2bf6e2b940ec751f4cf61bc3a979cb4f0c84ff00766c48f84412bc0c36",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\product-design",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "58d218034606c8b890674b3cc2edb91c84244760166c3d08374518e25aff9d6e",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\shopify\\skills\\shopify-hydrogen",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "d2fe778d514d4cd83be578832ddcd1d052225de883e01c46f73c2893838e1c52",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\shopify\\skills\\shopify-liquid",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "643698ac5329786b44a4765f4ea857f9331b1a04f191559f6ce1d4d7a8b21550",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\shopify\\skills\\shopify-polaris-admin-extensions",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "6001e5f6f68b0399e6f34ea353595b8c761144114ab86b3027155e6ac37d95ff",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\shopify\\skills\\shopify-polaris-app-home",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "8760a851546116dd50673918a4cffc55c33910886a03bd401cb7d32bbd78571a",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\shopify\\skills\\shopify-polaris-checkout-extensions",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "ba96c2696f0f2450ed29bd9115b8fcb33b1518830191969199fb0a1d5cd98a61",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\shopify\\skills\\shopify-polaris-customer-account-extensions",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "547e7f5b9af3abb48c5c16a48d78af593c44792243e9d6e946190d7ec593c96a",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\shopify\\skills\\shopify-pos-ui",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "5ac751c3eb6e81bcae3dcea06c7f58e7f4706ad63912ec3f88e9af56810d2a45",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CODEX_OLLAMA_ISOLATED_AGENT_ADAPTER_R001_20261110_Q5P8\\R002_EXPLICIT_PROVIDER\\R002_SCOPE\\codex_home\\.tmp\\plugins-clone-pbtPAq\\plugins\\vercel\\skills\\vercel-services\\references\\fastapi-vite\\frontend",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "89f143199f22b08443fc5670675fe662930444323778df9bb1e170cc7761f10a",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_CONNECTOR_SKILL_GOVERNANCE_R001_20261111_B8R4\\R009_CODEX_CONTEXT_PROVENANCE\\isolated_codex_home\\.tmp\\plugins-clone-fto9Kh\\plugins\\expo\\skills\\expo-cicd-workflows\\scripts",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "50ef8b6000bff4e807b8596201ca9d68de5b3fb6b90898d09354c6718f4dc69d",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_OPENCLAW_ORACLE_R086_DIRECT_DM_HOOK_COLDQA_20261120_Q9L6\\plugin",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "9a1ce75b6456dcfbad8edf0fdf44e2cb92cb9e7d5b4f953957444521f97300f0",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OPENCLAW_ORACLE_SCM_R030_NATIVE_EXISTING_PLUGIN_ISOLATED_20261120_X7Q4\\plugin",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "b1ebf394a4d4f1e754d01c13b7830dd9124e7cbd86072dd672f38cda9ae0b42b",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OPENCLAW_ORACLE_SCM_R031_MANAGED_DISABLED_INSTALL_20261121_M8J5\\isolated-state\\extensions\\oracle-root-lanes-r020",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "6166d91d3da4ff6d25da4b783bb1c7d7a80139c42c16ff6b52bec3ffd159165e",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OPENCLAW_ORACLE_SCM_R033_SINGLE_HOOK_REGISTRAR_20261121_W6C2\\isolated-state\\extensions\\oracle-root-lanes-r020",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "4ce57fe71a23fca3449c5fb070afb84cbe6b17a95bf6a7d1a6f72a1bd8f6c185",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OPENCLAW_ORACLE_SCM_R033_SINGLE_HOOK_REGISTRAR_20261121_W6C2\\plugin",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "684470fd01ceb9df3074b6c639f4d4c04f272bc87ae8ba1a596f0496d3c6d531",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OPENCLAW_R022_ORACLE_GUARDED_NATIVE_INSTALL_REHEARSAL_20261120_N8P4\\isolated-disabled-preinstall\\extensions\\oracle-root-lanes-r020",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "a01a2b01f4fd761ec80f54d33fd5e097d032180d8bf65191093c94f329c6650d",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OPENCLAW_R022_ORACLE_GUARDED_NATIVE_INSTALL_REHEARSAL_20261120_N8P4\\isolated-managed\\extensions\\oracle-root-lanes-r020",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "8c81c7b1fda2e5775b97081dc3f33ffd4c993c0a9ce0c3938f612bbb068719fb",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OPENCLAW_TELEGRAM_R020_ORACLE_LANE_TOOLS_CONVERGENCE_20261120_Q5N8\\plugin",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "4d7c5654fb17980677504ec448301a2aa06345c86e4330ccd7b26abf9d0ccaf9",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_ORACLE_TELEGRAM_COMMANDS_R040_20261121_C8N5\\isolated-state\\extensions\\oracle-root-lanes-r020",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "ae62bed0f492d009e1a82b814feb51290b4816ef5c4d7c4b2a884912783900a4",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_ORACLE_TELEGRAM_COMMANDS_R040_20261121_C8N5\\plugin",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "5da916137d8d79e743f533a67806a44c105189988d689189417fd11d7a7331c1",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_TELEGRAM_MEMBERSHIP_AND_AGENT_SYNC_R044_20261121_K5P2\\r045-isolated-native-state\\extensions\\oracle-root-lanes-r020",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    },
+    {
+      "prior_observation": {
+        "sha256": "332131d60b07837f5d18192ceb9c4f5fa358f5eb1254c713d86f90a19420cfbf",
+        "bytes": 519
+      },
+      "folder": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_TELEGRAM_MEMBERSHIP_AND_AGENT_SYNC_R044_20261121_K5P2\\r045-unified-gateway-plugin-candidate",
+      "scope_root": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain",
+      "candidates": [],
+      "status": "NO_ANCESTOR_LOCK_CANDIDATE_IN_CENSUS"
+    }
+  ],
+  "authority_effect": "NONE",
+  "observation": {
+    "sha256": "9b43341fae508f5f257d1e72b02f0e6c8a3baf687b0498a0f60009a630ac6f05",
+    "bytes": 56635
+  },
+  "checkpoint": {
+    "sha256": "f1c7b752dd3ee1fc5e0c24be2a7e394ac503fdde218ac2eaaea09f0a868022b6",
+    "bytes": 243298
+  },
+  "cold_readback": true
+}

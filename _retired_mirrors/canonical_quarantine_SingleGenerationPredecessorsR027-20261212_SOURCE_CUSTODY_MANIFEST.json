@@ -1,0 +1,32 @@
+{
+  "schema": "BG_FABRICA_SUCCESSOR_EXACT_PREIMAGE_ARCHIVE_V1",
+  "status": "OWNER_LOCAL_SCOPED_RETIREMENT_PREPARED",
+  "entries": [
+    {
+      "original": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\consumer_binding_single_generation_candidate_r001_20261212.py",
+      "archive": "R:\\FabricaUltima\\quarantine\\SingleGenerationPredecessorsR027-20261212\\consumer_binding_single_generation_candidate_r001_20261212.py",
+      "sha256": "BC156A9CF9B7911937BC07F20FED2318CB06FB37D970CC1A5EAABCC98E5DCCDD",
+      "bytes": 57256,
+      "recovery_cold_compile": true
+    },
+    {
+      "original": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\portal_chat_single_generation_candidate_r001_20261212.py",
+      "archive": "R:\\FabricaUltima\\quarantine\\SingleGenerationPredecessorsR027-20261212\\portal_chat_single_generation_candidate_r001_20261212.py",
+      "sha256": "6A3BA8455EBB7FAB73D01E836E3083C911D5E1B35A89EDDAACC09001118108A4",
+      "bytes": 48133,
+      "recovery_cold_compile": true
+    }
+  ],
+  "files_examined": 473,
+  "reference_scope": "work root top-level, portal and reconstruction Python trees plus top-level PowerShell files; not entire estate",
+  "executable_references": {
+    "consumer_binding_single_generation_candidate_r001_20261212.py": [],
+    "portal_chat_single_generation_candidate_r001_20261212.py": []
+  },
+  "source_handoff": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\\R002_TANDEM_SINGLE_GENERATION_PORTAL_HANDOFF_R001_20261212.json",
+    "sha256": "ED1E8C7614F6BBBA5223A1E4A79C57307AF071EC2DAC20A2DFC0478867B06844"
+  },
+  "authority_effect": "NONE",
+  "protected_effects": 0
+}

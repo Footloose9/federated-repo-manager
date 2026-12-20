@@ -1,0 +1,26 @@
+{
+  "scope": "Pinned historical mathematical specification and ranker source recovery; static inspection, not execution or policy adoption.",
+  "records": [
+    {
+      "path": "ROOT_M001_PPD_DETERMINISTIC_COORDINATION_R001_20261118_K4V8/PPD_FORMAL_SPEC_R001.md",
+      "expected": "2a7d99203c2c2239248fd9c35bdd4c5cf908faa1c8052402857de44a2f1d5a33",
+      "observed": "2a7d99203c2c2239248fd9c35bdd4c5cf908faa1c8052402857de44a2f1d5a33",
+      "bytes": 10037,
+      "match": true
+    },
+    {
+      "path": "ROOT_M001_PPD_INTEGRITY_FIRST_DYNAMIC_FRONTIER_R002_20261120_M8Q4/integrity_first_dynamic_ranker_r002.py",
+      "expected": "cff7cecdfb2a1245e8c256fe6097170d5e6e231f9e125101405ee91ffc5128e7",
+      "observed": "cff7cecdfb2a1245e8c256fe6097170d5e6e231f9e125101405ee91ffc5128e7",
+      "bytes": 20561,
+      "match": true
+    },
+    {
+      "path": "ROOT_M001_PPD_CAPABILITY_UNLOCK_PORTFOLIO_OVERLAY_R001_20261120_F8V6/ppd_capability_overlay_r001.py",
+      "expected": "770f42d07486e66860d4c74d2399f4694abce581821fde21c8bc79fa431986b0",
+      "observed": "770f42d07486e66860d4c74d2399f4694abce581821fde21c8bc79fa431986b0",
+      "bytes": 13466,
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schema": "BG_MRS2_R040_CALLER_PROVIDER_CONTRACT_INDEPENDENT_QA_R004",
+  "recorded_date": "2026-10-30",
+  "classification": "OWNER_LOCAL_NONCANONICAL_SECURITY_CONTRACT_QA_NOT_ROOT_NATIVE_ADMISSION",
+  "status": "INDEPENDENT_QA_PASS_SOURCE_PINNED__PRODUCTION_CALLER_AUTH_NOT_QUALIFIED",
+  "owner_direction": "Founder Engineering Authorization R001; reuse-only; standalone Project Brain connector/portal held by Founder.",
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_MCP_NATIVE_DEV_V030_R003_INDEPENDENT_CONSUMPTION_R001_20261030.json",
+    "sha256": "225CE6B8AC7FD4A5F5A25C2AE64506B8C874B7CE3B9C794E0D878010D5FF2158",
+    "consumption": "INDEPENDENTLY_VERIFIED"
+  },
+  "current_root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "continuity_match": true,
+    "issuer_custody_verified": false,
+    "monotonic_witness_verified": false,
+    "registrar_adopted": false,
+    "protected_store_modified": false
+  },
+  "current_mcp": {
+    "server_version": "0.3.0",
+    "callable_methods_count": 8,
+    "broker_status": "QUALIFIED_OWNER_LOCAL_CANDIDATE_WORKSPACE_ONLY",
+    "broker_checkpoint_sha256": "6382c582a81cfea9aac152f44a5f965ded6f63a5ab02727d1626616b70c06e92",
+    "broker_source_sha256": "a9dc2415effbaf37fc10d07db2f2a066e1c76070636ffd050d4198d3075fdaa1",
+    "remote_caller_cryptographic_authentication": false,
+    "root_native_write": false,
+    "canary_repeated": false
+  },
+  "independently_verified_sources": [
+    {
+      "label": "r040_existing_candidate",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_r040_authenticated_caller_job_suture_r001.py",
+      "sha256": "31239D61BEAD814F4ED7DF0D9FDC7AC9FD85DACF91165A10791E327CEA7B3622"
+    },
+    {
+      "label": "r040_existing_checkpoint",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R040_AUTHENTICATED_CALLER_JOB_PRODUCER_SUTURE_R001_20261030.json",
+      "sha256": "864236AA605DFE6AC7BDEDF96773A8A84D91CA11D0831C5F0FA09D4FF9F7819D"
+    },
+    {
+      "label": "r043_oauth_candidate_checkpoint",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R043_ROOT_PORTAL_AUTHENTICATED_HTTP_ISOLATED\\CONTINUATION_CHECKPOINT_R005.json",
+      "sha256": "58C0BA75E9CDF04FD5C3CBC7B699404891D807D218B8D15A0AE519693895792E"
+    },
+    {
+      "label": "r043_issuer_audit",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R043_ROOT_PORTAL_AUTHENTICATED_HTTP_ISOLATED\\issuer-reuse-resume-20261023\\REPORT.md",
+      "sha256": "D259C2856FE7EF2CC20E32DD6B0F1970A6C669C99B0B0D97FD7FCE51F81E76C5"
+    },
+    {
+      "label": "r043_http_validator",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R043_ROOT_PORTAL_AUTHENTICATED_HTTP_ISOLATED\\candidate-r005\\tools\\root_portal_http.py",
+      "sha256": "721FA21A9F54DC61083E007B9A595CFD79BF5ADD2187EFBDCFA2DBE76E1EE51C"
+    },
+    {
+      "label": "r004_independent_qa_tests",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS2_ROOT_CALLER_AUTH_BOUNDARY_QA_R004_ISOLATED\\test_r040_provider_boundary_independent_r004.py",
+      "sha256": "CA2DC3C6C7430A93C3D764282EF0A3FCBB08BD2F1E9BBFF37C4E06BFF1404355"
+    },
+    {
+      "label": "r004_test_log",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS2_ROOT_CALLER_AUTH_BOUNDARY_QA_R004_ISOLATED\\R040_INDEPENDENT_QA_TEST_OUTPUT_R004.txt",
+      "sha256": "AFE44C42213DA280D560BB2BA02A12ED48AF9B328FEE0E405A10A4DBD90161D2"
+    },
+    {
+      "label": "r004_security_review",
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS2_ROOT_CALLER_AUTH_BOUNDARY_QA_R004_ISOLATED\\ROOT_R040_R043_CALLER_TRUST_BOUNDARY_QA_R004.md",
+      "sha256": "54F01EBBBF05305A631887D20288729D428540E4AAB63759A80AE360EF2E45ED"
+    }
+  ],
+  "qa": {
+    "mode": "SYNTHETIC_TEST_DOUBLE_ONLY_NO_NETWORK_NO_LIVE_AUTHENTICATION",
+    "command": "C:\\Python312\\python.exe -I -S -B test_r040_provider_boundary_independent_r004.py",
+    "tests_passed": 16,
+    "tests_failed": 0,
+    "target_hash_checked": true,
+    "live_provider_allowlist_empty": true,
+    "verified_negatives": [
+      "no_qualified_provider",
+      "no_provider",
+      "self_declared_authenticated_flag",
+      "device_mismatch",
+      "domain_mismatch",
+      "expired_context",
+      "explicit_replay_cache_duplicate",
+      "revoked_grant",
+      "privacy_bypass",
+      "r008_source_protected"
+    ],
+    "provider_contract_gaps": [
+      {
+        "id": "REPLAY_CACHE_OPTIONAL",
+        "observed": "without replay_cache, deliberate test-only provider accepts same nonce twice",
+        "not_production_exploit": true,
+        "minimum_fix": "require cross-process replay protection at authenticated provider or boundary; fail closed otherwise"
+      },
+      {
+        "id": "PRINCIPAL_EXPECTATION_DELEGATED",
+        "observed": "test-only verifier can return VERIFIED even when expected principal differs",
+        "not_production_exploit": true,
+        "minimum_fix": "bind principal_id against expected principal at boundary and provider cryptographic subject/grant"
+      },
+      {
+        "id": "PROVIDER_REF_BINDING_DELEGATED",
+        "observed": "test-only verifier can return VERIFIED while caller provider_ref mismatches verifier object's ref",
+        "not_production_exploit": true,
+        "minimum_fix": "require equal authenticated issuer/provider identity and context provider_ref before accepting"
+      },
+      {
+        "id": "PROOF_AND_GRANT_CONTENT_DELEGATED",
+        "observed": "test-only verifier accepts untrusted proof_ref with unconditional VERIFIED",
+        "not_production_exploit": true,
+        "minimum_fix": "bind proof_ref/grant_ref to signed issuer statement or independently verifiable provider-output binding"
+      }
+    ]
+  },
+  "cause_effect": {
+    "resolved": "Root tools 8/8; broker hash/readback and R003 independent acceptance; no more refresh or reinstall needed",
+    "remaining": "Authenticated remote principal/device/session/proof binding, qualified issuer provider, durable replay, provider grant verification, Root M001 issuer/witness/registrar and typed domain admission",
+    "separate_root_oauth_issuer": "R043 HTTP OAuth issuer not evidenced in bounded previous investigation; OAuth can authenticate external caller but does not supply M001 sovereign issuer/witness",
+    "project_brain": "Standalone PB connector/Portal remains founder-held; no PB direct reattachment",
+    "hyperfabric": "Distinct sibling domain, no delegated signing/trading authority",
+    "api_credits": "Separate R002 offline evaluation remains nonspending; API key is not Root authentication"
+  },
+  "recomm_next_task": "Existing Root QB source-verify R040/R043 and close contract-hardening obligations in existing R040/provider integration candidate only after collision check. Preserve live empty allowlist. Independently test replay across processes, exact principal/ref/proof binding, wrong audience and revocation. Then inspect owner-controlled issuer metadata only if a known, authenticated public issuer is identified. Do not create issuer or sign keys by inference.",
+  "human_gate_now": "NONE_FOR_OWNER_LOCAL_QA",
+  "conditional_human_gate": "If no controlled issuer was evidenced, request exact owner decision of public controlled issuer URL/read-only inspection OR separate reviewed issuer provision; no keys or secrets shared.",
+  "effects": {
+    "new_isolated_qa_files": true,
+    "new_additive_receipt": true,
+    "r040_production_source_modified": false,
+    "issuer_created": false,
+    "keys_or_tokens_read": false,
+    "network_calls": 0,
+    "provider_calls": 0,
+    "api_spend_usd": 0,
+    "root_store_mutated": false,
+    "pb_store_mutated": false,
+    "root_tunnel_changed": false,
+    "pb_connector_reactivated": false,
+    "worker_or_scheduler_created": false,
+    "desktop_commander_preserved": true
+  },
+  "rollback": "Delete only isolated MRS2 R004 QA directory plus additive R004 receipt if superseded; source providers, protected Root/PB state and live R007 tunnel unchanged.",
+  "authenticated_cross_chat_dispatch": false,
+  "native_acceptance": "NONE"
+}

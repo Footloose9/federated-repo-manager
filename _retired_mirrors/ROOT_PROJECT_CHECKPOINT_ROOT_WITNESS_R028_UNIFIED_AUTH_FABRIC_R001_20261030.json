@@ -1,0 +1,73 @@
+{
+  "checkpoint_id": "ROOT_WITNESS_R028_UNIFIED_AUTH_FABRIC_R001_20261030",
+  "created_utc": "2026-10-30T08:34:17.1448191Z",
+  "status": "SOURCE_AND_OFFLINE_BUILD_QUALIFIED_PHONE_HOLD",
+  "scope": "Additive, noncanonical Android source successor for unified optional authentication policy and the R027 signed-OFFER callback repair.",
+  "root": {
+    "control_plane": "READ_ONLY",
+    "authority": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "continuity": "MATCHED",
+    "issuer_qualified": false,
+    "witness_qualified": false,
+    "registrar_qualified": false,
+    "protected_mutation": false,
+    "genesis_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "genesis_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C"
+  },
+  "predecessors": [
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_ROOT_WITNESS_R025_BASIC_SECURITY_INTEGRATION_R001_20261030.json", "sha256": "D5597C8C43A7AA215632187A48D0F546C2452DC4A2DF954819086271067B18C0"},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_ROOT_WITNESS_R025_OWNER_APPROVED_PHYSICAL_INSTALL_RECONCILIATION_R001_20261030.json", "sha256": "B253A16C906A9F1821755F3493E33D4328C32133DC283619EF954B4B0C70829E"},
+    {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_ROOT_WITNESS_R023_CALLBACK_CORRECTION_R002_20261030.json", "sha256": "DB69372D7A62A745793F48D0FAB25A31BD7FBC9F24B4FA198AEAF302A1B6F1BB"},
+    {"path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-30\\ROOT_WITNESS_R027_OFFER_CALLBACK_AND_OPTIONAL_AUTH_ISOLATED\\R027_SIGNED_OFFER_BIOMETRIC_OPTIONAL_HANDOFF.md", "sha256": "C01C23C17A5587BD7B6052A290F684C14E0C771E8F0C316E5FE7B41CF0B946D1"},
+    {"path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-30\\ROOT_WITNESS_R028_UNIFIED_AUTH_FABRIC_ISOLATED\\R028_UNIFIED_AUTH_FABRIC_PRODUCT_CONTRACT.md", "sha256": "F5F96D5B2AD32A23E9F5575D6454B8F5D591A84C05DC1EED8E847D5867C0ED03"}
+  ],
+  "candidate": {
+    "root": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-30\\ROOT_WITNESS_R028_UNIFIED_AUTH_FABRIC_ISOLATED",
+    "package": "org.blueprintgenesis.witness.r018pilot",
+    "version_code": 11,
+    "version_name": "0.28.0-unified-auth-fabric-source-candidate-noncanonical",
+    "source_manifest": [
+      {"path": "android\\app\\src\\main\\java\\org\\blueprintgenesis\\witness\\MainActivity.java", "sha256": "CB7503769008DD4623125DC9051EE27DE652304236554E568BF99C599D0EE6C0", "bytes": 62928, "role": "R027 callback correction and preserved witness UX"},
+      {"path": "android\\app\\src\\main\\java\\org\\blueprintgenesis\\witness\\AuthenticatorRegistry.java", "sha256": "24AD754ABB5172FAD0D6ABEB3FB93C8A8AC76FE2F0192F329773F38C396D8352", "bytes": 7366, "role": "typed optional authenticator registry; references only, no secrets"},
+      {"path": "android\\app\\src\\main\\java\\org\\blueprintgenesis\\witness\\AuthSessionPolicy.java", "sha256": "76251F285D71884F0452A41F1791F7BFF6D4CE746299DCBB8FB2DC41E2766C25", "bytes": 3044, "role": "lock, idle expiry, limited read-only and action step-up policy"},
+      {"path": "android\\app\\src\\main\\java\\org\\blueprintgenesis\\witness\\RecoveryPolicy.java", "sha256": "16FED89EFBBA28FFAFB755241341E855C721C8E329A10F9E4806AB0849F06603", "bytes": 2199, "role": "two-factor owner-approved recovery policy; no Root authority"},
+      {"path": "android\\app\\src\\main\\java\\org\\blueprintgenesis\\witness\\RootWitnessProtocol.java", "sha256": "F7BBB76741B87C4313525882C1AB5212406CB77D9962C2CFB3AF2521AEB84185", "bytes": 12591, "role": "reused unchanged"},
+      {"path": "android\\app\\src\\main\\java\\org\\blueprintgenesis\\witness\\PairingProtocol.java", "sha256": "DD122E4C06D02483C03FB420018F49151142995A4AFDF645285B35397C57F6E5", "bytes": 15017, "role": "reused unchanged"},
+      {"path": "android\\app\\src\\main\\java\\org\\blueprintgenesis\\witness\\KeystoreIdentity.java", "sha256": "01FAD61F72C606D4A8C9383627006B2EEB8B86473320610C8E3C0F7D2A8E0930", "bytes": 6232, "role": "existing biometric-only StrongBox alias preserved"},
+      {"path": "android\\app\\build.gradle", "sha256": "128C0E4B09CD279F2449CBF016A3CFCDF747612A7F4FD14E6AEA7ED410395976", "bytes": 456, "role": "version-only candidate increment"},
+      {"path": "android\\app\\src\\main\\AndroidManifest.xml", "sha256": "2357D2FE3F510B73BDD252CEB1A691F55BEDC0D3DF8B32EFDD7C184AD966D445", "bytes": 1341, "role": "permissions unchanged"},
+      {"path": "verification\\R028AuthFabricHarness.java", "sha256": "548185FAD92ED89E607A74658BE73FE652EFCEFD1F69BBAD33C55B55960FE4BA", "bytes": 4640, "role": "independent pure-Java policy harness"},
+      {"path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_r028_auth_fabric.py", "sha256": "DEDC444453451853F9B99A914F6BCD7336A41ADEE81C41B13C328684C646EFDF", "bytes": 3744, "role": "source/hash and cold verification harness"},
+      {"path": "android/app/build/outputs/apk/debug/app-debug.apk", "sha256": "768065196FA3B70D9B518B3F334A6EE413AABFE07D00590D4A39424848BC637F", "bytes": 903836, "role": "offline debug candidate; not installed"}
+    ]
+  },
+  "callback_correction": {
+    "defect": "R027 compared the freshly reparsed invitation by Java object identity and rejected the valid biometric callback.",
+    "repair": "The callback now binds the approved generation and compares canonical signed invitation wire plus root, pair, nonce, host key and expiry fields, then reparses and revalidates expiry/canonical equality before signing.",
+    "preserved": ["replay refusal", "expiry checks", "Root/event context", "existing biometric-only StrongBox signing path", "no automatic pairing or Root admission"]
+  },
+  "auth_fabric": {
+    "implemented_source_candidate": ["optional typed registry", "preferred/backup selection", "revocation", "limited read-only fallback", "idle session locking", "action-specific step-up policy", "owner-approved independent recovery policy"],
+    "not_implemented": ["Android Credential Manager runtime wiring", "device credential enrollment", "account password/passphrase provider", "passkey provider", "physical FIDO2 provider", "durable registry persistence", "authenticated Root delegation"],
+    "secrets": "No PIN, password, private key or biometric secret is collected or stored by the new source candidate."
+  },
+  "verification": {
+    "source_and_policy_local_cold_runs": "2/2 runs: 16/16 source checks PASS and 19/19 executable policy checks PASS",
+    "source_and_policy_independent_launchpad_runs": "2/2 runs: 16/16 source checks PASS and 19/19 executable policy checks PASS",
+    "android_build": "PASS: offline Gradle 8.11.1, existing Android SDK/JDK, one worker; clean rebuild PASS and final rebuild PASS",
+    "apk_signature": "APK v2 verification PASS; one signer; preserved Android Debug certificate SHA-256 81A8E13FD04A2AB0B94E6229D9D6D9CAF67E93A6050E315140B69F529FDEC572",
+    "physical_device": "NOT_MODIFIED: no install, no data clear, no key creation/rotation, no biometric signing, no cursor advancement",
+    "protected_state": "Root/PB Stores and existing phone installation were not modified"
+  },
+  "human_gates": [
+    "Separate owner approval is required before installing this R028 candidate on the physical phone.",
+    "Separate owner approval is required for a specific biometric witness session; the session must state the exact public payload and authority not granted.",
+    "Any credential-capable signer, device-credential enrollment, passkey/security-key enrollment or key coexistence change requires its own explicit approval and qualification.",
+    "Independent monotonic witness, issuer custody, registrar attestation and Root currentness remain unqualified."
+  ],
+  "rollback": "Leave R025 version 10 installed and preserve all R023/R025/R027 artifacts. Remove only the uninstalled R028 candidate build outputs if later authorized; no phone rollback was needed.",
+  "next_eligible_work": "Independent review of R028 source and offline build, followed by a specific owner decision for physical installation; no biometric session or Root admission is implied.",
+  "authority_statement": "This checkpoint proves an additive source candidate and offline build only. It does not establish application runtime authentication, Root witness qualification, Root authority, or sovereign currentness."
+}

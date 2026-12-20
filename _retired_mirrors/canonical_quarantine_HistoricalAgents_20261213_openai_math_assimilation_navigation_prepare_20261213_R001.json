@@ -1,0 +1,34 @@
+{
+  "scope": "Existing downstream knowledge only; full public archive, complete native catalogue observations and priority cross-transfer research. No live implementation edits or theorem verification claim.",
+  "head": "871fab99a4e641cafcfc78f6bcf41e4a71e4a1ab",
+  "preimage": {
+    "sha256": "2dc5fdd12356831311aa46dba65aaffcad062afdd605b01fc14115c7169c679a",
+    "bytes": 53085
+  },
+  "candidate": {
+    "sha256": "95a29bb8064068b1559087aef4d52bb7032b4f367e090b18ed86f4a62df7af8f",
+    "bytes": 57177
+  },
+  "refs": [
+    [
+      "Exact upstream metadata, seven Git-verified source files",
+      "94c3e492744e450db154fc26a983fbf22265f5c151604800410985c99816b8fd",
+      2653
+    ],
+    [
+      "Complete pinned tree, use entries only; superseded family extraction",
+      "b61c3052222a861aefb8f6599a317773f961aef0733eec729b76c273e5264958",
+      52864251
+    ],
+    [
+      "Corrected complete catalogue and 223 focus artifact keys",
+      "cdbbae57b69263b8e471fe01bea713c45a34d185480a0dcec98ca618292f67ba",
+      549336
+    ],
+    [
+      "Native catalogue assimilation, all 379 durable observations",
+      "108829d554f2c3ea739f29d040133e89d032c8b72aaf50b128fb9a329566be34",
+      129351
+    ]
+  ]
+}

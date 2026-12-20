@@ -1,0 +1,164 @@
+{
+  "scope": "Exact finite math donor and independent finite reference calculations. No historical runtime activation, empirical truth, live adoption or authority. Initial static review stopped on nested imports; inspected imports are standard-library itertools, fractions, collections and math, so reviewed allowlist matches exact donor.",
+  "library": {
+    "sha256": "307126b25656ddc303a321a60f39c118f665ff1e6a5df2df30532432570e0f00",
+    "bytes": 292271,
+    "version": "1.49.1",
+    "exports": [
+      "analyze_finite_horn_dependencies",
+      "project_finite_horn_dependency_view",
+      "explain_finite_horn_transition",
+      "verify_finite_horn_dependency_analysis",
+      "compare_finite_horn_generations",
+      "analyze_finite_horn_conflicting_evidence",
+      "explain_finite_horn_query_conflicts",
+      "analyze_finite_horn_all_queries",
+      "compare_finite_horn_evidence_collections",
+      "verify_finite_horn_all_queries",
+      "compare_finite_horn_structure",
+      "discover_finite_horn_structure",
+      "project_finite_nested_spirals",
+      "project_finite_nested_conservation",
+      "analyze_finite_linear_observations",
+      "analyze_finite_information_projection",
+      "compare_finite_information_projections",
+      "analyze_finite_information_complementarity",
+      "analyze_finite_multilateral_information",
+      "analyze_finite_observation_contributions",
+      "analyze_finite_hierarchical_observation_contributions",
+      "analyze_finite_overlapping_observation_contributions",
+      "analyze_finite_weave_exchange_balance",
+      "analyze_finite_conservative_dynamics",
+      "analyze_finite_conservative_composition",
+      "analyze_finite_sequential_observability",
+      "analyze_finite_historical_recoverability",
+      "analyze_finite_minimal_historical_preservation",
+      "analyze_finite_multitarget_preservation",
+      "compare_finite_target_generations",
+      "compare_finite_evidence_inquiry_generations",
+      "compare_finite_model_correspondences",
+      "discover_finite_refinement_correspondences",
+      "analyze_finite_correspondence_network",
+      "analyze_finite_consistent_correspondence_alternatives",
+      "analyze_finite_robust_correspondence_understanding",
+      "analyze_finite_conditional_inquiry",
+      "analyze_finite_adaptive_inquiry_depth",
+      "analyze_finite_inquiry_cost_depth_frontier",
+      "analyze_finite_partial_distinction_frontier",
+      "analyze_finite_cross_domain_distinction_frontier",
+      "analyze_finite_compositional_sufficiency",
+      "analyze_finite_abstraction_path_closure",
+      "analyze_finite_transformation_network_closure",
+      "analyze_finite_transformation_recurrence",
+      "analyze_finite_transformation_quotient",
+      "analyze_finite_nested_transformation_quotients",
+      "analyze_finite_abstraction_lattice",
+      "analyze_finite_relational_decomposition",
+      "analyze_finite_relational_dependencies",
+      "analyze_finite_provenance_supports",
+      "compare_finite_provenance_generations",
+      "compare_finite_understanding",
+      "analyze_finite_understanding_lineage",
+      "analyze_finite_branching_understanding",
+      "analyze_finite_understanding_path_classes",
+      "analyze_finite_path_perspective_preservation",
+      "analyze_finite_perspective_continuity",
+      "analyze_finite_varying_perspective_frontier"
+    ]
+  },
+  "small_grouping": {
+    "fixtures": 1728,
+    "assignments": 32768,
+    "prefix_transitions": 43168
+  },
+  "symmetric_grouping": {
+    "assignments": 1073741824,
+    "vectors": 58,
+    "stats": {
+      "prefix_transitions": 4040,
+      "peak_boundary_states": 116
+    },
+    "independent_inclusion_exclusion_match": true
+  },
+  "api_research": [
+    {
+      "sha256": "351ee1e39f10aeb537a9d143f783eef0df6d5e5216fbc0095c45c1e5f426dc05",
+      "bytes": 19095
+    },
+    {
+      "sha256": "6d0e495619c8923edd62bf327e2d948f4500a83ef3ac9be18cb764038ca1f8ff",
+      "bytes": 17292
+    }
+  ],
+  "projection_counterexample": [
+    {
+      "coordinates": [
+        0
+      ],
+      "equal": true
+    },
+    {
+      "coordinates": [
+        1
+      ],
+      "equal": true
+    },
+    {
+      "coordinates": [
+        2
+      ],
+      "equal": true
+    },
+    {
+      "coordinates": [
+        0,
+        1
+      ],
+      "equal": true
+    },
+    {
+      "coordinates": [
+        0,
+        2
+      ],
+      "equal": true
+    },
+    {
+      "coordinates": [
+        1,
+        2
+      ],
+      "equal": true
+    },
+    {
+      "coordinates": [
+        0,
+        1,
+        2
+      ],
+      "equal": false
+    }
+  ],
+  "quotient_withdrawal_counterexample": {
+    "fiber": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "withdraw_A_values": [
+      true,
+      false,
+      true
+    ]
+  },
+  "bijective_rename_subset_checks": 16
+}

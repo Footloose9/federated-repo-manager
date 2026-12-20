@@ -1,0 +1,89 @@
+{
+  "schema": "BG_ROOT_R053_CONNECTED_HOST_RELEASE_OWNERSHIP_V1",
+  "classification": "OWNER_LOCAL_AND_INCUMBENT_CONNECTED_HOST_VERIFIED_SUCCESSOR_STAGING_UNAVAILABLE",
+  "predecessor_checkpoint_sha256": "4F462BBF63A8ED8F89DDDD09544F2095A5543A3BB45CE753D2575B78D6B04A50",
+  "qb_baseline": "96c18c4395dc832c7884ed6b27378719a17fc116",
+  "fresh_native_checkin": {
+    "root_status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "root_authority": "NONE",
+    "root_cryptographic_currentness": "NOT_ESTABLISHED",
+    "root_existing_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "pb_status": "CURRENT",
+    "pb_runtime_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "pb_store_hash_match": true,
+    "protected_effect": "NONE"
+  },
+  "source_and_preimages": {
+    "current_r048_join_sha256": "7D0DAC941F94F0C5CCA84F2753300CE1D879C1B71B9D88E172206511B954D979",
+    "current_baton_sha256": "444B9ACB7763EEC41F5E57E4303DEF54C00AF17081A89176F18727A5AB2A6E04",
+    "r051_projection_sha256": "8F6CCFA4B08D7922652F941C078EDB87867CBC085ECE4D8431075EEEDCCE547C",
+    "r051_tool_fingerprint": "F2ADB26C4CD978B4F41202587F100D7683683B2F7DCA00DE0705922D808FCD29",
+    "selected_r043_entrypoint_sha256": "C27635E36C97473E315F42F971F46C8B1C192C470FBCC4610D563CAD082B7387",
+    "selected_r043_profile_sha256": "CE8B24BEEAAC55252A1F114DA5F4ED32663EF1D868A5393693F2C34905EF8452",
+    "selected_r043_profile_owner": "THE_LAUNCHPAD\\iamhu",
+    "selected_r043_profile_sddl": "O:S-1-5-21-1491054986-3701195505-1690521930-1001G:S-1-5-21-1491054986-3701195505-1690521930-1001D:AI(A;ID;0x1301bf;;;S-1-5-21-1684724345-3918902671-4250144703-1467585875)(A;ID;0x1301bf;;;S-1-5-21-2629223730-4232701237-976943293-2286058174)(A;ID;0x1301bf;;;S-1-5-21-1491054986-3701195505-1690521930-1009)(A;ID;0x1301bf;;;S-1-5-21-3755650332-1145406847-1658512006-1728542538)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;S-1-5-21-1491054986-3701195505-1690521930-1001)",
+    "startup_wrapper_sha256": "B3BD5C34FCF3625C4A02EC4274215767AADF73DDAE3D6C517631A9E30EDE4741",
+    "launcher_sha256": "85C24F01CE4A889897FCBB12D6D6CE54B7EB7A9D78D5EA1EAB920112877D3EC3",
+    "task_xml_sha256": "0A1366AB53D13D51BBB8B0473BDEFF6B85761F2BA2542157B4F32BE70BD2CD27"
+  },
+  "connected_host": {
+    "control_plane": "https://api.openai.com",
+    "tunnel_id": "tunnel_6adcd6e10fa08191bfbcfbaf96627830",
+    "healthz": 200,
+    "readyz": 200,
+    "poll_traffic_observed": true,
+    "read_only_call": "root_bounded_status",
+    "tools_call_metric_before": 2674,
+    "tools_call_metric_after": 2675,
+    "connected_server_version": "0.3.5-r043-discovery-compat",
+    "connected_successor_35_tool_discovery": "NOT_ESTABLISHED",
+    "connected_host_registration_refresh_route": "NOT_EXPOSED_BY_REGISTERED_CONNECTOR",
+    "remote_caller_cryptographic_identity": false
+  },
+  "ownership": {
+    "task": "OriginalRootBrainMCP-AtLogon",
+    "task_state": "Ready",
+    "task_run_as": "THE_LAUNCHPAD\\iamhu",
+    "task_run_level": "Limited",
+    "task_last_result": 0,
+    "live_root_pid": 17528,
+    "live_root_parent_pid": 9892,
+    "live_pb_pid": 10040,
+    "startup_observation": "ALREADY_RUNNING_ROOT_CLIENT count=1",
+    "classification": "TASK_INVOCATION_OWNER_NOT_PROVEN_TO_OWN_LIVE_TUNNEL",
+    "detached_lifecycle": "INTENTIONAL_GUARD_BEHAVIOR_OBSERVED",
+    "production_change": false
+  },
+  "existing_controller_reconciliation": {
+    "script": "scripts/r033_task_owned_profile_transition.ps1",
+    "sha256": "99A03D0FBE056AE09328C50C0E9BCF87B904389B5B9AE9F1AAA22C1E3C8BA587",
+    "status": "NOT_APPLICABLE_TO_R053_SUCCESSOR",
+    "reasons": [
+      "Hardcodes obsolete R027 successor",
+      "Requires task state Running",
+      "Does not establish ownership of detached PID 17528",
+      "Its live cutover path is not authorized or applicable"
+    ]
+  },
+  "acceptance_ladder": {
+    "SOURCE": "PASS_R052_SOURCE_CLOSED_CURRENT_CANDIDATE_AND_R043_PREIMAGES",
+    "TEST": "PASS_R052_328_REGRESSIONS_AND_R051_LIMITED_ADAPTER_TEST",
+    "REAL_LIMITED_HOST": "PASS_DISPOSABLE_SUCCESSOR_ADAPTER",
+    "CONNECTED_HOST": "PASS_INCUMBENT_READ_ONLY_CALL_ONLY; SUCCESSOR_NOT_ESTABLISHED",
+    "LIVE_SELECTED": "R043_34_TOOLS_UNCHANGED",
+    "ROOT_NATIVE": "NONE_NOT_ESTABLISHED",
+    "RECOVERY": "PASS_R049_R050_LOCAL_COLD_RECOVERY; LIVE_TRANSFER_NOT_TESTED"
+  },
+  "exact_remaining_effect_gate": {
+    "predicate": "QUALIFIED_CONNECTED-HOST_SUCCESSOR_REGISTRATION_AND_AUTHENTICATED_TASK_OR_RELEASE_OWNERSHIP",
+    "required_effects": [
+      "Select the immutable 35-tool successor through the actual release owner",
+      "Authorize controlled stop/restart or transfer of PID 17528",
+      "Refresh/reconnect the registered host and observe all 35 tools",
+      "Verify source fingerprint, caller identity, and incumbent parity",
+      "Restore the exact R043 profile, ACL, task and client observation on failure"
+    ],
+    "current_result": "BLOCKED_WITHOUT_PRODUCTION_MUTATION"
+  },
+  "next_noncolliding_work": "BUILD_READ_ONLY_SUCCESSOR_REGISTRATION_AND_ROLLBACK_PROCEDURE_AGAINST_THE_ACTUAL_CONNECTOR_CONTRACT; DO_NOT_TOUCH_LIVE_R043_UNTIL_EFFECT_OWNER_IS_IDENTIFIED"
+}

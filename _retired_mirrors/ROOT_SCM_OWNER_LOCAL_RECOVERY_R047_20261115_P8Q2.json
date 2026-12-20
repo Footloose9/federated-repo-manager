@@ -1,0 +1,14 @@
+{
+  "schema": "BG_M001_SCM_R047_ROOT_WORK_OWNER_LOCAL_RECOVERY_POINTER_V1",
+  "status": "PASS_R047_REAL_SCOPED_TERMINAL_SOURCE_DISPLAY_THREE_ROUTES_40_COLD_TESTS_NOT_SELECTED",
+  "workdir": "SCM_R047_R057_TYPED_RESOURCE_DISPLAY_20261115_P8Q2",
+  "manifest": "R047_FINAL_OWNER_LOCAL_CUSTODY.json",
+  "manifest_sha256": "840A2CF8B9A698A7AF26CA0C5E3FF794EBB731EF42FF624A7336FA2FC973B998",
+  "read_first": "R047_READ_FIRST_EXISTING_TERMINAL_SCM_RESOURCE_INTEGRATION.md",
+  "selected_release": "R016_ONE_HUB_R054_CLI",
+  "selected_modified": false,
+  "source_only_model_hold": true,
+  "root_native_accepted": false,
+  "authority_effect": "NONE",
+  "instruction": "R047 real Terminal response adapter tested but not selected. Verify current R016 and R057 SHA. R046 pinned selected R016/R054 preimage must be decoupled before selected merged GUI adoption."
+}

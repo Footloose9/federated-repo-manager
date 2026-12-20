@@ -1,0 +1,136 @@
+{
+  "schema": "BG_ROOT_M001_HYPERFABRIC_CURRENTNESS_AUTHORITY_REVALIDATION_R001_20261201",
+  "status": "PASS_ACTUAL_HEAD_STATUS_REVALIDATED_HF16_HELD",
+  "source_board": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BLUEPRINT_GENESIS_NATIVE_LEARNING_CONSUMER_R032_20261105\\candidate-source\\coordination\\PB_HYPERFABRIC_PARALLEL_WORK_BOARD_R011.json",
+    "sha256": "D28210C5091539F8858236D9AE8517EEFF83C7867B8EDCECFCF591BF7CC7FA47",
+    "board_id": "PB_HYPERFABRIC_PARALLEL_WORK_BOARD_R011",
+    "source_baseline": {
+      "project_brain": "main@24aab2d8a715e12a0d1ebc7bfe97255a4a2d4393",
+      "hyperfabric_canonical": "Footloose9/ghost-of-guy-fawkes@f3ac647a0615a673ccc686b50b48d5f8b01714fb",
+      "hyperfabric_exchange": "Footloose9/hyperfabric-exchange@106352a07804278b78c0d6a7d3d7a1160d6c01d9"
+    }
+  },
+  "observed_repositories": {
+    "hyperfabric_canonical": {
+      "path": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit\\workspaces\\Footloose9\\ghost-of-guy-fawkes",
+      "head": "298d51abe20df43588dd56a7b3cb1eff5d1eb60c",
+      "status_porcelain": "",
+      "clean": true
+    },
+    "hyperfabric_exchange": {
+      "path": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit\\workspaces\\Footloose9\\hyperfabric-exchange",
+      "head": "106352a07804278b78c0d6a7d3d7a1160d6c01d9",
+      "status_porcelain": "",
+      "clean": true
+    },
+    "project_brain": {
+      "path": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit\\workspaces\\Footloose9\\project-brain-control-plane",
+      "head": "860ca77bdd3c86355a7e062a4a6312ba2bebe641",
+      "status_porcelain": "",
+      "clean": true
+    }
+  },
+  "authority_registry_projection": {
+    "project_id": "hyperfabric-evolution",
+    "default_authorization_decision": "DENY",
+    "controller_stage_ceiling": "PC1",
+    "global_denies": [
+      {
+        "action": "CANONICAL_WRITE"
+      },
+      {
+        "action": "CANONICAL_EVENT_APPEND"
+      },
+      {
+        "action": "SIGN"
+      },
+      {
+        "action": "CAPITAL_MOVE"
+      }
+    ]
+  },
+  "refresh_projection": {
+    "schema": "PB_HYPERFABRIC_CURRENTNESS_DISPATCH_BRIDGE_V1",
+    "status": "PASS_READ_ONLY_REVALIDATION",
+    "observation_ref": "PB_HF_CURRENTNESS_OBSERVATION:ed345f71f055519737da0964a3275639c8759870aca667338c1c23a04b79f56d",
+    "managed_project_id": "PB_PROJECT:HYPERFABRIC_EVOLUTION:001",
+    "source_board_id": "PB_HYPERFABRIC_PARALLEL_WORK_BOARD_R011",
+    "evidence": {
+      "canonical": {
+        "observed_ref": "Footloose9/ghost-of-guy-fawkes@298d51abe20df43588dd56a7b3cb1eff5d1eb60c",
+        "baseline_ref": "Footloose9/ghost-of-guy-fawkes@f3ac647a0615a673ccc686b50b48d5f8b01714fb",
+        "drift_detected": true,
+        "worktree_clean": true,
+        "evidence_class": "CLEAN_LOCAL_HEAD"
+      },
+      "exchange": {
+        "observed_ref": "Footloose9/hyperfabric-exchange@106352a07804278b78c0d6a7d3d7a1160d6c01d9",
+        "baseline_ref": "Footloose9/hyperfabric-exchange@106352a07804278b78c0d6a7d3d7a1160d6c01d9",
+        "drift_detected": false,
+        "worktree_clean": true,
+        "evidence_class": "CLEAN_LOCAL_HEAD"
+      },
+      "project_state": {
+        "status": "ACTIVE_CURRENT_READBACK",
+        "current_phase": "SYNTHESIS",
+        "evidence_class": "LOCAL_PROJECT_STATE_ARTIFACT"
+      },
+      "authority": {
+        "default_authorization_decision": "DENY",
+        "controller_stage_ceiling": "PC1",
+        "global_denies": [
+          "CANONICAL_EVENT_APPEND",
+          "CANONICAL_WRITE",
+          "CAPITAL_MOVE",
+          "SIGN"
+        ],
+        "domain_write_denied": true
+      }
+    },
+    "hf16_ready": false,
+    "hf16_blocked_by": [
+      "HYPERFABRIC_DOMAIN_WRITE_AUTHORITY_EVALUATION"
+    ],
+    "managed_project_ready_work_projection": {
+      "schema": "PB_HYPERFABRIC_MANAGED_PROJECT_READY_WORK_PROJECTION_V1",
+      "status": "ACTIVE_CURRENT_PROJECTION",
+      "managed_project_id": "PB_PROJECT:HYPERFABRIC_EVOLUTION:001",
+      "completed_work_ids": [
+        "PB_WORK:HF:CURRENTNESS_REVALIDATION_AND_DISPATCH_BRIDGE:R001"
+      ],
+      "gated_work": [
+        {
+          "work_id": "PB_WORK:HF:DURABLE_DOMAIN_MATERIALIZATION_APPLY:R001",
+          "status": "GATED",
+          "blocked_by": [
+            "HYPERFABRIC_DOMAIN_WRITE_AUTHORITY_EVALUATION"
+          ],
+          "authority_effect_if_selected": "MUST_BE_EXPLICITLY_EVALUATED"
+        }
+      ],
+      "automatic_offer_count": 0
+    },
+    "source_baseline_superseded_for_read_model": true,
+    "canonical_truth_promoted": false,
+    "repository_write_performed": false,
+    "ledger_action_performed": false,
+    "signing_performed": false,
+    "issuer_state_changed": false,
+    "capital_moved": false,
+    "authority_effect": "NONE",
+    "control_plane_effect": "COORDINATION_ONLY"
+  },
+  "hf16_materialization": {
+    "performed": false,
+    "ready": false,
+    "blocked_by": [
+      "HYPERFABRIC_DOMAIN_WRITE_AUTHORITY_EVALUATION"
+    ],
+    "reason": "Canonical/project currentness differs from board baseline and HyperFabric domain write authority is not granted."
+  },
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "protected_effects": 0,
+  "selected_source_modified": false
+}

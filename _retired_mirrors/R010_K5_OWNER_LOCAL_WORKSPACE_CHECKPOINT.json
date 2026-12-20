@@ -1,0 +1,57 @@
+{
+  "schema": "BG_TARGET_R010_K5_OWNER_LOCAL_WORKSPACE_CHECKPOINT_V1",
+  "recorded_at_utc": "2026-11-05T22:42:11.3105895Z",
+  "classification": "OWNER_LOCAL_VERIFIED_NONAUTHORITATIVE",
+  "authority_effect": "NONE",
+  "lineage": {
+    "r009_k4_checkpoint_sha256": "BE3808802AA88AD79EFB9C70502ED22A27D220DD6F2B04D38012668DB4F7F245",
+    "r009_k4_commit": "835fd58cf072362b4d4351b8429950c0dc34b400",
+    "old_system": "PRESERVED_AS_DONOR_AND_ROLLBACK"
+  },
+  "native_gate": {
+    "tool": "brain_check_in",
+    "status": "FAIL_CLOSED",
+    "error_code": "INVALID_ARGUMENT",
+    "reason": "PB_EFFECT_OWNER_REQUIRED",
+    "native_pb_dispatch_invoked": false,
+    "root_native_accepted": false
+  },
+  "implementation": {
+    "new_module": "src/target_local_workspace_effect.py",
+    "purpose": "First real bounded owner-local effect for the greenfield candidate",
+    "scope": "Explicit disposable workspace only; text file <= 1 MiB; relative path; atomic staging; collision lock; digest-bound rollback",
+    "authority_boundary": "OWNER_LOCAL_CANDIDATE; not PB_NATIVE_ACCEPTED or ROOT_NATIVE_ACCEPTED",
+    "persistent_services": 0
+  },
+  "source_hashes": {
+    "src/target_local_workspace_effect.py": "DF4DFF5549ED3EAD14E1823F3BFAD999734CFD3DB792B8D35E5A0B689AB82C35",
+    "tests/test_target_local_workspace_effect.py": "1B81DA693B7D82A99345946A5B5D67EFFC9D70ED0A4DCB51E77D97A92345C253",
+    "receipts/R010_K5_OWNER_LOCAL_WORKSPACE_RECEIPT.json": "8DA74CB6694430207DB2259E1A87FC8D2D0D69D93C613A14622776E8B4FC71DF"
+  },
+  "verification": {
+    "full_target_suite": "93/93 PASS",
+    "positive_canary": "Created owner_local_canary/canary/result.txt",
+    "cold_readback": "PASS; 63 bytes and exact SHA-256 C75E2C12C391A1A70C64D0542CC0234EE83220536AF7D9EEB0C9422FD525D717",
+    "idempotent_replay": "PASS",
+    "rollback": "PASS; digest matched and file removed",
+    "negative": [
+      "path traversal refused",
+      "absolute path refused",
+      "stale generation refused",
+      "authority assertion refused",
+      "digest collision refused",
+      "tampered rollback refused",
+      "concurrent lock refused"
+    ],
+    "network_calls": 0,
+    "paid_provider_calls": 0,
+    "protected_effects": 0
+  },
+  "native_state": {
+    "root": "M001 Epoch 1 / Generation 0; authority NONE; cryptographic currentness NOT_ESTABLISHED",
+    "project_brain": "Epoch 024 CURRENT; Store matched; 4 nonterminal tasks; 2 open frontiers; 0 Ready Work",
+    "hive": "PASS; zero active intents; zero occupied workers; no active sessions",
+    "orphan_lease": "unchanged; not claimed, renewed, or reconciled"
+  },
+  "next_executable_task": "Bind the owner-local effect receipt into the target Store's existing durable receipt/learning path, retaining OWNER_LOCAL_CANDIDATE classification and without promoting it to PB or Root authority."
+}

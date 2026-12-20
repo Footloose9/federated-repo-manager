@@ -1,0 +1,115 @@
+{
+  "schema": "BG_ROOT_M001_PRIORITY_RECONCILIATION_HUMAN_INPUT_GATE_R001",
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "selected_source_modified": false,
+  "proof_engine_checkin": {
+    "status": "PASS",
+    "worker_id": "PB_WORKER:MCP:6a14ca311ec280c5575c",
+    "session_id": "PB_SESSION:MCP:d00acee489d1eee9d803",
+    "presence_expires_at_utc": "2026-11-30T10:25:27.572013Z",
+    "lease_created": false,
+    "authority_granted": false
+  },
+  "proof_engine_discovery": {
+    "status": "PASS",
+    "candidate_count": 0,
+    "ready": false,
+    "work_executed": false,
+    "work_intent_created": false
+  },
+  "canonical_human_gates": {
+    "status": "PASS",
+    "gate_count": 0
+  },
+  "priority_queue": [
+    {
+      "id": "P01",
+      "priority": "CRITICAL",
+      "title": "Resolve R088 original-source identity/pin discrepancy",
+      "status": "WAITING_HUMAN_SOURCE_OWNER_INPUT",
+      "completed_safe_work": [
+        "verified manifest hash",
+        "verified candidate hash matches spartan_r001.py",
+        "verified original hash has no local match in bundle",
+        "preserved manifest and receipts",
+        "refused silent repin"
+      ],
+      "blocked_effect": "Any manifest correction, successor selection, or source-owner admission"
+    },
+    {
+      "id": "P02",
+      "priority": "HIGH",
+      "title": "Reconcile schema families",
+      "status": "COMPLETED_READ_ONLY_ANALYSIS",
+      "result": "2014 ROOT_WORK key-shape families; 24 RESULT records without schema; five SOURCE_MANIFEST families"
+    },
+    {
+      "id": "P03",
+      "priority": "HIGH",
+      "title": "Close producer/dependency/consumer graph gaps",
+      "status": "COMPLETED_READ_ONLY_ANALYSIS",
+      "result": "1234 consumer fields vs 10 donor fields vs 82 dependency fields; zero complete same-directory three-part bundles"
+    },
+    {
+      "id": "P04",
+      "priority": "HIGH",
+      "title": "Map inaccessible work and metadata",
+      "status": "COMPLETED_READ_ONLY_ANALYSIS",
+      "result": "13 shallow scan errors and 6 ROOT_WORK read errors preserved as coverage gaps"
+    },
+    {
+      "id": "P05",
+      "priority": "HIGH",
+      "title": "Protect create-only receipts",
+      "status": "COMPLETED_READ_ONLY_CONSUMPTION",
+      "result": "R088 cold-QA and independent-readback receipts consumed; replay refused by FileExistsError"
+    },
+    {
+      "id": "P06",
+      "priority": "MEDIUM",
+      "title": "Separate static from causal runtime relationships",
+      "status": "COMPLETED_READ_ONLY_ANALYSIS",
+      "result": "Brain Code remains static-only: 78 modules and 120 import edges; actual consumer readback still required"
+    },
+    {
+      "id": "P07",
+      "priority": "HIGH",
+      "title": "Separate constituent currentness from Root acceptance",
+      "status": "COMPLETED_READ_ONLY_ANALYSIS",
+      "result": "Project Brain CURRENT; Root native acceptance false; God Mode not achieved"
+    },
+    {
+      "id": "P08",
+      "priority": "HIGH",
+      "title": "Refresh current R014/R256/R260 graph lineage",
+      "status": "HELD_BY_SOURCE_FRESHNESS",
+      "result": "R256 exact hold: R176 snapshot stale/future; no repin performed"
+    }
+  ],
+  "human_gate": {
+    "gate_type": "SOURCE_OWNER_IDENTITY_AND_SUCCESSOR_SELECTION",
+    "status": "ACTIONABLE_OWNER_LOCAL_GATE",
+    "why_input_is_required": "The retained R088 manifest claims an original SHA-256 that cannot be found in the candidate bundle, while its candidate SHA-256 exactly matches spartan_r001.py. Selecting or rewriting the authoritative source would change lineage and cannot be inferred safely.",
+    "exact_evidence": {
+      "manifest_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\SPARTAN_R088_S0_TYPED_CLOSURE_CONSUMER_20261125_F8M2\\SOURCE_MANIFEST.json",
+      "original_sha256": "A4FC9267A0075F8831F695E5645FD3E4348650E5FC9B8106883CD8E6ADF79C41",
+      "candidate_sha256": "AAE69E358225D9CFC0F05B5817185E5317F586A850111FD5BA88E19A9104C0E3",
+      "candidate_local_file": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\SPARTAN_R088_S0_TYPED_CLOSURE_CONSUMER_20261125_F8M2\\spartan_r001.py",
+      "selection_status": "UNSELECTED_SUCCESSOR"
+    },
+    "allowed_decisions": [
+      "PRESERVE_A4FC_AS_AUTHORITATIVE_AND_IDENTIFY_OR_AUTHORIZE_RECOVERY_OF_THE_ORIGINAL_BYTES",
+      "TREAT_AAE69E_AS_A_NEW_SUCCESSOR_CANDIDATE_WITHOUT_REWRITING_THE_HISTORICAL_MANIFEST",
+      "LEAVE_UNRESOLVED_AND_CONTINUE_ONLY_READ_ONLY_ANALYSIS"
+    ],
+    "not_allowed_without_decision": [
+      "rewrite SOURCE_MANIFEST.json",
+      "repin original_sha256",
+      "select R088 successor",
+      "promote to native Root",
+      "modify selected source"
+    ]
+  },
+  "source_review_sha256": "41928A04595FD89F50BE096C1F5EDC71C0BA828F938CE332DAB2FA2415B11821"
+}

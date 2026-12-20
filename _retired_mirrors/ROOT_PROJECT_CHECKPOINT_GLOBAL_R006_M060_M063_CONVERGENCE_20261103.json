@@ -1,0 +1,173 @@
+{
+  "schema": "BG_ROOT_PROJECT_CHECKPOINT_GLOBAL_R006_M060_M063_CONVERGENCE_V1",
+  "captured_on": "2026-11-03",
+  "classification": "OWNER_LOCAL_VERIFIED_WITH_THREE_EFFECT_GATES_BLOCKED",
+  "delegation": {
+    "main_worker": "Codex workspace quarterback",
+    "lanes": [
+      {
+        "lane": "R006_ROOT_TRANSPORT",
+        "agent_id": "01a1a303-e38b-7f91-9316-4ea7edd12517",
+        "scope": "read-only live Root inspection and isolated release custody"
+      },
+      {
+        "lane": "M060_LIBRARIAN",
+        "agent_id": "01a1a303-e515-7bd0-aafe-fb63502d43a2",
+        "scope": "isolated custody and acknowledgment QA"
+      },
+      {
+        "lane": "M063_CONNECTOR",
+        "agent_id": "01a1a303-e822-74d0-8799-820483e9fc6a",
+        "scope": "read-only connector diagnosis and isolated QA"
+      }
+    ],
+    "shared_state_mutation": false,
+    "protected_effects": false
+  },
+  "fresh_native_state": {
+    "root": {
+      "server_version": "0.3.5-r043-discovery-compat",
+      "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+      "epoch": 1,
+      "generation": 0,
+      "authority": "NONE",
+      "cryptographic_currentness": "NOT_ESTABLISHED",
+      "issuer_custody": false,
+      "monotonic_witness": false,
+      "registrar_adopted": false,
+      "remote_caller_authenticated": false,
+      "root_native_accepted": false,
+      "authority_effect": "NONE"
+    },
+    "project_brain": {
+      "status": "CURRENT",
+      "runtime_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "canonical_main": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+      "store_hash_match": true,
+      "repository_sync_state": "UNAVAILABLE",
+      "authority_effect": "NONE"
+    },
+    "foreman": "PASS_PERSISTENT_READY",
+    "hive": "PASS_NO_RECONCILIATION_REQUIRED",
+    "ready_work_count": 2,
+    "live_workers": 0,
+    "registered_worker_rows": 268,
+    "worker_active_semantics": "LIVE_ONLY"
+  },
+  "r006_root_transport": {
+    "candidate_source": {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\RootBrainTunnel\\releases\\root-mcp-v035-r006-ingress-repair\\server\\root_mcp_stdio.py",
+      "sha256": "E7B015BB062BD6D6DE6AD3D8D3B378FBB71DA5F11B78E222D8688F93A81B880B",
+      "version": "0.3.5-r006-ingress-repair",
+      "classification": "OWNER_LOCAL_VERIFIED",
+      "cold_runs": 2,
+      "cold_normalized_sha256": "A562048C66C770B4990DEC2F22CB9D64DE1D5FED7637032167FA8BDD50619BD2",
+      "positive": ["34_tools", "dynamic_m001_readback", "pb_currentness", "store_match"],
+      "negative": ["forged_event_refused", "cross_domain_refused", "tampered_event_refused"]
+    },
+    "live_predecessor": {
+      "source_sha256": "C27635E36C97473E315F42F971F46C8B1C192C470FBCC4610D563CAD082B7387",
+      "version": "0.3.5-r043-discovery-compat",
+      "profile_sha256": "CE8B24BEEAAC55252A1F114DA5F4ED32663EF1D868A5393693F2C34905EF8452",
+      "healthz": 200,
+      "readyz": 200,
+      "classification": "HOST_EFFECT_VERIFIED"
+    },
+    "task_lineage": {
+      "task": "OriginalRootBrainMCP-AtLogon",
+      "state": "Running",
+      "enabled": true,
+      "launcher_sha256": "B3BD5C34FCF3625C4A02EC4274215767AADF73DDAE3D6C517631A9E30EDE4741",
+      "backend_launcher_sha256": "85C24F01CE4A889897FCBB12D6D6CE54B7EB7A9D78D5EA1EAB920112877D3EC3",
+      "observed_chain": "task -> PowerShell 14420 -> tunnel 14752 -> Python MCP 25188"
+    },
+    "cutover": {
+      "status": "BLOCKED",
+      "reason": "No operation-specific accepted task-owned deployment grant/receipt and no safe resource margin for cutover plus rollback",
+      "gate_delta_sha256": "4C25BAA1C238FA806DCC23CC6144C6D99AE90C04DF178E42758FA547A20B318D",
+      "attempted": false,
+      "rollback": "R043 unchanged and available"
+    }
+  },
+  "m060_librarian": {
+    "classification": "OWNER_LOCAL_VERIFIED",
+    "native_librarian_ack": "BLOCKED_NOT_ESTABLISHED",
+    "reused_contracts": ["M058", "M059", "M060", "M061", "M063", "R005 ACK custody"],
+    "test_totals": {"M058": "12/12", "M059": "20/20", "M060": "22/22", "M061": "33/33", "M063": "15/15"},
+    "positive_delivery": {
+      "status": "DELIVERED_VERIFIED",
+      "producer": "CODEX",
+      "consumer": "ROOT_DEV",
+      "delivered_receipts": 13,
+      "retry_gaps": 0,
+      "consumer_acknowledged": false,
+      "m058_recovery": "13/13 PASS",
+      "replicas": "C:/encrypted and R: byte-equal"
+    },
+    "negative_coverage": ["wrong_consumer", "stale_generation", "tampered_digest", "duplicate_ack", "replay", "interrupted_recovery", "missing_artifact", "false_authority"],
+    "live_effect": "No canonical Librarian ACK, PB Store mutation, M059 outbox mutation, or publication performed",
+    "next_gate": "Actual consumer discovery, validation, acknowledgment, durable return receipt, and independent readback through existing Librarian custody"
+  },
+  "m063_connector": {
+    "classification": "OWNER_LOCAL_VERIFIED",
+    "live_effect": "BLOCKED",
+    "active_config_sha256": "06F033B893171CF964A819A151337CC45A1E6EAD0BC2AF9170A9F925D35C7E4B",
+    "original_launcher_sha256": "5F9DFF4DAA36D97EE7A321F29E32988A250D5F4283A5559F08988F895FB07491",
+    "original_adapter_sha256": "AE1256DA981E7993F1E69AEA355761B3F995A4550BE297AE76F939A91EC687D6",
+    "producer_hook_sha256": "690A93268E8EE8108E7E759872C08242A36839F23966E9D7D82763749AA61AE3",
+    "root_cause": "Request-envelope/backend schema mismatch; active adapter requires exactly name and arguments, while optional params._meta causes CALL_SCHEMA",
+    "observed_behavior": {
+      "with_meta": "CALL_SCHEMA",
+      "without_meta": "CODEX_DATE_WORKSPACE_REQUIRED",
+      "candidate_with_meta": "CODEX_DATE_WORKSPACE_REQUIRED",
+      "m061_m060_m059_invocations": 0
+    },
+    "candidate": {
+      "launcher_sha256": "4586F579B2F98546CA563B8B8A57CE067B8FF9F8CFC34BEFD855ABEAF7233F43",
+      "adapter_sha256": "7C4D689CB5F7002B8030FEFCCE04CF577310A078E925067D3E81FF66F1D7D690",
+      "cold_receipt_sha256": "CA6492307BCC63603AF3F8D39A236BF2259A26A9B542C0BC3095CB57B86FA809",
+      "classification": "OWNER_LOCAL_VERIFIED_STAGED_ONLY"
+    },
+    "remaining_gap": "Live raw host parameter-key capture or a verified named-only connector reload; no active registration change attempted"
+  },
+  "resource_preflight": {
+    "available_physical_mib": 126.5,
+    "free_commit_mib": 13460.3,
+    "committed_mib": 18956.5,
+    "commit_limit_mib": 32411.5,
+    "pages_per_sec": 4794.3,
+    "process_count": 389,
+    "disposition": "RESOURCE_UNSAFE_FOR_R006_CUTOVER_OR_HEAVY_TEST",
+    "no_process_termination": true,
+    "no_pagefile_change": true
+  },
+  "durable_receipts": {
+    "r006_agent_receipt": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_INGRESS_R006_CONTINUOUS_CONVERGENCE_RECEIPT_20261103.json",
+      "sha256": "C7C3D8310FBE6FA470ADB5AC016CE06CCD6D4508B938AA3817087B926660AF47"
+    },
+    "r006_local_readback": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_INGRESS_R006_TRANSPORT_CONVERGENCE_ISOLATED_20261103\\R006_TRANSPORT_CONVERGENCE_READBACK_20261103.json",
+      "sha256": "4D1224B09FC88E9C60B05CB245839054FFFD62355F59F0E2A6796AAAFDB78481"
+    },
+    "prior_r006_checkpoint": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_INGRESS_R006_CONTINUOUS_CONVERGENCE_20261103.json",
+      "sha256": "E4691C424AC0D0A8663C6243C075E4F638D75CAEAAA6D77AB17098257A6464B0"
+    }
+  },
+  "effects": {
+    "root_store": "NONE",
+    "pb_store": "NONE",
+    "live_profile": "UNCHANGED",
+    "active_codex_registration": "UNCHANGED",
+    "m059_outbox": "UNCHANGED",
+    "librarian_ack": "NONE",
+    "new_services_or_workers": "NONE"
+  },
+  "next_transitions": [
+    "Reduce measured host pressure only through separately qualified owner-local lifecycle work; do not kill unknown processes.",
+    "Qualify the existing task-owned R006 deployment custody and rollback receipt without modifying R043 until all predicates pass.",
+    "Expose or capture the existing M063 connector's accepted request-envelope mapping, then use the existing registration for one positive and one refusal test.",
+    "Advance M060 consumer discovery/validation/ACK only when the existing Librarian effect-side consumer boundary is available."
+  ]
+}

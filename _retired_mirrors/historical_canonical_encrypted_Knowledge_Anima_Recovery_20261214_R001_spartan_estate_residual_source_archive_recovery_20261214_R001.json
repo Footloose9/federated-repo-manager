@@ -1,0 +1,30 @@
+{
+  "summary": {
+    "candidate_groups": 2977,
+    "roles": {
+      "source": 2974,
+      "archive": 3
+    },
+    "group_statuses": {
+      "recovered_historical_identity": 2926,
+      "unresolved": 51
+    },
+    "verified_payload_bytes": 16501396,
+    "newly_published_bytes": 16501396,
+    "remaining_baseline_groups": 98989,
+    "scope": "Historical residual project source and archive candidates only; no semantic authority, dependency closure or physical retirement."
+  },
+  "journal": {
+    "sha256": "a1bef95cc3e5734b8d70c545dfcc088e4fdad59b5e6e648db28e68474ca15bdc",
+    "bytes": 2640682
+  },
+  "observation": {
+    "sha256": "78b26b61fc8cb5ec6d405fe3538ada81cb779396e2ce1e9f39111043e26fe04f",
+    "bytes": 806
+  },
+  "checkpoint": {
+    "sha256": "6e9c78556a6dd6991d07ff7b75be2cd45553a9026bf53888917803ab2804e9f2",
+    "bytes": 551890
+  },
+  "cold_readback": true
+}

@@ -1,0 +1,147 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_R001_COMPATIBLE",
+  "checkpoint_id": "ROOT_PROJECT_CHECKPOINT_R005_ATOMICITY_INTEGRATION_20261028",
+  "created_at_utc": "2026-10-28T22:53:30.7805426Z",
+  "authority_boundary": {
+    "human_principal_authorization": "standing owner-local reversible engineering authorization",
+    "root_authority": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "root_currentness": "NOT_ESTABLISHED",
+    "root_authority_granted": false,
+    "root_control_plane_effect": "READ_ONLY",
+    "root_protected_store_mutation": false,
+    "pb_role": "CONSTITUENT_LOCAL_RUNTIME_ONLY",
+    "protected_effects_performed": false,
+    "native_pb_dispatch_performed": false
+  },
+  "source_lineage": {
+    "r005_handoff_path": "C:\\Users\\iamhu\\.codex\\attachments\\7b37061f-4106-4580-afe0-8b85169ff8e9\\Pasted text.txt",
+    "r005_handoff_sha256": "A117F5AD576F472D370EAEC1C3C68EC3DD525F36519198119D6434F2935A3F08",
+    "r003_zip_path": "C:\\Users\\iamhu\\Downloads\\ROOT_BRAIN_GLOBAL_CONTINUITY_PACK_R003_2026-10-28.zip",
+    "r003_zip_sha256": "3CD10E2F297CDBF1CAB8362C05A48475622C2A62882879824CFBAA54A44B5C73",
+    "r003_zip_bytes": 98503,
+    "r003_embedded_handoff_sha256": "E593C1DB6C2FEC8378B0C6A690E943D02B438ABCE0AB2C308EDA36ACEF31068D",
+    "r003_manifest_result": "8 entries; 7 manifest-listed payload hashes PASS; archive integrity PASS",
+    "r003_correction_checkpoint_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_P0A_R004_SOURCE_RECOVERY_CORRECTION_20261028.json",
+    "r003_correction_checkpoint_sha256": "2CE82845024F3821047B243BC5B0C0E33689CF3D2C48EE35554F29146032CAD9",
+    "r003_historical_unavailable_finding": "preserved; not rewritten",
+    "reported_atomicity_candidate_path": "R:\\Blueprint_Genesis_Root_Recovery\\2026-10-26\\PB_NATIVE_MATERIALIZATION_ATOMICITY_R001_NONCANONICAL",
+    "reported_atomicity_candidate_manifest_sha256": "275BD6D274FFC738939AA364691AA86D9D2D49BB3B0E6674EE6D738280108CCE",
+    "reported_atomicity_candidate_custody": "BLOCKED: R: drive/path unavailable; no replacement archive manufactured",
+    "issue_596": "https://github.com/Footloose9/project-brain-control-plane/issues/596",
+    "existing_repair_worktree": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-26\\pb-root-store-convergence-r001",
+    "existing_repair_worktree_head": "51b58c85c3c0c3177528cd56a989c596caaf50ab",
+    "existing_repair_commit": "60bd52809de467a58342ffff6a43335fbeca036e",
+    "current_pb_tree": "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED",
+    "current_pb_head": "e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6"
+  },
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "schema": "BG_ROOT_EXISTING_M001_BOUNDED_GENESIS_READONLY_V2",
+    "event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "continuity_match": true,
+    "reconnect_performed": false,
+    "fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "epoch": 1,
+    "generation": 0,
+    "issuer_custody_verified": false,
+    "monotonic_witness_verified": false,
+    "registrar_adoption_verified": false,
+    "required_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS"
+  },
+  "pb_observation": {
+    "observed_at_utc": "2026-10-28T22:33:41.968575Z",
+    "bridge": "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\tools\\pb_local_bridge_mcp_stdio.py",
+    "bridge_mode": "python -I; read-only; no coordination writes",
+    "status": "PASS",
+    "authority_granted": false,
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "runtime_epoch": "BLUEPRINT_GENESIS:024",
+    "runtime_main": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+    "currentness": "CURRENT",
+    "ready_work_direct_count": 0,
+    "ready_work_catalog_sha256": "8497f89015e743628de8050c8835aa5bc1094a86c7702382cc3b3d5d484a33ce",
+    "worker_registry": {"registered": 266, "live": 0, "expired": 266, "stale": 266},
+    "foreman": {"status": "PASS", "persistent_ready": true},
+    "provider": {"count": 1, "id": "LOCAL_PROJECT_BRAIN_RUNTIME", "execution_freshness": "UNAVAILABLE", "brain_identity": false},
+    "human_gates": {"direct": 0, "composite": 2, "contradiction": "UNRESOLVED"},
+    "execution": {"capacity": "UNOBSERVED", "sessions": 0, "active_intents": 0, "provider_calls": false, "reconciliation": false}
+  },
+  "bounded_task": {
+    "task_id": "R005-PATH-B-PB-ATOMICITY-INTEGRATION",
+    "selected_from": "R005 Priority A / existing PB development tree",
+    "cause": "current PB claim path bound the TASK in one connection and acquired the WORK_ITEM lease in a later phase without one shared transaction",
+    "defect_confirmed": true,
+    "candidate_custody": "the reported R: package remains unavailable; the accepted source lineage is the existing clean local Git worktree and commit 60bd5280",
+    "changes": [
+      "added ProjectBrainStore.transaction() with BEGIN IMMEDIATE and connection-bound transaction view",
+      "routed atomic claim reads, authority audit writes, task rebinding and lease insertion through the same connection",
+      "preserved the normal lease collision guard for non-transactional callers",
+      "wrapped claim failures as ROLLED_BACK_ATOMIC or UNKNOWN_REQUIRES_RECONCILIATION",
+      "propagated mutation disposition and reconciliation fields through the bootstrap result",
+      "added an injected lease-phase failure regression proving no task binding, lease or audit write survives rollback"
+    ],
+    "files_changed": [
+      "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\src\\store\\sqlite_store.py",
+      "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\src\\core\\task_lease_frontier.py",
+      "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\src\\core\\milestone_frontier_materialization.py",
+      "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\src\\bootstrap\\milestone_frontier_materialization_apply.py",
+      "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\tests\\bootstrap\\test_milestone_frontier_materialization_apply.py"
+    ],
+    "post_change_sha256": {
+      "src/store/sqlite_store.py": "31EBF1B99B65E33E4526347B60463A711CF40DDC5E3B80B9DC102AE8A4224546",
+      "src/core/task_lease_frontier.py": "C440B48D9EB121FD30D7266FA20EBB577027C2412A372237DE5DF639E9029031",
+      "src/core/milestone_frontier_materialization.py": "335D887BDE3F9CD681E03DF25D826FD4F9EC3D45335989C7DDAA2A5D09077EAF",
+      "src/bootstrap/milestone_frontier_materialization_apply.py": "C185246A4A3729C38DA154F3BC88705FF5067C6E7C2AFECB5697F90AA1EF5184",
+      "tests/bootstrap/test_milestone_frontier_materialization_apply.py": "DF2812F4757ADBAF10DBCE5C97E19F696BE74328F468D37C811F5154C4282269"
+    },
+    "pre_change_sha256": {
+      "src/bootstrap/milestone_frontier_materialization_apply.py": "A203F29A90568F96AA7532FBBAEEB5E913CAB11D7AFAF3B94C63A0DFA7ED9F3B",
+      "src/core/milestone_frontier_materialization.py": "9C6729405359427C138B53BDA32FDA2F087ACB78F3449E28BC9219C96958A088",
+      "src/core/task_lease_frontier.py": "2224C90216B1A2D1A5515D296D8685F2581B521E4EF62C1F3899861ED774546A",
+      "src/store/sqlite_store.py": "D088D7B7BB1C32F9C3089D63FBFA62EEF8247F9345812CFD62F903F6B0479947",
+      "tests/bootstrap/test_milestone_frontier_materialization_apply.py": "NOT_CAPTURED_BEFORE_EDIT; rollback is the five-file reverse patch against current PB HEAD e7fdfc3"
+    },
+    "authority_effect": "NONE",
+    "control_plane_effect": "LOCAL_DEVELOPMENT_ONLY",
+    "protected_store_mutated": false,
+    "rollback": "apply the reverse patch only to the five listed files, verify their pre-change bytes, preserve all unrelated dirty files, and do not reset or clean the PB checkout"
+  },
+  "verification": {
+    "focused_suite": {
+      "command": "python -m unittest tests.bootstrap.test_milestone_frontier_materialization_apply tests.core.test_task_lease_frontier tests.core.test_dispatch_claim_transition tests.bootstrap.test_dispatch_claim_apply tests.bootstrap.test_fresh_runtime_materialize tests.bootstrap.test_milestone_frontier_materialization_apply tests.core.test_work_materialization_boundary",
+      "result": "PASS",
+      "tests": 45,
+      "elapsed_seconds": 6.736
+    },
+    "atomic_regression": {
+      "result": "PASS",
+      "failure_injection": "acquire_work_item_lease returned FAIL_CLOSED after task rebinding",
+      "observed": ["store_mutated=false", "mutation_disposition=ROLLED_BACK_ATOMIC", "reconciliation_required=false", "task eligible_specialist_ids=[]", "lease_count=0"]
+    },
+    "compile_and_diff_check": "PASS",
+    "full_suite": {
+      "command": "python -m unittest discover -s tests -p test_*.py",
+      "tests": 2129,
+      "result": "FAILED_OUTSIDE_BOUNDED_CHANGE_SCOPE",
+      "failures": 8,
+      "errors": 18,
+      "evidence": "Windows security-descriptor fixtures failed with SELECTOR_SECURITY_DESCRIPTOR_EMPTY; runtime-store-binding tests failed with CURRENT_RUNTIME_EPOCH_REF_MISMATCH or fixture expectation mismatches; no failure stack entered the five-file atomicity change"
+    }
+  },
+  "ledger": {
+    "completed_task": "Path-B atomicity repair integrated and behaviorally verified in the existing PB development tree",
+    "next_eligible_task": "independent review of the five-file diff and focused regression evidence; then reconcile the repair into the next accepted PB source checkpoint",
+    "blocked_task": "P0-B native PB dispatch remains blocked: no independently qualified eligible work item, execution principal, authenticated claim/lease/dispatch grant, provider capacity, durable receipt route or native authority",
+    "independent_safe_tasks": ["source-custody reconciliation", "read-only Root/PB observation", "focused regression and cold review", "transport/capability diagnosis"],
+    "human_action": "none for this local reversible engineering cycle; Human Principal action is required only if native connector authentication/authority or protected PB execution is to be restored"
+  },
+  "next_resume": {
+    "resume_from": "ROOT_PROJECT_CHECKPOINT_R005_ATOMICITY_INTEGRATION_20261028",
+    "resume_operation": "independent review of the integrated atomicity diff, then re-observe PB transport before any P0-B consideration",
+    "p0b_status": "BLOCKED",
+    "first_unmet_p0b_requirement": "genuine PB-native execution authority and transport, beginning with an eligible item and valid execution principal; do not manufacture Ready Work, claims, leases or grants",
+    "preserved_boundaries": ["Root currentness not established", "Root control plane read-only", "PB remains a constituent", "sovereign offline transport dependency preserved", "no protected store mutation", "no signing, publication, credential handling, deletion, reset or force-push"]
+  }
+}

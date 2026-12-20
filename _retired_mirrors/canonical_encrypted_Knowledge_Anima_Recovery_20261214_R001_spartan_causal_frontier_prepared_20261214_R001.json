@@ -1,0 +1,39 @@
+{
+  "preimages": {
+    "Faculties/ariadne.py": {
+      "sha256": "a604da788eaa2e5bf5acdb43e90dad278861de952c84043eb8958e652432622f",
+      "size": 3454
+    },
+    "system.py": {
+      "sha256": "92c3454b8c96295c74c336da5ae2daf0d8895f37648d5283f50f62d99bb615f1",
+      "size": 67822
+    }
+  },
+  "successors": {
+    "Faculties/ariadne.py": {
+      "sha256": "fe9f39a0b7cd731628f751736fa8bfd7608167ce929f1a81250d1f184f8f75bc",
+      "size": 6717
+    },
+    "system.py": {
+      "sha256": "db1625add821c1c5699ae78cd644c311ec1941611554b8c7e8abe14f2bf671cb",
+      "size": 74963
+    }
+  },
+  "governing": {
+    "sha256": "594f39e6f96fd7e293e410f2e632d88849a1f5a58c0e5e45ed581af192312c40",
+    "size": 16958
+  },
+  "ppd": {
+    "sha256": "f4ab7ff39dee7c7d29ca287f287205004decf842ed6586e5169d5aedcba40108",
+    "size": 12033
+  },
+  "donor": {
+    "sha256": "7484657c8949089d821c94ee3a15cc2e3b3f2a66e52cf3b6edabe83e54961b3b",
+    "size": 13686
+  },
+  "source_checkpoint": {
+    "sha256": "19853c20052c5547f1327cd5dc0585f33cccefa9acb3f43e948055c9d513c484",
+    "size": 184297
+  },
+  "scope": "Scoped clean dependency review, historical resolver invariant assimilation; no new scheduler or authority"
+}

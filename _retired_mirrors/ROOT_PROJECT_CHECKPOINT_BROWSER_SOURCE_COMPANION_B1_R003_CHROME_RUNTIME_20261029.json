@@ -1,0 +1,109 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_R001",
+  "checkpoint_id": "ROOT_PROJECT_CHECKPOINT_BROWSER_SOURCE_COMPANION_B1_R003_CHROME_RUNTIME_20261029",
+  "classification": "OWNER_LOCAL_NONCANONICAL_AUTHORIZED_DISPOSABLE_BROWSER_VERIFICATION",
+  "status": "B1_DISPOSABLE_CHROME_RUNTIME_PARTIAL_PASS_NATIVE_CONTEXT_MENU_UNTESTED",
+  "owner_authorization": "Explicit 2026-10-29 approval for exactly one isolated disposable Chrome profile on The_Launchpad with synthetic B1 extension testing",
+  "original_root": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "continuity_match": true,
+    "issuer_witness_qualified": false,
+    "root_native_admission": false
+  },
+  "predecessors": [
+    {
+      "path": "work/ROOT_PROJECT_CHECKPOINT_BROWSER_SOURCE_COMPANION_B1_R001_20261029.json",
+      "sha256": "D905C9A70DA3020FDDE898A2E24E994B1725F4EBAA501FE07D629252DC4A141F"
+    },
+    {
+      "path": "work/PB_BROWSER_SOURCE_COMPANION_B1_R002_COLD_RECEIPT_20261029.json",
+      "sha256": "55E9B66B4EEB078DD0E38F0FBA10FD9F3A3B902934A751CEFAA12C61D565DD0A"
+    }
+  ],
+  "source": {
+    "extension_directory": "work/PB_BROWSER_SOURCE_COMPANION_B1_R001",
+    "manifest_sha256": "38E17A76EC8C7897C4328B449DF86079923BA3CCF3373BBD2064A53ABE1C29B7",
+    "source_modified": false,
+    "manifest_version": 3,
+    "permissions": [
+      "contextMenus",
+      "storage",
+      "tabs"
+    ],
+    "host_permissions": []
+  },
+  "verification_receipts": [
+    {
+      "path": "work/PB_BROWSER_B1_CHROME_RUNTIME_SMOKE_RECEIPT_R001_20261029.json",
+      "sha256": "CCD51C4E420419F19E3128BADAC7695DABAC815FCE491C8BFAC5C40901B82BF5",
+      "outcome": "EXPECTED_CHROME_BRANDED_156_IGNORES_LOAD_EXTENSION_CLI; PROFILE_CLEANED"
+    },
+    {
+      "path": "work/PB_BROWSER_B1_CHROME_RUNTIME_SMOKE_RECEIPT_R002_20261029.json",
+      "sha256": "57E84CC2C45C2B667F651D3C911078B6476377181C367F6383CAD5EBCCE26066",
+      "outcome": "FIXTURE_REUSE_PREFLIGHT_BLOCKED; NO_PROFILE_OPENED"
+    },
+    {
+      "path": "work/PB_BROWSER_B1_CHROME_RUNTIME_SMOKE_RECEIPT_R003_20261029.json",
+      "sha256": "49616926A9736BA598B038D8116639841963C4EF0F75209CED553F32FF7D9FEE",
+      "outcome": "PASS_SCOPED_REAL_BROWSER_EXECUTION_NOT_NATIVE_CONTEXT_MENU_CLICK"
+    }
+  ],
+  "driver": {
+    "path": "work/PB_BROWSER_B1_CHROME_SMOKE_DRIVER_R003_20261029.cjs",
+    "sha256": "EC2435531072060CCBB538A79E2927FF7B86FA4672CB40B0D5B0EB41E30A13B1",
+    "extension_install_method": "Puppeteer 25.11.0 enableExtensions=true then browser.installExtension(path) via remote debugging pipe, isolated profile",
+    "browser": "Chrome 156.0.8078.73",
+    "no_public_debugging_port": true,
+    "external_browser_accounts_used": false,
+    "normal_browser_profile_touched": false,
+    "no_native_messaging": true,
+    "no_root_or_pb_store_mutation": true
+  },
+  "runtime_result": {
+    "extension_service_worker_loaded": "PASS",
+    "synthetic_local_file_page_selection": "PASS_96_CHARACTERS",
+    "extension_worker_capture_core": "PASS_PROGRAMMATIC_SYNTHETIC_WORKER_INVOCATION_NOT_CONTEXT_MENU_UI",
+    "text_sha256_verified": "PASS",
+    "chrome_local_storage_write": "PASS",
+    "review_ui_render": "PASS",
+    "programmatic_review_button": "PASS_MARKS_HUMAN_REVIEWED_QUARANTINED_NOT_ACTUAL_HUMAN_ATTESTATION",
+    "cross_restart_persistence": "PASS_SAME_DISPOSABLE_PROFILE_TWO_COLD_CHROME_SESSIONS",
+    "local_json_export": "PASS_ADMISSION_NOT_ATTEMPTED_SHA256_A89D24F67C1669354EBD50E2C1601262D1FEE6EB72A4F3CE4060AB0D2426A7BA",
+    "deletion": "PASS_0_RECORDS",
+    "extension_page_console_errors": 0,
+    "nonlocal_requests_observed_in_instrumented_test_tabs": 0,
+    "full_browser_or_system_network_monitor": "NOT_TESTED",
+    "native_context_menu_click": "NOT_TESTED",
+    "profile_deleted": true,
+    "downloads_deleted": true,
+    "isolated_browser_processes_remaining": 0
+  },
+  "source_review_gap": {
+    "source_path": "work/PB_BROWSER_SOURCE_COMPANION_B1_R001/review.js",
+    "finding": "Export click handler calls loadRecords() and includes all stored records in the JSON payload without checking review_state; exported records therefore need not be marked HUMAN_REVIEWED_QUARANTINED.",
+    "disposition": "REVIEW_BEFORE_EXPORT_ENFORCEMENT_NOT_ESTABLISHED; SOURCE_GAP_REQUIRES_NEW_VERSION_AND_NEGATIVE_TEST",
+    "classification": "LOCAL_EXPORT_POLICY_GAP_NO_UPLOAD_NO_PB_ADMISSION",
+    "prior_original_source_retained": true
+  },
+  "architecture": {
+    "browser_extension": "THIN_ADAPTER_NOT_AUTHORITY",
+    "PB_EXCHANGE": "NO_AUTHENTICATED_ADMISSION",
+    "PB_PR122": "EVENT_GATED",
+    "PB_R008": "UNKNOWN",
+    "I0": "LOCAL_SYNTHETIC_DEMO",
+    "I1": "HOLD_NOT_RELEASE_READY",
+    "M5": "PARTIAL",
+    "M6_M7": "NOT_ELIGIBLE",
+    "H1_second_host": "NOT_QUALIFIED",
+    "root_issuer_witness": "NOT_QUALIFIED",
+    "hyperfabric_personal_bot": "PAPER_ONLY_NO_TRADING",
+    "fabrica_ubiquity_soho_new_currentness": "UNKNOWN_NO_NEW_OBSERVATION"
+  },
+  "next_action": "Main Work independently review this receipt, fix review-gated export in immutable B1 R002 isolated source, assert unreviewed export refusal, and qualify actual native context-menu click in separately authorized disposable browser UI. Keep source/worker roles isolated and measure research handoff time/metadata errors; do not make this a Root core blocker.",
+  "human_gate_now": "NONE_FOR_COMPLETED_TEST; ANY ADDITIONAL_PROFILE_OR_LIVE_PERMISSIONS_REQUIRE_FRESH_SCOPE_APPROVAL",
+  "release_or_publication": false
+}

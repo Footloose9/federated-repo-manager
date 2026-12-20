@@ -1,0 +1,141 @@
+{
+  "schema": "BG_R062_R003_LOOPBACK_STREAMABLE_HTTP_MCP_AUTH_V1",
+  "kind": "ADDITIVE_OWNER_LOCAL_NONCANONICAL_SYNTHETIC_QUALIFICATION",
+  "status": "LOOPBACK_GATEWAY_QUALIFIED_TUNNEL_DEPLOYMENT_UNVERIFIED",
+  "created_date": "2026-10-31",
+  "predecessors": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R062_R002_AUTHENTICATED_HTTP_INGRESS_ROUTE_R001_20261030.json",
+      "sha256": "4435A211B5F9D9F2F8B73A04ECBEEF24D853A4A245DC8A35F9D97FEFEB69F7D4",
+      "preserved": true
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R061_R003_REAL_WORKER_SAME_PIPE_CNG_ACCEPTANCE_R001_20261030.json",
+      "sha256": "E99828C737065085D5F2EB1C64FE6EA54B26DCFF53618E66CCC2635C197303DA",
+      "preserved": true
+    }
+  ],
+  "root_status": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane": "READ_ONLY",
+    "authority_effect": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "continuity_match": true,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "issuer_custody": false,
+    "monotonic_witness": false,
+    "registrar_adoption": false,
+    "protected_store_mutation": false
+  },
+  "pb_status": {
+    "epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "runtime_manifest_sha256": "882CD80E717981AEC2FC1194EABC4B82BB46C35E06AEB15CEB9AEED1A9CF146F",
+    "store_sha256": "A85375FCB35B0ED6CDD1A3F854065E157902854D288DF99279AB7A8C55DD4BE3",
+    "native_worker_admission": "NONE",
+    "presence_claim_lease_execution": "NOT_INVOKED"
+  },
+  "reused_r061": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R061_LOCAL_SIGNED_PIPE_ISOLATED\\r061_signed_pipe_session_contract.py",
+      "sha256": "938AA021CAE587DB1740190BEA9B85368A980AA0212747D9CBE4FC49BD81A06A"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R061_LOCAL_SIGNED_PIPE_ISOLATED\\test_r061_signed_pipe_session_contract.py",
+      "sha256": "B61FEE36F14B5987D62ABF3A61F36951E3D5A0F8B445C9922B48F1E7080A58AA"
+    }
+  ],
+  "new_sources": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R062_R003_LOOPBACK_MCP_GATEWAY_ISOLATED\\r062_r003_loopback_mcp_gateway.py",
+      "sha256": "E2B2104F0DFF350F9F2D95493B8149B28456902C6DF3C856F5DF656528F6C95F",
+      "role": "loopback_only_streamable_http_mcp_gateway"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_R062_R003_LOOPBACK_MCP_GATEWAY_ISOLATED\\test_r062_r003_loopback_mcp_gateway.py",
+      "sha256": "0997ABF921A41A99ACD21C84CAE13F0148D2EFEBF4B2A9D4B77DB02D0756224B",
+      "role": "independent_synthetic_http_security_suite"
+    }
+  ],
+  "gateway_contract": {
+    "bind_address": "127.0.0.1",
+    "transport": "HTTP POST /mcp with JSON-RPC-shaped Streamable HTTP staging messages",
+    "issuer": "https://issuer.synthetic.invalid",
+    "audience": "root-mcp-staging-loopback",
+    "algorithm": "ES256 synthetic P-256 issuer",
+    "required_scope": "root:staging:read",
+    "required_claims": ["iss", "aud", "sub", "iat", "exp", "scope", "jti"],
+    "max_token_ttl_seconds": 300,
+    "clock_skew_seconds": 30,
+    "revocation": "verifier-read synthetic revocation state; malformed or unavailable state fails closed",
+    "replay": "verifier-owned atomic jti registry; caller cannot select its path",
+    "receipt": "short-lived ES256 authenticated-context receipt with subject, issuer, audience, scope, jti and request digest",
+    "r061_binding": "NOT_BOUND; receipt is suitable as a future input contract but was not passed to R061",
+    "pb_admission": "NONE"
+  },
+  "test_verification": {
+    "fresh_process_runs": 2,
+    "cases_per_run": 18,
+    "total_case_executions": 36,
+    "status_each_run": "PASS",
+    "positive": ["loopback bind", "OAuth metadata discovery", "valid synthetic OAuth", "signed context receipt"],
+    "negative": [
+      "missing bearer",
+      "malformed token",
+      "wrong issuer",
+      "wrong audience",
+      "expired token",
+      "future nbf",
+      "wrong scope",
+      "revoked token",
+      "same-token replay",
+      "forged adapter headers",
+      "no R061 local binding produces no PB admission"
+    ],
+    "concurrency": "16 concurrent uses of one jti: exactly 1 accepted and 15 TOKEN_REPLAY refusals",
+    "recovery": "same verifier state rejected replay after in-process gateway restart and in a separate child interpreter",
+    "effects": "no R061, fa21, Root, PB, tunnel, credential, provider or protected effect invoked"
+  },
+  "resource_observation": {
+    "runtime": "short-lived Python test process and one daemon ThreadingHTTPServer during each fixture",
+    "persistent_service": false,
+    "resident_worker": false,
+    "external_provider_calls": 0,
+    "protected_state_writes": 0,
+    "ram_peak": "NOT_INSTRUMENTED; no claim of a measured RAM value",
+    "rollback": "temporary synthetic state directory and server are removed/stopped by fixture cleanup"
+  },
+  "official_openai_capability_evidence": [
+    {
+      "url": "https://developers.openai.com/api/docs/guides/secure-mcp-tunnels",
+      "finding": "Official documentation describes private MCP connectivity through Secure MCP Tunnel, including stdio or HTTP paths and OAuth discovery forwarding; the authorization server still must be reachable to the required participants."
+    },
+    {
+      "url": "https://developers.openai.com/plugins/build/auth",
+      "finding": "Official documentation describes HTTPS protected-resource metadata, OAuth authorization, and OpenAI-managed client mTLS. It distinguishes ChatGPT client transport identity from end-user identity and does not establish this local gateway's deployment."
+    },
+    {
+      "url": "https://developers.openai.com/plugins/deploy/connect-chatgpt",
+      "finding": "Official documentation says a public endpoint or Secure MCP Tunnel is required for ChatGPT testing and that tool/authentication discovery must be verified."
+    }
+  ],
+  "deployment_disposition": {
+    "chatgpt_secure_mcp_tunnel_documented_support": "YES_FOR_SUPPORTED_PRIVATE_MCP_AND_OAUTH_DISCOVERY",
+    "actual_staging_tunnel_connection_verified_here": false,
+    "actual_chatgpt_request_to_this_gateway_verified_here": false,
+    "existing_tunnel_processes": "PRESERVED; no restart, profile change or route change",
+    "root_stdio_connector": "PRESERVED",
+    "pb_stdio_connector": "PRESERVED",
+    "r060_identity_and_cng": "PRESERVED_DISABLED_UNCHANGED"
+  },
+  "remaining_human_gate": {
+    "id": "R062-R003-GATE-A",
+    "name": "isolated_staging_tunnel_and_test_issuer_connection",
+    "scope": "Authorize one separate private staging tunnel/profile to reach only this loopback gateway and one approved synthetic or owner-controlled test issuer; permit ChatGPT discovery and one read-only MCP probe.",
+    "expected_effect": "new staging connectivity/configuration only; no change to fa21, Root stdio, PB stdio, R060, Root/PB Stores or native admission",
+    "acceptance": "independent readback proves HTTPS/Streamable HTTP reachability, OAuth metadata discovery, one valid authenticated request, refusal of invalid/replayed tokens, and no protected downstream invocation",
+    "rollback": "stop the staging profile and remove only its new configuration; preserve the two existing tunnel processes and all current connectors",
+    "not_authorized_by_this_checkpoint": "identity-provider enrollment, paid provider, production connector, PB session adoption, claim, lease, execution authority or Root mutation"
+  },
+  "native_acceptance": "NONE",
+  "next_eligible_task": "Remain at the staging Human Gate; do not connect a tunnel or enroll an issuer until R062-R003-GATE-A is separately authorized."
+}

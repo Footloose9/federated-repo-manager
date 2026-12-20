@@ -1,0 +1,52 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_R001",
+  "project": "Root",
+  "checkpoint_id": "STORE_RECOVERY_RECONCILIATION_R003",
+  "generation": 3,
+  "observation_time": "2026-10-27T12:55:13.2597772Z",
+  "decision": "ACCEPTED_RESULT",
+  "task": "Reconcile the exact live Root Store and recovery copy before issuer or witness preparation.",
+  "source_lineage": [
+    {
+      "path": "C:/Users/iamhu/AppData/Local/RootBrainGenesis/lifecycle/original_root_stage_b.sqlite",
+      "sha256": "FBF6DFBC2DA727C585C993354E0A4326B7775BDD8E5B6DDD1B3C26F49EBE1E8A",
+      "freshness": "fresh"
+    },
+    {
+      "path": "R:/ROOT_GENESIS_RECOVERY_STAGING_NONCANONICAL/M001_POST_GENESIS_BACKUP_20261024/stage_b_original_root.sqlite",
+      "sha256": "FBF6DFBC2DA727C585C993354E0A4326B7775BDD8E5B6DDD1B3C26F49EBE1E8A",
+      "freshness": "fresh"
+    }
+  ],
+  "store_metadata": {
+    "live_length": 12288,
+    "recovery_length": 12288,
+    "live_last_write_utc": "2026-10-24T09:21:27.0813952Z",
+    "recovery_last_write_utc": "2026-10-24T09:21:28Z",
+    "hash_match": true
+  },
+  "tests": [
+    {
+      "command": "PowerShell Test-Path, Get-Item, and Get-FileHash SHA256 reconciliation",
+      "result": "pass",
+      "evidence": "Both stores exist, are 12288 bytes, and have identical SHA-256 values."
+    }
+  ],
+  "authority_gate": "protected_gate_blocked",
+  "rollback": "Read-only inspection only. No Store, recovery copy, TPM, registrar, credential, or production state changed.",
+  "next_resume": "Proceed only with independently scoped issuer/witness qualification evidence; do not infer Root currentness or adoption from matching Store hashes.",
+  "unknowns": [
+    "Issuer custody remains unqualified.",
+    "Independent monotonic witness remains unqualified.",
+    "Registrar adoption, delegation, and constituent admission remain unavailable."
+  ],
+  "root_adoption": false,
+  "root_readback": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "continuity_match": true,
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C"
+  }
+}

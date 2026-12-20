@@ -1,0 +1,88 @@
+{
+  "schema": "BG_TARGET_R015_K9_LOCAL_ROLLBACK_HUD_ADOPTION_CHECKPOINT_V1",
+  "recorded_at_utc": "2026-11-06T02:11:20.2507193Z",
+  "classification": "OWNER_LOCAL_VERIFIED_NONAUTHORITATIVE",
+  "authority_effect": "NONE",
+  "lineage": {
+    "r015_handoff": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_R015_LOCAL_ROLLBACK_TEST_CYCLE_20261105\\R015_NEXT_QB_LOCAL_TEMPLATE_HANDOFF.md",
+    "r015_handoff_sha256": "EC924387EC361313FA2F4F1A1B77F75D1973900D6439616FFE16E27F9BB7EA8C",
+    "isolated_candidate_commit": "aa7ec5ca33cdaed717bc6526d05791dc13737b37",
+    "isolated_candidate_parent": "0817f57eeea02a82b759cb92fb0e5dca62487478",
+    "adopted_main_commit": "a3e3bd8903507a87f94ef8d7db7c76dd5d6fa2b4",
+    "adopted_main_parent": "0817f57eeea02a82b759cb92fb0e5dca62487478",
+    "old_system": "PRESERVED_AS_DONOR_AND_ROLLBACK"
+  },
+  "implementation": {
+    "component": "tests/test_owner_local_rollback_hud_r015.py",
+    "change": "Reviewed cherry-pick of the isolated R015C rollback/HUD regression template",
+    "scope": "Test-only; no production source, scheduler, Store, authority, or connector mutation",
+    "behavior_proven": [
+      "Rolled-back owner-local receipt remains visible in the HUD projection",
+      "Rolled-back receipt remains authority_effect NONE",
+      "Rolled-back receipt does not promote native acceptance or learning acknowledgment",
+      "Cold-process SQLite readback preserves the same non-native status"
+    ],
+    "model_proposal_digest": "57673525DF94A79EA7FEC48FA8116B42A9C7D4B44662623783B9081947203A05",
+    "r015_effect_receipt": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_R015_LOCAL_ROLLBACK_TEST_CYCLE_20261105\\R015C_LOCAL_PROPOSAL_TEMPLATE_EFFECT_RECEIPT.json",
+    "r015_effect_receipt_sha256": "174784B8714EAC31C902B49DAB80FEF622A6783BCDB799004F222F148F2C2A82"
+  },
+  "source_hashes": {
+    "isolated_candidate_file_sha256": "FBE77A98DD1C658CED38D44572A5963CC903E0667C8A9B01DD7E934118492F85",
+    "adopted_main_worktree_file_sha256": "2226CB4E60D3DBC65A6E84978E435853322946799B9D995DFB22C681D8234A97",
+    "source_lineage_note": "The two filesystem hashes differ only because the Windows checkout normalized line endings; the reviewed immutable source identity is the isolated commit above.",
+    "greenfield_root_source_sha256": "3316F58BB1E092F60B432E229594B22A158266AF1573A2962EC058AD7F9618C7"
+  },
+  "verification": {
+    "isolated_focused_tests": "2/2 PASS",
+    "isolated_full_suite": "106/106 PASS",
+    "adopted_main_full_suite": "106/106 PASS",
+    "main_worktree_clean_after_test": true,
+    "candidate_files_changed": 1,
+    "candidate_source_files_changed": 0,
+    "network_calls": 0,
+    "paid_provider_calls": 0,
+    "protected_effects": 0,
+    "native_ready_work_created": false,
+    "scheduler_or_task_changes": 0,
+    "cold_recovery": "PASS; subprocess readback preserved ROLLED_BACK and non-native flags"
+  },
+  "fresh_native_state": {
+    "root": {
+      "server_version": "0.3.5-r043-discovery-compat",
+      "event_epoch": 1,
+      "event_generation": 0,
+      "authority_effect": "NONE",
+      "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+      "control_plane_effect": "READ_ONLY",
+      "protected_store_mutation": false
+    },
+    "project_brain": {
+      "status": "CURRENT",
+      "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+      "brain_store_hash_match": true,
+      "authority_effect": "NONE",
+      "control_plane_effect": "READ_ONLY"
+    },
+    "ready_work": {
+      "status": "PASS",
+      "catalog_id": "PB_PORTFOLIO_READY_WORK_CATALOG:520d2b542e8b0d73cf9e826097d72fab9ed2e3f8e3abceca1076c75685d77145",
+      "currentness_match": true,
+      "ready_count": 0
+    },
+    "hive": {
+      "status": "PASS",
+      "catalog_id": "PB_PORTFOLIO_READY_WORK_CATALOG:520d2b542e8b0d73cf9e826097d72fab9ed2e3f8e3abceca1076c75685d77145",
+      "active_intents": [],
+      "healthy_occupied_count": 0,
+      "provider_calls_performed": false,
+      "reconciliation_required": false
+    }
+  },
+  "rollback": {
+    "method": "git revert a3e3bd8903507a87f94ef8d7db7c76dd5d6fa2b4",
+    "scope": "Removes only the adopted test; preserves the isolated R015 candidate, predecessor branch, and runtime",
+    "live_release_changed": false
+  },
+  "next_executable_task": "Prepare and independently test the existing source-manifest admission gate needed to advance the hourly local-QA pin from its historical commit without adding a scheduler or changing the live task binding."
+}

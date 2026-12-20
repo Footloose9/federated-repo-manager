@@ -1,0 +1,119 @@
+{
+  "schema": "BG_ROOT_M001_COMPOSITE_FACULTY_EXECUTION_MATRIX_R001_20261201",
+  "status": "PASS_AVAILABLE_FACULTIES_EXECUTED_MISSING_LIVE_FACULTIES_EXPLICITLY_HELD",
+  "model": "Fabrica Ultima / Original Root M001 as one composite operating system",
+  "faculties": [
+    {
+      "faculty": "Spartan proof/validation",
+      "status": "PASS",
+      "evidence": "32/32 source-bound proof and hydration tests passed",
+      "authority_effect": "NONE"
+    },
+    {
+      "faculty": "Spartan source hydration/donor custody",
+      "status": "PASS",
+      "evidence": "valid hydration, forged authority/truth/native acceptance, mixed-generation, cross-source, pin and malformed-digest cases passed",
+      "authority_effect": "NONE"
+    },
+    {
+      "faculty": "Universal rollback executive",
+      "status": "PASS_OWNER_LOCAL_CANDIDATE",
+      "evidence": "4/4 contracts; dry-run, staged apply, backup and independent readback passed",
+      "scope": "OWNER_LOCAL_STAGED_ONLY"
+    },
+    {
+      "faculty": "Local normal-text conversation",
+      "status": "PASS_CANDIDATE_WITH_HOLDS",
+      "evidence": "local Ollama conversation surface exercised; broad reconciliation returned HOLD/UNKNOWN rather than fabricated conclusions",
+      "scope": "LOCAL_INFERENCE_CANDIDATE"
+    },
+    {
+      "faculty": "Project Brain currentness/store",
+      "status": "PASS_READ_ONLY",
+      "evidence": "runtime epoch PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024; store hash match; canonical main ref current; repository observation unavailable"
+    },
+    {
+      "faculty": "Foreman",
+      "status": "PASS_READ_ONLY",
+      "evidence": "persistent_foreman_ready=true"
+    },
+    {
+      "faculty": "Hive",
+      "status": "PASS_READ_ONLY",
+      "evidence": "available=true; active_intents=0; healthy_occupied_count=0; provider_calls_performed=false"
+    },
+    {
+      "faculty": "Worker presence",
+      "status": "HOLD_LEGACY_STALE_RECORDS",
+      "evidence": "live_count=0; expired/stale legacy records=315; recovery_candidate_count=0"
+    },
+    {
+      "faculty": "Ready Work",
+      "status": "PASS_EMPTY",
+      "evidence": "currentness_match=true; ready_count=0; not a global Root development veto"
+    },
+    {
+      "faculty": "Human gates",
+      "status": "PASS_EMPTY",
+      "evidence": "gate_count=0"
+    },
+    {
+      "faculty": "SCM/Nemotron consumer",
+      "status": "HOLD_COLD_REPLAY_DRIFT",
+      "evidence": "previously recorded exact runtime hold; no new native admission"
+    },
+    {
+      "faculty": "GADFLY adversarial reflection",
+      "status": "HOLD_NOT_LIVE_VERIFIED",
+      "evidence": "no independently callable live surface identified in current direct Spartan source"
+    },
+    {
+      "faculty": "Anima/PPD/Bestiary/TraceGap/Pneuma/Librarian",
+      "status": "HOLD_NOT_LIVE_ORCHESTRATED",
+      "evidence": "historical artifacts/roles exist, but no current composite invocation and readback was verified in this increment"
+    },
+    {
+      "faculty": "External GitHub/Blender/bridge lineage",
+      "status": "HOLD_NOT_LIVE_RECONCILED",
+      "evidence": "historical lineage exists; current live consumer acceptance and rollback adapters not verified"
+    }
+  ],
+  "global_result": "The composite operating system was exercised where callable and read-only state was queried where effectful or absent. No missing faculty was silently represented as executed.",
+  "next_dependency_order": [
+    "bind each named faculty to an actual incumbent callable surface",
+    "run each through the universal rollback preimage/generation/consumer/readback contract",
+    "add GADFLY and learning/reflection readback without creating a second policy engine",
+    "qualify SCM replay/currentness",
+    "only then consider protected/native effect adapters"
+  ],
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "protected_effects": 0,
+  "selected_source_modified": false,
+  "source_refs": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\SPARTAN_MASTER_SKELETON_R001_20261123_S7M4\\spartan_r001.py",
+      "sha256": "A4FC9267A0075F8831F695E5645FD3E4348650E5FC9B8106883CD8E6ADF79C41"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\SPARTAN_MASTER_SKELETON_R001_20261123_S7M4\\test_spartan_r001.py",
+      "sha256": "A641E351F21DFDB72415DF0FF4883EA8FFD1CCBECF9CBA475DC7E6FA5CC8E73F"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\SPARTAN_MASTER_SKELETON_R001_20261123_S7M4\\test_spartan_hydration.py",
+      "sha256": "5147916F27D6C1D9794E53BAAE5DAC2B6D5C05F7712CF02A4C08A787CC3BAC8E"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_LINEAGE_AWARE_ROLLBACK_RECONCILIATION_R001_20261201.json",
+      "sha256": "C8AB7BE8E8C346CE3438A66D59D182CF07CE86C57FA9A92FBCD8CD8A17493E9F"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_UNIVERSAL_ROLLBACK_EXECUTIVE_RECONCILIATION_R001_20261201.json",
+      "sha256": "86E649CF2478FB9E42091E17884533097C915FE23B6A9DD7552F33EA14593B85"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_SPARTAN_CONVERSATION_RECONCILIATION_R001_20261201.json",
+      "sha256": "1455534ECA45FF05F557431A3426EDB386285BF602C19F5FA0944F0E85483BDA"
+    }
+  ]
+}

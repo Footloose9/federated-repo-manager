@@ -28,6 +28,8 @@ Knowledge/*
 *.db-journal
 .hermes-tmp.*
 checkpoints/
+# Additional transient patterns (consolidation hygiene)
+*.jsonl
 engine_state/
 test_qualified_dedup/
 test_qualified_dedup2/

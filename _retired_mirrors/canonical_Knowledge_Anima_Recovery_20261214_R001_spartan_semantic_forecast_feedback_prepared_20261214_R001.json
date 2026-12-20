@@ -1,0 +1,24 @@
+{
+  "preimage": {
+    "sha256": "77953583e60fb083345b5690230fce382700f107f77dd5c7fe746b855df29d50",
+    "size": 97829
+  },
+  "successor": {
+    "sha256": "e4d05a7fc9ae588a83a93da8b4ec5c9c2ef6408bd074c5082a65d8e26e64243e",
+    "size": 103973
+  },
+  "governing": {
+    "sha256": "594f39e6f96fd7e293e410f2e632d88849a1f5a58c0e5e45ed581af192312c40",
+    "size": 16958
+  },
+  "treasury": {
+    "sha256": "26ff6b793a430116a2181b3f582b81230ecf6efd25b92e59ecb4cdf7c7589156",
+    "size": 12947
+  },
+  "prior": {
+    "sha256": "38f4cc1bb341eef241915b3e531340b43cbb01211dea77e7fc4c4ba8964ce477",
+    "size": 208687
+  },
+  "scope": "R095 outcome posterior and pre-inference commitment via existing Professor events; observational, no automatic execution or credit",
+  "rollback": "Restore exact predecessor only if installed source matches successor"
+}

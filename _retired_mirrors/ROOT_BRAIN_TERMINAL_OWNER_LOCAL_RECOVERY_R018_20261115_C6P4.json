@@ -1,0 +1,15 @@
+{
+  "schema": "BG_ORIGINAL_ROOT_M001_R018_BRAIN_TERMINAL_OWNER_LOCAL_RECOVERY_POINTER_V1",
+  "status": "RECOVERABLE_R018_PRIVATE_GUI_ACCEPTED_LIVE_GUI_HELD_SELECTED_R016_RESTORED",
+  "date": "2026-11-15",
+  "folder": "ROOT_BRAIN_TERMINAL_R018_DEFER_ACTIVATION_UNTIL_RESTORED_20261115_C6P4",
+  "final_file": "R018_FINAL_OWNER_LOCAL_CUSTODY.json",
+  "final_sha256": "53AD1ACCD81FCC583645498BDC853F2BCA8B12D2D6C51F7EDEDDBAAF4636B79B",
+  "selected_release": "R016",
+  "selected_gui_sha256": "0EE1C1B51329032B53E39395AD1F661CE64E5202BEEDE8E1795E2B9AD81B6BC0",
+  "selected_brain_code_sha256": "A284A98D3333E3187BD174C7ECDB9D357147D2C936099E630B8E13F48FFF8DC8",
+  "root_native_accepted": false,
+  "authority_effect": "NONE",
+  "read_first": "R018_READ_FIRST_LIVE_NOFOCUS_HOLD_AND_R016_RECOVERY.md",
+  "instruction": "Verify current selected 26 SHA and original R016 GUI/window. Do NOT rerun selected one-shot; preserve failed foreground attempts and 4 successful isolated private tests."
+}

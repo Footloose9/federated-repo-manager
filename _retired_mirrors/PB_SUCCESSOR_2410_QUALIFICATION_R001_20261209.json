@@ -1,0 +1,36 @@
+{
+  "activation_performed": false,
+  "authority_effect": "NONE",
+  "candidate_deployment": "2410ac82624d79be",
+  "canonical_source_ref": "main@00e721babc35f19979efb7887dc82b9149f02ae8",
+  "cold_checks": {
+    "local_hive_supervisor_py_compile": "PASS",
+    "module_import": "PASS",
+    "pb_local_bridge_mcp_stdio_py_compile": "PASS",
+    "slot_check_in_preserves_privacy_locality": "PASS",
+    "slot_validation_execution_locality_only": "PASS_BUT_NOT_CONSUMED",
+    "slot_validation_legacy_privacy_locality": "PASS",
+    "unknown_privacy_locality_value": "ACCEPTED_AS_NONEMPTY_STRING"
+  },
+  "compatibility_base": "fa21b61730b54ce6",
+  "files": {
+    "src/core/local_hive_supervisor.py": {
+      "bytes": 18054,
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\project-brain-mcp\\2410ac82624d79be\\src\\core\\local_hive_supervisor.py",
+      "sha256": "0293608de6d8dbe7eba30f687f544a5213e0074c1924d42d167aaced07abc070"
+    },
+    "tools/pb_local_bridge_mcp_stdio.py": {
+      "bytes": 19114,
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\immutable-runtime\\project-brain-mcp\\2410ac82624d79be\\tools\\pb_local_bridge_mcp_stdio.py",
+      "sha256": "5eb321e027efc23ffede2252ac9ef8de9f533a8e1009a370b8a8252cc21743a2"
+    }
+  },
+  "native_root_accepted": false,
+  "observed_at_utc": "2026-12-09T21:16:00.420300+00:00",
+  "protected_effects": 0,
+  "publication_status": "CUTOVER_READY",
+  "release_integrity_limit": "Candidate syntax and bounded behavior are qualified only at this seam. The publication record still lacks per-file closure proof and activation remains explicitly false.",
+  "schema": "PB_SUCCESSOR_2410_QUALIFICATION_R001",
+  "selected_runtime_adoption": "NOT_PERFORMED",
+  "semantic_assessment": "The candidate preserves the currently materialized slot contract, which uses privacy_locality and defaults to LOCAL_FIRST. It does not implement the malformed uncommitted privacy_classification/execution_locality transformation. No evidence currently establishes that transformation as an accepted governing contract, so it was not reintroduced."
+}

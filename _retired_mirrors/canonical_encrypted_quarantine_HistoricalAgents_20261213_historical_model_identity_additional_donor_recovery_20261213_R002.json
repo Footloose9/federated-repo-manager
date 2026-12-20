@@ -1,0 +1,67 @@
+{
+  "scope": "Static local source recovery; lexical candidates only, not definitive identity assignments; no execution of archived code.",
+  "records": [
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_FABRICA_CELL_COMPLEX_BRIDGE_R001_20261108_G3M8\\r001_cross_model_semantics.py",
+      "sha256": "34af38a2e8674500027a8397ce1d218aa3b3d47c7330d5c121e6802c9ebbd79d",
+      "bytes": 13046,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\34\\34af38a2e8674500027a8397ce1d218aa3b3d47c7330d5c121e6802c9ebbd79d-13046.blob",
+      "lexical_match_count": 2,
+      "lexical_matches": [
+        {
+          "line": 1,
+          "text": "\"\"\"R001 independent cross-model contract: Fabrica virtual cube frames vs physical cubical cell complex."
+        },
+        {
+          "line": 201,
+          "text": "    # Cross-model fixture result is deliberately an INTERPRETATION not a native promotion."
+        }
+      ]
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_OPENCLAW_ORACLE_SCM_R025_MODEL_PREFETCH_GUARD_20261120_N7B4\\READ_FIRST_R025_LOCAL_SCM_MODEL_GUARD_QA.md",
+      "sha256": "51a0167d79f8ae91417f7ec469e1829e703bcb8a63765640d55a83aa7f28cc97",
+      "bytes": 5424,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\51\\51a0167d79f8ae91417f7ec469e1829e703bcb8a63765640d55a83aa7f28cc97-5424.blob",
+      "lexical_match_count": 7,
+      "lexical_matches": [
+        {
+          "line": 1,
+          "text": "# R025 \u2014 Oracle/SCM local model comparison and output-guard evidence"
+        },
+        {
+          "line": 9,
+          "text": "Original R021 model-chosen tool execution failed all 3 strict full-cycle requests for Oracle3B and Qwen3:4b. R024 qualified a deterministic source-pinned SCM context that reduced 20,263 to 2,751 JSON bytes (86.42% fewer bytes), with 18 adversarial refusals and 16 four-valued source-scoped claims. Its acceptance receipt SHA-256 262ACE39F32218B2D1E9FBDE9CBDA2C9580A94E30A20900CE22B5A006948157F. No independent human semantic gold labels exist. SCM source SHA and R176/R177 source generation must be c"
+        },
+        {
+          "line": 11,
+          "text": "R025 program r025_scm_prefetch_local_benchmark.py SHA-256 17D30AC1FD15A1147851C7974B27A40864562F6C5FC749C986FCFE23F97CDC53 ran 6 real local /api/chat requests against two already-installed models, three source-sensitive cases per model, source-prefetched with no model-controlled tools, temperature0, num_ctx2048, num_predict100, keep_alive0. Questions concerned exact indexed count/human gold/admission, SCM S05 Main false work-grant claim, and S14 synthetic BOTH not a real Root conflict."
+        },
+        {
+          "line": 17,
+          "text": "Historical observed 3 small SCM-grounded questions: Oracle3B direct factual output accepted 3/3, mean model time 8,287.1 ms; Qwen3:4b accepted 0/3 completed direct outputs, mean 21,029.1 ms. Qwen was often copying prompts and hit the 100-token output ceiling; this limited result does not prove general inferiority. Source-verified deterministic fallback passes all six cases. These are three author-constructed cases, NOT an independently adjudicated human-gold, general model-selection or productio"
+        },
+        {
+          "line": 21,
+          "text": "Reuse ONE original Root SCM R085 R007/R008 current source-coherent four-valued kernel. Prefetch and qualify exact source-current facts deterministically. For fixed known queries, render directly with no LLM. For explanatory prose, provide compact evidence to existing local Oracle3B and independently validate final content; if it fails, source-render deterministic facts and mark HOLD/UNKNOWN. Model-selected native Root tools remain disabled in production until further verified roundtrip reliabili"
+        },
+        {
+          "line": 25,
+          "text": "R089 latest private OneHub M008 SCM Core source QA passed, but the actual selected Core still HOLDS due an old 38-pin guard versus selected 39 pins and independent M045 Portal unavailability; it has not been deployed into the selected GUI. Original R019/R020 human-gold/adjudication, R081/R080/R060 journal writer-last, native issuer/Witness/registrar/caller, and Telegram admin/topic ID readback remain separate unresolved gates. The selected R020 Oracle plugin was not installed, and the attempted "
+        },
+        {
+          "line": 29,
+          "text": "Disposition: R024 compact SCM source and R025 independent guarded model-evaluation private QA accepted. Selected production integration HELD. No selected source, Gateway, bot, Root protected state or scheduler was modified."
+        }
+      ]
+    },
+    {
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_ARCHITECT_WORKER_COORDINATION_RESEARCH_HANDOFF_R001_20261121_P6V4\\R048_SCM_WORK_CENSUS_V1.json",
+      "sha256": "c30cdb3f654fdc3589dfbc80ba54605442668406ef272a2e3ed32cbd81914832",
+      "bytes": 66042,
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\c3\\c30cdb3f654fdc3589dfbc80ba54605442668406ef272a2e3ed32cbd81914832-66042.blob",
+      "lexical_match_count": 0,
+      "lexical_matches": []
+    }
+  ]
+}

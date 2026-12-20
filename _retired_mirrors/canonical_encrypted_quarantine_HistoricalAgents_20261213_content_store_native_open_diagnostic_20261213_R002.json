@@ -1,0 +1,30 @@
+{
+  "source_sha256": "811981f0565b1d645e09f01d13d0e967591dad7815abbd06e728dc5d9430e8d4",
+  "predecessor_sha256": "62c55e70c1c6213329db5ce2d34009e88e33359770c2a1e8173657d5b5a7eaa8",
+  "scope": "Synthetic disposable fixture; no runtime changes. Native open alternatives differ in sharing flags and API path. No causal attribution from rates alone.",
+  "control": {
+    "exclusive_open_rejected": true,
+    "winerror": 32
+  },
+  "rounds_per_cohort": 48,
+  "cohorts": {
+    "python": {
+      "attempts": 384,
+      "successes": 384,
+      "final_verified": 48,
+      "failures": []
+    },
+    "native_share3": {
+      "attempts": 384,
+      "successes": 384,
+      "final_verified": 48,
+      "failures": []
+    },
+    "native_share7": {
+      "attempts": 384,
+      "successes": 384,
+      "final_verified": 48,
+      "failures": []
+    }
+  }
+}

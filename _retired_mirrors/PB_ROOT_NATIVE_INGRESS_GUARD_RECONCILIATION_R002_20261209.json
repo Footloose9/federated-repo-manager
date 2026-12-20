@@ -1,0 +1,83 @@
+{
+  "affected_frontier_count": 6,
+  "affected_frontiers": [
+    {
+      "authority_state": "REVIEW_REQUIRED",
+      "domain_id": "ROOT_M001_DEVELOPMENT",
+      "object_id": "PB_FRONTIER:ROOT_MAINTENANCE:147a57828428f6c9a5304fbb4ab5e8b92a4c58f9d913a82c1e14f5237022cb32",
+      "payload_privacy_class": "LOCAL_FIRST",
+      "payload_privacy_locality": null,
+      "source_work_id": "ROOT_WORK:ROOT_M001:WINDOWS_SUBSTRATE_SELF_DEVELOPMENT:R001",
+      "store_privacy_class": "LOCAL_FIRST"
+    },
+    {
+      "authority_state": "REVIEW_REQUIRED",
+      "domain_id": "ROOT_M001_DEVELOPMENT",
+      "object_id": "PB_FRONTIER:ROOT_MAINTENANCE:1bd1ea5cffa2161a94337c8039f81ec37dc8d74f0b8de189eb00fe65eb76f580",
+      "payload_privacy_class": "LOCAL_FIRST",
+      "payload_privacy_locality": null,
+      "source_work_id": "ROOT_WORK:ROOT_M001:EVENT_LEARNING_CHAIN:R001",
+      "store_privacy_class": "LOCAL_FIRST"
+    },
+    {
+      "authority_state": "REVIEW_REQUIRED",
+      "domain_id": "ROOT_M001_DEVELOPMENT",
+      "object_id": "PB_FRONTIER:ROOT_MAINTENANCE:a94475aa68ab90ca53c0c4337bad68dc0cc40ae86a8aa0fef0e2b513ca3ae946",
+      "payload_privacy_class": "LOCAL_FIRST",
+      "payload_privacy_locality": null,
+      "source_work_id": "ROOT_WORK:ROOT_M001:RECONCILE_RUNTIME_CURRENTNESS:R001",
+      "store_privacy_class": "LOCAL_FIRST"
+    },
+    {
+      "authority_state": "REVIEW_REQUIRED",
+      "domain_id": "ROOT_M001_DEVELOPMENT",
+      "object_id": "PB_FRONTIER:ROOT_MAINTENANCE:ac39b0a4db6508055c23b6d29efe1043f5bf445fd5a9114b2b736e3334de817f",
+      "payload_privacy_class": "LOCAL_FIRST",
+      "payload_privacy_locality": null,
+      "source_work_id": "ROOT_WORK:ROOT_M001:SEPARATE_PROJECT_PRODUCT_WORK:R001",
+      "store_privacy_class": "LOCAL_FIRST"
+    },
+    {
+      "authority_state": "REVIEW_REQUIRED",
+      "domain_id": "ROOT_M001_DEVELOPMENT",
+      "object_id": "PB_FRONTIER:ROOT_MAINTENANCE:b5d0613b66edd5fb4f85b39ace5f1b5eb0ed8a36996475376296b944e02ca7b2",
+      "payload_privacy_class": "LOCAL_FIRST",
+      "payload_privacy_locality": null,
+      "source_work_id": "ROOT_WORK:ROOT_M001:MATERIALIZE_ROOT_CAUSAL_FRONTIER:R001",
+      "store_privacy_class": "LOCAL_FIRST"
+    },
+    {
+      "authority_state": "REVIEW_REQUIRED",
+      "domain_id": "ROOT_M001_DEVELOPMENT",
+      "object_id": "PB_FRONTIER:ROOT_MAINTENANCE:e5a87ff45ff2d4021581d53f565dcd4fe1a6c26a89212d8c5785403c0e4f28e7",
+      "payload_privacy_class": "LOCAL_FIRST",
+      "payload_privacy_locality": null,
+      "source_work_id": "ROOT_WORK:ROOT_M001:GADFLY_SCM_DUAL_CHALLENGE:R001",
+      "store_privacy_class": "LOCAL_FIRST"
+    }
+  ],
+  "authority_effect": "NONE",
+  "confirmed_semantic_conflation": "Six live FRONTIER_ITEM rows store LOCAL_FIRST in the privacy_class column and have no payload privacy_locality. The owner-local Hive source guard rejects LOCAL_FIRST as an invalid privacy class. This is the first demonstrated producer-side conflation causing the Root ingress refusal and SCHEDULE_FRONTIER_NOT_IN_CURRENT_SNAPSHOT.",
+  "mutation_performed": false,
+  "native_root_accepted": false,
+  "observed_at_utc": "2026-12-09T22:19:52.479033+00:00",
+  "protected_effects": 0,
+  "relation_to_malformed_fa21": "Related concept family (privacy/locality transformation) but independent occurrence; fa21 is a release materialization syntax defect, while this is a live Store semantic-field conflation. Shared underlying integration cause is not yet proven.",
+  "required_correction": "Use the existing frontier persistence/reconciliation owner path to separate privacy_class (information scope) from privacy_locality/execution locality, preserve all six preimages and source lineage, rebuild the current source bundle, then cold-read owner-local ingress. Do not broaden the guard allowlist or edit Store rows directly.",
+  "schema": "PB_ROOT_NATIVE_INGRESS_GUARD_RECONCILIATION_R002",
+  "source_contracts": {
+    "follow_on_frontier_materialization": "src/core/follow_on_frontier_materialization.py line 82 passes candidate.privacy_locality as privacy_class",
+    "frontier_evaluation_materialization": "src/core/frontier_evaluation_materialization.py line 117 passes work_record.privacy_locality as privacy_class",
+    "frontier_object": "src/core/knowledge_frontier.py:frontier_object accepts privacy_class only",
+    "hive_guard_allowed_privacy_classes": [
+      "PRIVATE_ROOT",
+      "PROJECT_PRIVATE",
+      "SHARED_EXPLICIT",
+      "PUBLIC"
+    ],
+    "source_bundle_default_privacy": "src/core/current_source_state_bundle.py DEFAULT_PRIVACY excludes LOCAL_FIRST",
+    "strategic_review_frontier_materialization": "src/bootstrap/strategic_review_frontier_materialization.py line 110 passes candidate.privacy_locality as privacy_class"
+  },
+  "store_path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\generations\\generation-0cc2f643ac4ade7ebae1\\project-brain.sqlite",
+  "store_sha256": "8e63319101b929ecd1c94704a98069782223dc5c2b6d34aef25e6400730c3efe"
+}

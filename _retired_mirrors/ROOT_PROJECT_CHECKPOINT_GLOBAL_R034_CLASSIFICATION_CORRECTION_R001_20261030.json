@@ -1,0 +1,40 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_GLOBAL_R034_CLASSIFICATION_CORRECTION_R001",
+  "status": "PASS_NARROW_CLASSIFICATION_CORRECTION",
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R034_CAUSAL_FABRIC_FULL_LOOP_ACCEPTANCE_R001_20261030.json",
+    "sha256": "51C638A6A33C63F23EB70807AAF6FAB967CE6A77DAF857BBA8D154992FB41366",
+    "disposition": "PRESERVED_UNCHANGED"
+  },
+  "correction": {
+    "historical_r034_status": "PASS_WITH_ROOT_AND_PB_AUTHORITY_GATES",
+    "corrected_interpretation": "R034 proves source-level invocation of existing modules and deterministic fixture behavior, but its R031/PB before-after relationships were composer-supplied historical fixtures and are not independent operational acceptance evidence.",
+    "r031_source_correction": "QUALIFIED_BY_R035_RECEIPT_DERIVED_REPLAY",
+    "pb_epoch024_relationships": "QUALIFIED_ONLY_HISTORICAL_FIXTURE_PROJECTION; superseded for acceptance by R035 source-derived readback",
+    "root_authority": "NOT_ESTABLISHED",
+    "pb_currentness": "UNKNOWN_NOT_EMPTY",
+    "formal_device_parity": "0/29"
+  },
+  "declared_creation_time_observation": {
+    "r034_declared_created_at_utc": "2026-10-30T00:40:00Z",
+    "r034_filesystem_creation_time_utc": "2026-10-30T00:27:23.3412037Z",
+    "classification": "METADATA_INCONSISTENCY_RECORDED_ONLY",
+    "historical_timestamp_rewritten": false,
+    "timestamp_used_as_currentness_proof": false
+  },
+  "evidence": {
+    "successor": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R035_EVIDENCE_DRIVEN_CAUSAL_ACCEPTANCE_R001_20261030.json",
+      "sha256": "108B338D4BFB10B5C007302F5C699E398C58B5CB023215A6C80BFB4FCD4E469A"
+    },
+    "new_tests": "5/5 PASS",
+    "source_correction": "One source-binding gap became zero from validated correction receipt bytes.",
+    "pb_readback": "Four graph gaps became three from actual selector/claim readback; remaining gaps are not repaired."
+  },
+  "authority_boundary": {
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "protected_state_changed": false,
+    "rollback": "Remove only this classification correction; preserve R034 and R035 unchanged."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "authority_effect": "NONE",
+  "catalog_id": "PB_PORTFOLIO_READY_WORK_CATALOG:4f443113e431e44ed4d8feace35e3e6a5d937010118953f6cc716c3d0e7ac587",
+  "catalog_path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\hive\\catalogs\\PB_PORTFOLIO_READY_WORK_CATALOG_4f443113e431e44ed4d8feace35e3e6a5d937010118953f6cc716c3d0e7ac587.json",
+  "composition_source_classes": [
+    "ACTIVE_GOAL_FRONTIER_GAP",
+    "BOUND_CATALOG_BASE",
+    "CURRENT_SCHEDULER_FRONTIER_SOURCE",
+    "GOAL_CLOSURE_TRANSITION",
+    "MANAGED_PROJECT_REMOTE:SOHO",
+    "PORTAL_HUMAN_EXPERIENCE_OBSERVER"
+  ],
+  "composition_source_count": 6,
+  "control_plane_effect": "COORDINATION_ONLY",
+  "current_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+  "currentness_observation_path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-evidence\\PB_NATIVE_HIVE_SCHEDULER_SLOT_BRIDGE_R046_20261030\\STAGED\\PB_CURRENT_SOURCE_STATE_BUNDLE_1c2ec73a4f3fcecc0e1dca7e1117487ed9138571610f44944cf56b7d0121785e.json",
+  "schema": "PB_LOCAL_HIVE_CATALOG_BINDING_V1",
+  "status": "ACTIVE"
+}

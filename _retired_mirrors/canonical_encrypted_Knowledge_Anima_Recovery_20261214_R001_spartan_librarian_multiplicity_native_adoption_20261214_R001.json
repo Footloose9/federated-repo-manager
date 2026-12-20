@@ -1,0 +1,962 @@
+{
+  "scope": "Owner-directed single-file native Librarian adoption; serial explicit recovery only",
+  "prepared": {
+    "sha256": "a262901897a794c94f3df175c58bf5ccb450d02fb6546d4835882d43548c5797",
+    "bytes": 1084
+  },
+  "qualification": {
+    "sha256": "64c36305ccf4ca9bdab7190f4fa212e5557bd30b8c8c8940da0fb4e1501159b1",
+    "bytes": 12653
+  },
+  "executor_success": true,
+  "executor_error": null,
+  "cold_summary": {
+    "pairs": 20,
+    "plural": 20,
+    "ambiguous": 20,
+    "exact": 20,
+    "subject": 20,
+    "index_occurrences": 60,
+    "first": {
+      "added": 40,
+      "diagnostics": []
+    },
+    "second": {
+      "added": 0,
+      "diagnostics": []
+    },
+    "checks": {
+      "recovery_no_event_replay": true,
+      "initial_recovery": true,
+      "idempotent_recovery": true,
+      "recovered_pairs": true,
+      "all_exact_restored": true,
+      "unknown_fingerprint": true,
+      "scoped_bad_reference": true
+    }
+  },
+  "cold_observation": {
+    "sha256": "f7edae4be1c27e51f27f27e271802eb13e52f16fa08961c7029578a574929775",
+    "bytes": 7601
+  },
+  "cold_verified": true,
+  "tests": {
+    "test_librarian.py": {
+      "exit": 0,
+      "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.424s\n\nOK\n"
+    },
+    "test_system.py": {
+      "exit": 0,
+      "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.090s\n\nOK\n"
+    },
+    "test_anima.py": {
+      "exit": 0,
+      "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+    },
+    "test_coordination.py": {
+      "exit": 0,
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.119s\n\nOK\n"
+    }
+  },
+  "bestiary": "pass",
+  "checks_passed": 15,
+  "checks_total": 15,
+  "status": "ADOPTED_AND_COLD_VERIFIED_MULTIPLICITY_SCOPE",
+  "installed_final": {
+    "sha256": "3026e49c1f4e09b7a75c4d655b5b08c9d47e4afd8c6d6573f2b42ca2bcd580f1",
+    "bytes": 9742
+  },
+  "engine_unchanged": true,
+  "production_ledger_unchanged": false,
+  "events": [
+    {
+      "kind": "applied",
+      "subject": "C:\\Users\\iamhu\\FabricaUltima\\Faculties\\librarian.py",
+      "payload": {
+        "change_type": "update",
+        "payload": {
+          "prepared": {
+            "sha256": "a262901897a794c94f3df175c58bf5ccb450d02fb6546d4835882d43548c5797",
+            "bytes": 1084
+          },
+          "preimage": {
+            "sha256": "58be0c0d2a7e93ae2bceef99f89609998948e4cf12211eec46eff27ff489af54",
+            "bytes": 6684
+          },
+          "successor": {
+            "sha256": "3026e49c1f4e09b7a75c4d655b5b08c9d47e4afd8c6d6573f2b42ca2bcd580f1",
+            "bytes": 9742
+          }
+        },
+        "success": true,
+        "result": {
+          "success": true,
+          "installed": {
+            "sha256": "3026e49c1f4e09b7a75c4d655b5b08c9d47e4afd8c6d6573f2b42ca2bcd580f1",
+            "bytes": 9742
+          }
+        },
+        "error": null
+      },
+      "source_faculty": "executor",
+      "timestamp": "2026-12-14T06:19:59.964326+00:00",
+      "event_id": "e91452d1180e456fa5edc93b73dff7ca",
+      "causal_parent": null
+    },
+    {
+      "kind": "verified",
+      "subject": "C:\\Users\\iamhu\\FabricaUltima\\Faculties\\librarian.py",
+      "payload": {
+        "expected": {
+          "sha256": "3026e49c1f4e09b7a75c4d655b5b08c9d47e4afd8c6d6573f2b42ca2bcd580f1",
+          "bytes": 9742
+        },
+        "actual": {
+          "sha256": "3026e49c1f4e09b7a75c4d655b5b08c9d47e4afd8c6d6573f2b42ca2bcd580f1",
+          "bytes": 9742
+        },
+        "verified": true,
+        "details": null
+      },
+      "source_faculty": "cyclops",
+      "timestamp": "2026-12-14T06:19:59.965325+00:00",
+      "event_id": "f2d4ef05d58b45b8a4268b39fb6b4a3d",
+      "causal_parent": null
+    },
+    {
+      "kind": "indexed",
+      "subject": "5d33547bc80af5b4158fe7654d14bb9d6434869b6e147922503022e7eedd5179",
+      "payload": {
+        "content_key": "ContentKey(sha256='f7edae4be1c27e51f27f27e271802eb13e52f16fa08961c7029578a574929775', size=7601)",
+        "subject": "librarian-installed-multiplicity:3026e49c1f4e09b7a75c4d655b5b08c9d47e4afd8c6d6573f2b42ca2bcd580f1",
+        "claim": "Installed Librarian exact retrieval and restored Anima history index recovery",
+        "evidence_state": null
+      },
+      "source_faculty": "librarian",
+      "timestamp": "2026-12-14T06:20:05.053272+00:00",
+      "event_id": "12c2de405ecb41b6900a89f7791b3f03",
+      "causal_parent": null
+    },
+    {
+      "kind": "verified",
+      "subject": "librarian-installed-multiplicity:3026e49c1f4e09b7a75c4d655b5b08c9d47e4afd8c6d6573f2b42ca2bcd580f1",
+      "payload": {
+        "expected": {
+          "pairs": 20,
+          "plural": 20,
+          "ambiguous": 20,
+          "exact": 20,
+          "subject": 20,
+          "index_occurrences": 60,
+          "first": {
+            "added": 40,
+            "diagnostics": []
+          },
+          "second": {
+            "added": 0,
+            "diagnostics": []
+          },
+          "checks": {
+            "recovery_no_event_replay": true,
+            "initial_recovery": true,
+            "idempotent_recovery": true,
+            "recovered_pairs": true,
+            "all_exact_restored": true,
+            "unknown_fingerprint": true,
+            "scoped_bad_reference": true
+          },
+          "records": [
+            {
+              "fp": "d7be824098b71ab20b4e31a914ca7e4d698368880e91a1ed23ec5c7a928386dd",
+              "keys": [
+                {
+                  "sha256": "5374384d9680a898382e4ba5f584c2ed054bd09378a8168da66ba8f49f2d502c",
+                  "bytes": 1329
+                },
+                {
+                  "sha256": "08dd5e6ad35b5ccf27c06048cccb53c82f35c523719daa81707f5bbdded68d35",
+                  "bytes": 1330
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "e0c5c4c50c7db13738f0e5bb645d6b72d1a75a27ee9a9cbdba3ea3d3f6610aa7",
+              "keys": [
+                {
+                  "sha256": "630b370efd2467d94194e6d90e9b26eedeb4e0a2ae085cb5fc2a64e3d295b312",
+                  "bytes": 1328
+                },
+                {
+                  "sha256": "97edba6bb14324f6c3cb5c0bc04a664a041c61471bf43a8094e46fe9a4324625",
+                  "bytes": 1329
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "5d1bc7a008d69b9abf442f93c17ef9e5fd587c5dc9c644c56bfda8c6b5172327",
+              "keys": [
+                {
+                  "sha256": "a67ca3953a6b1dff4a36345378f6b6e8bc852717b570433afd6b38242bf9fbfd",
+                  "bytes": 1282
+                },
+                {
+                  "sha256": "db080897962dceb250fdfddbc3dcbf676b802bfe32bb8625f0ef078623c35251",
+                  "bytes": 1283
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "5a734382217168c634b623b333d7fe67fbe1df253cab5ce1bde944343e6cf8b2",
+              "keys": [
+                {
+                  "sha256": "1647012df3fbdcf09d780d4900930d1ec37d6225deb7379c86331ab46850bd05",
+                  "bytes": 1309
+                },
+                {
+                  "sha256": "c9c65310fe2bfd5aad1f88cce33fd0ea9c68d7e82dd9c231f5054d1f7002443d",
+                  "bytes": 1310
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "25674d63d8f5cfa81b82974f6ca81159f694bc1ad8aa716c0d5dcc55600bf8c6",
+              "keys": [
+                {
+                  "sha256": "05d00637182e95840a54bf9a794abfa8a5fe0a866e058740cb677a77d7fe9a22",
+                  "bytes": 1283
+                },
+                {
+                  "sha256": "d52115bb6b4fe6f0968f7e318cef3e7581f04f895efda3fccf25e9853f41a955",
+                  "bytes": 1284
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "337789dafe743d5f5590e3296c6cac00f6d693101f2fed4971652615b125926f",
+              "keys": [
+                {
+                  "sha256": "6b572a1d22e30805b8bd8828ae02d13feea8b0ee6518b695555be4cbb3b16fc4",
+                  "bytes": 1242
+                },
+                {
+                  "sha256": "228567aaf0b0d95ce252d43fb1812efd65e9863e5eb898550d972b33342d969d",
+                  "bytes": 1243
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "b7fa04985602526f15d8cacad8e4569ee16febe37cca3e2cfad4214a70da39e7",
+              "keys": [
+                {
+                  "sha256": "c5b32519ad51612b9567bb09a9d46c36c8f405789e37830dc49f2f75baa9f685",
+                  "bytes": 1223
+                },
+                {
+                  "sha256": "143ce0427b2d593d8f3ced8c4b008b1033511bef3e1f65d648ce0de1e74cce72",
+                  "bytes": 1224
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "9cd3175fe21f4a3c154d5c59422e4561a3a8e8ff90dcc73c33a1cf9c84c781f6",
+              "keys": [
+                {
+                  "sha256": "c65b808d26375a8eb6aab176c7260ca0b558791a7626105e00b65fef0a171327",
+                  "bytes": 1236
+                },
+                {
+                  "sha256": "7306dfb70fb42568643fccdc4c0a24ac0db0b055cc9fa10b2b6a1f94deb1be73",
+                  "bytes": 1237
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "7cb5de7eda762a06b08c278cc81580b41ee4c69d0796176dde595053416bc88e",
+              "keys": [
+                {
+                  "sha256": "5e026b2f4925169d6cbb2061412023e0514e7f799f20aaa2f31ce03abe4e744c",
+                  "bytes": 1277
+                },
+                {
+                  "sha256": "edd2d66e8a26130e38e7723ef042576a33fbca1221b5d45df992e256372d18d0",
+                  "bytes": 1278
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "e4714d218d8b5a306fb752ba250bcc69928e5ebe0772ed20de9db1b63a65775b",
+              "keys": [
+                {
+                  "sha256": "21a7b0d3d4a9b3f9d7ff72999002c48ceec0269433053d3ca5cf926cb640def1",
+                  "bytes": 1291
+                },
+                {
+                  "sha256": "5b31c8f218b484deed113320625eed3e9eaf397719938c8c428f0a613a970f39",
+                  "bytes": 1292
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "9e5255091e4029ecf7474f6e0f307334d94c63e3b47e48983ebdcccd19c03c39",
+              "keys": [
+                {
+                  "sha256": "d0903098a310df3e3289c1e04627f736dfba10888388772ee3c72dc84aa5c2de",
+                  "bytes": 1254
+                },
+                {
+                  "sha256": "bc67cb88d69b82f679b8c5cdd6c7617514446d2b66ff9be86c3c7fe3f04af0dd",
+                  "bytes": 1255
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "cf04a53643165edeb246a00e4857e15f9d8ca5ad6ad43f795f83052d224575ee",
+              "keys": [
+                {
+                  "sha256": "6f47fe41767a1476d5d4718f4a5ea01d9f301040ba2fa8e2c47f5eb962650278",
+                  "bytes": 1318
+                },
+                {
+                  "sha256": "a7ba246005a58217d9ff539d13c77995f3b1be3c29d277c95abd90b10f337469",
+                  "bytes": 1319
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "5e1da9c485b80c3ced5d21845022389a05470b3e649161f7cd1bf47d7ba32c80",
+              "keys": [
+                {
+                  "sha256": "1d94a5194f09b2cf1ce2c6ad86ad4e85f5146eedd3850221f4b0e2ecb04a470f",
+                  "bytes": 1240
+                },
+                {
+                  "sha256": "f15450f811ed28a12f9a467da351bc70c46514c6760e51de7138771f96745e39",
+                  "bytes": 1241
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "ea2d800f89614453098e8f8a0f157093c8b555bead17df4bc600f6d392e94733",
+              "keys": [
+                {
+                  "sha256": "701dc6b1610076f67f05f63af946abc2630662ed866b919df8eec9be65912bf9",
+                  "bytes": 1225
+                },
+                {
+                  "sha256": "4049e9a21c5f2f331bfd5a3a164b8a3899315f74be29f6e0ca147316c7de285a",
+                  "bytes": 1226
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "cd636767b9ea3f5ddf8e05241d647001c9bb24dd119acf842d51142da9c2f7d0",
+              "keys": [
+                {
+                  "sha256": "8f2168cd04ac53d8e09de827bdf53564eb9c962967a8d7b318c52aced26c20a7",
+                  "bytes": 1275
+                },
+                {
+                  "sha256": "931abd39add0da1e1ffef4ba8e1f30c46b9c02d872f141549802790ae20f13dc",
+                  "bytes": 1276
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "660b9cadfdaa67a0b7efe4b2f5693f00e79723568f4ce09aa8fd187a4272651c",
+              "keys": [
+                {
+                  "sha256": "1a79089020177bf5606b78a0c47e91d68b98e5f2208fa93b9b22261b065d351c",
+                  "bytes": 1266
+                },
+                {
+                  "sha256": "f2148b4f7f02d3ca1bea0383b7b322a3024f44a2ea251e7f1a4a865561351a9b",
+                  "bytes": 1267
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "48616d172e78bccf203273eb2f567a93242d63437351a3a3bf0c56721fbe934f",
+              "keys": [
+                {
+                  "sha256": "c6e5704743ffefb2d3e7c00c38dfd15a19bac1729e4b6f5598e19659812e9f6a",
+                  "bytes": 1264
+                },
+                {
+                  "sha256": "185413f8fbfad7e2a813ec065d90c4ce2007a52411f79747efdd55794ab05239",
+                  "bytes": 1265
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "2c5afdae84871e4123e4935ebdaa11374adc36a7cf361415e3daca5e16c269a1",
+              "keys": [
+                {
+                  "sha256": "713c8e70bb27383bbfb540a67a2aea6cd31bdec73086e1d02961791399f24ba2",
+                  "bytes": 1247
+                },
+                {
+                  "sha256": "eebb4542b90b731773e3e59cf3297d070fca176f159032326707e7459d9be8b8",
+                  "bytes": 1248
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "9b74652f17695e46e84eefb7d386ef12b3ff37a9a4fee9ba32dd0817ac89e17f",
+              "keys": [
+                {
+                  "sha256": "9cb37e0a888525d74fa9c21824c58c788500fc9738cf95b015abcac3dc3ea2f6",
+                  "bytes": 1185
+                },
+                {
+                  "sha256": "996d932377468b09b19860066bebe9592c02361ea677302393df17c587b4b96f",
+                  "bytes": 1186
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            },
+            {
+              "fp": "65f2294e44ed10bce614183cfb6b5fc3310f6ee469f9985df8baa0d4ff0bf778",
+              "keys": [
+                {
+                  "sha256": "2b2ed549f1795388b8fddae9913493f50cd8183ee791dedf7b7d057ba76de664",
+                  "bytes": 1277
+                },
+                {
+                  "sha256": "b205e5c4c5e7a8c62811cc67126b53d67616649b3f1d2376f61e80337bbeae12",
+                  "bytes": 1278
+                }
+              ],
+              "plural": true,
+              "ambiguous": true,
+              "exact": true,
+              "subject": true
+            }
+          ]
+        },
+        "actual": {
+          "ambiguous": 20,
+          "checks": {
+            "all_exact_restored": true,
+            "idempotent_recovery": true,
+            "initial_recovery": true,
+            "recovered_pairs": true,
+            "recovery_no_event_replay": true,
+            "scoped_bad_reference": true,
+            "unknown_fingerprint": true
+          },
+          "exact": 20,
+          "first": {
+            "added": 40,
+            "diagnostics": []
+          },
+          "index_occurrences": 60,
+          "pairs": 20,
+          "plural": 20,
+          "records": [
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "d7be824098b71ab20b4e31a914ca7e4d698368880e91a1ed23ec5c7a928386dd",
+              "keys": [
+                {
+                  "bytes": 1329,
+                  "sha256": "5374384d9680a898382e4ba5f584c2ed054bd09378a8168da66ba8f49f2d502c"
+                },
+                {
+                  "bytes": 1330,
+                  "sha256": "08dd5e6ad35b5ccf27c06048cccb53c82f35c523719daa81707f5bbdded68d35"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "e0c5c4c50c7db13738f0e5bb645d6b72d1a75a27ee9a9cbdba3ea3d3f6610aa7",
+              "keys": [
+                {
+                  "bytes": 1328,
+                  "sha256": "630b370efd2467d94194e6d90e9b26eedeb4e0a2ae085cb5fc2a64e3d295b312"
+                },
+                {
+                  "bytes": 1329,
+                  "sha256": "97edba6bb14324f6c3cb5c0bc04a664a041c61471bf43a8094e46fe9a4324625"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "5d1bc7a008d69b9abf442f93c17ef9e5fd587c5dc9c644c56bfda8c6b5172327",
+              "keys": [
+                {
+                  "bytes": 1282,
+                  "sha256": "a67ca3953a6b1dff4a36345378f6b6e8bc852717b570433afd6b38242bf9fbfd"
+                },
+                {
+                  "bytes": 1283,
+                  "sha256": "db080897962dceb250fdfddbc3dcbf676b802bfe32bb8625f0ef078623c35251"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "5a734382217168c634b623b333d7fe67fbe1df253cab5ce1bde944343e6cf8b2",
+              "keys": [
+                {
+                  "bytes": 1309,
+                  "sha256": "1647012df3fbdcf09d780d4900930d1ec37d6225deb7379c86331ab46850bd05"
+                },
+                {
+                  "bytes": 1310,
+                  "sha256": "c9c65310fe2bfd5aad1f88cce33fd0ea9c68d7e82dd9c231f5054d1f7002443d"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "25674d63d8f5cfa81b82974f6ca81159f694bc1ad8aa716c0d5dcc55600bf8c6",
+              "keys": [
+                {
+                  "bytes": 1283,
+                  "sha256": "05d00637182e95840a54bf9a794abfa8a5fe0a866e058740cb677a77d7fe9a22"
+                },
+                {
+                  "bytes": 1284,
+                  "sha256": "d52115bb6b4fe6f0968f7e318cef3e7581f04f895efda3fccf25e9853f41a955"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "337789dafe743d5f5590e3296c6cac00f6d693101f2fed4971652615b125926f",
+              "keys": [
+                {
+                  "bytes": 1242,
+                  "sha256": "6b572a1d22e30805b8bd8828ae02d13feea8b0ee6518b695555be4cbb3b16fc4"
+                },
+                {
+                  "bytes": 1243,
+                  "sha256": "228567aaf0b0d95ce252d43fb1812efd65e9863e5eb898550d972b33342d969d"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "b7fa04985602526f15d8cacad8e4569ee16febe37cca3e2cfad4214a70da39e7",
+              "keys": [
+                {
+                  "bytes": 1223,
+                  "sha256": "c5b32519ad51612b9567bb09a9d46c36c8f405789e37830dc49f2f75baa9f685"
+                },
+                {
+                  "bytes": 1224,
+                  "sha256": "143ce0427b2d593d8f3ced8c4b008b1033511bef3e1f65d648ce0de1e74cce72"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "9cd3175fe21f4a3c154d5c59422e4561a3a8e8ff90dcc73c33a1cf9c84c781f6",
+              "keys": [
+                {
+                  "bytes": 1236,
+                  "sha256": "c65b808d26375a8eb6aab176c7260ca0b558791a7626105e00b65fef0a171327"
+                },
+                {
+                  "bytes": 1237,
+                  "sha256": "7306dfb70fb42568643fccdc4c0a24ac0db0b055cc9fa10b2b6a1f94deb1be73"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "7cb5de7eda762a06b08c278cc81580b41ee4c69d0796176dde595053416bc88e",
+              "keys": [
+                {
+                  "bytes": 1277,
+                  "sha256": "5e026b2f4925169d6cbb2061412023e0514e7f799f20aaa2f31ce03abe4e744c"
+                },
+                {
+                  "bytes": 1278,
+                  "sha256": "edd2d66e8a26130e38e7723ef042576a33fbca1221b5d45df992e256372d18d0"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "e4714d218d8b5a306fb752ba250bcc69928e5ebe0772ed20de9db1b63a65775b",
+              "keys": [
+                {
+                  "bytes": 1291,
+                  "sha256": "21a7b0d3d4a9b3f9d7ff72999002c48ceec0269433053d3ca5cf926cb640def1"
+                },
+                {
+                  "bytes": 1292,
+                  "sha256": "5b31c8f218b484deed113320625eed3e9eaf397719938c8c428f0a613a970f39"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "9e5255091e4029ecf7474f6e0f307334d94c63e3b47e48983ebdcccd19c03c39",
+              "keys": [
+                {
+                  "bytes": 1254,
+                  "sha256": "d0903098a310df3e3289c1e04627f736dfba10888388772ee3c72dc84aa5c2de"
+                },
+                {
+                  "bytes": 1255,
+                  "sha256": "bc67cb88d69b82f679b8c5cdd6c7617514446d2b66ff9be86c3c7fe3f04af0dd"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "cf04a53643165edeb246a00e4857e15f9d8ca5ad6ad43f795f83052d224575ee",
+              "keys": [
+                {
+                  "bytes": 1318,
+                  "sha256": "6f47fe41767a1476d5d4718f4a5ea01d9f301040ba2fa8e2c47f5eb962650278"
+                },
+                {
+                  "bytes": 1319,
+                  "sha256": "a7ba246005a58217d9ff539d13c77995f3b1be3c29d277c95abd90b10f337469"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "5e1da9c485b80c3ced5d21845022389a05470b3e649161f7cd1bf47d7ba32c80",
+              "keys": [
+                {
+                  "bytes": 1240,
+                  "sha256": "1d94a5194f09b2cf1ce2c6ad86ad4e85f5146eedd3850221f4b0e2ecb04a470f"
+                },
+                {
+                  "bytes": 1241,
+                  "sha256": "f15450f811ed28a12f9a467da351bc70c46514c6760e51de7138771f96745e39"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "ea2d800f89614453098e8f8a0f157093c8b555bead17df4bc600f6d392e94733",
+              "keys": [
+                {
+                  "bytes": 1225,
+                  "sha256": "701dc6b1610076f67f05f63af946abc2630662ed866b919df8eec9be65912bf9"
+                },
+                {
+                  "bytes": 1226,
+                  "sha256": "4049e9a21c5f2f331bfd5a3a164b8a3899315f74be29f6e0ca147316c7de285a"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "cd636767b9ea3f5ddf8e05241d647001c9bb24dd119acf842d51142da9c2f7d0",
+              "keys": [
+                {
+                  "bytes": 1275,
+                  "sha256": "8f2168cd04ac53d8e09de827bdf53564eb9c962967a8d7b318c52aced26c20a7"
+                },
+                {
+                  "bytes": 1276,
+                  "sha256": "931abd39add0da1e1ffef4ba8e1f30c46b9c02d872f141549802790ae20f13dc"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "660b9cadfdaa67a0b7efe4b2f5693f00e79723568f4ce09aa8fd187a4272651c",
+              "keys": [
+                {
+                  "bytes": 1266,
+                  "sha256": "1a79089020177bf5606b78a0c47e91d68b98e5f2208fa93b9b22261b065d351c"
+                },
+                {
+                  "bytes": 1267,
+                  "sha256": "f2148b4f7f02d3ca1bea0383b7b322a3024f44a2ea251e7f1a4a865561351a9b"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "48616d172e78bccf203273eb2f567a93242d63437351a3a3bf0c56721fbe934f",
+              "keys": [
+                {
+                  "bytes": 1264,
+                  "sha256": "c6e5704743ffefb2d3e7c00c38dfd15a19bac1729e4b6f5598e19659812e9f6a"
+                },
+                {
+                  "bytes": 1265,
+                  "sha256": "185413f8fbfad7e2a813ec065d90c4ce2007a52411f79747efdd55794ab05239"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "2c5afdae84871e4123e4935ebdaa11374adc36a7cf361415e3daca5e16c269a1",
+              "keys": [
+                {
+                  "bytes": 1247,
+                  "sha256": "713c8e70bb27383bbfb540a67a2aea6cd31bdec73086e1d02961791399f24ba2"
+                },
+                {
+                  "bytes": 1248,
+                  "sha256": "eebb4542b90b731773e3e59cf3297d070fca176f159032326707e7459d9be8b8"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "9b74652f17695e46e84eefb7d386ef12b3ff37a9a4fee9ba32dd0817ac89e17f",
+              "keys": [
+                {
+                  "bytes": 1185,
+                  "sha256": "9cb37e0a888525d74fa9c21824c58c788500fc9738cf95b015abcac3dc3ea2f6"
+                },
+                {
+                  "bytes": 1186,
+                  "sha256": "996d932377468b09b19860066bebe9592c02361ea677302393df17c587b4b96f"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            },
+            {
+              "ambiguous": true,
+              "exact": true,
+              "fp": "65f2294e44ed10bce614183cfb6b5fc3310f6ee469f9985df8baa0d4ff0bf778",
+              "keys": [
+                {
+                  "bytes": 1277,
+                  "sha256": "2b2ed549f1795388b8fddae9913493f50cd8183ee791dedf7b7d057ba76de664"
+                },
+                {
+                  "bytes": 1278,
+                  "sha256": "b205e5c4c5e7a8c62811cc67126b53d67616649b3f1d2376f61e80337bbeae12"
+                }
+              ],
+              "plural": true,
+              "subject": true
+            }
+          ],
+          "second": {
+            "added": 0,
+            "diagnostics": []
+          },
+          "subject": 20
+        },
+        "verified": true,
+        "details": null
+      },
+      "source_faculty": "cyclops",
+      "timestamp": "2026-12-14T06:20:05.054276+00:00",
+      "event_id": "cad065022ff54d09b7212a0ead6aa58f",
+      "causal_parent": null
+    },
+    {
+      "kind": "qualified",
+      "subject": "librarian-installed-multiplicity:3026e49c1f4e09b7a75c4d655b5b08c9d47e4afd8c6d6573f2b42ca2bcd580f1",
+      "payload": {
+        "result": "pass",
+        "test_results": [
+          {
+            "name": "pairs",
+            "passed": true
+          },
+          {
+            "name": "plural",
+            "passed": true
+          },
+          {
+            "name": "ambiguous",
+            "passed": true
+          },
+          {
+            "name": "exact",
+            "passed": true
+          },
+          {
+            "name": "subject",
+            "passed": true
+          },
+          {
+            "name": "index_occurrences",
+            "passed": true
+          },
+          {
+            "name": "first",
+            "passed": true
+          },
+          {
+            "name": "second",
+            "passed": true
+          },
+          {
+            "name": "checks",
+            "passed": true
+          },
+          {
+            "name": "records",
+            "passed": true
+          },
+          {
+            "name": "installed_source",
+            "passed": true
+          },
+          {
+            "name": "test_librarian.py",
+            "passed": true
+          },
+          {
+            "name": "test_system.py",
+            "passed": true
+          },
+          {
+            "name": "test_anima.py",
+            "passed": true
+          },
+          {
+            "name": "test_coordination.py",
+            "passed": true
+          }
+        ],
+        "defects": [],
+        "notes": "15 tests, 0 failed, 0 defects"
+      },
+      "source_faculty": "bestiary",
+      "timestamp": "2026-12-14T06:20:07.547584+00:00",
+      "event_id": "476b1bfe68e2456dbba14869ddd46ee0",
+      "causal_parent": null
+    }
+  ]
+}

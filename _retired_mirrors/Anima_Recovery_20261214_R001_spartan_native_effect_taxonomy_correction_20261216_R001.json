@@ -1,0 +1,203 @@
+{
+  "review": {
+    "sha256": "3a1f39f33bd3c9e3ba34291aa7145c563a52849f1c08349304e8fe845f6909e5",
+    "bytes": 6355
+  },
+  "checkpoint": {
+    "sha256": "31025af7f44ed47855cd5525fd98d668fdbe16354c632c3b5c4970fe82bad242",
+    "bytes": 437389
+  },
+  "cold_verified": true,
+  "cold_challenges_verified": true,
+  "material": {
+    "record_type": "corrective effect taxonomy; append-only clarification of the prior acceptance-boundary audit",
+    "prior_checkpoint": {
+      "sha256": "1036ac70ef9a4b8f6e20384017edaeefd564a707d65c3301f7a6ad0221085336",
+      "bytes": 427241
+    },
+    "prior_audit_receipt": {
+      "sha256": "6ec388abf8853c623771e7f5cbcfeadf706110fea448c199f334b7c12591010b",
+      "bytes": 19277
+    },
+    "event_count": 448,
+    "event_kind_counts": {
+      "retained": 71,
+      "observed": 85,
+      "indexed": 169,
+      "selected": 41,
+      "recovered": 13,
+      "challenged": 56,
+      "understood": 7,
+      "continued": 3,
+      "qualified": 3
+    },
+    "authority_field_values": {
+      "NONE": 26
+    },
+    "effect_field_values": {},
+    "status_values": {
+      "COMPLETED_WITH_RESIDENT_READBACK": 23,
+      "ESTIMATE_ONLY": 1,
+      "UNRESOLVED": 1,
+      "COMMITTED": 4,
+      "COMPARISON_RETAINED": 1,
+      "INTERPRETATION_CANDIDATE": 7
+    },
+    "taxonomy": [
+      {
+        "channel": "authority",
+        "observed_basis": "payload.authority_effect when present",
+        "count_explicit": 26,
+        "values": {
+          "NONE": 26
+        },
+        "interpretation": "authority transition only; NONE does not imply absence of other effects"
+      },
+      {
+        "channel": "persistence",
+        "observed_basis": "INDEXED and RETAINED event kinds plus exact ContentStore publication",
+        "count_events": 240,
+        "interpretation": "durable/indexed knowledge effect observed; does not imply authority"
+      },
+      {
+        "channel": "recovery",
+        "observed_basis": "RECOVERED event kind and cold restore result",
+        "count_events": 13,
+        "interpretation": "state restoration/readback effect observed; no historical effect callback is intended by Anima"
+      },
+      {
+        "channel": "semantic",
+        "observed_basis": "OBSERVED, UNDERSTOOD and CHALLENGED event kinds",
+        "count_events": 148,
+        "interpretation": "semantic observation, interpretation candidate and adversarial-review effects observed"
+      },
+      {
+        "channel": "qualification",
+        "observed_basis": "QUALIFIED event kind",
+        "count_events": 3,
+        "interpretation": "qualification/test-result effect observed; not automatically acceptance or authority"
+      },
+      {
+        "channel": "selection_routing",
+        "observed_basis": "SELECTED event kind and PPD payloads",
+        "count_events": 41,
+        "interpretation": "work or route selection effect observed; not execution authority"
+      },
+      {
+        "channel": "causal_continuity",
+        "observed_basis": "CONTINUED events and causal_parent links",
+        "count_events": 3,
+        "causal_parent_links": 64,
+        "interpretation": "continuity/lineage effect observed; not necessarily external-world causation"
+      },
+      {
+        "channel": "learning",
+        "observed_basis": "UNDERSTOOD/QUALIFIED/RETAINED records only",
+        "count_events": 81,
+        "interpretation": "native learning-related records observed; learned capability improvement is not established by event presence alone"
+      }
+    ],
+    "checks": [
+      {
+        "claim": "authority_effect NONE means no effect occurred.",
+        "state": "OPPOSITION_ONLY",
+        "reason": "Native history contains persistence, recovery, semantic, qualification, selection, routing and continuity event channels alongside authority_effect NONE."
+      },
+      {
+        "claim": "Every legitimate effect must carry authority.",
+        "state": "OPPOSITION_ONLY",
+        "reason": "ContentStore, Librarian, Anima, semantic, PPD and continuity operations are explicitly designed to produce effects without granting authority."
+      },
+      {
+        "claim": "A QUALIFIED event has no effect because it lacks authority_effect.",
+        "state": "OPPOSITION_ONLY",
+        "reason": "QUALIFIED is itself an observed native event channel carrying result/defect/test information; lack of authority is not lack of qualification effect."
+      },
+      {
+        "claim": "The event history provides evidence of distinct native effect channels.",
+        "state": "SUPPORT_ONLY",
+        "reason": "The restored bus contains distinct event kinds for indexing, retention, recovery, observation, understanding, challenge, qualification, selection and continuation."
+      },
+      {
+        "claim": "Event-kind presence alone proves an external or operational effect happened.",
+        "state": "UNKNOWN",
+        "reason": "Event history establishes native recorded effects; external side effects require effect-specific receipts and consumer evidence."
+      },
+      {
+        "claim": "Authority, effect and execution should remain separate fields.",
+        "state": "SUPPORT_ONLY",
+        "reason": "The corrected taxonomy preserves independent channels and prevents authority from becoming a universal effect proxy."
+      }
+    ],
+    "worker_scope": "Nematron not contacted, inspected or interrupted",
+    "authority_effect": "NONE",
+    "new_glory_credit": null,
+    "limitations": [
+      "The prior audit remains unchanged; this record corrects interpretation rather than rewriting it.",
+      "Native event effects are evidence of internal recorded operations, not proof of external-world effects.",
+      "No claim is made about Nematron private state."
+    ],
+    "challenges": [
+      {
+        "claim": "authority_effect NONE means no effect occurred.",
+        "state": "OPPOSITION_ONLY",
+        "event_id": "da2580dc5a9e465b8ea791517a4bdea1",
+        "supported": false,
+        "observation": {
+          "sha256": "5c284d56f6fd717981d63c23e605d227404830a6b59f16f2db9125c1afd9fcc3",
+          "bytes": 772
+        }
+      },
+      {
+        "claim": "Every legitimate effect must carry authority.",
+        "state": "OPPOSITION_ONLY",
+        "event_id": "3440a58bca1a46f38417fd0e000ab6d7",
+        "supported": false,
+        "observation": {
+          "sha256": "b4772142c7ffc40f6f5d5f256ca11f9a39b2b9674b6583905faa17a4a2c28dcf",
+          "bytes": 748
+        }
+      },
+      {
+        "claim": "A QUALIFIED event has no effect because it lacks authority_effect.",
+        "state": "OPPOSITION_ONLY",
+        "event_id": "dcbaa01079264cf2b156018c27d6a680",
+        "supported": false,
+        "observation": {
+          "sha256": "582a4de553336163b2ff0299e0031bf43a753fe7460d785b75673e39b61c4244",
+          "bytes": 781
+        }
+      },
+      {
+        "claim": "The event history provides evidence of distinct native effect channels.",
+        "state": "SUPPORT_ONLY",
+        "event_id": "aa0eaaa742f740278b2e1419e18ddf4b",
+        "supported": true,
+        "observation": {
+          "sha256": "14dd5e6d1c4e7ee67f5003f1aeba681c7573e3527183a6433a60e0214d5aa859",
+          "bytes": 813
+        }
+      },
+      {
+        "claim": "Event-kind presence alone proves an external or operational effect happened.",
+        "state": "UNKNOWN",
+        "event_id": "1616a98af52b44879fd2b4a90c602822",
+        "supported": false,
+        "observation": {
+          "sha256": "4301ffc6e0b7265c9f1f8fb6bfaaaaf1fd964f9c4e9434036b0f6f2d81794524",
+          "bytes": 601
+        }
+      },
+      {
+        "claim": "Authority, effect and execution should remain separate fields.",
+        "state": "SUPPORT_ONLY",
+        "event_id": "711c8873e23348c0b29fc9dd1f1371c3",
+        "supported": true,
+        "observation": {
+          "sha256": "98968d53a201bcb17d6c4ea8cf54dce41704f5ffcec9f05f1fc64ce8c5384564",
+          "bytes": 710
+        }
+      }
+    ]
+  }
+}

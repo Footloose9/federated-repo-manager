@@ -1,0 +1,346 @@
+{
+  "artifacts": [
+    {
+      "artifact": "historical_exact_content_custody_format_census",
+      "authority_effect": "NONE",
+      "bytes": 48397661,
+      "file": "spartan_historical_exact_content_custody_format_census_20261215_R001.jsonl",
+      "quarantine": true,
+      "scope": "historical exact-content custody and format census",
+      "sha256": "2fa366febfd1101e354957fa70fc6958684c22c7f5b9689f28222f74fd5da976",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "historical_text_language_scope",
+      "authority_effect": "NONE",
+      "bytes": 28205885,
+      "file": "spartan_historical_text_language_scope_20261215_R001.jsonl",
+      "quarantine": true,
+      "scope": "extension/role lexical scope",
+      "sha256": "e3b5de99a5be5e27a7a2c55a8f9baae9664799526dd883e32218048ff50871f1",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "historical_python_structural_census",
+      "authority_effect": "NONE",
+      "bytes": 7073916,
+      "file": "spartan_historical_python_structural_census_20261215_R001.jsonl",
+      "quarantine": true,
+      "scope": "Python AST structural evidence",
+      "sha256": "e4fb09dfb536415d178cc7f73f60fe51bf64cb55a15eb7dfb069952949ac969a",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "historical_python_functional_candidates",
+      "authority_effect": "NONE",
+      "bytes": 1276202,
+      "file": "spartan_historical_python_functional_candidates_20261215_R001.jsonl",
+      "quarantine": true,
+      "scope": "Python lexical role candidates",
+      "sha256": "91d98f65f840969478060eec14b599a22b6b365a18723c8606137fc1569ce2d3",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "historical_document_section_body_identity",
+      "authority_effect": "NONE",
+      "bytes": 8866539,
+      "file": "spartan_historical_document_section_body_identity_20261215_R001.jsonl",
+      "quarantine": true,
+      "scope": "document section/body identities",
+      "sha256": "b4d535ae3d3d329f0b09726d4a4317e87199893f7f045606659088c7cc3f7ad3",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "historical_document_section_coverage_audit",
+      "authority_effect": "NONE",
+      "bytes": 579,
+      "file": "spartan_historical_document_section_coverage_audit_20261215_R001.json",
+      "quarantine": true,
+      "scope": "document empty/nonempty coverage reconciliation",
+      "sha256": "c1f0dc874a1f9e9f46f57b490edf0f42356239b91f884d89d5b0857648f99ac3",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "historical_document_repeated_section_analysis",
+      "authority_effect": "NONE",
+      "bytes": 1320607,
+      "file": "spartan_historical_document_repeated_section_analysis_20261215_R001.json",
+      "quarantine": true,
+      "scope": "repeated document section evidence",
+      "sha256": "c48797067aa1561922629162ffa2126ff711cd6117116dd866afb0327b01d42e",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "clean_exact_ast_crosswalk",
+      "authority_effect": "NONE",
+      "bytes": 7872,
+      "file": "spartan_clean_historical_exact_ast_crosswalk_20261215_R001.jsonl",
+      "quarantine": true,
+      "scope": "clean vs historical exact whole-file AST comparison",
+      "sha256": "f6ef345c8e89f7f67fe485dd3204aaf84c464b4c91f21840df0010638cc54dac",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "clean_definition_crosswalk",
+      "authority_effect": "NONE",
+      "bytes": 1557891,
+      "file": "spartan_clean_historical_definition_crosswalk_20261215_R001.jsonl",
+      "quarantine": true,
+      "scope": "clean vs historical definition-name evidence",
+      "sha256": "f484da8da2c9fca72924827e114634e6fd7269115c2abaf0e4483f5a6a85f457",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "clean_function_ast_crosswalk_R001",
+      "authority_effect": "NONE",
+      "bytes": 152,
+      "file": "spartan_clean_historical_function_ast_crosswalk_20261215_R001.jsonl",
+      "quarantine": true,
+      "scope": "clean vs historical function AST signatures",
+      "sha256": "8832ee77c01181d0079660c141238dfb4317d76d609e34da36999a69458cc447",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "clean_function_ast_crosswalk_R002",
+      "authority_effect": "NONE",
+      "bytes": 117,
+      "file": "spartan_clean_historical_function_ast_crosswalk_20261215_R002.jsonl",
+      "quarantine": true,
+      "scope": "independent function-level crosswalk rerun",
+      "sha256": "701a91a688f834e49f7b64ed11fe43300c0f53df83cd20c9b507eb551f219364",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "clean_faculty_role_crosswalk",
+      "authority_effect": "NONE",
+      "bytes": 59792,
+      "file": "spartan_clean_historical_faculty_role_crosswalk_20261215_R001.json",
+      "quarantine": true,
+      "scope": "clean definition names with historical role evidence",
+      "sha256": "8e82d9f1d259d720edbbd9fe9b35e69f7c5999dac914c7819696b407037422aa",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "research_journal_custody_recovery",
+      "authority_effect": "NONE",
+      "bytes": 1990,
+      "file": "spartan_research_journal_custody_recovery_20261215_R001.jsonl",
+      "quarantine": true,
+      "scope": "recovered research journal custody",
+      "sha256": "4c63efc032a5fbe64dad9be73c17f45efed75d960155af20df77c9aed732921a",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "js_lexical_dependency_coverage_status",
+      "authority_effect": "NONE",
+      "bytes": 1639,
+      "file": "spartan_historical_js_lexical_dependency_coverage_status_20261215_R001.json",
+      "quarantine": true,
+      "scope": "coverage status ledger; lexical journals remain partial",
+      "sha256": "425af4ea6e764a0deba409ae71ac66a90ca19398b9dba3e8bf58c4eedb5ef5b7",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "historical_js_lexical_dependency_coverage_status",
+      "authority_effect": "NONE",
+      "bytes": 4501,
+      "file": "spartan_historical_js_lexical_dependency_coverage_status_20261215_R002.json",
+      "quarantine": true,
+      "scope": "independent union coverage audit",
+      "sha256": "6e604929893ceff7662ddc69ef62ee56641ebaf46ea2707575a5122f11f92ca3",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "historical_non_code_locator_coverage_status",
+      "authority_effect": "NONE",
+      "bytes": 674,
+      "file": "spartan_historical_non_code_locator_coverage_status_20261215_R001.json",
+      "quarantine": true,
+      "scope": "independent non-code locator coverage audit",
+      "sha256": "4b17bed201ddddbd149d9e11dde60c736a9b14efdc6c36335bc0687cc241c77a",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "reconstruction_readiness_matrix",
+      "authority_effect": "NONE",
+      "bytes": 69425,
+      "file": "spartan_reconstruction_readiness_matrix_20261215_R001.json",
+      "quarantine": true,
+      "scope": "clean-to-historical evidence classification",
+      "sha256": "1648d43f8777decc2312c516abe89f9456393545a50d977080bd4cfad2daa2e4",
+      "state": "COMPLETE"
+    },
+    {
+      "artifact": "knowledge_start_here_and_anima_reconciliation",
+      "authority_effect": "NONE",
+      "bytes": 2738,
+      "file": "spartan_knowledge_start_here_and_anima_reconciliation_20261215_R001.json",
+      "quarantine": true,
+      "scope": "current Knowledge/START_HERE lineage and native Anima checkpoint reconciliation",
+      "sha256": "0b7a0f02d4a198e49dd46e34edc56ed3bcfd15f242893c4aeca2c10420e812ba",
+      "state": "COMPLETE_WITH_VERSION_DRIFT_RECORDED"
+    }
+  ],
+  "clean_source_modified": false,
+  "historical_material_deleted": false,
+  "historical_material_merged": false,
+  "js_journals": [
+    {
+      "content_records": 51327,
+      "file": "spartan_historical_js_lexical_dependency_census_20261215_R001.jsonl",
+      "has_summary": false,
+      "summary": null
+    },
+    {
+      "content_records": 25120,
+      "file": "spartan_historical_js_lexical_dependency_census_20261215_R002.jsonl",
+      "has_summary": false,
+      "summary": null
+    },
+    {
+      "content_records": 13794,
+      "file": "spartan_historical_js_lexical_dependency_census_20261215_R003.jsonl",
+      "has_summary": false,
+      "summary": null
+    },
+    {
+      "content_records": 3000,
+      "file": "spartan_historical_js_lexical_dependency_census_20261215_R004.jsonl",
+      "has_summary": true,
+      "summary": {
+        "counts": {
+          "errors": 0,
+          "examined": 3000,
+          "lexical_literals": 9271,
+          "with_literals": 2521
+        },
+        "coverage": {
+          "batch_examined": 3000,
+          "js_scope": 72775,
+          "prior_seen": 40723,
+          "remaining_after_batch": 29052
+        },
+        "kind": "summary"
+      }
+    },
+    {
+      "content_records": 300,
+      "file": "spartan_historical_js_lexical_dependency_census_20261215_R005.jsonl",
+      "has_summary": true,
+      "summary": {
+        "counts": {
+          "errors": 0,
+          "examined": 300,
+          "lexical_literals": 1017,
+          "with_literals": 263
+        },
+        "coverage": {
+          "batch_examined": 300,
+          "js_scope": 72775,
+          "prior_seen": 42054,
+          "remaining_after_batch": 30421
+        },
+        "kind": "summary"
+      }
+    },
+    {
+      "content_records": 300,
+      "file": "spartan_historical_js_lexical_dependency_census_20261215_R006.jsonl",
+      "has_summary": true,
+      "summary": {
+        "counts": {
+          "errors": 0,
+          "examined": 300,
+          "lexical_literals": 807,
+          "with_literals": 243
+        },
+        "coverage": {
+          "batch_examined": 300,
+          "js_scope": 72775,
+          "prior_seen": 46914,
+          "remaining_after_batch": 25561
+        },
+        "kind": "summary"
+      }
+    },
+    {
+      "content_records": 300,
+      "file": "spartan_historical_js_lexical_dependency_census_20261215_R007.jsonl",
+      "has_summary": true,
+      "summary": {
+        "counts": {
+          "errors": 0,
+          "examined": 300,
+          "lexical_literals": 919,
+          "with_literals": 253
+        },
+        "coverage": {
+          "batch_examined": 300,
+          "js_scope": 72775,
+          "prior_seen": 49969,
+          "remaining_after_batch": 22506
+        },
+        "kind": "summary"
+      }
+    }
+  ],
+  "kind": "frontier_status",
+  "mode": "observational_quarantine_only",
+  "notes": [
+    "R006 and R007 each completed bounded 300-record batches with zero observed errors.",
+    "All lexical results remain static evidence only; no execution or authority is inferred.",
+    "Independent union audit found all 72,775 JavaScript/TypeScript scope identities represented; R008 correctly performed zero new work.",
+    "Component journals carry terminal summaries; lexical evidence remains non-authoritative and non-executing.",
+    "Non-code locator audit covered 6,601 identities with zero observed coverage gap.",
+    "No reconstruction, activation, deletion, merge, or authority admission was performed.",
+    "Current Knowledge/START_HERE.md exists at a newer modified generation than the prior readback; no rollback was performed.",
+    "Anima candidate serial adoption is verified, but no live universal binding is claimed."
+  ],
+  "open_frontiers": [
+    {
+      "coverage_ratio": 1.0,
+      "covered_refs": 72775,
+      "frontier": "JavaScript/TypeScript lexical dependency census",
+      "scope_refs": 72775,
+      "state": "COMPLETE_BY_INDEPENDENT_UNION_COVERAGE",
+      "uncovered_refs": 0
+    },
+    {
+      "coverage_ratio": 1.0,
+      "covered_refs": 6601,
+      "frontier": "Non-code locator census",
+      "scope_refs": 6601,
+      "state": "COMPLETE_BY_INDEPENDENT_SCOPE_COVERAGE",
+      "uncovered_refs": 0
+    },
+    {
+      "clean_definition_names": 657,
+      "clean_files": 33,
+      "exact_function_matches": 0,
+      "exact_whole_file_matches": 0,
+      "frontier": "Reconstruction readiness matrix",
+      "state": "COMPLETE_OBSERVATIONAL_CLASSIFICATION"
+    },
+    {
+      "action": "Preserve current modified file; owner-directed diff review before any restoration",
+      "frontier": "Knowledge/START_HERE lineage",
+      "state": "CURRENT_FILE_PRESENT_VERSION_DRIFT_RECORDED"
+    },
+    {
+      "evidence": "serial candidate adoption cold-verified 9/9; engine and production ledger unchanged",
+      "frontier": "Anima live universal binding",
+      "state": "NOT_ESTABLISHED"
+    },
+    {
+      "frontier": "Clean successor admission",
+      "reason": "requires explicit admission review after readiness matrix",
+      "state": "NOT_STARTED_BY_DESIGN"
+    },
+    {
+      "frontier": "Semantic equivalence and authority",
+      "reason": "evidence does not establish execution, semantic equivalence, or authority",
+      "state": "NOT_INFERRED"
+    }
+  ],
+  "run": "20261215_R006"
+}

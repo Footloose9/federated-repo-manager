@@ -1,0 +1,37 @@
+{
+  "schema": "BG_ROOT_TPM_TBS_FORENSIC_CHECKPOINT_R001",
+  "status": "OFFLINE_ROOT_CAUSE_IDENTIFIED_LIVE_READ_PENDING",
+  "observed_at": "2026-10-27",
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "continuity_match": true,
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "protected_store_mutation": false,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C"
+  },
+  "forensic_finding": {
+    "error": "0x80284002",
+    "classification": "TBS_E_BAD_PARAMETER",
+    "root_cause": "The command tag TPM_ST_NO_SESSIONS (0x8001) was encoded as four bytes instead of two, producing a 24-byte buffer rather than the required 22-byte TPM2_GetCapability request.",
+    "confidence": "HIGH",
+    "tpm_reached": false,
+    "evidence": "Offline exact-vector test failed before repair and passed after the 2-byte tag correction."
+  },
+  "offline_tests": {
+    "path": "work/test_tpm_tbs_offline_r001.py",
+    "sha256": "9EDC440AB65E76E345D43AB2AC16C46183C98B270EA8FCDB24E888666506C90C",
+    "result": "4 tests passed",
+    "coverage": ["exact 22-byte command vector", "zero-handle response", "handle response", "truncation and size rejection"]
+  },
+  "repaired_probe": {
+    "path": "work/ROOT_TPM_READONLY_NV_ENUMERATOR_R001.ps1",
+    "sha256": "D1614FD51F2671CBB9812674BC2FDFD864AC6F83B3E4A6471A8439344B2735F6",
+    "command": "TPM2_GetCapability(TPM_CAP_HANDLES, TPM_HT_NV_INDEX)",
+    "wire_size": 22,
+    "effects": []
+  },
+  "next_action": "Run the repaired probe once in the elevated owner PowerShell. Classify the result as valid TBS response, TPM response error, timeout, or TBS error; do not retry unchanged or provision until the response is valid and collision analysis is complete.",
+  "rollback": "Offline-only source and test changes; no TPM or Root state changed. Preserve both predecessor and repaired probe."
+}

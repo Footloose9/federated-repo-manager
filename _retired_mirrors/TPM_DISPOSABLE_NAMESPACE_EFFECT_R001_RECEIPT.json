@@ -1,0 +1,60 @@
+﻿{
+    "schema":  "BG_ROOT_TPM_DISPOSABLE_NAMESPACE_EFFECT_RECEIPT_R001",
+    "artifact":  "TPM_DISPOSABLE_NAMESPACE_EFFECT_R001",
+    "observed_at":  "2026-11-11T10:28:31.7876991Z",
+    "device":  "The_Launchpad",
+    "index":  "0x01500001",
+    "authority_effect":  "NONE",
+    "phases":  [
+                   {
+                       "operation":  "NV_ReadPublic_predefine",
+                       "command_hex":  "80010000000E0000016901500001",
+                       "response_hex":  "80010000000A0000008B",
+                       "tpm_response_code":  "0x0000008B",
+                       "tpm_response_code_value":  139,
+                       "status":  "TPM_ERROR",
+                       "response_bytes":  [
+                                              128,
+                                              1,
+                                              0,
+                                              0,
+                                              0,
+                                              10,
+                                              0,
+                                              0,
+                                              0,
+                                              139
+                                          ]
+                   },
+                   {
+                       "operation":  "NV_DefineSpace",
+                       "command_hex":  "8002000000510000012A400000010150000100000009400000090000000000002081F65B80FFCFF0705E853B6D2A54A54B32DEE501B1B01A2645B6B64A175B7954000E01500001000B2204001400000008",
+                       "response_hex":  "80010000000A0000008B",
+                       "tpm_response_code":  "0x0000008B",
+                       "tpm_response_code_value":  139,
+                       "status":  "TPM_ERROR",
+                       "response_bytes":  [
+                                              128,
+                                              1,
+                                              0,
+                                              0,
+                                              0,
+                                              10,
+                                              0,
+                                              0,
+                                              0,
+                                              139
+                                          ]
+                   }
+               ],
+    "protected_effects":  {
+                              "registrar":  false,
+                              "root_pb_store":  false,
+                              "issuer":  false,
+                              "android":  false,
+                              "encrypted_drive":  false
+                          },
+    "status":  "HOLD_EFFECT_INCOMPLETE",
+    "error":  "NV_DefineSpace refused: 0x0000008B",
+    "cleanup_verified":  false
+}

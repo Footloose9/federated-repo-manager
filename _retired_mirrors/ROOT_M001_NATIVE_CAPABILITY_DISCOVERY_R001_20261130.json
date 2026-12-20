@@ -1,0 +1,1831 @@
+{
+  "schema": "BG_ROOT_M001_NATIVE_CAPABILITY_DISCOVERY_R001",
+  "timestamp": 1796041824.4305358,
+  "platform": "Windows",
+  "user_profile": "C:\\Users\\iamhu",
+  "commands": {
+    "hermes": "C:\\Program Files\\WindowsApps\\NousResearchInc.HermesAgent_2026.7855.419.0_x64__sznbd6dv1j3v4\\app\\resources\\agent-payload\\bin\\hermes.exe",
+    "brain-code": "C:\\Users\\iamhu\\.local\\bin\\brain-code.exe",
+    "python": "C:\\Program Files\\WindowsApps\\NousResearchInc.HermesAgent_2026.7855.419.0_x64__sznbd6dv1j3v4\\app\\resources\\agent-payload\\tools\\python-3.14.9+20261021-win32-x64\\python.exe",
+    "python3": "C:\\Program Files\\WindowsApps\\NousResearchInc.HermesAgent_2026.7855.419.0_x64__sznbd6dv1j3v4\\app\\resources\\agent-payload\\tools\\python-3.14.9+20261021-win32-x64\\python3.exe",
+    "git": "C:\\Program Files\\WindowsApps\\NousResearchInc.HermesAgent_2026.7855.419.0_x64__sznbd6dv1j3v4\\app\\resources\\agent-payload\\tools\\git-2.56.1+1-win32-x64\\cmd\\git.exe",
+    "node": "C:\\Program Files\\WindowsApps\\NousResearchInc.HermesAgent_2026.7855.419.0_x64__sznbd6dv1j3v4\\app\\resources\\agent-payload\\tools\\node-26.12.1-win32-x64\\node.exe",
+    "npm": "C:\\Program Files\\WindowsApps\\NousResearchInc.HermesAgent_2026.7855.419.0_x64__sznbd6dv1j3v4\\app\\resources\\agent-payload\\tools\\npm-12.2.2-win32-x64\\npm.cmd",
+    "ollama": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Ollama\\ollama.exe",
+    "codex": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\codex.cmd",
+    "claude": null,
+    "code": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\code.cmd",
+    "blender": null,
+    "docker": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+    "pwsh": null,
+    "powershell": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "wt": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\wt.exe",
+    "cmd": "C:\\Windows\\System32\\cmd.exe",
+    "nvim": null,
+    "ffmpeg": "C:\\Program Files\\WindowsApps\\NousResearchInc.HermesAgent_2026.7855.419.0_x64__sznbd6dv1j3v4\\app\\resources\\agent-payload\\tools\\ffmpeg-9.0.1-win32-x64\\bin\\ffmpeg.exe",
+    "curl": "C:\\Windows\\System32\\curl.exe",
+    "ssh": "C:\\Program Files\\WindowsApps\\NousResearchInc.HermesAgent_2026.7855.419.0_x64__sznbd6dv1j3v4\\app\\resources\\agent-payload\\tools\\git-2.56.1+1-win32-x64\\usr\\bin\\ssh.exe"
+  },
+  "versions": {
+    "python": {
+      "rc": 0,
+      "out": "Python 3.14.9\n",
+      "err": ""
+    },
+    "git": {
+      "rc": 0,
+      "out": "git version 2.56.1.windows.1\n",
+      "err": ""
+    },
+    "node": {
+      "rc": 0,
+      "out": "v26.12.1\n",
+      "err": ""
+    },
+    "npm": {
+      "rc": 1,
+      "out": "",
+      "err": "Access is denied.\n"
+    },
+    "ollama": {
+      "rc": 0,
+      "out": "ollama version is 0.40.17\n",
+      "err": ""
+    },
+    "codex": {
+      "rc": 0,
+      "out": "codex-cli 0.167.0-alpha.3.2\n",
+      "err": ""
+    },
+    "code": {
+      "rc": 0,
+      "out": "1.135.0\n08d4889f9ec4a1685d257b9b95de036c8e1ce1e5\nx64\n",
+      "err": ""
+    },
+    "docker": {
+      "rc": 0,
+      "out": "Docker version 29.9.3, build 5457199\n",
+      "err": ""
+    },
+    "powershell": {
+      "rc": 1,
+      "out": "",
+      "err": "At line:1 char:3\n+ --version\n+   ~\nMissing expression after unary operator '--'.\nAt line:1 char:3\n+ --version\n+   ~~~~~~~\nUnexpected token 'version' in expression or statement.\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : MissingExpressionAfterOperator\n \n"
+    },
+    "wt": {
+      "rc": 0,
+      "out": "",
+      "err": ""
+    },
+    "ffmpeg": {
+      "rc": 2880417800,
+      "out": "",
+      "err": "ble-schannel --enable-sdl2 --enable-libsnappy --enable-libsoxr --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --disable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs=-lgomp --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-w64-mingw32-gcc --cxx=x86_64-w64-mingw32-g++ --ar=x86_64-w64-mingw32-gcc-ar --ranlib=x86_64-w64-mingw32-gcc-ranlib --nm=x86_64-w64-mingw32-gcc-nm --extra-version=20260831\n  libavutil      61.  1.101 / 61.  1.101\n  libavcodec     63.  1.101 / 63.  1.101\n  libavformat    63.  1.101 / 63.  1.101\n  libavdevice    63.  1.101 / 63.  1.101\n  libavfilter    12.  1.101 / 12.  1.101\n  libswscale     10.  1.101 / 10.  1.101\n  libswresample   7.  1.101 /  7.  1.101\nUnrecognized option '-version'.\nError splitting the argument list: Option not found\n"
+    }
+  },
+  "launcher_count": 414,
+  "launchers_sample": [
+    {
+      "path": "C:\\Users\\iamhu\\.local\\bin\\brain-code.cmd",
+      "size": 323
+    },
+    {
+      "path": "C:\\Users\\iamhu\\.local\\bin\\brain-code.exe",
+      "size": 13824
+    },
+    {
+      "path": "C:\\Users\\iamhu\\.local\\bin\\spartan-mcp.cmd",
+      "size": 360
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender-launcher.exe",
+      "size": 335312
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender.exe",
+      "size": 113095640
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender_debug_cycles.cmd",
+      "size": 920
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender_debug_gpu.cmd",
+      "size": 942
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender_debug_gpu_glitchworkaround.cmd",
+      "size": 983
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender_debug_log.cmd",
+      "size": 905
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender_factory_startup.cmd",
+      "size": 897
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender_factory_startup_vulkan.cmd",
+      "size": 918
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender_oculus.cmd",
+      "size": 568
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender_startup_opengl.cmd",
+      "size": 98
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender_startup_vulkan.cmd",
+      "size": 98
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender_system_info.cmd",
+      "size": 559
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\oculus.json",
+      "size": 234
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\git-credential-copilot.exe",
+      "size": 298272
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\github.exe",
+      "size": 567131424
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\uninstall.exe",
+      "size": 588352
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\app-extensions\\catalog.json",
+      "size": 565
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\app-extensions\\azure-devops\\manifest.json",
+      "size": 22857
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\copilot-sdk\\extension.js",
+      "size": 794654
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\copilot-sdk\\index.js",
+      "size": 799948
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\oneauth-runtime\\release.json",
+      "size": 565
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\computer-use\\computer-use-mcp.exe",
+      "size": 3125536
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\computer-use\\CopilotComputerUse.exe",
+      "size": 3359520
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\computer-use\\github-app-integrity.json",
+      "size": 671
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\computer-use\\mcp.json",
+      "size": 240
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\computer-use\\plugin.json",
+      "size": 185
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\excel-agent\\github-app-integrity.json",
+      "size": 14736
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\excel-agent\\plugin.json",
+      "size": 371
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\powerpoint-agent\\build-profile.json",
+      "size": 30
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\powerpoint-agent\\github-app-integrity.json",
+      "size": 12571
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\powerpoint-agent\\plugin.json",
+      "size": 376
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\word-agent\\github-app-integrity.json",
+      "size": 12096
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\plugins\\word-agent\\plugin.json",
+      "size": 364
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\GitHub Copilot\\terminal-integration\\shellIntegration.ps1",
+      "size": 11396
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\kimi-desktop\\Kimi.exe",
+      "size": 223155600
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\kimi-desktop\\Uninstall Kimi.exe",
+      "size": 231896
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\kimi-desktop\\vk_swiftshader_icd.json",
+      "size": 106
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\kimi-desktop\\resources\\elevate.exe",
+      "size": 119184
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\kimi-desktop\\resources\\resources\\build-config.json",
+      "size": 231
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\kimi-desktop\\resources\\resources\\kimi-webbridge.exe",
+      "size": 10270088
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+      "size": 222067000
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Microsoft VS Code\\unins000.exe",
+      "size": 3494752
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Microsoft VS Code\\08d4889f9e\\vk_swiftshader_icd.json",
+      "size": 106
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Microsoft VS Code\\08d4889f9e\\tools\\inno_updater.exe",
+      "size": 627000
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\code-tunnel.exe",
+      "size": 29787960
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\code.cmd",
+      "size": 189
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Ollama\\ollama app.exe",
+      "size": 30087048
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Ollama\\ollama.exe",
+      "size": 41807240
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Ollama\\unins000.exe",
+      "size": 4353928
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-quantize.exe",
+      "size": 23944
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe",
+      "size": 23944
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Proton\\Drive\\ProtonDrive.config.json",
+      "size": 5216
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Proton\\Drive\\ProtonDrive.exe",
+      "size": 226379288
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\ActionsMcpHost.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\bash.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\chatgpt-desktop.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\claude-desktop.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\claude-ssh-askpass.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\claude-ssh-proxy.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\codex-chrome-native-host.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\codex-core-command-runner.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\GameBarElevatedFT_Alias.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\GetHelp.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\hermes-acp.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\hermes-agent.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\hermes.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\hp.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\MediaPlayer.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\microsoftstore.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\MicrosoftWindows.DesktopStickerEditorCentennial.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\ms-teams.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\ms-teamsupdate.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\ms-teams_ac.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\ms-teams_autostarter.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\mspaint.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\notepad.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\olk.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\pbrush.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\python3.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\ShellMcpServers.Packaging.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\SnippingTool.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Spotify.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\spotify_cli.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\store.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Telegram.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\ubuntu.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\WindowsPackageManagerMCPServer.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\WindowsPackageManagerServer.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\winget.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\wsl.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\wslconfig.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\wt.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\38833FF26BA1D.UnigramPreview_g9c9v27vpyspw\\Telegram.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\AD2F1837.myHP_v10z8vjag6ke6\\hp.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc\\ubuntu.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Claude_pzs8sxrjxfjjc\\claude-desktop.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Claude_pzs8sxrjxfjjc\\claude-ssh-askpass.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Claude_pzs8sxrjxfjjc\\claude-ssh-proxy.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\\python.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\\python3.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\\WindowsPackageManagerMCPServer.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\\WindowsPackageManagerServer.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\\winget.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.GetHelp_8wekyb3d8bbwe\\GetHelp.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.OutlookForWindows_8wekyb3d8bbwe\\olk.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.Paint_8wekyb3d8bbwe\\mspaint.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.Paint_8wekyb3d8bbwe\\pbrush.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.ScreenSketch_8wekyb3d8bbwe\\SnippingTool.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.WindowsNotepad_8wekyb3d8bbwe\\notepad.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.WindowsStore_8wekyb3d8bbwe\\microsoftstore.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.WindowsStore_8wekyb3d8bbwe\\store.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\wt.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.XboxGamingOverlay_8wekyb3d8bbwe\\GameBarElevatedFT_Alias.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.ZuneMusic_8wekyb3d8bbwe\\MediaPlayer.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\MicrosoftCorporationII.WindowsSubsystemForLinux_8wekyb3d8bbwe\\bash.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\MicrosoftCorporationII.WindowsSubsystemForLinux_8wekyb3d8bbwe\\wsl.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\MicrosoftCorporationII.WindowsSubsystemForLinux_8wekyb3d8bbwe\\wslconfig.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\ActionsMcpHost.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\MicrosoftWindows.DesktopStickerEditorCentennial.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\MicrosoftWindows.Client.Core_cw5n1h2txyewy\\ShellMcpServers.Packaging.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\MSTeams_8wekyb3d8bbwe\\ms-teams.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\MSTeams_8wekyb3d8bbwe\\ms-teamsupdate.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\MSTeams_8wekyb3d8bbwe\\ms-teams_ac.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\MSTeams_8wekyb3d8bbwe\\ms-teams_autostarter.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\NousResearchInc.HermesAgent_sznbd6dv1j3v4\\hermes-acp.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\NousResearchInc.HermesAgent_sznbd6dv1j3v4\\hermes-agent.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\NousResearchInc.HermesAgent_sznbd6dv1j3v4\\hermes.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\OpenAI.Codex_2p2nqsd0c76g0\\chatgpt-desktop.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\OpenAI.Codex_2p2nqsd0c76g0\\codex-chrome-native-host.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\OpenAI.Codex_2p2nqsd0c76g0\\codex-core-command-runner.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\SpotifyAB.SpotifyMusic_zpdnekdrzrea0\\Spotify.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WindowsApps\\SpotifyAB.SpotifyMusic_zpdnekdrzrea0\\spotify_cli.exe",
+      "size": 0
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\codex.cmd",
+      "size": 754
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\npm.cmd",
+      "size": 333
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\npm.ps1",
+      "size": 837
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\npx.cmd",
+      "size": 333
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\npx.ps1",
+      "size": 837
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\openclaw.cmd",
+      "size": 434
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\openclaw.ps1",
+      "size": 849
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\pn.cmd",
+      "size": 332
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\pn.ps1",
+      "size": 833
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\pnpm.cmd",
+      "size": 332
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\pnpm.ps1",
+      "size": 833
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\pnpx.cmd",
+      "size": 332
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\pnpx.ps1",
+      "size": 833
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\pnx.cmd",
+      "size": 332
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\pnx.ps1",
+      "size": 833
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\.openclaw.package-backup-13092-1793868131406\\package.json",
+      "size": 138760
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\.openclaw.package-backup-13092-1793868131406\\scripts\\install.ps1",
+      "size": 95447
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\.openclaw.shim-backup-eR5nVf\\openclaw.cmd",
+      "size": 336
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\.openclaw.shim-backup-eR5nVf\\openclaw.ps1",
+      "size": 849
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\.openclaw.update-stage-Mu2Dtn\\openclaw.cmd",
+      "size": 336
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\.openclaw.update-stage-Mu2Dtn\\openclaw.ps1",
+      "size": 849
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\.openclaw.update-stage-omgmaP\\openclaw.cmd",
+      "size": 336
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\.openclaw.update-stage-omgmaP\\openclaw.ps1",
+      "size": 849
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\index.js",
+      "size": 145
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\package.json",
+      "size": 6860
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\bin\\npm-cli.js",
+      "size": 54
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\bin\\npm-prefix.js",
+      "size": 834
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\bin\\npm.cmd",
+      "size": 538
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\bin\\npm.ps1",
+      "size": 1650
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\bin\\npx-cli.js",
+      "size": 2921
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\bin\\npx.cmd",
+      "size": 538
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\bin\\npx.ps1",
+      "size": 1650
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\lib\\arborist-cmd.js",
+      "size": 1628
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\lib\\base-cmd.js",
+      "size": 15991
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\lib\\cli.js",
+      "size": 407
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\lib\\lifecycle-cmd.js",
+      "size": 542
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\lib\\npm.js",
+      "size": 17460
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\lib\\package-url-cmd.js",
+      "size": 1946
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\npm\\lib\\trust-cmd.js",
+      "size": 11384
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\package.json",
+      "size": 158124
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\abort-cutoff.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\abort.runtime.js",
+      "size": 46
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\agent-run-control.runtime.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\agent-tools.before-tool-call.runtime.js",
+      "size": 69
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\approval-handler.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\assistant-avatar-thumbnail.runtime.js",
+      "size": 67
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\attempt-execution.runtime.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\audit-channel.collect.runtime.js",
+      "size": 62
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\audit.deep.runtime.js",
+      "size": 51
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\audit.nondeep.runtime.js",
+      "size": 54
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\audit.runtime.js",
+      "size": 46
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\auth-choice.plugin-providers.runtime.js",
+      "size": 69
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\authenticated-request-dispatch.server-methods.runtime.js",
+      "size": 86
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\backup-run-records.contract.js",
+      "size": 60
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\bash-tools.exec-approval-request.runtime.js",
+      "size": 73
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\bot-message-context.runtime.js",
+      "size": 60
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\bot-message-context.session.runtime.js",
+      "size": 68
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\bot-native-commands.runtime.js",
+      "size": 60
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\browser-proxy-upload-cleanup.runtime.js",
+      "size": 69
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\build-cache-inputs.json",
+      "size": 13001
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\build-info.json",
+      "size": 198
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\channel-bootstrap.runtime.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\channel-catalog.json",
+      "size": 40056
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\channel-selection.runtime.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\chat-commands.runtime.js",
+      "size": 54
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\chat-transcript-persistence.runtime.js",
+      "size": 68
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\cli-backend-isolated-auth.runtime.js",
+      "size": 66
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\cli-backends.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\cli-rem.runtime.js",
+      "size": 48
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\cli-runner.runtime.js",
+      "size": 51
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\cli-search-owner.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\cli-startup-metadata.json",
+      "size": 32609
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\cli.runtime.js",
+      "size": 44
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\client-tab-close.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\code-mode-swarm.runtime.js",
+      "size": 56
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\command-config-resolution.runtime.js",
+      "size": 66
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\command-poll-backoff.runtime.js",
+      "size": 61
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\command-status.runtime.js",
+      "size": 55
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\commands-compact.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\commands-handlers.runtime.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\commands-registry.runtime.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\commands-session-cost.runtime.js",
+      "size": 62
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\commands-status.runtime.js",
+      "size": 56
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\compact.runtime.js",
+      "size": 48
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\control-ui-public-session.runtime.js",
+      "size": 66
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\crabbox-wrapper.js",
+      "size": 165537
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\cron-snapshot.runtime.js",
+      "size": 54
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\daemon-install-auth-profiles-source.runtime.js",
+      "size": 76
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\daemon-install-auth-profiles-store.runtime.js",
+      "size": 75
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\delivery-subagent-registry.runtime.js",
+      "size": 67
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\delivery-target.runtime.js",
+      "size": 56
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\delivery.runtime.js",
+      "size": 49
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\devices-cli.runtime.js",
+      "size": 52
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\diagnostic-stuck-session-recovery.runtime.js",
+      "size": 74
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\dispatch-acp-manager.runtime.js",
+      "size": 61
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\dispatch-acp-media.runtime.js",
+      "size": 59
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\dispatch-acp-transcript.runtime.js",
+      "size": 64
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\dispatch-acp.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\dispatch-from-config.runtime.js",
+      "size": 69
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\docker-healthcheck.js",
+      "size": 1227
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\doctor-core-checks.runtime.js",
+      "size": 59
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\document-extractor.runtime.js",
+      "size": 59
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\embedded-agent-subscribe.handlers.compaction.runtime.js",
+      "size": 180
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\embedded-gateway-stub.runtime.js",
+      "size": 62
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\embedding-provider.runtime.js",
+      "size": 59
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\entry.js",
+      "size": 14904
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\exec-approval-forwarder.runtime.js",
+      "size": 64
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\execute.runtime.js",
+      "size": 48
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extension-native-host.runtime.js",
+      "size": 62
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extension-relay.runtime.js",
+      "size": 56
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\facade-activation-check.runtime.js",
+      "size": 5787
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\fast-approve.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\gateway-prewarm.js",
+      "size": 341847
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\gateway-question-dispatch.runtime.js",
+      "size": 66
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\gateway-rpc.runtime.js",
+      "size": 52
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\gemini-web-search-provider.runtime.js",
+      "size": 67
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\get-reply-from-config.runtime.js",
+      "size": 62
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\github-binding.runtime.js",
+      "size": 55
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\groups.runtime.js",
+      "size": 47
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\hosted-setup.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\image-generation-core.auth.runtime.js",
+      "size": 67
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\inbound.runtime.js",
+      "size": 48
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\index.js",
+      "size": 6387
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\inference-binding.runtime.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\inference-stream.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\inspect-C01aGkcY.js",
+      "size": 127
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\inspect-Duxclsbo.js",
+      "size": 127
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\install-security-scan.runtime.js",
+      "size": 62
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\install.runtime-Br0KwT8g.js",
+      "size": 118
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\install.runtime.js",
+      "size": 48
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\internal-facade.runtime.js",
+      "size": 56
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\io.legacy-issues.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\io.runtime.js",
+      "size": 9676
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\legacy-config-binding-repair.runtime.js",
+      "size": 152
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\legacy-config-repair-Dfm4CbO0.js",
+      "size": 149
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\legacy-config-repair-Du6Uv7e5.js",
+      "size": 149
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\local-dispatch.runtime.js",
+      "size": 55
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\logs-cli.runtime.js",
+      "size": 49
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\mac-node-worker.js",
+      "size": 3578
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\main-session.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\manager-status-presence.runtime.js",
+      "size": 64
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\manifest-command-aliases.runtime.js",
+      "size": 65
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\mcp-client-elicitation.runtime.js",
+      "size": 63
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\mcp-http-BallTd88.js",
+      "size": 125
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\mcp-http-CG_XDYBT.js",
+      "size": 125
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\mcp-http.loopback-runtime-D1jTp853.js",
+      "size": 147
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\mcp-http.runtime.js",
+      "size": 49
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\memory-host-search.runtime.js",
+      "size": 59
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\memory-runtime-5txY6g3V.js",
+      "size": 144
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\memory-runtime-xbM2f58O.js",
+      "size": 144
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\message.config.runtime.js",
+      "size": 55
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\message.gateway.runtime.js",
+      "size": 56
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\minimax-web-search-provider.runtime.js",
+      "size": 68
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\model-picker.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\model-preflight.runtime.js",
+      "size": 56
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\model-selection.runtime.js",
+      "size": 56
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\models-cli.runtime.js",
+      "size": 51
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\models-config.providers.discovery-auth.runtime.js",
+      "size": 79
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\node-host-launcher-bootstrap.js",
+      "size": 56513
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\onboarding-recommendations.contract.js",
+      "size": 68
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\openai-chatgpt-oauth-authorization.runtime.js",
+      "size": 75
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\openai-chatgpt-oauth-flow.runtime.js",
+      "size": 66
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\openai-chatgpt-oauth-preflight.runtime.js",
+      "size": 71
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\openai-chatgpt-oauth-token.runtime.js",
+      "size": 67
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\openai-chatgpt-oauth.runtime.js",
+      "size": 61
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\openai-chatgpt-provider.runtime.js",
+      "size": 64
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\openai-oauth-http.runtime.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\output-file.runtime.js",
+      "size": 52
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\plugin-metadata-readers.runtime.js",
+      "size": 601
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\plugin-metadata-snapshot.runtime.js",
+      "size": 65
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\plugins-cli.runtime.js",
+      "size": 52
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\postinstall-content-inventory.json",
+      "size": 3376518
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\postinstall-inventory.json",
+      "size": 934342
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\prepare.runtime.js",
+      "size": 48
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\project-git-url.runtime.js",
+      "size": 56
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\provider-api-key-auth.runtime.js",
+      "size": 62
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\provider-auth-choice.runtime.js",
+      "size": 61
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\provider-discovery.runtime.js",
+      "size": 59
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\provider-dispatcher.runtime.js",
+      "size": 232
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\provider-local-service-CoYFmCjk.js",
+      "size": 149
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\provider-local-service-CUfhFB9D.js",
+      "size": 149
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\provider-runtime-lifecycle-BpYe1F11.js",
+      "size": 253
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\provider-runtime.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\provider-transport-dispatcher-pool-DoXhFM5h.js",
+      "size": 165
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\provider-transport-dispatcher-pool-DTV5ehga.js",
+      "size": 165
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\providers.runtime.js",
+      "size": 50
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\proxy-cli.runtime.js",
+      "size": 50
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\read-best-effort-config.runtime.js",
+      "size": 64
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\realtime-quicksilver-media.runtime.js",
+      "size": 67
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\realtime-quicksilver-socket.runtime.js",
+      "size": 68
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\realtime-voice-auth.runtime.js",
+      "size": 60
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\register.runtime.js",
+      "size": 49
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\registry-BbMe6jSg.js",
+      "size": 211
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\registry-CKbxX6j1.js",
+      "size": 211
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\registry-lifecycle-CzoxN0g_.js",
+      "size": 138
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\registry-lifecycle-D1ErazNK.js",
+      "size": 138
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\resume-cli.runtime.js",
+      "size": 51
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\run-auth-profile.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\run-context.runtime.js",
+      "size": 52
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\run-delivery.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\run-embedded.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\run-executor.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\run-external-content.runtime.js",
+      "size": 61
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\run-subagent-registry.runtime.js",
+      "size": 62
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\run.runtime.js",
+      "size": 44
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\runtime-dependency-ownership.json",
+      "size": 120514
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\runtime-embedded-agent.runtime.js",
+      "size": 63
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\runtime-llm.runtime.js",
+      "size": 52
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\runtime-manifest.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\runtime-model-auth.runtime.js",
+      "size": 59
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\runtime-prepare.runtime.js",
+      "size": 56
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\runtime-web-tools-fallback.runtime.js",
+      "size": 67
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\serve.runtime.js",
+      "size": 46
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\server-close.runtime.js",
+      "size": 23829
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\server-shutdown.runtime.js",
+      "size": 56
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\session-accessor.sqlite-mutation-worker.runtime.js",
+      "size": 80
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\session-archive.runtime.js",
+      "size": 56
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\session-backfill-gateway.runtime.js",
+      "size": 65
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\session-store.runtime.js",
+      "size": 54
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\session-transcript-context.runtime.js",
+      "size": 67
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\session.runtime.js",
+      "size": 48
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\sessions-cleanup.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\sessions-patch-sandbox.runtime.js",
+      "size": 63
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\sessions.runtime.js",
+      "size": 49
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\setup.runtime.js",
+      "size": 46
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\shared-1Uyqkfns.js",
+      "size": 69
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\shared-DFJEouXv.js",
+      "size": 123
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\shared-DTaQo6Hi.js",
+      "size": 69
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\shared-Y6bNiw2w.js",
+      "size": 69
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\status-message.runtime.js",
+      "size": 55
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\status-plugin-health.runtime.js",
+      "size": 61
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\status-queue.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\status-subagents.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\status-usage.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\status.runtime.js",
+      "size": 54
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\status.scan.deps.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\status.scan.runtime.js",
+      "size": 52
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\sticker-vision.runtime.js",
+      "size": 55
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\store.remote.runtime.js",
+      "size": 53
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\stream.runtime.js",
+      "size": 47
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\subagent-announce-delivery.runtime.js",
+      "size": 67
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\subagent-announce.runtime.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\subagent-control.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\subagent-followup.runtime.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\subagent-registry.runtime.js",
+      "size": 238
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\subagent-spawn.runtime.js",
+      "size": 55
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\summary-model.runtime.js",
+      "size": 54
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\supervisor-log.runtime.js",
+      "size": 55
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\synthetic-auth.runtime.js",
+      "size": 55
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\targets.runtime.js",
+      "size": 48
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\telegram-ingress-worker.runtime.js",
+      "size": 64
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\templates-cli.runtime.js",
+      "size": 54
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\tool-authority.runtime.js",
+      "size": 55
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\tools.runtime.js",
+      "size": 46
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\transcript-commit.runtime.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\transcript.runtime.js",
+      "size": 51
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\transcripts-bridge.runtime.js",
+      "size": 59
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\tts.runtime.js",
+      "size": 44
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\tui-last-session.contract.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\update-command-service-recovery-D5YncPuW.js",
+      "size": 148
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\update-execution.runtime.js",
+      "size": 57
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\update-repair-agent.runtime.js",
+      "size": 60
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\update-run-notice.runtime.js",
+      "size": 58
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\update-triage-Cg5qhlnq.js",
+      "size": 260
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\update-triage-NRMm3Jqo.js",
+      "size": 260
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\web-content-extractor.runtime.js",
+      "size": 62
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\web-fetch-providers.runtime.js",
+      "size": 60
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\web-search-providers.runtime.js",
+      "size": 61
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\windows-security-helper.exe",
+      "size": 44856
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\workspace-manifest-computation.runtime.js",
+      "size": 71
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\workspace-manifest-script.runtime.js",
+      "size": 66
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\workspace-result-inventory.runtime.js",
+      "size": 67
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\workspace-result-preparation.runtime.js",
+      "size": 69
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\workspace-skill-sync.runtime.js",
+      "size": 61
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\docs\\docs.json",
+      "size": 118201
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\openclaw\\scripts\\install.ps1",
+      "size": 104073
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\pnpm\\package.json",
+      "size": 2186
+    },
+    {
+      "path": "C:\\Users\\iamhu\\AppData\\Roaming\\npm\\node_modules\\pnpm\\dist\\worker.js",
+      "size": 461240
+    }
+  ],
+  "filtered_services": [],
+  "root_work_top_level_namespace_counts": {
+    "OTHER": 7,
+    "A": 3,
+    "ABC": 6,
+    "ACTIVATION": 1,
+    "ACTREV": 1,
+    "ADMITACL": 1,
+    "ADMITJ": 1,
+    "ADMIT": 3,
+    "ADVANCE": 1,
+    "ANDROID": 2,
+    "ASTRA": 2,
+    "ATOM": 6,
+    "AY": 1,
+    "BCQA": 1,
+    "BG": 14,
+    "BLUEPRINT": 35,
+    "BOUND": 5,
+    "BUILD": 8,
+    "C": 1,
+    "CATALOG": 6,
+    "CENSUS": 1,
+    "CI": 9,
+    "CLOUD": 1,
+    "COMPLETE": 1,
+    "CONVERGENCE": 1,
+    "CY": 4,
+    "DRIFT": 10,
+    "EXCELSIOR": 2,
+    "EXISTING": 1,
+    "FAB": 1,
+    "FABRICA": 4,
+    "FIVE": 3,
+    "G": 1,
+    "GHOST": 1,
+    "GLOBAL": 7,
+    "HERMES": 25,
+    "HF": 13,
+    "IMMUTABLE": 1,
+    "INVENTORY": 1,
+    "J": 91,
+    "JOINT": 8,
+    "LAYER": 4,
+    "MRS": 108,
+    "OBSERVER": 1,
+    "ONEHUB": 10,
+    "OPENCLAW": 1,
+    "OWNER": 1,
+    "PB": 169,
+    "PLUGIN": 1,
+    "PNEUMA": 2,
+    "Q": 2,
+    "QA": 1,
+    "QB": 1,
+    "QUALIFICATION": 1,
+    "R": 208,
+    "REG": 1,
+    "REPLAY": 1,
+    "RESCUEJ": 1,
+    "RESCUE": 2,
+    "ROOT": 4888,
+    "ROW": 1,
+    "S": 5,
+    "SCM": 75,
+    "SCMACL": 1,
+    "SCMACT": 4,
+    "SCMLOCAL": 1,
+    "SEC": 4,
+    "SETTLE": 2,
+    "SHP": 24,
+    "SKILL": 1,
+    "SPARTAN": 106,
+    "TARGET": 9,
+    "TASK": 1,
+    "TEST": 84,
+    "TG": 6,
+    "TPM": 4,
+    "VERIFY": 4,
+    "ZERO": 1
+  },
+  "root_work_exists": true,
+  "hermes_exists": true,
+  "spartan_root_interfaces": [
+    "C:\\Users\\iamhu\\.local\\bin\\brain-code.cmd"
+  ]
+}

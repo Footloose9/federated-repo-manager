@@ -1,0 +1,1846 @@
+{
+  "schema": "BG_ROOT_M001_HYPERFABRIC_SEMANTIC_QUALIFICATION_AND_PROVENANCE_JOIN_R001_20261201",
+  "status": "PASS_SOURCE_GROUPS_QUALIFIED_EXACT_PROVENANCE_JOIN_OWNER_LOCAL_NATIVE_ADMISSION_HELD",
+  "semantic_qualification": {
+    "census_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LOCAL_PROJECT_BRAIN_HYPERFABRIC_CRYPTO_PHYSICS_CENSUS_R001_20261130.json",
+    "census_sha256": "6F0BAFB8F887A961B41EA52632ED86E0DE380249FE68FE488BCC21884E8EE84A",
+    "census_status": "PASS_LOCAL_FULL_FINGERPRINT_CENSUS_READ_ONLY",
+    "domain_counts": {
+      "PROJECT_BRAIN": 2102,
+      "CRYPTO_XRPL": 14,
+      "HYPERFABRIC": 1132,
+      "PHYSICS_GEOMETRY": 2
+    },
+    "groups": {
+      "CRYPTO_XRPL": {
+        "count": 14,
+        "members": [
+          {
+            "root": "C:\\Users\\iamhu\\my-xrpl-project",
+            "relative_path": "index.js",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\my-xrpl-project",
+            "relative_path": "package-lock.json",
+            "size": 6859,
+            "sha256": "A175FF98B6A9EAF170132F0C56E8FFAC3930656901FF164076E19A695DA829F6",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\my-xrpl-project",
+            "relative_path": "package.json",
+            "size": 300,
+            "sha256": "EB6F8E6E6BAB3CBFE11FBF922678A9D997F486DC589F7E2EF0F9EBD148019D9C",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit",
+            "relative_path": "workspaces\\Footloose9\\footloose9.github.io\\.well-known\\xrp-ledger.toml",
+            "size": 642,
+            "sha256": "C19BD4B65655ED713224904AC4F05D95ECD350486A3E7389E9E6E262D240612F",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit",
+            "relative_path": "workspaces\\Footloose9\\ghost-of-guy-fawkes\\docs\\locked_wallets.md",
+            "size": 2321,
+            "sha256": "AB54A45C605F523A78D4204DB6F77D92107DEB01C718C8EEACDC8E0567D2DC37",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit",
+            "relative_path": "workspaces\\Footloose9\\ghost-of-guy-fawkes\\docs\\mask-payment-ledger-v1.csv",
+            "size": 7383,
+            "sha256": "192D964249CA3B92DF4BFC3C5F79CD2B714E5B52E885F91238DF5044109774DE",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit",
+            "relative_path": "workspaces\\Footloose9\\ghost-of-guy-fawkes\\docs\\phase4d-check-ledger.csv",
+            "size": 11527,
+            "sha256": "B4AF3C769E2AC9A30CCB882255978DADA1241EE0CB42666568EB546C670687C7",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit",
+            "relative_path": "workspaces\\Footloose9\\GuyFawkesGunpowderPlot\\.well-known\\xrp-ledger.toml",
+            "size": 642,
+            "sha256": "C19BD4B65655ED713224904AC4F05D95ECD350486A3E7389E9E6E262D240612F",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit",
+            "relative_path": "workspaces\\Footloose9\\project-brain-control-plane\\checkpoints\\PB_GATE2_PRODUCTION_CRYPTO_ACCEPTANCE_R005.md",
+            "size": 8426,
+            "sha256": "F2B2D8A5C9C9DE21BB604D45160410B7326F14DE249C227B17B264B4957F6CDA",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit",
+            "relative_path": "workspaces\\Footloose9\\project-brain-control-plane\\docs\\architecture\\PB_RECURSIVE_INSTANCE_GRAPH_AND_CRYPTOGRAPHIC_COMMITMENTS_V1.md",
+            "size": 6072,
+            "sha256": "3AEF3A9DA14541CD4B7DB17012EB2E9DA840097EB3CD220B8598F6E2CB78A581",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit",
+            "relative_path": "workspaces\\Footloose9\\project-brain-control-plane\\src\\security\\crypto_provider.py",
+            "size": 6143,
+            "sha256": "75747C4C8A26DDEB9BB841D16BD7287ADBFB020B1846F0C6D143786FA2AF86B5",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit",
+            "relative_path": "workspaces\\Footloose9\\project-brain-control-plane\\tests\\security\\test_gate2_production_crypto.py",
+            "size": 6731,
+            "sha256": "62A8E1C21C0C2C7E7EFAA8F165A7FD59A7E470ABCED5AF48C5BF7CC247AEC59B",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Desktop\\my-xrpl-project",
+            "relative_path": "Divine Matrix\\desktop.ini",
+            "size": 131,
+            "sha256": "613A8D35094B1DB41EB96E683052115F25EB2C0AC10E1058985A170AEB52CD07",
+            "lineage_domain": "CRYPTO_XRPL"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Desktop\\my-xrpl-project",
+            "relative_path": "Divine Matrix\\index.js",
+            "size": 684,
+            "sha256": "5E7E9C8550598B172BB79C7D0F798F76474968D3940135D98A609E3EB9D30931",
+            "lineage_domain": "CRYPTO_XRPL"
+          }
+        ],
+        "member_listing_truncated": false,
+        "epistemic_state": "SOURCE_BOUND_METADATA_AND_IDENTITY_RULES_NOT_OPERATIONAL_AUTHORITY"
+      },
+      "PHYSICS_GEOMETRY": {
+        "count": 2,
+        "members": [
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit",
+            "relative_path": "workspaces\\Footloose9\\project-brain-control-plane\\adapters\\physics\\SPEC.md",
+            "size": 670,
+            "sha256": "464196DE15DA05B5E72C2391B61D442A0E1272F297D99C7F94FFBFFB91CA3941",
+            "lineage_domain": "PHYSICS_GEOMETRY"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit",
+            "relative_path": "workspaces\\Footloose9\\project-brain-control-plane\\checkpoints\\PB_PORTAL_TERMINAL_QUANTUM_RECONCILIATION_WORKROOT_R001.md",
+            "size": 1990,
+            "sha256": "771CB94E704A2ACA89025A514EB1ACC17AD6BFC552DED24B83822E61CBF1BE0F",
+            "lineage_domain": "PHYSICS_GEOMETRY"
+          }
+        ],
+        "member_listing_truncated": false,
+        "epistemic_state": "SOURCE_BOUND_RESEARCH_SPECIFICATION_NOT_EMPIRICAL_TRUTH"
+      },
+      "HYPERFABRIC": {
+        "count": 1132,
+        "members": [
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_CREDENTIAL_ROTATION_OPT_IN_POLICY_DRAFT_R001_20261125\\POLICY.json",
+            "size": 1500,
+            "sha256": "FABBCBF12F88B96ACE44F79BC246582867F40F5C7E97411DE726BAFA1358784A",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_ADVISORY_ROUNDTRIP_R001_20261125\\advisory_roundtrip_offline.py",
+            "size": 3904,
+            "sha256": "D7B638B853101D7524F1352679EA9786191284BC272A8DD4E5523FD8307AE767",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_ADVISORY_ROUNDTRIP_R001_20261125\\ONE_ADVISORY_HANDOFF.json",
+            "size": 1467,
+            "sha256": "4665319317BAFCD26C9184A1E686BE98EAD40361F443BA24E8BE2F93C72B6B66",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_ADVISORY_ROUNDTRIP_R001_20261125\\RESULT.json",
+            "size": 658,
+            "sha256": "8E1566A2B28B3181D09AB779FC2559A9D7015C7965F24982D26E3BD6CA6A13B2",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_ADVISORY_ROUNDTRIP_R001_20261125\\WINDOWS_SIGNER_PREFLIGHT.json",
+            "size": 1303,
+            "sha256": "0A511ED8E87BF2866A3B5A6FAB62CD3A3C57A3ACD74343C6033AA8FC9F6CD353",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\ATTEMPT.json",
+            "size": 164,
+            "sha256": "FCC252E79F610FD85CB3D5FE87E61C222D6790F35A422A1CE7A74783A27B83FE",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\build_owner_advisory.py",
+            "size": 2995,
+            "sha256": "72EE845721290EF2499B2E4D220243CC3F614E4E7AA189E1836DE4BF53224FE0",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\build_responsive_candidate.py",
+            "size": 4636,
+            "sha256": "39A00A781F0AC5B14778909E4D4D45A6654F750E1FA712503454076E1E185D82",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\exact_advisory.py",
+            "size": 6210,
+            "sha256": "C64356DDDBDCD732C5A96AAFEA57F90013D217B4F5D5C968B93F6D387810E436",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\exact_advisory_quiet.py",
+            "size": 6916,
+            "sha256": "A2E25EFB03ECE9330470EE931EF73DEDAC2E10B6DC88A503DA74018AC2EC47E9",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\EXACT_HEAD_PROVENANCE_RECONCILIATION.json",
+            "size": 6240,
+            "sha256": "A262E4A2B9C139549A62CB288B8B12B849C01BBEC712558A7068A147575B6E4C",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\EXACT_HEAD_TECHNICAL_REVIEW.json",
+            "size": 5164,
+            "sha256": "31DB92C31438CD7A381865F6780BBF5C7BC4984D25E896F8AE26E2A26F6C04D0",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\FIRST_INTRODUCTION_PROVENANCE.json",
+            "size": 1248,
+            "sha256": "F628424A915B9ABAC6B1EDCF93FBC3E86C215EA95F07B56E8A6FE475A29E6925",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\MERGE_VERIFIED.json",
+            "size": 2205,
+            "sha256": "9D8CCF4FF3FD24BA32610C09AECF89FD0A1E3B2113FF157607EEFEFA4044747B",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\owner_advisory_check.py",
+            "size": 8464,
+            "sha256": "FE0B6530E079C9159DCE0BBEC0E0AE580BFDB76ADA1D482F884889FC8D77820B",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\owner_advisory_responsive.py",
+            "size": 9119,
+            "sha256": "03474CFC36EF6D936FDC9D7F6C677EB047B1E913A5FC4D4458972D0DF09EAB12",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\PR112_TRUSTED_BASE_READBACK.json",
+            "size": 504,
+            "sha256": "5999C6C5E036E8589EC8E1ECB42796C9F3DF68281D6B85B389580D5505B1A451",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\RECONCILED_GITHUB_RECEIPT.json",
+            "size": 447,
+            "sha256": "15713D9600862E876FE7786CBC3B80FEDB8EE943103705D2CCD3E645FBF7EF86",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\reconcile_exact_head_provenance.py",
+            "size": 3926,
+            "sha256": "074EC463735EDE70914751E7BC0335AD5480812B15829C681539F77C08B759A9",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\RESPONSIVE_NO_POST_TEST.json",
+            "size": 344,
+            "sha256": "BD28DFCBF7EC85EA11F28621876DC5ED59CA2A11D4DAD7C75A634A9F55623B65",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\test_responsive_no_post.py",
+            "size": 3470,
+            "sha256": "06A66E053B578D8426030113FEE6803FD9347D401A50753371D2EF17CD5CEF7E",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\VERIFIER_ADVISORY_RECEIPT.json",
+            "size": 1120,
+            "sha256": "31508C95CC2B0B006336849FDBE7E7D5A827C0B0E0A1DD108924923881FD4A31",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_ADVISORY_R002_20261125\\verify_pr112_trusted_base.py",
+            "size": 2591,
+            "sha256": "36A75A5C2B06E47C37F60783EE16CA13D88907DCE2561B8F95230939CCAA292E",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_HEAD_WIRE_READBACK_R001_20261125\\RESULT.json",
+            "size": 263,
+            "sha256": "BE5D96EAD0480F52D007055FC3B22F82BDB7E98CD57647F4F39AFDCF0186A4DA",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXACT_HEAD_WIRE_READBACK_R001_20261125\\wire_readback_offline.py",
+            "size": 2169,
+            "sha256": "0C5DD268E18F36F43E556AEAE41ECA9E082421D4A498758246249A4BC9DCD07A",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXPLICIT_READBACK_R001_20261125\\COLD_COMPATIBILITY.json",
+            "size": 132,
+            "sha256": "CF6EB229F0D88B91F210A5DC7771D7828006FC8DFB5495DD3A0FE055FD059A64",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXPLICIT_READBACK_R001_20261125\\github_readback_explicit_candidate.py",
+            "size": 15613,
+            "sha256": "38F4884B3D7EB705F5CEB833543A0CEBFACDEA2C9E0A27BE74E6B84F69905783",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_EXPLICIT_READBACK_R001_20261125\\RESULT.json",
+            "size": 510,
+            "sha256": "DA812D60AC0D11EC8A55CC68267A70FFB8227093F9B31DE7756FD941E52842EF",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_LAPTOP_ADVISORY_DRY_RUN_R001_20261125\\advisory_dry_run.py",
+            "size": 3250,
+            "sha256": "BA74A03F9498693D69643711365039B409A8685B3A4A9CEF41BA471C96E36D00",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_LAPTOP_ADVISORY_DRY_RUN_R001_20261125\\RESULT.json",
+            "size": 590,
+            "sha256": "DA476EDD1CD7DD5C219E5AC7B13FC58C2207EF53D70BC97BE18ABD68782FAA83",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_OWNER_ADVISORY_PILOT_R001_20261125\\ATTEMPT.json",
+            "size": 123,
+            "sha256": "AA7FD0D266634DCC4A972F66D641D6E6EF7449A24F201D7D23FAB620D6E010BD",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_OWNER_ADVISORY_PILOT_R001_20261125\\owner_advisory_pilot.py",
+            "size": 7186,
+            "sha256": "07EBC851CADCEB733CF991581C45B594669FFFE68D2B845CB26CDE677EA33C34",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_OWNER_ADVISORY_PILOT_R001_20261125\\VERIFIED.json",
+            "size": 211,
+            "sha256": "97AC8029AD122E4B944CA02027CE8C465F9E4027F2D2F3A50E99268152F19720",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_ROADMAP_PROJECTION_PILOT_R001_20261125\\PLAN.json",
+            "size": 6364,
+            "sha256": "65C68FB3031248545168C58AB71FB1C9194ED0A8B1F74B12C57237762B825A41",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_ROADMAP_PROJECTION_PILOT_R001_20261125\\QA.json",
+            "size": 124,
+            "sha256": "8E3E6B49CD243E81E71553EF308802773B6B07541E62EF41E3946E4E427DE1DC",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_ROADMAP_PROJECTION_PILOT_R001_20261125\\READ_FIRST.md",
+            "size": 1866,
+            "sha256": "A07B00A90C52F93D80DD29605510E503833D0DDE458A3D9CCAAB146F2537897B",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_ROADMAP_PROJECTION_PILOT_R001_20261125\\render_views.py",
+            "size": 1726,
+            "sha256": "F9829E67E1C4E13BCD9234FF34C5BC1A1CC093648AF34BECD9AC1397D34923E5",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_ROADMAP_PROJECTION_PILOT_R001_20261125\\REVIEW_ROUTING_CANDIDATE.json",
+            "size": 2276,
+            "sha256": "447CE1C1679ADE1E115D483D18792EC8D11E1F064DB3D5F2B810C14BE238DA08",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_INTEGRITY_ROADMAP_PROJECTION_PILOT_R001_20261125\\VIEWS.json",
+            "size": 2945,
+            "sha256": "C599D8AEA5471FE3040B8EB12483C5F89B6B6C779A711A8BC80F4F0A38EAF3F0",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_LIAISON_CONSUMER_EVIDENCE_R003_20261123\\LIAISON_HFE_SOURCE_PROJECTION_R003.json",
+            "size": 8974,
+            "sha256": "984DAF84053B9483F7E98CCD4F7E5CE1A6BB908C154E9DCB0A1D555A9D01221F",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_LIAISON_CONSUMER_EVIDENCE_R003_20261123\\MANIFEST_R003.json",
+            "size": 1169,
+            "sha256": "93F66EFE13E940289B373CCC631B8EE5260A83EA8A25506BBD81059A6D228907",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_LIAISON_CONSUMER_EVIDENCE_R003_20261123\\README_R003.md",
+            "size": 2995,
+            "sha256": "F506561B8E23AE533E5FC97B56FD9352A245FD5C6976F7177CF0C731FC7AFD43",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_LIAISON_CONSUMER_EVIDENCE_R003_20261123\\verify_liaison_projection_r003.py",
+            "size": 6169,
+            "sha256": "BAC7BF3CA24BA514B00BCF62139FEDB8B3819DF0CF617B3DC75BB47EA6EAFF82",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_FOREIGN_SOURCE_ADMISSION_R002_20261123\\federated_admission_r002.py",
+            "size": 10212,
+            "sha256": "B4758A5F9EA98B5A648F61B2B4668A1B4A053347F0AE92A210261D5865A27845",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_FOREIGN_SOURCE_ADMISSION_R002_20261123\\FOREIGN_SOURCE_PROPOSAL_R002.json",
+            "size": 2714,
+            "sha256": "8E7C4EBB8FB71854AD6A48B6EECE2B9DB85DCB0F4C0047313350C5B591B405E6",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_FOREIGN_SOURCE_ADMISSION_R002_20261123\\MANIFEST_R002.json",
+            "size": 1850,
+            "sha256": "C9252DC69B718A55D9C197F13550DB5E9DD53721F20D445299F76EBAC2E8584C",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_FOREIGN_SOURCE_ADMISSION_R002_20261123\\one_shot_public_integration_r002.py",
+            "size": 8072,
+            "sha256": "42C13962F382599A8BACD6D6E6EDE515FAB2856F04EDAAA7025A24C8FADA6BDC",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_FOREIGN_SOURCE_ADMISSION_R002_20261123\\PUBLIC_INTEGRATION_SUPPLEMENT_MANIFEST_R002.json",
+            "size": 1754,
+            "sha256": "FF0C31310A984163E441F8C3FB3E51B858A563002E3ADD16217C130CF92E37F7",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_FOREIGN_SOURCE_ADMISSION_R002_20261123\\PUBLIC_OWNER_ONLY_COMBINED_ATTEMPT1_HOLD_R002.json",
+            "size": 914,
+            "sha256": "977A521375942BB25D37D6119DBDE12420163FD12416A5EFB7585D2CC77C7431",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_FOREIGN_SOURCE_ADMISSION_R002_20261123\\PUBLIC_OWNER_ONLY_COMBINED_ATTEMPT2_HOLD_R002.json",
+            "size": 918,
+            "sha256": "DF2682924A2EFA41443179703111851A803373F3A1CF3E2DD397D038D5CB5900",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_FOREIGN_SOURCE_ADMISSION_R002_20261123\\PUBLIC_OWNER_ONLY_COMBINED_QA_RECEIPT_R002.json",
+            "size": 1404,
+            "sha256": "29D01DAAB4BB200C087537BF2EF157AAE0696FF41792FBC286C3156E47107E94",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_FOREIGN_SOURCE_ADMISSION_R002_20261123\\SKELETON_DIRECTIVE_R002.md",
+            "size": 10143,
+            "sha256": "647D038AF2378F079696ABF8E79A25E51332640EF7D89E4C1F8CC8D0437DC745",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_FOREIGN_SOURCE_ADMISSION_R002_20261123\\test_federated_admission_r002.py",
+            "size": 6722,
+            "sha256": "AB5016518FEEA4E0882CFD422FCA3B0F178BD8B17C89D378B8E020219E8EB3D2",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_STEWARDSHIP_FEDERATED_CENSUS_R001_20261123\\CENSUS_R001.json",
+            "size": 59604,
+            "sha256": "2E3C14BCF6D0D51CC36D9D17E56CF8CC06E4FE8799B2E5D068A7CD0D83A84D53",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_STEWARDSHIP_FEDERATED_CENSUS_R001_20261123\\CUSTODIAN_R007_SOURCE_DELTA_20261123.json",
+            "size": 1257,
+            "sha256": "30FFF9772E5736A26D60797D7B31BEC43A1A7B1A0F6AB54A996371DC5DF3BBF8",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_STEWARDSHIP_FEDERATED_CENSUS_R001_20261123\\MANIFEST_R001.json",
+            "size": 1349,
+            "sha256": "8CD69C25EE98CADE0069AE370448F794B2CD1BB63DA3186D3870257EBC711BDF",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "Audits\\HF_PUBLIC_STEWARDSHIP_FEDERATED_CENSUS_R001_20261123\\README_PRIVATE_CENSUS_R001.md",
+            "size": 9171,
+            "sha256": "27E8E4DDE786CF0D01F9E9EF99BAC06AF0F950DCD527F92ED5F23F0A9C2B67BD",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R003_20261122\\CUSTODIAN_DESIGNATION_PROPOSAL_R003.md",
+            "size": 6242,
+            "sha256": "D99A6C4315BCCB5ACCACCB844F7679DB8EE39C223AB1146737D38F3B95E4837F",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R003_20261122\\CUSTODIAN_STATUS_R003.json",
+            "size": 900,
+            "sha256": "B585806C443802F7B4AE89FA2D59EA990E1ECACD8CBBFA7EE6C41ABD62AD4663",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R004_20261122\\APPROVAL_SCOPE_R004.json",
+            "size": 1489,
+            "sha256": "F4F7A0F9E6A8B5CC5FA15AD27C98AC584F48AA46DBA6EA7279FD276E81F08E44",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R004_20261122\\CUSTODIAN_ACCEPTANCE_MATRIX_R004.json",
+            "size": 4426,
+            "sha256": "A5E4665AADD55241B43C10AB7B366064FB6CAFB7B86B62434CC82EECD1310268",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R004_20261122\\hf_custodian_r004_preflight.zip",
+            "size": 12566,
+            "sha256": "0BB27984127718DE88C0F025C142E69674B32646FA0ADC4EFED39478A16AFD57",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R004_20261122\\MANIFEST_R004.json",
+            "size": 1291,
+            "sha256": "46B706D9A5A5ADE7B7A48C362C02B9D99EB8E4D67EC22CED9B628942BB322121",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R004_20261122\\pi_readiness_probe.py",
+            "size": 7428,
+            "sha256": "D174E2416AF9A2BC4C779C0F85A6FA6522443C65D2D99C372CB91A61B576FC99",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R004_20261122\\README_R004.md",
+            "size": 7118,
+            "sha256": "4963BEDCF97554640151AD8FB60F8930AC15AB7FF4A283A5EE24913D70698064",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R004_20261122\\test_pi_readiness_probe.py",
+            "size": 8590,
+            "sha256": "4E601DD7E555F4EA46A38A76BDFAE055A51A71399171D6A6C2DC032BAA70E56B",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R005_20261122\\hf_custodian_r005_systemd_static.zip",
+            "size": 9582,
+            "sha256": "DDE487303490C544CF6BAC745AC07E9FABE1DCD400869AACC1CDFAFCFF772F34",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R005_20261122\\issuer.unit.fixture",
+            "size": 575,
+            "sha256": "BFCCDAECC367E7B48FF22AB243C248D01A82951F22334B8ADCDB0EE3EEA737AF",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R005_20261122\\lint_systemd_custody.py",
+            "size": 5955,
+            "sha256": "8A01CAFD7181D90D6861C89CCBE59574CDBA3A4E786EC36BB484A02B39EC9269",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R005_20261122\\MANIFEST_R005.json",
+            "size": 1556,
+            "sha256": "4096CC1F98E1A1A9DD346C714553595BCAD6C9C40ADA2CAD484E879FB24B32E8",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R005_20261122\\README_R005.md",
+            "size": 5505,
+            "sha256": "9E3EDBAB6D01B7CB0B0F7B57E845DE4D0F24EA78A780CA9AC58AC1E1CA756654",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R005_20261122\\static_lint_output_R005.json",
+            "size": 1298,
+            "sha256": "E679C76B88178A546101D566F80FB598C19CDECCFA2D4A6F1B78A32F46454739",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R005_20261122\\test_lint_systemd_custody.py",
+            "size": 6903,
+            "sha256": "213DAEDEF5989D1C8FF5D54BD053160D6DF89BD63B5B4060EE22164FCF380D14",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R005_20261122\\verifier.unit.fixture",
+            "size": 581,
+            "sha256": "214EC4178939A4AA5CE8DD73A56A2894593B859D4ED1B18C4EB824A8063276F5",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R006_20261123_COLD_REVALIDATION\\cold_acceptance_R006.json",
+            "size": 1767,
+            "sha256": "6C8CFEEF04854EEF3AD442563DC7B8B24AF8F55F5A16A5BE232C79903090D8EC",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R006_20261123_COLD_REVALIDATION\\cold_revalidate.py",
+            "size": 9648,
+            "sha256": "EBE6D526639D99C3E45FF347A6C04045CA92FF50040441083F0DF47772ECB869",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R006_20261123_COLD_REVALIDATION\\hf_public_integrity_r006_candidate.zip",
+            "size": 17792,
+            "sha256": "388076393CDFE6C62F0256A09E675554F8CDA7D31C52D679D5DB6A053F676F37",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R006_20261123_COLD_REVALIDATION\\MANIFEST_R006.json",
+            "size": 2024,
+            "sha256": "DEFF9161C806099AFEEBE2C44132C379158E698B3E3440C22F26B2595444206A",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R006_20261123_COLD_REVALIDATION\\package_r006.py",
+            "size": 6504,
+            "sha256": "C17246DDC8AA5426B92E3F2AB9A78B9AFCC1EA84DCC0DD3B41CB98FD4F9E5C3A",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R006_20261123_COLD_REVALIDATION\\PACKAGE_RECEIPT_R006.json",
+            "size": 414,
+            "sha256": "D4B13368FCF693EE69811A2F0650C925F02BC5C3EFBB9E224B00520A405B8F88",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R006_20261123_COLD_REVALIDATION\\pi_readiness_probe.py",
+            "size": 8316,
+            "sha256": "B658A0270F994C0CD38FAE3046B360C0CEF7000192F66724971F2BD340158562",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R006_20261123_COLD_REVALIDATION\\README_R006.md",
+            "size": 3975,
+            "sha256": "DD976C1D749343C874195D71224E0FDA8A2A65AF7B41630DE118E65C297D3F77",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R006_20261123_COLD_REVALIDATION\\test_pi_readiness_probe.py",
+            "size": 8590,
+            "sha256": "4E601DD7E555F4EA46A38A76BDFAE055A51A71399171D6A6C2DC032BAA70E56B",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R006_20261123_COLD_REVALIDATION\\test_pi_readiness_r006_boundary.py",
+            "size": 4623,
+            "sha256": "0E5187649597EFBEEB105CC48C22D87D1EE95CA29165A8D8ED2B94F429A8F278",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R007_20261123_LINUX_FD_SCOPED_METADATA\\COLD_RECEIPT_R007.json",
+            "size": 717,
+            "sha256": "29FD21E063157C925A13FA2A2CC7625BE5BA3004B7D8A8C748B7846DABD538DB",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R007_20261123_LINUX_FD_SCOPED_METADATA\\cold_verify_r007.py",
+            "size": 4965,
+            "sha256": "AA9FD0D0A259EF1780BADE7E80E98137054B43F4AE0F4A016E4FEF9CF9B5BB44",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R007_20261123_LINUX_FD_SCOPED_METADATA\\hf_public_integrity_r007_linux_metadata.zip",
+            "size": 9784,
+            "sha256": "CF7C565778C777F958D4C53D2EE6F393E75A53EF117F288E11559903605892DD",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R007_20261123_LINUX_FD_SCOPED_METADATA\\linux_fd_metadata_r007.py",
+            "size": 4889,
+            "sha256": "A63020E4066F726892B7AE795EF3233EE6905FFDB63E0E38EA942263142286E1",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R007_20261123_LINUX_FD_SCOPED_METADATA\\MANIFEST_R007.json",
+            "size": 1350,
+            "sha256": "DC44DEE34103719228FC53BA3B4727C0733665D1FD0EAD6598115ADA4E896386",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R007_20261123_LINUX_FD_SCOPED_METADATA\\README_R007.md",
+            "size": 3741,
+            "sha256": "BCF451C14A0A7E62A3D44CB4F4C696E79C5C20BEDBDE287F941E5AF54A645AC6",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R007_20261123_LINUX_FD_SCOPED_METADATA\\test_linux_fd_metadata_r007.py",
+            "size": 6576,
+            "sha256": "969456F6F58039F6F0808D26F8E71BF3EAC7D5B47D93D6598EF39D9939CF3A51",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R007_20261123_LINUX_FD_SCOPED_METADATA\\test_r007_original_r006_swap_negative.py",
+            "size": 3122,
+            "sha256": "2285CCD3AD24ADA8F641D7FD993A376A60B556B798EFE551BED8269A04A82C82",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R008_20261123_PI_INDEPENDENT_CHECK_WIRE_SKELETON\\check_wire_skeleton_r008.py",
+            "size": 11655,
+            "sha256": "175FE065A9F83A86ED7FA409DB66F0711C633DD6507C966B60B6B34A690939AE",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R008_20261123_PI_INDEPENDENT_CHECK_WIRE_SKELETON\\hf_custodian_r008_pi_independent_check_wire.zip",
+            "size": 12251,
+            "sha256": "E2E8EDE24EBC38B2F4BBDCED2678AC66FEEAE47CEC4C0750F644F76D5D097B9D",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R008_20261123_PI_INDEPENDENT_CHECK_WIRE_SKELETON\\MANIFEST_R008.json",
+            "size": 2397,
+            "sha256": "8FD9CE0FD1773A9941259322F08D8C36A8D5EC97CC49068D4921471BBC3E8E1E",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R008_20261123_PI_INDEPENDENT_CHECK_WIRE_SKELETON\\OFFLINE_MANUAL_WIRE_FIXTURE_R008.json",
+            "size": 2860,
+            "sha256": "8CA5ED2D4A99A1F977A9DB6EF520032D54A84AA43C7B5EC4272F722FB2C84C46",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R008_20261123_PI_INDEPENDENT_CHECK_WIRE_SKELETON\\README_R008.md",
+            "size": 5093,
+            "sha256": "428101EC715B506A6631A387C632A7CB663658A7C6FC10E3D29DCF68FA6E3543",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R008_20261123_PI_INDEPENDENT_CHECK_WIRE_SKELETON\\test_check_wire_skeleton_r008.py",
+            "size": 12553,
+            "sha256": "00F7950668788D012B8630EE498F254BFFDED1245A175D72BC2A26AA374C5C05",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\audit_app_checks.py",
+            "size": 9062,
+            "sha256": "51CD9EF2D131A57F3EAAD7987F3E6BB17AA4B264C12C4682B23DD7E7C5B4A645",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\check_wire_skeleton_r008.py",
+            "size": 11655,
+            "sha256": "175FE065A9F83A86ED7FA409DB66F0711C633DD6507C966B60B6B34A690939AE",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\cold_verify_r009.py",
+            "size": 4933,
+            "sha256": "4DEE68E6C40BA679DFF5BEC6BB74118316F1479AE7F5913A75A12AA84F998829",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\hf_public_integrity_r009_source_guard_wire_cold.zip",
+            "size": 507965,
+            "sha256": "9672ED2BFC9046C2D9D93192225D60612AA924E18045F187D7B1B48CAAEF7D83",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\LIVE_R002_PUBLIC_GET_99_88_R009.json",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\LIVE_R002_PUBLIC_GET_99_88_R009.stderr.txt",
+            "size": 81,
+            "sha256": "1B90E5534B97D997DF7DF6C40F8F5EFA7A3F32EFD5C625EA0FD7A966D34A2B51",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\LIVE_R002_PUBLIC_GET_99_88_R009_v2.json",
+            "size": 1639,
+            "sha256": "75FAAE2769FCEF952A491E8E24931340F14AC68F913FFE96E4B3F8C802639AEA",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\LIVE_R002_PUBLIC_GET_R009_v2.stderr.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\LIVE_R002_PUBLIC_GET_R009_v2.stdout.txt",
+            "size": 1639,
+            "sha256": "75FAAE2769FCEF952A491E8E24931340F14AC68F913FFE96E4B3F8C802639AEA",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\MANIFEST_R009.json",
+            "size": 3931,
+            "sha256": "72FF2278DA76B2478A10EBE5BCA3A7F8E334103E0056EA439FC16C980A9DB685",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_guard_pr99_frozen.py",
+            "size": 14539,
+            "sha256": "3FD569B6F5BCD931C8126B7573332C40C01D9998DEDDC052ED07E02873C157B1",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_COLD_PUBLIC_REPLAY.json",
+            "size": 1145,
+            "sha256": "86AA63F3E8A4DCC5F3A1EDD46904B1B1BD266B5F3F7ACC635E6228B6F1A193AC",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_COLD_PUBLIC_REPLAY.stderr.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_COLD_PUBLIC_REPLAY_WSL.json",
+            "size": 1122,
+            "sha256": "08F3E0E216056AEDF320D6102FCC8F7165F1B669189658F25FEAD89FBD0951D5",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_COLD_PUBLIC_REPLAY_WSL.stderr.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_FROZEN_PUBLIC_GIT_OBJECTS.bundle",
+            "size": 473966,
+            "sha256": "B6E75E8D2570FD6DE3CE7C8B46677C815079B68A1FDFA7FF4997D282545E40B7",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_LIVE_PUBLIC_SOURCE_BRIDGE.json",
+            "size": 5989,
+            "sha256": "0B60C9F93975C39B1379F3595DCA3D697B7C0F334BDC7C8DE2D6CDE65DFA3DFA",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_LIVE_PUBLIC_SOURCE_BRIDGE.stderr.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_WIN_COMBINED_TESTS.stderr.txt",
+            "size": 103,
+            "sha256": "44613B3AA31A2B0D98C23AC92042D2458C756DD43A15200BE58B43FAD08A7517",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_WIN_COMBINED_TESTS.stdout.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_WSL_FULL_REGRESSION.stderr.txt",
+            "size": 99,
+            "sha256": "4556C3A3420C519FD7E6E273AA78630D6A4EEF2DB1502822105B5C6BA4E68499",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_WSL_FULL_REGRESSION.stdout.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_WSL_UNIT_TEST.stderr.txt",
+            "size": 98,
+            "sha256": "49C96CACB2CD7F0E87F5F6BE27B72999D15798F2FE5AADDAE33AB32E94E508E8",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\R009_WSL_UNIT_TEST.stdout.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\README_R009.md",
+            "size": 6263,
+            "sha256": "AAB928C40D55366887DA858BD24EE1D2DBDD43680F51032BF0DB44B649ECBB1B",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\source_guard_wire_bridge_r009.py",
+            "size": 10776,
+            "sha256": "49A6A1C2C048D8A6979DED14393D17172235181A2C140713109FD066C550CB46",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\test_audit_app_checks.py",
+            "size": 8635,
+            "sha256": "998EA164C0335889E2DB643652DF66594C117E85034F5C486F77DFBFB6DDE551",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\test_check_wire_skeleton_r008.py",
+            "size": 12553,
+            "sha256": "00F7950668788D012B8630EE498F254BFFDED1245A175D72BC2A26AA374C5C05",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\test_source_guard_wire_bridge_r009.py",
+            "size": 11493,
+            "sha256": "E62F38A125411017B299C209F3DF891CDE1F2AF013F1BC99CA1CCF03FB41205A",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\config",
+            "size": 104,
+            "sha256": "74C63B4EAE3533B3FF4C0E285897778464D6C04815C33457729279DED1E2A947",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\description",
+            "size": 73,
+            "sha256": "85AB6C163D43A17EA9CF7788308BCA1466F1B0A8D1CC92E26E9BF63DA4062AEE",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\HEAD",
+            "size": 21,
+            "sha256": "28D25BF82AF4C0E2B72F50959B2BEB859E3E60B9630A5E8C603DAD4DDB2B6E80",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\applypatch-msg.sample",
+            "size": 478,
+            "sha256": "0223497A0B8B033AA58A3A521B8629869386CF7AB0E2F101963D328AA62193F7",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\commit-msg.sample",
+            "size": 896,
+            "sha256": "1F74D5E9292979B573EBD59741D46CB93FF391ACDD083D340B94370753D92437",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\fsmonitor-watchman.sample",
+            "size": 4726,
+            "sha256": "E0549964E93897B519BD8E333C037E51FFF0F88BA13E086A331592BF801FA1D0",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\post-update.sample",
+            "size": 189,
+            "sha256": "81765AF2DAEF323061DCBC5E61FC16481CB74B3BAC9AD8A174B186523586F6C5",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\pre-applypatch.sample",
+            "size": 424,
+            "sha256": "E15C5B469EA3E0A695BEA6F2C82BCF8E62821074939DDD85B77E0007FF165475",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\pre-commit.sample",
+            "size": 1649,
+            "sha256": "57185B7B9F05239D7AB52DB045F5B89EB31348D7B2177EAB214F5EB872E1971B",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\pre-merge-commit.sample",
+            "size": 416,
+            "sha256": "D3825A70337940EBBD0A5C072984E13245920CDF8898BD225C8D27A6DFC9CB53",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\pre-push.sample",
+            "size": 1374,
+            "sha256": "ECCE9C7E04D3F5DD9D8ADA81753DD1D549A9634B26770042B58DDA00217D086A",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\pre-rebase.sample",
+            "size": 4898,
+            "sha256": "4FEBCE867790052338076F4E66CC47EFB14879D18097D1D61C8261859EAAA7B3",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\pre-receive.sample",
+            "size": 544,
+            "sha256": "A4C3D2B9C7BB3FD8D1441C31BD4EE71A595D66B44FCF49DDB310252320169989",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\prepare-commit-msg.sample",
+            "size": 1492,
+            "sha256": "E9DDCAA4189FDDD25ED97FC8C789ECA7B6CA16390B2392AE3276F0C8E1AA4619",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\push-to-checkout.sample",
+            "size": 2783,
+            "sha256": "A53D0741798B287C6DD7AFA64AEE473F305E65D3F49463BB9D7408EC3B12BF5F",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\sendemail-validate.sample",
+            "size": 2308,
+            "sha256": "44EBFC923DC5466BC009602F0ECF067B9C65459ABFE8868DDC49B78E6CED7A92",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\hooks\\update.sample",
+            "size": 3650,
+            "sha256": "8D5F2FA83E103CF08B57EAA67521DF9194F45CBDBCB37DA52AD586097A14D106",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\info\\exclude",
+            "size": 240,
+            "sha256": "6671FE83B7A07C8932EE89164D1F2793B2318058EB8B98DC5C06EE0A5A3B0EC1",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\objects\\pack\\pack-911086f5b2446690f2d28fd0215b17c7c9bd5b7c.idx",
+            "size": 19888,
+            "sha256": "0FA4AA6BBF7EAEA4563CBBF0260805DF0FBA4CD040A4BD82E49707FF3D828164",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\objects\\pack\\pack-911086f5b2446690f2d28fd0215b17c7c9bd5b7c.pack",
+            "size": 473746,
+            "sha256": "82571F8C28F1B2915BC13BDACCF6B432150B6ABD97563F4976ED08E4155D069F",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\objects\\pack\\pack-911086f5b2446690f2d28fd0215b17c7c9bd5b7c.rev",
+            "size": 2740,
+            "sha256": "8C9BA0F3EA9F777922FC4725E170E801978408D4D55F9965A9634BFB6D7E4959",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\refs\\remotes\\origin\\main",
+            "size": 41,
+            "sha256": "29E2CF125DE9F8FE8C8827D5941AAA604CE84702F843C0948A7205CD948F163B",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\refs\\remotes\\origin\\pr88",
+            "size": 41,
+            "sha256": "54A6EF37CB893BAE226FE079213CD08B9E39183D61EB933FA8EC87DE8926774A",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R009_20261123_SOURCE_GUARD_WIRE_BRIDGE\\public_git_objects_bare\\refs\\remotes\\origin\\pr99",
+            "size": 41,
+            "sha256": "DB98B83AA8832E18737271F7B743BC679D55EC5F0EC03370C90387A7B28E9A91",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\check_wire_skeleton_r008.py",
+            "size": 11655,
+            "sha256": "175FE065A9F83A86ED7FA409DB66F0711C633DD6507C966B60B6B34A690939AE",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\cold_verify_r010.py",
+            "size": 6695,
+            "sha256": "36D70DE55103674C24E4DC81D9949B461412BD5A091BECE6B290E72A74C2806A",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\hf_public_integrity_r010_signed_intent_cold.zip",
+            "size": 533147,
+            "sha256": "9A65BBB418AC6E9CBCE6D135508DA2E0BEC10DDB7054B3D06EAE53DBD61D7FA7",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\intent_rights_r010.py",
+            "size": 15294,
+            "sha256": "28BFC6190EC543A565337365507E73BE24591E2B631C455633258B589EA4A842",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\MANIFEST_R010.json",
+            "size": 3104,
+            "sha256": "0331B79E26102A6F3129E2549E7B9AB159510761CDCCAC4AE06BFA3CA2EEE023",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\R009_FROZEN_PREDECESSOR.zip",
+            "size": 507965,
+            "sha256": "9672ED2BFC9046C2D9D93192225D60612AA924E18045F187D7B1B48CAAEF7D83",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\R009_LIVE_PUBLIC_SOURCE_BRIDGE.json",
+            "size": 5989,
+            "sha256": "0B60C9F93975C39B1379F3595DCA3D697B7C0F334BDC7C8DE2D6CDE65DFA3DFA",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\R010_DISPOSABLE_SIGNATURE_REPLAY.stderr.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\R010_DISPOSABLE_SIGNATURE_REPLAY_RECEIPT.json",
+            "size": 848,
+            "sha256": "6F34BE5808F08208D0FD6BD2EC4D089D93407FBFF925AE296837E05FC8DA3422",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\R010_INDEPENDENT_FROZEN_COLD_VERIFICATION.json",
+            "size": 1212,
+            "sha256": "ACD66000C8E35C5783F82EE514F6B6BFC14E5C018CB8AA45CF77D31405137846",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\R010_INDEPENDENT_FROZEN_COLD_VERIFICATION.stderr.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\README_R010.md",
+            "size": 6699,
+            "sha256": "FD87DEDD8EECCE694962D523B709F6636CC998EDF830CA9B196A7D2C554F966D",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\run_disposable_fixture_r010.py",
+            "size": 2167,
+            "sha256": "0B7B3F53922AC47DB59972BF8D1ABFB7FAD34464E2F301470C638A8E6EBD175B",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R010_20261123_AUTHENTICATED_INTENT_RIGHTS_FIXTURE\\test_intent_rights_r010.py",
+            "size": 14661,
+            "sha256": "301E8E0078E96A1FC2E5BC006386E874F4CFFB1798AA760DC3FFE05C970A07CA",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\audit_wsl_crypto_r011.py",
+            "size": 4072,
+            "sha256": "587059FF70F58FEE138D843F50DCD4E61B1CBA941203D08B35BA015E84AB8C6A",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\bootstrap_offline_pip_r011.py",
+            "size": 1687,
+            "sha256": "55C155DE082CDE57440CA7128AB7228DB9DEC6CE75C0CF765B2C84A3F88110D6",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\hf_public_integrity_r011_ubuntu_crypto_offline_wheelhouse.zip",
+            "size": 6759617,
+            "sha256": "B964E65A7AD52D7AD454C44405573156FD88782E3CE1F767245E43970E999406",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\MANIFEST_R011.json",
+            "size": 3486,
+            "sha256": "96B8712CD899D58634407DA7D0AD335C2B0F712BF95DDDCA879ACECFEE1F3521",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\R011_POST_INSTALL_RESOURCE_AUDIT.json",
+            "size": 846,
+            "sha256": "DB4192DEF2DFCEB3F6A7C7120797B72EE4398501C5F9CCF310F0E4F0457F774F",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\R011_PYPI_WHEEL_PROVENANCE.json",
+            "size": 2002,
+            "sha256": "F5A6B12CBAA5B4FD1028B0F2086B13C32D5C88509525096571B03217A29D2880",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\R011_PYPI_WHEEL_PROVENANCE.stderr.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\R011_WSL_CRYPTO_RUNTIME_AUDIT.json",
+            "size": 896,
+            "sha256": "008B18480A244C12CC8AE69ED2107518556C683B4F995CD207D1DC9AD9618DA0",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\R011_WSL_CRYPTO_RUNTIME_AUDIT.stderr.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\R011_WSL_R009_R010_FULL_COLD_REPLAY.json",
+            "size": 1187,
+            "sha256": "0B5AAA511496F54DC993725D586F5FAD98FC9CF88F1B3BA17276911DAECDC37C",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\R011_WSL_R009_R010_FULL_COLD_REPLAY.stderr.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\R011_WSL_R010_UNIT_TEST.stderr.txt",
+            "size": 98,
+            "sha256": "4128840C8D1E04BCF0EFEFB8FCD3C7F9BAE5E385BC7ED088D6092E80A5FCC78E",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\R011_WSL_R010_UNIT_TEST.stdout.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\README_R011.md",
+            "size": 5551,
+            "sha256": "CF15B273D55D327FF8D468277A47B41B92DD822A0BE830C23D9E612F386E307D",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\requirements-linux-r011.txt",
+            "size": 443,
+            "sha256": "454A16222AB3924AF7C06A4EC013144964AA7A2BD78022983F81242F32969048",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\verify_pypi_wheels_r011.py",
+            "size": 3619,
+            "sha256": "0991EF1613C92B41D2A14419CA8DB83E3C082E567928A2B5E1C29678FE1D1ABE",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\wheelhouse\\cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+            "size": 221822,
+            "sha256": "C1453022F490D2459A11819D83AD1D586E9FF65A12AC3E705FFEBD46D3685DCF",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\wheelhouse\\cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+            "size": 4746230,
+            "sha256": "51AFCFCEB15597CF2635068E4AC9A56B2ABDE622EDDE17F37D85FD7B5306497A",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\wheelhouse\\pip-24.2-py3-none-any.whl",
+            "size": 1815170,
+            "sha256": "2CD581CF58AB7FCFCA4CE8EFA6DCACD0DE5BF8D0A3EB9EC927E07405F4D9E2A2",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R011_20261123_WSL_CRYPTO_RUNTIME_PREP\\wheelhouse\\pycparser-3.12-py3-none-any.whl",
+            "size": 62600,
+            "sha256": "A076F3F489B39B43ED13563A1DAFE42447445BEC2E294154EC5C57FCDDA4C85E",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\hf_public_integrity_r012_rights_admission_cold.zip",
+            "size": 493335,
+            "sha256": "42975B048BC701EDF5BA8DDF2D69C6E5F6EFC0A656968AF372B864C5C6146416",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\MANIFEST_R012.json",
+            "size": 3436,
+            "sha256": "E9910B39D0DC6B0D399099EA337CA0317BCF24CC6811EDFA4C395921D938DF02",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\OWNER_AUTH_CEREMONY_DESIGN_R012.md",
+            "size": 7225,
+            "sha256": "15DFF529AC8491F7AD042C8B7C1868E68C08D2F72A5F688C17C78A5F566BA007",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\publication_interlock_r012.py",
+            "size": 4185,
+            "sha256": "B9723D84EDAD932F6A151CEDCCDA5E50D0558AAC0C16DCD63D2246358674DE8F",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\PUBLIC_PR99_GET_SNAPSHOT_R012.json",
+            "size": 2798,
+            "sha256": "6B0BEC9B604B519E3020A64C99F38CC01A7D9A4973D5DD33B57D4BBF0A9D2606",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\R009_FROZEN_PUBLIC_GIT_OBJECTS.bundle",
+            "size": 473966,
+            "sha256": "B6E75E8D2570FD6DE3CE7C8B46677C815079B68A1FDFA7FF4997D282545E40B7",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\R010_DISPOSABLE_SIGNATURE_REPLAY_RECEIPT.json",
+            "size": 848,
+            "sha256": "6F34BE5808F08208D0FD6BD2EC4D089D93407FBFF925AE296837E05FC8DA3422",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\R012_COMBINED_WIN.stderr.txt",
+            "size": 102,
+            "sha256": "D5BF359B44AB9A83BC5916C53BEA90970EF60C7188D818D5ACE52A3692C3FC8E",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\R012_COMBINED_WIN.stdout.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\R012_COMBINED_WSL.stderr.txt",
+            "size": 98,
+            "sha256": "E647BA7C35ED475D48A821038575AFEF90D5894371701981A4E4604211F34710",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\R012_COMBINED_WSL.stdout.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\R012_PUBLICATION_INTERLOCK_READBACK.json",
+            "size": 687,
+            "sha256": "C307B122635B4569055728B5DD43046F536129455C99E107E11B1BC1F0575DA5",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\R012_PUBLICATION_INTERLOCK_READBACK.stderr.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\R012_PUBLIC_RIGHTS_EVIDENCE_CENSUS.json",
+            "size": 10459,
+            "sha256": "B307AB47435B949D4215B9BAEFED3CF39E4AD9A65C7BB1AF8873F271712F683F",
+            "lineage_domain": "HYPERFABRIC"
+          },
+          {
+            "root": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+            "relative_path": "CustodianCandidates\\R012_20261123_RIGHTS_PROVENANCE_EVIDENCE\\R012_PUBLIC_RIGHTS_EVIDENCE_CENSUS.stderr.txt",
+            "size": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "lineage_domain": "HYPERFABRIC"
+          }
+        ],
+        "member_listing_truncated": true,
+        "epistemic_state": "INVENTORIED_NOT_UNIFORMLY_SEMANTICALLY_QUALIFIED"
+      }
+    },
+    "rules": [
+      "source metadata is not semantic truth",
+      "research/specification is not empirical validation",
+      "asset identity/ledger/crypto references do not authorize keys, signing, trading, or capital movement",
+      "physics/geometry content is hypothesis/specification until independent empirical qualification",
+      "all native effects remain held"
+    ]
+  },
+  "provenance_graph": {
+    "source_graph_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYPERFABRIC_PROJECT_BRAIN_ROOT_BRAIN_SPARTAN_LINEAGE_GRAPH_R001_20261130.json",
+    "source_graph_sha256": "719D5D0360D6A7C85A439C4D3BD2D5B18CB48BA70BDA6114C9F197E1EFF7B704",
+    "lineage_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYPERFABRIC_PROJECT_BRAIN_ROOT_BRAIN_SPARTAN_LINEAGE_RECONCILIATION_R001_20261130.json",
+    "lineage_sha256": "D2235E91C4D9443D2C296C8E6BC753C95DF846701B2315F141567A09C9F81379",
+    "nodes": [
+      {
+        "id": "gh:Footloose9/hyperfabric-evolution",
+        "kind": "github_repository",
+        "name": "Footloose9/hyperfabric-evolution",
+        "head": "7a5759f659a8c82f17775b82111915e9d745522f",
+        "visibility": "public",
+        "tree_entries": 127,
+        "tree_truncated": false,
+        "native_root_accepted": false,
+        "authority_effect": "NONE"
+      },
+      {
+        "id": "gh:Footloose9/project-brain-control-plane",
+        "kind": "github_repository",
+        "name": "Footloose9/project-brain-control-plane",
+        "head": "860ca77bdd3c86355a7e062a4a6312ba2bebe641",
+        "visibility": "private",
+        "tree_entries": 1851,
+        "tree_truncated": false,
+        "native_root_accepted": false,
+        "authority_effect": "NONE"
+      },
+      {
+        "id": "gh:Footloose9/hyperfabric-exchange",
+        "kind": "github_repository",
+        "name": "Footloose9/hyperfabric-exchange",
+        "head": "106352a07804278b78c0d6a7d3d7a1160d6c01d9",
+        "visibility": "private",
+        "tree_entries": 757,
+        "tree_truncated": false,
+        "native_root_accepted": false,
+        "authority_effect": "NONE"
+      },
+      {
+        "id": "local:C:\\Users\\iamhu\\project-brain-local-services",
+        "kind": "local_root",
+        "name": "C:\\Users\\iamhu\\project-brain-local-services",
+        "files": 1,
+        "bytes": 20480,
+        "native_root_accepted": false,
+        "authority_effect": "NONE"
+      },
+      {
+        "id": "local:C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+        "kind": "local_root",
+        "name": "C:\\Users\\iamhu\\Documents\\HyperfabricPublicIntegrity",
+        "files": 367,
+        "bytes": 20907116,
+        "native_root_accepted": false,
+        "authority_effect": "NONE"
+      },
+      {
+        "id": "local:C:\\Users\\iamhu\\R160K_M8T4",
+        "kind": "local_root",
+        "name": "C:\\Users\\iamhu\\R160K_M8T4",
+        "files": 346,
+        "bytes": 2667835,
+        "native_root_accepted": false,
+        "authority_effect": "NONE"
+      },
+      {
+        "id": "local:C:\\Users\\iamhu\\Documents\\ChatGPT\\Hyperfabric Evolution",
+        "kind": "local_root",
+        "name": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Hyperfabric Evolution",
+        "files": 93377,
+        "bytes": 2944755399,
+        "native_root_accepted": false,
+        "authority_effect": "NONE"
+      },
+      {
+        "id": "local:C:\\Users\\iamhu\\Documents\\ChatGPT\\Fabrica Ultima — Private Root Convergence",
+        "kind": "local_root",
+        "name": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Fabrica Ultima — Private Root Convergence",
+        "files": 125,
+        "bytes": 434227,
+        "native_root_accepted": false,
+        "authority_effect": "NONE"
+      },
+      {
+        "id": "r160:core",
+        "kind": "source_core",
+        "name": "R160 Repository / Original Root source core",
+        "head": "0eca39ea72b637a86836b3bdd220f13d62268eaa",
+        "status": "COMPLETE_SOURCE_CLOSED_LINEAGE_RESOLVED",
+        "authority_effect": "NONE",
+        "native_root_accepted": false
+      },
+      {
+        "id": "root:work",
+        "kind": "composite_runtime",
+        "name": "Root Brain / Fabrica Ultima / Spartan composite work estate",
+        "status": "owner-local noncanonical",
+        "authority_effect": "NONE",
+        "native_root_accepted": false
+      },
+      {
+        "id": "spartan:proof",
+        "kind": "faculty",
+        "name": "Spartan 300 proof/reasoning/assimilation faculty",
+        "status": "read-only candidate",
+        "authority_effect": "NONE",
+        "native_root_accepted": false
+      },
+      {
+        "id": "source:census:crypto-physics",
+        "kind": "source_group",
+        "name": "HyperFabric crypto/physics census groups",
+        "census_sha256": "6F0BAFB8F887A961B41EA52632ED86E0DE380249FE68FE488BCC21884E8EE84A",
+        "authority_effect": "NONE",
+        "native_root_accepted": false
+      },
+      {
+        "id": "source:currentness:20261201",
+        "kind": "currentness_revalidation",
+        "name": "Actual HyperFabric head/status revalidation",
+        "receipt_sha256": "117D2E19F95B4FD8312591B269998E88066280950534908B558BE74702812E59",
+        "authority_effect": "NONE",
+        "native_root_accepted": false
+      },
+      {
+        "id": "root:reciprocal_dogfood:20261201",
+        "kind": "reciprocal_feedback",
+        "name": "Root↔HyperFabric bounded reciprocal dogfood",
+        "receipt_sha256": "D272C33E50234DC4363A4FA498036544BD2472390B162FB9ABA1E0D39695E9C1",
+        "authority_effect": "NONE",
+        "native_root_accepted": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "gh:Footloose9/hyperfabric-evolution",
+        "to": "gh:Footloose9/hyperfabric-exchange",
+        "relation": "shared_hyperfabric_public_research_and_implementation_domain",
+        "status": "CANDIDATE_SHARED_DOMAIN_NOT_CAUSAL_PROOF",
+        "evidence": "GitHub tree markers and repository names"
+      },
+      {
+        "from": "gh:Footloose9/ghost-of-guy-fawkes",
+        "to": "gh:Footloose9/hyperfabric-evolution",
+        "relation": "hyperfabric_architecture_and_control_research_overlap",
+        "status": "CANDIDATE_SHARED_DOMAIN_NOT_CAUSAL_PROOF",
+        "evidence": "architecture/control MCP documents and Hyperfabric markers"
+      },
+      {
+        "from": "gh:Footloose9/hyperfabric-exchange",
+        "to": "gh:Footloose9/project-brain-control-plane",
+        "relation": "hyperfabric_adapter_and_project_brain_specialist_boundary",
+        "status": "DECLARED_REPOSITORY_EDGE_SOURCE_CONTENT_PRESENT",
+        "evidence": "project-brain-control-plane/adapters/hyperfabric plus Hyperfabric checkpoints"
+      },
+      {
+        "from": "gh:Footloose9/project-brain-control-plane",
+        "to": "gh:Footloose9/soho-brain",
+        "relation": "project_brain_upstream_and_soho_constituent_link",
+        "status": "DECLARED_SOURCE_EDGE",
+        "evidence": "PROJECT_BRAIN_UPSTREAM_LOCK.json and exchange/PB_LINK_PROJECT_BRAIN_R001.json"
+      },
+      {
+        "from": "local:C:\\Users\\iamhu\\Documents\\ChatGPT\\Hyperfabric Evolution",
+        "to": "local:C:\\Users\\iamhu\\Documents\\ChatGPT\\Project Brain — Constituent Engineering",
+        "relation": "historical_lineage_reference",
+        "status": "DECLARED_BY_LINEAGE_RECEIPT",
+        "evidence": "ROOT_PROJECT_CHECKPOINT_LINEAGE_RECONCILIATION_R001 source_lineage entries"
+      },
+      {
+        "from": "local:C:\\Users\\iamhu\\Documents\\ChatGPT\\Project Brain — Constituent Engineering",
+        "to": "local:C:\\Users\\iamhu\\Documents\\ChatGPT\\Fabrica Ultima — Private Root Convergence",
+        "relation": "project_brain_to_fabrica_convergence",
+        "status": "DECLARED_BY_LINEAGE_RECEIPT",
+        "evidence": "ROOT_PROJECT_CHECKPOINT_LINEAGE_RECONCILIATION_R001 source_lineage entries"
+      },
+      {
+        "from": "local:C:\\Users\\iamhu\\Documents\\ChatGPT\\Fabrica Ultima — Private Root Convergence",
+        "to": "r160:core",
+        "relation": "fabrica_private_root_to_r160_source_core",
+        "status": "DECLARED_BY_EXISTING_COMPLETE_LINEAGE_PACKET",
+        "evidence": "ROOT_COMPLETE_SOFTWARE_LINEAGE_RESOLUTION_R001"
+      },
+      {
+        "from": "r160:core",
+        "to": "root:work",
+        "relation": "source_core_to_root_brain_composite_work_estate",
+        "status": "DECLARED_CURRENT_SOURCE_LINEAGE",
+        "evidence": "existing complete software lineage and Root Brain receipts"
+      },
+      {
+        "from": "root:work",
+        "to": "spartan:proof",
+        "relation": "spartan_as_proof_reasoning_assimilation_faculty",
+        "status": "ARCHITECTURAL_ROLE_RECONCILED_OWNER_LOCAL",
+        "evidence": "ROOT_M001_SPARTAN_NATIVE_CAPABILITY_GRAPH_R001 and current receipts"
+      },
+      {
+        "from": "gh:Footloose9/hyperfabric-evolution",
+        "to": "spartan:proof",
+        "relation": "research_and_integrity_predecessor_material",
+        "status": "CANDIDATE_ASSIMILATION_EDGE_PENDING_ARTIFACT_JOIN",
+        "evidence": "HF public research/identity/XRPL/Bitcoin/EVM modules plus Spartan graph"
+      },
+      {
+        "from": "gh:Footloose9/project-brain-control-plane",
+        "to": "spartan:proof",
+        "relation": "subordinate_control_plane_telemetry_and_worker_faculty",
+        "status": "ARCHITECTURAL_SUBORDINATION_RECONCILED_NATIVE_ACCEPTANCE_FALSE",
+        "evidence": "current PB epoch 024 and Root Brain reconciliation"
+      },
+      {
+        "from": "gh:Footloose9/hyperfabric-evolution",
+        "to": "gh:Footloose9/project-brain-control-plane",
+        "relation": "physics_and_hyperfabric_specialist_reuse",
+        "status": "DECLARED_REPOSITORY_CONTENT_EDGE",
+        "evidence": "PB adapters/physics and Hyperfabric research/handoffs"
+      },
+      {
+        "from": "source:census:crypto-physics",
+        "to": "gh:Footloose9/hyperfabric-exchange",
+        "relation": "semantic_source_group_qualification",
+        "status": "SOURCE_METADATA_QUALIFIED_NOT_OPERATIONAL_TRUTH",
+        "evidence": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_LOCAL_PROJECT_BRAIN_HYPERFABRIC_CRYPTO_PHYSICS_CENSUS_R001_20261130.json"
+      },
+      {
+        "from": "gh:Footloose9/hyperfabric-exchange",
+        "to": "gh:Footloose9/project-brain-control-plane",
+        "relation": "declared_hyperfabric_project_brain_specialist_boundary",
+        "status": "DECLARED_REPOSITORY_EDGE_SOURCE_CONTENT_PRESENT"
+      },
+      {
+        "from": "gh:Footloose9/project-brain-control-plane",
+        "to": "local:C:\\Users\\iamhu\\Documents\\ChatGPT\\Fabrica Ultima — Private Root Convergence",
+        "relation": "project_brain_to_fabrica_convergence",
+        "status": "DECLARED_BY_LINEAGE_RECEIPT"
+      },
+      {
+        "from": "local:C:\\Users\\iamhu\\Documents\\ChatGPT\\Fabrica Ultima — Private Root Convergence",
+        "to": "r160:core",
+        "relation": "fabrica_to_r160_source_core",
+        "status": "DECLARED_BY_EXISTING_COMPLETE_LINEAGE_PACKET"
+      },
+      {
+        "from": "r160:core",
+        "to": "root:work",
+        "relation": "r160_to_root_composite",
+        "status": "DECLARED_CURRENT_SOURCE_LINEAGE"
+      },
+      {
+        "from": "root:work",
+        "to": "root:reciprocal_dogfood:20261201",
+        "relation": "root_forward_feedback_dispatch",
+        "status": "PASS_READ_ONLY_REVALIDATION"
+      },
+      {
+        "from": "root:reciprocal_dogfood:20261201",
+        "to": "root:work",
+        "relation": "feedback_return_to_canonical_portal_ledger",
+        "status": "PASS_CANONICAL_LEDGER_COLD_READBACK"
+      }
+    ]
+  },
+  "currentness_authority_revalidation": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_HYPERFABRIC_CURRENTNESS_AUTHORITY_REVALIDATION_R001_20261201.json",
+    "sha256": "117D2E19F95B4FD8312591B269998E88066280950534908B558BE74702812E59",
+    "hf16_ready": false,
+    "blocked_by": [
+      "HYPERFABRIC_DOMAIN_WRITE_AUTHORITY_EVALUATION"
+    ]
+  },
+  "reciprocal_feedback": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_RECIPROCAL_DOGFOOD_CYCLE_R001_20261201.json",
+    "sha256": "D272C33E50234DC4363A4FA498036544BD2472390B162FB9ABA1E0D39695E9C1",
+    "forward": "PASS_READ_ONLY_REVALIDATION",
+    "return": "PASS_CANONICAL_LEDGER_COLD_READBACK",
+    "continuous_supervisor_proven": false
+  },
+  "consumers": [
+    "Project Brain currentness/control-plane telemetry",
+    "Fabrica Ultima source-bound convergence",
+    "R160 source core lineage",
+    "Root Brain composite envelope",
+    "Spartan proof/reasoning/assimilation"
+  ],
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "protected_effects": 0
+}

@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from typing import Any
 from enum import Enum
 from datetime import datetime
-from Core.events import Event, EventKind, EventBus
+from Core.events import Event, EventKind, EventBus, Capability
 
 
 class ServiceStatus(Enum):
@@ -488,10 +488,54 @@ def create_registry(event_bus: EventBus) -> Registry:
     return Registry(event_bus)
 
 
+
+def get_capabilities() -> list[Capability]:
+    """Return Registry Faculty capabilities for registration in TransferEngine."""
+    return [
+        Capability(
+            name="registry.service_registration",
+            faculty="registry",
+            input_contract="ServiceSpec",
+            output_contract="RegistrationRecord",
+            description="Register services and capabilities for discovery",
+            version="1.0.0",
+            provides=("service_registration", "capability_registration"),
+        ),
+        Capability(
+            name="registry.service_discovery",
+            faculty="registry",
+            input_contract="DiscoveryQuery",
+            output_contract="ServiceList",
+            description="Discover available services by name, capability, or health status",
+            version="1.0.0",
+            provides=("service_discovery", "capability_lookup"),
+        ),
+        Capability(
+            name="registry.health_monitoring",
+            faculty="registry",
+            input_contract="ServiceHeartbeat",
+            output_contract="HealthReport",
+            description="Monitor and report service health status",
+            version="1.0.0",
+            provides=("health_monitoring", "status_reporting"),
+        ),
+        Capability(
+            name="registry.capability_index",
+            faculty="registry",
+            input_contract="CapabilitySet",
+            output_contract="CapabilityIndex",
+            description="Maintain index of all registered capabilities across faculties",
+            version="1.0.0",
+            provides=("capability_index", "cross_faculty_discovery"),
+        ),
+    ]
+
+
 __all__ = [
     "ServiceStatus",
     "ServiceRegistration",
     "ServiceRecord",
     "Registry",
     "create_registry",
+    "get_capabilities",
 ]

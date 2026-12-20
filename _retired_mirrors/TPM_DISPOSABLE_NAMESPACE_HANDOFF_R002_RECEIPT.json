@@ -1,0 +1,73 @@
+﻿{
+    "schema":  "BG_ROOT_TPM_DISPOSABLE_NAMESPACE_HANDOFF_RECEIPT_R002",
+    "artifact":  "TPM_DISPOSABLE_NAMESPACE_HANDOFF_R002",
+    "observed_at":  "2026-11-11T10:51:52.3878647Z",
+    "device":  "The_Launchpad",
+    "index":  "0x01500001",
+    "authority_effect":  "NONE",
+    "phases":  [
+                   {
+                       "operation":  "NV_ReadPublic_preflight",
+                       "command_length":  14,
+                       "response_hex":  "80010000000A0000008B",
+                       "tpm_response_code":  "0x0000008B",
+                       "tpm_response_code_value":  139,
+                       "status":  "TPM_ERROR",
+                       "response_bytes":  [
+                                              128,
+                                              1,
+                                              0,
+                                              0,
+                                              0,
+                                              10,
+                                              0,
+                                              0,
+                                              0,
+                                              139
+                                          ],
+                       "command_hex":  "80010000000E0000016901500001"
+                   },
+                   {
+                       "operation":  "NV_DefineSpace",
+                       "command_length":  101,
+                       "response_hex":  "80010000000A0000008B",
+                       "tpm_response_code":  "0x0000008B",
+                       "tpm_response_code_value":  139,
+                       "status":  "TPM_ERROR",
+                       "response_bytes":  [
+                                              128,
+                                              1,
+                                              0,
+                                              0,
+                                              0,
+                                              10,
+                                              0,
+                                              0,
+                                              0,
+                                              139
+                                          ],
+                       "secret_bearing_command_redacted":  true
+                   }
+               ],
+    "protected_effects":  {
+                              "registrar":  false,
+                              "root_pb_store":  false,
+                              "issuer":  false,
+                              "android":  false,
+                              "encrypted_drive":  false
+                          },
+    "authorization":  {
+                          "required_length":  20,
+                          "secret_transmitted":  false,
+                          "secret_logged":  false,
+                          "secret_retrieved_in_memory":  true,
+                          "type":  "TBS_OWNERAUTH_TYPE_STORAGE_20",
+                          "type_value":  13,
+                          "secret_persisted":  false,
+                          "discovery_result":  "0x00000000",
+                          "api":  "Tbsi_Get_OwnerAuth"
+                      },
+    "status":  "HOLD_EFFECT_INCOMPLETE",
+    "error":  "NV_DefineSpace refused: 0x0000008B",
+    "cleanup_verified":  false
+}

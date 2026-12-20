@@ -1,0 +1,90 @@
+{
+  "schema": "BG_ROOT_REMOTE_PROCESS_CONTINUITY_READBACK_R027",
+  "checkpoint_compatibility": "ROOT_PROJECT_CHECKPOINT_R001",
+  "receipt_type": "read_only_elapsed_process_continuity_observation",
+  "status": "PASS_PRESENCE_CONTINUITY_LOCK_UNKNOWN",
+  "created_utc": "2026-10-28T09:22:36.3280288Z",
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_EXISTING_EVENT_READINESS_RECONCILIATION_R026.json",
+    "sha256": "297CFE7C8AB609BEC9BA1E6EB732B87E00233D625D1ED2F6F17BC9B69D3DEC38",
+    "preserved_unchanged": true
+  },
+  "root_observation_gate": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "protected_store_mutation": false
+  },
+  "bounded_task": {
+    "objective": "Observe continuity of the existing remote-host, desktop-shell, and Codex process surfaces after the elapsed interval without restarting, terminating, signing in, injecting input, or changing configuration.",
+    "network_used": false,
+    "credentials_handled": false,
+    "processes_restarted": false,
+    "processes_terminated": false,
+    "configuration_changed": false,
+    "authority_granted": false,
+    "canonical_mutation": false
+  },
+  "observed_runtime": {
+    "captured_utc": "2026-10-28T09:22:36.3280288Z",
+    "chromoting_service": "Running",
+    "process_counts": {
+      "remoting_host": 1,
+      "explorer": 1,
+      "dwm": 1,
+      "codex": 3,
+      "codex-code-mode-host": 1,
+      "codex-computer-use": 1,
+      "codex-computer-use-swift": 1,
+      "PhoneExperienceHost": 1,
+      "YourPhoneAppProxyHost": 1
+    },
+    "key_presence_result": "PASS",
+    "comparison_source": "R023 interactive-session readback",
+    "comparison_result": "The R023-observed remoting_host, explorer, and dwm classes remain present; this snapshot also observed Codex and phone-integration process classes. Counts are observational and do not prove session usability or remote reachability."
+  },
+  "remote_capability_disposition": {
+    "chromoting_host_process_continuity": "PASS",
+    "desktop_shell_process_continuity": "PASS",
+    "codex_process_continuity": "PASS",
+    "phone_integration_process_presence": "PASS_PROCESS_PRESENCE_ONLY",
+    "interactive_lock_state": "UNKNOWN",
+    "remote_phone_connection": "NOT_TESTED",
+    "disconnect_reconnect": "NOT_TESTED",
+    "restart_recovery": "NOT_TESTED",
+    "programmatic_remote_control": "NOT_ESTABLISHED",
+    "root_authority_implication": "NONE"
+  },
+  "acceptance": {
+    "fresh_root_readback": "PASS",
+    "observation_continuity": "PASS",
+    "service_presence": "PASS",
+    "process_presence_continuity": "PASS",
+    "no_restart_or_termination": "PASS",
+    "no_credentials_or_input_injection": "PASS",
+    "no_protected_mutation": "PASS",
+    "end_to_end_remote_access": "NOT_VERIFIED",
+    "lock_survival": "NOT_VERIFIED",
+    "reconnect_recovery": "NOT_VERIFIED",
+    "restart_recovery": "NOT_VERIFIED"
+  },
+  "pending_work_ledger": {
+    "completed_task": "Completed a bounded elapsed-interval presence observation of the existing Chrome Remote Desktop host, desktop shell, Codex, and phone-integration process surfaces.",
+    "next_eligible_task": "Continue ordinary owner-local offline/source regression or perform the separate owner-side Chrome Remote Desktop phone test.",
+    "blocked_task": "End-to-end remote reachability, interactive lock-state behavior, disconnect/reconnect, and restart recovery remain unverified; Root currentness, issuer custody, witness, registrar adoption, and native remote control remain protected gates.",
+    "independent_safe_tasks": [
+      "Continue offline mesh and cockpit regression without protected Root mutation.",
+      "Continue source-bound SEC-011 discovery without mutation.",
+      "Reconcile later local process observations without restarting or terminating the working services."
+    ],
+    "exact_human_action": "From the S23 Ultra, connect to the existing Chrome Remote Desktop host over mobile data or an authorized external network and record desktop visibility, lock survival, disconnect/reconnect, and restart recovery. No installation or credential reset is requested."
+  },
+  "rollback": {
+    "action": "Remove only this R027 observation receipt; preserve the Chrome Remote Desktop service, all observed processes, configuration, and prior checkpoints unchanged.",
+    "protected_state_unchanged": true
+  },
+  "next_resume": "Do not infer remote reachability, programmatic control, or Root authority from process presence. Resume with the owner-side phone test when available, or continue the independent offline/source regression path."
+}

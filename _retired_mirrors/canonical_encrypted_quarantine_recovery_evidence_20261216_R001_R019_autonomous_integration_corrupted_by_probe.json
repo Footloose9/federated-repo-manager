@@ -1,0 +1,48 @@
+{
+  "status": "CHALLENGE_EXECUTION_ERROR",
+  "candidate": "--label",
+  "error_type": "FileNotFoundError",
+  "error": "[Errno 2] No such file or directory: 'R019'",
+  "traceback": "Traceback (most recent call last):\n  File \"R:\\FabricaUltima\\quarantine\\spartan_god_mode_adversarial_challenge_20261216_R001.py\", line 45, in <module>\n    candidate_hash = sha(candidate)\n                     ^^^^^^^^^^^^^^\n  File \"R:\\FabricaUltima\\quarantine\\spartan_god_mode_adversarial_challenge_20261216_R001.py\", line 20, in sha\n    with open(path, \"rb\") as stream:\n         ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'R019'\n",
+  "checks": {
+    "handoff_artifact_hashes": true
+  },
+  "details": {
+    "handoff_artifact_hashes": {
+      "results": [
+        {
+          "path": "R:\\FabricaUltima\\quarantine\\spartan_adversarial_coordination_and_god_mode_census_review_20261215_R003.json",
+          "expected": "a333ce21e76171d1e8a616f291a7cf3b3c33ae34b742c4784326659adb1ce179",
+          "actual": "a333ce21e76171d1e8a616f291a7cf3b3c33ae34b742c4784326659adb1ce179",
+          "match": true
+        },
+        {
+          "path": "R:\\FabricaUltima\\quarantine\\spartan_god_mode_native_bootstrap_probe_20261215_R001.json",
+          "expected": "4086a6547c0da2a16727292c7893820e3f95388982793bcc0ab804d9ab07cb4c",
+          "actual": "4086a6547c0da2a16727292c7893820e3f95388982793bcc0ab804d9ab07cb4c",
+          "match": true
+        },
+        {
+          "path": "R:\\FabricaUltima\\quarantine\\spartan_god_mode_successor_candidate_qualification_20261215_R002.json",
+          "expected": "13878b9acb61b1dec507947fb38100a8cb8a42e0e6e5659783b7b58ddaa1c3fa",
+          "actual": "13878b9acb61b1dec507947fb38100a8cb8a42e0e6e5659783b7b58ddaa1c3fa",
+          "match": true
+        },
+        {
+          "path": "R:\\FabricaUltima\\quarantine\\spartan_god_mode_candidate_assimilation_20261215_R001.json",
+          "expected": "8add3547c541b1d4eed265690357282d82a89fcf3d89abd72ff03fa7b4a73868",
+          "actual": "8add3547c541b1d4eed265690357282d82a89fcf3d89abd72ff03fa7b4a73868",
+          "match": true
+        },
+        {
+          "path": "R:\\FabricaUltima\\quarantine\\spartan_parallel_candidate_process_inventory_20261215_R001.json",
+          "expected": "43a534ac9646451cee027fa02e7b8866d164e2dbd2a7d2747a77f2d2a9349b4a",
+          "actual": "43a534ac9646451cee027fa02e7b8866d164e2dbd2a7d2747a77f2d2a9349b4a",
+          "match": true
+        }
+      ]
+    }
+  },
+  "authority_effect": "NONE",
+  "production_mutation": false
+}

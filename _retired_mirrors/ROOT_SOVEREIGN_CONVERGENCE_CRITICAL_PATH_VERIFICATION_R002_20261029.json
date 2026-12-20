@@ -1,0 +1,111 @@
+{
+  "schema": "ROOT_SOVEREIGN_CONVERGENCE_CRITICAL_PATH_VERIFICATION_R002",
+  "classification": "OWNER_LOCAL_NONCANONICAL_COLD_PROCESS_VERIFY",
+  "observed_at_utc": "2026-10-29T07:14:37.104233+00:00",
+  "status": "PASS_SOURCE_BOUND_GRAPH_AND_GATES",
+  "sources_verified": 22,
+  "gates_verified": 23,
+  "portfolio_domains": 12,
+  "cut_sets": 4,
+  "negative_injection_checks": 11,
+  "negative_injection_names": [
+    "source_sha_mismatch",
+    "root_currentness_forge",
+    "cycle",
+    "r008_empty",
+    "vendor_parity_forge",
+    "pb_product_release_forge",
+    "protected_effect_forge",
+    "wrong_evidence_ref",
+    "live_trading_forge",
+    "fake_second_host",
+    "h1_false_custody_dependency"
+  ],
+  "topological_gate_order": [
+    "M001_BASELINE",
+    "ISSUER_CUSTODY",
+    "MONOTONIC_WITNESS",
+    "EXISTING_EVENT_ATTEST",
+    "REGISTRAR_ADOPTION",
+    "ROOT_NATIVE_CURRENTNESS",
+    "SOURCE_CUSTODY",
+    "H1_SECOND_HOST",
+    "PB_CURRENT_ATTACHMENT",
+    "PB_R008_PENDING",
+    "WORK_RECOVERY_PLAN",
+    "ROOT_ONE_CYCLE",
+    "PB_CONSTITUENT_CYCLE",
+    "DEVICE_L0",
+    "ROOT_REMOTE_MCP",
+    "DEVICE_PARITY_29",
+    "PROVIDER_EXIT",
+    "ROOT_SELF_AWARENESS",
+    "FULL_CHAT_CUSTODY",
+    "MESH_POC",
+    "MESH_PHYSICAL",
+    "PB_I1_RELEASE",
+    "BROWSER_B1"
+  ],
+  "blocked_leverage_order": [
+    {
+      "id": "ISSUER_CUSTODY",
+      "title": "Independent issuer and key custody",
+      "reachable_downstream_gate_count": 8,
+      "status": "BLOCKED_UNQUALIFIED"
+    },
+    {
+      "id": "MONOTONIC_WITNESS",
+      "title": "Independent monotonic anti-rollback witness",
+      "reachable_downstream_gate_count": 8,
+      "status": "BLOCKED_UNQUALIFIED"
+    },
+    {
+      "id": "EXISTING_EVENT_ATTEST",
+      "title": "Qualified exact-existing-event attestation",
+      "reachable_downstream_gate_count": 7,
+      "status": "BLOCKED_UNQUALIFIED"
+    },
+    {
+      "id": "REGISTRAR_ADOPTION",
+      "title": "Typed native registrar and trust-boundary adoption",
+      "reachable_downstream_gate_count": 6,
+      "status": "BLOCKED_UNQUALIFIED"
+    },
+    {
+      "id": "ROOT_NATIVE_CURRENTNESS",
+      "title": "Root cryptographic currentness",
+      "reachable_downstream_gate_count": 5,
+      "status": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "PB_CURRENT_ATTACHMENT",
+      "title": "Project Brain fresh native runtime attachment",
+      "reachable_downstream_gate_count": 2,
+      "status": "UNKNOWN_UNQUALIFIED"
+    },
+    {
+      "id": "ROOT_REMOTE_MCP",
+      "title": "Root-owned authenticated remote MCP",
+      "reachable_downstream_gate_count": 2,
+      "status": "BLOCKED_NO_QUALIFIED_CALLER"
+    },
+    {
+      "id": "H1_SECOND_HOST",
+      "title": "H1 recovery on independent owner-controlled host",
+      "reachable_downstream_gate_count": 1,
+      "status": "BLOCKED_HOST_UNAVAILABLE"
+    }
+  ],
+  "source_manifest_digest": "856F6E2040106EA1AD5493D0CD66D44260A23D44328D82CCF7F37D275CC75826",
+  "artifacts": {
+    "ROOT_SOVEREIGN_CONVERGENCE_CRITICAL_PATH_R002_20261029.json": "D76557DC6CBA67CE3B9FBB9B6E47BA3DD40E00B6D75EE0B39AA767C4484D94B9",
+    "ROOT_SOVEREIGN_CONVERGENCE_CRITICAL_PATH_R002_20261029.md": "126603731EE93BB0B45213C18C27A7DA7199289F79017BD406A78F249879F40A",
+    "verify_root_sovereign_convergence_critical_path_r002.py": "EC514B53B395C124ACCFBD5CD857723FD0DBEE601971E56ACF75F23689F78731"
+  },
+  "root_currentness": "NOT_ESTABLISHED",
+  "root_authority": "NONE",
+  "protected_root_mutation": false,
+  "pb_runtime_attachment": "UNKNOWN_NOT_OBSERVED",
+  "formal_vendor_parity": "0/29_NOT_ACCEPTED",
+  "rollback": "Remove only the additive critical-path report, model, verifier and receipt; preserve all original sources and protected state"
+}

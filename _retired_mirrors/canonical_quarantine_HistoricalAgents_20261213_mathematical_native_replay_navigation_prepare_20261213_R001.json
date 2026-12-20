@@ -1,0 +1,24 @@
+{
+  "scope": "Downstream knowledge only; source-bound native cross-transfer demonstration and exact durable mathematical objects. No active implementation edits or runtime adoption.",
+  "head": "3751429a6ff81086eededf9af7c683cf20f3351e",
+  "preimage": {
+    "sha256": "d4efee77b3adf500f3cf28dc50be8e44d7586484272eb176a1ae38061c771f24",
+    "bytes": 46737
+  },
+  "candidate": {
+    "sha256": "625718808f427400efed592204a6e0d476e304b7e6e264f77af7db57e4682df6",
+    "bytes": 48305
+  },
+  "refs": [
+    [
+      "Native mathematical replay: 11 verified fixtures, native evidence and retrieval, proof withdrawal",
+      "ca99194c3cc82521b70be41dd19a682d7666c41c34f47517db161ff6134a303e",
+      8501
+    ],
+    [
+      "Exact durable fixtures, certificates and verification outputs: 33 payloads, 11 cold recomputations",
+      "fb5e074b16b0d953f9a916e849cde08fb91c87bef0b92313479259ed50db9b46",
+      6575
+    ]
+  ]
+}

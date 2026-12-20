@@ -1,0 +1,32 @@
+{
+  "summary": {
+    "completed_package_occurrences_at_selection": 328,
+    "source_prefix": {
+      "sha256": "6e1f37696ff4fe91237c207115828330a892e5b17d81ac6bd2e9b9fc35333943",
+      "bytes": 48421712
+    },
+    "candidate_groups": 36486,
+    "group_statuses": {
+      "recovered_historical_identity": 36486
+    },
+    "verified_payload_bytes": 103431261,
+    "newly_published_bytes": 103431261,
+    "productive_epochs": 447,
+    "observed_peak_groups_per_second": 65.10624747689945,
+    "observed_peak_concurrency": 8,
+    "scope": "Fixed completed-package prefix; native exact verified custody; throughput measurements confounded by file size and concurrent workload, not controlled speedup proof. No retirement."
+  },
+  "journal": {
+    "sha256": "aa59f6ba20ad78ed764be06fc73d7f29ae92b1253ee9fa1b86adf32b1976b30d",
+    "bytes": 32571849
+  },
+  "observation": {
+    "sha256": "17ea3906e579e27cb3a0b1824622b1189c5ad8dea7291391d0fcffff51ec4973",
+    "bytes": 1078
+  },
+  "checkpoint": {
+    "sha256": "c391b94ec85f75038f106d329833a9a15878decdcc5736b15d38b5987fe80c15",
+    "bytes": 566336
+  },
+  "cold_readback": true
+}

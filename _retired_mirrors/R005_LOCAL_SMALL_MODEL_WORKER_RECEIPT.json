@@ -1,0 +1,15 @@
+{
+  "authority_effect": "NONE",
+  "elapsed_seconds": 52.91,
+  "model": "llama3.2:3b",
+  "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "model_failure": null,
+  "native_root_accepted": false,
+  "paid_calls": 0,
+  "parsed_hypotheses_count": 1,
+  "result_sha256": "A6AC8A653480CDC8FC6918979E4EBCEC9A5A0B5122212995C69262F8A63194A7",
+  "schema": "BG_R005_SMALL_MODEL_ATTEMPT_CHECKPOINT_V1",
+  "source_commit": "2a91ebca7d7d3437cd2c42a79748095e42d5ab5a",
+  "status": "PASS_LOCAL_SMALL_MODEL_RESPONSE_UNVERIFIED",
+  "target_probes": 0
+}

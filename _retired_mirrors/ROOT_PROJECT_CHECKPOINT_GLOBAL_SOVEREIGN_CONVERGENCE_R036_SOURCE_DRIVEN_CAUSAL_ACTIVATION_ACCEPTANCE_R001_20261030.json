@@ -1,0 +1,75 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R036_SOURCE_DRIVEN_CAUSAL_ACTIVATION_ACCEPTANCE_R001",
+  "status": "PASS_WITH_PB_PROTECTED_CURRENTNESS_GATE",
+  "created_at_utc": "2026-10-30T00:35:00Z",
+  "predecessors": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R035_EVIDENCE_DRIVEN_CAUSAL_ACCEPTANCE_R001_20261030.json",
+      "sha256": "108B338D4BFB10B5C007302F5C699E398C58B5CB023215A6C80BFB4FCD4E469A"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R034_CLASSIFICATION_CORRECTION_R001_20261030.json",
+      "sha256": "2B1829EE53DCF3EBAF6BEBB3E6AC008E148D527A53B89939E3DC7FEAE1BF4F46"
+    }
+  ],
+  "source_lineage": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_evidence_driven_causal_activation_r001.py",
+      "sha256": "09BD4E24C16FF3CAF0A96E356A73A10D0F1F3F3D15F822B88B099CFBF349D97D",
+      "role": "source_to_consumer_adapter"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_evidence_driven_causal_activation_r001.py",
+      "sha256": "79273648FB14EE7897488C01A98B661758DF574518103C92F556DD2F56E87BB5",
+      "role": "adversarial_acceptance_tests"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_PB_EPOCH024_REMOTE_READBACK_R001_20261030.json",
+      "sha256": "79B8A6D8676B11DE4502D4BB1EC6FFCEE8E848D9B1612ECFC23E3E93CD273185",
+      "role": "owner_local_remote_readback_projection"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_R031_ADAPTER_SOURCE_PROVENANCE_CORRECTION_R001_20261030.json",
+      "sha256": "8C118209C13C8A29449B020F5B7A662F3309A2B83BA9D3719E3665DBD2F6C27A",
+      "role": "validated_correction_receipt"
+    }
+  ],
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "continuity_match": true,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "independent_issuer_custody_verified": false,
+    "independent_monotonic_witness_verified": false
+  },
+  "functional_acceptance": {
+    "source": "Validated R031 pin, correction predecessor/hash/path, current adapter bytes and current correction receipt hash.",
+    "causal_edge": "Derived CORRECTION_BINDS_CURRENT_BYTES relationship; source Trace/Gap moved from 1 gap to 0.",
+    "root_blocker": "PB currentness remains blocked by three independently observed missing relationships: claim lifecycle→scheduler, selector→scheduler, and current source→applicable provenance.",
+    "repair": "Owner-local derived correction and consumer re-evaluation only; no source or protected runtime mutation.",
+    "consumer": "Existing Root discovery and Foreman selection; accepted result derived the completion identity from discovery output.",
+    "cascade": "R031 consumer became duplicate/converged; PB readback reduced four gaps to three and remained blocked.",
+    "delegated": "Existing PB diagnostic receipt consumed; no duplicate worker or status-only result used.",
+    "rollback": "Remove only R035/R036 and derived readback/provenance projections; preserve R031-R034, PB runtime, correction receipt and protected state.",
+    "rollback_verified": true
+  },
+  "adversarial_qualification": {
+    "tests": "5/5 PASS",
+    "forged_or_wrong_correction": "FAIL_CLOSED",
+    "expired_or_missing_causal_evidence": "FAIL_CLOSED",
+    "manual_completion_without_accepted_receipt": "NOT_ACCEPTED",
+    "valid_empty_claim_state": "NOT_DEFECT_BY_AGE; still not Root authority",
+    "R034_declared_creation_time": "Recorded separately as inconsistent with filesystem creation metadata; R034 unchanged."
+  },
+  "authority_boundary": {
+    "root": "READ_ONLY/NONE/NOT_ESTABLISHED",
+    "pb_runtime_mutated": false,
+    "selector_cutover": false,
+    "store_claim_scheduler_mutation": false,
+    "service_restart": false,
+    "next_human_gate": "Authorize the specifically named runtime_epoch_successor.py plus current_nonempty_scheduler_observation.py preflight/cutover only if same-generation Store, claims, scheduler, namespace and applicable provenance are present with rollback and post-apply acceptance."
+  },
+  "next": "Continue source-driven PB producer/consumer qualification and independent Root-core work; do not rerun stale PB discovery or activate the runtime without the named effect-side authorization."
+}

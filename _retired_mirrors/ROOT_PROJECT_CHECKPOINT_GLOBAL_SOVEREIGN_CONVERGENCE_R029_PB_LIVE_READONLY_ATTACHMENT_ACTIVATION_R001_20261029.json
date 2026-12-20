@@ -1,0 +1,195 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R029",
+  "title": "PB live read-only attachment activation receipt and stale-currentness disposition",
+  "status": "LIVE_READONLY_INTEGRATION_OBSERVED_STALE_CURRENTNESS_BLOCKED",
+  "created_at_utc": "2026-10-29T23:49:30Z",
+  "predecessors": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R028_PB_READONLY_BRIDGE_INTEGRATION_R001_20261029.json",
+      "sha256": "7F65A045E6887323A921CDCA3CF27E9C392BB7E84589592DFCAC09E59F2BD7B7",
+      "disposition": "PRESERVED"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R027_ROW22_ENUM_CORRECTION_R002_20261029.json",
+      "sha256": "D74C0470864130E4A0FD966B38759B7FFCDD9294F45364CEC03D20F622C876C5",
+      "disposition": "PRESERVED"
+    }
+  ],
+  "r028_timestamp_correction": {
+    "historical_checkpoint": "R028 JSON bytes preserved unchanged",
+    "declared_created_at_utc": "2026-10-29T01:20:00Z",
+    "r027_observed_filesystem_last_write_utc": "2026-10-29T23:20:17.4129199Z",
+    "r028_observed_filesystem_last_write_utc": "2026-10-29T23:43:47.7516616Z",
+    "disposition": "DECLARED_TIME_PRECEDES_SUCCESSOR_FILESYSTEM_SEQUENCE; NO_REWRITE_OR_TIMESTAMP_INFERENCE"
+  },
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "independent_issuer_custody_verified": false,
+    "independent_monotonic_witness_verified": false,
+    "native_registrar_adopted": false,
+    "protected_store_mutation": false,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "existing_stage_b_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "existing_stage_b_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "observation_continuity_match": true
+  },
+  "existing_component_reused": {
+    "launcher": {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\typed-launchers\\epoch-022\\pb_typed_service_launcher.py",
+      "sha256": "852C882909672BD24FCA91743E24B9B0E9916E4E35A898E788CC5328C621110F",
+      "bytes": 926,
+      "role": "Existing activation-spec executor; no modification"
+    },
+    "activation_specs": [
+      {
+        "service_id": "hive",
+        "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:023",
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-evidence\\PB-CATALOG-CURRENTNESS-COHERENCE-R001\\activation-spec-hive-epoch023.json",
+        "sha256": "BCC366530668EDFE77C49FBB5E3B28DEADA45E281C4642FD9CF17888A92FD6EE",
+        "activation_performed": false,
+        "status": "ACTIVATION_READY"
+      },
+      {
+        "service_id": "runtime-watcher",
+        "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-evidence\\PB-EPOCH022-LIVE-SERVICE-CONVERGENCE-R001\\activation-spec-runtime-watcher.json",
+        "sha256": "524E06321212BCEFD6180D71070A7C8878967700CA7FB3C8C78CF9A349DB48B9",
+        "activation_performed": false,
+        "status": "ACTIVATION_READY"
+      },
+      {
+        "service_id": "foreman",
+        "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-evidence\\PB_FOREMAN_EPOCH024_SERVICE_ARTIFACT_PREPARATION_R001_activation-spec.json",
+        "sha256": "F1E943C6F9E0D4A5CADF8C63594B3428C3A00E9D99ED8E9FBFD4DEE923B96E55",
+        "activation_performed": false,
+        "status": "ACTIVATION_READY"
+      },
+      {
+        "service_id": "developer-portal",
+        "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:020",
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-evidence\\PB-EPOCH020-GLOBAL-AUTONOMY-SUCCESSION-R001\\activation-spec-developer-portal.json",
+        "sha256": "E9EA6DC3E613344DA7487D90FC4526910F49829EAB4C8E7510C7FEF6AD316848",
+        "activation_performed": false,
+        "status": "ACTIVATION_READY"
+      }
+    ],
+    "bridge": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_pb_readonly_integration_bridge_r001.py",
+      "sha256": "812AAB032B293DF6FCA151489F728AE0B7328A20131F3199233B16F33FB67A51",
+      "tests_sha256": "E61A0003F46E148C4BF83FC437EA1164184E36AACA17B91720774848BC2CB9B0",
+      "fixture_tests": "6/6 PASS"
+    }
+  },
+  "actual_operation_observed": {
+    "device": "The_Launchpad",
+    "device_id": "b2f7a8a2-2675-4d64-9779-3127cdcc4f95",
+    "process_trace": [
+      {"service": "foreman", "pid": 8048, "parent_pid": 2712, "executable": "C:\\Python312\\pythonw.exe", "launcher": "epoch-022"},
+      {"service": "hive", "pid": 9856, "parent_pid": 2712, "executable": "C:\\Python312\\pythonw.exe", "launcher": "epoch-022"},
+      {"service": "runtime-watcher", "pid": 2804, "parent_pid": 2712, "executable": "C:\\Python312\\pythonw.exe", "launcher": "epoch-022"},
+      {"service": "developer-portal", "pid": 6132, "parent_pid": 2712, "executable": "C:\\Python312\\pythonw.exe", "launcher": "epoch-020"}
+    ],
+    "parent_observation": "PID 2712 svchost.exe, Windows Task Scheduler service",
+    "runtime_manifest": {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\PB_RUNTIME_EPOCH_CURRENT.json",
+      "sha256": "0E659597483280C4437F9ECDFC32DD90BD004AF27BDDE7C137B5495D62DD5F79",
+      "bytes": 195364,
+      "schema": "PB_RUNTIME_EPOCH_MANIFEST_V1",
+      "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "epoch_status": "CURRENT_RUNTIME_EPOCH",
+      "lineage_class": "FRESH_GENESIS",
+      "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6"
+    },
+    "bound_sources": {
+      "store": {
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\generations\\generation-0cc2f643ac4ade7ebae1\\project-brain.sqlite",
+        "sha256": "A85375FCB35B0ED6CDD1A3F854065E157902854D288DF99279AB7A8C55DD4BE3",
+        "schema_version": 2
+      },
+      "claim_state": {
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\generations\\generation-0cc2f643ac4ade7ebae1\\task-claims-v1.json",
+        "sha256": "A4C068FA876E1E098521F28D140677D1A51A88299575039E51194309AAFAAEA5",
+        "schema": "HF_TASK_CLAIM_STATE_V1",
+        "state_version": 0
+      },
+      "scheduler": {
+        "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\generations\\generation-0cc2f643ac4ade7ebae1\\schedule-results-current-r001.json",
+        "sha256": "E08E4E15E79B51B96F35B5A639F07634ED619EF1F4C33D3F015C8081D706A3F6",
+        "source_version_ref": "PB_CURRENT_SCHEDULER_OBSERVATION:4704bb364ad740f687253534461a1869675f9612c04bb9f3588f8e03deeda133",
+        "result_count": 2
+      }
+    },
+    "bridge_receipt": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PB_READONLY_LIVE_ATTACHMENT_R001_20261029.json",
+      "sha256": "BE60F2F9DD57586BE1518FB8A033147C628E54BB6CA340120B2CE46B9F3A2865",
+      "status": "PASS",
+      "integration_disposition": "OWNER_LOCAL_READONLY_OBSERVATION_ONLY",
+      "authority_effect": "NONE",
+      "root_admission": "NOT_REQUESTED",
+      "root_currentness": "NOT_ESTABLISHED",
+      "handle_custody": "UNQUALIFIED_PATH_REOPEN_BOUNDARY"
+    },
+    "independent_readback": {
+      "manifest_store_claim_scheduler_hashes_match": true,
+      "receipt_json_parse": "PASS",
+      "raw_schedule_rows_returned": false,
+      "developer_portal_listener_127_0_0_1_8765": "NOT_LISTENING"
+    }
+  },
+  "freshness_reconciliation": {
+    "runtime_manifest_modified_utc": "2026-10-10T17:26:44.7311719Z",
+    "store_modified_utc": "2026-10-10T17:26:44.6900027Z",
+    "claim_state_modified_utc": "2026-09-22T03:59:35.0812635Z",
+    "scheduler_modified_utc": "2026-10-04T06:30:14.3007736Z",
+    "process_observation_utc": "2026-10-29T23:47:45.2241786Z",
+    "foreman_heartbeat_modified_utc": "2026-10-29T23:48:33.5567234Z",
+    "hive_state_modified_utc": "2026-10-11T10:29:49.0750548Z",
+    "hive_status": "FAIL_CLOSED",
+    "hive_execution_status": "NOT_REQUESTED",
+    "hive_last_failure_reason": "MemoryError",
+    "disposition": "RUNNING_PROCESSES_WITH_STALE_BOUND_SOURCES",
+    "r008": "UNKNOWN_NOT_EMPTY"
+  },
+  "missing_suture": {
+    "primary": "Fresh owner-authoritative materialization of the Store, claim state and scheduler observation, or a qualified runtime watcher that proves their currentness and custody",
+    "secondary": "Developer Portal activation/listener and authenticated interface are absent; activation specs are prepared but activation_performed=false",
+    "security": "R028 bridge reopens paths after hash observation; R041 handle custody is not yet integrated into this live bridge",
+    "authority": "PB constituent-local RETRIEVE evidence does not establish Original Root authority or protected execution"
+  },
+  "m001_parallel_status": {
+    "checkpoint": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_M001_ISSUER_WITNESS_ACCEPTANCE_PREFLIGHT_R002_20261029.json",
+    "sha256": "5BE99D64AADDF4E420A6F57A60C5094368F39A8BCB7CEA69573DB0BC854F0CDA",
+    "disposition": "BLOCKED_AT_QUALIFIED_ISSUER_AND_MONOTONIC_WITNESS_GATE",
+    "qualified_issuer": false,
+    "qualified_monotonic_witness": false,
+    "ordinary_tpm_nv_not_counter": true,
+    "no_protected_effect": true
+  },
+  "human_gate": {
+    "actionable": true,
+    "exact_action": "Approve or decline a bounded owner-local activation/rebind of the existing Epoch-024 PB service selectors (Foreman/Hive/Runtime Watcher/Developer Portal) solely to refresh and re-observe their current attachment; no Root Store mutation, no credentials, no external effects, no publication and no trading.",
+    "reason": "Current processes exist but their activation specs state activation_performed=false, source files are stale, Hive is FAIL_CLOSED, and the Developer Portal listener is absent.",
+    "safe_independent_work": "M001 read-only issuer/witness evidence, H1 preparation, L0 no-effects qualification and source-custody reconciliation can continue without this activation."
+  },
+  "global_portfolio": {
+    "root": "READ_ONLY/NONE/NOT_ESTABLISHED",
+    "project_brain": "CHILD_CANDIDATE; live stale attachment observed, currentness unqualified",
+    "fabrica_ultima": "ROOT_FACET",
+    "hyperfabric": "DISTINCT_CHILD_CANDIDATE; paper-only/persistent NO-GO",
+    "personal_xrpl_bot": "EXTERNAL; unsigned/unfunded/no live trading",
+    "ubiquity_forge": "CHILD_CANDIDATE; synthetic evidence preserved",
+    "soho": "FEDERATED/customer-isolated",
+    "formal_desktop_commander_parity": "0/29",
+    "h1": "DISTINCT_HOST_UNQUALIFIED",
+    "i1": "HOLD_NOT_RELEASE_READY",
+    "b1": "SOURCE_LEVEL_ONLY",
+    "row22": "R002 enum correction preserved; broader parity parked",
+    "row28": "SOURCE_UNAVAILABLE_NOT_QUALIFIED"
+  },
+  "rollback": "Remove only the live bridge receipt and R029 checkpoint if superseded. Do not stop or rebind existing PB processes, alter runtime files, alter Root/PB stores, read portal tokens, or modify activation specs.",
+  "next_dependency": "If the Human Principal authorizes the exact bounded PB selector activation/rebind, perform fresh source materialization and re-observe through the existing bridge with independent hash, freshness, listener and rollback checks. Without that approval, continue M001 issuer/witness and other no-effects Root work; do not run R008 or infer an empty queue."
+}

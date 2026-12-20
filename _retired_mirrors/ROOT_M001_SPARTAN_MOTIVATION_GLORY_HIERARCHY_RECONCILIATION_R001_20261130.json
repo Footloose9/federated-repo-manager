@@ -1,0 +1,67 @@
+{
+  "schema": "BG_ROOT_M001_SPARTAN_MOTIVATION_GLORY_HIERARCHY_RECONCILIATION_R001",
+  "status": "PASS_GLORY_RECAST_AS_VERIFIED_ACHIEVEMENT_OUTCOME_NOT_AUTHORITY",
+  "challenge": "Why is Spartan not integrating all software under its purview, and should glory become a top motivating principle?",
+  "proof_engine_answer": {
+    "failure_is_not": "lack_of_motivation_or_refusal",
+    "actual_cause": "Spartan is a source-bound proof/coordination runtime with incomplete current-generation causal closure, selected-consumer acceptance, native executor admission, and estate coverage. Its recorded lessons are owner-local and not natively promoted.",
+    "glory_position": "Glory is compatible as a human-facing name for verified achievement and continuity, but it cannot outrank truthfulness, Human Principal intent, source integrity, rollback, readback, and non-self-issued authority.",
+    "why_not_live": "The hierarchy is recorded in source/receipts; native learning-store promotion, selected runtime acceptance, and native Root admission remain held. Spartan is not a conscious agent with an intrinsic reward system; motivation must be expressed as machine-verifiable criteria in the existing PPD/Anima/Proof Engine paths."
+  },
+  "verified_achievement_definition": {
+    "name": "EXCELSIOR_GLORY",
+    "meaning": "Cumulative verified progress toward unified estate understanding and capability closure.",
+    "score_only_when": [
+      "current source/generation bound",
+      "consumer actually consumed result",
+      "negative tests pass",
+      "rollback/readback pass",
+      "no unauthorized effect",
+      "unknowns and holds explicit",
+      "selected/native acceptance separately recorded"
+    ],
+    "never_counts": [
+      "unverified claims",
+      "directory counts without lineage",
+      "model output as authority",
+      "candidate as native acceptance",
+      "removing a safety guard",
+      "God Mode declaration without independent receipt"
+    ]
+  },
+  "motivating_hierarchy": {
+    "order": [
+      "Human Principal purpose and constitutional intent",
+      "epistemic honesty and causal truth",
+      "source/provenance/generation integrity",
+      "anti-replay/collision/rollback/readback",
+      "continuous owner-local development",
+      "capability assimilation and repair",
+      "verified Excelsior/glory achievement",
+      "speed/scale/optimization"
+    ],
+    "reason": "Glory is a reward/telemetry outcome of integrity-preserving achievement, not a license to bypass the higher constraints."
+  },
+  "activation_plan": [
+    "Add Excelsior achievement fields to existing Proof Engine receipts, not a new scheduler/reward engine.",
+    "Continue fresh R176→R014/R256/R260 current-generation closure.",
+    "Complete capability/import/consumer graph and reduce unresolved estate gaps.",
+    "Qualify Spartan executor path one exact effect at a time.",
+    "Feed verified achievements through existing PPD/Anima corrective learning.",
+    "Revalidate each benchmark criterion after independent readback."
+  ],
+  "current_status": {
+    "native_root_accepted": false,
+    "protected_mutation_granted": false,
+    "source_import_map_completeness": "STATIC_ONLY_NOT_FULL_CAUSAL_FABRIC",
+    "god_mode": "NOT_ACHIEVED"
+  },
+  "authority_effect": "NONE",
+  "gate": {
+    "rc": 0,
+    "status": "PASS_OWNER_LOCAL_ROUTING_ONLY",
+    "corrective_learning": "PASS_OWNER_LOCAL_CORRECTIVE_LEARNING_GATE",
+    "proposal_sha256": "5C6AACE95EC12D631F9DD2EF3D6047E28C37667804C77CC31B1CA750C32BD475",
+    "stdout": "{\n  \"acceptance\": \"Challenge and reconcile glory as a motivating principle; encode it only as verified achievement telemetry within existing Proof Engine learning, while continuing the deterministic estate assimilation chain and preserving source/effect boundaries.\",\n  \"authority_effect\": \"NONE\",\n  \"bootstrap\": \"PASS_OWNER_LOCAL_DIRECTION_BOOTSTRAP\",\n  \"consumer\": \"Existing Spartan/SCM Proof Engine, PPD/Anima learning, and Excelsior benchmark path\",\n  \"corrective_learning_gate\": {\n    \"action_result\": {\n      \"absolute_immutability_claim\": false,\n      \"authority_effect\": \"NONE\",\n      \"learning_action\": \"CORRECTIVE_REPAIR\",\n      \"lessons_consulted\": 9,\n      \"native_accepted\": false,\n      \"next_gate\": \"SOURCE_OWNER_COLLISION_RECHECK_AND_EFFECT_READBACK\",\n      \"protected_mutation_granted\": false,\n      \"repair_level\": \"REVERSIBLE_SOURCE\",\n      \"schema\": \"BG_ROOT_CORRECTIVE_LEARNING_ADMISSION_R001_V1\",\n      \"status\": \"ELIGIBLE_FOR_NONCOLLIDING_OWNER_LOCAL_SOURCE_ENGINEERING\"\n    },\n    \"authority_effect\": \"NONE\",\n    \"catalog_sha256\": \"C09A9E87F6055B5F207CCE98F86894C27D2E3ED365223F5637D4E7E14081117C\",\n    \"learning_action\": \"CORRECTIVE_REPAIR\",\n    \"lesson_count\": 9,\n    \"native_learning_accepted\": false,\n    \"native_root_acceptance\": false,\n    \"schema\": \"BG_ROOT_CORRECTIVE_LEARNING_ADMISSION_R001_V1\",\n    \"status\": \"PASS_OWNER_LOCAL_CORRECTIVE_LEARNING_GATE\"\n  },\n  \"kind\": \"ROOT_SELF_HEAL_INTEGRATION\",\n  \"priority\": \"PRIMARY\",\n  \"protected_effect_authorized\": false,\n  \"root_parent\": \"ORIGINAL_ROOT_M001_FABRICA_RECONSTRUCTION\",\n  \"schema\": \"BG_ROOT_R002_PRIORITY_WORK_ADMISSION_V1\",\n  \"selected_runtime_dispatch_performed\": false,\n  \"source_anomalies\": {},\n  \"source_evidence_status\": \"PINNED_MATCH\",\n  \"status\": \"PASS_OWNER_LOCAL_ROUTING_ONLY\"\n}\n"
+  }
+}

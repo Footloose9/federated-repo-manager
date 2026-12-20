@@ -1,0 +1,121 @@
+{
+  "schema": "BG_ROOT_MRS3_AUTH0_FREE_TRIAL_NATIVE_PORTABILITY_R005",
+  "date": "2026-10-30",
+  "classification": "OWNER_LOCAL_NONCANONICAL_READONLY_AUTH0_TEAM_PLAN_AND_ISOLATED_QA",
+  "authority": "ORIGINAL_ROOT_SOVEREIGN__EXTERNAL_IDP_OPTIONAL__NO_NATIVE_ROOT_PB_ADMISSION",
+  "result": "EXISTING_AUTH0_FREE_ZERO_DOLLAR_PLAN_OBSERVED__PORTABILITY_POLICY_23_OF_23_COLD_PASS_TWICE__NO_SUBSCRIPTION_DECISION",
+  "root_readback": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane": "READ_ONLY",
+    "authority": "NONE",
+    "currentness": "NOT_ESTABLISHED",
+    "continuity_matched": true,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "issuer_custody": false,
+    "monotonic_witness": false,
+    "registrar_adopted": false
+  },
+  "provider": {
+    "tenant_slug": "bg-root-mcp-test-20261030",
+    "current_team_subscription": "Free",
+    "current_price_banner": "$0",
+    "external_active_users_free_limit_displayed": 25000,
+    "trial_banner_days_displayed_initial": 22,
+    "trial_count_observation_date": "2026-10-30",
+    "indicative_trial_end": "2026-11-21",
+    "exact_trial_expiry": "NOT_PROVEN_BY_BANNER",
+    "plan_behavior_source": "Auth0 official support says trial automatically becomes Free; paid-feature access may cease",
+    "trial_limited_categories_observed": "Trial-feature markers exist in Team plan table, including advanced categories; availability per capability on Free still requires post-trial verification",
+    "examples_advertised_in_paid_offerings": [
+      "Auth0 for AI Agents"
+    ],
+    "issuer": "https://bg-root-mcp-test-20261030.us.auth0.com/",
+    "public_discovery": "LIVE_200_MATCHED_ISSUER",
+    "pkce_S256": true,
+    "signing_jwks": "RS256",
+    "openid_scope_advertised": true,
+    "client_id_metadata_document_supported": false,
+    "registration_endpoint_advertised": false,
+    "dashboard_cimd": false,
+    "dashboard_dcr": false,
+    "dashboard_resource_parameter_compatibility": true,
+    "private_key_jwt_advertised": true,
+    "actual_token_received_before_this_wave": true,
+    "issued_token_cryptographic_verified": true,
+    "live_remote_chatgpt_mcp_link": "NOT_QUALIFIED",
+    "tested_resource": "https://bg-root-mcp-test-20261030.invalid/mcp",
+    "synthetic_only": true,
+    "paid_upgrade_performed_this_wave": false,
+    "payment_method_added_this_wave": false,
+    "new_account_user_app_or_api_created_this_wave": false
+  },
+  "predecessors": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_MRS3_AUTH0_REAL_TOKEN_R003_20261030.json",
+      "sha256": "81FF4CFC3380A7277CB96BBF827D85341837B469D49BA1B6CBC7BD8E37F85379"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_MRS3_AUTH0_PKCE_DIAGNOSTIC_SAFETY_R004_20261030.json",
+      "sha256": "BA4F96054CBA602E8103B96533D7C02EA499E36A46A7180F8C9C13B71A721FED"
+    }
+  ],
+  "source_only_qa": {
+    "module_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_AUTH0_FREE_NATIVE_PORTABILITY_R005_ISOLATED\\auth_portability_gate_r005.py",
+    "module_sha256": "885D20FA934B7FD047F447F968A0B53D3A2DDB87831985910F83A77EDB8C1731",
+    "tests_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_AUTH0_FREE_NATIVE_PORTABILITY_R005_ISOLATED\\test_auth_portability_gate_r005.py",
+    "tests_sha256": "DC514EFE50095F8769EB0D6BFDD375E1DA5EEA873E2415900B0100136AAADE5B",
+    "test_command": "python -I -S -B test_auth_portability_gate_r005.py",
+    "cold_runs": 2,
+    "tests_per_run": 23,
+    "pass_per_run": 23,
+    "output_sha256_both_runs": "6A8323C25581116D559AA31187A45EE5358EFD58312814FE3D7D7243F9279098",
+    "evidence_classifier_only": true,
+    "independently_authenticates_token": false,
+    "can_grant_root_authority": false,
+    "can_authorize_paid_subscription": false
+  },
+  "causal_gaps": [
+    "Real signed Auth0 OAuth token proved, but nbf and sid absent; strict R043 remains blocked.",
+    "openid scope adds audience shape not matching strict R043; OpenAI may request openid by default, so host linking remains unqualified.",
+    "CIMD and DCR absent from tenant metadata; pre-registered standalone Native test client is not ChatGPT OAuth identity.",
+    "No live HTTPS MCP protected resource metadata, caller principal, audience, session/grant revocation and PB pre-query ACL.",
+    "Root M001 issuer custody, monotonic witness and registrar remain independently unqualified.",
+    "Auth0 trial-only feature inventory may be incomplete; post-trial Free canary required before declaring permanent compatibility."
+  ],
+  "resourcing": {
+    "physical_ram_total_mb": 7835.5,
+    "physical_ram_free_mb_observed": 852.4,
+    "codex_processes_observed": 3,
+    "new_codex_worker_started": false,
+    "self_hosted_idp_launched": false
+  },
+  "trial_next_decision": {
+    "review_by": "2026-11-18 (advisory; actual tenant expiry not source-proven)",
+    "indicative_end": "2026-11-21",
+    "plan": "No recurring spend. Document exact Trial-marked features, prepare provider-neutral contract and run after-downgrade synthetic canary. Compare Brain-native or audited self-hosted alternatives only after resource and security qualification.",
+    "human_gate_for_paid": "New explicit owner authorization with exact plan/price/term/payment method/production need; prior pennies-for-tests consent is not a recurring-subscription approval",
+    "current_spend_decision": "FREE_ONLY",
+    "immediate_prod_need": "NOT_PROVEN"
+  },
+  "work_ownership": {
+    "root_qb": "EXISTING_MAIN_ROOT_BRAIN_DEVELOPER_QUARTERBACK",
+    "project_brain_qb": "EXISTING_PB_QUARTERBACK",
+    "android_r030": "SEPARATE_QUALIFIED_EXISTING_QB_OWNER",
+    "r043_contract": "QB_ARBITRATION_REQUIRED",
+    "handoff_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_AUTH0_FREE_NATIVE_PORTABILITY_R005_ISOLATED\\R005_AUTH0_TRIAL_EXIT_AND_BRAIN_NATIVE_PORTABILITY_QB_HANDOFF.md",
+    "handoff_sha256": "4BC7124A77801E244D8DC478B95075F15C96C75FAB53089040D985E1F28941C7",
+    "native_qb_dispatch_or_ack": "NOT_VERIFIED",
+    "new_scheduler": false
+  },
+  "effects": {
+    "auth0_tenant_or_subscription_mutated_this_wave": false,
+    "production_root_or_pb_mutated": false,
+    "fa21_bridge_restarted": false,
+    "android_device_mutated": false,
+    "token_or_credential_logged": false,
+    "protected_work_accepted": false,
+    "new_key_or_signer": false,
+    "financial_charge": false
+  },
+  "native_root_pb_acceptance": "NONE"
+}

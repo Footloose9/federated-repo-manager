@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "counts": {
+      "declared_corpus": 484,
+      "fingerprinted": 484,
+      "other_corpus": 109081,
+      "unique_in_corpus": 336,
+      "duplicate_bytes_verified": 28
+    },
+    "exact_identity_groups": 364,
+    "byte_verified_duplicate_groups": 28,
+    "logical_redundancy_bytes": 1335304,
+    "verified_custody_groups": 28,
+    "new_canonical_payloads": 28,
+    "new_canonical_bytes": 330490,
+    "scope": "All ordinary .py/.md/.txt files in the named Hyperfabric census, with body exclusions and drift preserved. No whole-root closure or physical savings claim."
+  },
+  "journal": {
+    "sha256": "3535ad48e166c8cf752c1dbdc16e8e5c8bd8faad730ccd262291f335317fe585",
+    "bytes": 216395
+  },
+  "observation": {
+    "sha256": "ec3427bf4ac49a08268fbd7dd94fd63467a980c969c0f1e962b0b7ade1fd4e73",
+    "bytes": 831
+  },
+  "checkpoint": {
+    "sha256": "bf69c434a9fd38bcc9fb32e5c27b7529f51b28cd97ae1ec5cbfa26eee411192f",
+    "bytes": 118052
+  },
+  "cold_readback": true
+}

@@ -1,0 +1,339 @@
+{
+  "census": {
+    "sha256": "34b13be7e45c65c2f04ec4e07181a32488fcc4d5ba3aaa28cc884a77a23728fd",
+    "bytes": 9719
+  },
+  "api_review": {
+    "sha256": "47754ebc04e2d7dbc95d89e23d9bcc4ddefc5b0f288fadf57dc3220c9346ebb2",
+    "bytes": 30046
+  },
+  "summary": {
+    "root_count": 17,
+    "entry_kinds": {
+      "directory": 117620,
+      "file": 1615290,
+      "reparse_or_link": 3191
+    },
+    "directory_statuses": {
+      "OBSERVED": 117637
+    },
+    "row_kinds": {
+      "scope": 17,
+      "directory": 117637,
+      "complete": 17
+    },
+    "logical_regular_file_bytes": 67445641370,
+    "expected_file_occurrences": 1615290,
+    "expected_logical_bytes": 67445641370,
+    "distinct_exact_file_path_strings": 1615290,
+    "repeat_exact_path_observations": 0,
+    "observed_device_inode_candidate_groups": 1479563,
+    "file_identity_status": {
+      "OBSERVED": 1615290
+    },
+    "file_observations_without_usable_id": 0,
+    "object_group_dispositions": {
+      "single_name_matches_link_count": 1382785,
+      "multiple_names_match_link_count": 96778
+    },
+    "candidate_object_weighted_bytes": 66250869115,
+    "empty_directory_observations": 7044,
+    "empty_unknown": 0,
+    "field_coverage": {
+      "directory": {
+        "size": 235257,
+        "device": 235257,
+        "inode": 235257,
+        "mtime_ns": 235257,
+        "nlink": 235257,
+        "attributes": 235257,
+        "identity_status": 235257,
+        "path": 117620,
+        "kind": 117620
+      },
+      "file": {
+        "path": 1615290,
+        "kind": 1615290,
+        "size": 1615290,
+        "device": 1615290,
+        "inode": 1615290,
+        "mtime_ns": 1615290,
+        "nlink": 1615290,
+        "attributes": 1615290,
+        "identity_status": 1615290
+      },
+      "reparse_or_link": {
+        "path": 3191,
+        "kind": 3191,
+        "size": 3191,
+        "device": 3191,
+        "inode": 3191,
+        "mtime_ns": 3191,
+        "nlink": 3191,
+        "attributes": 3191,
+        "identity_status": 3191
+      }
+    },
+    "link_detail_field_coverage": {
+      "reparse_tag": 0,
+      "target": 0,
+      "link_target": 0,
+      "reparse_data": 0
+    },
+    "root_summaries": [
+      {
+        "journal": {
+          "sha256": "f489feae2dd35f9bfa9ba16e26b31ee5afaaffa0b4659a2788de3857a37a9d36",
+          "bytes": 278773
+        },
+        "entry_kinds": {
+          "directory": 204,
+          "file": 530
+        },
+        "directory_statuses": {
+          "OBSERVED": 205
+        },
+        "logical_bytes": 3935073,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "31e41878afba8e0189b442178f72d6dcb6aaead183b29558acd9e17c605b76bd",
+          "bytes": 9978
+        },
+        "entry_kinds": {
+          "file": 25,
+          "directory": 1
+        },
+        "directory_statuses": {
+          "OBSERVED": 2
+        },
+        "logical_bytes": 445824,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "c895b2cd1371c11ab1e841c0212430dcf09a67e411e0bf0639618a5d26a2727a",
+          "bytes": 373959
+        },
+        "entry_kinds": {
+          "directory": 227,
+          "file": 591
+        },
+        "directory_statuses": {
+          "OBSERVED": 228
+        },
+        "logical_bytes": 3800851,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "d207ea935a50d59bdd010faf379d9347b93e76c75b8ed0fa947489676d11a78e",
+          "bytes": 44274936
+        },
+        "entry_kinds": {
+          "directory": 657,
+          "file": 109565
+        },
+        "directory_statuses": {
+          "OBSERVED": 658
+        },
+        "logical_bytes": 3016112318,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "4457ae968df5c1d2c29abba2edcdd40183f1ba6496f02ea9fec5990a2177d75f",
+          "bytes": 619887
+        },
+        "entry_kinds": {
+          "directory": 265,
+          "file": 1208
+        },
+        "directory_statuses": {
+          "OBSERVED": 266
+        },
+        "logical_bytes": 5201465,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "3ca19cf46ce3ba290f7facabeb9638428fe4f2b734346d1651ab5952d39b4e12",
+          "bytes": 20736
+        },
+        "entry_kinds": {
+          "directory": 17,
+          "file": 20
+        },
+        "directory_statuses": {
+          "OBSERVED": 18
+        },
+        "logical_bytes": 27806,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "f6cf1ec685362a397b7766e175ce3909df918290aac0642566f6ec032255162d",
+          "bytes": 1985
+        },
+        "entry_kinds": {
+          "directory": 1
+        },
+        "directory_statuses": {
+          "OBSERVED": 2
+        },
+        "logical_bytes": 0,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "f39e1ac55716f6ae521be1b76a98502f46be713a699ba79deb8355f7fcfbd4dd",
+          "bytes": 13289
+        },
+        "entry_kinds": {
+          "directory": 9,
+          "file": 18
+        },
+        "directory_statuses": {
+          "OBSERVED": 10
+        },
+        "logical_bytes": 26275,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "86cdbd484056b271aae65370bafe9a75aed3272fa0abac7448473dcd5168c36f",
+          "bytes": 8936
+        },
+        "entry_kinds": {
+          "file": 19,
+          "directory": 3
+        },
+        "directory_statuses": {
+          "OBSERVED": 4
+        },
+        "logical_bytes": 259617,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "ef3f8a6fdbeda0af836e81c6cf094939cd4b8836c523fa44fbdb0739cf8bb13d",
+          "bytes": 1000
+        },
+        "entry_kinds": {},
+        "directory_statuses": {
+          "OBSERVED": 1
+        },
+        "logical_bytes": 0,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "a56f5b1114c8b02fb169e48678b8a1034228315b95128002f64cf8c3ef31ff1c",
+          "bytes": 3222
+        },
+        "entry_kinds": {
+          "file": 7
+        },
+        "directory_statuses": {
+          "OBSERVED": 1
+        },
+        "logical_bytes": 24159,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "1072ff4256ab6e643dec6ea319020756958d7dbe5a74d5df6aa49525b87d9036",
+          "bytes": 33010974
+        },
+        "entry_kinds": {
+          "directory": 4939,
+          "file": 68006,
+          "reparse_or_link": 20
+        },
+        "directory_statuses": {
+          "OBSERVED": 4940
+        },
+        "logical_bytes": 658978090,
+        "coverage": "OBSERVED_WITH_EXCEPTIONS"
+      },
+      {
+        "journal": {
+          "sha256": "d6e9c9be48ef7078b60c3b6ef35557a576094771bceb5cceea06394363b37179",
+          "bytes": 3384
+        },
+        "entry_kinds": {
+          "directory": 2,
+          "file": 3
+        },
+        "directory_statuses": {
+          "OBSERVED": 3
+        },
+        "logical_bytes": 39971,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "71a6cd26820fa24133f18925b593bea40ccc5ef38bdbb3acef310b93c2854726",
+          "bytes": 3317
+        },
+        "entry_kinds": {
+          "file": 4,
+          "directory": 2
+        },
+        "directory_statuses": {
+          "OBSERVED": 3
+        },
+        "logical_bytes": 28373,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "64ebe40445e1d4a4defdc98c59ae879c885aa92b5b6d4ade2b2af0fef7e1b9ef",
+          "bytes": 65873
+        },
+        "entry_kinds": {
+          "directory": 63,
+          "file": 96
+        },
+        "directory_statuses": {
+          "OBSERVED": 64
+        },
+        "logical_bytes": 1129201486,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      },
+      {
+        "journal": {
+          "sha256": "cf10cf9c51f18631894f638d08c75f5c2927dd761aea5a1e9cd4050354afb565",
+          "bytes": 647296964
+        },
+        "entry_kinds": {
+          "directory": 109847,
+          "file": 1426942,
+          "reparse_or_link": 3171
+        },
+        "directory_statuses": {
+          "OBSERVED": 109848
+        },
+        "logical_bytes": 58505800341,
+        "coverage": "OBSERVED_WITH_EXCEPTIONS"
+      },
+      {
+        "journal": {
+          "sha256": "14f2297973629329b4c89fcadce30e296c7ebbc0933f21732a24f01de9d0ebda",
+          "bytes": 3561951
+        },
+        "entry_kinds": {
+          "directory": 1383,
+          "file": 8256
+        },
+        "directory_statuses": {
+          "OBSERVED": 1384
+        },
+        "logical_bytes": 4121759721,
+        "coverage": "DECLARED_TRAVERSAL_FINISHED"
+      }
+    ],
+    "scope": "Recorded metadata across non-atomic observations; device/inode candidate grouping is not proven temporal incarnation identity. No payload, ACL, alternate-stream or link-target inspection. No native source or governing changes."
+  }
+}

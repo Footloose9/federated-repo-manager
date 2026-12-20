@@ -1,0 +1,40 @@
+{
+  "adoption": {
+    "sha256": "cadc718f849263e695ab6c4c1266813db4ff5c9b3eeb3578cce9e9afe8137dd7",
+    "size": 690
+  },
+  "source_checkpoint": {
+    "sha256": "640fe740b42aa4fdb1762060207ec6b386b2bbdbe8ba9f1f8a6d4c620831df93",
+    "size": 23315
+  },
+  "feedback": [
+    {
+      "feedback_identity": "314f0f07d8b6f35cefb3e1ecfd908916fa2aae2dc360138e7bd8dad5e4dfbaff",
+      "task_identity": "fdad636f84dbcbcf27fa3cb4943bd92eb6117433616e50ad57153c03ef4f500b",
+      "intent_event_id": "18690e79b7b64799aad7014ec6f2860b",
+      "task": "reconcile_uma_model_assertion",
+      "evidence_ref": {
+        "sha256": "28c36605ec731a152d743c02d440dead12bef80f5a43bfa7e85efd8e39505708",
+        "bytes": 877
+      },
+      "previous_result_ref": null,
+      "model": "nemotron-3-nano:4b",
+      "result_ref": {
+        "sha256": "02cf721b8edb2f252b2699accb14cbb5e10ffbef4c91a227895fa959d0479da0",
+        "bytes": 6851
+      },
+      "status": "COMPLETED_WITH_RESIDENT_READBACK",
+      "result_event_id": "1502e8238de6446687659b73e7fa8090",
+      "checkpoint": {
+        "sha256": "0b78c560f0956465aa64fb7afe949d1479e783c68cd098ec8cc7cf076745beed",
+        "bytes": 37555
+      },
+      "response": "The claimant's recorded evidence shows dedicated VRAM size discrepancies (2062 bytes opposition) between live model accounting and resource allocation, suggesting the current assertion may not reflect universal hardware behavior. The observed conflict exists only in Tracker_Launchpad's R004 two-runner recording, not broader system patterns, leaving whether this is general or isolated behavior uncertain.",
+      "observed_context": 65536,
+      "eval_count": 76,
+      "total_duration_ns": 12251919000
+    }
+  ],
+  "selection": "31fe726b427f4a929b5d342a7884376f",
+  "scope": "actual local inference in existing engine on recovered discrepancy"
+}

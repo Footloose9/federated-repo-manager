@@ -1,0 +1,28 @@
+{
+  "summary": {
+    "dependency_candidate_groups": 93329,
+    "groups_with_node_modules_path": 92649,
+    "distinct_package_directory_occurrences": 947,
+    "historical_file_occurrences": 130208,
+    "path_package_names": 796,
+    "manifest_dispositions": {
+      "CURRENT_DECLARATION_OBSERVED": 947
+    },
+    "declared_package_name_version_pairs": 906,
+    "groups_joined_to_current_declared_identity": 92649,
+    "scope": "Path and current declaration evidence only; no exact package tarball integrity, installed consumer binding, regenerability, or retirement proof."
+  },
+  "journal": {
+    "sha256": "19de77447869f678b7f2e11963f7ddd698312ec70bad6d1c4b5aabfe44ef0bc6",
+    "bytes": 12028581
+  },
+  "observation": {
+    "sha256": "3de7e4b31b35edd17356c4372774f706a819c7a858d17e3e75b880503f0d4904",
+    "bytes": 935
+  },
+  "checkpoint": {
+    "sha256": "c25912531011e71138a7afc4656dd31610ebf86fb668710b2e51a48b0890a0a1",
+    "bytes": 551958
+  },
+  "cold_readback": true
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "BG_ROOT_COCKPIT_STATE_PACKET_R002",
+  "classification": "NONCANONICAL_ROOT_MANAGED_OBSERVATION_PACKET",
+  "generated_at_utc": "2026-10-27T22:44:47.7995550Z",
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_COCKPIT_STATE_PACKET_R001.json",
+    "sha256": "CB734E8A4EA07623994C650902B0918F7B4C423E47518D0D3F9A244B5DE956F2",
+    "preserved_unchanged": true
+  },
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "event_epoch": 1,
+    "event_generation": 0,
+    "existing_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "existing_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "independent_issuer_custody_verified": false,
+    "independent_monotonic_witness_verified": false,
+    "native_registrar_adopted": false,
+    "authority_effect": "NONE",
+    "protected_store_mutation": false,
+    "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS",
+    "post_task_status_retry": "CONNECTION_TIMEOUT",
+    "post_task_continuity_readback": "MATCH"
+  },
+  "project_brain_observation": {
+    "transport": "PB_GLOBAL_CAPABILITY_R006_ISOLATED/tools/pb_local_bridge_mcp_stdio.py",
+    "transport_sha256": "1ACD33D146FFAD26A2F2D529F2D9707C8D1AD697F444B794E1B524A256D07E08",
+    "server_version": "0.7.0",
+    "tool_surface_generation": "PB_MCP_SURFACE_V3_14_WORK_DISCOVERY",
+    "read_only_calls": [
+      "brain_status",
+      "brain_currentness",
+      "brain_ready_work",
+      "brain_worker_presence",
+      "brain_hive_status",
+      "brain_foreman_status",
+      "brain_provider_status",
+      "brain_device_profile",
+      "candidate_status"
+    ],
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "currentness": "CURRENT",
+    "store_hash_match": true,
+    "store_hash_prefix": "a85375fcb35b",
+    "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+    "foreman_status": "PASS",
+    "persistent_foreman_ready": true,
+    "direct_ready_work_count": 0,
+    "direct_ready_work_catalog_current": true,
+    "worker_presence": {
+      "registered_count": 266,
+      "live_count": 0,
+      "expired_count": 266,
+      "stale_count": 266,
+      "active_count_semantics": "LIVE_ONLY",
+      "stale_count_semantics": "LEGACY_EXPIRED_COMPATIBILITY_ONLY"
+    },
+    "provider": "Local Ollama / qwen3:4b",
+    "provider_execution_freshness": "UNAVAILABLE",
+    "device_profile": "WINDOWS_LOCAL_ONLY",
+    "candidate_integration_currentness": "NOT_VALIDATED",
+    "reconciliation_note": "brain_status reported overall ATTENTION and a legacy ready-work count of 1 while direct brain_ready_work returned 0 with currentness_match=true; preserved as a projection contradiction, not promoted to Root authority."
+  },
+  "recovery_path": {
+    "requested_path": "R:\\ROOT_GENESIS_RECOVERY_STAGING_NONCANONICAL\\M001_POST_GENESIS_BACKUP_20261024\\stage_b_original_root.sqlite",
+    "disposition": "BLOCKED_DRIVE_ABSENT_OR_NOT_MOUNTED",
+    "drive_visible": false,
+    "logical_disk_present": false,
+    "subst_mapping": false,
+    "network_mapping": false,
+    "mountvol_mapping": false,
+    "observed_volumes": ["C:", "F:", "G:", "I:"],
+    "encrypted_state": "NOT_DETERMINED",
+    "deletion_state": "NOT_DETERMINED",
+    "pi013_replayed": false,
+    "pi013_predecessor": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PI013_FRESH_WORKER_REPLAY_CHECKPOINT_R001.json",
+      "sha256": "217C35C621263D62D9BA72913C2DDAAD86EF00F75B11A32D30AA6D369C91C269"
+    },
+    "owner_gate": "If PI-013 must advance, the owner must make the expected recovery medium/path available through a supported local method; no recovery secret is requested or transmitted."
+  },
+  "windows_remote_observation": {
+    "observed_at_utc": "2026-10-27T22:44:47.7995550Z",
+    "chromoting_service": {
+      "state": "Running",
+      "start_mode": "Auto",
+      "process_id": 5144
+    },
+    "console_user": "The_Launchpad\\iamhu",
+    "logonui_count": 1,
+    "windows_session": "LOCKED_OR_AUTHENTICATION_SURFACE",
+    "codex_process_count": 3,
+    "codex_processes_responding": true,
+    "restart_or_signout_performed": false,
+    "remote_external_network_retest": "NOT_PERFORMED_THIS WAVE"
+  },
+  "selected_l0_qualification": {
+    "operation": "root_dev_file_read",
+    "semantic_label": "fixed_source_artifact_read",
+    "candidate_source": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\candidate\\tools\\root_dev_native.py",
+    "candidate_source_sha256": "36FF3565957F6294A85175F14D2628A0A1D55B2A0BEA41C04EF75CEC455C6463",
+    "qualification_test": {
+      "command": "python -m pytest -q --basetemp work\\.tmp_r041_native_test C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\tests\\test_native.py",
+      "result": "38 passed in 13.56s",
+      "initial_harness_failure": "pytest fixture setup could not scan inherited temp root (WinError 5); isolated basetemp repaired the harness without modifying production state.",
+      "coverage": [
+        "real Windows temporary ACL custody",
+        "positive write/read/validate/checkpoint path",
+        "cold-process readback",
+        "wrong identity/scope",
+        "replay and request tamper",
+        "revocation",
+        "traversal/device-name rejection",
+        "ACL escalation",
+        "hardlink/junction/reparse rejection",
+        "cross-process CAS",
+        "crash intent and controlled recovery",
+        "receipt/grant/head/nonce tamper rejection",
+        "stdio default deny"
+      ],
+      "fixture_scope": "DISPOSABLE_TEMPORARY_WORKSPACES_AND_SYNTHETIC_ISSUER_MATERIAL",
+      "acceptance_disposition": "SOURCE_OR_FIXTURE_ONLY",
+      "native_root_parity_verified": false,
+      "desktop_commander_accepted_count": 0,
+      "reason_not_counted": "No qualified live Root/native authenticated caller exercised the operation against an accepted owner-local target; R041 README explicitly retains live Root portal write as NOT VERIFIED."
+    }
+  },
+  "security_and_authority": {
+    "root_store_mutation": false,
+    "project_brain_mutation": false,
+    "credentials_or_private_keys_read": false,
+    "services_or_firewall_changed": false,
+    "remote_access_bridge_disabled": false,
+    "protected_effects": false,
+    "desktop_commander_retirement": "NO_GO",
+    "security_gates_resolved_this_wave": [
+      "Project Brain read-only bridge reachability and current Store-hash match are now directly observed.",
+      "R041 candidate fail-closed regression suite is independently rerun with a repaired disposable test harness."
+    ],
+    "security_gates_remaining": [
+      "Root cryptographic currentness and existing-event attestation",
+      "Qualified issuer custody and independent monotonic witness",
+      "R: recovery visibility and unchanged PI-013 replay",
+      "Authenticated live R041 caller assertion and owner-target file custody",
+      "External-network CRD reconnect and restart/failover qualification",
+      "Full 29-operation parity and independent retirement review"
+    ]
+  },
+  "source_hashes": {
+    "predecessor_manifest": "B6B3046E6C7364DECC360C50B069EC72F11527BD6A528484586E153B132AE0F3",
+    "predecessor_checkpoint": "725B0AF966E8ABF7CE360F6F1BA2EB16504CCFBD38D54CB83E2E28F477567C39",
+    "predecessor_parity_ledger": "D9BF11F2E8F4C2B74F2B773BC71AF9FBEE246DDC546A274CB84B921FADFDDDB6",
+    "predecessor_security_register": "7D01EFB766401CB46EFE7344FCC927228A0F1AA3562C4CBA6ECA090253AB775F",
+    "predecessor_pi013_checkpoint": "217C35C621263D62D9BA72913C2DDAAD86EF00F75B11A32D30AA6D369C91C269",
+    "remote_handoff": "CF0CE7624A3947037F7D60462B0FA1B67A9BE7AD3DFF8FD56CA4FF466C535BCE",
+    "pb_bridge": "1ACD33D146FFAD26A2F2D529F2D9707C8D1AD697F444B794E1B524A256D07E08",
+    "r041_read_first": "090199D6D35CD97AACDC2E9EB82DAD0E4F5597DB12B4571FD7C5A47354B2B681",
+    "m055_29_operation_matrix": "4A515BA7307BFE0ECDF344E1AC4765CBDB984E562524E63174B32075B302A822"
+  },
+  "next_eligible_work": "Qualify one real fixed-source read through a supported authenticated owner-local broker session, with target identity, positive/negative path tests, cold-process verification, rollback evidence and independent review; do not expose a generic shell or mutate Root/PB state.",
+  "human_gates": [
+    "Only if PI-013 is to advance: make the expected R: recovery medium/path available through a supported local method."
+  ],
+  "authority_statement": "This packet is noncanonical evidence. It does not establish Root currentness, issuer custody, witness qualification, registrar adoption, constituent admission, or Desktop Commander replacement."
+}

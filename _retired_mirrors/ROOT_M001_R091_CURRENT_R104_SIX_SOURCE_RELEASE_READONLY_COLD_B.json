@@ -1,0 +1,73 @@
+{
+  "R104_candidate_38_source_members": 38,
+  "R104_staged_38_pins_exact": true,
+  "R104_staged_six_source_sha256": {
+    "START_ROOT_BRAIN.ps1": "D8F8E4A0ABFD59F1F19D442F26500D427AD3032CAA166123011E982069D38326",
+    "r006_brain_terminal_backend.py": "7716FB1EED729E860587A43B5B96627314C51F6E03388C1A3CE960773F9198D3",
+    "r006_nested_one_hub_terminal_panel.py": "7B5627425CC94F92D4CE4B65456A7DA2C754CF7A3374CA169877937ADBF5A35B",
+    "r186_root_hub.py": "F0D40592F7108FD8EAFBB3AC9AF64428519F47AD76862DDD7A9B0B85464942C6",
+    "root_commander_l0_operations_console.py": "453328A93F0DD686EB8FC63169C3604C045C8B2091BC9CC0019AA2BFD0F98369",
+    "root_home_l0_bridge.py": "F6CE361A17B3C5CCCA96D0EDF20A9E5ABA91E50BDB2B2139A461D75A1630E4A9"
+  },
+  "Root_M001_cryptographic_currentness": "NOT_ESTABLISHED",
+  "actual_R104_six_file_rollback_and_ReplaceFileW_tested_here": false,
+  "actual_exclusive_release_custody_established": false,
+  "actual_selected_release": false,
+  "authority_effect": "NONE",
+  "captured_utc": "2026-11-19T01:38:11.777393Z",
+  "current_Win32_GUI": {
+    "last_user_input_idle_seconds_observed": 824.547,
+    "observed_at_utc": "2026-11-19T01:38:11.244769+00:00",
+    "quiesced_or_paused": false,
+    "selected_gui_foreground_at_observation": false,
+    "selected_gui_minimized_at_observation": true,
+    "selected_gui_terminated": false,
+    "selected_hub_pid": 23884,
+    "selected_hub_process_creation_filetime_ticks": 134394379007423002,
+    "selected_one_visible_TkTopLevel_hwnd": 59576768
+  },
+  "installed_six_files_modified": 0,
+  "native_root_accepted": false,
+  "next_exact_gate": "ORIGINAL_INCUMBENT_R247_SELECTED_6FILE_SOURCE_OWNER_EXCLUSIVE_EFFECT_SCOPE_AND_R082_ACL_PER_FILE_6FILE_CRASH_ROLLBACK_PRIVATE_BEFORE_ONE_GUI_CUTOVER",
+  "original_R083_source_sha256": "F618FCCE6F5838F74670F7F71AAE273B1DA8B92649955DBA9DA734764E63E482",
+  "original_R083_wrong_selected_launcher_pin_not_overridden": true,
+  "original_R104_manifest_sha256": "017D93D763FEE337EC45582457AB206EA575F4A0321133F02A70B901796C8DCE",
+  "original_R104_work_contract_sha256": "90AF91546103855BC135CC1386402A37D21F2EF8DE0770C641660875D0067755",
+  "original_R247": {
+    "actual_source_integrator_identity_verified": false,
+    "original_R247_native_lease": false,
+    "parallel_cold_QA": "PARALLEL_READONLY_QA_ALLOWED_SHARED_PROMOTION_REVIEW",
+    "protected_issuer_intent": "HOLD_NATIVE_EFFECT_AUTHORITY_UNQUALIFIED",
+    "selected_release_intent": "HOLD_SHARED_RELEASE_REQUIRE_EXCLUSIVE_SOURCE_CAS"
+  },
+  "original_R247_source_sha256": "AA09E59EC8F46B4D7675D4951A4FAB080F082EDBB30B6BBA709EA2DDEBF23541",
+  "original_selected_38_source_members": 38,
+  "root_native_issuer_or_worker_lease_established": false,
+  "schema": "BG_ROOT_M001_R091_CURRENT_R104_ONEHUB_SIX_SOURCE_COLLISION_ACTOR_ACL_READONLY_V1",
+  "selected_38_pins_exact": true,
+  "selected_GUI_closed_restarted": false,
+  "selected_exact_six_file_SDDL_SHA256": {
+    "START_ROOT_BRAIN.ps1": "0F4070511D11D805B79A7F49409B571133C40479A5BE3CA04F9A29D52CE7EE93",
+    "r006_brain_terminal_backend.py": "0F4070511D11D805B79A7F49409B571133C40479A5BE3CA04F9A29D52CE7EE93",
+    "r006_nested_one_hub_terminal_panel.py": "0F4070511D11D805B79A7F49409B571133C40479A5BE3CA04F9A29D52CE7EE93",
+    "r186_root_hub.py": "0F4070511D11D805B79A7F49409B571133C40479A5BE3CA04F9A29D52CE7EE93",
+    "root_commander_l0_operations_console.py": "0F4070511D11D805B79A7F49409B571133C40479A5BE3CA04F9A29D52CE7EE93",
+    "root_home_l0_bridge.py": "0F4070511D11D805B79A7F49409B571133C40479A5BE3CA04F9A29D52CE7EE93"
+  },
+  "selected_six_ACL_class_count": 1,
+  "selected_six_source_sha256": {
+    "START_ROOT_BRAIN.ps1": "4DDEE8EC92A8FBFD3116B47435119EFC8CB063A973081CE044D2F5AB65E90DC8",
+    "r006_brain_terminal_backend.py": "FBDBC6BD6A4BBD46D552F91E5F29AE1B667DFB56C4D74B9E14791DD1683B71CF",
+    "r006_nested_one_hub_terminal_panel.py": "8058452F752BA9ABDFF7CBD30639EC657572FD49F43D19590623F627E84F62BF",
+    "r186_root_hub.py": "580F330AC6F46B35EF383C9512DC1EFF148C49525F5841AC15A3FAEE39CF8031",
+    "root_commander_l0_operations_console.py": "51BBB2C8CF48A4280164602EFE6081EBFE556262EB035F94370AC4598D008A83",
+    "root_home_l0_bridge.py": "C83C28A1636DCD4208B46F6A8D5360DD1D5BF27537089D1F40C709D95985C23B"
+  },
+  "source_only": true,
+  "stale_GUI_negative_inputs_refused": [
+    "mutated_gui_PID",
+    "mutated_GUI_HWND",
+    "mutated_process_creation_time"
+  ],
+  "status": "PASS_R091_EXACT_R104_SIX_FILE_38PIN_ACL_ACTOR_READONLY__HOLD_EXCLUSIVE_RELEASE_CUSTODY"
+}

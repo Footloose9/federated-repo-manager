@@ -1,0 +1,163 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_GLOBAL_M001_TRUST_BOOTSTRAP_QUALIFICATION_R023",
+  "created_at_utc": "2026-11-01T23:05:39.7847388Z",
+  "disposition": "ARCHIVED_STRONGBOX_VERIFIED_LIVE_POSSESSION_AND_MONOTONIC_WITNESS_UNQUALIFIED",
+  "predecessor": {
+    "r022_checkpoint": "work/ROOT_PROJECT_CHECKPOINT_GLOBAL_M001_TRUST_BOOTSTRAP_QUALIFICATION_R022_20261101.json",
+    "r022_checkpoint_sha256": "2D0BFDE5C1B6BE07172217369F821B33FB08168F4CA77B0126DD14E3E8FD0CE6",
+    "r022_readme_sha256": "022EB47B15F80167067E16F785A6393AD39456698D20CDAC5BCA1078F29D4E3D",
+    "preserved_unchanged": true
+  },
+  "root_continuity": {
+    "root_id": "BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ",
+    "event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "event_sha256": "751FCF5E91B2071EBDA3AFFA1528265A9F56EFCFCF2780C6CE8684EE8C7DE225",
+    "epoch": 1,
+    "generation": 0,
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "authority": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "stage_a_public_ed25519_verified": true,
+    "issuer_custody": "NOT_ESTABLISHED",
+    "monotonic_witness": "NOT_ESTABLISHED",
+    "registrar_adoption": "NOT_ESTABLISHED",
+    "protected_store_mutation": false,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "exact_human_gate_actionable": false,
+    "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS"
+  },
+  "pb_continuity": {
+    "status": "CURRENT",
+    "runtime_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+    "brain_store_hash_match": true,
+    "repository_observation_status": "UNAVAILABLE",
+    "authority": "SUBORDINATE_CONSTITUENT_NONE",
+    "root_authority_substitution": false
+  },
+  "archived_source": {
+    "path": "work/R018A_PUBLIC_ATTESTATION_CHAIN.json",
+    "sha256": "D8F5D13E1E8F68D2F561ACCAB476BF7E1B7DAB82D63FD500BD8E8D716FE87352",
+    "certificate_count": 4,
+    "purpose": "PUBLIC_X509_ATTESTATION_REVIEW_ONLY",
+    "challenge_origin": "APP_RANDOM_NOT_RETAINED_NOT_VERIFIER_ISSUED",
+    "root_authority_effect": "NONE"
+  },
+  "independent_archived_verification": {
+    "verifier": {
+      "path": "work/MRS3_M001_ISSUER_WITNESS_R023_ISOLATED/verify_r023_archived_strongbox.py",
+      "sha256": "F36088C0B8DF9EC24FCDE3CB41E3633C96A4D567AF86D9C3F20E930DD2611A7C",
+      "interpreter": "C:\\Python312\\python.exe"
+    },
+    "cold_runs": ["PASS", "PASS"],
+    "chain_signatures": "4/4_PASS",
+    "root_self_signature": "PASS",
+    "leaf_spki_sha256": "26F32C453DBAD98E7BDDDFEED82BD398D790A6D35E663664FF16629809065693",
+    "archived_leaf_spki_match": true,
+    "local_root_der_sha256": "CEDB1CB6DC896AE5EC797348BCE9286753C2B38EE71CE0FBE34A9A1248800DFC",
+    "google_root_endpoint": "https://android.googleapis.com/attestation/root",
+    "google_root_bundle_count": 2,
+    "google_root_exact_der_match": true,
+    "revocation_endpoint": "https://android.googleapis.com/attestation/status",
+    "revocation_observation_kind": "CLIENT_FETCH_POINT_IN_TIME",
+    "revocation_entry_count": 1769,
+    "serials_checked_decimal": ["1", "35001846976223657394784", "16678623929118693426704", "17420330893518239005"],
+    "revocation_hits": [],
+    "revocation_no_matching_serials": true,
+    "attestation_security_level": 2,
+    "keymaster_security_level": 2,
+    "attestation_challenge_length": 32,
+    "attestation_challenge_sha256": "48B3F401C85E2A6388534822AE5D6BF90B1DA6CA0506D01BEAA035A632F71AD3",
+    "package": "org.blueprintgenesis.witness.r018pilot",
+    "package_version": 3,
+    "application_signing_certificate_sha256": "81A8E13FD04A2AB0B94E6229D9D6D9CAF67E93A6050E315140B69F529FDEC572",
+    "device_locked": true,
+    "verified_boot_state": "Verified",
+    "verified_boot_state_enum": 0
+  },
+  "historical_r025_signer_crosscheck": {
+    "checkpoint": "work/ROOT_PROJECT_CHECKPOINT_ROOT_WITNESS_R025_BASIC_SECURITY_INTEGRATION_R001_20261030.json",
+    "checkpoint_sha256": "D5597C8C43A7AA215632187A48D0F546C2452DC4A2DF954819086271067B18C0",
+    "apk_sha256": "573AB5CCBCD5BAB073C3EDB90BA45C0D37CA689187BA72F167EB431FA6780C05",
+    "verification": "apksigner verify --verbose --print-certs",
+    "v2_signature_verified": true,
+    "reported_signer_certificate_sha256": "81A8E13FD04A2AB0B94E6229D9D6D9CAF67E93A6050E315140B69F529FDEC572",
+    "matches_attestation_application_id": true,
+    "owner_supplied_request_value": "81A8E13FD04A2AB0B94E6229D9D6CAF67E93A6050E315140B69F529FDEC572",
+    "owner_supplied_request_value_valid_sha256": false,
+    "discrepancy_disposition": "FAIL_CLOSED_RETAIN_CORRECTED_SOURCE_OBSERVED_VALUE"
+  },
+  "device_presence": {
+    "observed_at_utc": "2026-11-01T23:05:39.7847388Z",
+    "pnp_android_samsung_adb_mtp_named_rows": 0,
+    "pnp_wpd_rows": 1,
+    "pnp_wpd_interpretation": "UNRELATED_F_USB_STORAGE_NOT_ANDROID_EVIDENCE",
+    "adb_path": "C:\\Users\\iamhu\\AppData\\Local\\RootBrainDevelopment\\R017_Toolchain\\sdk\\platform-tools\\adb.exe",
+    "adb_devices_l": "NO_DEVICES_ATTACHED",
+    "adb_get_state": "ERROR_NO_DEVICES_OR_EMULATORS_FOUND",
+    "current_device_key_possession": "NOT_OBSERVED",
+    "interpretation": "CURRENT_WINDOWS_OBSERVATION_ONLY_NOT_GLOBAL_PHONE_ABSENCE",
+    "mutation": false,
+    "prompts_or_biometrics": false
+  },
+  "resources": {
+    "computer": "THE_LAUNCHPAD",
+    "physical_memory_gib": 7.65,
+    "free_memory_gib_observed": 0.80,
+    "parallel_resident_hardware_or_witness_service_started": false
+  },
+  "digest_discrepancy": {
+    "claim": "81A8E13FD04A2AB0B94E6229D9D6CAF67E93A6050E315140B69F529FDEC572",
+    "claim_hex_length": 62,
+    "actual_attested_and_r025_value": "81A8E13FD04A2AB0B94E6229D9D6D9CAF67E93A6050E315140B69F529FDEC572",
+    "actual_hex_length": 64,
+    "result": "INPUT_CLAIM_REJECTED_UNTIL_CORRECTED_SOURCE_BOUND_VALUE_CONFIRMED"
+  },
+  "future_challenge_protocol": {
+    "status": "PREPARED_NOT_EXECUTED",
+    "purpose": "M001_EXISTING_EVENT_WITNESS_POSSESSION_PROOF",
+    "domain_separator": "BG:M001:WITNESS_POSSESSION:v1",
+    "nonce": "VERIFIER_GENERATED_CSPRNG_32_BYTES_AT_FUTURE_GATE",
+    "bindings": ["root_id", "existing_event_id", "existing_event_sha256", "epoch", "generation", "attested_leaf_spki_sha256", "purpose", "issued_at", "expires_at"],
+    "verification": ["leaf_signature", "chain_signatures", "google_root_membership", "revocation", "StrongBox_levels", "package_and_signing_identity", "locked_verified_boot", "nonce_expiry_purpose", "exact_M001_binding"],
+    "receipt_scope": "OWNER_LOCAL_NONCANONICAL_PUBLIC_RECEIPT_ONLY",
+    "does_not_establish": ["monotonic_witness_head", "issuer_custody", "registrar_adoption", "root_native_currentness"]
+  },
+  "acceptance_states": {
+    "SOURCE_QUALIFIED": true,
+    "HARDWARE_CAPABILITY_OBSERVED": true,
+    "ARCHIVED_STRONGBOX_ATTESTATION_VERIFIED": true,
+    "CURRENT_DEVICE_KEY_POSSESSION_VERIFIED": false,
+    "PROTECTED_ISSUER_CUSTODY_VERIFIED": false,
+    "INDEPENDENT_MONOTONIC_WITNESS_VERIFIED": false,
+    "PROTECTED_REGISTRAR_ADOPTION_VERIFIED": false,
+    "ROOT_NATIVE_CURRENTNESS_ESTABLISHED": false
+  },
+  "package_outputs": {
+    "readme": {
+      "path": "work/MRS3_M001_ISSUER_WITNESS_R023_ISOLATED/README_READ_FIRST_R023.md",
+      "sha256": "FBAC7B606A1DB572CBE3A0FCD354E9765B99ACF58011017C4EDFE9B142D3B276"
+    },
+    "report": {
+      "path": "work/MRS3_M001_ISSUER_WITNESS_R023_ISOLATED/R023_ARCHIVED_STRONGBOX_VERIFICATION_REPORT_R001.md",
+      "sha256": "2F1CC15624AFE1AF496FD719A6739CDC29AC134CFC4AC776B40474C560B9B867"
+    },
+    "verifier": {
+      "path": "work/MRS3_M001_ISSUER_WITNESS_R023_ISOLATED/verify_r023_archived_strongbox.py",
+      "sha256": "F36088C0B8DF9EC24FCDE3CB41E3633C96A4D567AF86D9C3F20E930DD2611A7C"
+    }
+  },
+  "human_gate": {
+    "status": "NOT_ACTIONABLE_DEVICE_NOT_OBSERVED",
+    "operation": "ONE_OWNER_APPROVED_NONCANONICAL_ANDROID_WITNESS_POSSESSION_PROOF",
+    "scope": ["one fresh verifier-issued challenge", "one existing-key public signature", "no new key", "no enrollment", "no APK install", "no app-data clear", "no Founder signing", "no Root Store mutation", "no Witness-head advancement", "no registrar adoption"],
+    "fail_closed_on": ["identity mismatch", "malformed certificate identity", "revoked_or_stale_chain", "expired_or_replayed_nonce", "uncertain_callback", "device_loss", "any protected Root/PB effect"]
+  },
+  "disposition": {
+    "protected_effects": false,
+    "root_m001_preserved": true,
+    "project_brain_subordinate": true,
+    "mcp_v032_preserved": true,
+    "next_eligible_action": "After device availability and corrected 64-character signer identity are independently established, present the exact one-operation owner gate; otherwise retain archived evidence and continue no-effect trust reconciliation."
+  }
+}

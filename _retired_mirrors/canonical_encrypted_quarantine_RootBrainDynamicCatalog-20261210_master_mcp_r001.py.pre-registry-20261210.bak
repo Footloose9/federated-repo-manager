@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Fabrica Ultima single-master MCP successor.
+
+This is one transport/router, not a second authority plane. The incumbent
+Project Brain bridge remains the canonical authority/coordination consumer.
+Spartan is exposed only through its selected read-only adapter routes.
+Historical/candidate MCP servers remain non-selected and are not promoted.
+"""
+from __future__ import annotations
+import argparse, hashlib, json, sys
+from pathlib import Path
+
+BRIDGE_ROOT = Path(r"C:\Users\iamhu\OpenClaw\project-brain-local-services\immutable-runtime\project-brain-mcp\fa21b61730b54ce6")
+SPARTAN_ADAPTER_ROOT = Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\HERMES_SPARTAN_READONLY_MCP_ADAPTER_R001_20261130")
+if str(BRIDGE_ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(BRIDGE_ROOT / "tools"))
+if str(BRIDGE_ROOT) not in sys.path:
+    sys.path.insert(0, str(BRIDGE_ROOT))
+if str(SPARTAN_ADAPTER_ROOT) not in sys.path:
+    sys.path.insert(0, str(SPARTAN_ADAPTER_ROOT))
+
+import pb_local_bridge_mcp_stdio as bridge
+from spartan_mcp_adapter import run_route
+
+MASTER_NAME = "fabrica-master-mcp"
+MASTER_GENERATION = "FABRICA_MASTER_MCP_SUCCESSOR_R001"
+MASTER_INFO = {
+    "name": MASTER_NAME,
+    "version": "R001",
+    "toolSurfaceGeneration": MASTER_GENERATION,
+}
+SPARTAN_TOOLS = {
+    "spartan_worker_status": "Read current source-bound Spartan worker orientation.",
+    "spartan_worker_selftest": "Run Spartan's existing read-only causal preflight self-test.",
+    "spartan_source_selftest": "Run Spartan's existing source-map read-only self-test.",
+    "spartan_handshake": "Perform a bounded read-only handshake across the selected Spartan route.",
+}
+
+
+def _spartan_defs():
+    return [
+        {
+            "name": name,
+            "description": desc,
+            "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+            "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
+        }
+        for name, desc in SPARTAN_TOOLS.items()
+    ]
+
+
+def _components(root: Path):
+    paths = bridge.bridge_paths(root)
+    coordination = bridge.McpCoordinationTools(
+        paths=bridge.coordination_paths(root), enabled=True,
+    )
+    developer_continuity = bridge.DeveloperContinuityTools(
+        runtime_manifest=paths.portal.runtime_manifest,
+        worker_presence_store=bridge.coordination_paths(root).worker_presence_store,
+        continuity_store=paths.developer_continuity_store or (root / "project-brain-local-services/developer-continuity/PB_DEVELOPER_CONTINUITY_CHECKPOINTS.sqlite"),
+        enabled=False,
+    )
+    executor_authority = bridge.McpExecutorAuthorityTools(bridge.ExecutorAuthorityPaths(
+        runtime_manifest=root / "project-brain-runtime/fresh-genesis-v1/PB_RUNTIME_EPOCH_CURRENT.json",
+        worker_presence_store=root / "project-brain-local-services/worker-presence/worker-presence.sqlite",
+        catalog_binding=root / "project-brain-local-services/hive/PB_LOCAL_HIVE_CATALOG_BINDING.json",
+        intent_liveness=root / "project-brain-local-services/hive/state/PB_LOCAL_HIVE_INTENT_LIVENESS_CURRENT.json",
+        human_gate_catalog_binding=root / "project-brain-local-services/hive/PB_LOCAL_HIVE_CATALOG_BINDING.json",
+        human_gate_decisions_dir=root / "project-brain-local-services/portal/human-gates/decisions",
+    ))
+    lease_custody = bridge.McpLeaseCustodyTools(paths=bridge.LeaseCustodyPaths(
+        runtime_manifest=root / "project-brain-runtime/fresh-genesis-v1/PB_RUNTIME_EPOCH_CURRENT.json",
+        worker_presence_store=root / "project-brain-local-services/worker-presence/worker-presence.sqlite",
+        catalog_binding=root / "project-brain-local-services/hive/PB_LOCAL_HIVE_CATALOG_BINDING.json",
+        human_gate_decisions_dir=root / "project-brain-local-services/portal/human-gates/decisions",
+    ))
+    return paths, coordination, executor_authority, lease_custody, developer_continuity
+
+
+def _base_defs(coordination, executor_authority, lease_custody, developer_continuity):
+    return bridge.tool_defs(coordination, executor_authority, lease_custody, developer_continuity) + _spartan_defs()
+
+
+def _fingerprint(defs):
+    return hashlib.sha256(json.dumps(defs, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _meta(defs):
+    return {
+        bridge.SERVER_INFO_META_KEY: MASTER_INFO,
+        "projectBrain/toolSurfaceGeneration": MASTER_GENERATION,
+        "projectBrain/toolSurfaceFingerprint": _fingerprint(defs),
+    }
+
+
+def _spartan_call(name):
+    if name == "spartan_worker_status":
+        return run_route("worker", "status")
+    if name == "spartan_worker_selftest":
+        return run_route("worker", "selftest")
+    if name == "spartan_source_selftest":
+        return run_route("source", "selftest")
+    if name == "spartan_handshake":
+        return {
+            "schema": "BG_ROOT_M001_HERMES_SPARTAN_READONLY_HANDSHAKE_V1",
+            "authority_effect": "NONE",
+            "native_root_accepted": False,
+            "protected_effects": 0,
+            "selected_source_modified": False,
+            "results": [
+                run_route("worker", "status"),
+                run_route("worker", "selftest"),
+                run_route("source", "selftest"),
+            ],
+        }
+    raise ValueError("MASTER_SPARTAN_ROUTE_NOT_FOUND")
+
+
+def _response_for_spartan(rid, name, modern):
+    try:
+        result = _spartan_call(name)
+        good = result.get("status") in {"PASS", "UNAVAILABLE", "FOUND_AND_VERIFIED", "NOT_FOUND", "RECONCILED"}
+        payload = bridge.ok_result(result, modern=modern) if good else bridge.err_result(result, modern=modern)
+        payload.setdefault("_meta", {}).update(_meta(_MASTER_DEFS))
+        return bridge.rpc_result(rid, payload)
+    except Exception as exc:
+        return bridge.rpc_error(rid, -32050, "Master Spartan route failed", {"reason": type(exc).__name__ + ":" + str(exc)})
+
+
+_MASTER_DEFS = []
+
+
+def handle(req, root, paths, coordination, executor_authority, lease_custody, developer_continuity):
+    global _MASTER_DEFS
+    _MASTER_DEFS = _base_defs(coordination, executor_authority, lease_custody, developer_continuity)
+    if not isinstance(req, dict) or req.get("jsonrpc") != "2.0":
+        return bridge.rpc_error(req.get("id") if isinstance(req, dict) else None, -32600, "Invalid Request")
+    method = req.get("method")
+    rid = req.get("id")
+    params = req.get("params") or {}
+    requested = params.get("_meta", {}).get(bridge.PROTOCOL_META_KEY) if isinstance(params.get("_meta"), dict) else None
+    modern = requested == bridge.MODERN_PROTOCOL
+    if requested is not None and requested not in bridge.SUPPORTED_PROTOCOLS:
+        return bridge.rpc_error(rid, -32022, "Unsupported protocol version", {"supported": list(bridge.SUPPORTED_PROTOCOLS), "requested": requested})
+    if method == "server/discover":
+        return bridge.rpc_result(rid, {
+            "resultType": "complete",
+            "supportedVersions": list(bridge.SUPPORTED_PROTOCOLS),
+            "capabilities": {"tools": {}},
+            "instructions": "Fabrica master MCP. Project Brain is the canonical authority/coordination consumer; Spartan routes are read-only orientation/self-tests. MCP availability grants no authority.",
+            "ttlMs": 0,
+            "cacheScope": "private",
+            "_meta": _meta(_MASTER_DEFS),
+        })
+    if method == "initialize":
+        proposed = params.get("protocolVersion")
+        negotiated = proposed if proposed == bridge.LEGACY_PROTOCOL else bridge.LEGACY_PROTOCOL
+        return bridge.rpc_result(rid, {
+            "protocolVersion": negotiated,
+            "capabilities": {"tools": {"listChanged": False}},
+            "toolSurfaceGeneration": MASTER_GENERATION,
+            "serverInfo": MASTER_INFO,
+            "instructions": "One local master MCP transport over the incumbent Project Brain bridge plus selected Spartan read-only routes. Candidate/native status remains separate.",
+        })
+    if method in {"notifications/initialized", "notifications/cancelled"}:
+        return None
+    if method == "ping":
+        return bridge.rpc_result(rid, bridge._complete_result({}, modern=modern))
+    if method == "tools/list":
+        out = bridge._complete_result({"tools": _MASTER_DEFS}, modern=modern, cacheable=modern, coordination=coordination)
+        out["_meta"] = _meta(_MASTER_DEFS)
+        return bridge.rpc_result(rid, out)
+    if method == "tools/call" and str(params.get("name") or "") in SPARTAN_TOOLS:
+        return _response_for_spartan(rid, str(params.get("name")), modern)
+    return bridge.handle(req, paths, coordination, executor_authority, lease_custody, developer_continuity)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=r"C:\Users\iamhu\OpenClaw")
+    ap.add_argument("--enable-coordination-writes", action="store_true")
+    ns = ap.parse_args()
+    root = Path(ns.root)
+    paths, coordination, executor_authority, lease_custody, developer_continuity = _components(root)
+    coordination.enabled = bool(ns.enable_coordination_writes)
+    for raw in sys.stdin:
+        raw = raw.strip()
+        if not raw:
+            continue
+        try:
+            req = json.loads(raw)
+            resp = handle(req, root, paths, coordination, executor_authority, lease_custody, developer_continuity)
+        except Exception as exc:
+            resp = bridge.rpc_error(None, -32603, "Internal error", {"reason": type(exc).__name__ + ":" + str(exc)})
+        if resp is not None:
+            sys.stdout.write(json.dumps(resp, separators=(",", ":")) + "\n")
+            sys.stdout.flush()
+
+if __name__ == "__main__":
+    main()

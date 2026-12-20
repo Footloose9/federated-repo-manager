@@ -1,0 +1,16 @@
+{
+  "status": "PASS_FOUNDATION_ENTRYPOINT_READBACK",
+  "commit": "da16ab26b1770a502a2de5f6e8e0029e09219b7b",
+  "files": {
+    "AGENTS.md": "54F06028D0A4306E1F0348A7948285697ACB7955C04E95F6E5E7988F6AAB4B0A",
+    "Knowledge/FABRICA_ULTIMA_MASTER_DESIGN.md": "A64C8B9C52083C1A156BE0D69142F557D45E1842C38BDC5C62D6A1A7E02C6191"
+  },
+  "governing_source_unchanged": true,
+  "startup_unchanged": true,
+  "startup_link_verified": true,
+  "recovery": "R:\\FabricaUltima\\quarantine\\CleanSemanticCore_20261213\\FoundationContinuity",
+  "pending": [
+    " M Knowledge/START_HERE.md"
+  ],
+  "native_adoption": "NOT_ESTABLISHED"
+}

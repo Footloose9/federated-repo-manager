@@ -1,0 +1,57 @@
+{
+  "schema": "BG_R021_KEY_CREATION_OUTCOME_RECOVERY_V1",
+  "date": "2026-11-02",
+  "authorization": {
+    "gate_sha256": "E4CBE9E3D020EA6C44AA64C0D0FE4D50BEE0C207A878BADC5B506A4DD93C0E32",
+    "scope": "ONE_RESTRICTED_PROJECT_BRAIN_TUNNELS_READ_USE_KEY",
+    "fresh_action_time_authorization_received": true
+  },
+  "browser_identity": {
+    "url": "https://platform.openai.com/settings/organization/api-keys",
+    "organization": "Personal Organization",
+    "project": "Project Brain",
+    "identity_readback": true
+  },
+  "requested_key": {
+    "name": "R021 temporary staging tunnel runtime",
+    "owner": "You",
+    "expiration": "1 day",
+    "permissions": "Restricted",
+    "tunnels": ["Read", "Use"],
+    "other_permissions": []
+  },
+  "creation_attempt": {
+    "submissions_authorized": 1,
+    "submissions_attempted": 1,
+    "browser_action_outcome": "CONTROL_SURFACE_LOST_AT_SUBMISSION",
+    "secret_observed": false,
+    "secret_captured": false,
+    "secret_exposed": false,
+    "retry_performed": false
+  },
+  "fresh_inventory_verification": {
+    "inventory_url": "https://platform.openai.com/settings/organization/api-keys",
+    "visible_key_count": 5,
+    "target_name_results": 0,
+    "target_key_present": false,
+    "definitive_state": "KEY_ABSENT_AFTER_SINGLE_ATTEMPT",
+    "inventory_readback": true
+  },
+  "effects": {
+    "restricted_key_created": false,
+    "staging_tunnel_started": false,
+    "r021_service_started": false,
+    "auth0_changed": false,
+    "chatgpt_app_created": false,
+    "root_or_pb_protected_effect": false,
+    "production_connectors_changed": false,
+    "paid_cost_usd": 0
+  },
+  "next_gate": {
+    "state": "CREDENTIAL_CREATION_REQUIRES_PLATFORM_CONTROL_RECOVERY",
+    "required_action": "Reconnect a browser control surface that can submit the configured key form and return a post-submit inventory readback; do not use an API-key creation endpoint or click again until a new explicit authorization is supplied.",
+    "pending_staging_effect": "Create disposable DACL-restricted ES256 receipt custody and start only the existing staging tunnel plus R021 service after a valid runtime key is securely available."
+  },
+  "root_authority": "NONE_NOT_ESTABLISHED",
+  "protected_state": "UNCHANGED"
+}

@@ -1,0 +1,83 @@
+{
+  "checkpoint_is_approval_gate": false,
+  "classification": "OWNER_LOCAL_WORKFLOW_DIRECTIVE_AND_NONCANONICAL_CONSUMER_CANDIDATE",
+  "default": "CONTINUE_NEXT_ELIGIBLE_INCREMENT_WITHOUT_NEW_OWNER_PROMPT",
+  "duration": "UNTIL_EXPLICIT_HUMAN_PRINCIPAL_SUPERSESSION",
+  "native_root_accepted": false,
+  "new_permission_or_lease": false,
+  "owner_quote": "You can move from increment to increment all the way to reach a human gate and make sure that that's part of this new process",
+  "policy_id": "PRINCIPLE:SKELETON_FIRST:CONTINUOUS_INCREMENT_EXECUTION",
+  "r011_advisory": {
+    "EMPTY_SCOPED_CANDIDATE": "RECHECK_EXISTING_PORTFOLIO_FRONTIER",
+    "HOLD_CUSTODY_CARDINALITY_CONFLICT": "REPAIR_OR_RECONCILE_EXISTING_CUSTODY",
+    "HOLD_EFFECT_RECONCILIATION": "RECONCILE_EXISTING_EFFECT_BEFORE_RETRY",
+    "HOLD_EXISTING_RESERVED_CLAIM": "RESUME_OR_RECLAIM_ONLY_THROUGH_EXISTING_CUSTODY",
+    "NO_ELIGIBLE_WORK_IN_SCOPED_CANDIDATE": "RECHECK_EXISTING_PORTFOLIO_FRONTIER",
+    "PENDING_REQUIRES_EXISTING_ROOT_CLAIM_GATE": "CONTINUE_THROUGH_EXISTING_ROOT_CLAIM_GATE"
+  },
+  "report_is_approval_gate": false,
+  "required_after_increment": [
+    "Verify actual acceptance or record exact refusal",
+    "Persist exact evidence, recovery anchor, collision scope and next material dependency",
+    "Refresh existing Root admission/priority and resource observations when relevant",
+    "Continue the next permitted noncolliding dependency within available execution capability",
+    "On obstacle or refusal, preserve exact cause and recovery anchor; refer to incumbent repair if present, otherwise propose bounded correction through existing PPD and custody; verify and preserve the reusable lesson before continuation."
+  ],
+  "revision": 2,
+  "schema": "BG_OWNER_CONTINUOUS_INCREMENT_EXECUTION_POLICY_V1",
+  "selected_enforcement": false,
+  "sources": {
+    "ROOT_M001_R063_STANDING_CONVERGENCE_NO_G2_BLOCK_20261123_J7P5\\R063_STANDING_CONVERGENCE_AUTHORIZATION.json": "23C5FABC095024B8760535A32B6B15A4616474B7AEDF36E44B3082DD14797780",
+    "ROOT_M001_SKELETON_FIRST_CUSTODY_SF3_20261125_Q7V4\\ROOT_WORK.json": "5EE37CA6200F9194002CBA1982FEC0957C8A6CC40869144AF832D04283702055",
+    "ROOT_M001_SKELETON_FIRST_CUSTODY_SF3_20261125_Q7V4\\candidate\\src\\root_local_next_work_projection_r011.py": "655CD6F121853E4ED2CEEE11CED6EEF0205A9D7036EB5FDCA10BE5D84E680DD9",
+    "ROOT_M001_SKELETON_FIRST_OPERATING_PRINCIPLE_R001_20261125_V4K8\\SKELETON_FIRST_OPERATING_PRINCIPLE.json": "0A60954372909498EE7FFF00CA0159C99EAE4DC067CA74953AECD1DAD3585A01",
+    "ROOT_OWNER_PROGRESS_CONTINUITY_PROTOCOL_R002_20261029.json": "E40F11562DE3A41331543DAA6C079F5C2F57E2CA1FB79D9C47794A3D177AE386",
+    "ROOT_OWNER_PROGRESS_CONTINUITY_PROTOCOL_R002_20261029.md": "53B3F43597F2AA6E2AD4761FF75B8DC4A66B0541348061DD60A3D4D79346DBA3",
+    "ROOT_M001_CONTINUOUS_INCREMENT_EXECUTION_R001_20261125_Q8M4/candidate/CONTINUOUS_INCREMENT_EXECUTION_POLICY.json": "05672E39E3D239D2DF2D0BF371E00095098178BB166C84E16EBD90D92999ACC1",
+    "ROOT_M001_R012_OWNER_ORDINARY_OPERATION_DIRECTION_20261126/OWNER_OBSTACLE_IS_PATH_ADDENDUM.json": "11AD6F14EBCC3CD87899F2D72ADFD8EC54676EC419EC7B8D48F0947688A457E9",
+    "work/ROOT_M001_R013_WORKER_OBSTACLE_DOCTRINE_CHECKIN_20261127/SKELETON_FIRST_OPERATING_PRINCIPLE.json": "3F14C426488C8B4894C0222A0FAC2BBD25E81CD5D2B8B7B89F39045D9DE5225F"
+  },
+  "stop_and_escalate": {
+    "explicit_stop": "Honor Human Principal request to stop, report only, or stop after each increment.",
+    "host_or_resource_limit": "Preserve exact handoff and report actual interface/time/resource limitation; do not promise indefinite execution or unverified background work.",
+    "human_gate": "Current concrete owner decision is necessary for the intended effect, with verified prerequisites, exact failing authority/effect predicate, scope, risk and choices. Stop that effect; do not equate a local technical hold with a portfolio-wide veto.",
+    "mission_complete": "Return verified end-to-end result; no artificial further work.",
+    "no_eligible_work": "Reconcile existing custody and inspect the real PPD frontier and side lanes; if all permitted work unavailable, preserve a technical hold, not a fabricated Human Gate."
+  },
+  "supersedes": "R002 only insofar as progress reporting was interpreted as requiring a new owner instruction at ordinary increment boundaries. R063 permission and SF1 effect-specific integrity remain unchanged.",
+  "worker_propagation": [
+    "At initialization, claim, completion, recovery and resume read current principle and owner workflow through incumbent focus and custody contracts; record actual loaded digest.",
+    "Use existing PPD/Foreman/executor/librarian, not a second scheduler; select next dependency only under existing admission and collision checks.",
+    "Bound repeated same-cause repair by observed progress and host resources; change strategy or continue independent eligible work instead of spinning.",
+    "Never infer authority, native acceptance, or global work exhaustion from this directive.",
+    "At every worker check-in, claim, execution checkpoint, completion, recovery and resume, read the existing Skeleton First and R003 doctrine: The obstacle is the path. Record actual loaded source identity when observed; no invented acknowledgement.",
+    "Activate existing Doctor, TraceGap, Gadfly, SCM, PPD, Foreman, Brain Code and Librarian only through current admitted scope. Resolve causal dependencies rather than treating ordinary technical holds as requests for owner instructions."
+  ],
+  "obstacle_is_path": {
+    "maxim": "The obstacle is the path.",
+    "scope": "ALL_EXISTING_ROOT_FABRICA_WORKERS_INCLUDING_SPARTAN_300_AND_GADFLY_WITHIN_ADMITTED_SCOPE",
+    "duration": "UNTIL_EXPLICIT_HUMAN_PRINCIPAL_SUPERSESSION",
+    "at": [
+      "CHECK_IN",
+      "CLAIM",
+      "EXECUTION_CHECKPOINT",
+      "COMPLETION",
+      "RECOVERY",
+      "RESUME"
+    ],
+    "method": [
+      "Observe and preserve the exact obstacle, evidence, effect and recovery anchor.",
+      "Diagnose the causal dependency with existing Doctor, TraceGap, Gadfly and SCM. Deduplicate against incumbent repair work.",
+      "Use existing PPD and custody to choose the next eligible bounded correction. Prefer qualified local resources; use authorized fallback resources within existing limits.",
+      "Repair existing implementations in permitted scope, independently verify and settle the actual result, and preserve reusable lessons through Librarian.",
+      "Continue the next eligible increment without routine owner or ChatGPT prompts. If the intended effect is blocked, reconcile or pursue independent eligible work; never replay an uncertain effect."
+    ],
+    "boundaries": [
+      "Competence improvement is not permission expansion. Honor explicit stops, collision and resource limits, source integrity, existing effect authority, privacy, recovery and independent verification.",
+      "An obstacle may expose a legitimate boundary. Do not bypass it, grant yourself privileges, modify protection to obtain a refused effect, or create a second scheduler.",
+      "Reading a directive, index membership, a passing fixture or a heartbeat is not actual worker admission, effect acceptance or operational activation."
+    ],
+    "authority_effect": "NONE",
+    "existing_admission_required": true
+  }
+}

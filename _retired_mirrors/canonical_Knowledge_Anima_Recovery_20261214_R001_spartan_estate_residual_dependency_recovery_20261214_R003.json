@@ -1,0 +1,28 @@
+{
+  "summary": {
+    "candidate_groups": 35374,
+    "group_statuses": {
+      "recovered_historical_identity": 35374
+    },
+    "verified_payload_bytes": 109448512,
+    "newly_published_bytes": 109448512,
+    "productive_epochs": 586,
+    "observed_peak_groups_per_second": 66.8905814333841,
+    "observed_peak_concurrency": 8,
+    "mean_completed_wave_rate": 9.098639595946155,
+    "scope": "Exact disjoint manifest acquisition; historical content custody, not complete path restoration or retirement authority."
+  },
+  "journal": {
+    "sha256": "66ee9a4a7d696c79e2d82143cbdd2dbb3dbd2970196edc03c33618788c9ef2ca",
+    "bytes": 36076395
+  },
+  "observation": {
+    "sha256": "d7d8baaffd7bb46b51e7b664c6150e830237b19f6ec8d490419a7a0b6e73205f",
+    "bytes": 968
+  },
+  "checkpoint": {
+    "sha256": "fd1493c46950bcc0c666f3a7b3df591c9fbe876d9b6f5a8ddee123b579bb0c49",
+    "bytes": 571121
+  },
+  "cold_readback": true
+}

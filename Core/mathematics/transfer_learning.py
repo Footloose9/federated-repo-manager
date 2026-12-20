@@ -6,7 +6,7 @@ learning based on category theory and type theory foundations.
 from __future__ import annotations
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Any, Generic, TypeVar, Callable, Optional
+from typing import Any, ClassVar, Generic, TypeVar, Callable, Optional
 from enum import Enum
 from collections.abc import Sequence
 import json
@@ -50,6 +50,22 @@ class CapabilityMorphism:
     transfer_function: Callable[[Any], Any]
     fidelity: float = 1.0  # 0.0 to 1.0, measures transfer quality
     metadata: dict[str, Any] = field(default_factory=dict)
+
+    # Neutral prior for born-but-unexercised morphisms. Not evidence.
+    UNPROVEN_PRIOR: ClassVar[float] = 0.5
+
+    @property
+    def proven(self) -> bool:
+        """Whether fidelity was measured by exercise, not invented at birth.
+
+        New stubs are born unproven (fidelity is a prior, hash, or discounted
+        analogy - none of those are measurements). The exercise step in
+        AutonomousReconciliationEngine.run_cycle probes unproven morphisms and
+        sets metadata['proven']=True with a measured fidelity. Legacy persisted
+        morphisms lack the marker and are treated as unproven: their fidelity
+        is inherited invention, replaced by measurement when exercised.
+        """
+        return bool(self.metadata.get('proven', False))
     
     def compose(self, other: 'CapabilityMorphism') -> 'CapabilityMorphism':
         """Compose two capability morphisms.
@@ -74,6 +90,9 @@ class CapabilityMorphism:
                 **self.metadata,
                 **other.metadata,
                 'composed_from': [self.source_capability.name, other.target_capability.name],
+                # Composition inherits parent fidelity mathematically but the
+                # composite itself has never been exercised: born unproven.
+                'proven': False,
             }
         )
     

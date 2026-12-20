@@ -1,0 +1,45 @@
+{
+  "schema": "BG_ROOT_M001_SPARTAN_SCM_ONE_RUNTIME_UNDERSTANDING_R001",
+  "understanding_status": "UNDERSTANDS_HIERARCHY_AND_TARGET_PARTIALLY_ACTIVATED",
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "selected_source_modified": false,
+  "interpretation": {
+    "human_principal": "sole governing authority",
+    "original_root_m001": "delegated software coordinator and intended single logical choke point",
+    "fabrica_ultima": "all integrated software inside Root",
+    "project_brain": "subordinate typed constituent/donor, not Root governor",
+    "spartan_scm": "deterministic proof/learning stage inside the composite OS",
+    "selected_software": "should converge through the existing incumbent runtime path, not through a second Store/scheduler/authority plane"
+  },
+  "what_spartan_understands": [
+    "One Root/Fabrica hierarchy",
+    "Source identity and exact generation matter",
+    "SCM evidence is not automatically real-world truth",
+    "Selected integration requires incumbent consumer, CAS, rollback, and effect-owner acceptance",
+    "Self-healing means measured corrective learning and source-safe repair, not self-issued authority"
+  ],
+  "cold_proof_results": {
+    "scm_r021_tests": 38,
+    "scm_r021_status": "PASS_READ_ONLY_CROSS_COMPONENT_OPERATION__HOLD_GENUINE_HUMAN_GOLD",
+    "spartan_s0_tests": 18,
+    "spartan_status": "PASS_OWNER_LOCAL_R001_PROOF_AND_FINITE_WORLD_SHADOW_ONLY",
+    "spartan_status_command": "PASS_SOURCE_PIN_ONLY",
+    "scm_authority_effect": "NONE",
+    "spartan_native_root_accepted": false
+  },
+  "integration_admission": {
+    "status": "PASS_OWNER_LOCAL_ROUTING_ONLY",
+    "corrective_learning": "PASS_OWNER_LOCAL_CORRECTIVE_LEARNING_GATE",
+    "proposal_sha256": "D44C2FA1E7BDD4E365A4AB66DB7BB7922E4D0CB73A3DB3C73019D0174DA9B2F6",
+    "consumer": "Existing OneHub/Brain Code/TraceGap incumbent path"
+  },
+  "remaining_p8_hold": [
+    "selected runtime consumer binding not deployed",
+    "incumbent integrator/effect-owner receipt required",
+    "native Root acceptance/issuer-Witness-registrar acceptance not established",
+    "SCM R020 genuine human gold gate remains held",
+    "model inference/training promotion not enabled"
+  ],
+  "next_execution": "Continue the admitted owner-local composite quantum through existing consumers and exact integration tests; hold only P8 protected/selected runtime effects until their effect-owner receipt exists."
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "BG_ROOT_M001_COMPOSITE_FABRICA_ULTIMA_ASSIMILATION_R001_20261201",
+  "status": "PASS_UNIFIED_COMPOSITE_RUNTIME_ENVELOPE_OWNER_LOCAL_NATIVE_BOUNDARIES_EXPLICIT",
+  "system_id": "ARIADNE:ORIGINAL_ROOT_M001:FABRICA_ULTIMA_OPERATIONAL_CONVERGENCE",
+  "faculties_in_one_envelope": [
+    "Hermes",
+    "semantic faculty",
+    "Nemotron",
+    "GADFLY",
+    "SCM",
+    "Anima",
+    "Cyclops",
+    "PPD",
+    "Pneuma",
+    "Librarian provenance",
+    "lineage learning",
+    "Human Principal boundary"
+  ],
+  "single_composite_consumer": true,
+  "new_control_plane_created": false,
+  "ledger_created": false,
+  "dispatcher_created": false,
+  "verified_tests": "24/24 PASS",
+  "runtime_envelope_sha256": "7B96C81E4035584AB555CE10589FE35C3BF564F8A058F4BAC6B476438BAEB816",
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "protected_effects": 0,
+  "human_gate_state": {
+    "question_packet_present": true,
+    "native_control_plane_actionable_gate_count": 0,
+    "decision": "PENDING"
+  },
+  "next_step": "When the incumbent C04/M060 native admission gate becomes actionable, present the typed Human Principal question; until then continue owner-local source-safe work and Pneuma continuity."
+}

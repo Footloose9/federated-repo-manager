@@ -231,12 +231,18 @@ class MetaTransferLearner(Generic[T]):
     transfer_engine: TransferEngine
     experience_buffer: list[tuple[CapabilityMorphism, T, T, float]] = field(default_factory=list)
     
+    # Resource bound on retained experience history. Not a learning gate: new
+    # experiences are always retained; only the oldest history is evicted.
+    MAX_EXPERIENCES: int = 25000
+
     def learn_from_experience(
         self, morphism: CapabilityMorphism, input_data: T, output_data: T,
         success_score: float
     ) -> None:
-        """Retain each experience as it occurs, without artificial count gates."""
+        """Retain each experience as it occurs; history is ring-bounded at MAX_EXPERIENCES."""
         self.experience_buffer.append((morphism, input_data, output_data, success_score))
+        if len(self.experience_buffer) > self.MAX_EXPERIENCES:
+            del self.experience_buffer[:-self.MAX_EXPERIENCES]
     
     def _evolve_morphisms(self) -> list:
         """Project all observed scores by actual morphism instance.
@@ -254,6 +260,96 @@ class MetaTransferLearner(Generic[T]):
             for morphism, scores in grouped.values()
         ]
     
+    def discover_analogical_transfers(
+        self,
+        max_discoveries: int = 200,
+        min_evidence: int = 2,
+        discount: float = 0.8,
+        priority_targets: Optional[set] = None,
+        rotation_offset: int = 0,
+    ) -> list[CapabilityMorphism]:
+        """Discover NEW morphisms by analogical transfer, mined from experience.
+
+        For each faculty pair (A, B) with >= min_evidence existing cross-faculty
+        morphisms, hypothesize morphisms between capability pairs (a in A, b in B)
+        that have NO existing morphism. Fidelity is the mean of the analogical
+        evidence times a discount - it is an inference from observed transfers,
+        never inflated. priority_targets (capability names, e.g. detected gaps)
+        are discovered first. rotation_offset rotates the scan across faculty
+        pairs so coverage spreads across cycles.
+        """
+        engine = self.transfer_engine
+        index = engine.capability_index
+
+        # 1. Faculty-pair evidence from existing morphisms
+        pair_stats = {}  # (facA, facB) -> [fidelities]
+        pair_stats_proven = {}  # same, measured-only
+        for morph_list in engine.morphisms.values():
+            for m in morph_list:
+                fa = m.source_capability.faculty
+                fb = m.target_capability.faculty
+                if fa and fb and fa != fb:
+                    pair_stats.setdefault((fa, fb), []).append(m.fidelity)
+                    if m.proven:
+                        pair_stats_proven.setdefault((fa, fb), []).append(m.fidelity)
+        # Evidence over placeholders: unproven 0.5 priors dilute the mean.
+        # Use measured-only stats where a pair has any, else the raw stats.
+        for pair, fids in pair_stats_proven.items():
+            pair_stats[pair] = fids
+
+        strong_pairs = [
+            (pair, sum(fids) / len(fids))
+            for pair, fids in pair_stats.items()
+            if len(fids) >= min_evidence
+        ]
+        strong_pairs.sort(key=lambda x: -x[1])
+        if not strong_pairs:
+            return []
+
+        # 2. Capabilities grouped by faculty
+        by_faculty = {}
+        for name, cap in index.items():
+            if cap.faculty:
+                by_faculty.setdefault(cap.faculty, []).append(cap)
+
+        # 3. Hypothesize missing morphisms, strongest evidence first
+        discovered = []
+        n_pairs = len(strong_pairs)
+        for step in range(n_pairs):
+            (fa, fb), mean_fid = strong_pairs[(step + rotation_offset) % n_pairs]
+            srcs = by_faculty.get(fa, [])
+            tgts = by_faculty.get(fb, [])
+            if not srcs or not tgts:
+                continue
+            fid = round(mean_fid * discount, 4)
+            ordered_tgts = sorted(
+                tgts,
+                key=lambda t: (0 if (priority_targets and t.name in priority_targets) else 1,
+                               t.name))
+            for tgt in ordered_tgts:
+                if len(discovered) >= max_discoveries:
+                    return discovered
+                for src in srcs:
+                    if len(discovered) >= max_discoveries:
+                        return discovered
+                    if src.name == tgt.name:
+                        continue
+                    if engine.find_best_morphism(src.name, tgt.name):
+                        continue  # never duplicate an existing morphism
+                    discovered.append(CapabilityMorphism(
+                        source_capability=src,
+                        target_capability=tgt,
+                        direction=TransferDirection.FORWARD,
+                        transfer_function=lambda x, s=src, t=tgt: f"{t.name}({x})",
+                        fidelity=fid,
+                        metadata={'analogical': True,
+                                  'evidence_pair': f"{fa}->{fb}",
+                                  'evidence_mean_fidelity': round(mean_fid, 4),
+                                  'discount': discount,
+                                  'proven': False}
+                    ))
+        return discovered
+
     def discover_transfer_pattern(
         self, 
         source_caps: list[Capability], 
@@ -289,7 +385,8 @@ class MetaTransferLearner(Generic[T]):
                         direction=TransferDirection.FORWARD,
                         transfer_function=lambda x, s=source, t=target: f"{t.name}({x})",
                         fidelity=avg_score,
-                        metadata={'discovered': True, 'confidence': avg_score}
+                        metadata={'discovered': True, 'confidence': avg_score,
+                                  'proven': True, 'provenance': 'probe-measured'}
                     )
                     discovered.append(new_morphism)
         
@@ -327,6 +424,14 @@ class FabricaUltimaSynthesizer(Generic[T]):
                     provides=(name,)
                 )
                 capabilities.append(cap)
+            else:
+                # Fall back to the live capability object in the transfer index:
+                # the faculty tree's .capability contract only matches a handful
+                # of names, so without this most pair attempts silently fail.
+                index = getattr(getattr(self.meta_learner, 'transfer_engine', None), 'capability_index', None) or {}
+                existing = index.get(name)
+                if existing is not None:
+                    capabilities.append(existing)
         
         if len(capabilities) < 2:
             return None
@@ -345,13 +450,42 @@ class FabricaUltimaSynthesizer(Generic[T]):
         )
         
         for cap in capabilities:
+            # Option 3 (compose, don't stub): if a PROVEN morphism already
+            # routes into this source capability, the synthesis contribution
+            # is the composition of that measured transfer with the
+            # contribution wrapper — a genuinely derived function whose
+            # fidelity prior inherits evidence (parent fid * 0.9, capped at
+            # the neutral prior ceiling so composition can improve but never
+            # fabricates confidence above evidence).
+            # Option 2 fallback: no proven component -> birth NO morphism.
+            # Unexercised stubs carry no evidence; demand will create the
+            # edge when a real route exists.
+            # Proven components live in the backing TransferEngine (the
+            # registry's own flat dict only holds what it registered itself).
+            _engine = getattr(self.transfer_registry, 'transfer_engine', None)
+            _engine_morphs = getattr(_engine, 'morphisms', {}) if _engine else {}
+            _flat = []
+            for v in _engine_morphs.values():
+                _flat.extend(v if isinstance(v, list) else [v])
+            components = [
+                m for m in _flat
+                if getattr(m.target_capability, 'name', None) == cap.name
+                and getattr(m, 'proven', False)
+            ]
+            if not components:
+                continue
+            parent = max(components, key=lambda m: m.fidelity)
+            pf = parent.transfer_function
+            inherited = min(round(parent.fidelity * 0.9, 4), 0.6)
             morphism = CapabilityMorphism(
                 source_capability=cap,
                 target_capability=synthesized,
                 direction=TransferDirection.FORWARD,
-                transfer_function=lambda x, c=cap: f"{c.name}_contribution({x})",
-                fidelity=0.5,
-                metadata={'synthesis': True, 'sources': [c.name for c in capabilities], 'suffix': suffix}
+                transfer_function=lambda x, c=cap, g=pf: f"{c.name}_contribution({g(x)})",
+                fidelity=inherited,
+                metadata={'synthesis': True, 'composed': True,
+                          'composed_from': f"{parent.source_capability.name}->{cap.name}",
+                          'sources': [c.name for c in capabilities], 'suffix': suffix}
             )
             self.transfer_registry.register(morphism)
         
@@ -527,26 +661,76 @@ def create_recursive_transfer_discovery(
     if max_depth is not None and (type(max_depth) is not int or max_depth < 0):
         raise ValueError("Explicit path scope must be a nonnegative integer or None")
 
+    # Cache adjacency and track version for invalidation
+    _cached_adjacency = None
+    _cached_version = -1
+
     def discover(source: str, target: str) -> Optional[CapabilityMorphism]:
+        nonlocal _cached_adjacency, _cached_version
         if max_depth == 0:
             return None
         direct = transfer_engine.find_best_morphism(source, target)
         if direct is not None:
             return direct
 
-        # Snapshot actual registered edges for this activity. Each compatible
-        # endpoint is explored once; a cycle cannot inflate the frontier.
-        adjacency = {name: tuple(edges) for name, edges in transfer_engine.morphisms.items()}
-        pending = deque()
-        seen = []
-        for edge in adjacency.get(source, ()):
+        # Check if we need to rebuild adjacency (transfer_engine.morphisms changes)
+        current_version = len(transfer_engine.morphisms)
+        if _cached_adjacency is None or _cached_version != current_version:
+            _cached_adjacency = {name: tuple(edges) for name, edges in transfer_engine.morphisms.items()}
+            _cached_version = current_version
+        adjacency = _cached_adjacency
+
+        # Fast 2-hop check: find intermediates that connect to target
+        # Build reverse adjacency once
+        if not hasattr(discover, '_rev_adjacency') or discover._rev_version != current_version:
+            rev = {}
+            for src_name, edges in adjacency.items():
+                for edge in edges:
+                    tgt_name = edge.target_capability.name
+                    if tgt_name not in rev:
+                        rev[tgt_name] = []
+                    rev[tgt_name].append(edge)
+            discover._rev_adjacency = rev
+            discover._rev_version = current_version
+        rev_adjacency = discover._rev_adjacency
+
+        # Check 2-hop paths through intermediates that have direct edges to target
+        if target in rev_adjacency:
+            target_incoming = rev_adjacency[target]
+            # Sort by fidelity (highest first)
+            target_incoming.sort(key=lambda e: -e.fidelity)
+            # Check top intermediates
+            for edge_to_target in target_incoming[:20]:
+                intermediate = edge_to_target.source_capability.name
+                # Check if source connects to this intermediate
+                path1 = transfer_engine.find_best_morphism(source, intermediate)
+                if path1 is not None:
+                    # Compose the 2-hop path
+                    result = path1.compose(edge_to_target)
+                    return result
+
+        # Priority queue: (negative_fidelity, counter, path) for max-heap behavior
+        import heapq
+        pending = []
+        seen = set()
+        counter = 0
+        
+        # Sort initial edges by fidelity (highest first), limit breadth
+        initial_edges = sorted(adjacency.get(source, ()), key=lambda e: -e.fidelity)[:30]
+        for edge in initial_edges:
             endpoint = edge.target_capability
             if endpoint not in seen:
-                seen.append(endpoint)
-                pending.append((edge,))
+                seen.add(endpoint)
+                heapq.heappush(pending, (-edge.fidelity, counter, (edge,)))
+                counter += 1
+
+        max_nodes = 500  # Hard limit on nodes explored per search
+        nodes_explored = 0
 
         while pending:
-            path = pending.popleft()
+            if nodes_explored >= max_nodes:
+                break
+            neg_fid, _, path = heapq.heappop(pending)
             endpoint = path[-1].target_capability
             if endpoint.name == target:
                 result = path[0]
@@ -555,14 +739,23 @@ def create_recursive_transfer_discovery(
                 return result
             if max_depth is not None and len(path) >= max_depth:
                 continue
-            for edge in adjacency.get(endpoint.name, ()):
+            
+            # Sort outgoing edges by fidelity, limit breadth
+            outgoing = sorted(adjacency.get(endpoint.name, ()), key=lambda e: -e.fidelity)[:20]
+            for edge in outgoing:
                 if endpoint != edge.source_capability:
                     continue
                 successor = edge.target_capability
                 if successor in seen:
                     continue
-                seen.append(successor)
-                pending.append(path + (edge,))
+                seen.add(successor)
+                nodes_explored += 1
+                if nodes_explored >= max_nodes:
+                    break
+                # Path fidelity is roughly min of edge fidelities
+                path_fid = min(-neg_fid, edge.fidelity)
+                heapq.heappush(pending, (-path_fid, counter, path + (edge,)))
+                counter += 1
         return None
 
     return discover
@@ -588,7 +781,8 @@ def create_fabrica_transfer_seed(
                     direction=direction,
                     transfer_function=lambda x, src=cap_a.name, tgt=cap_b.name: f"{tgt}({src}({x}))",
                     fidelity=initial_fidelity,
-                    metadata={'fabrica_ultima': True, 'pair': (cap_a.name, cap_b.name)}
+                    metadata={'fabrica_ultima': True, 'pair': (cap_a.name, cap_b.name),
+                              'proven': True, 'provenance': 'relaxation-seed'}
                 )
                 morphisms.append(morph)
     

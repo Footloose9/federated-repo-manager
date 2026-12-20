@@ -1,0 +1,915 @@
+#!/usr/bin/env python3
+"""
+FABRICA ULTIMA NATIVE DAEMON R002 - PULSE DRIVEN
+=================================================
+Event-driven native Windows daemon - zero framework dependencies.
+Triggered by SPARTAN pulse events (file/registry/named pipe).
+Deterministic, self-contained, runs as native Windows service.
+"""
+
+import asyncio
+import csv
+import inspect
+import json
+import os
+import signal
+import subprocess
+import sys
+import threading
+import time
+import uuid
+from collections import defaultdict, deque
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Callable
+
+# ============================================================================
+# PULSE EVENT SYSTEM (SPARTAN-compatible)
+# ============================================================================
+
+class PulseEvent:
+    """Represents a pulse event from SPARTAN or internal triggers."""
+    def __init__(self, source: str, pulse_type: str, payload: Dict = None, timestamp: str = None):
+        self.source = source
+        self.pulse_type = pulse_type
+        self.payload = payload or {}
+        self.timestamp = timestamp or datetime.now(timezone.utc).isoformat()
+        self.event_id = uuid.uuid4().hex[:12]
+    
+    def to_dict(self) -> Dict:
+        return {
+            "event_id": self.event_id,
+            "source": self.source,
+            "pulse_type": self.pulse_type,
+            "payload": self.payload,
+            "timestamp": self.timestamp
+        }
+    
+    @classmethod
+    def from_dict(cls, data: Dict) -> 'PulseEvent':
+        evt = cls(data["source"], data["pulse_type"], data.get("payload"), data.get("timestamp"))
+        evt.event_id = data.get("event_id", evt.event_id)
+        return evt
+
+
+class PulseBus:
+    """Durable, de-duplicating file-backed pulse transport."""
+
+    def __init__(self, pulse_dir: Path):
+        self.pulse_dir = pulse_dir
+        self.pulse_dir.mkdir(parents=True, exist_ok=True)
+        self.handlers = defaultdict(list)
+        self.pending = deque()
+        self._lock = threading.Lock()
+        self._seen_ids = set()
+        self._seen_order = deque(maxlen=4096)
+        self._watching = False
+        self._watch_thread = None
+        self.last_error = None
+
+    def subscribe(self, pulse_type: str, handler: Callable):
+        self.handlers[pulse_type].append(handler)
+
+    def _enqueue_once(self, event: PulseEvent) -> bool:
+        with self._lock:
+            if event.event_id in self._seen_ids:
+                return False
+            self._seen_ids.add(event.event_id)
+            self._seen_order.append(event.event_id)
+            while len(self._seen_ids) > self._seen_order.maxlen:
+                self._seen_ids.discard(self._seen_order.popleft())
+            self.pending.append(event)
+            return True
+
+    def publish(self, event: PulseEvent) -> bool:
+        """Atomically persist and enqueue one event; return whether it was new."""
+        event_path = self.pulse_dir / (
+            "pulse_" + event.timestamp.replace(':', '-') + "_" + event.event_id + ".json"
+        )
+        tmp_path = event_path.with_suffix(event_path.suffix + ".tmp")
+        try:
+            with open(tmp_path, 'w', encoding='utf-8') as f:
+                json.dump(event.to_dict(), f, indent=2)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp_path, event_path)
+        finally:
+            if tmp_path.exists():
+                try:
+                    tmp_path.unlink()
+                except OSError:
+                    pass
+        return self._enqueue_once(event)
+
+    def start_watching(self):
+        if self._watching:
+            return
+        self._watching = True
+        self._watch_thread = threading.Thread(target=self._watch_loop, daemon=True)
+        self._watch_thread.start()
+
+    def stop_watching(self):
+        self._watching = False
+        if self._watch_thread:
+            self._watch_thread.join(timeout=2.0)
+            self._watch_thread = None
+
+    def _watch_loop(self):
+        processed_files = set()
+        while self._watching:
+            try:
+                for pulse_file in self.pulse_dir.glob('pulse_*.json'):
+                    if pulse_file.name in processed_files:
+                        continue
+                    try:
+                        with open(pulse_file, 'r', encoding='utf-8') as f:
+                            event = PulseEvent.from_dict(json.load(f))
+                        self._enqueue_once(event)
+                        processed_files.add(pulse_file.name)
+                    except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+                        self.last_error = str(exc)
+                time.sleep(0.25)
+            except Exception as exc:
+                self.last_error = str(exc)
+                time.sleep(0.5)
+
+    def get_pending(self) -> List[PulseEvent]:
+        with self._lock:
+            events = list(self.pending)
+            self.pending.clear()
+            return events
+
+
+# ============================================================================
+# NATIVE WINDOWS KERNEL (Enhanced with pulse awareness)
+# ============================================================================
+
+class NativeWindowsKernel:
+    """Direct Windows subsystem access - pulse-aware, no frameworks."""
+    
+    def __init__(self, state_path: Path, pulse_bus: PulseBus):
+        self.state_path = state_path
+        self.pulse_bus = pulse_bus
+        self.evidence_dir = state_path.parent / "evidence"
+        self.cycle = 0
+        self.total_missions = 0
+        self.observation_count = 0
+        self.fused_intelligence = []
+        self.verification_status = {}
+        self.running = False
+        self.last_pulse_time = None
+        self.pulse_count = 0
+        self.last_result = None
+        self.learning_requests = []
+        self.frontier_requests = []
+        self.healing_observations = []
+        self.math_knowledge_ids = []
+        self.math_knowledge_count = 0
+        self.last_math_acknowledgement = None
+        self.capabilities = self._detect_windows_capabilities()
+
+        self.pulse_bus.subscribe("CYCLE", self._on_cycle_pulse)
+        self.pulse_bus.subscribe("VERIFICATION", self._on_verification_pulse)
+        self.pulse_bus.subscribe("HEALING", self._on_healing_pulse)
+        self.pulse_bus.subscribe("LEARNING", self._on_learning_pulse)
+        self.pulse_bus.subscribe("FRONTIER", self._on_frontier_pulse)
+        self.pulse_bus.subscribe("SHUTDOWN", self._on_shutdown_pulse)
+
+
+    def _on_math_research_pulse(self, pulse):
+        """Consume an admitted mathematical record at the native kernel."""
+        payload = getattr(pulse, "payload", {}) or {}
+        record = payload.get("record", {}) if isinstance(payload, dict) else {}
+        record_id = record.get("record_id") or record.get("name") or record.get("id")
+        acknowledged = bool(record_id and record.get("admission_status") == "admitted_for_runtime_consumption")
+        acknowledgement = {
+            "acknowledged": acknowledged,
+            "consumer": "native.kernel",
+            "record_id": record_id,
+            "admission_status": record.get("admission_status"),
+            "source_sha256": record.get("source_sha256"),
+        }
+        if acknowledged:
+            if record_id not in self.math_knowledge_ids:
+                self.math_knowledge_ids.append(record_id)
+            self.math_knowledge_ids = self.math_knowledge_ids[-256:]
+            self.math_knowledge_count = len(self.math_knowledge_ids)
+            self.verification_status["math_research"] = {
+                "status": "consumed",
+                "record_id": record_id,
+                "source_sha256": record.get("source_sha256"),
+            }
+        self.last_math_acknowledgement = acknowledgement
+        self._publish_result("MATH_RESEARCH_ACK", acknowledgement)
+        return acknowledgement
+
+
+    def _publish_result(self, pulse_type: str, payload: Dict[str, Any]):
+        try:
+            self.pulse_bus.publish(PulseEvent("DAEMON", pulse_type, payload))
+        except Exception as exc:
+            self.last_result = {
+                "status": "RESULT_PUBLISH_FAILED",
+                "pulse_type": pulse_type,
+                "error": str(exc),
+            }
+    
+    def _detect_windows_capabilities(self):
+        caps = {}
+        try:
+            subprocess.run(["powershell", "-Command", "Get-Host"], capture_output=True, check=True, timeout=5)
+            caps["powershell"] = True
+        except: caps["powershell"] = False
+        try:
+            subprocess.run(["wmic", "os", "get", "caption"], capture_output=True, check=True, timeout=5)
+            caps["wmi"] = True
+        except: caps["wmi"] = False
+        try:
+            subprocess.run(["logman", "query", "providers"], capture_output=True, check=True, timeout=5)
+            caps["etw"] = True
+        except: caps["etw"] = False
+        try:
+            import winreg
+            caps["registry"] = True
+        except: caps["registry"] = False
+        try:
+            subprocess.run(["schtasks", "/query", "/fo", "LIST"], capture_output=True, check=True, timeout=5)
+            caps["task_scheduler"] = True
+        except: caps["task_scheduler"] = False
+        try:
+            import winrt
+            caps["winrt"] = True
+        except: caps["winrt"] = False
+        try:
+            subprocess.run(["powershell", "-Command", "Get-VM"], capture_output=True, timeout=5)
+            caps["hyperv"] = True
+        except: caps["hyperv"] = False
+        try:
+            import winml
+            caps["winml"] = True
+        except: caps["winml"] = False
+        try:
+            caps["directstorage"] = os.path.exists("C:/Windows/System32/DirectStorage.dll")
+        except: caps["directstorage"] = False
+        return caps
+    
+    def load_state(self):
+        try:
+            if self.state_path.exists():
+                with open(self.state_path, 'r', encoding='utf-8') as f:
+                    state = json.load(f)
+                self.cycle = int(state.get('cycle', 0) or 0)
+                self.total_missions = int(state.get('total_missions', 0) or 0)
+                self.observation_count = int(state.get('observations', 0) or 0)
+                self.fused_intelligence = state.get('fused_intelligence_modules', [])
+                self.verification_status = state.get('verification_status', {})
+                self.pulse_count = int(state.get('pulse_count', 0) or 0)
+                self.last_pulse_time = state.get('last_pulse_time')
+                self.learning_requests = state.get('learning_requests', [])[-32:]
+                self.frontier_requests = state.get('frontier_requests', [])[-32:]
+                self.healing_observations = state.get('healing_observations', [])[-32:]
+                self.math_knowledge_ids = state.get('math_knowledge_ids', [])[-256:]
+                self.math_knowledge_count = len(self.math_knowledge_ids)
+                self.last_math_acknowledgement = state.get('last_math_acknowledgement')
+                self.last_result = state.get('last_result')
+                # A persisted flag is historical evidence, never live custody.
+                return True
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            return False
+        return False
+    
+    def save_state(self):
+        self.state_path.parent.mkdir(parents=True, exist_ok=True)
+        state = {
+            "cycle": self.cycle,
+            "total_missions": self.total_missions,
+            "observations": self.observation_count,
+            "fused_intelligence_modules": self.fused_intelligence,
+            "verification_status": self.verification_status,
+            "pulse_count": self.pulse_count,
+            "last_pulse_time": self.last_pulse_time,
+            "last_result": self.last_result,
+            "learning_requests": self.learning_requests[-32:],
+            "frontier_requests": self.frontier_requests[-32:],
+            "healing_observations": self.healing_observations[-32:],
+            "math_knowledge_ids": self.math_knowledge_ids[-256:],
+            "math_knowledge_count": self.math_knowledge_count,
+            "last_math_acknowledgement": self.last_math_acknowledgement,
+            "runtime_running": bool(self.running),
+            "runtime_pid": os.getpid() if self.running else None,
+            "last_update": datetime.now(timezone.utc).isoformat(),
+            "capabilities": self.capabilities,
+            "directive": "spartan-first-core-outward-native-first",
+            "state_role": "runtime_observation_not_authority",
+            "mission_count_policy": "only_explicit_pulse_payload_counts_as_mission",
+        }
+        tmp_path = self.state_path.with_suffix('.tmp')
+        with open(tmp_path, 'w', encoding='utf-8') as f:
+            json.dump(state, f, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, self.state_path)
+    
+    async def _on_cycle_pulse(self, event):
+        self.cycle += 1
+        return await self._execute_cycle(event)
+    
+    def _on_verification_pulse(self, event):
+        self.verification_status = self._formal_verification()
+        self.last_result = {
+            "status": "CAPABILITY_OBSERVATION",
+            "event_id": event.event_id,
+            "verification_basis": "local capability probes; not proof of faculty integration",
+            "verification": self.verification_status,
+        }
+        self.save_state()
+        self._publish_result("VERIFICATION_RESULT", self.last_result)
+        return self.last_result
+    
+    def _on_healing_pulse(self, event):
+        payload = event.payload if isinstance(event.payload, dict) else {}
+        return self._execute_healing(str(payload.get("target", "all")), event.event_id)
+    
+    def _on_learning_pulse(self, event):
+        payload = event.payload if isinstance(event.payload, dict) else {}
+        return self._execute_learning(str(payload.get("pathway", "unspecified")), event.event_id)
+    
+    def _on_frontier_pulse(self, event):
+        payload = event.payload if isinstance(event.payload, dict) else {}
+        return self._execute_frontier(str(payload.get("vector", "unspecified")), event.event_id)
+    
+    def _on_shutdown_pulse(self, event):
+        self.running = False
+        self.last_result = {"status": "SHUTDOWN_REQUESTED", "event_id": event.event_id}
+    
+    async def _execute_cycle(self, event):
+        payload = event.payload if hasattr(event, "payload") and isinstance(event.payload, dict) else {}
+        intelligence_modules = [
+            "Baseboard", "Video", "Memory", "Display",
+            "Processor", "Storage", "Network", "BIOS"
+        ]
+        requested_module = payload.get("module")
+        module = requested_module if requested_module in intelligence_modules else intelligence_modules[(self.cycle - 1) % len(intelligence_modules)]
+        module_selection = "requested" if requested_module in intelligence_modules else "adaptive_round_robin"
+
+        raw_missions = payload.get("mission_count", 0)
+        try:
+            missions_this_cycle = int(raw_missions)
+            if isinstance(raw_missions, bool) or missions_this_cycle < 0:
+                missions_this_cycle = 0
+        except (TypeError, ValueError):
+            missions_this_cycle = 0
+
+        fusion_result = await self._fuse_intelligence(module)
+        timestamp = datetime.now(timezone.utc).isoformat()
+        self.fused_intelligence.append({
+            "module": module,
+            "cycle": self.cycle,
+            "timestamp": timestamp,
+            "source_event_id": getattr(event, "event_id", None),
+            "result": fusion_result,
+        })
+        if len(self.fused_intelligence) > 8:
+            self.fused_intelligence = self.fused_intelligence[-8:]
+
+        self.observation_count += 1
+        self.total_missions += missions_this_cycle
+        self.verification_status = self._formal_verification()
+        self.last_result = {
+            "status": "OBSERVED",
+            "cycle": self.cycle,
+            "module": module,
+            "module_selection": module_selection,
+            "accepted_missions": missions_this_cycle,
+            "total_missions": self.total_missions,
+            "verification": self.verification_status,
+            "source_event_id": getattr(event, "event_id", None),
+        }
+        self.save_state()
+        self._publish_result("CYCLE_RESULT", self.last_result)
+        return self.last_result
+    
+    async def _fuse_intelligence(self, module: str):
+        results = {}
+        
+        if module == "Baseboard":
+            results["wmi"] = self.run_wmi_query("Win32_BaseBoard")
+            results["registry"] = self.read_registry("HKLM", r"HARDWARE\DESCRIPTION\System\BIOS", "BaseBoardProduct")
+        elif module == "Video":
+            results["wmi"] = self.run_wmi_query("Win32_VideoController")
+            results["powershell"] = self.run_powershell('Get-CimInstance Win32_VideoController | Select-Object Name,AdapterRAM,DriverVersion')
+        elif module == "Memory":
+            results["wmi"] = self.run_wmi_query("Win32_PhysicalMemory")
+            results["powershell"] = self.run_powershell('Get-CimInstance Win32_PhysicalMemory | Measure-Object -Property Capacity -Sum | Select-Object @{N=\"TotalGB\";E={[math]::Round($_.Sum/1GB,2)}}')
+        elif module == "Display":
+            results["wmi"] = self.run_wmi_query("Win32_DesktopMonitor")
+            results["registry"] = self.read_registry("HKLM", r"SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Configuration")
+        elif module == "Processor":
+            results["wmi"] = self.run_wmi_query("Win32_Processor")
+            results["powershell"] = self.run_powershell('Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed')
+        elif module == "Storage":
+            results["wmi"] = self.run_wmi_query("Win32_DiskDrive")
+            results["powershell"] = self.run_powershell('Get-Volume | Select-Object DriveLetter,FileSystemLabel,Size,SizeRemaining')
+        elif module == "Network":
+            results["wmi"] = self.run_wmi_query("Win32_NetworkAdapterConfiguration WHERE IPEnabled=TRUE")
+            results["powershell"] = self.run_powershell('Get-NetIPConfiguration | Select-Object InterfaceAlias,IPv4Address,DNSServer')
+        elif module == "BIOS":
+            results["wmi"] = self.run_wmi_query("Win32_BIOS")
+            results["registry"] = self.read_registry("HKLM", r"HARDWARE\DESCRIPTION\System\BIOS")
+            results["powershell"] = self.run_powershell('Get-CimInstance Win32_BIOS | Select-Object Manufacturer,SMBIOSBIOSVersion,ReleaseDate')
+        
+        if self.capabilities.get("etw"):
+            results["etw"] = self.run_etw_trace("Microsoft-Windows-Kernel-Process", 500)
+        
+        return {
+            "module": module,
+            "probes": results,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "capabilities_used": [k for k, v in results.items() if v.get("success")]
+        }
+    
+    def _execute_healing(self, target: str, event_id: Optional[str] = None):
+        healing_vectors = {
+            "registry_sync": self._heal_registry,
+            "task_recovery": self._heal_tasks,
+            "service_restart": self._heal_services,
+            "memory_pressure": self._heal_memory,
+            "disk_space": self._heal_disk,
+            "network_reset": self._heal_network,
+        }
+        if target == "all":
+            selected = healing_vectors
+        elif target in healing_vectors:
+            selected = {target: healing_vectors[target]}
+        else:
+            result = {
+                "status": "REJECTED_UNKNOWN_TARGET",
+                "target": target,
+                "mutation_applied": False,
+                "event_id": event_id,
+            }
+            self.last_result = result
+            self._publish_result("HEALING_RESULT", result)
+            return result
+
+        observations = {}
+        for name, fn in selected.items():
+            try:
+                observations[name] = fn()
+            except Exception as exc:
+                observations[name] = {"status": "OBSERVATION_FAILED", "error": str(exc)}
+        result = {
+            "status": "OBSERVED_NO_MUTATION",
+            "target": target,
+            "mutation_applied": False,
+            "reason": "No concrete repair target/action was supplied; native read-only observations were collected.",
+            "observations": observations,
+            "event_id": event_id,
+        }
+        self.healing_observations.append(result)
+        self.healing_observations = self.healing_observations[-32:]
+        self.last_result = result
+        self.save_state()
+        self._publish_result("HEALING_RESULT", result)
+        return result
+    
+    def _execute_learning(self, pathway: str, event_id: Optional[str] = None):
+        result = {
+            "status": "RECORDED_FOR_CONSUMPTION",
+            "pathway": pathway,
+            "event_id": event_id,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "consequence": "No knowledge payload was supplied; no learning claim was made.",
+        }
+        self.learning_requests.append(result)
+        self.learning_requests = self.learning_requests[-32:]
+        self.last_result = result
+        self.save_state()
+        self._publish_result("LEARNING_REQUEST", result)
+        return result
+    
+    def _execute_frontier(self, vector: str, event_id: Optional[str] = None):
+        result = {
+            "status": "RECORDED_FOR_CONSUMPTION",
+            "vector": vector,
+            "event_id": event_id,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "consequence": "No concrete implementation action was supplied; no frontier claim was made.",
+        }
+        self.frontier_requests.append(result)
+        self.frontier_requests = self.frontier_requests[-32:]
+        self.last_result = result
+        self.save_state()
+        self._publish_result("FRONTIER_REQUEST", result)
+        return result
+    
+    def _heal_registry(self):
+        return {
+            "status": "CAPABILITY_AVAILABLE" if self.capabilities.get("registry") else "CAPABILITY_UNAVAILABLE",
+            "capability": "registry",
+            "mutation_applied": False,
+        }
+    def _heal_tasks(self):
+        if not self.capabilities.get("task_scheduler"):
+            return {"status": "CAPABILITY_UNAVAILABLE", "capability": "task_scheduler", "mutation_applied": False}
+        return self.run_powershell("Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object {$_.TaskName -match 'Fabrica|Spartan|RootBrain'} | Select-Object TaskName,State")
+    def _heal_services(self):
+        return self.run_powershell("Get-Service -ErrorAction SilentlyContinue | Where-Object {$_.Name -match 'Fabrica|Spartan|RootBrain'} | Select-Object Name,Status")
+    def _heal_memory(self):
+        return self.run_powershell("Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue | Select-Object TotalVisibleMemorySize,FreePhysicalMemory")
+    def _heal_disk(self):
+        return self.run_powershell("Get-PSDrive -PSProvider FileSystem | Select-Object Name,Used,Free")
+    def _heal_network(self):
+        return self.run_powershell("Get-NetAdapter -ErrorAction SilentlyContinue | Select-Object Name,Status,LinkSpeed")
+    
+    def _formal_verification(self):
+        components = [
+            "kernel_autonomy", "wmi_introspection", "etw_observability",
+            "powershell_automation", "winrt_com_interop", "hyperv_isolation",
+            "winml_acceleration", "directstorage_io", "registry_sync",
+            "task_orchestration", "credential_guard", "vbs_security"
+        ]
+        results = {}
+        for comp in components:
+            if comp == "kernel_autonomy": results[comp] = True
+            elif comp == "wmi_introspection": results[comp] = self.capabilities.get("wmi", False)
+            elif comp == "etw_observability": results[comp] = self.capabilities.get("etw", False)
+            elif comp == "powershell_automation": results[comp] = self.capabilities.get("powershell", False)
+            elif comp == "winrt_com_interop": results[comp] = self.capabilities.get("winrt", False)
+            elif comp == "hyperv_isolation": results[comp] = self.capabilities.get("hyperv", False)
+            elif comp == "winml_acceleration": results[comp] = self.capabilities.get("winml", False)
+            elif comp == "directstorage_io": results[comp] = self.capabilities.get("directstorage", False)
+            elif comp == "registry_sync": results[comp] = self.capabilities.get("registry", False)
+            elif comp == "task_orchestration": results[comp] = self.capabilities.get("task_scheduler", False)
+            elif comp == "credential_guard": results[comp] = self._check_credential_guard()
+            elif comp == "vbs_security": results[comp] = self._check_vbs()
+        return results
+    
+    def _check_credential_guard(self):
+        try:
+            result = self.run_powershell('Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\\Microsoft\\Windows\\DeviceGuard | Select-Object -ExpandProperty VirtualizationBasedSecurityStatus')
+            return "2" in result.get("stdout", "")
+        except: return False
+    
+    def _check_vbs(self):
+        try:
+            result = self.run_powershell('Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\\Microsoft\\Windows\\DeviceGuard | Select-Object -ExpandProperty VirtualizationBasedSecurityStatus')
+            return "2" in result.get("stdout", "")
+        except: return False
+    
+    def run_powershell(self, script: str, timeout: int = 30):
+        try:
+            result = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script], capture_output=True, text=True, timeout=timeout)
+            return {"success": result.returncode == 0, "stdout": result.stdout.strip(), "stderr": result.stderr.strip(), "returncode": result.returncode}
+        except subprocess.TimeoutExpired: return {"success": False, "error": "timeout"}
+        except Exception as e: return {"success": False, "error": str(e)}
+    
+    def run_wmi_query(self, query: str):
+        try:
+            result = subprocess.run(["wmic", "path", query, "get", "/format:csv"], capture_output=True, text=True, timeout=30)
+            return {"success": result.returncode == 0, "stdout": result.stdout.strip(), "stderr": result.stderr.strip()}
+        except Exception as e: return {"success": False, "error": str(e)}
+    
+    def run_etw_trace(self, provider: str, duration_ms: int = 1000):
+        session_name = "FabricaUltima_" + uuid.uuid4().hex[:8]
+        output_dir = self.evidence_dir / "etw"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        output_path = output_dir / (session_name + ".etl")
+        try:
+            subprocess.run(["logman", "create", "trace", session_name, "-p", provider, "-o", str(output_path), "-ets"], capture_output=True, check=True, timeout=10)
+            time.sleep(duration_ms / 1000.0)
+            subprocess.run(["logman", "stop", session_name, "-ets"], capture_output=True, check=True, timeout=10)
+            return {"success": True, "session": session_name, "output": str(output_path)}
+        except Exception as exc:
+            return {"success": False, "session": session_name, "error": str(exc)}
+    
+    def read_registry(self, hive: str, path: str, value: str = None):
+        try:
+            import winreg
+            hive_map = {"HKLM": winreg.HKEY_LOCAL_MACHINE, "HKCU": winreg.HKEY_CURRENT_USER, "HKCR": winreg.HKEY_CLASSES_ROOT, "HKU": winreg.HKEY_USERS, "HKCC": winreg.HKEY_CURRENT_CONFIG}
+            key = winreg.OpenKey(hive_map[hive], path, 0, winreg.KEY_READ)
+            if value:
+                val, typ = winreg.QueryValueEx(key, value)
+                winreg.CloseKey(key)
+                return {"success": True, "value": val, "type": typ}
+            else:
+                vals = {}
+                i = 0
+                while True:
+                    try:
+                        vname, vdata, vtype = winreg.EnumValue(key, i)
+                        vals[vname] = {"value": vdata, "type": vtype}
+                        i += 1
+                    except OSError: break
+                winreg.CloseKey(key)
+                return {"success": True, "values": vals}
+        except Exception as e: return {"success": False, "error": str(e)}
+    
+    def write_registry(self, hive: str, path: str, value: str, data, typ=None):
+        try:
+            import winreg
+            hive_map = {"HKLM": winreg.HKEY_LOCAL_MACHINE, "HKCU": winreg.HKEY_CURRENT_USER}
+            key = winreg.CreateKeyEx(hive_map[hive], path, 0, winreg.KEY_WRITE)
+            if typ is None:
+                if isinstance(data, str): typ = winreg.REG_SZ
+                elif isinstance(data, int): typ = winreg.REG_DWORD
+                elif isinstance(data, bytes): typ = winreg.REG_BINARY
+                else: typ = winreg.REG_SZ
+            winreg.SetValueEx(key, value, 0, typ, data)
+            winreg.CloseKey(key)
+            return {"success": True}
+        except Exception as e: return {"success": False, "error": str(e)}
+
+
+# ============================================================================
+# SPARTAN SCHEDULING INTERFACE
+# ============================================================================
+
+class SpartanScheduler:
+    """SPARTAN integration - SPARTAN calls these to schedule/trigger daemon."""
+    
+    def __init__(self, kernel, pulse_bus):
+        self.kernel = kernel
+        self.pulse_bus = pulse_bus
+        self.math_knowledge_ids = []
+        self.math_knowledge_count = 0
+        self.last_math_acknowledgement = None
+    
+    def _on_math_research_pulse(self, pulse):
+        """Acknowledge the same admitted record through Spartan's path."""
+        payload = getattr(pulse, "payload", {}) or {}
+        record = payload.get("record", {}) if isinstance(payload, dict) else {}
+        record_id = record.get("record_id") or record.get("name") or record.get("id")
+        acknowledged = bool(record_id and record.get("admission_status") == "admitted_for_runtime_consumption")
+        acknowledgement = {
+            "acknowledged": acknowledged,
+            "consumer": "spartan.scheduler",
+            "record_id": record_id,
+            "admission_status": record.get("admission_status"),
+            "source_sha256": record.get("source_sha256"),
+        }
+        if acknowledged:
+            if record_id not in self.math_knowledge_ids:
+                self.math_knowledge_ids.append(record_id)
+            self.math_knowledge_ids = self.math_knowledge_ids[-256:]
+            self.math_knowledge_count = len(self.math_knowledge_ids)
+        self.last_math_acknowledgement = acknowledgement
+        return acknowledgement
+    
+    def request_cycle(self, module: Optional[str] = None, mission_count: int = 0, **payload):
+        event_payload = dict(payload)
+        if module is not None:
+            event_payload["module"] = module
+        event_payload["mission_count"] = mission_count
+        return self.pulse_bus.publish(PulseEvent("SPARTAN", "CYCLE", event_payload))
+    
+    def request_verification(self):
+        event = PulseEvent("SPARTAN", "VERIFICATION", {})
+        self.pulse_bus.publish(event)
+        return event.event_id
+    
+    def request_healing(self, target="all"):
+        event = PulseEvent("SPARTAN", "HEALING", {"target": target})
+        self.pulse_bus.publish(event)
+        return event.event_id
+    
+    def request_learning(self, pathway="all"):
+        event = PulseEvent("SPARTAN", "LEARNING", {"pathway": pathway})
+        self.pulse_bus.publish(event)
+        return event.event_id
+    
+    def request_frontier(self, vector="all"):
+        event = PulseEvent("SPARTAN", "FRONTIER", {"vector": vector})
+        self.pulse_bus.publish(event)
+        return event.event_id
+    
+    def request_shutdown(self):
+        event = PulseEvent("SPARTAN", "SHUTDOWN", {})
+        self.pulse_bus.publish(event)
+        return event.event_id
+    
+    def get_status(self):
+        return {
+            "status": "RUNNING" if self.kernel.running else "NOT_RUNNING",
+            "cycle": self.kernel.cycle,
+            "total_missions": self.kernel.total_missions,
+            "observations": self.kernel.observation_count,
+            "fused_modules": [f["module"] for f in self.kernel.fused_intelligence],
+            "verification": self.kernel.verification_status,
+            "capabilities": self.kernel.capabilities,
+            "pulse_count": self.kernel.pulse_count,
+            "last_pulse": self.kernel.last_pulse_time,
+            "last_result": self.kernel.last_result,
+            "math_knowledge_count": self.math_knowledge_count,
+            "math_knowledge_ids": self.math_knowledge_ids[-256:],
+            "last_math_acknowledgement": self.last_math_acknowledgement,
+            "running": self.kernel.running,
+            "directive": "spartan-first-core-outward-native-first",
+            "state_role": "runtime_observation_not_authority",
+            "mission_count_policy": "only_explicit_pulse_payload_counts_as_mission",
+            "pulse_dir": str(self.pulse_bus.pulse_dir),
+            "state_path": str(self.kernel.state_path),
+        }
+    
+    def schedule_recurring_pulse(self, pulse_type: str, interval_minutes: int, payload=None):
+        return {
+            "success": False,
+            "status": "NOT_CREATED",
+            "code": "RECURRING_SCHEDULER_NOT_CREATED",
+            "pulse_type": pulse_type,
+            "interval_minutes": interval_minutes,
+            "reason": "This adapter consumes the existing Spartan/native lifecycle; it does not create a competing Windows scheduler task.",
+            "payload_preserved": payload or {},
+        }
+
+class FabricaUltimaNativeDaemon:
+    """Pulse-driven native Windows daemon - SPARTAN schedulable."""
+    
+    def __init__(self, work_dir=None):
+        self.work_dir = Path(work_dir or Path(__file__).parent)
+        self.state_path = self.work_dir / "fabrica_ultima_native_state.json"
+        self.pid_path = self.work_dir / "fabrica_ultima_native_daemon.pid"
+        self.pulse_dir = self.work_dir / "pulses"
+        self.pulse_bus = PulseBus(self.pulse_dir)
+        self.kernel = NativeWindowsKernel(self.state_path, self.pulse_bus)
+        self.spartan = SpartanScheduler(self.kernel, self.pulse_bus)
+        self.math_fabric = None
+        self.running = False
+
+        def stop(_sig=None, _frame=None):
+            self.running = False
+            self.kernel.running = False
+
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            try:
+                signal.signal(sig, stop)
+            except (ValueError, OSError):
+                pass
+    
+    def attach_math_fabric(self, fabric):
+        """Bind the existing math fabric to native and Spartan consumers."""
+        pulse_type = getattr(fabric, "research_pulse_type", None)
+        if pulse_type is None:
+            raise ValueError("math fabric does not expose a research pulse type")
+        fabric.pulse_bus.subscribe(pulse_type, self.kernel._on_math_research_pulse)
+        fabric.pulse_bus.subscribe(pulse_type, self.spartan._on_math_research_pulse)
+        self.math_fabric = fabric
+        return {
+            "attached": True,
+            "pulse_type": pulse_type.value if hasattr(pulse_type, "value") else str(pulse_type),
+            "consumers": ["native.kernel", "spartan.scheduler"],
+        }
+
+    def log(self, msg: str):
+        timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        print(f"[{timestamp}] {msg}")
+    
+    async def run(self):
+        self.log("=" * 80)
+        self.log("FABRICA ULTIMA NATIVE DAEMON R003 - PULSE DRIVEN")
+        self.log("=" * 80)
+        self.log("Work directory: " + str(self.work_dir))
+        self.log("State file: " + str(self.state_path))
+        self.log("Pulse directory: " + str(self.pulse_dir))
+        self.log("Windows capabilities: " + str(self.kernel.capabilities))
+
+        if self.kernel.load_state():
+            self.log("State loaded: cycle " + str(self.kernel.cycle) + ", missions " + str(self.kernel.total_missions) + ", pulses " + str(self.kernel.pulse_count))
+        else:
+            self.log("No prior state - cold start")
+
+        self.work_dir.mkdir(parents=True, exist_ok=True)
+        self.running = True
+        self.kernel.running = True
+        pid_tmp = self.pid_path.with_suffix('.tmp')
+        with open(pid_tmp, 'w', encoding='utf-8') as f:
+            f.write(str(os.getpid()))
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(pid_tmp, self.pid_path)
+        self.kernel.save_state()
+        self.pulse_bus.start_watching()
+        self.log("Pulse watcher started - SPARTAN can now schedule pulses")
+        self.log("Daemon entering pulse-driven event loop")
+
+        try:
+            while self.running:
+                pulses = self.pulse_bus.get_pending()
+                for pulse in pulses:
+                    self.kernel.pulse_count += 1
+                    self.kernel.last_pulse_time = pulse.timestamp
+                    await self._dispatch_pulse(pulse)
+                await asyncio.sleep(0.1)
+        finally:
+            self.running = False
+            self.kernel.running = False
+            self.pulse_bus.stop_watching()
+            self.kernel.save_state()
+            try:
+                if self.pid_path.read_text(encoding='utf-8').strip() == str(os.getpid()):
+                    self.pid_path.unlink()
+            except (OSError, UnicodeError):
+                pass
+            self.log("=" * 80)
+            self.log("FABRICA ULTIMA NATIVE DAEMON - GRACEFUL SHUTDOWN")
+            self.log("=" * 80)
+            self.log("Daemon stopped - state preserved")
+    
+    async def _dispatch_pulse(self, pulse):
+        handlers = self.pulse_bus.handlers.get(pulse.pulse_type, [])
+        for handler in handlers:
+            try:
+                result = handler(pulse)
+                if inspect.isawaitable(result):
+                    await result
+            except Exception as exc:
+                self.log("[ERROR] Pulse handler failed: " + str(exc))
+        if pulse.pulse_type == "SHUTDOWN":
+            self.running = False
+        self.log("PULSE " + pulse.event_id + ": " + pulse.source + "/" + pulse.pulse_type + " -> " + str(len(handlers)) + " handlers")
+
+
+
+def inspect_native_runtime(work_dir=None):
+    """Read live native marker/process state without granting authority."""
+    root = Path(work_dir or Path(__file__).parent)
+    state_path = root / "fabrica_ultima_native_state.json"
+    pid_path = root / "fabrica_ultima_native_daemon.pid"
+    state = {}
+    state_error = None
+    try:
+        if state_path.exists():
+            with open(state_path, 'r', encoding='utf-8') as f:
+                state = json.load(f)
+    except (OSError, json.JSONDecodeError) as exc:
+        state_error = str(exc)
+
+    pid = None
+    pid_error = None
+    try:
+        if pid_path.exists():
+            raw_pid = pid_path.read_text(encoding='utf-8').strip()
+            pid = int(raw_pid)
+    except (OSError, ValueError) as exc:
+        pid_error = str(exc)
+
+    process = None
+    process_error = None
+    if pid is not None and os.name == "nt":
+        try:
+            result = subprocess.run(
+                ["tasklist.exe", "/FI", "PID eq " + str(pid), "/FO", "CSV", "/NH"],
+                capture_output=True, text=True, timeout=10,
+            )
+            for row in csv.reader(result.stdout.splitlines()):
+                if len(row) >= 2 and row[1].strip() == str(pid):
+                    process = {"name": row[0], "pid": pid, "raw": row}
+                    break
+        except (OSError, subprocess.SubprocessError) as exc:
+            process_error = str(exc)
+
+    verified = process is not None
+    if verified:
+        status = "RUNNING_VERIFIED"
+    elif pid is None:
+        status = "NOT_VERIFIED_NO_PID"
+    else:
+        status = "NOT_VERIFIED_PROCESS_NOT_FOUND"
+    return {
+        "status": status,
+        "authority_effect": "NONE",
+        "runtime_verified": verified,
+        "pid_file": str(pid_path),
+        "pid_file_exists": pid_path.exists(),
+        "pid": pid,
+        "process": process,
+        "process_error": process_error,
+        "pid_error": pid_error,
+        "state_file": str(state_path),
+        "state_file_exists": state_path.exists(),
+        "state_error": state_error,
+        "state_running_claim": state.get("runtime_running", state.get("running")),
+        "state_last_update": state.get("last_update"),
+        "cycle": state.get("cycle"),
+        "total_missions": state.get("total_missions"),
+        "state_role": state.get("state_role", "historical_or_unclassified"),
+    }
+
+def get_spartan_interface(work_dir=None):
+    """SPARTAN calls this to get scheduler interface."""
+    daemon = FabricaUltimaNativeDaemon(work_dir)
+    return daemon.spartan
+
+
+async def main():
+    daemon = FabricaUltimaNativeDaemon()
+    await daemon.run()
+
+
+if __name__ == "__main__":
+    work_dir = Path(r"C:/Users/iamhu/Documents/ChatGPT/Root Brain/work")
+    if not work_dir.exists():
+        work_dir = Path(__file__).parent
+    
+    daemon = FabricaUltimaNativeDaemon(work_dir)
+    asyncio.run(daemon.run())

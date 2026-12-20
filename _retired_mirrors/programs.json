@@ -1,0 +1,82 @@
+{
+  "schema": "BG_BUG_BOUNTY_PROGRAM_POLICY_R001",
+  "checked_on_utc": "2026-11-10",
+  "policy_source_class": "OFFICIAL_PUBLIC_PROGRAM_POLICY_RESEARCH_ONLY",
+  "pilot_scope": "NO_EXTERNAL_NETWORK_TESTING_NO_SUBMISSIONS_NO_CREDENTIALS_NO_PRODUCTION",
+  "programs": [
+    {
+      "id": "ripple_xrpl",
+      "name": "Ripple XRP Ledger Managed Bug Bounty",
+      "access": "INVITATION_REQUIRED",
+      "invitation_verified": false,
+      "application_accepted": false,
+      "policy_url": "https://ripple.com/legal/bug-bounty/",
+      "fit": "HIGH_XRPL_ANALYSIS",
+      "next_gate": "Obtain private Bugcrowd invitation and verify program-specific scope before target testing",
+      "constraints": [
+        "Invitation required",
+        "No live-chain testing from this pilot"
+      ]
+    },
+    {
+      "id": "openai_security_desktop",
+      "name": "OpenAI Security - Desktop and Codex CLI",
+      "access": "PUBLIC",
+      "invitation_verified": false,
+      "application_accepted": false,
+      "policy_url": "https://bugcrowd.com/engagements/openai",
+      "fit": "HIGH_TOOL_AUTHORIZATION_SANDBOX",
+      "next_gate": "Verify up-to-date accepted target and restrictions; use only approved test accounts and harmless in-scope methods",
+      "constraints": [
+        "Model behavior alone not eligible",
+        "Attacker-supplied project files may be out of scope",
+        "Fuzzing and disruptive automated testing prohibited without approval"
+      ]
+    },
+    {
+      "id": "openai_safety_mcp",
+      "name": "OpenAI Safety - Agentic and MCP",
+      "access": "APPLICATION_REQUIRED",
+      "invitation_verified": false,
+      "application_accepted": false,
+      "policy_url": "https://openai.com/index/safety-bug-bounty/",
+      "fit": "HIGH_AGENT_SECURITY",
+      "next_gate": "Apply, obtain acceptance and program rules before agent testing",
+      "constraints": [
+        "Application route",
+        "Relevant prompt-injection scenarios require reliable harmful consequence and at least 50 percent reproducibility",
+        "Respect third-party MCP terms"
+      ]
+    },
+    {
+      "id": "cosmos_stack",
+      "name": "Cosmos Stack on Immunefi",
+      "access": "PUBLIC",
+      "invitation_verified": false,
+      "application_accepted": false,
+      "policy_url": "https://immunefi.com/bug-bounty/cosmos/resources/",
+      "fit": "MEDIUM_PROTOCOL_ANALYSIS",
+      "next_gate": "Review exact current assets, PoC and exclusions; source-only research first",
+      "constraints": [
+        "Publicly scoped repository-only assets",
+        "Proof of concept required",
+        "Go/Rust-heavy toolchain not installed in inspected PATH"
+      ]
+    },
+    {
+      "id": "ens",
+      "name": "ENS on Immunefi",
+      "access": "PUBLIC",
+      "invitation_verified": false,
+      "application_accepted": false,
+      "policy_url": "https://immunefi.com/bug-bounty/ens/resources/",
+      "fit": "MEDIUM_SMART_CONTRACTS",
+      "next_gate": "Verify exact contracts, rewards and exclusion list; source-only research first",
+      "constraints": [
+        "Proof of concept required",
+        "KYC required",
+        "Specialist Solidity analysis toolchain not installed in inspected Python environment"
+      ]
+    }
+  ]
+}

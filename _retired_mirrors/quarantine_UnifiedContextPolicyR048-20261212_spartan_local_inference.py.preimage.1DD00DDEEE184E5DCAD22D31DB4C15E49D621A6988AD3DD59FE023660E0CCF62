@@ -1,0 +1,13 @@
+import argparse,json,urllib.request,hashlib,time
+from spartan_model_binding import MODEL,EXPECTED_DIGEST,verify_local_model
+EXPECTED=EXPECTED_DIGEST
+def get(path):
+ req=urllib.request.Request('http://127.0.0.1:11434'+path)
+ with urllib.request.urlopen(req,timeout=10) as r:return json.loads(r.read().decode())
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--prompt',required=True);a=ap.parse_args();before=get('/api/ps');model_binding=verify_local_model();payload={'model':MODEL,'keep_alive':-1,'messages':[{'role':'system','content':'You are a non-authoritative local inference faculty. Return a concise answer. Do not claim native authority or execute effects.'},{'role':'user','content':a.prompt}],'stream':False,'think':False,'options':{'temperature':0.2,'num_predict':256}};started=time.time();req=urllib.request.Request('http://127.0.0.1:11434/api/chat',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'});
+ with urllib.request.urlopen(req,timeout=240) as r:raw=r.read();obj=json.loads(raw.decode())
+ after=get('/api/ps');resident=next((m for m in after.get('models',[]) if m.get('name')==MODEL),None);print(json.dumps({'status':'PASS_OWNER_LOCAL_NEMOTRON_INFERENCE','mode':'LOCAL_LOOPBACK_NONAUTHORITATIVE','model':MODEL,'expected_digest':EXPECTED,'model_binding':model_binding,'resident_after_call':resident is not None,'processor':resident.get('details',{}).get('processor') if resident else None,'size_vram':resident.get('size_vram') if resident else None,'response':obj.get('message',{}).get('content',''),'response_sha256':hashlib.sha256(raw).hexdigest().upper(),'latency_ms':round((time.time()-started)*1000),'native_root_accepted':False,'protected_effects':0,'authority_effect':'NONE'},ensure_ascii=False,indent=2))
+if __name__=='__main__':
+ try:main()
+ except Exception as e:print(json.dumps({'status':'HOLD_OWNER_LOCAL_NEMOTRON_INFERENCE_ERROR','error':type(e).__name__+':'+str(e),'authority_effect':'NONE'},ensure_ascii=False));raise SystemExit(2)

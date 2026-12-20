@@ -1,0 +1,107 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R023",
+  "title": "Row 13 metadata-only directory listing Windows fixture qualification",
+  "created_at_utc": "2026-10-29T22:22:40.6442619Z",
+  "status": "ADDITIVE_SUCCESSOR_ACCEPTED_WITH_OWNER_LOCAL_FIXTURE_BOUNDARY",
+  "predecessors": [
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_SOVEREIGN_CONVERGENCE_R022_ROW25_CORRECTION_R002_20261029.json",
+      "sha256": "D3B5C6A88CBCC0EE9A1549DA90E5B6B99ED11704EA4512BB53F2804C9C3CC4B7",
+      "bytes": 6265,
+      "verified": true
+    },
+    {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_R022_INDEPENDENT_QA_ROW13_DISCOVERY_R001_20261029.json",
+      "sha256": "6E1654A6FF1F26061DB523D62DDBB2043E4E42B7A3D89AB0A934C44254805567",
+      "bytes": 11362,
+      "verified": true
+    }
+  ],
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "observation_continuity": "MATCH",
+    "event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+    "independent_issuer_custody_verified": false,
+    "independent_monotonic_witness_verified": false,
+    "protected_store_mutation": false
+  },
+  "source_lineage": {
+    "candidate": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_artifact_directory_list_r001.py",
+      "sha256": "BB8D81A29A1B6FC30CF37D01D6E3785DCE18C3EA80D8D83E053C7D6F5B2616EC",
+      "bytes": 12980
+    },
+    "tests": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_artifact_directory_list_r001.py",
+      "sha256": "9C8569CA2371F49ED89065BEE971EC83819B50F0332F5250555C4111408D027F",
+      "bytes": 8812
+    },
+    "receipt": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_L0_ROW13_DIRECTORY_METADATA_WINDOWS_FIXTURE_RECEIPT_R001_20261029.json",
+      "sha256": "7DE589B96B9A351887CABE0261AD6E45D8A929362AAD85DBF4E31E79BF39194B",
+      "bytes": 6205
+    },
+    "reused_contracts": [
+      {"role": "M056_legacy_source", "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-24\\ROOT_M056_NATIVE_ARTIFACT_DISCOVERY_R001_ISOLATED\\m056_native_artifact_mcp.py", "sha256": "730256D987D153FC1A6CEA09D01A45DE372FD3AEDD3F30C02F4E7172AE367273"},
+      {"role": "R041_handle_custody", "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\R041_ROOT_PORTAL_NATIVE_IMPLEMENTATION_R002_ISOLATED\\candidate\\tools\\root_dev_native.py", "sha256": "36FF3565957F6294A85175F14D2628A0A1D55B2A0BEA41C04EF75CEC455C6463"},
+      {"role": "R013_metadata_contract", "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_L0_ROW19_METADATA_READ_R001_ISOLATED\\row19_metadata_reader.py", "sha256": "58FEA79D7032DB1B0AE33B4506639D6807AB40F27895326524AE77FD8218996B"},
+      {"role": "R013_metadata_tests", "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_L0_ROW19_METADATA_READ_R001_ISOLATED\\test_row19_metadata_reader.py", "sha256": "4C5C0C39CCB9D50BA5230331DFE8EF4B8C85B5CD74081BDBF1B9ACD825EC976E"},
+      {"role": "R013_receipt", "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_L0_ROW19_METADATA_READ_R001_ISOLATED\\WINDOWS_FIXTURE_RECEIPT_R001.json", "sha256": "30C46A1DEA288DF9DBE74C80F4F2EA3353B815C6E2045873EA17BA35CB39742D"},
+      {"role": "R015_filename_contract", "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_m056_search_selector_r007.py", "sha256": "CBF3D1D5BD0848656BD4D5071C102451948503C4197CA5F718976206E25CDEA7"},
+      {"role": "R015_filename_tests", "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_m056_search_selector_r007_windows.py", "sha256": "3713310B915A549F3E65999E7BC9E27D7D12573B6F14BE84E82AE03E2BB1DF53"},
+      {"role": "R015_receipt", "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M056_R007_SEARCH_WINDOWS_QUALIFICATION_RECEIPT_20261029.json", "sha256": "80B7FC7D1471753CE4625FF386C154964D3A07F7FBE31C586D75AA15DF3BDE59"}
+    ]
+  },
+  "qualification": {
+    "operation": "list_directory -> root_artifact_directory_list",
+    "result": "WINDOWS_DEV_FIXTURE_QUALIFIED",
+    "test_command": "C:\\Python312\\python.exe -S -B .\\test_root_artifact_directory_list_r001.py",
+    "tests": {"total": 10, "passed": 10, "failed": 0, "skipped": 0, "cold_process": "PASS", "source_pins": "PASS", "content_reads": 0},
+    "positive_scope": "direct-child metadata enumeration over disposable nonsecret Windows fixtures",
+    "negative_scope": ["binary/non-UTF8 neighbor with Handle.read guard", "ACL denial", "hardlink", "junction/reparse", "case collision", "path replacement", "caller mismatch", "stale generation", "replay", "entry/resource cap"],
+    "ordering": "CASEFOLD_THEN_CODEPOINT",
+    "digest_status": "NOT_COMPUTED",
+    "atomic_snapshot": "NOT_CLAIMED; entries are individually handle-pinned with pre/post identity checks",
+    "content_access": "not performed",
+    "fixture_acl_note": "Initial run exposed an OWNER RIGHTS full-control ACE in the disposable root; the fixture setup was corrected to remove it. R041 was not weakened or modified. Final run passed 10/10."
+  },
+  "authority_boundary": {
+    "caller_identity": "self-asserted owner SID; authenticated Root transport not established",
+    "generation": "source-hash binding only; independently witnessed generation not established",
+    "replay": "process-local request-ID set; cross-restart replay not qualified",
+    "root_native_parity": "NOT_ACCEPTED",
+    "remote_parity": "NOT_ACCEPTED",
+    "formal_desktop_commander_parity": "0/29",
+    "protected_sources": "not accessed",
+    "persistent_runtime": "none",
+    "protected_effects": "none"
+  },
+  "global_portfolio_snapshot": {
+    "root": "READ_ONLY/NONE/NOT_ESTABLISHED",
+    "project_brain": "CHILD_CANDIDATE; PB R008 UNKNOWN_NOT_EMPTY; no fresh native attachment",
+    "m001_issuer_witness": "UNQUALIFIED",
+    "h1_distinct_host": "UNQUALIFIED",
+    "row_28_usage": "SOURCE_UNAVAILABLE",
+    "row_25_sessions": "R022 accepted owner-local fixture evidence; no repeat without changed bound Windows session source",
+    "vendor_parity": "0/29; fallbacks preserved",
+    "hyperfabric": "distinct child candidate, paper-only/persistent NO-GO",
+    "personal_xrpl_bot": "EXTERNAL, unsigned/unfunded/no live trading",
+    "ubiquity_forge": "CHILD_CANDIDATE; G0060 synthetic evidence preserved",
+    "fabrica": "ROOT_FACET",
+    "soho": "FEDERATED/customer-isolated",
+    "i1": "HOLD",
+    "b1": "source-level boundary preserved",
+    "zero_breach": "P2 source-only research",
+    "recovery": "manual encrypted R: custody preserved",
+    "provider_custody": "preserved"
+  },
+  "rollback": "Remove only disposable row13 fixture data. Revert candidate by deleting the additive noncanonical candidate and receipt if required; accepted R022, M056/R005 and all pinned source artifacts remain unchanged.",
+  "human_gates": [],
+  "next_eligible_task": "Changed-source check for M001 issuer/witness or fresh authenticated PB attachment only; otherwise select the next independently eligible no-effects L0 operation. Do not repeat row13 or stale PB/M001 investigations.",
+  "notification_policy": "DONT_NOTIFY"
+}

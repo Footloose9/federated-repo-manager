@@ -1,0 +1,20 @@
+{
+  "preimage": {
+    "sha256": "4aee01bf44b97f5373b545c14a88e5c379a32bbefa113e34cbe6f5815c8140d0",
+    "size": 56509
+  },
+  "successor": {
+    "sha256": "3c165ecbd1c2f40cd02ffca7a4248c01c2b65a52d02123381acb84a9bdac31aa",
+    "size": 62579
+  },
+  "governing": {
+    "sha256": "594f39e6f96fd7e293e410f2e632d88849a1f5a58c0e5e45ed581af192312c40",
+    "size": 16958
+  },
+  "recovery": {
+    "sha256": "aaadd948684f589d142d9fc70ff0df664bc8b55a8f15132843699b42e4acab90",
+    "size": 1773
+  },
+  "root_preflight": "REFUSED: REQUIRED_SOURCE_UNAVAILABLE",
+  "scope": "Native evidence-bound ABCDEY review; no historical execution or protected effect"
+}

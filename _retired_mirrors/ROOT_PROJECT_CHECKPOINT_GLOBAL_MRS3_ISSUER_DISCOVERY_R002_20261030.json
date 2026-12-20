@@ -1,0 +1,164 @@
+{
+  "schema": "BG_GLOBAL_MRS3_ISSUER_DISCOVERY_R002",
+  "status": "NO_OWNER_CONTROLLED_ISSUER_EVIDENCED__HOST_COMPATIBILITY_MATRIX_READY",
+  "classification": "OWNER_LOCAL_NONCANONICAL_READONLY_PUBLIC_METADATA_AND_SOURCE_RECONCILIATION",
+  "observed_at_utc": "2026-10-30T09:34:46.3790497Z",
+  "authority": "FOUNDER_ENGINEERING_AUTHORIZATION_R001_READONLY_ISOLATED_ONLY",
+  "predecessors": {
+    "global_mrs3_r001": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_GLOBAL_MRS3_AUTHENTICATED_REMOTE_PRINCIPAL_R001_20261030.json",
+      "sha256": "752B51578FE3CF6A8E52EAFF1B594B06AF1042A592450BEE9AAD91600BA99A11",
+      "preserved": true
+    },
+    "decision_aid": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\MRS3_REMOTE_AUTHZ_BOUNDARY_R001_ISOLATED\\MRS3_R009_REAL_ISSUER_QUALIFICATION_DECISION_AID_R001_20261030.md",
+      "sha256": "210F133CD05575D9DA3F91D1F0505587FF8F8BBC68D71A3829966A3430B43EBC",
+      "independent_readback": "PASS"
+    },
+    "pb_r009_checkpoint": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Project Brain — Constituent Engineering\\ROOT_PROJECT_CHECKPOINT_R001_PB_R009_AUTHENTICATED_REMOTE_PRINCIPAL_20261030.md",
+      "sha256": "7C31167AFDB432B68E365F7DAE8982413235C7C32CE7C7DC25B3F08128BA6881",
+      "preserved": true
+    }
+  },
+  "fresh_root_readback": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane": "READ_ONLY",
+    "authority": "NONE",
+    "continuity_match": true,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "issuer_custody": false,
+    "monotonic_witness": false,
+    "native_registrar_adopted": false,
+    "protected_store_mutation": false
+  },
+  "host_registration_disposition": {
+    "fresh_root_transport": {
+      "server_version": "0.3.0",
+      "transport": "stdio_local_owner_machine",
+      "callable_root_methods": 8,
+      "methods": [
+        "root_bounded_status",
+        "root_existing_event_readiness",
+        "root_observation_continuity",
+        "root_transport_profile",
+        "root_dev_broker_status",
+        "root_dev_workspace_create",
+        "root_dev_file_write",
+        "root_dev_file_verify"
+      ],
+      "remote_mcp_caller_identity_cryptographic": false,
+      "root_authority_granted": false,
+      "root_native_protected_write_authority": false
+    },
+    "private_workspace_plugin_checkpoint": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_ROOT_MCP_V030_HOST_REGISTRATION_RECONCILIATION_R001_20261030.json",
+      "sha256": "4B62BAD4D644A355FD817108AD35450D391BE4AD428374FF58706B4354D8595F",
+      "plugin_id": "Plugin_a1ecd398fbd081919e05eb41d44315de",
+      "version": "0.3.0",
+      "declared_methods": 8,
+      "prior_session_methods": 4,
+      "prior_status": "HOST_SESSION_REGISTRATION_NOT_REFRESHED"
+    },
+    "plugin_management_observation": {
+      "historical_root_connector_reference": "NOT_INSTALLED",
+      "historical_original_root_reference": "NOT_INSTALLED",
+      "workspace_plugin_id": "NOT_INSTALLED_BY_PLUGIN_MANAGEMENT_REGISTRY",
+      "reconciliation": "registry status conflicts with direct bounded Root method exposure; neither observation proves remote authentication or Root authority"
+    },
+    "fa21_bridge": "preserved; no restart, rebind or tunnel cutover"
+  },
+  "issuer_discovery": {
+    "method": "bounded read-only local source and nonsecret metadata census",
+    "owner_controlled_issuer_url": "NOT_EVIDENCED",
+    "observed_material": "R005-R008 source contracts, provider comparison documents, synthetic fixtures and public documentation references only",
+    "network_or_oauth_login": false,
+    "credentials_tokens_or_private_data": false,
+    "interpretation": "bounded non-finding, not proof of issuer nonexistence"
+  },
+  "chatgpt_mcp_compatibility_matrix": {
+    "resource_server": {
+      "required": [
+        "HTTPS protected resource metadata at /.well-known/oauth-protected-resource or equivalent WWW-Authenticate resource_metadata challenge",
+        "one exact canonical HTTPS resource identifier",
+        "authorization_servers list containing the exact issuer",
+        "per-tool security policy and 401 fail-closed behavior"
+      ],
+      "observed_for_root": "NOT_OBSERVED_ON_A_REMOTE_HTTP_RESOURCE"
+    },
+    "authorization_server": {
+      "required": [
+        "RFC 8414 or OIDC discovery",
+        "exact issuer matching protected-resource metadata",
+        "authorization and token endpoints",
+        "authorization_response_iss_parameter_supported=true with exact iss on successful and error responses",
+        "code_challenge_methods_supported includes S256",
+        "CIMD preferred, DCR or pre-registration only when explicitly qualified"
+      ],
+      "observed_for_owner_issuer": "NOT_OBSERVED"
+    },
+    "resource_binding": {
+      "required": [
+        "ChatGPT propagates resource through authorization and token requests",
+        "issuer copies resource into an access-token audience/resource claim",
+        "resource server rejects wrong or missing audience/scope"
+      ],
+      "observed_for_root": "SOURCE_CONTRACT_ONLY"
+    },
+    "r043_profile": {
+      "required": [
+        "RS256 signature",
+        "typ=at+jwt",
+        "one exact audience",
+        "iss,aud,sub,exp,iat,nbf,jti,sid,client_id,scope",
+        "root:development scope",
+        "maximum lifetime 900 seconds",
+        "JWKS signature validation, revocation and replay handling"
+      ],
+      "observed_for_real_token": "NOT_OBSERVED"
+    },
+    "transport_and_principal": {
+      "chatgpt_mtls": "can authenticate ChatGPT as the transport client when the endpoint validates the OpenAI-managed certificate chain and SAN; it does not authenticate the owner",
+      "owner_identity": "requires separate OAuth end-user authentication and exact principal/device/session/grant mapping",
+      "root_identity": "M001 issuer/witness/registrar remains independent and unqualified"
+    },
+    "public_openai_requirements_source": "https://developers.openai.com/plugins/build/auth"
+  },
+  "pb_and_root_gates": {
+    "project_brain_current_attachment": "NOT_ESTABLISHED",
+    "required_before_private_query": [
+      "current PB Store, claims, scheduler, runtime generation and namespace through a qualified PB-native attachment",
+      "authenticated principal/device/session/grant",
+      "pre-query tenant/mission/recipient ACL",
+      "Root/PB effect-side delegation"
+    ],
+    "r009_structural_fixture": "preserved; 7/7 twice, not live identity or private-inbox acceptance"
+  },
+  "human_gate": {
+    "exact_next_decision": "Identify one owner-controlled issuer/realm URL and authorize read-only public metadata inspection.",
+    "fallback_if_none_exists": "Approve one named Auth0 Free TEST tenant at USD 0, no payment method or paid upgrade, synthetic Root-MCP resource only, one synthetic user, no PB/Hyperfabric/customer data, owner-held credentials, export/delete rollback, and independent acceptance before activation.",
+    "not_authorized": [
+      "issuer or tenant creation by default",
+      "credentials, tokens or OAuth login",
+      "production provider registration",
+      "live private inbox query",
+      "Root/PB Store mutation",
+      "ACK/lease/worker effects",
+      "fa21 restart or cutover"
+    ]
+  },
+  "global_disposition": {
+    "original_root": "READ_ONLY/NONE/NOT_ESTABLISHED",
+    "project_brain": "CHILD_CANDIDATE; native currentness unavailable",
+    "mission_rooms": "R009 structural gate preserved; live remote inbox blocked",
+    "fabrica_ultima": "ROOT_FACET",
+    "hyperfabric": "distinct CHILD_CANDIDATE; paper-only/persistent NO-GO",
+    "ubiquity_forge": "business/child boundary preserved",
+    "soho": "FEDERATED/customer-isolated",
+    "personal_xrpl_bot": "EXTERNAL; no signing or trading",
+    "desktop_commander": "working fallback; formal parity 0/29"
+  },
+  "rollback": "Remove only this additive R002 checkpoint; preserve R001, decision aid, R009 sources/receipts, Root/PB Stores and fa21 transport.",
+  "next_eligible_work": "Wait for a named owner-controlled issuer URL or explicit Auth0 test-tenant gate; otherwise continue separate M001 source-only trust work without repeating issuer or PB discovery."
+}

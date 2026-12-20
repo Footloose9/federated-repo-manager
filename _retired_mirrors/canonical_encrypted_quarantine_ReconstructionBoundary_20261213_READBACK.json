@@ -1,0 +1,22 @@
+{
+  "status": "PASS_PROJECT_DESIGN_DOCUMENTATION_READBACK",
+  "files": [
+    {
+      "path": "C:\\Users\\iamhu\\FabricaUltima\\Knowledge\\FABRICA_ULTIMA_MASTER_DESIGN.md",
+      "sha256": "65FE7F786FE6B4CB0D84FA2E35A4B4D37779153F3B3B5093EE1E9FE3E16A239E",
+      "preimage_sha256": "57682D017D42EBCBFFD0ECCC22ABF698C35ABDA92F857ABEEFBF5BB358AD9ABD",
+      "backup": "R:\\FabricaUltima\\quarantine\\ReconstructionBoundary_20261213\\master_design.preimage.md"
+    },
+    {
+      "path": "C:\\Users\\iamhu\\FabricaUltima\\Knowledge\\START_HERE.md",
+      "sha256": "073817BE91D859197052E61DE232229F74CACE2BAC0204C9CA406095DF0798F0",
+      "preimage_sha256": "B215F6F1717994CE1B1F6BB381B45AC64818B1DC741A3B7A5B58A8E91AD9DDD6",
+      "backup": "R:\\FabricaUltima\\quarantine\\ReconstructionBoundary_20261213\\START_HERE.preimage.md"
+    }
+  ],
+  "governing_source_unchanged": true,
+  "existing_startup_edits_preserved": true,
+  "authority_effect": "NONE",
+  "native_adoption": "NOT_ESTABLISHED",
+  "historical_estate_moved": false
+}

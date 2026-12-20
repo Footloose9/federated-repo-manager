@@ -1,0 +1,134 @@
+{
+  "schema": "BG_ROOT_QB_WORK_CHAT_CONNECTOR_HF_CURRENT_NATIVE_REGISTRATION_DIAGNOSTIC_R001",
+  "created_utc": "2026-10-30T05:27:51.1591351Z",
+  "classification": "OWNER_LOCAL_NONCANONICAL_READ_ONLY_DIAGNOSTIC",
+  "purpose": "Record fresh host-registry, selector, bridge and Hyperfabric attachment observations without cutover or protected mutation.",
+  "source_handoff": {
+    "path": "C:/Users/iamhu/Documents/Codex/2026-10-30/ROOT_QB_WORK_CHAT_CONNECTOR_HF_HANDOFF_ISOLATED/WORK_CHAT_HANDOFF.md",
+    "bytes": 7987,
+    "sha256": "11C212938EE3E902A1391E869FBCE4AFF2D02B8D784D5AA40F7974336669D689",
+    "disposition": "READ_AND_RECONCILED; NOT_AN_AUTHENTICATED_CHAT_MESSAGE"
+  },
+  "root_observation": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "control_plane_effect": "READ_ONLY",
+    "authority_effect": "NONE",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "issuer_custody_verified": false,
+    "monotonic_witness_verified": false,
+    "registrar_adopted": false,
+    "protected_store_mutation": false
+  },
+  "root_host_surface": {
+    "advertised_server_version": "0.3.0",
+    "advertised_methods": [
+      "root_bounded_status",
+      "root_existing_event_readiness",
+      "root_observation_continuity",
+      "root_transport_profile",
+      "root_dev_broker_status",
+      "root_dev_workspace_create",
+      "root_dev_file_write",
+      "root_dev_file_verify"
+    ],
+    "actual_callable_root_methods_in_current_session": [
+      "root_bounded_status",
+      "root_existing_event_readiness",
+      "root_observation_continuity",
+      "root_transport_profile"
+    ],
+    "missing_advertised_root_methods": [
+      "root_dev_broker_status",
+      "root_dev_workspace_create",
+      "root_dev_file_write",
+      "root_dev_file_verify"
+    ],
+    "actual_callable_project_brain_methods": [],
+    "brain_status_receipt": "UNAVAILABLE_HOST_REGISTRATION_MISSING",
+    "brain_currentness_receipt": "UNAVAILABLE_HOST_REGISTRATION_MISSING",
+    "interpretation": "Server advertisement is not host registration and does not establish caller authentication, PB currentness or Root authority."
+  },
+  "project_brain_bridge": {
+    "deployment_id": "fa21b61730b54ce6",
+    "deployment_manifest_path": "C:/Users/iamhu/OpenClaw/project-brain-local-services/immutable-runtime/project-brain-mcp/fa21b61730b54ce6/PB_MCP_SURFACE_PUBLICATION.json",
+    "deployment_manifest_sha256": "5F62D318AD081A7C12ED7142DCB91EDEF7CB187C797D1CF84A1CC99D4FE42553",
+    "launcher_path": "C:/Users/iamhu/OpenClaw/project-brain-local-services/immutable-runtime/project-brain-mcp/fa21b61730b54ce6/tools/pb_local_bridge_mcp_stdio.py",
+    "launcher_sha256": "4D552B2DDF78109A647B0B21B4A46E9FAECED8337660DAB47DFEA3C00F3C2205",
+    "surface_generation": "PB_MCP_SURFACE_V3_14_WORK_DISCOVERY",
+    "manifest_tool_count": 24,
+    "manifest_required_tools_count": 9,
+    "published_status": "CUTOVER_READY",
+    "activation_performed": false,
+    "authority_effect": "NONE",
+    "native_tools_list_receipt": "UNAVAILABLE_THROUGH_CURRENT_CHATGPT_HOST",
+    "currentness": "UNKNOWN_NOT_EMPTY"
+  },
+  "selector_profiles": [
+    {
+      "role": "authoritative_roaming_candidate",
+      "path": "C:/Users/iamhu/AppData/Roaming/tunnel-client/project-brain-v3-14-r001.yaml",
+      "bytes": 807,
+      "sha256": "4FDD3E70FE2376051BDF1FE61FA13F3B162FB05043421E7255E776093B01C233",
+      "target_deployment": "fa21b61730b54ce6",
+      "status": "POINTS_TO_FA21"
+    },
+    {
+      "role": "older_local_profile",
+      "path": "C:/Users/iamhu/AppData/Local/ProjectBrain/project-brain-v3-14-r001.yaml",
+      "bytes": 802,
+      "sha256": "A70D08FB266006AAE363C4E40DAA818625EC5E91FAAB3CF8290D46FE8E128307",
+      "target_deployment": "8afc93d2fb679fc5",
+      "status": "STALE_SELECTOR_PRESENT; NOT_ACTIVATED_OR_REPAIRED"
+    }
+  ],
+  "live_transport_observation": {
+    "observed_at_utc": "2026-10-30T05:27:51.1591351Z",
+    "tunnel_processes": [
+      {"pid": 18260, "parent_pid": 9984, "local_health_port": 50521, "child_pid": 12924, "healthz": 200, "readyz": 200, "status": "LIVE_READY"},
+      {"pid": 22676, "parent_pid": 1968, "local_health_port": 63253, "child_pid": 10940, "healthz": 200, "readyz": 200, "status": "LIVE_READY"}
+    ],
+    "single_active_bridge_proven": false,
+    "interpretation": "Two live tunnel-client/child pairs are observed. No process was terminated, restarted or reconfigured."
+  },
+  "hyperfabric_shadow": {
+    "identity": "PB_PROJECT_BRAIN_INSTANCE:ef5c9ce16d8047104689497e3a59992b",
+    "persistent_materialization": "NO_GO",
+    "root_admission": "NO_GO",
+    "native_exchange_accepted_count": 0,
+    "native_exchange_acknowledged_count": 0,
+    "project_scoped_connection": "NOT_ESTABLISHED",
+    "personal_xrpl_bot": "EXTERNAL_SEPARATE_NO_TRADING_NO_SIGNING"
+  },
+  "actions_taken": [
+    "Fresh Original Root bounded status and observation-continuity readback",
+    "Fresh current-session tool-registry inspection",
+    "Read and SHA-256 verified the durable Work Chat handoff",
+    "Read and SHA-256 verified the fa21 deployment manifest and launcher",
+    "Read and SHA-256 verified both selector profiles",
+    "Read-only process, parent/child, port and health/ready observation",
+    "No selector cutover, process action, bridge restart, Store mutation or Hyperfabric exchange"
+  ],
+  "rollback": {
+    "required": false,
+    "reason": "Diagnostic only; no mutable system state changed",
+    "preserve": ["fa21 bridge", "older selector", "Root/PB Stores", "Hyperfabric shadow identity", "all predecessor receipts"]
+  },
+  "disposition": {
+    "latest_accepted_result": "fa21 publication is an owner-local CUTOVER_READY deployment receipt; it is not a current PB-native ChatGPT attachment receipt.",
+    "single_remaining_blocker": "The current ChatGPT host has no registered PB MCP connector/session surface, so tools/list, brain_status and brain_currentness cannot be invoked through a supported authenticated client. Local bridge health and tunnel readiness do not supply those receipts.",
+    "next_single_task": "Use the supported ChatGPT host connector/session refresh or registration path to attach the existing fa21 PB surface, then capture tools/list, brain_status and brain_currentness with identity, epoch, Store hash, generation, namespace, claims/leases, PR122 and trust qualifiers.",
+    "human_gate": "No new generic approval requested. If the host requires an owner-visible connector reconnect or session refresh, that exact UI action is the only required owner interaction; do not approve a selector cutover, credential entry or process restart.",
+    "safe_independent_work": "Preserve the diagnostic and continue Root trust/worker-custody evidence without claiming PB currentness or Hyperfabric admission."
+  },
+  "protected_effects": {
+    "root_store_mutated": false,
+    "pb_store_mutated": false,
+    "credentials_read_or_changed": false,
+    "processes_started_or_terminated": false,
+    "hyperfabric_exchange_attempted": false,
+    "trading_or_wallet_effect": false,
+    "publication_or_cutover": false
+  }
+}

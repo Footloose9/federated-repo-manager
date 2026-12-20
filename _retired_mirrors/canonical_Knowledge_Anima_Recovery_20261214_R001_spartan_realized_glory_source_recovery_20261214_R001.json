@@ -1,0 +1,68 @@
+{
+  "schema": "FABRICA_REALIZED_GLORY_RECOVERY_V1",
+  "sources": {
+    "ledger": {
+      "sha256": "b4fc9b686767366ae4ee6bb01e94d6371efffe252db934bd2a433bcc8fb2e9dd",
+      "size": 4166109
+    },
+    "retro_audit": {
+      "sha256": "ad1b8e36cac2dbe116c677cbadeaf82c704996f5ef0c57aac5a09ff96baf9b73",
+      "size": 1510105
+    },
+    "gain_audit": {
+      "sha256": "98fe49e7c9872293330ea2e3c4af3c42d3f85210b387f97538d55c36864083ab",
+      "size": 5477325
+    },
+    "gain_source": {
+      "sha256": "fcc4b3650e7f06f7bbc91d0c49bfcb783ffaccf0f45404d831cd839be463061b",
+      "size": 1894
+    },
+    "treasure_source": {
+      "sha256": "5bcc20258f67548f557b4a055b765881e0f6b69f0b236e9614dbe54330bf2e19",
+      "size": 4814
+    },
+    "award_source": {
+      "sha256": "9393e5280144c42c96a38858fbe622c57f99b2c8d6c386c39d5393fe450e238c",
+      "size": 9374
+    },
+    "soul_source": {
+      "sha256": "a18c6ba7e209a49b7b3d6f6de4072dbce37ae9ec6f560ea3d843ff5be88324fa",
+      "size": 35614
+    },
+    "qa": {
+      "sha256": "f8cc1704ec417991bd38d256e9b2a673f1d5d144217bcec7659ae5076bbb6baa",
+      "size": 6620
+    },
+    "proof": {
+      "sha256": "8510fdb9f406da5dab4e83bf24fd775b22ab40244d2c8ff50cec52005369f6cc",
+      "size": 116827
+    },
+    "clarification": {
+      "sha256": "273318aad02b0939c91425e15cdc0dec4b39eff023e88aa71c714e656b12cefe",
+      "size": 84024
+    }
+  },
+  "backups": {
+    "treasure_monster_ledger.jsonl.BEFORE_BESTIARY_RECURRENCE_A0A3C9CD795B942A.bak": {
+      "sha256": "a0a3c9cd795b942a4215d9fc44d895c58a1adc2e0c22370bebdd41f79474c532",
+      "size": 1744304
+    },
+    "treasure_monster_ledger.jsonl.R093_PREIMAGE_231235DC09DC.bak": {
+      "sha256": "231235dc09dcfa97a99a13bb897a5d7be7212ecbae8c894a693019fb3eca37a4",
+      "size": 1233766
+    },
+    "treasure_monster_ledger.jsonl.R099_ADVERSARIAL_PREIMAGE_E37F53743AFF.bak": {
+      "sha256": "e37f53743aff38b27504769d428d3d5f74f797e6c695d228617dd7cbb9e24eeb",
+      "size": 1249382
+    },
+    "treasure_monster_ledger.jsonl.R100_PREIMAGE_ADD2CB2785D0.bak": {
+      "sha256": "add2cb2785d00dbd4135fa1313ffe26d44cbd5f7deaf164071f382bf2566ca65",
+      "size": 1275796
+    },
+    "treasure_monster_ledger.jsonl.R101_PREIMAGE_EC4DE1CD5468.bak": {
+      "sha256": "ec4de1cd5468268ab5d83ce808ed3c29d82683b62590ffe8a1339bd2749bba74",
+      "size": 1486087
+    }
+  },
+  "scope": "Exact historical snapshots, source arithmetic and reconciliations; no universal value schedule or present clean authority inferred."
+}

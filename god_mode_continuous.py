@@ -1045,6 +1045,10 @@ class GodModeContinuous:
         return {"new": new_rows, "identical_skipped": identical, "mutated": mutated,
                 "historical_entries_folded": batch_folds, "synced": new_rows + mutated}
     def _persist_change(self, event: ChangeEvent):
+        # Skip engine-internal state files to prevent self-referential change_log churn
+        ENGINE_INTERNAL_PATTERNS = ('god_mode_state', 'engine_state')
+        if any(pattern in event.path for pattern in ENGINE_INTERNAL_PATTERNS):
+            return
         try:
             conn = sqlite3.connect(self.db_path)
             conn.execute("INSERT INTO change_log (timestamp, change_type, component_id, path, old_path, details) VALUES (?, ?, ?, ?, ?, ?)", (

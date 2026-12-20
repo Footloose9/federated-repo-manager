@@ -1,0 +1,23 @@
+{
+  "R029_receipt_sha256": "44BFD8F83E098EAAD44702588953368BDE579E39D0B28A87FD6991BCAB027E5D",
+  "authority_effect": "NONE",
+  "cold_tests_passed": 60,
+  "date": "2026-11-13",
+  "entrypoint": "r029_adaptive_ram_guard_candidate.py",
+  "entrypoint_sha256": "AA0691AFDAE60B3AD53CCBC3E714621C78721A82707AD1C9ADD4CD104B6CDFD4",
+  "final_custody_file": "R029_FINAL_OWNER_LOCAL_RAM_CUSTODY.json",
+  "final_custody_sha256": "353AC0D86AA90F7AE5CF59B0092B62402E2838C86D5E1A17938B6EF30F0053E8",
+  "fresh_tests_expected": 30,
+  "human_principal": "SOLE_OWNER",
+  "native_root_accepted": false,
+  "new_models_loaded": 0,
+  "pb_native_accepted": false,
+  "processes_terminated": 0,
+  "recovery": "Run python -I -S -B r029_verify_delivery.py inside target folder. Findings R029_SOURCE_BOUND_RAM_FINDINGS.md; neither 10GiB floor nor scheduler altered.",
+  "root": "ORIGINAL_ROOT_M001",
+  "schema": "BG_ROOT_M001_SCM_R029_NONCANONICAL_RAM_RECOVERY_V1",
+  "selected_R015_replaced": false,
+  "target_folder": "SCM_R029_ADAPTIVE_RAM_GUARD_AUDIT_20261113_B6W4",
+  "verifier_file": "r029_verify_delivery.py",
+  "verifier_sha256": "638D86E8A4FEC746ACCF40E7B5214E6A6C5697633ABADA983173F9D57F65BE53"
+}

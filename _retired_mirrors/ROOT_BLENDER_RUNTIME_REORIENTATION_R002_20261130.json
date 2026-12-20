@@ -1,0 +1,114 @@
+{
+  "schema": "BG_ROOT_M001_BLENDER_RUNTIME_REORIENTATION_R002",
+  "mission": "Original Root M001 / Fabrica Ultima",
+  "authority_effect": "NONE",
+  "selected_source_modified": false,
+  "native_root_accepted": false,
+  "root_checkin": {
+    "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "status": "CURRENT",
+    "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+    "brain_store_hash_match": true,
+    "authority_granted": false,
+    "ready_work_count": 0,
+    "foreman_ready": true
+  },
+  "canonical_runtime": {
+    "path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender.exe",
+    "version": "Blender 5.2.5 LTS",
+    "sha256": "F926B97F1431B9AFC4BEF46505E21368A3AFA5947200E3C7A7C096F877B0E59E"
+  },
+  "active_processes": "{\"ProcessId\":14896,\"CommandLine\":\"C:\\\\Users\\\\iamhu\\\\AppData\\\\Local\\\\Programs\\\\Blender\\\\5.2.5-verified-portable\\\\blender-5.2.5-windows-x64\\\\blender.exe --online-mode\"}",
+  "bridge_listener": "{\"LocalAddress\":\"127.0.0.1\",\"LocalPort\":9876,\"OwningProcess\":14896}",
+  "hermes_binding": {
+    "plugin_config_sha256": "ADF6EFD75161DC8125CBD6A1D01883C78712B49604C8DDECFB33C992430EECF7",
+    "wrapper_sha256": "9AC744988186CD33ED1BE358853E71D73B2509CDD59F34C625E9DA9961578544",
+    "source_binding": {
+      "schema": "HERMES_BLENDER_LOCAL_SOURCE_BINDING_V1",
+      "source_repository": "https://projects.blender.org/lab/blender_mcp.git",
+      "source_commit": "2cea8d566dde07fbac28a61d698909d69724e853",
+      "source_path": "C:\\Users\\iamhu\\AppData\\Local\\hermes\\blender-mcp\\2cea8d566dde07fbac28a61d698909d69724e853",
+      "mcp_path": "C:\\Users\\iamhu\\AppData\\Local\\hermes\\blender-mcp\\2cea8d566dde07fbac28a61d698909d69724e853\\mcp",
+      "launcher_path": "C:\\Users\\iamhu\\AppData\\Local\\hermes\\blender-mcp\\run-blender-mcp.cmd",
+      "uv_path": "C:\\Users\\iamhu\\AppData\\Local\\Microsoft\\WinGet\\Links\\uv.exe",
+      "blender_path": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64\\blender.exe",
+      "blender_sha256": "F926B97F1431B9AFC4BEF46505E21368A3AFA5947200E3C7A7C096F877B0E59E",
+      "authority_effect": "NONE",
+      "canonical_blender_directory": "C:\\Users\\iamhu\\AppData\\Local\\Programs\\Blender\\5.2.5-verified-portable\\blender-5.2.5-windows-x64",
+      "cli_subprocess_path_binding": "PATH_PREPENDED_BY_WRAPPER"
+    },
+    "gateway_effect": "plugin reloaded; 26 MCP tools and 1 skill reported live"
+  },
+  "live_workspace": {
+    "path_info": {
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "filepath": "",
+        "is_saved": false,
+        "is_dirty": false,
+        "age_seconds": null,
+        "file_size_bytes": null,
+        "backups": null
+      }
+    },
+    "objects": {
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "scene_name": "Scene",
+        "active_workspace": "Layout",
+        "active_object": "Cube",
+        "object_mode": "OBJECT",
+        "camera_object": "Camera",
+        "collections": [
+          {
+            "name": "Scene Collection",
+            "exclude": false,
+            "hide_viewport": false,
+            "objects": [],
+            "children": [
+              {
+                "name": "Collection",
+                "exclude": false,
+                "hide_viewport": false,
+                "objects": [
+                  {
+                    "name": "Camera",
+                    "type": "CAMERA",
+                    "parent": null,
+                    "data_name": "Camera",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Cube",
+                    "type": "MESH",
+                    "parent": null,
+                    "data_name": "Cube",
+                    "selected": true,
+                    "visible": true,
+                    "hide_viewport": false
+                  },
+                  {
+                    "name": "Light",
+                    "type": "LIGHT",
+                    "parent": null,
+                    "data_name": "Light",
+                    "selected": false,
+                    "visible": true,
+                    "hide_viewport": false
+                  }
+                ],
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "interpretation": "One canonical Blender executable is active and owns the loopback bridge. The live workspace is the unsaved startup Scene/Layout; no historical .blend candidate was promoted because M001 has not selected a native canonical scene workspace. Any other observed executable copy is byte-identical protected/archive material and is not active.",
+  "next_safe_action": "Use the existing pinned census/unified-graph input only in a disposable scene, then perform bidirectional readback; do not alter or promote the unsaved live scene or claim native M001 acceptance."
+}

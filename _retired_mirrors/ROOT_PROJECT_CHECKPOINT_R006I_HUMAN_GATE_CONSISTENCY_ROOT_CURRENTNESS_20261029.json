@@ -1,0 +1,246 @@
+{
+  "schema": "ROOT_PROJECT_CHECKPOINT_R006I_HUMAN_GATE_CONSISTENCY_ROOT_CURRENTNESS_R001",
+  "project": "Blueprint Genesis / Sovereign Root Brain",
+  "checkpoint_id": "ROOT_PROJECT_CHECKPOINT_R006I_HUMAN_GATE_CONSISTENCY_ROOT_CURRENTNESS_20261029",
+  "generation": "R006I",
+  "recorded_at_utc": "2026-10-29T00:42:37.0804014Z",
+  "source_handoff": {
+    "path": "C:\\Users\\iamhu\\.codex\\attachments\\62394ad4-1767-4154-8751-264dace577cc\\Pasted text.txt",
+    "bytes": 9511,
+    "sha256": "E07C63CCDA67611467520622C5A99873582284A076E9A57DDB3F8F2FA1C555E8",
+    "verified": true,
+    "authority_interpretation": "Owner-directed bounded engineering instruction; not a Root delegation, signature, issuer qualification, or protected-effect grant."
+  },
+  "root_observation_gate": {
+    "readback": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "authority_effect": "NONE",
+    "authority_granted": false,
+    "control_plane_effect": "READ_ONLY",
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "detached_stage_b_signature_verified": false,
+    "independent_issuer_custody_verified": false,
+    "independent_monotonic_witness_verified": false,
+    "native_registrar_adopted": false,
+    "protected_store_mutation": false,
+    "exact_human_gate_actionable": false,
+    "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS",
+    "continuity_match": true,
+    "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "existing_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "existing_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225"
+  },
+  "predecessor_verification": {
+    "r006h_checkpoint": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_PROJECT_CHECKPOINT_R006H_ROOT_WORK_TERMINALITY_SOURCE_SPINE_RECONCILIATION_20261029.json",
+      "sha256": "F9029BFBD93B1261460FCCBDBC73ABE8F3905CF80A55F211002FBEDC2DCF321C",
+      "verified": true,
+      "disposition": "R006H_ACCEPTED_ROOT_LOCAL_SOURCE_SPINE_CORRECTION; R1_ALREADY_SATISFIED; STALE_RESELECTION_PREVENTED; PB_GATE_CONFLICT_UNRESOLVED_NONACTIONABLE; ROOT_NATIVE_AND_P0_B_EFFECTS_REMAIN_BLOCKED"
+    },
+    "lifecycle_source": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_readonly_work_lifecycle_r001.py",
+      "sha256": "0AB81DB68D7602B918E7F003B0DD445F7D037AC936D4367BE63915329493CB2B",
+      "verified": true
+    },
+    "no_r1_r2_reexecution": true,
+    "r1_r2_current_disposition": "NONE_CURRENTLY_AT_POST_R2_RESELECTION"
+  },
+  "pb_runtime_source_reconciliation": {
+    "binding": {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\hive\\PB_LOCAL_HIVE_CATALOG_BINDING.json",
+      "sha256": "EE76BDF99BA63D79C291944B96EACF49AF9876D083885128B06CCB462D6B5F9F",
+      "status": "ACTIVE",
+      "current_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+      "authority_effect": "NONE"
+    },
+    "ready_work_catalog": {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\hive\\catalogs\\PB_PORTFOLIO_READY_WORK_CATALOG_8497f89015e743628de8050c8835aa5bc1094a86c7702382cc3b3d5d484a33ce.json",
+      "sha256": "A54CF32A6FEE5946E50C58DD4E99DA0FCC0752A3270FA0B4FBCC0C38536F4E0D",
+      "status": "ACTIVE_CURRENT_PROJECTION",
+      "catalog_id": "PB_PORTFOLIO_READY_WORK_CATALOG:8497f89015e743628de8050c8835aa5bc1094a86c7702382cc3b3d5d484a33ce",
+      "source_state_ref": "PB_COMPOSITE_READY_WORK_SOURCE_STATE:8f6587197eccd069e3c39f49d057d0fbd13e4c8ef98d6fd2bde2794383f6c229",
+      "work_record_count": 2,
+      "aggregate_human_gate_count": 2
+    },
+    "runtime_manifest": {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\PB_RUNTIME_EPOCH_CURRENT.json",
+      "sha256": "0E659597483280C4437F9ECDFC32DD90BD004AF27BDDE7C137B5495D62DD5F79",
+      "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+      "expected_store_sha256": "A85375FCB35B0ED6CDD1A3F854065E157902854D288DF99279AB7A8C55DD4BE3"
+    },
+    "brain_store": {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\generations\\generation-0cc2f643ac4ade7ebae1\\project-brain.sqlite",
+      "actual_sha256": "A85375FCB35B0ED6CDD1A3F854065E157902854D288DF99279AB7A8C55DD4BE3",
+      "expected_matches_actual": true,
+      "inspection": "SQLite opened read-only; schema and lease objects read without writes."
+    },
+    "foreman_readiness": {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\foreman\\state\\PB_FOREMAN_SERVICE_READINESS_CURRENT.json",
+      "sha256": "0FECD22D63FDF1AE96BE456A2B21F11AFAE76885A1562FF4E9C2FBC3FCA47040",
+      "persistent_foreman_ready": true,
+      "activation_performed": false,
+      "authority_effect": "NONE",
+      "control_plane_effect": "COORDINATION_ONLY"
+    }
+  },
+  "human_gate_consistency_reconciliation": {
+    "aggregate_projection": {
+      "classification": "ADVISORY_ONLY",
+      "reported_human_gate_count": 2,
+      "meaning": "Catalog rows retain historical human_gate=true metadata and must not be treated as current actionable gates without exact live lease revalidation."
+    },
+    "exact_reader": {
+      "classification": "CURRENT_EXACT_READER_RESULT",
+      "gate_count": 0,
+      "authority_granted": false,
+      "authority_effect": "NONE",
+      "control_plane_effect": "READ_ONLY",
+      "interpretation": "No exact actionable PB Human Gate is present in the current runtime."
+    },
+    "branches": [
+      {
+        "work_id": "PB_HUMAN_GATE:EXACT_ORPHAN_RECONCILIATION:aa0f6deb3232aa39bb2e940ae4559a509b52bbec4efe14655097c998cb324260",
+        "taxonomy": ["HISTORICAL_OR_SUPERSEDED", "NONACTIONABLE_PREREQUISITE"],
+        "catalog_human_gate": true,
+        "catalog_lease_state_version": 1,
+        "live_lease_id": "LEASE:b9b4484aa952e7630f56cd748dd5bbda9ba64c5bd14ce120102dfd5b4a5b9749",
+        "live_lease_state_version": 2,
+        "live_lease_status": "STALE",
+        "live_liveness_state": "ORPHANED_UNBOUNDED",
+        "stale_at_utc": "2026-10-04T19:39:11.6302978Z",
+        "execution_authority": false,
+        "exact_reader_rule": "Requires lease_status=ACTIVE and live _state_version equal to catalog lease_state_version; neither predicate is satisfied.",
+        "recorded_decision": {
+          "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\portal\\human-gates\\decisions\\PB_HUMAN_GATE_DECISION_f8427ab6f82480665251dfe752976dbfd9cc950aa48cba01542aff3b07c89382.json",
+          "sha256": "8854478AA2629A97860FC43B0BA21988E51EA3EBF849120EB2517C3AD28F7F2B",
+          "decision": "AUTHORIZE",
+          "grant_written": false,
+          "authority_widened": false,
+          "decided_at_utc": "2026-10-10T17:26:37.261410Z",
+          "embedded_store_sha256": "3071B28C1516B8A1E7E097D03168CFFC4670BFB5F8E0D060C929EE5F0F122F97",
+          "current_store_match": false
+        },
+        "orphan_authorization": {
+          "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\portal\\human-gates\\decisions\\PB_EXACT_ORPHAN_RECONCILIATION_AUTHORIZATION_0b6001d82815ef0cfc79eb4f9c5083595528e2b12ef174ec66f4dbe179b59474.json",
+          "sha256": "C33B9102D0964202BFD0B28883054C094A848EDE00163BCB7B41C0764FCD6E1F",
+          "authority_effect": "EXACT_HUMAN_DECISION_RECORDED",
+          "control_plane_effect": "COORDINATION_ONLY"
+        }
+      },
+      {
+        "work_id": "PB_HUMAN_GATE:EXACT_ORPHAN_RECONCILIATION:bfe26288ac19ebd2369417e5f48badeb2587962fff1b456cb5df39b5abd018f1",
+        "taxonomy": ["HISTORICAL_OR_SUPERSEDED", "NONACTIONABLE_PREREQUISITE"],
+        "catalog_human_gate": true,
+        "catalog_lease_state_version": 1,
+        "live_lease_id": "LEASE:71098ff8e92b95c38ad6b44c0e886d816babd05cb4710d3749a370a4f39e69c4",
+        "live_lease_state_version": 2,
+        "live_lease_status": "STALE",
+        "live_liveness_state": "ORPHANED_UNBOUNDED",
+        "stale_at_utc": "2026-10-04T19:38:31.7876090Z",
+        "execution_authority": false,
+        "exact_reader_rule": "Requires lease_status=ACTIVE and live _state_version equal to catalog lease_state_version; neither predicate is satisfied.",
+        "recorded_decision": {
+          "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\portal\\human-gates\\decisions\\PB_HUMAN_GATE_DECISION_9a102438f48a8990d1a455777b3cdce80376bbe358463b447f07163837f98df9.json",
+          "sha256": "5CAF55D1C871E1445FE97B3B67E62D025B882A1222A9018C6D6D155BB0548AD1",
+          "decision": "AUTHORIZE",
+          "grant_written": false,
+          "authority_widened": false,
+          "decided_at_utc": "2026-10-10T17:26:44.530238Z",
+          "embedded_store_sha256": "A13DD4D19782037366B8B1C1E8B061EABFE3F006AD7E0DB62379EF1A9DDF75D6",
+          "current_store_match": false
+        },
+        "orphan_authorization": {
+          "path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services\\portal\\human-gates\\decisions\\PB_EXACT_ORPHAN_RECONCILIATION_AUTHORIZATION_08b8173130814f9b3455d1f36f660dcb0b9940e983e44aad8600404cda1c9023.json",
+          "sha256": "00F96424951766103ACE87EB8754532077DFE6EEA0F46BB08FF260AAFB71F032",
+          "authority_effect": "EXACT_HUMAN_DECISION_RECORDED",
+          "control_plane_effect": "COORDINATION_ONLY"
+        }
+      }
+    ],
+    "reconciliation": "The aggregate two-row count is advisory projection metadata. The exact reader's zero count is the authoritative current actionability result for this observation, because both leases are stale/orphaned and state-version mismatched. No human gate is actionable now; no gate was consumed or reactivated."
+  },
+  "implementation_and_regression": {
+    "implementation_change": "NONE",
+    "reason": "No PB code defect was demonstrated. Existing exact-reader semantics correctly exclude stale/inactive or state-version-mismatched orphan leases; R006I records the interpretation/reporting correction without mutating PB source or state.",
+    "exact_reader_source": {
+      "path": "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\src\\product\\pb_mcp_executor_authority_tools.py",
+      "sha256": "34932B94191F72C48EF22EFE0B6BC2CE52A800000E916E154DF62D435FBBC57A",
+      "relevant_lines": "216-246",
+      "behavior": "Requires ACTIVE lease and equal live/catalog state version before listing an orphan gate."
+    },
+    "source_hashes": [
+      {"path": "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\src\\product\\human_gate_decision.py", "sha256": "29A972F21546FE1E583493BC712FAA5732F89CC2976DC10352DE2D98ADD26F4C"},
+      {"path": "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\src\\product\\exact_orphan_human_gate.py", "sha256": "45AFF9BEF9E5F7BA9B724DD22520C8F07CCBA33291962E3A547DB7D2E0D6DEC8"},
+      {"path": "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\tests\\product\\test_mcp_human_gate_handoff.py", "sha256": "415E1E2BD3BA850BD1E9E0842992645133F23D61257A65EB2EAE9363575C6790"},
+      {"path": "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\tests\\product\\test_exact_orphan_human_gate.py", "sha256": "5113AA478A2288BF32823136F115B09D1F6E43E13384F0D044BA0D7201C16C64"},
+      {"path": "C:\\Users\\iamhu\\OpenClaw\\PB_GLOBAL_CAPABILITY_R006_ISOLATED\\tests\\product\\test_human_gate_decision.py", "sha256": "9A6D1CAFAF1FF6954BAFC481C82656DE353EAFAC789F3BE83278520E3FDB5D85"}
+    ],
+    "tests": [
+      {"command": "python -m pytest -q --basetemp C:\\Users\\iamhu\\AppData\\Local\\Temp\\codex-r006i-pytest tests/product/test_mcp_human_gate_handoff.py tests/product/test_exact_orphan_human_gate.py tests/product/test_human_gate_decision.py", "result": "PASS", "summary": "18 passed in 1.42s"},
+      {"command": "python -m pytest -q --basetemp C:\\Users\\iamhu\\AppData\\Local\\Temp\\codex-r006i-root-pytest C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_readonly_work_lifecycle_r001.py C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_foreman_selection_r001.py", "result": "PASS", "summary": "8 passed in 0.30s"}
+    ],
+    "initial_test_environment_failure": "The first PB run had 13 passed and 5 setup errors because the default pytest temp root was ACL-inaccessible; rerun with bounded basetemp passed 18/18. No source or runtime state was changed."
+  },
+  "root_lifecycle_reconciliation": {
+    "source": {
+      "lifecycle_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_readonly_work_lifecycle_r001.py",
+      "lifecycle_sha256": "0AB81DB68D7602B918E7F003B0DD445F7D037AC936D4367BE63915329493CB2B",
+      "packet_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_COCKPIT_STATE_PACKET_R011.json",
+      "lineage_head_path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_SOVEREIGN_MESH_INTEGRATION_REGRESSION_R014.json"
+    },
+    "cold_readonly_result": {
+      "selection_status": "BLOCKED",
+      "selected_candidate": null,
+      "engineering_eligible_count": 0,
+      "completed_workstreams": ["R0", "R1", "R2"],
+      "completed_candidate_ids": ["ROOT-WORK-73021E80B607C87D9F92", "ROOT-WORK-EC26E5855B0FAA5368AE"],
+      "result_digest": "3DDB1F68258A1D3DC932FC5CA7955AFE4705B1B47447BE9B7046C2FA834C6BED",
+      "root_native_currentness": "NOT_ESTABLISHED",
+      "protected_store_mutated": false,
+      "project_brain_runtime_invoked": false,
+      "external_transport_invoked": false,
+      "lease_created": false,
+      "worker_or_scheduler_created": false,
+      "next_work": "No non-protected successor is currently eligible after accepted R1/R2 completion; await a genuinely new source-current candidate or legitimate R3 qualification evidence."
+    },
+    "attestation_read_first": {
+      "existing_event_readiness": "ATTEST_EXISTING_EVENT_ONLY",
+      "signature_executed": false,
+      "issuer_custody": "NOT_ESTABLISHED",
+      "monotonic_witness": "NOT_QUALIFIED",
+      "native_registrar_adopted": false,
+      "required_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS"
+    }
+  },
+  "pending_work_ledger": {
+    "completed_task": "R006I exact human-gate consistency reconciliation, read-only live lease verification, Root currentness read-first check, focused regression, and cold lifecycle verification.",
+    "next_eligible_task": "No non-protected Root successor is currently eligible. Preserve the blocked catalog and resume only after a genuinely new source-current candidate or qualified R3 existing-event attestation evidence appears.",
+    "blocked_task": "Root-native currentness, qualified issuer custody, independent monotonic witness, native registrar adoption, protected Root/P0-B effects, and PB authenticated dispatch remain blocked/unqualified.",
+    "independent_safe_tasks": [
+      "Read-only PB catalog/binding/runtime/store reconciliation is complete for this cycle.",
+      "Focused PB semantic regression and Root lifecycle/Foreman regression are complete.",
+      "No PB product restart, scheduler creation, worker dispatch, lease creation, protected mutation, or external transport invocation occurred."
+    ],
+    "exact_human_action": "None is currently required by the exact PB gate reader or Root readiness surface. A future R3 advancement would require separately qualified issuer/witness review and, if chosen by the Human Principal, an owner-local elevated read-only TPM/provider inventory; that is not an action taken or implied by this checkpoint."
+  },
+  "authority_boundary": {
+    "root_is_sole_cockpit_authority": true,
+    "project_brain_is_constituent_local": true,
+    "chatgpt_codex_projects_are_transports_or_workspaces": true,
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "canonical_root_mutation": false,
+    "pb_runtime_mutation": false,
+    "protected_store_mutation": false,
+    "dispatch_authorized": false,
+    "publication_or_external_cost": false
+  },
+  "rollback": {
+    "action": "Remove only this derived R006I checkpoint and any bounded test basetemp artifacts if cleanup is later authorized; preserve R006H, PB catalog, runtime manifest, SQLite store, decision files, source files, and all predecessor receipts unchanged.",
+    "protected_state_unchanged": true,
+    "historical_outputs_preserved": true,
+    "no_rollback_required_for_source": true
+  },
+  "final_disposition": "R006I_ACCEPTED_SEMANTIC_HUMAN_GATE_RECONCILIATION; AGGREGATE_PB_GATE_COUNT_ADVISORY_ONLY; EXACT_PB_GATE_COUNT_ZERO; STALE_ORPHAN_LEASES_NOT_ACTIONABLE; ROOT_CURRENTNESS_NOT_ESTABLISHED; NO_R1_R2_REEXECUTION; NO_NEW_ROOT_OR_PB_AUTHORITY",
+  "next_resume": "Re-run the bounded Original Root observation gate at the next substantive wave. Resume the first genuinely eligible non-protected Root engineering task after a source/state change; otherwise preserve this terminality and await qualified existing-event R3 attestation evidence. Do not reactivate paused automations, create a new scheduler, reauthorize stale PB orphan work, or dispatch P0-B."
+}

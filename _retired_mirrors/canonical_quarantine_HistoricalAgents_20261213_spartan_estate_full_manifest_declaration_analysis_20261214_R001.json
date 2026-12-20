@@ -1,0 +1,104 @@
+{
+  "summary": {
+    "manifest_occurrences": 947,
+    "distinct_manifests": 925,
+    "parse_dispositions": {
+      "PARSED": 947
+    },
+    "identity_agreement": {
+      "matches": 947
+    },
+    "dependency_declarations": {
+      "devDependencies": 7708,
+      "dependencies": 1550,
+      "peerDependencies": 508,
+      "optionalDependencies": 317
+    },
+    "distinct_manifest_field_name_relationships": 9781,
+    "entrypoint_fields": {
+      "main": 749,
+      "module": 327,
+      "exports": 543,
+      "browser": 72,
+      "types": 496,
+      "typesVersions": 47,
+      "bin": 71,
+      "imports": 21,
+      "typings": 50
+    },
+    "package_names": 796,
+    "name_version_pairs": 906,
+    "dependency_candidate_presence": [
+      {
+        "field": "devDependencies",
+        "status": "name_not_in_examined_manifest_population",
+        "count": 5371
+      },
+      {
+        "field": "devDependencies",
+        "status": "name_present_version_unresolved",
+        "count": 2267
+      },
+      {
+        "field": "dependencies",
+        "status": "name_present_version_unresolved",
+        "count": 1009
+      },
+      {
+        "field": "dependencies",
+        "status": "name_not_in_examined_manifest_population",
+        "count": 90
+      },
+      {
+        "field": "peerDependencies",
+        "status": "name_present_version_unresolved",
+        "count": 371
+      },
+      {
+        "field": "dependencies",
+        "status": "exact_literal_version_present",
+        "count": 451
+      },
+      {
+        "field": "optionalDependencies",
+        "status": "exact_literal_version_present",
+        "count": 20
+      },
+      {
+        "field": "optionalDependencies",
+        "status": "name_not_in_examined_manifest_population",
+        "count": 295
+      },
+      {
+        "field": "peerDependencies",
+        "status": "exact_literal_version_present",
+        "count": 7
+      },
+      {
+        "field": "devDependencies",
+        "status": "exact_literal_version_present",
+        "count": 70
+      },
+      {
+        "field": "peerDependencies",
+        "status": "name_not_in_examined_manifest_population",
+        "count": 130
+      },
+      {
+        "field": "optionalDependencies",
+        "status": "name_present_version_unresolved",
+        "count": 2
+      }
+    ],
+    "lock_context": {
+      "EXACT_PACKAGE_KEY_AND_VIRTUAL_PATH_DECLARED_SRI": 776,
+      "PACKAGE_KEY_MATCH_VIRTUAL_PATH_UNRESOLVED": 68,
+      "NO_READABLE_PNPM_DOCUMENT_ANCESTOR": 103
+    },
+    "scope": "Global name and exact literal version comparison only; not importer-context resolution or active runtime usage."
+  },
+  "manifest_projection": {
+    "sha256": "63755a38ac24dac7813c02529226b2703c4ce34e1ed9c8922ad68d0457109e17",
+    "bytes": 12433573
+  }
+}

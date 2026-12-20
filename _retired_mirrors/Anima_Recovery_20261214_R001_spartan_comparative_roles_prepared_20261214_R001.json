@@ -1,0 +1,36 @@
+{
+  "preimages": {
+    "system.py": {
+      "sha256": "03d2f139502b2a544d9b377145309d1233d10eebf11a63afaa887c7575f62844",
+      "size": 15796
+    },
+    "Core/autonomous_integration.py": {
+      "sha256": "93800475d5589a7ce93fd44e2ade39d2230986b67d0656e8148cf58faf24b8e2",
+      "size": 40830
+    }
+  },
+  "successors": {
+    "system.py": {
+      "sha256": "91dc51244ba884cc9c23ef4d3bfb9d276ef025b4e56b0a825a78ef094b044d89",
+      "size": 26491
+    },
+    "Core/autonomous_integration.py": {
+      "sha256": "730fe4dbf3b5929646f747f16f4279b6c97aa714fbf5d52da0cfcb49811cd291",
+      "size": 41629
+    }
+  },
+  "governing": {
+    "sha256": "594f39e6f96fd7e293e410f2e632d88849a1f5a58c0e5e45ed581af192312c40",
+    "size": 16958
+  },
+  "role_source": {
+    "sha256": "eada82f79f88db4cae0f7d6959222152270012df67a1433f100367c3afee69b4",
+    "size": 11566
+  },
+  "recovery": {
+    "sha256": "b6a1304a1d04fce0513e43c41bf2dbe1f01579d97ea3b36c1c3fbba60672bd03",
+    "size": 12283
+  },
+  "scope": "R013 role phases within existing facade and activity consumer; structured scoped exact answer grading, unadjudicated open-ended comparison",
+  "rollback": "Restore exact predecessor only if installed source still matches successor"
+}

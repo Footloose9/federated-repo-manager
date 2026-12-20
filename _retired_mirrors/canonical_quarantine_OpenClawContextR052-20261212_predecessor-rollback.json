@@ -1,0 +1,19 @@
+{
+  "agents": {
+    "entries": {
+      "oracle": {
+        "params": {
+          "maxTokens": 512
+        },
+        "models": {
+          "ollama/llama3.2:1b": {
+            "params": {
+              "maxTokens": 256,
+              "num_ctx": 8192
+            }
+          }
+        }
+      }
+    }
+  }
+}

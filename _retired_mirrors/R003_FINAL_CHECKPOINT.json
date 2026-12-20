@@ -1,0 +1,91 @@
+{
+  "schema": "BG_BUG_BOUNTY_R003_OWNER_LOCAL_FINAL_CHECKPOINT_V1",
+  "created_utc": "2026-11-10",
+  "classification": "OWNER_LOCAL_CANDIDATE_NONCANONICAL",
+  "sovereign_control": "Human Principal -> Original Root M001; external conversations and PB are replaceable constituents, never sovereign work owners",
+  "workspace": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\BG_BUG_BOUNTY_R003_ROOT_CUSTODY_INTEGRATION_20261110",
+  "predecessor": {
+    "r002_checkpoint_sha256": "4D6175DBDC6B97368A8B3D9F3DA8BF33563FCC994D63FEBB802335BFC0158D9F",
+    "r002_receipt_sha256": "F2D3F4A7DF2251DD5374BA11357967B298772D20DD103B7131885908CE2D3CAB",
+    "ens_pinned_commit": "2ba1baa37ac68c7c1f075704134889886f462c20",
+    "validated_bounty_finding": false
+  },
+  "new_files_sha256": {
+    "BG_BOUNTY_R003_ENS_REVIEW_ONLY.json": "AA339DB0F7E7F878B139D784701AE58BE1C42E0D10211399501C68B450C4B9FC",
+    "R003_ACTUAL_C_R_DELIVERY_READBACK.json": "2EC6DD62B122A779ABFEF5E5724309EC6D690A0E2BFE282AAC449133F38DE998",
+    "R003_M059_FAIRNESS_QA.json": "BA61776613A227875BA2FFEE0479D624EB769A672FF32689F7C95E4D2F1FD167",
+    "r003_m059_fairness_qa.py": "A0A509D7E56AA31BB3B6657B01C664B46BC6BEF372C2AAA405B654DA8CA78783",
+    "R003_M059_FAIRNESS_SOURCE_ONLY.diff": "0BF1690417F2245F7DB9CD909F891D831EB96D24C20698FA29EE82A6ACE07B82",
+    "R003_PREPARE_RECEIPT.json": "A0E0028F9953F1461FA737CA1BB320F0B053ED4E9782C525A1320E8E002090A9",
+    "r003_review_handoff.py": "8B960EF4644311008AE4EA0E0ED5971B7EE073443C8986C0B3CCB5D9AFD546D1",
+    "R003_ROOT_INTEGRATION_HANDOFF.md": "A7902C4146F728986AA2BC2E31DD2BEAAC83783BAF7772C9F10B3AC5C3DBDA55",
+    "r003_targeted_m059_delivery.py": "543E6D223D3727E223817E9892A7367A2FC78641CDBEC9D0603593C709028DE6"
+  },
+  "data_flow": {
+    "source_verification": "PASS_R002_EXACT_HASHES_AND_GIT_COMMIT",
+    "typed_review_handoff": "PASS",
+    "negative_handoff_refusals": 15,
+    "source_to_M059_enqueue": "PASS",
+    "M059_incumbent_selected_sha256": "B6A6B3F74E0A4A512746AD2F0BA2C9EBFF2B8270C5F89D6A339CCE44BC84D006",
+    "m059_job_id": "M059_AA339DB0F7E7F878B139D784701AE58BE1C42E0D10211399501C68B450C4B9FC",
+    "m059_delivery_receipt_sha256": "2499E89FE9805D7E50BBDC20613F641E4EF0DE77D3E28BCD1DD46A0AA3FA372E",
+    "consumer": "REVIEWER",
+    "delivery": "PASS_M058_C_AND_ENCRYPTED_R_CONTENT_ADDRESSED",
+    "cold_independent_c_and_r_bytes_sha256": "AA339DB0F7E7F878B139D784701AE58BE1C42E0D10211399501C68B450C4B9FC",
+    "m059_idempotent_rerun": "ALREADY_DELIVERED_SAME_RECEIPT_SHA256",
+    "semantic_consumer_acknowledgment": false,
+    "native_root_accepted": false,
+    "root_pb_store_modified": false,
+    "production_release_accepted": false,
+    "external_submission": false,
+    "actual_bounty_vulnerability_validated": false
+  },
+  "issue": {
+    "id": "M059_QUEUE_STARVATION_AFTER_20_SORTED_COMPLETED_JOBS",
+    "root_cause": "poll() selects sorted job list first 20 before distinguishing already delivered jobs",
+    "observed_new_job_zero_based_index": 30,
+    "legacy_limit": 20,
+    "current_jobs": 39,
+    "current_delivered": 39,
+    "current_retry_gaps": 0,
+    "bypass_or_scheduled_activation": false,
+    "existing_single_job_delivery_used": true,
+    "isolated_repair_patch": "R003_M059_FAIRNESS_SOURCE_ONLY.diff",
+    "focused_synthetic_tests_passed": 9,
+    "initial_test_incompatibility": "Reproduction initially failed after exact job delivery; repaired isolated QA to replay pre-delivery pending state without mutating M059",
+    "selected_source_modified": false,
+    "repair_deployed": false,
+    "next_acceptance": "Active M059 integrator must rerun 20 original Windows tests, add >20 job fairness/crash tests, source pin, rollback and consumer acceptance"
+  },
+  "resources": {
+    "last_observed_free_gib": 15.43,
+    "admission_min_free_gib": 8,
+    "admission_min_free_ratio": 0.25,
+    "no_new_background_workers": true,
+    "ram_guard_task_not_changed": true
+  },
+  "authority": {
+    "original_root_currentness": "NOT_ESTABLISHED",
+    "original_root_authority": "NONE",
+    "pb_constituent_currentness": "CURRENT_EPOCH_024_WITH_STORE_HASH_MATCH",
+    "root_native_admission": false,
+    "caller_identity_qualified": false,
+    "reviewer_semantic_ack": false
+  },
+  "next_gates": [
+    "ENS R004: independent local-only reproduction or dismissal of O1, scope/deployed version, effective CSP and impact",
+    "M059: source-only fairness patch independent Windows regression + selected source integration (no duplicate scheduler)",
+    "Root typed ingress: verified REVIEWER identity and ACK, issuer/Witness/registrar/effect-side acceptance, Root-owned causal learning and recovery",
+    "Manual disclosure approval only after independently proven vulnerability, authorization and current bounty scope"
+  ],
+  "external_effects": {
+    "network": "Public GitHub clone occurred in previous R002; R003 offline only",
+    "external_target_requests": 0,
+    "bounty_submissions": 0,
+    "spend": 0,
+    "protected_root_or_pb_writes": 0,
+    "process_terminations": 0,
+    "scheduled_tasks_created_or_started": 0
+  },
+  "rollback": "Keep M058/M059 content-addressed immutable evidence, remove only R003 isolated working scripts when no consumers need them; never delete shared outbox or encrypted recovery objects without separate custody governance."
+}

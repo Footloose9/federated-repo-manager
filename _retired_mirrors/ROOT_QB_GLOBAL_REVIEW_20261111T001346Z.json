@@ -1,0 +1,547 @@
+{
+  "schema": "BG_ROOT_QB_GLOBAL_RECONCILIATION_AND_PARALLEL_WORK_PLAN_V1",
+  "observed_at_utc": "2026-11-11T00:13:46.9597573Z",
+  "classification": "OWNER_LOCAL_READONLY_REVIEW_PROPOSED_WORK_ALLOCATION",
+  "authority_effect": "NONE",
+  "native_root_accepted": false,
+  "scope": {
+    "reviewed": "Current Root/PB connector reads; six relevant peer chats; selected Root and Codex Git state; R004, R012/R013, R038, R199, R200, R205, R207 and R208 evidence; task/process/resource snapshots.",
+    "limitations": [
+      "Not an exhaustive census of all sources or chat histories.",
+      "Peer chat summaries and local results are evidence, not authenticated work claims.",
+      "No new dispatch, deployment, external provider request, task registration, source implementation or native acceptance performed by this review.",
+      "Hyperfabric/Ghost, personal XRPL bot, Ubiquity Forge and SoHo current domain state not freshly qualified; no work assigned there."
+    ]
+  },
+  "native_observations": {
+    "root": {
+      "allowed_capabilities": [
+        "read_local_genesis_record",
+        "root_currentness"
+      ],
+      "allowed_tools": [
+        "root_bounded_status",
+        "root_existing_event_readiness",
+        "root_observation_continuity",
+        "root_transport_profile",
+        "root_dev_broker_status",
+        "root_dev_workspace_create",
+        "root_dev_file_write",
+        "root_dev_file_verify",
+        "root_dev_file_read",
+        "root_pb_currentness_read",
+        "brain_currentness",
+        "brain_device_profile",
+        "brain_foreman_status",
+        "brain_hive_status",
+        "brain_provider_status",
+        "brain_ready_work",
+        "brain_runtime_successor_preflight",
+        "brain_status",
+        "brain_worker_presence",
+        "candidate_status",
+        "brain_check_in",
+        "brain_work_discovery",
+        "brain_work_authority_context",
+        "brain_resource_evaluation",
+        "brain_executor_delegation",
+        "brain_human_gates",
+        "brain_human_gate_decision",
+        "brain_work_claim",
+        "brain_task_execution_authority_gate_materialize",
+        "brain_task_execution_authority_consume",
+        "brain_lease_custody_inspect",
+        "brain_exact_orphan_gate_materialize",
+        "brain_exact_orphan_gate_decision",
+        "brain_exact_orphan_reconcile"
+      ],
+      "authority_effect": "NONE",
+      "authority_granted": false,
+      "control_plane_effect": "READ_ONLY",
+      "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+      "detached_stage_b_signature_verified": false,
+      "event_epoch": 1,
+      "event_generation": 0,
+      "existing_stage_b_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+      "existing_stage_b_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+      "first_admission_readiness": "NOT_APPLICABLE_ALREADY_RECORDED_BOUNDED",
+      "first_admission_replay": "FORBIDDEN_EXISTING_M001_SINGLETON",
+      "historical_pre_m001_status": "SUPERSEDED_PRE_GENESIS",
+      "historical_pristine": "NOT_PROVEN",
+      "independent_issuer_custody_verified": false,
+      "independent_monotonic_witness_verified": false,
+      "native_registrar_adopted": false,
+      "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+      "principal_id": "BI:1:FOUNDER_PRINCIPAL:2XE7ZPXGR5BGKC3PBHBFOGXNZQCKGTJJYCO55L45TEYNNPAFLVLA",
+      "prior_admission_state": "UNKNOWN",
+      "protected_store_mutation": false,
+      "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS",
+      "root_constituent_admission_enabled": false,
+      "root_id": "BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ",
+      "root_pb_local_integration": {
+        "m054_http_effects": "PROPOSALS_ONLY",
+        "pb_effect_owner_preserved": true,
+        "pb_tool_count": 24,
+        "remote_caller_authenticated": false,
+        "root_native_accepted": false,
+        "status": "OWNER_LOCAL_ACTIVE_CANDIDATE"
+      },
+      "schema": "BG_ROOT_EXISTING_M001_BOUNDED_GENESIS_READONLY_V2",
+      "server_version": "0.3.5-r043-discovery-compat",
+      "stage_a_public_ed25519_verified": true,
+      "status": "LOCAL_GENESIS_RECORDED_BOUNDED"
+    },
+    "readiness": {
+      "action": "ATTEST_EXISTING_EVENT_ONLY",
+      "allowed_capabilities": [
+        "read_local_genesis_record",
+        "root_currentness"
+      ],
+      "allowed_tools": [
+        "root_bounded_status",
+        "root_existing_event_readiness",
+        "root_observation_continuity",
+        "root_transport_profile",
+        "root_dev_broker_status",
+        "root_dev_workspace_create",
+        "root_dev_file_write",
+        "root_dev_file_verify",
+        "root_dev_file_read",
+        "root_pb_currentness_read",
+        "brain_currentness",
+        "brain_device_profile",
+        "brain_foreman_status",
+        "brain_hive_status",
+        "brain_provider_status",
+        "brain_ready_work",
+        "brain_runtime_successor_preflight",
+        "brain_status",
+        "brain_worker_presence",
+        "candidate_status",
+        "brain_check_in",
+        "brain_work_discovery",
+        "brain_work_authority_context",
+        "brain_resource_evaluation",
+        "brain_executor_delegation",
+        "brain_human_gates",
+        "brain_human_gate_decision",
+        "brain_work_claim",
+        "brain_task_execution_authority_gate_materialize",
+        "brain_task_execution_authority_consume",
+        "brain_lease_custody_inspect",
+        "brain_exact_orphan_gate_materialize",
+        "brain_exact_orphan_gate_decision",
+        "brain_exact_orphan_reconcile"
+      ],
+      "authority_effect": "NONE",
+      "authority_granted": false,
+      "control_plane_effect": "READ_ONLY",
+      "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+      "detached_stage_b_signature_verified": false,
+      "event_epoch": 1,
+      "event_generation": 0,
+      "exact_human_gate_actionable": false,
+      "existing_stage_b_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+      "existing_stage_b_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225",
+      "first_admission_readiness": "NOT_APPLICABLE_ALREADY_RECORDED_BOUNDED",
+      "first_admission_replay": "FORBIDDEN_EXISTING_M001_SINGLETON",
+      "historical_pre_m001_status": "SUPERSEDED_PRE_GENESIS",
+      "historical_pristine": "NOT_PROVEN",
+      "independent_issuer_custody_verified": false,
+      "independent_monotonic_witness_verified": false,
+      "native_registrar_adopted": false,
+      "observation_fingerprint_sha256": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+      "principal_id": "BI:1:FOUNDER_PRINCIPAL:2XE7ZPXGR5BGKC3PBHBFOGXNZQCKGTJJYCO55L45TEYNNPAFLVLA",
+      "prior_admission_state": "UNKNOWN",
+      "protected_store_mutation": false,
+      "required_next_transition": "ATTEST_EXISTING_EVENT_WITH_QUALIFIED_ISSUER_NOT_SECOND_GENESIS",
+      "root_constituent_admission_enabled": false,
+      "root_id": "BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ",
+      "root_pb_local_integration": {
+        "m054_http_effects": "PROPOSALS_ONLY",
+        "pb_effect_owner_preserved": true,
+        "pb_tool_count": 24,
+        "remote_caller_authenticated": false,
+        "root_native_accepted": false,
+        "status": "OWNER_LOCAL_ACTIVE_CANDIDATE"
+      },
+      "schema": "BG_ROOT_EXISTING_M001_BOUNDED_GENESIS_READONLY_V2",
+      "server_version": "0.3.5-r043-discovery-compat",
+      "stage_a_public_ed25519_verified": true,
+      "status": "LOCAL_GENESIS_RECORDED_BOUNDED"
+    },
+    "transport": {
+      "allowed_tools": [
+        "root_bounded_status",
+        "root_existing_event_readiness",
+        "root_observation_continuity",
+        "root_transport_profile",
+        "root_dev_broker_status",
+        "root_dev_workspace_create",
+        "root_dev_file_write",
+        "root_dev_file_verify",
+        "root_dev_file_read",
+        "root_pb_currentness_read",
+        "brain_currentness",
+        "brain_device_profile",
+        "brain_foreman_status",
+        "brain_hive_status",
+        "brain_provider_status",
+        "brain_ready_work",
+        "brain_runtime_successor_preflight",
+        "brain_status",
+        "brain_worker_presence",
+        "candidate_status",
+        "brain_check_in",
+        "brain_work_discovery",
+        "brain_work_authority_context",
+        "brain_resource_evaluation",
+        "brain_executor_delegation",
+        "brain_human_gates",
+        "brain_human_gate_decision",
+        "brain_work_claim",
+        "brain_task_execution_authority_gate_materialize",
+        "brain_task_execution_authority_consume",
+        "brain_lease_custody_inspect",
+        "brain_exact_orphan_gate_materialize",
+        "brain_exact_orphan_gate_decision",
+        "brain_exact_orphan_reconcile",
+        "root_local_baton"
+      ],
+      "authority_effect": "NONE",
+      "billed_api_fallback": false,
+      "capabilities": [
+        "read_local_genesis_record",
+        "root_currentness",
+        "owner_local_candidate_workspace_create",
+        "owner_local_candidate_revision_checked_write",
+        "owner_local_candidate_file_hash_verify",
+        "owner_local_candidate_file_content_read"
+      ],
+      "desktop_commander_replacement_for_remote_device_control": false,
+      "desktop_commander_required_for_local_root_read": false,
+      "mobile_or_cloud_endpoint_attached": false,
+      "original_root_control_plane": false,
+      "owner_local_m055_candidate_writes_exposed": true,
+      "pb_constituent": {
+        "authority": "SUBORDINATE_CONSTITUENT",
+        "epoch": "SEPARATE_RUNTIME_OBSERVATION",
+        "root_authority_substitution": false
+      },
+      "release_state": {
+        "cold_tested": "PASS",
+        "host_effect_verified": "PASS_OWNER_LOCAL_CANDIDATE_ONLY",
+        "installed_registered": "STAGED_ONLY",
+        "live_consumer_accepted": "NOT_ESTABLISHED",
+        "live_tool_discovered": "PENDING_TUNNEL_CUTOVER",
+        "recovery_verified": "PASS",
+        "source_present": "PASS"
+      },
+      "remote_mcp_caller_identity_cryptographic": false,
+      "remote_next_gate": "ROOT_OWNED_AUTHENTICATED_BOUNDED_REMOTE_MCP_WITH_VERIFIED_ISSUER_CUSTODY",
+      "root_authority_granted": false,
+      "root_m001": {
+        "authority": "NONE",
+        "cryptographic_currentness": "NOT_ESTABLISHED",
+        "event_epoch": 1,
+        "event_generation": 0,
+        "pb_epoch_is_not_root_authority": true,
+        "status": "LOCAL_GENESIS_RECORDED_BOUNDED"
+      },
+      "root_native_currentness_established": false,
+      "root_native_protected_write_authority": false,
+      "root_pb_local_integration": {
+        "pb_dispatch_possible": true,
+        "pb_effect_owner_preserved": true,
+        "pb_tool_count": 24,
+        "remote_caller_authenticated": false,
+        "root_native_accepted": false,
+        "schema_fingerprint": "27087C85A4DF4078A79AD7F21CA7F71DDE021445ECE124B14B18D765E21ACAEC",
+        "selected_live_R043_modified": false,
+        "status": "OWNER_LOCAL_R026_PB_CURRENT"
+      },
+      "schema": "BG_ROOT_MCP_LOCAL_TRANSPORT_PROFILE_V1",
+      "server_version": "0.3.9-r048-r033-baton-owner-local-candidate",
+      "source_lineage": {
+        "base_server": {
+          "path": "C:\\Users\\iamhu\\AppData\\Local\\RootBrainTunnel\\releases\\root-mcp-v030-tunnelmeta-r002\\server\\root_mcp_stdio.py",
+          "sha256": "18BBC2A11069D0E6DDAAE280997008DBBD690176B9F6D40EF05E376805FCBF16"
+        },
+        "read_adapter": {
+          "path": "C:\\Users\\iamhu\\AppData\\Local\\RootBrainTunnel\\releases\\root-mcp-v032-r015-meta-compat\\server\\root_mcp_file_read.py",
+          "sha256": "B61C449FFECC21E47E595E797B814E65FC3B71D941B9496657DB21FA782E8977"
+        }
+      },
+      "status": "LOCAL_ROOT_STATUS_AND_OWNER_LOCAL_NONCANONICAL_CANDIDATE_WRITES",
+      "tool_surface_count": 35,
+      "tool_surface_fingerprint": "F2ADB26C4CD978B4F41202587F100D7683683B2F7DCA00DE0705922D808FCD29",
+      "transport": "stdio_local_owner_machine"
+    },
+    "PB": {
+      "authority_effect": "NONE",
+      "authority_granted": false,
+      "control_plane_effect": "READ_ONLY",
+      "result": {
+        "brain_store_hash_match": true,
+        "brain_store_hash_prefix": "178870e4d837",
+        "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+        "repository_main_ref": null,
+        "repository_observation_age_seconds": null,
+        "repository_observation_status": "UNAVAILABLE",
+        "repository_observed_at_utc": null,
+        "repository_stale_reason": null,
+        "repository_sync_state": "UNAVAILABLE",
+        "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+        "runtime_repository_lineage": "UNKNOWN",
+        "status": "CURRENT"
+      },
+      "schema": "PB_LOCAL_BRIDGE_TOOL_RESULT_V1",
+      "status": "PASS",
+      "tool": "brain_currentness"
+    },
+    "foreman": {
+      "authority_effect": "NONE",
+      "authority_granted": false,
+      "control_plane_effect": "READ_ONLY",
+      "result": {
+        "available": true,
+        "heartbeat_updated_at_utc": "2026-11-11T00:11:11.371431Z",
+        "persistent_foreman_ready": true,
+        "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+        "status": "PASS",
+        "supervision_state": null,
+        "updated_at_utc": "2026-11-11T00:11:11.374468Z"
+      },
+      "schema": "PB_LOCAL_BRIDGE_TOOL_RESULT_V1",
+      "status": "PASS",
+      "tool": "brain_foreman_status"
+    },
+    "hive": {
+      "authority_effect": "NONE",
+      "authority_granted": false,
+      "control_plane_effect": "READ_ONLY",
+      "result": {
+        "active_intents": [],
+        "available": true,
+        "capsule_count": null,
+        "catalog_id": "PB_PORTFOLIO_READY_WORK_CATALOG:520d2b542e8b0d73cf9e826097d72fab9ed2e3f8e3abceca1076c75685d77145",
+        "cycle_sequence": null,
+        "focus_liveness_available": true,
+        "focus_liveness_updated_at_utc": "2026-11-11T00:11:10.632864Z",
+        "healthy_occupied_count": 0,
+        "heartbeat_updated_at_utc": "2026-11-11T00:11:10.751085Z",
+        "provider_calls_performed": false,
+        "reconciliation_required": false,
+        "stale_recovery_candidate_count": 0,
+        "status": "PASS",
+        "unbound_liveness_count": 0,
+        "updated_at_utc": "2026-11-11T00:11:10.741584Z"
+      },
+      "schema": "PB_LOCAL_BRIDGE_TOOL_RESULT_V1",
+      "status": "PASS",
+      "tool": "brain_hive_status"
+    },
+    "gates": {
+      "authority_effect": "NONE",
+      "authority_granted": false,
+      "canonical_main_ref": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+      "control_plane_effect": "READ_ONLY",
+      "gate_count": 0,
+      "gates": [],
+      "runtime_epoch_id": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "schema": "PB_MCP_HUMAN_GATES_V1",
+      "status": "PASS"
+    }
+  },
+  "selected_sources": {
+    "documents": {
+      "head": "5a0c533dcfffec341abde53875d53648efd93dea",
+      "branch": "codex/r073-root-first-constituent-boundary",
+      "tracked_clean": true,
+      "unrelated_untracked_evidence_preserved": true
+    },
+    "codex": {
+      "head": "f7beacb49f79d64f80bb906ba976bdec0cda385f",
+      "tracked_changes": [
+        "AGENTS.md"
+      ],
+      "disposition": "Preserve owner edits; do not reset or commit to satisfy downstream pin."
+    },
+    "owner_directive_sha256": "7D62D10CBD4CDB9C8D5B2D398E15E018CA8CA4DE82050A613E12887E24635263",
+    "priority_gate": "PASS_OWNER_LOCAL_ROUTING_ONLY"
+  },
+  "observations": {
+    "HUD": {
+      "fresh_reader": "R200",
+      "status": "PASS_OWNER_LOCAL_HUD_LOG_DUAL_READ_WITH_CAUSAL_EVIDENCE",
+      "coordination_events": 35,
+      "verified_causal_receipts": 34,
+      "legacy_unqualified_events": 1,
+      "all_workers_consume_selected_log": false
+    },
+    "pipeline": {
+      "fresh_readonly_gate": "R207 gather/evaluate",
+      "status": "HOLD",
+      "indexed_R176": 140,
+      "joined_R177": 126,
+      "review_ACK_cursor": 10,
+      "last_R007_exit": 2,
+      "old_R160_R177_target": "cecef1d06a437c3a796144334487b76b555dab6c",
+      "issues": 9
+    },
+    "QA": {
+      "R208_tested_head": "24e11a3a5e98e101bc49cbeb80fe0c5592e06870",
+      "full_recorded": {
+        "passed": 600,
+        "failed": 69,
+        "errors": 0
+      },
+      "later_fixture_equipped_focused": {
+        "passed": 61,
+        "failed": 0
+      },
+      "current_full_acceptance": "NOT_ESTABLISHED",
+      "tests_rerun_by_this_review": false
+    },
+    "PB_independence": {
+      "R004_once_effect_and_event": 33,
+      "R004_recorded_tests": 65,
+      "selected_pulse_adopted": false,
+      "whole_installed_pulse_PB_outage_qualified": false
+    },
+    "developer": {
+      "broker": "QUALIFIED_OWNER_LOCAL_CANDIDATE_WORKSPACE_ONLY",
+      "R013_pointer": "M054PortalMCP2c6b077e8d5a4e04/ROOT_FIRST_R013_HANDOFF.json",
+      "pointer_sha256": "2A8F5DB21C2F84E234198FF4860CF9AC1E358CB560D20F9D960DDEAA519B5C23"
+    },
+    "registrar": {
+      "source_sha256": "8A800EB6938198B3A7760D743B6A7679A8C370DF259473AD5B7A0EAD842535CD",
+      "historical_R011_evidence_join": "R012 two records; selected R200 event 32 consumed",
+      "R038_process_death_phases": 3,
+      "durable_intent_protocol_tested": false,
+      "witness_rollback_resistant": false,
+      "native_adoption": false
+    },
+    "librarian": {
+      "native_ACK": "NOT_ESTABLISHED",
+      "owner_local_learning_available": true,
+      "recurrence_lessons_010_011": "Preserved proposals; admission into existing nine-lesson catalog not established"
+    },
+    "worker_presence": {
+      "registered": 306,
+      "expired": 306,
+      "live": 0,
+      "active_count": 306,
+      "active_count_semantics": "LIVE_ONLY",
+      "contradiction": "active_count conflicts with zero live and 306 expired; cannot use for dispatch/capacity",
+      "PB_presence_not_peer_chat_census": true
+    },
+    "resources": {
+      "physical_available_KiB": 14976432,
+      "commit_available_KiB": 32421648,
+      "policy": "Measure incremental process memory/commit and latency; lightweight independent reads in parallel; avoid overlapping full regressions/model-heavy jobs until admission measured."
+    },
+    "recovery": {
+      "R205": "Source candidate with forced-crash and consistent-pair reader evidence; installed writer/reader adoption remains false",
+      "rollback": "Use per-capability receipts and selective compensation; preserve independent accepted increments. R199 startup selector withdraws only new L0 tools; this does not itself compensate completed filesystem effects."
+    },
+    "transport": {
+      "Root_PID": 13072,
+      "Root_parent": 1952,
+      "PB_PID": 22044,
+      "PB_executable_read": "UNAVAILABLE in this local principal",
+      "Root_task": "Running",
+      "prior_numeric_state_correction": "Windows task state 4 means Running, not Ready.",
+      "profile_sha256": "808F1B2B561BD007A7F7DC0A15705B4C9AF4AD471E6C6C6F2E8E310104C445C1",
+      "wrapper_sha256": "B3BD5C34FCF3625C4A02EC4274215767AADF73DDAE3D6C517631A9E30EDE4741",
+      "R199_manifest_sha256": "23EECFCB905B53826A9828740E7354871B34D2E557C56C8A2F7AF36347F2318B",
+      "live_surface": 35,
+      "candidate_surface": 37,
+      "release_ready": "NOT_ESTABLISHED; parameterized preimages do not independently authenticate release owner/process/ACL/task/caller or grant 37-tool production adoption"
+    }
+  },
+  "proposed_lanes": [
+    {
+      "priority": "P0",
+      "owner_surface": "Root Check In",
+      "scope": "Existing R004/R005 pulse integration; only its source-matched producer and existing two-action task",
+      "depends_on": [
+        "Fresh task/source custody and effect authorization"
+      ],
+      "deliverable": "Existing scheduled cycle completes Root-local work while PB observations fail, publishes one durable result, cold-opens it and reports next eligible objective. Preserve both task actions and rollback.",
+      "collision_rule": "Main QB reviews handoff; does not patch this worker's active files."
+    },
+    {
+      "priority": "P0",
+      "owner_surface": "Root Brain Developer — Quarterback",
+      "scope": "Integrate release/consumer continuity from existing R208 QA and R207 gate; source-owner integration after QA result",
+      "depends_on": [
+        "R208 fixture/source disposition",
+        "Current selected source and Codex AGENTS ownership"
+      ],
+      "deliverable": "Qualified R160 successor then R177 source-aware join; reconcile actual R176 events into R182 review reception; observe complete R183 natural R007 journal and semantic results.",
+      "collision_rule": "No duplicate R208 run, SHA-only repin, source reset or interference with active QA."
+    },
+    {
+      "priority": "P1",
+      "owner_surface": "Root Checkin and Integration",
+      "scope": "Existing R013 broker and R012 registrar-to-HUD evidence; R200/R205 integration with relevant source owner",
+      "depends_on": [
+        "Selected writer AND consistent-pair reader acceptance",
+        "New accepted outcome from P0"
+      ],
+      "deliverable": "Fresh worker retrieves current scope and completion evidence through existing discovery route; acknowledges consumption; stale completed work hidden recoverably; both HUD and causal receipts cold-open consistently.",
+      "collision_rule": "Do not independently alter the P0 pulse or R007 sources."
+    },
+    {
+      "priority": "P1 parallel",
+      "owner_surface": "Acceptance test report",
+      "scope": "Existing registrar R038 successor",
+      "depends_on": [
+        "Existing registrar source ownership"
+      ],
+      "deliverable": "Durable transaction intent, witness ACK and restart reconciliation for all demonstrated crash phases, with disposable simulations explicitly classified; coordinate real witness contract with security owner.",
+      "collision_rule": "No protected issuer/phone/Store changes; no second registrar."
+    },
+    {
+      "priority": "P1 parallel",
+      "owner_surface": "Review Security Context",
+      "scope": "Existing signer preparation, issuer custody and witness/registrar contracts",
+      "depends_on": [
+        "Provenance of current signer package and authentic hardware requirements"
+      ],
+      "deliverable": "Concrete G1/G2/registrar integration contract and exact actionable ceremony when prepared; preserve evidence gaps.",
+      "collision_rule": "Protected acceptance does not block P0 owner-local engineering."
+    },
+    {
+      "priority": "P2 supporting",
+      "owner_surface": "Root Brain Developer — Quarterback",
+      "scope": "R199 incremental MCP release",
+      "depends_on": [
+        "Release-owner/process/task/ACL snapshot",
+        "Added tool exposure analysis",
+        "Actual connected-host acceptance path",
+        "Applicable 37-tool effect-specific authorization"
+      ],
+      "deliverable": "One source-closed reviewed successor and independently recoverable activation; preserve 35-tool L0-disable mode and exact incumbent fallback.",
+      "collision_rule": "No premature tunnel restart or repeated local discovery as primary convergence work."
+    }
+  ],
+  "common_acceptance": [
+    "Bind one real engineering requirement to exact source, actor scope, consumer and current ownership.",
+    "Implement through existing owner-local consumer; verify actual effect bytes, durable receipt and receiving consumer readback.",
+    "Carry result into existing learning/Trace Gap/Pulse/HUD; distinguish review receipt, owner-local ACK and native Librarian ACK.",
+    "Cold worker retrieves completed and next/blocked state without chat memory.",
+    "Retain selective rollback per increment; avoid reverting unrelated accepted work.",
+    "Full suite once for changed release closure; replay only impacted tests unless change/failure warrants broader QA."
+  ],
+  "next_QB_action": "Consume R208 fixture-qualified result without racing its owner; reconcile its tested tree with selected 5a0c533, resolve remaining failures and Codex AGENTS ownership; produce R160/R177 integration candidate while Root Check In owns R005.",
+  "human_gate": "No new owner decision required for this review or isolated engineering. Live task/tunnel and protected trust effects retain their applicable specific authorization/technical preconditions; existing authorized scope must not be requested again.",
+  "allocation_status": "PROPOSED_FROM_OBSERVED_PEER_SCOPES_NOT_DISPATCHED",
+  "evidence_hashes": {
+    "R004_manifest": "BBAB29818CD9911A9F64F23E33EB3F3948B709060C253012A7AA6082DA16D73B",
+    "R038": "3881EF34C1077022E85681962D46490A22BACCF95A5E3609DA29361BE1AFCB44",
+    "R208_full": "192705D6A060C9C4D57A766D0D5683FA6293E14FF7301C307B33F6003DF09FA5",
+    "R208_focused": "CB12543C48E15D18D3D4844B8EDD7A5EA9E5A7E0F5AE32D7F93B5C66820C8312"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "report_id": "SPARTAN-GODMODE-SUCCESSOR-CANDIDATE-QUALIFICATION-20261215-R002",
+  "created_at_utc": "2026-12-16T02:35:30Z",
+  "scope": "Detached native qualification of prior R019/R021 successors against the current GodMode and EventDrivenDaemon composition; no installation.",
+  "authority_effect": "NONE",
+  "production_behavior_changed_by_qualification": false,
+  "candidates": [
+    {
+      "id": "R019",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-12-15\\ACPX_ACCEPTED_UPSTREAM_QUALIFICATION\\native-clean-inheritance-R019\\Core\\autonomous_integration.py",
+      "sha256": "66463e4cdfbfb305bdc4103e71d09b7bc6a360d8ac1be2ac07bd38d0a22de386",
+      "bytes": 105888,
+      "syntax_import": "PASS",
+      "has_bind_activity": true,
+      "bind_signature": "(self)",
+      "scanner_init": "(self, roots: List[str])",
+      "extractor_init": "(self, scanner: candidate_autonomous.EstateScanner, *, source_roots=None)"
+    },
+    {
+      "id": "R021",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-12-15\\ACPX_ACCEPTED_UPSTREAM_QUALIFICATION\\native-composition-R021\\autonomous_integration.py",
+      "sha256": "276e6ed2639b7611fe24dce0aab2eb1fef78f1b8951b94f1ac31116aadc013e4",
+      "bytes": 103249,
+      "syntax_import": "PASS",
+      "has_bind_activity": true,
+      "bind_signature": "(self)",
+      "scanner_init": "(self, roots: List[str])",
+      "extractor_init": "(self, scanner: candidate_autonomous.EstateScanner, *, source_roots=None)"
+    },
+    {
+      "id": "R021-latest",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-12-15\\ACPX_ACCEPTED_UPSTREAM_QUALIFICATION\\native-composition-R021\\autonomous_integration.latest.py",
+      "bytes": 112302,
+      "syntax_import": "FAIL",
+      "error": "SyntaxError: expected 'except' or 'finally' block at line 1589",
+      "admission": "REJECTED_AS_SYNTAX_INVALID"
+    }
+  ],
+  "detached_godmode_bootstrap": {
+    "roots": [
+      "C:\\Users\\iamhu\\FabricaUltima\\Core",
+      "C:\\Users\\iamhu\\FabricaUltima\\Faculties"
+    ],
+    "startup_scan": false,
+    "R019": {
+      "status": "BOOTSTRAP_FAILED",
+      "error_type": "RuntimeError",
+      "error": "watchdog package required for event-driven daemon. Install with: pip install watchdog"
+    },
+    "R021": {
+      "status": "BOOTSTRAP_FAILED",
+      "error_type": "RuntimeError",
+      "error": "watchdog package required for event-driven daemon. Install with: pip install watchdog"
+    },
+    "pre_failure": "Both candidates reached GodMode system and autonomous-engine construction; the remaining failure was EventDrivenDaemon dependency availability, not bind_activity."
+  },
+  "environment": {
+    "python": "C:\\Python312\\python.exe",
+    "watchdog_importable": false,
+    "alternative_observer_found_in_examined_tree": false
+  },
+  "live_comparison": {
+    "path": "C:\\Users\\iamhu\\FabricaUltima\\Core\\autonomous_integration.py",
+    "sha256": "8967b209f5ee6bbbb0d5430f3faec48f84afb8ec2479afa7179495ba2fc8d1ac",
+    "bytes": 49527,
+    "has_bind_activity": false,
+    "status": "not_admitted"
+  },
+  "decision": {
+    "candidate_result": "R019 and R021 are materially closer to the native GodMode contract than the live variant, but neither is admitted.",
+    "reason": "Installing either would still leave the Windows observer dependency unresolved, and GodMode registration/durable cross-worker coordination remain open.",
+    "next_native_frontier": [
+      "Resolve observer availability through an authorized native Windows-compatible route or existing installed environment.",
+      "Qualify the candidate with the real observer and cold-readback, not a mock.",
+      "Reconcile GodMode as a system/faculty capability and bind census observations through the actual Librarian.",
+      "Verify ongoing event consumption and durable continuation before claiming self-actualization."
+    ]
+  },
+  "non_actions": [
+    "no source install",
+    "no revert",
+    "no deletion",
+    "no process termination",
+    "no package installation",
+    "no daemon start",
+    "no paid API use"
+  ],
+  "status": "CANDIDATE_CONTRACT_RECOVERED_OBSERVER_DEPENDENCY_OPEN"
+}

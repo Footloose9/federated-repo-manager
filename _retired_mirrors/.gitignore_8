@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+*.pyc
+work/**/tmp/
+work/**/.runtime/
+*.log
+# Owner-local historical evidence and read-only native observations stay OUT of Git.
+/data/frozen/
+/data/native/
+TARGET_DISPOSABLE_*.sqlite
+*.sqlite-wal
+*.sqlite-shm

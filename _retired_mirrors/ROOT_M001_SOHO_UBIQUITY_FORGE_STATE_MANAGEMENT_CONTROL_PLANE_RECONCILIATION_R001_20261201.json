@@ -1,0 +1,1093 @@
+{
+  "schema": "BG_ROOT_M001_SOHO_UBIQUITY_FORGE_STATE_MANAGEMENT_CONTROL_PLANE_RECONCILIATION_R001_20261201",
+  "status": "PASS_DOMAIN_CONVERGENCE_SOHO_UBIQUITY_FORGE_MAPPED_ONE_COMPOSITE_OS_CONTROL_PLANE_DEFINED_PROTECTED_EFFECTS_HELD",
+  "classification": "OWNER_LOCAL_SOURCE_BOUND_ARCHITECTURE_AND_LINEAGE_RECONCILIATION_NONCANONICAL",
+  "purpose": "Reconcile SoHo and Ubiquity Forge into the single composite Fabrica Ultima/Original Root M001 operating-system model while preserving tenant, customer, source, authority, lease, rollback, and effect-owner boundaries.",
+  "governance": {
+    "human_principal": "SOVEREIGN_HUMAN_PRINCIPLE",
+    "logical_system": "ARIADNE:ORIGINAL_ROOT_M001:FABRICA_ULTIMA",
+    "one_operating_system_interpretation": "One converged logical operating system with organized domain/state/custody planes; not one undifferentiated trust domain or one shared customer-data store.",
+    "authority_effect": "NONE",
+    "native_root_accepted": false,
+    "protected_effects": 0,
+    "selected_source_modified": false,
+    "canonical_feedback_ledger_modified": false,
+    "new_ledger": false,
+    "new_scheduler": false,
+    "new_dispatcher": false,
+    "new_control_plane_service": false
+  },
+  "source_census": {
+    "soho_file_count": 19,
+    "soho_bytes": 259617,
+    "ubiquity_forge_file_count": 54655,
+    "ubiquity_forge_bytes": 706873952,
+    "ubiquity_forge_candidate_count": 58,
+    "ubiquity_forge_candidate_status_top": [
+      [
+        "HOLD_R038_PREVIOUS_FAILURE_PRESERVED_NO_R183_STAGE",
+        30
+      ],
+      [
+        "HOLD_R287_COLD_VERIFIED_R160_R177_SOURCE_FAILURES",
+        10
+      ],
+      [
+        "PASS_ISOLATED_TEST_EFFECT_NOT_NATIVE",
+        5
+      ],
+      [
+        "PASS_R018_OWNER_LOGON_SYNTHETIC_GUI_SCREENSHOT",
+        4
+      ],
+      [
+        "PASS_STAGE_CAPTURE",
+        3
+      ],
+      [
+        "PASS_EXISTING_R024_STATIC_JSON_TO_R008_ATOMIC_CREATE_R007_G0099_PENDING_TEST_ONLY",
+        3
+      ],
+      [
+        "PASS_SOURCE_BOUND_DISPOSABLE_TEST_ONLY",
+        3
+      ],
+      [
+        "PASS_TEMP_TASK_PRODUCER_ONLY",
+        3
+      ],
+      [
+        "PASS_IMPORTFREE_ALL_34_SOURCES_AND_12_PREREGISTERED_CASES",
+        2
+      ],
+      [
+        "PASS",
+        2
+      ],
+      [
+        "PASS_R035_EXTERNAL_SAMPLING",
+        2
+      ],
+      [
+        "HOLD_TYPEERROR",
+        2
+      ],
+      [
+        "PASS_R036_NATIVE_MODEL_TO_PLUGIN_TOOL_TO_EXACT_FINAL",
+        2
+      ],
+      [
+        "HOLD_R003C6_FIXTURE_REFUSED",
+        2
+      ],
+      [
+        "HOLD_RECEIVER_NO_VERIFIED_EVENT_ARGUMENTS",
+        2
+      ],
+      [
+        "PASS_OWNER_LOCAL_SUBPROCESS_EXECUTION_NOT_ROOT_NATIVE",
+        2
+      ],
+      [
+        "PASS_EXISTING_SFC_ONE_SHOT_SYNTHETIC_LIFECYCLE_NOT_DEPLOYED",
+        2
+      ],
+      [
+        "HOLD_R006",
+        2
+      ],
+      [
+        "PASS_SQLITE_ATOMIC_INITIAL_CREATE_AND_DURABLE_16_EVENT_CLOSE_TEST_ONLY",
+        1
+      ],
+      [
+        "PASS_NEW_ATOMIC_INITIAL_CREATE_AND_ORIGINAL_16_EVENT_CLOSED_RESTART_TEST_ONLY",
+        1
+      ]
+    ]
+  },
+  "source_anchors": {
+    "soho_capability_matrix": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\SoHo\\ROOT_CAPABILITY_MATRIX_R001_NONCANONICAL\\capability_matrix.json",
+      "sha256": "75DF7C8CCF8490ACB38052C18AF7000EA23B47707727B6004483BBBE6D1A3269",
+      "bytes": 6431
+    },
+    "soho_process_snapshot": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\SoHo\\ROOT_PROCESS_RECONCILIATION_R001_NONCANONICAL\\PROCESS_SNAPSHOT_CURRENT.json",
+      "sha256": "0CF36F989893A3A9FDD03FF1404C222830D3134E29636C46C8E849554DBF98AC",
+      "bytes": 193890
+    },
+    "soho_bridge_shutdown_receipt": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\SoHo\\ROOT_PROCESS_RECONCILIATION_R001_NONCANONICAL\\SOHO_BRIDGE_SHUTDOWN_RECEIPT_R002.json",
+      "sha256": "74F281B08319A0E17A5C8118095EA267F3320716557F119623164BE25646C7C3",
+      "bytes": 1131
+    },
+    "ubiquity_forge_g0149_checkpoint": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Ubiquity Forge\\ROOT_PROJECT_CHECKPOINT_R001_UF_EVIDENCE_RECONCILIATION_G0149.md",
+      "sha256": "0DD71739FD59860170CD38CD49FCED69C2BACADCE74C1632A88F5A854B97818B",
+      "bytes": 9143
+    },
+    "ubiquity_forge_project_instructions": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Ubiquity Forge\\AGENTS.md",
+      "sha256": "DB13A1F29843E97A92A834C3EAA028CB809E37E5B2399CE828B72C38D6F0CB5B",
+      "bytes": 4081
+    },
+    "prior_composite_envelope": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_M001_COMPOSITE_OPERATING_SYSTEM_RUNTIME_ENVELOPE_R015_20261201.json",
+      "sha256": "ED0307C6FC7A7A564DDDB44EA0C3FDD62B8A818CC1CE36363AA6095FA46B9F2E",
+      "bytes": 34610
+    }
+  },
+  "historical_mapping": [
+    {
+      "period": "2026-11-03",
+      "anchor": "Ubiquity Forge G0149 evidence reconciliation",
+      "meaning": "Owner-local reconciliation of the G0102 design-only identity/migration matrix against G0096-G0101 source/checkpoint bytes; evidence remained noncanonical and no Root authority or executable successor was invented.",
+      "evidence": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Ubiquity Forge\\ROOT_PROJECT_CHECKPOINT_R001_UF_EVIDENCE_RECONCILIATION_G0149.md"
+    },
+    {
+      "period": "2026-11-13",
+      "anchor": "Ubiquity Forge candidate generations",
+      "meaning": "R008 atomic-create tests, R011 commercial-domain shadow candidate, R013 contact-channel candidate, fulfillment benchmark, live-site qualification and capability-reuse candidates; results are isolated evidence/candidate states, not one deployed commercial control plane.",
+      "candidate_prefixes": [
+        "UF_ATOMIC_CREATE_JOURNAL_R008_",
+        "UF_COMMERCIAL_DOMAIN_BRAIN_CONVERGENCE_R011_",
+        "UF_CONTACT_CHANNEL_TELEGRAM_EMAIL_R013_",
+        "UF_FULFILLMENT_CAPABILITY_BENCHMARK_R002_",
+        "UF_LIVE_SITES_ACCESS_CONTACT_R012_",
+        "UF_CAPABILITY_REUSE_ADMISSION_R001_"
+      ]
+    },
+    {
+      "period": "2026-11-14",
+      "anchor": "Ubiquity Forge Oracle/provider investigations",
+      "meaning": "R021-R040 source, provider, model, ingress, route, stage, import, profile, tool, repeatability and bootstrap investigations; repeated holds distinguish synthetic/local capability evidence from full agent/provider acceptance.",
+      "candidate_prefixes": [
+        "UF_ORACLE_R021_",
+        "UF_ORACLE_R022_",
+        "UF_ORACLE_R026_",
+        "UF_ORACLE_R027_",
+        "UF_ORACLE_R028_",
+        "UF_ORACLE_R029_",
+        "UF_ORACLE_R030_",
+        "UF_ORACLE_R031_",
+        "UF_ORACLE_R032_",
+        "UF_ORACLE_R033_",
+        "UF_ORACLE_R034_",
+        "UF_ORACLE_R035_",
+        "UF_ORACLE_R036_",
+        "UF_ORACLE_R037_",
+        "UF_ORACLE_R038_",
+        "UF_ORACLE_R039_",
+        "UF_ORACLE_R040_"
+      ]
+    },
+    {
+      "period": "SoHo current bounded state",
+      "anchor": "SoHo capability/process reconciliation",
+      "meaning": "SoHo capability matrix is noncanonical owner-local evidence; the SoHo managed-project bridge is disabled, process snapshot is read-only, and shutdown did not modify the remote Railway endpoint or canonical Root Store.",
+      "evidence": [
+        "C:\\Users\\iamhu\\Documents\\ChatGPT\\SoHo\\ROOT_CAPABILITY_MATRIX_R001_NONCANONICAL\\capability_matrix.json",
+        "C:\\Users\\iamhu\\Documents\\ChatGPT\\SoHo\\ROOT_PROCESS_RECONCILIATION_R001_NONCANONICAL\\PROCESS_SNAPSHOT_CURRENT.json",
+        "C:\\Users\\iamhu\\Documents\\ChatGPT\\SoHo\\ROOT_PROCESS_RECONCILIATION_R001_NONCANONICAL\\SOHO_BRIDGE_SHUTDOWN_RECEIPT_R002.json"
+      ]
+    }
+  ],
+  "candidate_index": [
+    {
+      "name": "UF_ATOMIC_CREATE_JOURNAL_R008_20261113_B7F3",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 16,
+      "bytes": 63624,
+      "status_examples": [
+        "PASS_NEW_ATOMIC_INITIAL_CREATE_AND_ORIGINAL_16_EVENT_CLOSED_RESTART_TEST_ONLY",
+        "PASS_R008_ATOMIC_EXISTING_SFC_CREATE_AND_DURABLE_CLOSED_TEST_ONLY_NOT_DEPLOYED",
+        "PASS_SQLITE_ATOMIC_INITIAL_CREATE_AND_DURABLE_16_EVENT_CLOSE_TEST_ONLY"
+      ]
+    },
+    {
+      "name": "UF_BLOCKCHAIN_FORENSICS_R001_20261112",
+      "date_tokens": [
+        "20261112"
+      ],
+      "file_count": 3,
+      "bytes": 9534,
+      "status_examples": []
+    },
+    {
+      "name": "UF_CAPABILITY_REUSE_ADMISSION_R001_20261113",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 10,
+      "bytes": 40143,
+      "status_examples": [
+        "PASS_REAL_UF_PRODUCT_CATALOG_RELEVANCE_QA_NONCANONICAL",
+        "PASS_UF_PRODUCT_CATALOG_METHOD_REUSE_CANDIDATES_UNADMITTED"
+      ]
+    },
+    {
+      "name": "UF_COMMERCIAL_DOMAIN_BRAIN_CONVERGENCE_R011_20261113_N4V7",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 10,
+      "bytes": 73691,
+      "status_examples": [
+        "PASS_R011_22_SOURCE_ANCHORS_14_NEGATIVE_STRUCTURAL_GATES_SHADOW_DOMAIN_CANDIDATE_ONLY",
+        "PASS_R011_TYPED_COMMERCIAL_DOMAIN_BRAIN_SOURCE_AND_POLICY_CHECK_ONLY_NOT_INSTALLED"
+      ]
+    },
+    {
+      "name": "UF_CONTACT_CHANNEL_TELEGRAM_EMAIL_R013_20261113_C8M5",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 6,
+      "bytes": 27672,
+      "status_examples": [
+        "PASS_ISOLATED_R040_SAFE_CONTACT_LINK_PATCH_AND_NEGATIVE_REFUSALS",
+        "PASS_VERIFIED_R040_CONTACT_LINK_CANDIDATE_GENERATOR_NO_REAL_EMAIL_BOT_OR_PROVIDER_EFFECT"
+      ]
+    },
+    {
+      "name": "UF_FULFILLMENT_CAPABILITY_BENCHMARK_R002_20261113",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 21,
+      "bytes": 90015,
+      "status_examples": [
+        "PASS_IMPORTFREE_ALL_34_SOURCES_AND_12_PREREGISTERED_CASES",
+        "PASS_OWNER_LOCAL_SOURCE_QUALIFIED_REAL_CODE_BENCH_WITH_MATERIAL_ADVERSE_GAP",
+        "PASS_PREREGISTERED_REAL_EXISTING_UF_CODE_BEHAVIOR_WITH_KNOWN_GAP"
+      ]
+    },
+    {
+      "name": "UF_LIVE_SITES_ACCESS_CONTACT_R012_20261113_E3Q7",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 17,
+      "bytes": 7370899,
+      "status_examples": [
+        "OBSERVED_HTML_CDP_BROWSER_NOT_SITE_PROVIDER_SETTINGS",
+        "PASS_ANONYMOUS_LIVE_R040_SITE_HTML_ASSETS_FIVE_VIEWPORTS_TWO_IDENTICAL_SCREENSHOTS_CONTACT_BOUNDARY_NO_BACKEND",
+        "PASS_ANONYMOUS_LIVE_R040_SOURCE_ASSET_VISUAL_PARITY_NO_NEW_COMMERCIAL_ENDPOINT",
+        "PASS_LIVE_ANONYMOUS_HTML_EXACT_R040_AND_PUBLIC_CONTACT_STRUCTURE"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_PROVIDER_CONTEXT_FIT_R021_20261114_Q8N3",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 5,
+      "bytes": 14193,
+      "status_examples": [
+        "PASS_SOURCE_PINNED_CONTEXT_MISMATCH_STATIC_HOLD_LIVE_GATEWAY"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_PROVIDER_FIRST_TOKEN_R022_20261114_P9H4",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 10,
+      "bytes": 48645,
+      "status_examples": [
+        "PASS_SOURCE_ONLY_FORENSICS_HOLD_LIVE_MODEL_RESPONSE"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R026_DIRECT_20261114_A7T2",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 38,
+      "bytes": 2649336,
+      "status_examples": [
+        "HOLD_GLOBAL_TOOL_DISCOVERY_REINTRODUCES_ORACLE_DEFERRED_TOOLS"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R027_PROVIDER_TOOL_SCOPE_20261114_A3V8",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 535,
+      "bytes": 16771816,
+      "status_examples": [
+        "PASS_R027_ORACLE_SCOPED_STATIC_PLAN_HOLD_FULL_AGENT_RUNTIME"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R028_MODEL_ADMISSION_20261114_M8B2",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 7,
+      "bytes": 25986,
+      "status_examples": [
+        "PASS",
+        "PASS_NATIVE_MODEL_ADMISSION_AND_PREFILL_MEASURED_HOLD_OPENCLAW_AGENT_ACCEPTANCE"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R029_INGRESS_OBSERVER_20261114_Q5B1",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 1393,
+      "bytes": 35049260,
+      "status_examples": [
+        "HOLD",
+        "PASS_CONFIG_ISOLATED",
+        "PASS_SYNTHETIC_OBSERVER",
+        "PASS_SYNTHETIC_OBSERVER_AND_ISOLATED_CONFIG_HOLD_NO_OPENCLAW_PROVIDER_REQUEST"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R030_STARTUP_ROUTE_DIAG_20261114_B4K7",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 201,
+      "bytes": 6654889,
+      "status_examples": [
+        "HOLD_NO_OBSERVED_PROVIDER_REQUEST",
+        "PASS_R030_ROUTE_AND_STARTUP_TRACING",
+        "PASS_ROUTE_AND_STARTUP_TRACER_HOLD_AGENT_PRE_PROVIDER_INITIALIZATION"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R031_AGENT_STAGE_20261114_J6C9",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 2155,
+      "bytes": 31608833,
+      "status_examples": [
+        "PASS_PINNED_AGENT_STAGE_TRACING_HOLD_PRE_PROVIDER_IMPORT_GRAPH",
+        "PASS_R031_PINNED_STAGE_OVERLAY_STATIC",
+        "PASS_STAGE_CAPTURE"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R032_IMPORT_GRAPH_20261114_K7D3",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 27,
+      "bytes": 3081930,
+      "status_examples": [
+        "PASS_R032_IMPORT_BOUNDARY_IDENTIFIED_HOLD_AGENT_RUNTIME_AND_ORACLE_ACCEPTANCE",
+        "PASS_STAGE_CAPTURE"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R033_CPU_PROFILE_20261114_N2S5",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 22,
+      "bytes": 3543174,
+      "status_examples": [
+        "PASS_R033_CPU_PROFILE_IDENTIFIES_ESM_HOOK_HOT_PATH_HOLD_UNINSTRUMENTED_BASELINE",
+        "PASS_R033_INSPECTOR_PROFILER_FIXTURE",
+        "PASS_R033_PROFILE_AGGREGATION",
+        "PASS_R033_PROFILE_CAPTURE_HOLD_ORACLE"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R034_LOADER_BASELINE_20261114_T4M6",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 21,
+      "bytes": 3185102,
+      "status_examples": [
+        "HOLD_NO_CHILD_PROFILE",
+        "PASS_R034_BASELINE_CPU_CAPTURE",
+        "PASS_R034_MOCK_BOUNDARY_AND_PARENT_TRACE_HOLD_CHILD_CPU_COMPARISON"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R035_MAIN_THREAD_PROFILE_20261114_P8N2",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 23,
+      "bytes": 1580369,
+      "status_examples": [
+        "PASS_R035_EXTERNAL_SAMPLING",
+        "PASS_R035_WINDOWS_EXTERNAL_CPU_COMPARISON_HOLD_ORACLE_PROVIDER"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R036_LIGHT_ENTRY_20261114_V4P2",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 34,
+      "bytes": 150299,
+      "status_examples": [
+        "HOLD_TYPEERROR",
+        "PASS_NATIVE_V2_COPY_ON_WRITE_PREPARATION",
+        "PASS_R036_ISOLATED_LIGHT_MODEL_TOOL_FINAL_HOLD_FULL_OPENCLAW_AGENT",
+        "PASS_R036_NATIVE_MODEL_TO_PLUGIN_TOOL_TO_EXACT_FINAL",
+        "PASS_R036_SDK_TOOL_REGISTRATION_AND_DETERMINISTIC_EXECUTION",
+        "PASS_TOOL_SDK",
+        "PASS_V2_LOCAL_ONLY_AND_NEGATIVES"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R036_LIGHTWEIGHT_ENTRY_20261114_V3J8",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 31,
+      "bytes": 3898342,
+      "status_examples": [
+        "HOLD_R036_AGENT_EXEC_NO_PROVIDER_REQUEST",
+        "PASS_ONE_SHOT_PLUGIN_TRANSPORT_AND_NEGATIVE_CASES",
+        "PASS_R036_ISOLATED_CONFIG_PREPARED",
+        "PASS_R036_NATIVE_PLUGIN_AND_ISOLATED_ONE_SHOT_HOLD_FULL_OPENCLAW_ORACLE",
+        "PASS_R036_NATIVE_TOOL_EXECUTION_AND_STRICT_ANSWER_VALIDATOR"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R037_REAL_LOCAL_MODEL_20261114_W8H2",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 12,
+      "bytes": 40248,
+      "status_examples": [
+        "PASS_R037_REAL_MODEL_NATIVE_PLUGIN_TOOL_AND_FINAL_HOLD_FULL_ORACLE_CONTEXT",
+        "PASS_R037_REAL_MODEL_TOOL_AND_FINAL",
+        "PASS_RESOURCE_GATE"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R038_REPEATABILITY_20261114_Q7P2",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 20,
+      "bytes": 74628,
+      "status_examples": [
+        "HOLD_R038_PREFLIGHT",
+        "PASS_R038_NEGATIVE_CASES_AND_SUBSEQUENT_RECOVERY",
+        "PASS_R038_PREFLIGHT",
+        "PASS_R038_THREE_REAL_MODEL_LOOPS_AND_MOCK_FAULT_RECOVERY_HOLD_FULL_ORACLE_CONTEXT",
+        "PASS_R038_THREE_SEQUENTIAL_REAL_MODEL_LOOPS",
+        "PASS_VERIFIED_EXISTING_ORACLE_CONTEXT_FILE_CUSTODY"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R039_CONTEXT_20261114_L5M8",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 18,
+      "bytes": 80583,
+      "status_examples": [
+        "HOLD_R039_TOKEN_MEASUREMENT_INCOMPLETE",
+        "PASS_R039_1B_AVAILABLE_AND_NO_CONFLICT",
+        "PASS_R039_ILLUSTRATIVE_CAPPED_TOKEN_MEASUREMENT",
+        "PASS_R039_READONLY_CONTEXT_CUSTODY",
+        "PASS_R039_SOURCE_TOKENS_AND_CAPPED_ILLUSTRATION_HOLD_NATIVE_PROMPT_FIDELITY"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R040_BOOTSTRAP_NATIVE_20261114_D6V3",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 9,
+      "bytes": 67634,
+      "status_examples": [
+        "PASS_R040_NATIVE_BOOTSTRAP_ORDER_AND_TRUNCATION_HOLD_PROVIDER_CONTEXT",
+        "PASS_R040_NATIVE_BUDGET_ORDER_LIMIT_AND_MISSING_MARKER_TESTS",
+        "PASS_R040_NATIVE_PREPARATION_AND_BUDGET",
+        "PASS_TARGETED_SOURCE_HITS"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_R041_MISSION_AND_1B_20261114_M2K6",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 14,
+      "bytes": 92654,
+      "status_examples": [
+        "HOLD_AUTHORITATIVE_ORACLE_MISSION_NOT_RECOVERED_FROM_BOUNDED_SOURCE_SET",
+        "HOLD_R041_NATIVE_ORACLE_CONTEXT_1B_TOOL_FINAL",
+        "PASS_R041_BOUNDED_SOURCE_DISCOVERY",
+        "PASS_R041_NATIVE_1B_TOOL_EXEC_AND_FAIL_CLOSED_RENDERER_HOLD_MODEL_FINAL_MISSION",
+        "PASS_R041_TRUSTED_RESULT_RENDERER_AND_FAIL_CLOSED_NEGATIVES"
+      ]
+    },
+    {
+      "name": "UF_ORACLE_SESSION_DIAGNOSTIC_R020_20261113_H7M9",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 11,
+      "bytes": 37855,
+      "status_examples": []
+    },
+    {
+      "name": "UF_ORACLE_TOOL_QUALIFICATION_R023_20261114",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 13,
+      "bytes": 12652,
+      "status_examples": []
+    },
+    {
+      "name": "UF_ORACLE_TOOL_REPAIR_R024_20261114",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 3,
+      "bytes": 7450,
+      "status_examples": []
+    },
+    {
+      "name": "UF_ORACLE_TOOL_REPAIR_R025_20261114",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 48550,
+      "bytes": 584032183,
+      "status_examples": []
+    },
+    {
+      "name": "UF_PAYMENT_DISCOVERY_R010_20261113_P8J2",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 2,
+      "bytes": 21504,
+      "status_examples": []
+    },
+    {
+      "name": "UF_PERSISTENT_SFC_EVENTS_R007_20261113_P6N8",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 18,
+      "bytes": 78947,
+      "status_examples": [
+        "PASS_16_ORIGINAL_EVENTS_PERSISTED_AND_COLD_PROCESS_RECONSTRUCTED_CLOSED",
+        "PASS_ACTUAL_16_EVENT_SQLITE_PERSISTENCE_AND_NEW_PROCESS_COLD_RECOVERY_TEST_ONLY",
+        "PASS_R007_ACTUAL_SQLITE_16_EVENT_CLOSED_COLD_RESTARTABLE_TEST_ONLY_NOT_DEPLOYED"
+      ]
+    },
+    {
+      "name": "UF_R024_SFC_STATIC_BRIDGE_R009_20261113_K4X1",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 31,
+      "bytes": 922961,
+      "status_examples": [
+        "PASS_EXISTING_R024_STATIC_JSON_TO_R008_ATOMIC_CREATE_R007_G0099_PENDING_TEST_ONLY",
+        "PASS_ORIGINAL_R024_WEBSITE_TO_R008_R007_G0099_SYNTHETIC_JSON_ONLY",
+        "PASS_R009_ORIGINAL_R024_STATIC_SITE_TO_R008_R007_G0099_OFFLINE_BRIDGE_NOT_DEPLOYED"
+      ]
+    },
+    {
+      "name": "UF_SCM_LLM_R001_20261114_S4M2",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 13,
+      "bytes": 100015,
+      "status_examples": [
+        "HOLD_R015_ORIGINAL_GUARD_REFUSED",
+        "PASS_BOUNDED_SOURCE_DISCOVERY",
+        "PASS_PINNED_SCM_MODEL_INDEPENDENT_EVIDENCE_ADAPTER_REPLAY",
+        "PASS_R001_MODEL_INDEPENDENT_SCM_EVIDENCE_ADAPTER_HOLD_MODEL_TRAINING_AND_LIVE_ADOPTION",
+        "PASS_R001_REAL_QWEN_REPLAY_AND_FAIL_CLOSED_EVIDENCE_BRIDGE",
+        "PASS_SOURCE_PINNED_INCOMPARABLE_MODEL_TASK_LEDGER"
+      ]
+    },
+    {
+      "name": "UF_SCM_LLM_R002_TELEMETRY_EVAL_20261114_K8P5",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 12,
+      "bytes": 65657,
+      "status_examples": [
+        "HOLD_TASK_READ",
+        "PASS_R002_24_NEGATIVE_AND_BOUNDARY_TESTS_FAIL_CLOSED",
+        "PASS_R002_FIVE_CASES_THREE_MODEL_IDENTICAL_TASK_INTENTS_HOLD_EXECUTION",
+        "PASS_R002_SCM_SAME_TASK_PREINFERENCE_EVENT_HOLD",
+        "PASS_RAW_SCHEDULER_VALUES_OBSERVED"
+      ]
+    },
+    {
+      "name": "UF_SCM_LLM_R003A_EVENT_ADMISSION_20261114_J6N4",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 15,
+      "bytes": 104563,
+      "status_examples": [
+        "HOLD_NOT_DEPLOYED_NO_COMMON_ACTOR_PROTOCOL",
+        "PASS_R003A_EVENT_AWARE_GUARD_SOURCE_AND_LOCK_PRIMITIVE_TESTS",
+        "PASS_R003A_R015_EVENT_NULL_NEXT_RUN_PATCH_CANDIDATE",
+        "PASS_R003A_READONLY_EVENT_UPSTREAM_RECON",
+        "PASS_R003A_SOURCE_LEVEL_SCHEDULER_FIX_31_TESTS_HOLD_COOPERATIVE_LEASE",
+        "PASS_R003A_TRIGGER_SOURCE_AND_HOST_STATE_OBSERVED"
+      ]
+    },
+    {
+      "name": "UF_SCM_LLM_R003B_COOPERATIVE_LEASE_20261114_N5T7",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 46,
+      "bytes": 113414,
+      "status_examples": [
+        "PASS_R003B_DISPOSABLE_COORDINATION_AND_CANCEL_TESTS_HOLD_NATIVE_R183_SCM_ADOPTION",
+        "PASS_R003B_ISOLATED_CONCURRENT_ACTOR_AND_RECOVERY_TESTS",
+        "PASS_R003B_OWNED_CANCELLED_CHILD_AND_R007_PREEMPTION",
+        "PASS_R003B_SOURCE_SEAMS_IDENTIFIED_HOLD_LIVE_COOPERATIVE_INTEGRATION"
+      ]
+    },
+    {
+      "name": "UF_SCM_LLM_R003C2_IDENTITY_PULSE_20261115_T6Q8",
+      "date_tokens": [
+        "20261115"
+      ],
+      "file_count": 20,
+      "bytes": 85464,
+      "status_examples": [
+        "HOLD_DETACHED_COM_PARSE_OR_ACCESS",
+        "HOLD_MALFORMED_GUID_TEST_EXPECTED_UUID_PARSE_ERROR_BUT_TOKEN_FORMAT_REFUSED",
+        "PASS_R003C2_AUTHENTIC_EVENT_REQUERY_AND_FAIL_CLOSED_FORWARDING",
+        "PASS_R003C2_DETACHED_COM_REAL_EVENT_FORWARDING_AND_28_QA_HOLD_NATIVE_R183_CAUSAL_ADOPTION",
+        "PASS_R003C2_VALUEQUERIES_TEMPLATE_EXACTLY_TWO_SEMANTIC_EDITS",
+        "PASS_R024_RECENT_RECEIPTS_RECONCILED_READ_ONLY",
+        "PASS_SOURCE_PATH_AND_EXISTENCE_VERIFIED",
+        "PASS_UNREGISTERED_COM_XML_ACCEPTED"
+      ]
+    },
+    {
+      "name": "UF_SCM_LLM_R003C3_RECEIPT_BINDING_20261115_Q9L2",
+      "date_tokens": [
+        "20261115"
+      ],
+      "file_count": 58,
+      "bytes": 140557,
+      "status_examples": [
+        "HOLD_AMBIGUOUS_R183_JOURNAL_VS_RAW_RECEIPT_ANCHOR",
+        "PASS_FORGED_ROOT",
+        "PASS_ISOLATED_TEST_EFFECT_NOT_NATIVE",
+        "PASS_R003C3_DETACHED_COM_SOURCE_COPY_AND_FAIL_CLOSED_CLI",
+        "PASS_R003C3_R183_SOURCE_COPY_AND_UNREGISTERED_DIRECT_TASK_CANDIDATE",
+        "PASS_R003C3_REAL_EVENT_COLD_TEST_CRASH_REPLAY_QUALIFICATION",
+        "PASS_R003C3_REAL_EVENT_CRASH_REPLAY_AND_R183_SOURCE_COPY_HOLD_LIVE_ACCEPTANCE",
+        "PASS_SOURCE_BOUND_DISPOSABLE_TEST_ONLY"
+      ]
+    },
+    {
+      "name": "UF_SCM_LLM_R003C4_EVENT_COLD_SKIP_20261115_H4Q8",
+      "date_tokens": [
+        "20261115"
+      ],
+      "file_count": 38,
+      "bytes": 118065,
+      "status_examples": [
+        "HOLD_PROCESS_EXIT_OR_INCOMPLETE",
+        "HOLD_R038_PREVIOUS_FAILURE_PRESERVED_NO_R183_STAGE",
+        "HOLD_R287_COLD_VERIFIED_R160_R177_SOURCE_FAILURES",
+        "PASS_R003C4_REAL_EVENT_SOURCE_SKIP_AND_20_ADVERSARIAL_QA_HOLD_SELECTED_R183_DEPLOYMENT",
+        "PASS_R003C4_SOURCE_BOUND_NOOP_AND_POSTHOC_R183_PROVENANCE_GUARD",
+        "PASS_R003C4_SOURCE_OWNER_INTEGRATION_GAPS_SOURCE_PINNED",
+        "PASS_ROOT_NATIVE"
+      ]
+    },
+    {
+      "name": "UF_SCM_LLM_R003C5_SOURCE_GENERATION_20261115_V7H3",
+      "date_tokens": [
+        "20261115"
+      ],
+      "file_count": 93,
+      "bytes": 297424,
+      "status_examples": [
+        "HOLD_CORE_REFUSED_VALID_ALREADY_SEALED_FINAL",
+        "HOLD_DUPLICATE_JSON_NEGATIVE_TEST_EXPECTED_INTERNAL_MESSAGE",
+        "HOLD_R038_PREVIOUS_FAILURE_PRESERVED_NO_R183_STAGE",
+        "PASS_DISPOSABLE_NO_CONSOLE_PROCESS",
+        "PASS_R003C5_AUTHENTIC_EVENT_TO_RUNID_TO_R038_TO_COLD_RECOVERY_AND_TAMPER_QA",
+        "PASS_R003C5_PAIRED_R183_PATH_TASK_COM_AND_FAIL_CLOSED_SOURCE_PREP",
+        "PASS_R003C5_PAIRED_SOURCE_PATH_AND_EVENT_EXECUTION_GATES_SOURCE_COMPILED",
+        "PASS_R003C5_REAL_EVENT_TO_RUNID_TO_R038_TO_COLD_AND_PAIRED_R183_SOURCE_HOLD_LIVE_ADOPTION"
+      ]
+    },
+    {
+      "name": "UF_SCM_LLM_R003C6_EVENT_TRIGGER_LIVE_ACCEPT_20261115_J4P9",
+      "date_tokens": [
+        "20261115"
+      ],
+      "file_count": 25,
+      "bytes": 93312,
+      "status_examples": [
+        "HOLD_R003C6_FIXTURE_REFUSED",
+        "HOLD_RECEIVER_NO_VERIFIED_EVENT_ARGUMENTS",
+        "PASS_R003C6_BARE_TASK_UUID_TO_PINNED_ROOT_SOURCE_NOOP_AND_COLD_VERIFIER",
+        "PASS_R003C6_READ_ONLY_NATIVE_EVENT_CHANNEL_AND_SOURCE_PINS",
+        "PASS_R003C6_REAL_EVENT201_RECORD_ID_AND_INSTANCE_ID_EXPANDED",
+        "PASS_R003C6_REAL_EVENT201_VALUEQUERIES_AND_BARE_UUID_SOURCE_COLD_REPLAY_HOLD_NATIVE_R183_EFFECTS",
+        "PASS_REAL_WINDOWS_TASKSCHEDULER_EVENT_VALUEQUERIES_RUNTIME_SUBSTITUTION",
+        "PASS_SOURCE_ONLY_R003C6_REAL_UUID_NORMALIZED"
+      ]
+    },
+    {
+      "name": "UF_SCM_LLM_R003C7_EVENT_STAGE_CUSTODY_20261115_N6Q4",
+      "date_tokens": [
+        "20261115"
+      ],
+      "file_count": 13,
+      "bytes": 47659,
+      "status_examples": [
+        "HOLD_R003C7_QA",
+        "PASS_INDEPENDENT_REAL_R183_FOUR_STAGE_FAILURE_COLD_AND_EVENT_TEMPORAL",
+        "PASS_ORIGINALS_PINNED_AND_R007_UNCUT",
+        "PASS_R003C7_22_ADVERSARIAL_SOURCE_BOUND_CHECKS",
+        "PASS_R003C7_FINAL_COLD_READBACK_ALL_8_ARCHIVES_AND_22_TESTS",
+        "PASS_R003C7_REAL_R183_FOUR_STAGE_COLD_AND_NATIVE_EVENT_TEMPORAL_ONLY_HOLD_EXACT_CUSTODY"
+      ]
+    },
+    {
+      "name": "UF_SCM_LLM_R003C_EVENT_RECEIPT_20261114_P4N6",
+      "date_tokens": [
+        "20261114"
+      ],
+      "file_count": 138,
+      "bytes": 204349,
+      "status_examples": [
+        "HOLD_DUPLICATE_JSON_NEGATIVE_FIXTURE_DID_NOT_INJECT",
+        "HOLD_R287_COLD_VERIFIED_R160_R177_SOURCE_FAILURES",
+        "PASS_OWNER_LOCAL_SUBPROCESS_EXECUTION_NOT_ROOT_NATIVE",
+        "PASS_R003C1_SOURCE_BOUND_EVENT_AND_COLD_RECEIPT_GATES_HOLD_EVENT_R183_CAUSAL_BINDING",
+        "PASS_R003C_NATIVE_EVENT_XML_AND_ORIGINAL_R183_RECEIPT_FAIL_CLOSED_MATRIX",
+        "PASS_R003C_SOURCE_PINS_AND_BOUNDED_FORENSIC_INVENTORY",
+        "PASS_UPSTREAM_SCHEDULED_TASK_ACTION_READONLY"
+      ]
+    },
+    {
+      "name": "UF_SEMANTIC_IDEMPOTENCY_R003_20261113_S7Q4",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 19,
+      "bytes": 59396,
+      "status_examples": [
+        "PASS_IMPORTFREE_ALL_34_SOURCES_AND_12_PREREGISTERED_CASES",
+        "PASS_ISOLATED_EXISTING_G0099_SEMANTIC_IDEMPOTENCY_GUARD_COLD_QA_NO_LIVE_INSTALL",
+        "PASS_ORIGINAL_G0099_GAP_CONFIRMED_AND_ISOLATED_R003_REPAIRED_SYNTHETIC_ONLY",
+        "PASS_SOURCE_PINNED_PRE_REG_25_CASES_TWO_COLD_RUNS_REAL_C8_REPAIR"
+      ]
+    },
+    {
+      "name": "UF_SFC_DPAPI_COLD_RECOVERY_R017_20261113_W5H2",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 12,
+      "bytes": 207170,
+      "status_examples": [
+        "PASS_R017_ORIGINAL_R004_R007_R008_UNCHANGED_DPAPI_VAULT_SOURCE_PARITY_RECOVERY_AND_HISTORY",
+        "PASS_R017_ORIGINAL_SFC_SYNTHETIC_ENCRYPTED_SAME_WINDOWS_USER_THREE_COLD_PROCESS_RECOVERY",
+        "PASS_R017_WIN_USER_DPAPI_AES256_GCM_ENCRYPTED_FULL_SFC_COLD_RESTORE_TEST_ONLY"
+      ]
+    },
+    {
+      "name": "UF_SFC_LIFECYCLE_R006_20261113_A9L4",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 22,
+      "bytes": 62536,
+      "status_examples": [
+        "HOLD_R006",
+        "PASS_BOUNDED_READ_ONLY_DISCOVERY_NO_SELECTED_RUNTIME_CONFIRMED",
+        "PASS_EXISTING_R005_R004_R003_G0099_END_TO_END_SYNTHETIC_ONLY",
+        "PASS_EXISTING_SFC_ONE_SHOT_SYNTHETIC_LIFECYCLE_NOT_DEPLOYED",
+        "PASS_R006_SINGLE_RUNNABLE_EXISTING_SFC_SYNTHETIC_LIFECYCLE_WITH_PERSISTENCE_GAP"
+      ]
+    },
+    {
+      "name": "UF_SFC_OWNER_SESSION_OPERATOR_VIEW_R018_20261113_D7W4",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 25,
+      "bytes": 423171,
+      "status_examples": [
+        "PASS_R018_OWNER_LOGON_SYNTHETIC_GUI_SCREENSHOT",
+        "PASS_R018_REAL_WINDOWS_GUI_SOURCE_PINNED_SYNTHETIC_SFC_READ_ONLY_15_TESTS",
+        "PASS_R018_REAL_WINDOWS_OWNER_SESSION_GUI_ORIGINAL_SFC_SYNTHETIC_READ_ONLY",
+        "PASS_WINDOWS_LOGON_SESSION_DPAPI_EXISTING_SFC_RECOVERY_READ_ONLY",
+        "PASS_WINDOWS_SESSION_BOUNDED_EXISTING_SFC_GUI_ACCESS_AND_NEGATIVE_TEST"
+      ]
+    },
+    {
+      "name": "UF_SFC_TRUST_BOUNDARY_R005_20261113_V8C2",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 16,
+      "bytes": 60361,
+      "status_examples": [
+        "PASS_EXACT_SOURCE_CAS_TWO_COLD_RUNS_NO_SELECTED_INSTALL",
+        "PASS_R005_TEST_ONLY_SOURCE_COMPATIBLE_EXISTING_SFC_BOUNDARY_NOT_SELECTED",
+        "PASS_TEST_ONLY_VERIFIED_CONTEXT_TO_EXISTING_R004_CREATE_READ"
+      ]
+    },
+    {
+      "name": "UF_TELEGRAM_AGENT_FABRIC_HANDOFF_R018_20261113_N7C4",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 1,
+      "bytes": 13412,
+      "status_examples": []
+    },
+    {
+      "name": "UF_TELEGRAM_AGENT_FABRIC_R018_RESULT_20261113_N7C4",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 5,
+      "bytes": 9077,
+      "status_examples": []
+    },
+    {
+      "name": "UF_TELEGRAM_AGENT_PLATFORM_DEEP_DIVE_R014_20261113_B6T9",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 8,
+      "bytes": 47634,
+      "status_examples": [
+        "PASS_2026_11_TELEGRAM_PLATFORM_SOURCE_BOUND_FORENSIC_AND_FORGE_ADAPTER_PLAN_ONLY",
+        "PASS_R014_SOURCE_CONTRACT_ROOT_BOUNDARY_AND_R013_R040_NO_EFFECTS"
+      ]
+    },
+    {
+      "name": "UF_TELEGRAM_OPENCLAW_ACTIVATION_DECISION_R015_20261113_P4L7",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 1,
+      "bytes": 5061,
+      "status_examples": []
+    },
+    {
+      "name": "UF_TELEGRAM_ORACLE_CREDENTIAL_RECOVERY_R017_20261113_W5H2",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 4,
+      "bytes": 7036,
+      "status_examples": []
+    },
+    {
+      "name": "UF_TELEGRAM_ORACLE_INDEPENDENT_GETME_R019_20261113_P6V2",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 1,
+      "bytes": 4389,
+      "status_examples": []
+    },
+    {
+      "name": "UF_TELEGRAM_ORACLE_POST_PAIRING_MODEL_TIMEOUT_R019_20261113_T4K6",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 1,
+      "bytes": 6126,
+      "status_examples": []
+    },
+    {
+      "name": "UF_TELEGRAM_ORACLE_WORK_HANDOFF_R016_20261113_J3F8",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 3,
+      "bytes": 16193,
+      "status_examples": []
+    },
+    {
+      "name": "UF_TRANSACTIONAL_CREATE_R004_20261113_Q8M2",
+      "date_tokens": [
+        "20261113"
+      ],
+      "file_count": 17,
+      "bytes": 54841,
+      "status_examples": [
+        "PASS_BOTH_COLD_TESTS_AND_REAL_SQLITE_DEMONSTRATION",
+        "PASS_R004_SOURCE_QUALIFIED_DISPOSABLE_SQLITE_TRANSACTIONAL_SFC_TESTS_NOT_SELECTED",
+        "PASS_SQLITE_COMMIT_REOPEN_DUPLICATE_REPLAY_CONFLICT_REFUSAL_TWO_TENANTS"
+      ]
+    }
+  ],
+  "domain_model": [
+    {
+      "domain": "Original Root M001 / Fabrica Ultima",
+      "role": "composite operating-system identity and sovereign technical boundary",
+      "state_scope": "global architecture, provenance, policy, protected-effect admission",
+      "status": "logical convergence defined; native Root acceptance false",
+      "promotion_gate": "exact source, generation, owner, lease/grant, rollback, and independent readback"
+    },
+    {
+      "domain": "Project Brain",
+      "role": "subordinate constituent control-plane services",
+      "state_scope": "ready work, worker presence, leases, gates, runtime epoch and bounded projections",
+      "status": "read-only control-plane effect; no current native lease/gate",
+      "promotion_gate": "existing Project Brain authority contracts; no Root-governor claim"
+    },
+    {
+      "domain": "Spartan",
+      "role": "proof, reasoning, coordination and assimilation faculty",
+      "state_scope": "evidence interpretation, reconciliation, bounded delegation proposals",
+      "status": "non-authoritative faculty; model output is evidence/proposal",
+      "promotion_gate": "existing executor/human-gate contracts"
+    },
+    {
+      "domain": "Ubiquity Forge",
+      "role": "commercial management, engineering and service-fulfillment domain",
+      "state_scope": "service contracts, fulfillment, product/capability candidates, customer/portfolio operations, rights/licensing boundaries",
+      "status": "owner-local source estate; 58 candidate generations inventoried; no second billing/registrar/scheduler/CRM/supervisor",
+      "promotion_gate": "existing Forge fulfillment lineage, rights/privacy/licensing, exact service acceptance and independent readback"
+    },
+    {
+      "domain": "SoHo",
+      "role": "customer-scoped tenant/project domain managed through Ubiquity Forge",
+      "state_scope": "SoHo project/customer state only; no raw customer invention or client data in shared Root/PB knowledge by default",
+      "status": "bridge disabled; customer-scoped admission not requalified",
+      "promotion_gate": "separate tenant authorization, privacy/licensing, connector qualification, rollback and customer-effect readback"
+    },
+    {
+      "domain": "HyperFabric",
+      "role": "semantic/provenance and exchange capability domain",
+      "state_scope": "typed semantic joins, currentness, provenance graph and exchange state",
+      "status": "canonical drift/HF16 hold remains explicit",
+      "promotion_gate": "source-owner/domain-write authority and current-generation acceptance"
+    },
+    {
+      "domain": "External connectors and commercial endpoints",
+      "role": "effect adapters/data planes",
+      "state_scope": "provider-specific data and service effects",
+      "status": "per-connector qualification required; not Root state",
+      "promotion_gate": "provider authentication, scope, exact target, effect owner and independent readback"
+    }
+  ],
+  "enterprise_control_plane_pattern": {
+    "desired_state": "typed, owner-scoped intent and target posture; conversational intent alone does not authorize protected effects",
+    "observed_state": "independently read source/currentness/process/provider evidence with generation and provenance",
+    "effective_state": "only state admitted after policy, authority, lease/grant, source-pin, rollback and readback checks",
+    "historical_state": "immutable or custody-preserved prior generations and event receipts",
+    "candidate_state": "isolated owner-local proposals/tests; never silently treated as selected runtime",
+    "held_state": "known blocker with exact causal reason and next predicate",
+    "rejected_state": "negative-case refusal, malformed/wrong-source/fabricated equivalence or unsafe effect attempt",
+    "reconciliation_loop": [
+      "1. discover exact source and scope",
+      "2. fingerprint and classify generation/owner/tenant boundary",
+      "3. compare desired versus observed state",
+      "4. apply policy, privacy, authority and effect-owner gates",
+      "5. produce a bounded proposal/plan, not an automatic effect",
+      "6. execute only with exact grant/lease and rollback contract",
+      "7. independently read back target and downstream effect",
+      "8. publish receipt to the existing canonical feedback boundary and retain provenance"
+    ]
+  },
+  "state_planes": [
+    {
+      "plane": "identity/provenance",
+      "responsibility": "source pins, hashes, generations, lineage, semantic classification and custody"
+    },
+    {
+      "plane": "policy/authority",
+      "responsibility": "Human Principal scope, leases/grants, tenant rights, protected-effect gates and anti-replay"
+    },
+    {
+      "plane": "state/readmodel",
+      "responsibility": "desired/observed/effective/held projections and bounded domain indexes; no substitute canonical ledger"
+    },
+    {
+      "plane": "reconciliation/control-loop",
+      "responsibility": "domain-specific controllers for Root, Project Brain, Ubiquity Forge, SoHo, HyperFabric and connectors"
+    },
+    {
+      "plane": "execution/data",
+      "responsibility": "workers, services, customer data, commercial systems and external provider endpoints; separate from management state"
+    },
+    {
+      "plane": "verification/observability",
+      "responsibility": "independent readback, receipts, hashes, process/provider observations, rollback evidence and failure classification"
+    }
+  ],
+  "commercialization_model": {
+    "principle": "Commercialization is a domain lifecycle and rights/policy state, not a second operating system.",
+    "allowed_states": [
+      "research",
+      "candidate",
+      "owner_local_accepted",
+      "service_qualified",
+      "commercially_offered",
+      "deployed_effect"
+    ],
+    "current_disposition": "SoHo and Ubiquity Forge remain in source-bound owner-local/candidate/service-evidence states unless each exact commercial effect is separately qualified.",
+    "rights_boundary": "Customer inventions, SoHo content, client data, licensing, privacy and safety remain tenant/service scoped and are not assimilated into shared Root/PB knowledge merely because Ubiquity Forge manages the service."
+  },
+  "research_basis": [
+    {
+      "citation": "[1]",
+      "principle": "Kubernetes controllers are control loops that watch cluster state and move current state toward desired state.",
+      "url": "https://kubernetes.io/docs/concepts/architecture/controller/"
+    },
+    {
+      "citation": "[6]",
+      "principle": "Temporal durable execution persists event history and resumes/replays workflow state after failure; permanent failures remain held until corrected.",
+      "url": "https://docs.temporal.io/durable-execution"
+    },
+    {
+      "citation": "[8]",
+      "principle": "Azure separates control-plane resource management from data-plane resource use; control-plane management applies authentication, policy, locks and activity logging, while existing data-plane access can remain distinct.",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane"
+    },
+    {
+      "citation": "[10]",
+      "principle": "Crossplane models custom APIs and composed resources around desired state in a control plane.",
+      "url": "https://docs.crossplane.io/latest/whats-crossplane/"
+    },
+    {
+      "citation": "[4]",
+      "principle": "OpenTelemetry provides a reference point for managing collector deployments at scale; it is an observability reference here, not an adopted new control plane.",
+      "url": "https://opentelemetry.io/docs/collector/management/"
+    }
+  ],
+  "research_limit": "Official search-result summaries were retrieved for the cited pages; direct page extraction was unavailable in this session. Claims are limited to those summaries and the local source receipts.",
+  "open_holds": [
+    "SoHo bridge/customer-scoped admission is not requalified",
+    "Ubiquity Forge candidate generations are not one selected deployed runtime",
+    "R319/R088 source-owner and generation holds remain active",
+    "native Librarian ACK and downstream consumer adoption remain absent",
+    "HyperFabric canonical drift/HF16 authority evaluation remains held",
+    "persistent supervisor/continuous recurrence remains unproven"
+  ],
+  "next_increment": "Continue bounded source enumeration and domain-state mapping for all SoHo and Ubiquity Forge artifacts; keep customer data isolated; reconcile candidate generations into provenance-only projections; do not promote an effect until the exact domain owner, generation, lease/grant, rollback and readback predicates pass."
+}

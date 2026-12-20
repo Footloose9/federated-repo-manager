@@ -1,0 +1,34 @@
+{
+  "prepared": {
+    "scope": "Downstream knowledge only; completed API research and exact local behavioral findings. No concurrent faculty edits or native acceptance claim.",
+    "preimage": {
+      "sha256": "97157175194874106af830043f6f00c508a7349d5a80194289879cae617a94a7",
+      "bytes": 26079
+    },
+    "candidate": {
+      "sha256": "d8dc68acd03c1f0a0050d7bd54062a38f325465278242600d5f698ad6fda4423",
+      "bytes": 28195
+    },
+    "evidence": {
+      "sha256": "91de8aadadcff8040ea7064c16bf426b153c347f1dc0301ceecfc8983b8a9499",
+      "bytes": 2442
+    },
+    "api_keys": [
+      [
+        "Astra native consumer convergence",
+        "0b51a8a00841d84fbacf4728c6acdfcd72aff3a5f0d54f4dfa82dad6854ea62f",
+        16479
+      ],
+      [
+        "Sol knowledge cold retrieval",
+        "fae98dfea2a02769c336421d186e4162471d63adf87ff23c5d2143a5bf6bbc8f",
+        13742
+      ]
+    ],
+    "head": "da9a03ff1429748745df94b632f3263441bbe8c1"
+  },
+  "commit": "00e54057ba010075eaf77f1ee18a754c8d5b06bf",
+  "installed_sha256": "d8dc68acd03c1f0a0050d7bd54062a38f325465278242600d5f698ad6fda4423",
+  "canonical_unchanged": true,
+  "workspace_status": "M Faculties/pneuma_continuity.py\n?? Core/events.py\n?? Faculties/__init__.py\n?? Faculties/anima.py\n?? Faculties/ariadne.py\n?? Faculties/bestiary.py\n?? Faculties/coordination.py\n?? Faculties/cyclops.py\n?? Faculties/executor.py\n?? Faculties/gadfly.py\n?? Faculties/governor.py\n?? Faculties/librarian.py\n?? Faculties/ppd.py\n?? Faculties/scm_slm/\n?? Faculties/treasury.py\n?? Tests/test_anima.py\n?? Tests/test_ariadne.py\n?? Tests/test_bestiary.py\n?? Tests/test_coordination.py\n?? Tests/test_cyclops.py\n?? Tests/test_executor.py\n?? Tests/test_gadfly.py\n?? Tests/test_librarian.py\n?? Tests/test_ppd.py\n?? Tests/test_scm_slm.py\n?? Tests/test_treasury.py"
+}

@@ -1,0 +1,147 @@
+{
+    "schema":  "BG_ROOT_FABRICA_R022C_CLOUD_FIRST_RESOURCE_CONVERGENCE_V1",
+    "classification":  "OWNER_LOCAL_NONCANONICAL_API_CLOUD_ACCEPTED_LOCAL_HARDENING_SOURCE_ONLY",
+    "observed_utc":  "2026-11-02T21:52:44.5171207Z",
+    "predecessor":  {
+                        "r010_sha256":  "AE2E95E0FEA9902A81CADB40980683D4F9BB56E77EC2E39AF9CDC4D8506D49CA",
+                        "r021_sha256":  "36D06C934732E46117D56038172E5C24D5E6CECA2A357F98DBD89D58147AE5A0",
+                        "r021_gate_sha256":  "E4CBE9E3D020EA6C44AA64C0D0FE4D50BEE0C207A878BADC5B506A4DD93C0E32",
+                        "browser_diagnostic_sha256":  "B18457E918B23404FEC62EF168668037BFCFD8291F772E5EFB924A0A403E1ACD"
+                    },
+    "root":  {
+                 "m001_status":  "LOCAL_GENESIS_RECORDED_BOUNDED",
+                 "epoch":  1,
+                 "generation":  0,
+                 "authority":  "NONE",
+                 "currentness":  "NOT_ESTABLISHED",
+                 "live_mcp_version":  "0.3.2",
+                 "live_tool_count":  9,
+                 "real_host_authentication":  false
+             },
+    "pb":  {
+               "runtime_epoch":  "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+               "status":  "CURRENT",
+               "canonical_main":  "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+               "store_match":  true
+           },
+    "api_cloud":  {
+                      "r010_previous_cloud_path":  "REAL_PROVIDER_VERIFIED",
+                      "r022":  {
+                                   "model":  "gpt-6.1-terra",
+                                   "provider":  "OpenAI Responses API hosted shell",
+                                   "status":  "CLOUD_TESTED_SOURCE_CANDIDATE",
+                                   "container_deleted":  true,
+                                   "input_tokens":  5091,
+                                   "output_tokens":  3807,
+                                   "total_tokens":  8898,
+                                   "cloud_test_count":  42,
+                                   "source_sha256":  "0D77C5C921F54A1DC6D98A3FF66B710B2CA01C945700DFD74D62C7AC0DBD385E",
+                                   "receipt_sha256":  "3785A8E8E4EEC8887EAA65CEFECFCB5F2B70D24169B856B0A5DCDEC284B34276",
+                                   "independent_adversarial_result":  "TWO_FAIL_OPEN_ADVISORY_RISKS"
+                               },
+                      "r022a":  {
+                                    "model":  "gpt-6.1-sol",
+                                    "status":  "FAILED_OR_INCOMPLETE",
+                                    "provider_status":  "incomplete",
+                                    "input_tokens":  6606,
+                                    "output_tokens":  7500,
+                                    "reasoning_tokens":  7500,
+                                    "downloaded_source":  false,
+                                    "container_deleted":  true,
+                                    "receipt_sha256":  "A9A5089B65EBB6879BC827F6BF2FAB0F1EE9F02BB46C3CC97845CF7BB1279F85",
+                                    "retry_performed":  false
+                                },
+                      "r022b":  {
+                                    "status":  "OWNER_LOCAL_FAIL_CLOSED_PATCH_TEST_PASS_SOURCE_ONLY",
+                                    "source_path":  "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\CLOUD_INTAKE\\R022B_FAIL_CLOSED_POLICY_CANDIDATE\\r022b_placement.py",
+                                    "source_sha256":  "442632F00202886AA7E25E963D521BC9BEBC5056F385C934397424B3B379F0CF",
+                                    "verified_tests":  48,
+                                    "actual_test_exit":  0,
+                                    "receipt_sha256":  "8800A9E4E546F8DB007844C6641F2B6230FDB7B732DC7232DFB8E6BBF3771C52",
+                                    "owner_attestation":  "NOT_BOUND",
+                                    "native_process_effect_owner":  "NOT_BOUND",
+                                    "production_activated":  false
+                                },
+                      "model_token_estimate_usd":  {
+                                                       "r022_terra":  0.024126,
+                                                       "r022a_sol_standard_approx":  0.088212,
+                                                       "provider_invoice_status":  "NOT_OBSERVED",
+                                                       "hosted_container_charges":  "ADDITIONAL_UNVERIFIED"
+                                                   }
+                  },
+    "resource":  {
+                     "physical_ram_total_mib":  7835.5,
+                     "physical_ram_available_mib":  375.9,
+                     "earlier_private_commit_mib":  {
+                                                        "ChatGPT":  4939.7,
+                                                        "Chrome":  2162.8,
+                                                        "Node":  1745.3,
+                                                        "Codex":  531.6,
+                                                        "OneDrive.Sync.Service":  338.3
+                                                    },
+                     "earlier_group_counts":  {
+                                                  "ChatGPT":  21,
+                                                  "Chrome":  22,
+                                                  "Node":  30,
+                                                  "Codex":  4
+                                              },
+                     "above_are_private_commit_not_reclaimable_physical_ram":  true,
+                     "observed_ram_range_mib":  {
+                                                    "low":  51.5,
+                                                    "high":  984.9
+                                                },
+                     "existing_workloads_terminated":  0,
+                     "attributable_physical_ram_reclaimed_mib":  0
+                 },
+    "process_topology":  {
+                             "tunnels":  [
+                                             {
+                                                 "origin_pid":  25964,
+                                                 "ancestry":  [
+                                                                  "tunnel-client.exe:25964",
+                                                                  "pwsh.exe:26600",
+                                                                  "codex.exe:9164",
+                                                                  "ChatGPT.exe:15440",
+                                                                  "explorer.exe:1856"
+                                                              ]
+                                             },
+                                             {
+                                                 "origin_pid":  18260,
+                                                 "ancestry":  [
+                                                                  "tunnel-client.exe:18260",
+                                                                  "powershell.exe:9984",
+                                                                  "svchost.exe:2216",
+                                                                  "services.exe:1388",
+                                                                  "wininit.exe:1248",
+                                                                  "svchost.exe:896",
+                                                                  "services.exe:1388"
+                                                              ]
+                                             }
+                                         ],
+                             "root_tunnel_is_descendant_of_chatgpt_codex":  true,
+                             "pb_tunnel_is_service_child":  true,
+                             "old_root_atlogon_task_last_result":  1,
+                             "last_root_startup_status":  "ROOT_STARTUP_FAILED type=RuntimeException",
+                             "existing_live_root_tunnel_guard_match":  true,
+                             "caveat":  "Do not quit Desktop until Root tunnel service identity, continuity and rollback independently accepted"
+                         },
+    "effects":  {
+                    "cloud_api_calls_r022":  1,
+                    "cloud_api_calls_r022a":  1,
+                    "local_process_terminations":  0,
+                    "protected_store_mutations":  0,
+                    "production_tunnel_changes":  0,
+                    "browser_or_auth0_or_key_changes":  0,
+                    "scheduled_task_mutations":  0,
+                    "persistent_runtime_controllers_activated":  0,
+                    "only_artifact_source_and_receipts_created":  true
+                },
+    "pending":  {
+                    "credential_gate":  "R021_RESTRICTED_TUNNELS_READ_USE_KEY_NOT_VERIFIED_CREATED; ACTION_TIME_CONFIRMATION_REQUIRED",
+                    "browser":  "Use trusted Work cloud browser or Human Principal direct local Platform UI; never bypass current URL/origin checks",
+                    "continuity":  "Stage independent Root tunnel service and verify before quitting ChatGPT desktop or retiring any client",
+                    "resources":  "Only genuine owner-receipted completed processes may be retired; use cloud API for stateless workers; do not kill unknown Node cohorts",
+                    "native_resource_fabric":  "SOURCE_ONLY_NOT_ADOPTED",
+                    "root_native_acceptance":  "NOT_ESTABLISHED"
+                }
+}

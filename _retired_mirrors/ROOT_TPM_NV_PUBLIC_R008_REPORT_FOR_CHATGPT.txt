@@ -1,0 +1,238 @@
+ROOT TPM NV READPUBLIC R008 â€” NONCANONICAL FORENSIC REPORT
+SOURCE_SHA256=E3DC1E39C0A3B9E402E4FB60504EB3B8836A3D559E134509FBD5C669E20356B1
+ATTEMPT_ID=6d375979b722414c854cd7c25901919f
+RESULT=PROCESS_EXIT_
+READ_ONLY_TPM_COMMAND=TPM2_NV_ReadPublic (0x00000169)
+TARGET_COUNT=12
+WINDOW_TIMEOUT_MS=60000
+ROOT_AUTHORITY_EFFECT=NONE
+
+===== WORKER STDOUT =====
+{
+    "schema":  "BG_ROOT_TPM_NV_PUBLIC_READONLY_R008_NONCANONICAL",
+    "status":  "PUBLIC_METADATA_READ_COMPLETED_NOT_WITNESS_QUALIFIED",
+    "observed_at":  "2026-10-27T09:50:31.2194181Z",
+    "source_sha256":  "E3DC1E39C0A3B9E402E4FB60504EB3B8836A3D559E134509FBD5C669E20356B1",
+    "handles_requested":  12,
+    "responses_validated":  12,
+    "metadata":  [
+                     {
+                         "index":  "0x01410001",
+                         "name_alg_id":  "0x000B",
+                         "name_alg":  "SHA256",
+                         "nv_attributes_hex":  "0x26040014",
+                         "nv_type":  "COUNTER",
+                         "nv_type_code":  1,
+                         "data_size":  8,
+                         "auth_policy_hex":  "",
+                         "nv_name_hex":  "000B31BE078FC493FA57095B4D041E4B27FEFE1E69C4A6543576A37B289C9F2C2B56",
+                         "name_hash_validation":  "MATCH",
+                         "platform_created":  false,
+                         "written_flag":  true,
+                         "note":  "Public metadata only. Existing index is occupied, not available for Root provisioning."
+                     },
+                     {
+                         "index":  "0x01410002",
+                         "name_alg_id":  "0x000B",
+                         "name_alg":  "SHA256",
+                         "nv_attributes_hex":  "0x22040014",
+                         "nv_type":  "COUNTER",
+                         "nv_type_code":  1,
+                         "data_size":  8,
+                         "auth_policy_hex":  "",
+                         "nv_name_hex":  "000B0C141EB1D038579D74843D9734BA22C2C540B8577177826419F4D30BAB4C650A",
+                         "name_hash_validation":  "MATCH",
+                         "platform_created":  false,
+                         "written_flag":  true,
+                         "note":  "Public metadata only. Existing index is occupied, not available for Root provisioning."
+                     },
+                     {
+                         "index":  "0x01410003",
+                         "name_alg_id":  "0x000B",
+                         "name_alg":  "SHA256",
+                         "nv_attributes_hex":  "0x22040014",
+                         "nv_type":  "COUNTER",
+                         "nv_type_code":  1,
+                         "data_size":  8,
+                         "auth_policy_hex":  "",
+                         "nv_name_hex":  "000B036B2BEEADA2CA5B5E21C0117576B961DE0F8905B1FAB4A7B868DE94634EDBB4",
+                         "name_hash_validation":  "MATCH",
+                         "platform_created":  false,
+                         "written_flag":  true,
+                         "note":  "Public metadata only. Existing index is occupied, not available for Root provisioning."
+                     },
+                     {
+                         "index":  "0x01800100",
+                         "name_alg_id":  "0x000B",
+                         "name_alg":  "SHA256",
+                         "nv_attributes_hex":  "0x22020002",
+                         "nv_type":  "ORDINARY",
+                         "nv_type_code":  0,
+                         "data_size":  8,
+                         "auth_policy_hex":  "",
+                         "nv_name_hex":  "000B8D38B2C5534287A29DCECA2118AC4138889E1B9C839944227C5CB996CB6284EB",
+                         "name_hash_validation":  "MATCH",
+                         "platform_created":  false,
+                         "written_flag":  true,
+                         "note":  "Public metadata only. Existing index is occupied, not available for Root provisioning."
+                     },
+                     {
+                         "index":  "0x01810008",
+                         "name_alg_id":  "0x000B",
+                         "name_alg":  "SHA256",
+                         "nv_attributes_hex":  "0x22060014",
+                         "nv_type":  "COUNTER",
+                         "nv_type_code":  1,
+                         "data_size":  8,
+                         "auth_policy_hex":  "",
+                         "nv_name_hex":  "000B0D65170AFAF822AA3FF821C6F5FB5F5CEA084D7EABA1A4ECF1F264D68D6D1051",
+                         "name_hash_validation":  "MATCH",
+                         "platform_created":  false,
+                         "written_flag":  true,
+                         "note":  "Public metadata only. Existing index is occupied, not available for Root provisioning."
+                     },
+                     {
+                         "index":  "0x01820002",
+                         "name_alg_id":  "0x000B",
+                         "name_alg":  "SHA256",
+                         "nv_attributes_hex":  "0x22040004",
+                         "nv_type":  "ORDINARY",
+                         "nv_type_code":  0,
+                         "data_size":  8,
+                         "auth_policy_hex":  "",
+                         "nv_name_hex":  "000BBC81CC49FCF914969CD008C448190026174784F1B76CDB4471DFA6A18398AA27",
+                         "name_hash_validation":  "MATCH",
+                         "platform_created":  false,
+                         "written_flag":  true,
+                         "note":  "Public metadata only. Existing index is occupied, not available for Root provisioning."
+                     },
+                     {
+                         "index":  "0x01880001",
+                         "name_alg_id":  "0x000B",
+                         "name_alg":  "SHA256",
+                         "nv_attributes_hex":  "0x20061028",
+                         "nv_type":  "BITS",
+                         "nv_type_code":  2,
+                         "data_size":  8,
+                         "auth_policy_hex":  "0C8DF0CF0169C38828C8FA4C0FF37A548C23C041AEECD2A12CA740D501D620B7",
+                         "nv_name_hex":  "000BD5E41629F4D1EE7B318D4A3E7EAE93B0D11E72FFE71E5478F11461C49FA2E6F2",
+                         "name_hash_validation":  "MATCH",
+                         "platform_created":  false,
+                         "written_flag":  true,
+                         "note":  "Public metadata only. Existing index is occupied, not available for Root provisioning."
+                     },
+                     {
+                         "index":  "0x01880011",
+                         "name_alg_id":  "0x000B",
+                         "name_alg":  "SHA256",
+                         "nv_attributes_hex":  "0x20060006",
+                         "nv_type":  "ORDINARY",
+                         "nv_type_code":  0,
+                         "data_size":  32,
+                         "auth_policy_hex":  "",
+                         "nv_name_hex":  "000B51A55522EB40AA7F66605334F0814377C886126EDB72391675EC8132258398AD",
+                         "name_hash_validation":  "MATCH",
+                         "platform_created":  false,
+                         "written_flag":  true,
+                         "note":  "Public metadata only. Existing index is occupied, not available for Root provisioning."
+                     },
+                     {
+                         "index":  "0x01C00002",
+                         "name_alg_id":  "0x000C",
+                         "name_alg":  "SHA384",
+                         "nv_attributes_hex":  "0x62070408",
+                         "nv_type":  "ORDINARY",
+                         "nv_type_code":  0,
+                         "data_size":  897,
+                         "auth_policy_hex":  "",
+                         "nv_name_hex":  "000C6E3451B60D562B7D47F399D1AF2A052BC01FE7451CD12BBE0E4652EB1739F5F80BD080931E75F6A32F2BB9247BC6C1E7",
+                         "name_hash_validation":  "MATCH",
+                         "platform_created":  true,
+                         "written_flag":  true,
+                         "note":  "Public metadata only. Existing index is occupied, not available for Root provisioning."
+                     },
+                     {
+                         "index":  "0x01C0000A",
+                         "name_alg_id":  "0x000C",
+                         "name_alg":  "SHA384",
+                         "nv_attributes_hex":  "0x62070408",
+                         "nv_type":  "ORDINARY",
+                         "nv_type_code":  0,
+                         "data_size":  694,
+                         "auth_policy_hex":  "",
+                         "nv_name_hex":  "000C7F3CCD8BA6623AC95A8225DE06DBAE8257A5824E3EFB03929A1CF910568A637C3812D7C376DB07128D70E02774A44440",
+                         "name_hash_validation":  "MATCH",
+                         "platform_created":  true,
+                         "written_flag":  true,
+                         "note":  "Public metadata only. Existing index is occupied, not available for Root provisioning."
+                     },
+                     {
+                         "index":  "0x01C00016",
+                         "name_alg_id":  "0x000C",
+                         "name_alg":  "SHA384",
+                         "nv_attributes_hex":  "0x62070408",
+                         "nv_type":  "ORDINARY",
+                         "nv_type_code":  0,
+                         "data_size":  723,
+                         "auth_policy_hex":  "",
+                         "nv_name_hex":  "000C35EFB41DB3200EB8370FDE0ABD6000AE42F696C38D788706E7990254A8647FAD637EB1273B066A683D017FBB54172A92",
+                         "name_hash_validation":  "MATCH",
+                         "platform_created":  true,
+                         "written_flag":  true,
+                         "note":  "Public metadata only. Existing index is occupied, not available for Root provisioning."
+                     },
+                     {
+                         "index":  "0x01C00100",
+                         "name_alg_id":  "0x000C",
+                         "name_alg":  "SHA384",
+                         "nv_attributes_hex":  "0x62070408",
+                         "nv_type":  "ORDINARY",
+                         "nv_type_code":  0,
+                         "data_size":  1979,
+                         "auth_policy_hex":  "",
+                         "nv_name_hex":  "000CDDEF7B37168E3D4471DD2A1362B948BE10D853060F067EE3551E33A69751992B135DBFC165375C93BCD5566658844E4F",
+                         "name_hash_validation":  "MATCH",
+                         "platform_created":  true,
+                         "written_flag":  true,
+                         "note":  "Public metadata only. Existing index is occupied, not available for Root provisioning."
+                     }
+                 ],
+    "evidence_path":  "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_TPM_NV_PUBLIC_R008_6d375979b722414c854cd7c25901919f_evidence.jsonl",
+    "authority_effect":  "NONE",
+    "control_plane_effect":  "NONE",
+    "allowed_command":  "TPM2_NV_ReadPublic only; no NV contents or TPM writes",
+    "interpretation":  "Existing NV indexes are occupied. Counter classification is not independent witness qualification."
+}
+
+
+===== WORKER STDERR =====
+
+
+===== RAW/PARSED EVENTS =====
+{"at":"2026-10-27T09:50:30.7080130Z","stage":"RAW_RESPONSE_CAPTURED","index":"0x01410001","request_hex":"80010000000E0000016901410001","response_hex":"80010000003E00000000000E01410001000B26040014000000080022000B31BE078FC493FA57095B4D041E4B27FEFE1E69C4A6543576A37B289C9F2C2B56","response_length":62}
+{"at":"2026-10-27T09:50:30.8959132Z","stage":"PUBLIC_METADATA_PARSED","index":"0x01410001","metadata":{"index":"0x01410001","name_alg_id":"0x000B","name_alg":"SHA256","nv_attributes_hex":"0x26040014","nv_type":"COUNTER","nv_type_code":1,"data_size":8,"auth_policy_hex":"","nv_name_hex":"000B31BE078FC493FA57095B4D041E4B27FEFE1E69C4A6543576A37B289C9F2C2B56","name_hash_validation":"MATCH","platform_created":false,"written_flag":true,"note":"Public metadata only. Existing index is occupied, not available for Root provisioning."}}
+{"at":"2026-10-27T09:50:30.9483019Z","stage":"RAW_RESPONSE_CAPTURED","index":"0x01410002","request_hex":"80010000000E0000016901410002","response_hex":"80010000003E00000000000E01410002000B22040014000000080022000B0C141EB1D038579D74843D9734BA22C2C540B8577177826419F4D30BAB4C650A","response_length":62}
+{"at":"2026-10-27T09:50:30.9574687Z","stage":"PUBLIC_METADATA_PARSED","index":"0x01410002","metadata":{"index":"0x01410002","name_alg_id":"0x000B","name_alg":"SHA256","nv_attributes_hex":"0x22040014","nv_type":"COUNTER","nv_type_code":1,"data_size":8,"auth_policy_hex":"","nv_name_hex":"000B0C141EB1D038579D74843D9734BA22C2C540B8577177826419F4D30BAB4C650A","name_hash_validation":"MATCH","platform_created":false,"written_flag":true,"note":"Public metadata only. Existing index is occupied, not available for Root provisioning."}}
+{"at":"2026-10-27T09:50:30.9657525Z","stage":"RAW_RESPONSE_CAPTURED","index":"0x01410003","request_hex":"80010000000E0000016901410003","response_hex":"80010000003E00000000000E01410003000B22040014000000080022000B036B2BEEADA2CA5B5E21C0117576B961DE0F8905B1FAB4A7B868DE94634EDBB4","response_length":62}
+{"at":"2026-10-27T09:50:30.9769206Z","stage":"PUBLIC_METADATA_PARSED","index":"0x01410003","metadata":{"index":"0x01410003","name_alg_id":"0x000B","name_alg":"SHA256","nv_attributes_hex":"0x22040014","nv_type":"COUNTER","nv_type_code":1,"data_size":8,"auth_policy_hex":"","nv_name_hex":"000B036B2BEEADA2CA5B5E21C0117576B961DE0F8905B1FAB4A7B868DE94634EDBB4","name_hash_validation":"MATCH","platform_created":false,"written_flag":true,"note":"Public metadata only. Existing index is occupied, not available for Root provisioning."}}
+{"at":"2026-10-27T09:50:30.9954015Z","stage":"RAW_RESPONSE_CAPTURED","index":"0x01800100","request_hex":"80010000000E0000016901800100","response_hex":"80010000003E00000000000E01800100000B22020002000000080022000B8D38B2C5534287A29DCECA2118AC4138889E1B9C839944227C5CB996CB6284EB","response_length":62}
+{"at":"2026-10-27T09:50:31.0021014Z","stage":"PUBLIC_METADATA_PARSED","index":"0x01800100","metadata":{"index":"0x01800100","name_alg_id":"0x000B","name_alg":"SHA256","nv_attributes_hex":"0x22020002","nv_type":"ORDINARY","nv_type_code":0,"data_size":8,"auth_policy_hex":"","nv_name_hex":"000B8D38B2C5534287A29DCECA2118AC4138889E1B9C839944227C5CB996CB6284EB","name_hash_validation":"MATCH","platform_created":false,"written_flag":true,"note":"Public metadata only. Existing index is occupied, not available for Root provisioning."}}
+{"at":"2026-10-27T09:50:31.0148459Z","stage":"RAW_RESPONSE_CAPTURED","index":"0x01810008","request_hex":"80010000000E0000016901810008","response_hex":"80010000003E00000000000E01810008000B22060014000000080022000B0D65170AFAF822AA3FF821C6F5FB5F5CEA084D7EABA1A4ECF1F264D68D6D1051","response_length":62}
+{"at":"2026-10-27T09:50:31.0246347Z","stage":"PUBLIC_METADATA_PARSED","index":"0x01810008","metadata":{"index":"0x01810008","name_alg_id":"0x000B","name_alg":"SHA256","nv_attributes_hex":"0x22060014","nv_type":"COUNTER","nv_type_code":1,"data_size":8,"auth_policy_hex":"","nv_name_hex":"000B0D65170AFAF822AA3FF821C6F5FB5F5CEA084D7EABA1A4ECF1F264D68D6D1051","name_hash_validation":"MATCH","platform_created":false,"written_flag":true,"note":"Public metadata only. Existing index is occupied, not available for Root provisioning."}}
+{"at":"2026-10-27T09:50:31.0276662Z","stage":"RAW_RESPONSE_CAPTURED","index":"0x01820002","request_hex":"80010000000E0000016901820002","response_hex":"80010000003E00000000000E01820002000B22040004000000080022000BBC81CC49FCF914969CD008C448190026174784F1B76CDB4471DFA6A18398AA27","response_length":62}
+{"at":"2026-10-27T09:50:31.0396229Z","stage":"PUBLIC_METADATA_PARSED","index":"0x01820002","metadata":{"index":"0x01820002","name_alg_id":"0x000B","name_alg":"SHA256","nv_attributes_hex":"0x22040004","nv_type":"ORDINARY","nv_type_code":0,"data_size":8,"auth_policy_hex":"","nv_name_hex":"000BBC81CC49FCF914969CD008C448190026174784F1B76CDB4471DFA6A18398AA27","name_hash_validation":"MATCH","platform_created":false,"written_flag":true,"note":"Public metadata only. Existing index is occupied, not available for Root provisioning."}}
+{"at":"2026-10-27T09:50:31.0474679Z","stage":"RAW_RESPONSE_CAPTURED","index":"0x01880001","request_hex":"80010000000E0000016901880001","response_hex":"80010000005E00000000002E01880001000B2006102800200C8DF0CF0169C38828C8FA4C0FF37A548C23C041AEECD2A12CA740D501D620B700080022000BD5E41629F4D1EE7B318D4A3E7EAE93B0D11E72FFE71E5478F11461C49FA2E6F2","response_length":94}
+{"at":"2026-10-27T09:50:31.0590861Z","stage":"PUBLIC_METADATA_PARSED","index":"0x01880001","metadata":{"index":"0x01880001","name_alg_id":"0x000B","name_alg":"SHA256","nv_attributes_hex":"0x20061028","nv_type":"BITS","nv_type_code":2,"data_size":8,"auth_policy_hex":"0C8DF0CF0169C38828C8FA4C0FF37A548C23C041AEECD2A12CA740D501D620B7","nv_name_hex":"000BD5E41629F4D1EE7B318D4A3E7EAE93B0D11E72FFE71E5478F11461C49FA2E6F2","name_hash_validation":"MATCH","platform_created":false,"written_flag":true,"note":"Public metadata only. Existing index is occupied, not available for Root provisioning."}}
+{"at":"2026-10-27T09:50:31.0810335Z","stage":"RAW_RESPONSE_CAPTURED","index":"0x01880011","request_hex":"80010000000E0000016901880011","response_hex":"80010000003E00000000000E01880011000B20060006000000200022000B51A55522EB40AA7F66605334F0814377C886126EDB72391675EC8132258398AD","response_length":62}
+{"at":"2026-10-27T09:50:31.0884132Z","stage":"PUBLIC_METADATA_PARSED","index":"0x01880011","metadata":{"index":"0x01880011","name_alg_id":"0x000B","name_alg":"SHA256","nv_attributes_hex":"0x20060006","nv_type":"ORDINARY","nv_type_code":0,"data_size":32,"auth_policy_hex":"","nv_name_hex":"000B51A55522EB40AA7F66605334F0814377C886126EDB72391675EC8132258398AD","name_hash_validation":"MATCH","platform_created":false,"written_flag":true,"note":"Public metadata only. Existing index is occupied, not available for Root provisioning."}}
+{"at":"2026-10-27T09:50:31.1127155Z","stage":"RAW_RESPONSE_CAPTURED","index":"0x01C00002","request_hex":"80010000000E0000016901C00002","response_hex":"80010000004E00000000000E01C00002000C62070408000003810032000C6E3451B60D562B7D47F399D1AF2A052BC01FE7451CD12BBE0E4652EB1739F5F80BD080931E75F6A32F2BB9247BC6C1E7","response_length":78}
+{"at":"2026-10-27T09:50:31.1334517Z","stage":"PUBLIC_METADATA_PARSED","index":"0x01C00002","metadata":{"index":"0x01C00002","name_alg_id":"0x000C","name_alg":"SHA384","nv_attributes_hex":"0x62070408","nv_type":"ORDINARY","nv_type_code":0,"data_size":897,"auth_policy_hex":"","nv_name_hex":"000C6E3451B60D562B7D47F399D1AF2A052BC01FE7451CD12BBE0E4652EB1739F5F80BD080931E75F6A32F2BB9247BC6C1E7","name_hash_validation":"MATCH","platform_created":true,"written_flag":true,"note":"Public metadata only. Existing index is occupied, not available for Root provisioning."}}
+{"at":"2026-10-27T09:50:31.1426606Z","stage":"RAW_RESPONSE_CAPTURED","index":"0x01C0000A","request_hex":"80010000000E0000016901C0000A","response_hex":"80010000004E00000000000E01C0000A000C62070408000002B60032000C7F3CCD8BA6623AC95A8225DE06DBAE8257A5824E3EFB03929A1CF910568A637C3812D7C376DB07128D70E02774A44440","response_length":78}
+{"at":"2026-10-27T09:50:31.1470097Z","stage":"PUBLIC_METADATA_PARSED","index":"0x01C0000A","metadata":{"index":"0x01C0000A","name_alg_id":"0x000C","name_alg":"SHA384","nv_attributes_hex":"0x62070408","nv_type":"ORDINARY","nv_type_code":0,"data_size":694,"auth_policy_hex":"","nv_name_hex":"000C7F3CCD8BA6623AC95A8225DE06DBAE8257A5824E3EFB03929A1CF910568A637C3812D7C376DB07128D70E02774A44440","name_hash_validation":"MATCH","platform_created":true,"written_flag":true,"note":"Public metadata only. Existing index is occupied, not available for Root provisioning."}}
+{"at":"2026-10-27T09:50:31.1744096Z","stage":"RAW_RESPONSE_CAPTURED","index":"0x01C00016","request_hex":"80010000000E0000016901C00016","response_hex":"80010000004E00000000000E01C00016000C62070408000002D30032000C35EFB41DB3200EB8370FDE0ABD6000AE42F696C38D788706E7990254A8647FAD637EB1273B066A683D017FBB54172A92","response_length":78}
+{"at":"2026-10-27T09:50:31.1822927Z","stage":"PUBLIC_METADATA_PARSED","index":"0x01C00016","metadata":{"index":"0x01C00016","name_alg_id":"0x000C","name_alg":"SHA384","nv_attributes_hex":"0x62070408","nv_type":"ORDINARY","nv_type_code":0,"data_size":723,"auth_policy_hex":"","nv_name_hex":"000C35EFB41DB3200EB8370FDE0ABD6000AE42F696C38D788706E7990254A8647FAD637EB1273B066A683D017FBB54172A92","name_hash_validation":"MATCH","platform_created":true,"written_flag":true,"note":"Public metadata only. Existing index is occupied, not available for Root provisioning."}}
+{"at":"2026-10-27T09:50:31.2083566Z","stage":"RAW_RESPONSE_CAPTURED","index":"0x01C00100","request_hex":"80010000000E0000016901C00100","response_hex":"80010000004E00000000000E01C00100000C62070408000007BB0032000CDDEF7B37168E3D4471DD2A1362B948BE10D853060F067EE3551E33A69751992B135DBFC165375C93BCD5566658844E4F","response_length":78}
+{"at":"2026-10-27T09:50:31.2154165Z","stage":"PUBLIC_METADATA_PARSED","index":"0x01C00100","metadata":{"index":"0x01C00100","name_alg_id":"0x000C","name_alg":"SHA384","nv_attributes_hex":"0x62070408","nv_type":"ORDINARY","nv_type_code":0,"data_size":1979,"auth_policy_hex":"","nv_name_hex":"000CDDEF7B37168E3D4471DD2A1362B948BE10D853060F067EE3551E33A69751992B135DBFC165375C93BCD5566658844E4F","name_hash_validation":"MATCH","platform_created":true,"written_flag":true,"note":"Public metadata only. Existing index is occupied, not available for Root provisioning."}}
+
+
+END R008 FORENSIC REPORT

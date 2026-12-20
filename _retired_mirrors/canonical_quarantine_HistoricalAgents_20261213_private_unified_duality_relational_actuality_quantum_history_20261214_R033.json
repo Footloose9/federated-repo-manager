@@ -1,0 +1,95 @@
+{
+  "summary": {
+    "clock_labels": 4,
+    "exact_transition_checks": 3,
+    "clock_relabeling_cases": 24,
+    "conditional_probabilities": [
+      {
+        "clock": 0,
+        "parent": "1",
+        "all_children": "0",
+        "each_child": "0"
+      },
+      {
+        "clock": 1,
+        "parent": "9/25",
+        "all_children": "16/25",
+        "each_child": "16/225"
+      },
+      {
+        "clock": 2,
+        "parent": "49/625",
+        "all_children": "576/625",
+        "each_child": "64/625"
+      },
+      {
+        "clock": 3,
+        "parent": "13689/15625",
+        "all_children": "1936/15625",
+        "each_child": "1936/140625"
+      }
+    ],
+    "global_norm": "1",
+    "clock_system_reduced_purity": "8033/15625",
+    "lorentz_interval_cases": 3,
+    "scope": "Finite discrete relational history-state construction derived from R032 Cayley exchange, not exact continuous evolution or empirical proof of timeless ontology."
+  },
+  "sources": {
+    "historical_R005": {
+      "sha256": "c374d40e3246f3e2c28c5dfe7dfe76487734d97f1ba35fad9ce114408dcb04ef",
+      "bytes": 11540
+    },
+    "historical_R006": {
+      "sha256": "b5416270d6284db8fa7d7f884e6c80d3fa7c874f905b4dd401bd8cd658b4ef79",
+      "bytes": 14032
+    },
+    "historical_R008": {
+      "sha256": "8ce71c1129ee8bb70d9c4be935b694a3a6714394a7d2bd14dd473317b1ee2251",
+      "bytes": 16428
+    },
+    "historical_R009": {
+      "sha256": "194476d118c00e37f99a19d021ce3eae357df77a72c1215af7c099a386854b27",
+      "bytes": 17936
+    },
+    "historical_R010": {
+      "sha256": "0da079d6873349c823577e767c4d0f2c50a26371f3f356fa08ea7861532957d5",
+      "bytes": 15106
+    },
+    "hamiltonian": {
+      "sha256": "6a3832feef822156581874bc68232be7edb507dca749aa7a6e5a966607d733f1",
+      "bytes": 3724
+    },
+    "frontier": {
+      "sha256": "9303f8719ccf17f60fa77f34d7eda103b944493c5cca1a9f9eb9f6b43800ae7d",
+      "bytes": 280447
+    }
+  },
+  "principal_clarification": "Time and space are arbitrary systems of measurement, not absolutes; interactions and identification matter; one thing with many emanations within itself; nothing can be separated; actuality is not its appearance from a perspective.",
+  "reconciliation": {
+    "ontology": "One encompassing actuality and inseparability are philosophical premises; physical separability, approximate subsystem independence and operational locality remain testable distinctions. No conclusion that all subsystems are entangled or that causal signaling is unrestricted.",
+    "epistemology": "One underlying occurrence can have several context-dependent descriptions. Preserve actual relational differences; quantum observables can be contextual, no assumption of universal simultaneous definite values.",
+    "measurement": "Coordinate origins, units and labels are choices. Invariant intervals, proper time, causal order and measurable relative changes remain physically significant. Parameter change transforms generator; not arbitrary physical dynamics.",
+    "history_state": "Four clock labels and two-dimensional root/bright subspace of R032. U=(3I-4iX)/5, psi_k=U^k psi_0. History state = sum |k> tensor psi_k /2. Hprop=sum L_k, L_k=1/2 B_k B_k^dagger with B_k=|k> tensor I - |k+1> tensor U. Positive semidefinite, history annihilated; conditional states evolve with internal labels. Clock relabel carries transition relation. This is an open discrete history-state constraint, not the additive Page-Wootters Hamiltonian, actual universe or emergence of spacetime.",
+    "next": "Recover invariant relational geometry and causal constraints rather than presume spatial embedding; analyze clock choice and noncommuting overlapping interactions, quantum correlations and causal independence; distinguish source facts from inferred models. Preserve all frontier obligations."
+  },
+  "public_references": [
+    {
+      "title": "Page and Wootters, Evolution without evolution (1983)",
+      "url": "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885"
+    },
+    {
+      "title": "Relational Quantum Mechanics, Stanford Encyclopedia of Philosophy",
+      "url": "https://plato.stanford.edu/entries/qm-relational/"
+    },
+    {
+      "title": "Time and classical equations of motion from quantum entanglement via the Page and Wootters mechanism (2021)",
+      "url": "https://www.nature.com/articles/s41467-021-21782-4"
+    }
+  ],
+  "frontier_preserved": {
+    "sha256": "9303f8719ccf17f60fa77f34d7eda103b944493c5cca1a9f9eb9f6b43800ae7d",
+    "bytes": 280447
+  },
+  "authority_effect": "NONE",
+  "native_root_accepted": false
+}

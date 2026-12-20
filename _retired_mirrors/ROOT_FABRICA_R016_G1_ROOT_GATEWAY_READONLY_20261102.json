@@ -1,0 +1,110 @@
+{
+  "schema": "BG_FABRICA_R016_G1_ROOT_GATEWAY_READONLY_READBACK_V1",
+  "classification": "OWNER_LOCAL_NONCANONICAL_DURABLE_READBACK",
+  "observed_at_utc": "2026-11-02T13:43:00.4858574Z",
+  "predecessors": {
+    "r014_readback_sha256": "85504F7FD2B48CAEA44C6F5CA9B35D48379D480F34CF7E13EA4FE5C52ACC3352",
+    "r013_directive_sha256": "FFBE8DC465BDE6DFA4451FBD3D6282A154C8D2447F3FAD8B6304F7CD695CD229",
+    "r013_graph_sha256": "3B03556F41CED355B6B2D62A3A210EDDEAA2564EF073C53C199AC5EB8A5E04D5",
+    "r015_candidate_sha256": "6EF2C0035C21B0F4B7AE0541416A0C39DB9C34B71B32F7399243F82855E57589"
+  },
+  "root_m001": {
+    "root_id": "BI:1:ROOT_BRAIN:7Y45A3BOGRATXVFZ7ZJZM2BCFX44NIU3L7FUIRNVU3T4UR52HTTQ",
+    "epoch": 1,
+    "generation": 0,
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "authority": "NONE",
+    "cryptographic_currentness": "NOT_ESTABLISHED",
+    "issuer_custody_verified": false,
+    "monotonic_witness_verified": false,
+    "registrar_adopted": false,
+    "protected_store_mutation": false
+  },
+  "r015_candidate_native_verification": {
+    "candidate_id": "M054PortalMCPa2e8813ec1fe4e9b",
+    "filename": "R015_ROOT_PB_READONLY.py",
+    "verification_surface": "original_root_brain_mcp_root_dev_file_verify",
+    "status": "PASS",
+    "utf8_bytes": 3621,
+    "sha256": "6ef2c0035c21b0f4b7ae0541416a0c39db9c34b71b32f7399243f82855e57589",
+    "content_disclosed": false,
+    "scope": "OWNER_LOCAL_NONCANONICAL_DEV_CANDIDATE",
+    "authority_effect": "NONE",
+    "root_write_authority": false
+  },
+  "root_transport": {
+    "server_version": "0.3.2",
+    "advertised_tool_count": 9,
+    "advertised_tools": [
+      "root_bounded_status",
+      "root_existing_event_readiness",
+      "root_observation_continuity",
+      "root_transport_profile",
+      "root_dev_broker_status",
+      "root_dev_workspace_create",
+      "root_dev_file_write",
+      "root_dev_file_verify",
+      "root_dev_file_read"
+    ],
+    "root_dev_file_read_callable_in_current_execution_surface": false,
+    "root_to_pb_gateway_method_callable": false,
+    "remote_caller_identity_cryptographic": false,
+    "release_state": {
+      "source_present": "PASS",
+      "cold_tested": "PASS",
+      "installed_registered": "STAGED_ONLY",
+      "live_consumer_accepted": "NOT_ESTABLISHED",
+      "recovery_verified": "PASS"
+    }
+  },
+  "root_broker": {
+    "status": "QUALIFIED_OWNER_LOCAL_CANDIDATE_WORKSPACE_ONLY",
+    "available_methods": [
+      "root_dev_workspace_create",
+      "root_dev_file_write",
+      "root_dev_file_verify"
+    ],
+    "source_sha256": "a9dc2415effbaf37fc10d07db2f2a066e1c76070636ffd050d4198d3075fdaa1",
+    "checkpoint_sha256": "6382c582a81cfea9aac152f44a5f965ded6f63a5ab02727d1626616b70c06e92",
+    "formal_desktop_commander_parity": "0/29",
+    "authority_effect": "NONE"
+  },
+  "pb_direct_observation": {
+    "operation": "brain_currentness",
+    "surface": "project_brain_portal",
+    "status": "CURRENT",
+    "runtime_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+    "canonical_main": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+    "store_hash_match": true,
+    "store_hash_prefix": "a85375fcb35b",
+    "repository_lineage": "UNKNOWN",
+    "authority_effect": "NONE",
+    "root_authority_substitution": false
+  },
+  "g1_result": {
+    "status": "BLOCKED",
+    "classification": "OWNER_LOCAL_ACTIVE_BUT_NOT_ROOT_NATIVE_ACCEPTED",
+    "root_to_pb_call_executed": false,
+    "pb_response_independently_observed": true,
+    "root_governed_receipt": false,
+    "exact_blocker": "The current callable execution surface exposes the Root status/broker/file-verify operations but does not expose a callable root_dev_file_read or authenticated Root-to-PB gateway operation. The existing broker has no PB adapter and remote caller identity is not cryptographically qualified.",
+    "required_predicates": [
+      "callable Root gateway method bound to the existing PB bridge",
+      "host-owned authenticated caller/session identity",
+      "epoch, canonical-main, Store and source binding",
+      "request/response receipt with replay, stale-binding and cross-scope refusal",
+      "independent Root and PB readback"
+    ],
+    "negative_tests": "NOT_RUN_PRECONDITION_MISSING"
+  },
+  "effects": {
+    "protected_root_mutation": false,
+    "protected_pb_mutation": false,
+    "runtime_cutover": false,
+    "process_termination": 0,
+    "new_worker_or_lease": 0,
+    "credential_or_key_operation": false
+  },
+  "next_eligible_transition": "Expose and qualify the existing Root native read callable plus a host-authenticated, allowlisted brain_currentness route; then run the bounded positive and adversarial end-to-end tests before any activation.",
+  "program_disposition": "G1_ROOT_GATEWAY_READONLY_BLOCKED"
+}

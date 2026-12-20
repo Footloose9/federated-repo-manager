@@ -1,0 +1,183 @@
+{
+  "predecessor_sha256": "ecfcd702975c2b936796b7dbe273a0d569df3663d0808d8a78bde19197bdad16",
+  "scope": "Exact nine unresolved dependency/build payload groups; extended Windows path observation without altering permissions or following reparses; original sources retained",
+  "summary": {
+    "groups": 9,
+    "verified": 9,
+    "verified_bytes": 25364860,
+    "source_retirements": 0
+  },
+  "records": [
+    {
+      "sha256": "63449d6d2c7170b317a6c36bc5951f5db8e94078b22e614025663363ad894315",
+      "bytes": 9754624,
+      "journal": "historical_priority_content_comparison_20261213_R001.jsonl",
+      "line": 83,
+      "attempts": [
+        {
+          "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\5e\\56079dca49884f922c087100e4356fe03315c6b69d7cd6dc3cbd16bd7e2b3c794b82ae2851c0f3926ec8c79aa4ec0bf8ce372f9458baab4fc6ca23c8ac4a62",
+          "path_length": 260,
+          "extended_read": true,
+          "current_sha256": "63449d6d2c7170b317a6c36bc5951f5db8e94078b22e614025663363ad894315",
+          "current_bytes": 9754624,
+          "exact_match": true
+        }
+      ],
+      "status": "published_verified",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\5e\\56079dca49884f922c087100e4356fe03315c6b69d7cd6dc3cbd16bd7e2b3c794b82ae2851c0f3926ec8c79aa4ec0bf8ce372f9458baab4fc6ca23c8ac4a62",
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\63\\63449d6d2c7170b317a6c36bc5951f5db8e94078b22e614025663363ad894315-9754624.blob"
+    },
+    {
+      "sha256": "30531e5cad5c471df8ff788fccf734548d5a78af71391d96e259b3d1a398fc50",
+      "bytes": 4309396,
+      "journal": "historical_priority_content_comparison_20261213_R001.jsonl",
+      "line": 228,
+      "attempts": [
+        {
+          "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\a6\\fd637637c21a7d1b9a2ef0bbca333f2b3ce8f673fd81928e6d01cb3862fb5b8e9f95896069ef01f7f71ec29b1bc8f7090e6887db928e7279082c9b08a86e1d",
+          "path_length": 260,
+          "extended_read": true,
+          "current_sha256": "30531e5cad5c471df8ff788fccf734548d5a78af71391d96e259b3d1a398fc50",
+          "current_bytes": 4309396,
+          "exact_match": true
+        }
+      ],
+      "status": "published_verified",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\a6\\fd637637c21a7d1b9a2ef0bbca333f2b3ce8f673fd81928e6d01cb3862fb5b8e9f95896069ef01f7f71ec29b1bc8f7090e6887db928e7279082c9b08a86e1d",
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\30\\30531e5cad5c471df8ff788fccf734548d5a78af71391d96e259b3d1a398fc50-4309396.blob"
+    },
+    {
+      "sha256": "abdc655d7f9f413e2da0c97c90852fa476bcac3f2659e9ad51901cf58cb7eac4",
+      "bytes": 3190272,
+      "journal": "historical_priority_content_comparison_20261213_R001.jsonl",
+      "line": 307,
+      "attempts": [
+        {
+          "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\46\\d0da37326c990e4f035d7e5ca13581784c8342bf62e2d19e29bfe8b179ebe0ccd0520eb4bf84541f268b186d803b96064d3c1d913f58f77b3859325618a582",
+          "path_length": 260,
+          "extended_read": true,
+          "current_sha256": "abdc655d7f9f413e2da0c97c90852fa476bcac3f2659e9ad51901cf58cb7eac4",
+          "current_bytes": 3190272,
+          "exact_match": true
+        }
+      ],
+      "status": "published_verified",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\46\\d0da37326c990e4f035d7e5ca13581784c8342bf62e2d19e29bfe8b179ebe0ccd0520eb4bf84541f268b186d803b96064d3c1d913f58f77b3859325618a582",
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\ab\\abdc655d7f9f413e2da0c97c90852fa476bcac3f2659e9ad51901cf58cb7eac4-3190272.blob"
+    },
+    {
+      "sha256": "22280b20dfd1ee69e29b546c4e966d37f58173a13e3265cc0dc0cd8de27ad5fb",
+      "bytes": 2145867,
+      "journal": "historical_priority_content_comparison_20261213_R001.jsonl",
+      "line": 469,
+      "attempts": [
+        {
+          "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\75\\c5ac2ea84206f364cc93b1da8755945cb44731167201dc3ebcad3785a32ba1caf1a562796fc13109dcceaa0ce71530ec1f9e71e9d3f4b1e7154abf1935a4e7",
+          "path_length": 260,
+          "extended_read": true,
+          "current_sha256": "22280b20dfd1ee69e29b546c4e966d37f58173a13e3265cc0dc0cd8de27ad5fb",
+          "current_bytes": 2145867,
+          "exact_match": true
+        }
+      ],
+      "status": "published_verified",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\75\\c5ac2ea84206f364cc93b1da8755945cb44731167201dc3ebcad3785a32ba1caf1a562796fc13109dcceaa0ce71530ec1f9e71e9d3f4b1e7154abf1935a4e7",
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\22\\22280b20dfd1ee69e29b546c4e966d37f58173a13e3265cc0dc0cd8de27ad5fb-2145867.blob"
+    },
+    {
+      "sha256": "9ccd90072004b1470bc2925eccacc4d9972ed70ba61cdd667e4d835e79b41a7b",
+      "bytes": 1828525,
+      "journal": "historical_priority_content_comparison_20261213_R001.jsonl",
+      "line": 554,
+      "attempts": [
+        {
+          "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\6e\\a8ec439dcbf2614711191b71d6997957bff4e26ba0372d6e54edcfbb5f426eb6f7549224f313a19307534517cb7b1bc16bf6c22e169f0eeedfe487f0b4b13e",
+          "path_length": 260,
+          "extended_read": true,
+          "current_sha256": "9ccd90072004b1470bc2925eccacc4d9972ed70ba61cdd667e4d835e79b41a7b",
+          "current_bytes": 1828525,
+          "exact_match": true
+        }
+      ],
+      "status": "published_verified",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\6e\\a8ec439dcbf2614711191b71d6997957bff4e26ba0372d6e54edcfbb5f426eb6f7549224f313a19307534517cb7b1bc16bf6c22e169f0eeedfe487f0b4b13e",
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\9c\\9ccd90072004b1470bc2925eccacc4d9972ed70ba61cdd667e4d835e79b41a7b-1828525.blob"
+    },
+    {
+      "sha256": "f8c20d48924aa0aae12308ef6658d9c9e64b77a93b6fc4f4881b48c2b213a42e",
+      "bytes": 671202,
+      "journal": "historical_priority_content_comparison_20261213_R001.jsonl",
+      "line": 175,
+      "attempts": [
+        {
+          "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BRAIN_WALLET_R030_R267_SOURCE_REBASE_20261122_H9P4\\android_v32_rebased_candidate\\app\\build\\intermediates\\linked_resources_binary_format\\release\\processReleaseResources\\linked-resources-binary-format-release.ap_",
+          "path_length": 264,
+          "extended_read": true,
+          "current_sha256": "f8c20d48924aa0aae12308ef6658d9c9e64b77a93b6fc4f4881b48c2b213a42e",
+          "current_bytes": 671202,
+          "exact_match": true
+        }
+      ],
+      "status": "published_verified",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BRAIN_WALLET_R030_R267_SOURCE_REBASE_20261122_H9P4\\android_v32_rebased_candidate\\app\\build\\intermediates\\linked_resources_binary_format\\release\\processReleaseResources\\linked-resources-binary-format-release.ap_",
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\f8\\f8c20d48924aa0aae12308ef6658d9c9e64b77a93b6fc4f4881b48c2b213a42e-671202.blob"
+    },
+    {
+      "sha256": "1221cc65a3f62de87fd6559217f9f982d31e637c4f04181b601e163fd9f30221",
+      "bytes": 1294815,
+      "journal": "historical_priority_content_comparison_20261213_R001.jsonl",
+      "line": 738,
+      "attempts": [
+        {
+          "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\fe\\e497a5fe0777c673111cb86248e718a85b1c81e826cbeb70531e678deb85103d2121daef7cbaba94da69bc72ebaa1c96a6acc0ab4e12536bdb194c52f833cc",
+          "path_length": 260,
+          "extended_read": true,
+          "current_sha256": "1221cc65a3f62de87fd6559217f9f982d31e637c4f04181b601e163fd9f30221",
+          "current_bytes": 1294815,
+          "exact_match": true
+        }
+      ],
+      "status": "published_verified",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\fe\\e497a5fe0777c673111cb86248e718a85b1c81e826cbeb70531e678deb85103d2121daef7cbaba94da69bc72ebaa1c96a6acc0ab4e12536bdb194c52f833cc",
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\12\\1221cc65a3f62de87fd6559217f9f982d31e637c4f04181b601e163fd9f30221-1294815.blob"
+    },
+    {
+      "sha256": "f1ceca1644d9573029314267c024a7cacace89661f32ca87942af73012952610",
+      "bytes": 1107098,
+      "journal": "historical_priority_content_comparison_20261213_R001.jsonl",
+      "line": 834,
+      "attempts": [
+        {
+          "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\e1\\f3ee1efebb697bae23136f10ce904a94f85d540dda828ed3169bf030dcb24a412a1c7baf387d7591bd7163b902f01579a022ae6a41297274f2861b7f1537ca",
+          "path_length": 260,
+          "extended_read": true,
+          "current_sha256": "f1ceca1644d9573029314267c024a7cacace89661f32ca87942af73012952610",
+          "current_bytes": 1107098,
+          "exact_match": true
+        }
+      ],
+      "status": "published_verified",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\e1\\f3ee1efebb697bae23136f10ce904a94f85d540dda828ed3169bf030dcb24a412a1c7baf387d7591bd7163b902f01579a022ae6a41297274f2861b7f1537ca",
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\f1\\f1ceca1644d9573029314267c024a7cacace89661f32ca87942af73012952610-1107098.blob"
+    },
+    {
+      "sha256": "9ec08700a119d2aaf30460a974ce224639b02ffa950395345a32762d1cddd8ea",
+      "bytes": 1063061,
+      "journal": "historical_priority_content_comparison_20261213_R001.jsonl",
+      "line": 864,
+      "attempts": [
+        {
+          "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\64\\4920381c212cefa194783de5504ecccc1ce978f1c9c585e86966880adacfdcd5fe65fe1cb45ac4994a593beeb35e5062bb41233980a6fcbffdb0678868d9ff",
+          "path_length": 260,
+          "extended_read": true,
+          "current_sha256": "9ec08700a119d2aaf30460a974ce224639b02ffa950395345a32762d1cddd8ea",
+          "current_bytes": 1063061,
+          "exact_match": true
+        }
+      ],
+      "status": "published_verified",
+      "source": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_BOUNTY_SCM_ENS_FULL_APP_DEPENDENCIES_R032_20261112_H5P2\\pnpm_store\\v11\\files\\64\\4920381c212cefa194783de5504ecccc1ce978f1c9c585e86966880adacfdcd5fe65fe1cb45ac4994a593beeb35e5062bb41233980a6fcbffdb0678868d9ff",
+      "archive": "R:\\FabricaUltima\\quarantine\\Objects\\sha256\\9e\\9ec08700a119d2aaf30460a974ce224639b02ffa950395345a32762d1cddd8ea-1063061.blob"
+    }
+  ]
+}

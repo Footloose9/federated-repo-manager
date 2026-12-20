@@ -1,0 +1,102 @@
+{
+  "acceptance_tests_before_claiming_integration": [
+    "Capability registry returns God Mode as a Spartan faculty capability.",
+    "A new quarantine evidence artifact produces an OBSERVED transition, is content-verified, and is retrievable through Librarian after restart.",
+    "A changed Knowledge file produces a successor/incarnation event rather than a global mismatch stop.",
+    "A relocation is recognized without semantic change; a duplicate retains both occurrences.",
+    "An unrecognized rewrite is quarantined and reviewable while unrelated work continues.",
+    "A deliberately failing consumer produces a durable failure event without stopping independent delivery.",
+    "Full-scope census completes without hidden 500-file or 1,000-blob ceilings.",
+    "Cold restart replay reconstructs the same transition and consumer state deterministically."
+  ],
+  "authority_effect": "NONE",
+  "central_finding": "Durable quarantine artifacts are not automatically equivalent to native awareness. The current implementation contains partial event-driven primitives, but God Mode is not a registered Spartan faculty/capability and the audited daemon was not live.",
+  "confirmed_gaps": [
+    {
+      "effect": "Spartan cannot discover God Mode as a normal faculty capability.",
+      "evidence": "No GodMode/god_mode/create_god search matches under C:/Users/iamhu/FabricaUltima/Faculties; system.py constructs Librarian, Cyclops, Gadfly, PPD, Bestiary, Executor, Ariadne, Anima, Treasury, Governor, Scheduler, Mediator, Registry and Mathematics only.",
+      "finding": "God Mode is implemented in top-level god_mode.py, not under Faculties and not registered in system.py capability construction.",
+      "id": "G1"
+    },
+    {
+      "effect": "No live watcher or consumer is currently proven to be running.",
+      "evidence": "Win32_Process query returned no matching process.",
+      "finding": "No matching live Python process for god_mode, event_daemon, FabricaUltima or main.py was observed at audit time.",
+      "id": "G2"
+    },
+    {
+      "effect": "Changes to Knowledge/START_HERE.md and quarantine reports do not automatically enter the default reconciliation path.",
+      "evidence": "main.py DEFAULT_ESTATE_ROOTS; Knowledge, R quarantine and the complete historical estate are not default roots.",
+      "finding": "Default estate roots monitor Core, Core/mathematics and Faculties only.",
+      "id": "G3"
+    },
+    {
+      "effect": "Markdown, JSONL, current Knowledge, and newly created quarantine evidence can remain invisible.",
+      "evidence": "god_mode.py knowledge_root defaults to Knowledge/Anima_Recovery_20261214_R001; assimilate_knowledge uses glob('*.json').",
+      "finding": "Knowledge assimilation is limited to one Anima_Recovery directory and *.json files.",
+      "id": "G4"
+    },
+    {
+      "effect": "Custody is checked, but semantic/native awareness is not created.",
+      "evidence": "assimilate_quarantine calls ContentStore.verify and increments a counter only.",
+      "finding": "Quarantine assimilation verifies blob custody but does not index observations through Librarian or publish per-object transition events.",
+      "id": "G5"
+    },
+    {
+      "effect": "A hard arbitrary ceiling prevents complete discovery.",
+      "evidence": "Core/autonomous_integration.py EstateScanner.__init__ and scan guards.",
+      "finding": "EstateScanner has max_files=500.",
+      "id": "G6"
+    },
+    {
+      "effect": "Only a bounded prefix was verified, not the full custody domain.",
+      "evidence": "god_mode.py assimilate_quarantine(max_blobs), CLI max-quarantine; god_mode_state.json.",
+      "finding": "God Mode exposes max_quarantine_blobs and the recorded state shows quarantine_blobs_indexed=1000.",
+      "id": "G7"
+    },
+    {
+      "effect": "Librarian content and in-memory event state can disappear across process restarts.",
+      "evidence": "system.py __init__.",
+      "finding": "FabricaUltima defaults to tempfile.mkdtemp when no content_store_root is supplied.",
+      "id": "G8"
+    },
+    {
+      "effect": "Failed consumption can be invisible and no durable replay is guaranteed.",
+      "evidence": "Core/events.py EventBus.publish.",
+      "finding": "Core EventBus is synchronous/in-memory and swallows subscriber exceptions.",
+      "id": "G9"
+    },
+    {
+      "effect": "One failure can halt future event delivery, contrary to nonblocking reconciliation.",
+      "evidence": "Core/event_daemon.py _drain sets _accepting=False after exception.",
+      "finding": "EstateEventHandler stops accepting work after the first trigger failure.",
+      "id": "G10"
+    },
+    {
+      "effect": "Counters are progress telemetry, not proof of coverage, worker awareness, persistence, or behavioral integration.",
+      "evidence": "god_mode_state.json.",
+      "finding": "God Mode state reports six cycles, 170 knowledge files, 1,000 quarantine blobs, zero errors, and fidelity 0.0, but does not prove complete live consumption.",
+      "id": "G11"
+    },
+    {
+      "effect": "Values may vary between processes because built-in hash randomization is not a deterministic evidence source.",
+      "evidence": "MorphismBuilder.build_semantic_morphisms.",
+      "finding": "Morphism fidelity generation uses Python built-in hash() in autonomous_integration.py.",
+      "id": "G12"
+    }
+  ],
+  "kind": "adversarial_autonomous_consumption_gap_review",
+  "required_architecture": {
+    "ceilings": "Remove arbitrary max_files/max_quarantine_blobs limits. Use streaming cursors and explicit scoped boundaries only when the scope is recorded and resumable.",
+    "determinism": "Replace process-randomized hash-based values with stable hashes or measured native results.",
+    "discovery": "Observe clean Knowledge, configured quarantine evidence and declared estate roots through one activity-driven discovery surface; quarantine remains read-only and non-executable.",
+    "god_mode_faculty": "Register God Mode as a normal Spartan faculty with explicit capabilities, contracts, version and event subscriptions in the same system facade and capability registry.",
+    "nonblocking_delivery": "Per-object failures become durable failure events; unrelated objects continue and pending work remains replayable.",
+    "persistence": "Use one durable configured ContentStore plus an append-only event/transition ledger; restart must replay and reconstruct Librarian indexes.",
+    "transition_model": "Every object carries logical identity, incarnation, exact ContentKey, occurrence and predecessor/owner/native receipt.",
+    "worker_consumption": "Librarian indexes each observation; Pneuma/coordination/SCM/SLM and God Mode consume typed events; readback proves each consumer saw the same transition."
+  },
+  "run": "20261215_R001",
+  "safe_disposition": "No runtime edits or activation were performed in this review. Existing artifacts and current source remain unchanged.",
+  "status": "GAPS_CONFIRMED"
+}

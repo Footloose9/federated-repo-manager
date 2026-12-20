@@ -1,0 +1,106 @@
+{
+  "schema": "BG_ROOT_MESH_SEC011_OFFLINE_R010_CONTAINER_GUARD_R048",
+  "checkpoint_compatibility": "ROOT_PROJECT_CHECKPOINT_R001",
+  "receipt_type": "isolated_noncanonical_candidate_input_coverage",
+  "created_utc": "2026-10-28T14:40:00-04:00",
+  "status": "CANDIDATE_PASS_2_OF_2_NOT_INTEGRATED",
+  "selected_bounded_task": {
+    "objective": "Extend the isolated malformed-input candidate coverage to non-dictionary envelope containers without changing the base adapter.",
+    "scope": "isolated_candidate_only",
+    "command": "python -I -m pytest -q .\\work\\test_root_mesh_sec011_r010_container_guard.py",
+    "runner": "pytest",
+    "cold_process": true,
+    "network_used": false,
+    "credentials_handled": false,
+    "device_accessed": false,
+    "root_store_accessed": false,
+    "project_brain_store_accessed": false,
+    "protected_mutation": false,
+    "authority_granted": false,
+    "candidate_integrated": false
+  },
+  "root_observation_gate": {
+    "status": "LOCAL_GENESIS_RECORDED_BOUNDED",
+    "observation_fingerprint": "A06B20A63B64BCF776584DCCA6891DBDD1D6D7A2A6AAE6DD7953E137E59B0C6C",
+    "continuity_match": true,
+    "cryptographic_root_native_currentness": "NOT_ESTABLISHED",
+    "authority_effect": "NONE",
+    "control_plane_effect": "READ_ONLY",
+    "protected_store_mutation": false,
+    "existing_event_id": "evt_823e6133055648913cf5ae2049f7c26a57325efcce127104",
+    "existing_event_sha256": "751fcf5e91b2071ebda3affa1528265a9f56efcfcf2780c6ce8684ee8c7de225"
+  },
+  "predecessor": {
+    "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\ROOT_MESH_SEC011_OFFLINE_R009_INDEPENDENT_REVIEW_R047.json",
+    "sha256": "4411B8C22C3384F9B851896814BAE25666DC92E6A0CACE66142207E57099B6AC",
+    "preserved_unchanged": true
+  },
+  "source_lineage": {
+    "candidate_module": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_signed_delta_malformed_input_candidate_r001.py",
+      "sha256": "6BBC03430465E394A033601B0883ABD952A7578D4A44B87789D18945147875A5"
+    },
+    "new_test": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\test_root_mesh_sec011_r010_container_guard.py",
+      "sha256": "17DC8177FCA37D4F7CEE7F7175BDF8A6C8409273630761BEE06D1DCBFEF79132"
+    },
+    "unchanged_base_module": {
+      "path": "C:\\Users\\iamhu\\Documents\\ChatGPT\\Root Brain\\work\\root_mesh_signed_delta_poc_r001.py",
+      "sha256": "DC9543177E013984672F4C2D140111DC93E4CF05ABEE072E354BBBD197A272C4",
+      "changed": false
+    }
+  },
+  "test_receipt": {
+    "collected": 2,
+    "passed": 2,
+    "failed": 0,
+    "duration_seconds": 0.13,
+    "output": ".. [100%]\\n2 passed in 0.13s",
+    "cases": [
+      {
+        "name": "test_none_container_returns_structured_rejection",
+        "result": "PASS",
+        "meaning": "None input returns MALFORMED_ENVELOPE without calling base validation."
+      },
+      {
+        "name": "test_list_container_returns_structured_rejection",
+        "result": "PASS",
+        "meaning": "List input returns MALFORMED_ENVELOPE without uncaught exception or state effect."
+      }
+    ]
+  },
+  "acceptance": {
+    "candidate_behavior": "PASS_2_OF_2",
+    "candidate_integration": "NOT_APPLIED",
+    "security_review": "R047_REVIEWED_WRAPPER; NEW_COVERAGE_ADDITIVE",
+    "physical_usb": "NOT_TESTED",
+    "physical_ble": "NOT_TESTED",
+    "physical_reticulum_lora": "NOT_TESTED",
+    "sec011_authoritative_parent": "NOT_VERIFIED",
+    "root_currentness": "NOT_ESTABLISHED",
+    "desktop_commander_parity": "UNCHANGED_NOT_ACCEPTED",
+    "transport_authority_inheritance": "NONE"
+  },
+  "pending_work_ledger": {
+    "completed_task": "Isolated candidate container-guard coverage passed 2/2 with unchanged production module and candidate hash.",
+    "next_eligible_task": "Independent review of the additive container cases or a separately authorized integration decision; no current-adapter mutation is implied.",
+    "blocked_task": "SEC-011 parent/adoption, native PB integration, physical transport qualification, and production adapter repair remain blocked or untested.",
+    "independent_safe_tasks": [
+      "Preserve R045 failure evidence and R046-R048 candidate lineage.",
+      "Review one additional distinct malformed shape only if it adds coverage.",
+      "Continue Root-first observation and connector diagnostics."
+    ],
+    "exact_human_action": "NONE"
+  },
+  "rollback": {
+    "action": "Remove only the R048 receipt and added noncanonical test file; candidate wrapper, unchanged base module, and protected state remain intact.",
+    "preserve": ["root_mesh_signed_delta_poc_r001.py", "R040", "R041", "R042", "R043", "R044", "R045", "R046", "R047", "Root Store", "PB Store", "recovery paths"],
+    "protected_state_unchanged": true
+  },
+  "independent_review": {
+    "method": "Fresh Python -I pytest process over the candidate wrapper and new container-guard tests; no network, device, credential, or Store access.",
+    "disposition": "ACCEPTED_AS_NONCANONICAL_CANDIDATE_INPUT_COVERAGE",
+    "authority_boundary": "Candidate capability does not establish Root authority, PB admission, physical transport, SEC-011 adoption, or production readiness."
+  },
+  "next_resume": "Use R048 as additive candidate container coverage. Resume only on independent review or separately authorized integration; keep the current adapter unchanged."
+}
