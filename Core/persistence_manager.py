@@ -189,7 +189,17 @@ class PersistenceManager:
                     if t: referenced.add(t)
 
         # Leaf synthesized caps: no outbound morphisms, not referenced
-        dead = [n for n in idx if '_synthesis' in n and n not in morphs and n not in referenced]
+        # R237: independently accepted morphisms are evidence, not dead ends.
+        # Preserve their synthesized endpoints so proof survives persistence.
+        protected = set()
+        for _mlist in morphs.values():
+            for _m in _mlist:
+                _md = getattr(_m, 'metadata', None) or {}
+                if _md.get('proven') and _md.get('provenance') == 'independent-acceptance':
+                    protected.add(_m.source_capability.name)
+                    protected.add(_m.target_capability.name)
+        dead = [n for n in idx if '_synthesis' in n and n not in morphs
+                and n not in referenced and n not in protected]
         if not dead:
             return 0, 0
         deadset = set(dead)

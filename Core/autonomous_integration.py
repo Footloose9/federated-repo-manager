@@ -1502,7 +1502,11 @@ class AutonomousReconciliationEngine:
         # slice of the assimilation store into the versioned concept dictionary,
         # runs the named IS_A derivation rule, and enforces the R006 negative
         # fixtures. Idempotent by content dedup; non-fatal on any failure.
-        if self._concept_enabled and cycle % self.CONCEPT_INTERVAL == 0 and self._assimilation_store:
+        if (self._concept_enabled and self._assimilation_store
+                and (cycle % self.CONCEPT_INTERVAL == 0
+                     or (self._concept_dictionary is not None and any(
+                         ent.canonical is None and not ent.resolution
+                         for ent in self._concept_dictionary.entries.values())))):
             print(f"[Cycle {cycle}] Strategy 3.6: Concept-model refinement...", flush=True)
             t_strat = time.time()
             try:

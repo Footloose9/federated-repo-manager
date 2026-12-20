@@ -111,5 +111,41 @@ class R237ConceptResolutionTests(unittest.TestCase):
         self.assertEqual(restored.entries[norm].resolution_attempts, 1)
 
 
+class R237ProofPersistenceTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix="r237spec_"))
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def test_independently_accepted_endpoint_is_not_pruned_as_dead(self):
+        import types
+        from Core.persistence_manager import PersistenceManager
+        pm = PersistenceManager(str(self.root))
+        src = _cap("src")
+        synth = Capability(
+            name="src_pair_synthesisdead", faculty="FabricaUltima",
+            description="synthesis", input_contract="unified",
+            output_contract="unified", requires=("src",), provides=("src_pair_synthesisdead",),
+            version="1.0")
+        m = CapabilityMorphism(
+            source_capability=src, target_capability=synth,
+            direction=TransferDirection.FORWARD,
+            transfer_function=lambda x: "x" + str(x),
+            fidelity=0.9,
+            metadata={"proven": True, "provenance": "independent-acceptance",
+                      "acceptance_state": "accepted"})
+        engine = types.SimpleNamespace(
+            transfer_engine=types.SimpleNamespace(
+                capability_index={"src": src, synth.name: synth},
+                morphisms={"src": [m]}),
+            _meta_learner=None)
+        pruned_caps, pruned_morphs = pm._prune_dead_synthesis(engine)
+        self.assertIn(synth.name, engine.transfer_engine.capability_index)
+        self.assertIn(synth.name, [x.target_capability.name for x in engine.transfer_engine.morphisms["src"]])
+        self.assertEqual(pruned_caps, 0)
+        self.assertEqual(pruned_morphs, 0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
