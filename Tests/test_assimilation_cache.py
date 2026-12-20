@@ -264,5 +264,47 @@ class AssimilationCachePersistenceTests(unittest.TestCase):
             shutil.rmtree(root, ignore_errors=True)
 
 
+    def test_scan_budget_bounds_cached_replay_and_advances_cursor(self):
+        root = tempfile.mkdtemp(prefix='r233_scan_')
+        try:
+            paths = []
+            for i in range(8):
+                q = os.path.join(root, f'scan_{i}.md')
+                with open(q, 'w', encoding='utf-8') as f:
+                    f.write(f'# Scan {i}\n\nUnique scan body {i}.\n')
+                paths.append(q)
+            paths.sort()
+            engine = _Engine()
+            st_all = assimilate(engine, [root], max_files=8, verbose=False,
+                                sweep=True, sweep_offset=0, candidates=paths)
+            self.assertEqual(st_all['registered'], 8)
+
+            # A bounded stat-walk over cached paths must advance the cursor:
+            # cached skips do not consume the distillation budget, but max_scan
+            # bounds total candidates examined so one pass cannot sweep the ring.
+            with mock.patch.object(assimilation, 'distill',
+                                   side_effect=AssertionError('re-read unchanged file')):
+                st1 = assimilate(engine, [root], max_files=8, max_scan=3,
+                                 verbose=False, sweep=True, sweep_offset=0,
+                                 candidates=paths)
+                st2 = assimilate(engine, [root], max_files=8, max_scan=3,
+                                 verbose=False, sweep=True, sweep_offset=3,
+                                 candidates=paths)
+            self.assertEqual(st1['unchanged'], 3)
+            self.assertEqual(st1['next_offset'], 3)
+            self.assertEqual(st2['unchanged'], 3)
+            self.assertEqual(st2['next_offset'], 6)
+            self.assertEqual(st1['registered'] + st2['registered'], 0)
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+    def test_newly_discovered_paths_returns_only_unseen_in_order(self):
+        from Core.assimilation import newly_discovered_paths
+        self.assertEqual(newly_discovered_paths(None, ['a', 'b']), [])
+        self.assertEqual(newly_discovered_paths(['a', 'b'], ['a', 'b']), [])
+        self.assertEqual(newly_discovered_paths(['a', 'b'], ['a', 'c', 'b']), ['c'])
+        self.assertEqual(newly_discovered_paths(['a'], ['z', 'a', 'c']), ['z', 'c'])
+
+
 if __name__ == '__main__':
     unittest.main()

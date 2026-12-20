@@ -382,14 +382,16 @@ class AutonomousReconciliationEngine:
         # the authority; entries only skip reads when their hash is already known.
         self._assimilation_path_index = {}
         self._assimilation_index_dirty = []
-        self.ASSIMILATION_ENUM_REFRESH = 25     # re-enumerate estate every N passes
-        # G6.4: with cycle cost down to 5-50s, sweep every cycle at a 20,000-file
-        # budget (R232): ~16s per pass measured on the live next window; the 230k
-        # estate completes in ~12 passes (~3h at the 15-min cadence), bounded per
-        # cycle and idempotent. After the wrap, cached unchanged paths skip reads
-        # and do not consume budget.
+        self.ASSIMILATION_ENUM_REFRESH = 4      # R233: refresh estate every ~1h
+        # G6.4/R232: sweep every cycle at a 20,000-file distillation budget.
+        # R233: the same budget caps candidates stat-walked per pass (max_scan).
+        # Live evidence after wrap: cached paths skipped reads but the cursor
+        # froze at 65905 and every pass re-walked 230k paths in ~55s. With the
+        # cap, a warm ring rotates in ~12 passes (~3h at 15-min cadence) and the
+        # per-pass walk costs a bounded slice; fresh estate paths discovered by
+        # a refresh are prioritized immediately instead of waiting for the wrap.
         self.ASSIMILATION_INTERVAL = 1       # every N cycles
-        self.ASSIMILATION_FILE_BUDGET = 20000  # files scanned per assimilation pass
+        self.ASSIMILATION_FILE_BUDGET = 20000  # distill / stat-walk cap per pass
 
         # Strategy 3.6: deterministic Small Concept Model (SCM) layer.
         # Consumes the quarantined assimilation store and maintains a versioned
@@ -1324,9 +1326,11 @@ class AutonomousReconciliationEngine:
             t_strat = time.time()
             try:
                 from Core.assimilation import (assimilate, _enumerate_candidates,
-                                               assimilation_roots_key)
+                                               assimilation_roots_key,
+                                               newly_discovered_paths)
                 self._assimilation_enum_passes += 1
-                if (self._assimilation_candidates is None
+                old_candidates = self._assimilation_candidates
+                if (old_candidates is None
                         or self._assimilation_enum_passes % self.ASSIMILATION_ENUM_REFRESH == 0):
                     t_enum = time.time()
                     self._assimilation_candidates = _enumerate_candidates(
@@ -1339,6 +1343,7 @@ class AutonomousReconciliationEngine:
                           f"in {time.time() - t_enum:.1f}s", flush=True)
                 astats = assimilate(self, self._assimilation_roots,
                                     max_files=self.ASSIMILATION_FILE_BUDGET,
+                                    max_scan=self.ASSIMILATION_FILE_BUDGET,
                                     max_depth=self._assimilation_depth,
                                     verbose=False,
                                     sweep=True,
@@ -1346,6 +1351,26 @@ class AutonomousReconciliationEngine:
                                     candidates=self._assimilation_candidates)
                 self._assimilation_sweep_offset = astats.get('next_offset',
                                                              self._assimilation_sweep_offset)
+                # R233: paths newly discovered by a refresh are distilled now,
+                # not after a full ~3h ring rotation. The main cursor is untouched.
+                new_paths = newly_discovered_paths(old_candidates,
+                                                   self._assimilation_candidates)
+                if new_paths:
+                    nstats = assimilate(self, self._assimilation_roots,
+                                        max_files=min(len(new_paths),
+                                                      self.ASSIMILATION_FILE_BUDGET),
+                                        max_scan=min(len(new_paths),
+                                                     self.ASSIMILATION_FILE_BUDGET),
+                                        max_depth=self._assimilation_depth,
+                                        verbose=False,
+                                        sweep=True, sweep_offset=0,
+                                        candidates=new_paths)
+                    for key in ('scanned', 'registered', 'dup_hash', 'dup_name',
+                                'empty', 'unchanged'):
+                        astats[key] = astats.get(key, 0) + nstats.get(key, 0)
+                    print(f"[Cycle {cycle}] Assimilation frontier priority: "
+                          f"{len(new_paths)} new paths, +{nstats['registered']} caps",
+                          flush=True)
                 if astats['registered'] or astats['scanned']:
                     print(f"[Cycle {cycle}] Assimilation: +{astats['registered']} knowledge caps "
                           f"(scanned {astats['scanned']}, dup {astats['dup_hash']}, "

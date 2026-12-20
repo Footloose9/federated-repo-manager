@@ -73,6 +73,17 @@ def _enumerate_candidates(roots, max_depth=None):
     return paths
 
 
+def newly_discovered_paths(previous, current):
+    """Return current candidates not present in the previous enumeration.
+
+    Preserves sorted order. A missing previous enumeration yields no priority
+    list: the first sweep starts at cursor zero and covers the estate normally."""
+    if not previous or not current:
+        return []
+    seen = set(previous)
+    return [p for p in current if p not in seen]
+
+
 def distill(path):
     """Extract a clean knowledge record from a raw artifact. Pure read."""
     try:
@@ -110,17 +121,20 @@ def distill(path):
 
 
 def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
-               sweep=False, sweep_offset=0, candidates=None):
+               sweep=False, sweep_offset=0, candidates=None, max_scan=None):
     """Register distilled past-work knowledge as Assimilation-faculty
     capabilities. Idempotent via content hash. Distilled bodies live in
     engine._assimilation_store keyed by capability name (Capability is
     frozen and has no metadata field). Returns stats.
 
     sweep=True enables the estate-wide rotating cursor: candidates are
-    enumerated once (sorted, deterministic) and a wraparound window of
-    max_files starting at sweep_offset is processed. stats gains
-    'next_offset' and 'total_candidates' so repeated passes converge over the
-    whole estate instead of re-scanning the same head files forever."""
+    enumerated once (sorted, deterministic) and a wraparound window starting
+    at sweep_offset is processed. max_files bounds files that need
+    distillation; max_scan independently bounds total candidates examined
+    (cached unchanged skips included) so a warm cache rotates at bounded cost.
+    stats gains 'next_offset' and 'total_candidates' so repeated passes
+    converge over the whole estate instead of re-scanning the same head files
+    forever."""
     from Core.events import Capability
     idx = engine.transfer_engine.capability_index
     store = getattr(engine, '_assimilation_store', None)
@@ -153,13 +167,15 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
             max_files = 500
         start = sweep_offset % max(1, n)
 
-        # R230: the budget counts files that actually need distillation, not
-        # cached-unchanged skips. Once the path index is warm, one pass can
-        # stat-walk a full ring and spend all its reads on unseen/changed files.
+        # R230: max_files counts files that actually need distillation, not
+        # cached-unchanged skips. R233: max_scan independently caps candidates
+        # examined (cached skips included); without it a saturated cache walks
+        # the whole ring every pass and the cursor never advances.
         def _sweep_iter():
             pos = start
             remaining = n
-            while remaining > 0 and processed < max_files:
+            while (remaining > 0 and processed < max_files
+                   and (max_scan is None or stats['scanned'] < max_scan)):
                 remaining -= 1
                 p = candidates[pos]
                 pos = (pos + 1) % n
