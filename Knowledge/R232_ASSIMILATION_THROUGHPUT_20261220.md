@@ -19,3 +19,8 @@
 
 ## Status
 - Worktree-only pending human merge gate.
+
+## Closure (2026-12-20)
+- Merged to main as `c60c6df` (`Merge R232: accelerate assimilation first pass and cache empty docs`).
+- Main full suite on the merged tree: `Ran 256 tests in 71.320s` — OK.
+- Superseded in cadence by R233 (bounded scan) and R234 (incremental enumeration); R232's budget increase and blank-doc sentinel remain active.
