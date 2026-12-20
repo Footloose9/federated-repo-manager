@@ -53,3 +53,27 @@ Each cycle stat-walks 20,000 candidates (~2-5s bound) and cursor advances
 20,000; a full ring completes in ~12 passes (~3h at 15-min cadence). New
 frontier paths found by a refresh are processed the same cycle. Rollback:
 restore `.predecessor` copies over `Core/` and `git checkout -- Core/`.
+
+
+## Live verification (cycle 288, 2026-12-20T15:39:41)
+
+Merged as `888c858`. Main suite: **258 tests OK, 94.496 s**; live `engine_state`
+hashes byte-identical before/after the suite.
+
+First scheduled cycle on the merged code:
+
+```
+[Cycle 288] Assimilation: +0 knowledge caps (scanned 20000, dup 19732,
+  unchanged 19732, estate 230116 files, cursor 85905) in 4.506s
+[Cycle 288] Complete: ... time=16.91s
+```
+
+- `scanned` is exactly the 20,000 `max_scan` cap; `cursor` advanced
+  65,905 -> 85,905 (was frozen across cycles 286-287).
+- Assimilation time fell from 55.267 s / 66.351 s to **4.506 s** while the
+  estate candidate list stayed at 230,116.
+- `enum_passes` 50 -> 51; the next refresh is pass 52 (4-pass cadence).
+- Whole cycle completed in 16.91 s (cycle 287 took ~106 s including a 49 s
+  enumeration).
+
+Status: closed and verified live.
