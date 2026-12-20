@@ -129,3 +129,19 @@ The elevated promotion step is packaged in version control:
   next scheduled slot 23:54:02 ET is the first S4U-attributed run.
 - Pre-existing uncommitted G6.4 changes by another actor (`Core/autonomous_integration.py`,
   `Tests/test_assimilation_pacing.py`) were left untouched and are not part of R228.
+
+### First S4U-attributed scheduled run (verified 2026-12-19 23:56 ET)
+
+- Task Scheduler ran the promoted S4U task at 23:54:03 ET (PID 17792) and it
+  completed at 23:56:02 ET: `LastTaskResult = 0`, `outcome: ran`,
+  `cycle_before: 227`, `cycle_after: 228`, `duration_seconds: 118.978`,
+  `measured_fidelity: 0.5717395576322627`, `proven_morphisms: 45799`.
+- `self_drive_status.json` heartbeat, `self_drive_trend.jsonl` line (cycle 228),
+  `treasure_monster_ledger.jsonl` cycle-228 entry, and `cycle_count.json` (228)
+  agree; next scheduled slot is 2026-12-20T00:09:02.
+- Caveat: cycle 228 ran with the concurrent actor's uncommitted G6.4 pacing
+  changes in the working tree (`ASSIMILATION_INTERVAL=1`,
+  `ASSIMILATION_FILE_BUDGET=5000`), which raised the per-cycle assimilation
+  budget and explains the larger proven-morphism population; those files remain
+  untouched by R228. Cycle 227 was advanced by a non-scheduled cycle between
+  23:40 and 23:54; no overlapping driver was present at the 23:54 start.
