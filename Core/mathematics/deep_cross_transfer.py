@@ -386,7 +386,8 @@ class MetaTransferLearner(Generic[T]):
                         transfer_function=lambda x, s=source, t=target: f"{t.name}({x})",
                         fidelity=avg_score,
                         metadata={'discovered': True, 'confidence': avg_score,
-                                  'proven': True, 'provenance': 'probe-measured'}
+                                  'synthetic_probe_score': avg_score,
+                                  'proven': False, 'provenance': 'pattern-probe-unaccepted'}
                     )
                     discovered.append(new_morphism)
         
@@ -782,7 +783,7 @@ def create_fabrica_transfer_seed(
                     transfer_function=lambda x, src=cap_a.name, tgt=cap_b.name: f"{tgt}({src}({x}))",
                     fidelity=initial_fidelity,
                     metadata={'fabrica_ultima': True, 'pair': (cap_a.name, cap_b.name),
-                              'proven': True, 'provenance': 'relaxation-seed'}
+                              'proven': False, 'provenance': 'synthetic-transfer-seed'}
                 )
                 morphisms.append(morph)
     

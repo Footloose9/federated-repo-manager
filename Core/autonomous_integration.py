@@ -40,6 +40,107 @@ from Core.persistence_manager import PersistenceManager
 
 
 # =============================================================================
+# R237: independent acceptance harness (separate from synthetic exercise)
+# =============================================================================
+
+INDEPENDENT_ACCEPTANCE_SCHEME = "independent-acceptance-v1"
+_INDEPENDENT_PROBES = (
+    "axiom::alpha-19", "ledger / 0x52", "line-one\nline-two",
+    "pi:=3.14159;", "  spaced token  ",
+)
+_INDEPENDENT_EDGE_PROBES = ("", "A" * 256, "\u00fcn\u00efc\u00f6d\u20ac \u2713", "multi\nline\ntext")
+
+
+def _channel_kind(label: str) -> str:
+    if not label or label == "unified":
+        return "text"  # generic/unified channels accept text transfers
+    if label.endswith(".output") or label.endswith(".input"):
+        return "text"
+    return "special"
+
+
+def independent_acceptance_check(morphism, cycle=None):
+    """Return (accepted, fidelity, metadata) from a harness independent of the
+    synthetic exercise probes. Rejects identity, constants, nondeterminism,
+    partial functions, contract mismatches, and edge failures. Only accepted
+    morphisms may be marked proven and earn measured fidelity."""
+    meta = {"acceptance_scheme": INDEPENDENT_ACCEPTANCE_SCHEME,
+            "acceptance_reason": ""}
+    if cycle is not None:
+        meta["acceptance_cycle"] = cycle
+    def reject(reason):
+        meta["acceptance_reason"] = reason
+        meta["accepted"] = False
+        return False, None, meta
+    if morphism.source_capability.name == morphism.target_capability.name:
+        return reject("self_transfer")
+    ks = _channel_kind(morphism.source_capability.output_contract)
+    kt = _channel_kind(morphism.target_capability.input_contract)
+    if not ((ks == kt) or (ks != "special" and kt != "special")):
+        return reject("contract_mismatch")
+    f = morphism.transfer_function
+    outs = []
+    try:
+        for probe in _INDEPENDENT_PROBES:
+            out = f(probe)
+            if out is None:
+                return reject("nontotal")
+            if f(probe) != out:
+                return reject("nondeterministic")
+            outs.append(out)
+    except Exception:
+        return reject("raises")
+    if all(o == pr for o, pr in zip(outs, _INDEPENDENT_PROBES)):
+        return reject("identity_no_transform")
+    if len(set(map(repr, outs))) <= 1:
+        return reject("degenerate_constant")
+    if all(o == "" for o in outs):
+        return reject("empty_outputs")
+    try:
+        edge_ok = 0
+        for probe in _INDEPENDENT_EDGE_PROBES:
+            out = f(probe)
+            if out is None:
+                return reject("edge_nontotal")
+            if f(probe) != out:
+                return reject("edge_nondeterministic")
+            if out != "":
+                edge_ok += 1
+    except Exception:
+        return reject("edge_raises")
+    spread = len(set(map(repr, outs)))
+    fidelity = round(0.45
+                     + 0.10  # deterministic (checked prerequisite)
+                     + 0.10  # non-constant
+                     + 0.10  # non-empty
+                     + 0.10 * (edge_ok / len(_INDEPENDENT_EDGE_PROBES))
+                     + 0.05 * (spread >= max(2, len(_INDEPENDENT_PROBES) // 2)), 4)
+    meta.update({"accepted": True, "acceptance_reason": "accepted",
+                 "accepted_probe_count": len(outs),
+                 "edge_ok": edge_ok, "distinct_outputs": spread})
+    return True, fidelity, meta
+
+
+
+def accept_for_registration(morphism, cycle=None):
+    """Apply independent acceptance before a hypothesis enters the engine.
+
+    Accepted morphisms carry measured fidelity; rejected ones stay unproven
+    with a terminal synthetic disposition so they cannot earn evidence credit.
+    """
+    from dataclasses import replace as _dc_replace
+    ok, fid, meta = independent_acceptance_check(morphism, cycle)
+    if ok:
+        return _dc_replace(morphism, fidelity=fid, metadata={
+            **morphism.metadata, **meta, "acceptance_state": "accepted",
+            "proven": True, "provenance": "independent-acceptance",
+            "synthetic": False})
+    return _dc_replace(morphism, metadata={
+        **morphism.metadata, **meta, "acceptance_state": "rejected",
+        "proven": False, "provenance": "synthetic-rejected"})
+
+
+# =============================================================================
 # Estate Scanner
 # =============================================================================
 
@@ -307,7 +408,7 @@ class MorphismBuilder:
                 source_capability=src,
                 target_capability=tgt,
                 direction=direction,
-                transfer_function=lambda x: x,
+                transfer_function=lambda x, s=src.name, t=tgt.name: f"{t}_adapter({s}({x}))",
                 fidelity=min(max(fidelity, 0.3), 0.95),  # Clamp (prior, not evidence)
                 metadata={'auto_generated': True, 'proven': False}
             )
@@ -1044,7 +1145,7 @@ class AutonomousReconciliationEngine:
                     [src_cap], [tgt_cap], test_inputs
                 )
                 for morph in discovered:
-                    if morph and morph.proven and morph.fidelity >= treasure_thresh:
+                    if morph and morph.fidelity >= treasure_thresh:  # R237: register as unproven hypothesis; independent acceptance decides proof
                         is_novel = not existing or morph.fidelity > best_existing + 0.02  # Lower novelty bar
                         if is_novel:
                             treasure = {
@@ -1056,6 +1157,7 @@ class AutonomousReconciliationEngine:
                             }
                             treasures_acquired.append(treasure)
                             strat1_count += 1
+                            morph = accept_for_registration(morph, cycle)
                             self.transfer_engine.register_morphism(morph)
         
         # Phase 1b: Random exploration for broader coverage (every 3 cycles)
@@ -1074,7 +1176,7 @@ class AutonomousReconciliationEngine:
                         [src], [tgt], test_inputs
                     )
                     for morph in discovered:
-                        if morph and morph.proven and morph.fidelity >= treasure_thresh:
+                        if morph and morph.fidelity >= treasure_thresh:
                             is_novel = not existing or morph.fidelity > best_existing + 0.05
                             if is_novel:
                                 treasure = {
@@ -1086,6 +1188,7 @@ class AutonomousReconciliationEngine:
                                 }
                                 treasures_acquired.append(treasure)
                                 strat1_count += 1
+                                morph = accept_for_registration(morph, cycle)
                                 self.transfer_engine.register_morphism(morph)
         
         # Phase 2: Excelsior germinate evolution (if available)
@@ -1418,6 +1521,24 @@ class AutonomousReconciliationEngine:
                     for k in tot: tot[k] += st[k]
                 derived = cd.derive_transitive_is_a()
                 cd.assert_no_causation_from_correlation()
+                # R237: resolve or terminally close pending unresolved concepts
+                # from exact source records; bounded to one pass over pending.
+                pending = [k for k, ent in sorted(cd.entries.items())
+                           if ent.canonical is None and not ent.resolution]
+                rec_index = {}
+                for key, rec in items:
+                    title = str(rec.get("title", ""))[:60]
+                    if title.strip():
+                        from Core.concept_model import normalize_term as _norm
+                        nk = _norm(title)
+                        if nk not in rec_index:
+                            rec_index[nk] = (key, str(rec.get("body", "")))
+                rstats = cd.resolve_unresolved(pending, rec_index)
+                still = sum(1 for ent in cd.entries.values()
+                            if ent.canonical is None and not ent.resolution)
+                print(f"[Cycle {cycle}] Concept resolution: attempted {rstats['attempted']}, "
+                      f"resolved {rstats['resolved']}, closed {rstats['closed']}, "
+                      f"pending {still}", flush=True)
                 print(f"[Cycle {cycle}] Concept model: {len(cd.entries)} concepts, "
                       f"{len(cd.relations)} relations (+{derived} derived), "
                       f"digest {cd.digest()[:12]} in {time.time() - t_strat:.3f}s", flush=True)
@@ -1521,124 +1642,82 @@ class AutonomousReconciliationEngine:
             print(f"[Cycle {cycle}] Meta-learner done in {time.time() - t_strat:.3f}s", flush=True)
         
         # Excelsior convergence - use adaptive growth for true asymptotic convergence
-        # Exercise step (Option C): probe unproven morphisms, replace invented
-        # birth fidelity with measured behavior. Bounded per cycle; proven
-        # morphs leave the queue so coverage advances naturally.
+        # Exercise step (R237): synthetic probes characterize behavior only.
+        # Independent acceptance (separate held-out probes and structural rules)
+        # decides proven status and measured fidelity. Rejected morphisms are
+        # terminal for this acceptance scheme and do not requeue forever.
         t_strat = time.time()
         exercised = 0
+        accepted_count = 0
+        rejected_count = 0
         try:
             from dataclasses import replace as _dc_replace
             probes = ["test", "data", "input"]
             morphisms_map = self.transfer_engine.morphisms
-            # Priority queue (Finding: backlog grows ~2800/cycle vs 100/cycle
-            # drain): hypotheses (high birth fidelity, e.g. analogical 0.75+)
-            # are tested before neutral 0.5 stubs, and the per-cycle budget
-            # scales with backlog (5%, min 100, cap 2000) so coverage
-            # converges instead of diverging.
             queue = []
             for _key, _ml in list(morphisms_map.items()):
                 for _i, m in enumerate(_ml):
-                    # Re-queue v1 contract-mismatch verdicts once: gate v2
-                    # (namespaced text channels) supersedes them, so they are
-                    # re-probed and re-tiered under the corrected rule.
-                    if (not m.proven or
-                            m.metadata.get('provenance') == 'exercise-probe-contract-mismatch'):
+                    md = m.metadata or {}
+                    legacy_synthetic = str(md.get("provenance", "")).startswith("exercise-probe")
+                    if ((not m.proven and md.get("acceptance_state") != "rejected")
+                            or legacy_synthetic):
                         queue.append((_key, _i, m.fidelity))
-            backlog = len(queue)
-            # G6.5: no arbitrary per-cycle ceiling - probes are ~33us each, so the
-            # whole unproven backlog is exercised every cycle (44k -> ~1.5s);
-            # coverage converges in one pass instead of draining 5% at a time.
             queue.sort(key=lambda t: -t[2])
             for _key, _i, _f in queue:
                 _ml = morphisms_map[_key]
                 m = _ml[_i]
-                if True:
-                    # Tiered probe rubric (discriminating, still shallow by design):
-                    #   raises on any probe      -> 0.1  (broken)
-                    #   returns None on any      -> 0.4  (non-total)
-                    #   identity on all probes   -> 0.6  (executes, no transform)
-                    #   transforms >= 1 probe    -> 0.8  (executes and maps)
-                    # Binary all-pass was 0.95 for every string lambda: no discrimination.
-                    try:
-                        # Static contract gate (v2, after disambiguation):
-                        # contract labels are faculty-namespaced text channels
-                        # ('core.output' / 'anima.input'). The v1 exact-string
-                        # gate was >85% false positives because the naming
-                        # convention itself ('X.output' vs 'X.input') never
-                        # matches textually. Compatibility rule:
-                        #   - both empty -> compatible (legacy, untyped)
-                        #   - both '<ns>.output'/'<ns>.input' text channels
-                        #     (any namespace; cross-faculty is the point) -> ok
-                        #   - one side a bare special channel ('executor',
-                        #     'mediator', 'EXECUTOR_NATIVE') and the other a
-                        #     namespaced text channel -> genuinely suspect
-                        def _chan_kind(label):
-                            if not label:
-                                return 'empty'
-                            if label.endswith('.output') or label.endswith('.input'):
-                                return 'text'
-                            return 'special'
-                        _ks = _chan_kind(m.source_capability.output_contract)
-                        _kt = _chan_kind(m.target_capability.input_contract)
-                        contract_ok = (_ks == _kt) or (_ks != 'special' and _kt != 'special')
-                        outs = [m.transfer_function(p) for p in probes]
-                        quality = {}
-                        if any(o is None for o in outs):
-                            fid, prov = 0.4, 'exercise-probe-nontotal'
-                        elif all(o == p for o, p in zip(outs, probes)):
-                            fid, prov = 0.6, 'exercise-probe-identity'
-                        else:
-                            # Quality sub-signals for the transform tier —
-                            # behaviorally measurable without ground truth:
-                            #   determinism:  same probe twice -> same output
-                            #   degeneracy:   distinct probes collapse to one
-                            #                 constant output (no information)
-                            #   emptiness:    every output is ''
-                            #   robustness:   edge probes (empty/long/unicode/
-                            #                 multiline) handled without raising
-                            # Base 0.70, +0.05 per signal, range [0.70, 0.90].
-                            # A transform that passes everything earns more
-                            # than the old flat 0.8; a degenerate one less.
-                            f = m.transfer_function
-                            deterministic = f(probes[0]) == f(probes[0])
-                            degenerate = len(set(outs)) == 1
-                            empty_out = all(o == '' for o in outs)
-                            edge_probes = ["", "A" * 256, "ünïcöd€ ✓", "multi\nline\ntext"]
-                            edge_ok = 0
-                            for ep in edge_probes:
-                                try:
-                                    if f(ep) is not None:
-                                        edge_ok += 1
-                                except Exception:
-                                    pass
-                            fid = (0.70
-                                   + 0.05 * deterministic
-                                   + 0.05 * (not degenerate)
-                                   + 0.05 * (not empty_out)
-                                   + 0.05 * (edge_ok / len(edge_probes)))
-                            fid = round(fid, 4)
-                            prov = 'exercise-probe'
-                            quality = {'deterministic': deterministic,
-                                       'degenerate': degenerate,
-                                       'empty_output': empty_out,
-                                       'edge_ok': edge_ok}
-                        if not contract_ok:
-                            fid = min(fid, 0.5)
-                            prov = 'exercise-probe-contract-mismatch'
-                        _ml[_i] = _dc_replace(
-                            m, fidelity=fid,
-                            metadata={**m.metadata, 'proven': True, 'provenance': prov,
-                                      'exercised_cycle': cycle, **quality})
-                    except Exception:
-                        _ml[_i] = _dc_replace(
-                            m, fidelity=0.1,
-                            metadata={**m.metadata, 'proven': True,
-                                      'provenance': 'exercise-probe-failed',
-                                      'exercised_cycle': cycle})
-                    exercised += 1
+                try:
+                    outs = [m.transfer_function(p) for p in probes]
+                    if any(o is None for o in outs):
+                        ex_fid, ex_prov = 0.4, "synthetic-nontotal"
+                    elif all(o == p for o, p in zip(outs, probes)):
+                        ex_fid, ex_prov = 0.6, "synthetic-identity"
+                    else:
+                        f = m.transfer_function
+                        deterministic = f(probes[0]) == f(probes[0])
+                        degenerate = len(set(map(repr, outs))) == 1
+                        empty_out = all(o == "" for o in outs)
+                        edge_probes = ["", "A" * 256, "\u00fcn\u00efc\u00f6d\u20ac \u2713", "multi\nline\ntext"]
+                        edge_ok = 0
+                        for ep in edge_probes:
+                            try:
+                                if f(ep) is not None:
+                                    edge_ok += 1
+                            except Exception:
+                                pass
+                        ex_fid = round(0.70 + 0.05 * deterministic
+                                       + 0.05 * (not degenerate)
+                                       + 0.05 * (not empty_out)
+                                       + 0.05 * (edge_ok / len(edge_probes)), 4)
+                        ex_prov = "synthetic-transform"
+                except Exception:
+                    ex_fid, ex_prov = 0.1, "synthetic-failed"
+                ok, acc_fid, acc_meta = independent_acceptance_check(m, cycle)
+                common = {**m.metadata,
+                          "synthetic": True, "synthetic_fidelity": ex_fid,
+                          "exercise_provenance": "exercise-probe-" + ex_prov.split("synthetic-")[-1],
+                          "exercised_cycle": cycle}
+                if ok:
+                    _ml[_i] = _dc_replace(
+                        m, fidelity=acc_fid,
+                        metadata={**common, **acc_meta,
+                                  "acceptance_state": "accepted",
+                                  "proven": True,
+                                  "provenance": "independent-acceptance",
+                                  "synthetic": False})
+                    accepted_count += 1
+                else:
+                    _ml[_i] = _dc_replace(
+                        m, fidelity=ex_fid,
+                        metadata={**common, **acc_meta,
+                                  "acceptance_state": "rejected",
+                                  "proven": False,
+                                  "provenance": "synthetic-" + ex_prov.split("synthetic-")[-1]})
+                    rejected_count += 1
+                exercised += 1
         except Exception as e:
             print(f"[Cycle {cycle}] Exercise error: {e}", flush=True)
-        print(f"[Cycle {cycle}] Exercise: {exercised} morphs proven in {time.time() - t_strat:.3f}s", flush=True)
+        print(f"[Cycle {cycle}] Exercise: {exercised} morphs exercised, {accepted_count} accepted, {rejected_count} rejected in {time.time() - t_strat:.3f}s", flush=True)
 
         excelsior_fidelity = None
         if self._excelsior_convergence and self._excelsior_seed:

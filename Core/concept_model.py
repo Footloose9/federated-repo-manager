@@ -217,6 +217,8 @@ class ConceptEntry:
     canonical: Optional[DefinitionRecord] = None
     alternates: List[DefinitionRecord] = field(default_factory=list)
     state: str = EpistemicState.UNRESOLVED.value
+    resolution: str = ""
+    resolution_attempts: int = 0
 
     def to_dict(self):
         return {
@@ -224,6 +226,8 @@ class ConceptEntry:
             "canonical": self.canonical.to_dict() if self.canonical else None,
             "alternates": [a.to_dict() for a in self.alternates],
             "state": self.state,
+            "resolution": self.resolution,
+            "resolution_attempts": self.resolution_attempts,
         }
 
     @staticmethod
@@ -241,6 +245,8 @@ class ConceptEntry:
             canonical=DefinitionRecord.from_dict(d["canonical"]) if d.get("canonical") else None,
             alternates=[DefinitionRecord.from_dict(a) for a in d.get("alternates", [])],
             state=d.get("state", EpistemicState.UNRESOLVED.value),
+            resolution=d.get("resolution", ""),
+            resolution_attempts=int(d.get("resolution_attempts", 0)),
         )
 
 
@@ -336,6 +342,43 @@ class ConceptDictionary:
                 ent.alternates.append(rec)
                 if not _definitions_agree(ent.canonical.text, rec.text):
                     ent.state = EpistemicState.CONFLICTING.value
+
+    # -- R237 unresolved-concept resolution --------------------------------
+
+    def resolve_unresolved(self, terms, records_by_title) -> dict:
+        """Resolve pending unresolved concepts from explicitly cited source text.
+
+        Each term is attempted once. A matching record yields a definition only
+        when the term occurs in an explicit definitional sentence ("X is ...",
+        "X refers to ...", "X means ..."). Absence of such evidence closes the
+        concept as UNRESOLVED/insufficient evidence; nothing is fabricated.
+        """
+        stats = {"attempted": 0, "resolved": 0, "closed": 0}
+        for norm in terms:
+            ent = self.entries.get(norm)
+            if ent is None or ent.canonical is not None:
+                continue
+            if ent.resolution:
+                continue  # terminal disposition or already resolved
+            ent.resolution_attempts += 1
+            stats["attempted"] += 1
+            rec = records_by_title.get(norm)
+            candidate = None
+            if rec:
+                key, body = rec
+                candidate = _extract_explicit_definition(ent.identity.term, body)
+            else:
+                key = ""
+            if candidate:
+                self._add_definition(ent.identity.term, DefinitionRecord(
+                    text=candidate, source_ref=key, source_generation=1,
+                    semantic=(("form", "resolution_explicit_sentence"),)))
+                ent.resolution = "resolved_from_record"
+                stats["resolved"] += 1
+            else:
+                ent.resolution = "closed_insufficient_evidence"
+                stats["closed"] += 1
+        return stats
 
     # -- derivation (named rules only, R006) --------------------------------
 
@@ -496,6 +539,23 @@ class ConceptDictionary:
     def digest(self) -> str:
         return hashlib.sha256(json.dumps(
             self.to_dict(), sort_keys=True).encode()).hexdigest()
+
+
+def _extract_explicit_definition(term: str, body: str) -> Optional[str]:
+    """Deterministic explicit-sentence definition extractor (bounded, pure)."""
+    if not body:
+        return None
+    esc = re.escape(term.strip())
+    pat = re.compile(
+        r"(?i)(?<![A-Za-z0-9_])" + esc +
+        r"\s+(?:is|are|refers\s+to|means|denotes)\s+[^.!?\n]{8,240}[.!?]?")
+    m = pat.search(body[:8000])
+    if not m:
+        return None
+    sent = " ".join(m.group(0).split())
+    if not (10 <= len(sent) <= 300):
+        return None
+    return sent
 
 
 def _definitions_agree(a: str, b: str) -> bool:
