@@ -139,6 +139,7 @@ class _FakeEngine:
         self.assimilation_calls = []
         self.concept_model_calls = 0
         self._cycle = 0
+        self.cycle_count = 0
         type(self).last = self
 
     def configure_assimilation(self, roots):
@@ -149,6 +150,7 @@ class _FakeEngine:
 
     def run_cycle(self):
         self._cycle += 1
+        self.cycle_count += 1
         return types.SimpleNamespace(
             cycle=self._cycle,
             excelsior_fidelity=0.5,
@@ -212,6 +214,73 @@ class ScheduledSelfDriveCliSpecs(unittest.TestCase):
         text = log.read_text(encoding="utf-8")
         self.assertIn("skipped", text)
         self.assertIn("g6_invivo_driver.py", text)
+        entries = _read_jsonl(self.root / "self_drive_runs.jsonl")
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["outcome"], "skipped")
+        self.assertEqual(entries[0]["cycles_run"], 0)
+        self.assertEqual(entries[0]["active_drivers"], ["4242 python.exe g6_invivo_driver.py"])
+        status = json.loads((self.root / "self_drive_status.json").read_text(encoding="utf-8"))
+        self.assertEqual(status["schema"], "self_drive_status_v1")
+        self.assertEqual(status["last_outcome"], "skipped")
+        self.assertIn("g6_invivo_driver.py", status["active_drivers"][0])
+
+    def test_cli_records_structured_success_run_and_status(self):
+        stream = io.StringIO()
+        with mock.patch.object(ai, "AutonomousReconciliationEngine", _FakeEngine):
+            with contextlib.redirect_stdout(stream):
+                rc = self_drive.main([
+                    "--estate-root", str(self.estate),
+                    "--trend", str(self.trend),
+                    "--cycles", "1",
+                ])
+        self.assertEqual(rc, 0)
+        entries = _read_jsonl(self.root / "self_drive_runs.jsonl")
+        self.assertEqual(len(entries), 1)
+        record = entries[0]
+        self.assertEqual(record["schema"], "self_drive_run_v1")
+        self.assertEqual(record["outcome"], "ran")
+        self.assertEqual(record["cycles_run"], 1)
+        self.assertEqual(record["active_drivers"], [])
+        self.assertEqual(record["cycle_before"], 0)
+        self.assertEqual(record["cycle_after"], 1)
+        self.assertAlmostEqual(record["measured_fidelity"], 0.5)
+        self.assertEqual(record["proven_morphisms"], 0)
+        self.assertIsNone(record["error"])
+        self.assertGreaterEqual(record["duration_seconds"], 0)
+        status = json.loads((self.root / "self_drive_status.json").read_text(encoding="utf-8"))
+        self.assertEqual(status["schema"], "self_drive_status_v1")
+        self.assertEqual(status["last_outcome"], "ran")
+        self.assertEqual(status["pid"], record["pid"])
+        self.assertEqual(status["cycles_run"], 1)
+        self.assertIsNone(status["last_error"])
+
+    def test_cli_records_failed_run_when_cycle_raises(self):
+        log = self.root / "failure.log"
+        class _FailingChain:
+            def __init__(self, *args, **kwargs):
+                pass
+            def run(self, cycles):
+                raise RuntimeError("boom")
+        with mock.patch.object(ai, "AutonomousReconciliationEngine", _FakeEngine), mock.patch.object(
+            self_drive, "SelfDriveChain", _FailingChain
+        ), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(RuntimeError, "boom"):
+                self_drive.main([
+                    "--estate-root", str(self.estate),
+                    "--trend", str(self.trend),
+                    "--log-file", str(log),
+                    "--cycles", "1",
+                ])
+        entries = _read_jsonl(self.root / "self_drive_runs.jsonl")
+        self.assertEqual(len(entries), 1)
+        record = entries[0]
+        self.assertEqual(record["outcome"], "failed")
+        self.assertIn("RuntimeError: boom", record["error"])
+        self.assertEqual(record["cycles_run"], 0)
+        self.assertIsNone(record["measured_fidelity"])
+        status = json.loads((self.root / "self_drive_status.json").read_text(encoding="utf-8"))
+        self.assertEqual(status["last_outcome"], "failed")
+        self.assertIn("RuntimeError: boom", status["last_error"])
 
 
 if __name__ == "__main__":

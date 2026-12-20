@@ -19,6 +19,8 @@ from pathlib import Path
 from typing import Callable, Optional
 
 TREND_SCHEMA = "proven_fidelity_trend_v1"
+RUN_SCHEMA = "self_drive_run_v1"
+STATUS_SCHEMA = "self_drive_status_v1"
 
 
 class SelfDriveChain:
@@ -157,6 +159,71 @@ def _stamp() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%S")
 
 
+def _record_run(
+    runs_path,
+    status_path,
+    *,
+    outcome: str,
+    started_at: float,
+    cycles_requested: int,
+    cycles_run: int,
+    active_drivers: list,
+    cycle_before,
+    cycle_after,
+    measured_fidelity,
+    proven_morphisms,
+    error,
+    log_file,
+    trend_path,
+) -> None:
+    """Append one structured invocation record and replace the status heartbeat."""
+    finished_at = time.time()
+    duration = max(0.0, finished_at - started_at)
+    drivers = list(active_drivers or [])
+    record = {
+        "schema": RUN_SCHEMA,
+        "outcome": outcome,
+        "pid": os.getpid(),
+        "started_at": started_at,
+        "finished_at": finished_at,
+        "duration_seconds": round(duration, 6),
+        "cycles_requested": cycles_requested,
+        "cycles_run": cycles_run,
+        "active_drivers": drivers,
+        "cycle_before": cycle_before,
+        "cycle_after": cycle_after,
+        "measured_fidelity": measured_fidelity,
+        "proven_morphisms": proven_morphisms,
+        "error": error,
+        "log_file": str(log_file) if log_file else None,
+        "trend": str(trend_path),
+    }
+    runs_path = Path(runs_path)
+    status_path = Path(status_path)
+    runs_path.parent.mkdir(parents=True, exist_ok=True)
+    status_path.parent.mkdir(parents=True, exist_ok=True)
+    with runs_path.open("a", encoding="utf-8", newline="") as handle:
+        handle.write(json.dumps(record, sort_keys=True) + "\n")
+    status = {
+        "schema": STATUS_SCHEMA,
+        "updated_at": finished_at,
+        "last_outcome": outcome,
+        "pid": record["pid"],
+        "duration_seconds": record["duration_seconds"],
+        "cycles_requested": cycles_requested,
+        "cycles_run": cycles_run,
+        "active_drivers": drivers,
+        "cycle_before": cycle_before,
+        "cycle_after": cycle_after,
+        "measured_fidelity": measured_fidelity,
+        "proven_morphisms": proven_morphisms,
+        "last_error": error,
+    }
+    tmp = status_path.with_name(status_path.name + ".tmp")
+    tmp.write_text(json.dumps(status, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(tmp, status_path)
+
+
 def main(argv: Optional[list] = None) -> int:
     parser = argparse.ArgumentParser(description="Run a scheduled Fabrica Ultima self-drive cycle chain.")
     parser.add_argument("--estate-root", action="append", required=True)
@@ -168,12 +235,27 @@ def main(argv: Optional[list] = None) -> int:
     parser.add_argument("--interval", type=float, default=0.0)
     parser.add_argument("--ledger", default=None)
     parser.add_argument("--trend", required=True)
+    parser.add_argument("--runs", default=None)
+    parser.add_argument("--status", default=None)
     parser.add_argument("--state-base", default=None)
     args = parser.parse_args(argv)
     if args.cycles < 1:
         parser.error("--cycles must be >= 1")
     if args.interval < 0:
         parser.error("--interval must be >= 0")
+    runs_path = Path(args.runs) if args.runs else Path(args.trend).parent / "self_drive_runs.jsonl"
+    status_path = Path(args.status) if args.status else Path(args.trend).parent / "self_drive_status.json"
+
+    started_at = time.time()
+    outcome = "failed"
+    cycles_run = 0
+    active_drivers = []
+    cycle_before = None
+    cycle_after = None
+    measured_fidelity = None
+    proven_morphisms = None
+    error = None
+    recorded = False
 
     log_handle = None
     if args.log_file:
@@ -191,6 +273,17 @@ def main(argv: Optional[list] = None) -> int:
                 active = _other_live_drivers()
                 if active:
                     print(f"[{_stamp()}] skipped: active live driver(s): {active}", flush=True)
+                    outcome = "skipped"
+                    active_drivers = list(active)
+                    _record_run(
+                        runs_path, status_path,
+                        outcome=outcome, started_at=started_at,
+                        cycles_requested=args.cycles, cycles_run=0,
+                        active_drivers=active_drivers, cycle_before=None, cycle_after=None,
+                        measured_fidelity=None, proven_morphisms=None, error=None,
+                        log_file=args.log_file, trend_path=args.trend,
+                    )
+                    recorded = True
                     return 0
 
             import Core.autonomous_integration as ai
@@ -205,6 +298,7 @@ def main(argv: Optional[list] = None) -> int:
                 engine = ai.AutonomousReconciliationEngine(
                     estate_roots=args.estate_root, ledger_path=args.ledger
                 )
+                cycle_before = getattr(engine, "cycle_count", None)
                 if args.assimilation_root:
                     engine.configure_assimilation(args.assimilation_root)
                     if args.concept_model:
@@ -213,12 +307,41 @@ def main(argv: Optional[list] = None) -> int:
                     engine.configure_concept_model()
                 chain = SelfDriveChain(engine, args.trend, interval=args.interval)
                 summary = chain.run(args.cycles)
+                cycle_after = getattr(engine, "cycle_count", None)
             finally:
                 ai.PersistenceManager = original
+            cycles_run = summary.get("cycles_run", 0)
+            measured_fidelity = summary.get("latest_measured_fidelity")
+            proven_morphisms = summary.get("latest_proven_morphisms")
+            outcome = "ran"
+            _record_run(
+                runs_path, status_path,
+                outcome=outcome, started_at=started_at,
+                cycles_requested=args.cycles, cycles_run=cycles_run,
+                active_drivers=[], cycle_before=cycle_before, cycle_after=cycle_after,
+                measured_fidelity=measured_fidelity, proven_morphisms=proven_morphisms,
+                error=None, log_file=args.log_file, trend_path=args.trend,
+            )
+            recorded = True
             print(json.dumps(summary, indent=2, sort_keys=True))
             if log_handle is not None:
                 print(f"[{_stamp()}] self_drive done cycles_run={summary.get('cycles_run')}", flush=True)
             return 0
+    except Exception as exc:
+        error = f"{type(exc).__name__}: {exc}"
+        if not recorded:
+            try:
+                _record_run(
+                    runs_path, status_path,
+                    outcome="failed", started_at=started_at,
+                    cycles_requested=args.cycles, cycles_run=cycles_run,
+                    active_drivers=active_drivers, cycle_before=cycle_before, cycle_after=cycle_after,
+                    measured_fidelity=measured_fidelity, proven_morphisms=proven_morphisms,
+                    error=error, log_file=args.log_file, trend_path=args.trend,
+                )
+            except Exception:
+                pass
+        raise
     finally:
         if log_handle is not None:
             log_handle.close()
