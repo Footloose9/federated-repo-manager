@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple, Set
 from collections import defaultdict
 
 # Core imports
+from Core.determinism import stable_unit_interval
 from Core.events import (
     Event, EventBus, EventKind, Capability, CapabilityRegistry, capability_registry
 )
@@ -235,6 +236,7 @@ class MorphismBuilder:
         return count
     
     def build_semantic_morphisms(self, capabilities: List[Capability]) -> int:
+        capabilities = sorted(capabilities, key=lambda c: (getattr(c, "faculty", ""), getattr(c, "name", "")))
         count = 0
         by_faculty = defaultdict(list)
         for cap in capabilities:
@@ -267,7 +269,7 @@ class MorphismBuilder:
                         if pairs_made >= max_pairs:
                             break
                         # Vary fidelity by name similarity
-                        fidelity = 0.55 + 0.15 * (hash(c1.name + c2.name) % 100) / 100.0
+                        fidelity = 0.55 + 0.15 * stable_unit_interval(c1.name, c2.name)
                         self._try_register_morphism(c1, c2, TransferDirection.FORWARD, fidelity)
                         self._try_register_morphism(c2, c1, TransferDirection.BACKWARD, fidelity)
                         count += 2
@@ -290,7 +292,7 @@ class MorphismBuilder:
                             for c2 in caps2[:5]:
                                 if pairs_made >= max_pairs:
                                     break
-                                fidelity = aff + 0.1 * (hash(c1.name + c2.name) % 100) / 100.0
+                                fidelity = aff + 0.1 * stable_unit_interval(c1.name, c2.name)
                                 self._try_register_morphism(c1, c2, TransferDirection.FORWARD, fidelity)
                                 self._try_register_morphism(c2, c1, TransferDirection.BACKWARD, fidelity)
                                 count += 2
@@ -369,6 +371,7 @@ class AutonomousReconciliationEngine:
         self._assimilation_roots: List[str] = []
         self._assimilation_depth: Optional[int] = None
         self._assimilation_sweep_offset: int = 0  # rotating cursor; wraps, idempotent
+        self._assimilation_sweep_after: str = ''  # R235: stable path anchor for cursor
         # Native path composition: bounded rotating sweep over the pair space
         # (snapshot edge x edges leaving its target). Persisted like the
         # assimilation cursor so coverage resumes across restarts.
@@ -1356,9 +1359,12 @@ class AutonomousReconciliationEngine:
                                     verbose=False,
                                     sweep=True,
                                     sweep_offset=self._assimilation_sweep_offset,
+                                    sweep_after=getattr(self, '_assimilation_sweep_after', ''),
                                     candidates=self._assimilation_candidates)
                 self._assimilation_sweep_offset = astats.get('next_offset',
                                                              self._assimilation_sweep_offset)
+                self._assimilation_sweep_after = astats.get('sweep_after',
+                                                            getattr(self, '_assimilation_sweep_after', ''))
                 # R233: paths newly discovered by a refresh are distilled now,
                 # not after a full ~3h ring rotation. The main cursor is untouched.
                 new_paths = newly_discovered_paths(old_candidates,

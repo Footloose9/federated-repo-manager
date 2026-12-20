@@ -53,6 +53,7 @@ class PersistenceManager:
             return
         data = {
             'sweep_offset': getattr(engine, '_assimilation_sweep_offset', 0),
+            'sweep_after': getattr(engine, '_assimilation_sweep_after', '') or '',
             'cycle_count': engine.cycle_count,
             'enum_passes': int(getattr(engine, '_assimilation_enum_passes', 0) or 0),
             'enum_roots_key': getattr(engine, '_assimilation_enum_roots_key', '') or '',
@@ -638,6 +639,7 @@ class PersistenceManager:
                     with open(self.assimilation_cursor_path, 'r', encoding='utf-8') as f:
                         cur = json.load(f)
                     engine._assimilation_sweep_offset = int(cur.get('sweep_offset', 0))
+                    engine._assimilation_sweep_after = str(cur.get('sweep_after', '') or '')
                     engine._assimilation_enum_passes = int(cur.get('enum_passes', 0) or 0)
                     engine._assimilation_enum_roots_key = cur.get('enum_roots_key', '') or ''
                     print(f"[PERSIST] Restored assimilation sweep cursor: {engine._assimilation_sweep_offset}")

@@ -12,6 +12,7 @@ inherit NO defects. Therefore this module:
     exercise / consolidation machinery treats it as first-class evidence
 """
 import os, json, hashlib, re
+import bisect
 
 KNOWLEDGE_EXTS = {'.md', '.json', '.jsonl', '.txt'}
 SKIP_DIR_PAT = re.compile(
@@ -152,44 +153,144 @@ def newly_discovered_paths(previous, current):
     return [p for p in current if p not in seen]
 
 
+DISTILL_UNREADABLE = object()
+
+_SECRET_KEY_RE = re.compile(
+    r'(pass(?:word|wd|phrase)?|secret|token|api[_-]?key|apikey|authorization|'
+    r'credential|private[_-]?key|access[_-]?key|client[_-]?secret|cookie|session)',
+    re.I,
+)
+_SECRET_TEXT_PATTERNS = (
+    re.compile(r'(?i)\b(api[_-]?key|apikey|password|passwd|passphrase|secret|token|'
+               r'authorization|credential|private[_-]?key|access[_-]?key|client[_-]?secret)'
+               r'(\s*[:=]\s*)(["\']?)([^\s"\',;]{3,})(\3)'),
+    re.compile(r'(?i)\bBearer\s+[A-Za-z0-9._\-]{8,}'),
+    re.compile(r'\bsk-[A-Za-z0-9_\-]{8,}\b'),
+    re.compile(r'\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{12,}\b'),
+    re.compile(r'\bAKIA[0-9A-Z]{16}\b'),
+    re.compile(r'\bxox[baprs]-[A-Za-z0-9\-]{10,}\b'),
+    re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----', re.S),
+)
+
+
+def _is_sensitive_key(key):
+    return isinstance(key, str) and (key.startswith('_') or bool(_SECRET_KEY_RE.search(key)))
+
+
+def redact_text(value):
+    """Redact credential-shaped substrings in free text or strings."""
+    if not isinstance(value, str):
+        return value
+    out = _SECRET_TEXT_PATTERNS[0].sub(
+        lambda m: m.group(1) + m.group(2) + m.group(3) + '[REDACTED]' + m.group(5), value)
+    out = _SECRET_TEXT_PATTERNS[1].sub('Bearer [REDACTED]', out)
+    for pat in _SECRET_TEXT_PATTERNS[2:]:
+        out = pat.sub('[REDACTED]', out)
+    return out
+
+
+def redact_structure(value):
+    """Recursively redact sensitive keys and credential-shaped strings."""
+    if isinstance(value, dict):
+        return {k: ('[REDACTED]' if _is_sensitive_key(k) else redact_structure(v))
+                for k, v in value.items()}
+    if isinstance(value, list):
+        return [redact_structure(v) for v in value]
+    if isinstance(value, tuple):
+        return tuple(redact_structure(v) for v in value)
+    if isinstance(value, str):
+        return redact_text(value)
+    return value
+
+
+def resolve_sweep_start(candidates, sweep_after):
+    """Position at the first candidate after a stable path anchor; wrap around."""
+    if not candidates:
+        return 0
+    return bisect.bisect_right(candidates, sweep_after) % len(candidates)
+
+
+def reconcile_assimilation(engine):
+    """Read-only reconciliation of the four assimilation bookkeeping stores.
+
+    Returns exact counts of drift; never mutates stores. Source of truth:
+    store bodies/hashes and path-index entries, candidates on disk list,
+    and capabilities tagged faculty='Assimilation'.
+    """
+    store = getattr(engine, '_assimilation_store', None) or {}
+    index = getattr(engine, '_assimilation_path_index', None) or {}
+    candidates = getattr(engine, '_assimilation_candidates', None) or []
+    caps = getattr(getattr(engine, 'transfer_engine', None), 'capability_index', None) or {}
+    store_hashes = {str(v.get('hash')) for v in store.values()
+                    if isinstance(v, dict) and v.get('hash')}
+    index_rows = [ent for ent in index.values() if isinstance(ent, (list, tuple)) and len(ent) >= 3]
+    index_nonempty = [ent for ent in index_rows if ent[2] and ent[2] != EMPTY_DOC_INDEX_HASH]
+    index_hashes = {str(ent[2]) for ent in index_nonempty}
+    empty_rows = sum(1 for ent in index_rows if ent[2] == EMPTY_DOC_INDEX_HASH)
+    assimil_caps = {name for name, cap in caps.items()
+                    if getattr(cap, 'faculty', None) == 'Assimilation'}
+    return {
+        'store_records': len(store),
+        'store_distinct_hashes': len(store_hashes),
+        'path_index_paths': len(index),
+        'index_distinct_hashes': len(index_hashes),
+        'index_rows': len(index_rows),
+        'empty_index_rows': empty_rows,
+        'unindexed_candidates': sum(1 for p in candidates if p not in index),
+        'store_hashes_missing_index': len(store_hashes - index_hashes),
+        'index_hashes_missing_store': len(index_hashes - store_hashes),
+        'capabilities_tagged_assimilation': len(assimil_caps),
+        'capabilities_without_store': len(assimil_caps - set(store)),
+        'store_without_capability': len(set(store) - assimil_caps),
+    }
+
+
 def distill(path):
-    """Extract a clean knowledge record from a raw artifact. Pure read."""
+    """Extract a clean knowledge record from a raw artifact. Pure read.
+
+    Redaction is applied before persistence (R235): sensitive keys are dropped
+    recursively and credential-shaped strings are replaced in bodies, titles,
+    and paths. Returns DISTILL_UNREADABLE on read failure, None for blank.
+    """
     try:
         with open(path, encoding='utf-8', errors='replace') as f:
             raw = f.read(MAX_CHARS_PER_DOC * 4)
     except OSError:
-        return None
+        return DISTILL_UNREADABLE
     if not raw.strip():
         return None
     h = hashlib.sha256(raw.encode('utf-8', errors='replace')).hexdigest()[:16]
     ext = os.path.splitext(path)[1].lower()
-    title = os.path.splitext(os.path.basename(path))[0]
+    title = redact_text(os.path.splitext(os.path.basename(path))[0])
     if ext in ('.json', '.jsonl'):
-        # keep only semantic keys; drop machine noise
+        # keep only semantic scalar keys; drop machine noise and secrets
         try:
             obj = json.loads(raw.splitlines()[0] if ext == '.jsonl' else raw)
+            obj = redact_structure(obj)
             if isinstance(obj, dict):
                 keep = {k: v for k, v in obj.items()
                         if isinstance(v, (str, int, float, bool))
-                        and not k.startswith(('_', 'password', 'secret', 'token'))}
+                        and not _is_sensitive_key(k)}
                 body = json.dumps(keep, ensure_ascii=False)[:MAX_CHARS_PER_DOC]
             else:
-                body = raw[:MAX_CHARS_PER_DOC]
+                body = json.dumps(obj, ensure_ascii=False)[:MAX_CHARS_PER_DOC]
         except Exception:
-            body = raw[:MAX_CHARS_PER_DOC]
+            body = redact_text(raw)[:MAX_CHARS_PER_DOC]
         # fences inside JSON string values (e.g. provider docs) get elided too
         body = re.sub(r'```.*?```', '[code elided]', body, flags=re.S)
         body = re.sub(r'```.*', '[code elided]', body, flags=re.S)  # unterminated
     else:
-        # markdown/txt: strip code fences and heavy markup, keep prose+headers
+        # markdown/txt: redact, strip code fences and heavy markup, keep prose+headers
+        raw = redact_text(raw)
         body = re.sub(r'```.*?```', '[code elided]', raw, flags=re.S)
         body = re.sub(r'```.*', '[code elided]', body, flags=re.S)  # unterminated
         body = re.sub(r'[ \t]+', ' ', body)[:MAX_CHARS_PER_DOC]
-    return {'hash': h, 'title': title, 'source_path': path, 'body': body}
+    body = redact_text(body)
+    return {'hash': h, 'title': title, 'source_path': redact_text(path), 'body': body}
 
 
 def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
-               sweep=False, sweep_offset=0, candidates=None, max_scan=None):
+               sweep=False, sweep_offset=0, sweep_after=None, candidates=None, max_scan=None):
     """Register distilled past-work knowledge as Assimilation-faculty
     capabilities. Idempotent via content hash. Distilled bodies live in
     engine._assimilation_store keyed by capability name (Capability is
@@ -197,19 +298,20 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
 
     sweep=True enables the estate-wide rotating cursor: candidates are
     enumerated once (sorted, deterministic) and a wraparound window starting
-    at sweep_offset is processed. max_files bounds files that need
-    distillation; max_scan independently bounds total candidates examined
-    (cached unchanged skips included) so a warm cache rotates at bounded cost.
-    stats gains 'next_offset' and 'total_candidates' so repeated passes
-    converge over the whole estate instead of re-scanning the same head files
-    forever."""
+    at sweep_offset is processed. R235: when sweep_after (last processed
+    path) is supplied, the start is resolved by path anchor so insertions or
+    deletions before the cursor neither skip nor repeat work. max_files bounds
+    files that need distillation; max_scan independently bounds total
+    candidates examined. stats reports next_offset and sweep_after.
+    """
     from Core.events import Capability
     idx = engine.transfer_engine.capability_index
     store = getattr(engine, '_assimilation_store', None)
     if store is None:
         store = engine._assimilation_store = {}
     stats = {'scanned': 0, 'registered': 0, 'dup_hash': 0, 'dup_name': 0,
-             'empty': 0, 'unchanged': 0}
+             'empty': 0, 'unchanged': 0, 'vanished': 0, 'unreadable': 0,
+             'sweep_after': sweep_after if isinstance(sweep_after, str) else ''}
     path_index = getattr(engine, '_assimilation_path_index', None)
     use_index = isinstance(path_index, dict)
 
@@ -233,22 +335,24 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
         n = len(candidates)
         if max_files is None:
             max_files = 500
-        start = sweep_offset % max(1, n)
+        if sweep_after:
+            start = resolve_sweep_start(candidates, sweep_after)
+        else:
+            start = sweep_offset % max(1, n)
 
-        # R230: max_files counts files that actually need distillation, not
-        # cached-unchanged skips. R233: max_scan independently caps candidates
-        # examined (cached skips included); without it a saturated cache walks
-        # the whole ring every pass and the cursor never advances.
         def _sweep_iter():
             pos = start
             remaining = n
+            last_anchor = stats['sweep_after']
             while (remaining > 0 and processed < max_files
                    and (max_scan is None or stats['scanned'] < max_scan)):
                 remaining -= 1
                 p = candidates[pos]
                 pos = (pos + 1) % n
+                last_anchor = p
                 yield p
             stats['next_offset'] = pos if n else 0
+            stats['sweep_after'] = last_anchor
         files = _sweep_iter()
         stats['total_candidates'] = n
     else:
@@ -258,25 +362,29 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
         stats['scanned'] += 1
         if verbose and stats['scanned'] % 2000 == 0:
             print(f"[ASSIMILATE] scanned {stats['scanned']}, registered {stats['registered']}", flush=True)
-        st = None
+        try:
+            st = os.stat(path)
+        except OSError:
+            stats['vanished'] += 1
+            processed += 1
+            continue
         if use_index:
-            try:
-                st = os.stat(path)
-                ent = path_index.get(path)
-                if (ent and len(ent) >= 3 and ent[0] == st.st_size
-                        and ent[1] == st.st_mtime_ns
-                        and (ent[2] in known_hashes
-                             or ent[2] == EMPTY_DOC_INDEX_HASH)):
-                    if ent[2] == EMPTY_DOC_INDEX_HASH:
-                        stats['empty'] += 1
-                    else:
-                        stats['dup_hash'] += 1
-                    stats['unchanged'] += 1
-                    continue
-            except OSError:
-                st = None
+            ent = path_index.get(path)
+            if (ent and len(ent) >= 3 and ent[0] == st.st_size
+                    and ent[1] == st.st_mtime_ns
+                    and (ent[2] in known_hashes
+                         or ent[2] == EMPTY_DOC_INDEX_HASH)):
+                if ent[2] == EMPTY_DOC_INDEX_HASH:
+                    stats['empty'] += 1
+                else:
+                    stats['dup_hash'] += 1
+                stats['unchanged'] += 1
+                continue
         processed += 1
         rec = distill(path)
+        if rec is DISTILL_UNREADABLE:
+            stats['unreadable'] += 1
+            continue
         if rec is None:
             stats['empty'] += 1
             if use_index:
