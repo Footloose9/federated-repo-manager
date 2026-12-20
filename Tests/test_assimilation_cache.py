@@ -234,5 +234,35 @@ class AssimilationCachePersistenceTests(unittest.TestCase):
         self.assertTrue(eng._assimilation_enum_dirty)
 
 
+    def test_empty_document_is_indexed_and_not_reread(self):
+        root = tempfile.mkdtemp(prefix='r232_empty_')
+        try:
+            blank = os.path.join(root, 'empty.md')
+            note = os.path.join(root, 'note.md')
+            with open(blank, 'w', encoding='utf-8') as f:
+                f.write('')
+            with open(note, 'w', encoding='utf-8') as f:
+                f.write('# Note\n\nReal content.\n')
+            paths = sorted([blank, note])
+
+            engine = _Engine()
+            st1 = assimilate(engine, [root], max_files=2, verbose=False,
+                             sweep=True, sweep_offset=0, candidates=paths)
+            self.assertEqual(st1['empty'], 1)
+            self.assertEqual(st1['registered'], 1)
+            self.assertIn(blank, engine._assimilation_path_index)
+
+            # Replay: neither the real note nor the blank document may be re-read.
+            with mock.patch.object(assimilation, 'distill',
+                                   side_effect=AssertionError('re-read unchanged file')):
+                st2 = assimilate(engine, [root], max_files=2, verbose=False,
+                                 sweep=True, sweep_offset=0, candidates=paths)
+            self.assertEqual(st2['unchanged'], 2)
+            self.assertEqual(st2['empty'], 1)
+            self.assertEqual(st2['registered'], 0)
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+
 if __name__ == '__main__':
     unittest.main()

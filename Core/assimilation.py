@@ -19,6 +19,7 @@ SKIP_DIR_PAT = re.compile(
     r'\.pytest_cache|dist|build|\.codex-remote-attachments)', re.I)
 MAX_FILE_BYTES = 2_000_000        # skip monster dumps; ledgers distill separately
 MAX_CHARS_PER_DOC = 4000          # head distillation window
+EMPTY_DOC_INDEX_HASH = ''          # sentinel: blank document already examined
 
 
 def assimilation_roots_key(roots, max_depth=None):
@@ -179,8 +180,13 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
                 st = os.stat(path)
                 ent = path_index.get(path)
                 if (ent and len(ent) >= 3 and ent[0] == st.st_size
-                        and ent[1] == st.st_mtime_ns and ent[2] in known_hashes):
-                    stats['dup_hash'] += 1
+                        and ent[1] == st.st_mtime_ns
+                        and (ent[2] in known_hashes
+                             or ent[2] == EMPTY_DOC_INDEX_HASH)):
+                    if ent[2] == EMPTY_DOC_INDEX_HASH:
+                        stats['empty'] += 1
+                    else:
+                        stats['dup_hash'] += 1
                     stats['unchanged'] += 1
                     continue
             except OSError:
@@ -189,6 +195,8 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
         rec = distill(path)
         if rec is None:
             stats['empty'] += 1
+            if use_index:
+                remember(path, st, EMPTY_DOC_INDEX_HASH)
             continue
         if rec['hash'] in known_hashes:
             stats['dup_hash'] += 1

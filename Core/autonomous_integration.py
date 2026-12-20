@@ -383,12 +383,13 @@ class AutonomousReconciliationEngine:
         self._assimilation_path_index = {}
         self._assimilation_index_dirty = []
         self.ASSIMILATION_ENUM_REFRESH = 25     # re-enumerate estate every N passes
-        # G6.4: with cycle cost down to 5-50s, one 500-file pass per 10 cycles left
-        # the 228k-file estate ~48 days away at the 15-min self-drive cadence. Sweep
-        # every cycle at a 5,000-file budget: ~25s per pass, full estate in ~46
-        # cycles (~12h at cadence), still bounded per cycle and idempotent.
+        # G6.4: with cycle cost down to 5-50s, sweep every cycle at a 20,000-file
+        # budget (R232): ~16s per pass measured on the live next window; the 230k
+        # estate completes in ~12 passes (~3h at the 15-min cadence), bounded per
+        # cycle and idempotent. After the wrap, cached unchanged paths skip reads
+        # and do not consume budget.
         self.ASSIMILATION_INTERVAL = 1       # every N cycles
-        self.ASSIMILATION_FILE_BUDGET = 5000  # files scanned per assimilation pass
+        self.ASSIMILATION_FILE_BUDGET = 20000  # files scanned per assimilation pass
 
         # Strategy 3.6: deterministic Small Concept Model (SCM) layer.
         # Consumes the quarantined assimilation store and maintains a versioned
