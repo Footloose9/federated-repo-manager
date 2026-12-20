@@ -112,7 +112,8 @@ class FabricaUltima:
                 "handshake": collect_handshake,
                 "run_route": run_route,
                 "available": True,
-                "_handshake_cached": None
+                "_handshake_cached": None,
+                "_handshake_cached_at": None
             }
             return {"available": True, "lazy": True}
         except Exception as e:
@@ -164,14 +165,40 @@ class FabricaUltima:
         return self.spartan["run_route"](module, action, **kwargs)
 
     def spartan_handshake(self, force_refresh: bool = False):
-        """Perform full Spartan handshake (cached unless force_refresh)."""
+        """Perform read-only Spartan observational handshake with a labeled cache."""
         if not self.spartan or not self.spartan.get("available"):
             return {"error": "Spartan adapter not available", "details": self.spartan}
         if not force_refresh and self.spartan.get("_handshake_cached"):
-            return self.spartan["_handshake_cached"]
+            cached = self.spartan["_handshake_cached"]
+            cached_dict = cached if isinstance(cached, dict) else {}
+            return {
+                **cached,
+                "cache": {
+                    "hit": True,
+                    "cached_at_utc": self.spartan.get("_handshake_cached_at"),
+                    "observed_at_utc": cached_dict.get("observed_at_utc"),
+                    "source_sha256": cached_dict.get("source_sha256"),
+                    "adapter_sha256": cached_dict.get("adapter_sha256"),
+                    "validity": "CACHED_OBSERVATION_NOT_REFRESHED",
+                },
+            }
+        import datetime
         result = self.spartan["handshake"]()
+        cached_at = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
         self.spartan["_handshake_cached"] = result
-        return result
+        self.spartan["_handshake_cached_at"] = cached_at
+        result_dict = result if isinstance(result, dict) else {}
+        return {
+            **result,
+            "cache": {
+                "hit": False,
+                "cached_at_utc": cached_at,
+                "observed_at_utc": result_dict.get("observed_at_utc"),
+                "source_sha256": result_dict.get("source_sha256"),
+                "adapter_sha256": result_dict.get("adapter_sha256"),
+                "validity": "FRESH_OBSERVATION",
+            },
+        }
 
     def get_windows_tools(self):
         """Get available Windows native tools for AgentPool."""

@@ -1,10 +1,13 @@
-"""Full read/write Hermes facade for the incumbent Spartan/Brain Code route.
+"""Hermes facade for the incumbent Spartan/Brain Code route.
 
-This adapter exposes ALL Brain Code routes (read + write) with Hermes bridge integration.
-Unlike the read-only adapter, this supports write operations and full AgentPool integration.
+The facade exposes ALL Brain Code routes (read + write) with Hermes bridge
+integration. The observational handshake invokes only READ_ONLY_ROUTES and
+never calls a write-classified route.
 """
 
 from __future__ import annotations
+import datetime
+import hashlib
 import json
 import os
 import subprocess
@@ -40,6 +43,7 @@ WRITE_ROUTES = {
     ("source", "scan"),         # Scans source (may update indexes)
     ("source", "impact"),       # Impact analysis
     ("source", "lookup"),       # Symbol lookup
+    ("source", "selftest"),     # Source selftest
     ("models", "selftest"),     # Model selftest
     ("worktree", "selftest"),   # Worktree selftest
     ("custody", "selftest"),    # Custody selftest
@@ -51,13 +55,22 @@ WRITE_ROUTES = {
 # Read-only routes (safe, no side effects)
 READ_ONLY_ROUTES = {
     ("models", "status"),
-    ("source", "status"),
     ("worktree", "status"),
     ("custody", "status"),
     ("reviewed", "status"),
     ("qa", "status"),
     ("worker", "status"),
 }
+
+HANDSHAKE_SCHEMA = "BG_ROOT_M001_HERMES_SPARTAN_READONLY_HANDSHAKE_V2"
+HANDSHAKE_ROUTES = (
+    ("models", "status"),
+    ("worktree", "status"),
+    ("custody", "status"),
+    ("reviewed", "status"),
+    ("qa", "status"),
+    ("worker", "status"),
+)
 
 
 def build_command(module: str, action: str, **kwargs) -> list[str]:
@@ -88,7 +101,7 @@ def build_command(module: str, action: str, **kwargs) -> list[str]:
 
 
 def parse_result(stdout: str, stderr: str = "") -> dict[str, Any]:
-    """Parse structured JSON result from brain-code output."""
+    """Parse structured JSON result from brain-code output without injecting defaults."""
     for line in reversed(stdout.splitlines()):
         line = line.strip()
         if not line:
@@ -98,10 +111,65 @@ def parse_result(stdout: str, stderr: str = "") -> dict[str, Any]:
         except json.JSONDecodeError:
             continue
         if isinstance(value, dict):
-            value.setdefault("authority_effect", "NONE")
-            value.setdefault("native_root_accepted", False)
             return value
     raise RuntimeError("SPARTAN_STRUCTURED_RESULT_MISSING:" + stderr[-400:])
+
+
+def result_digest(result: dict[str, Any]) -> str:
+    """Canonical digest binding the adapter's parsed route result."""
+    payload = {k: v for k, v in result.items() if k != "adapter_result_sha256"}
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True, default=str)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest().upper()
+
+
+def _utc_now() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _source_observation(path: Path) -> dict[str, Any]:
+    try:
+        data = path.read_bytes()
+    except OSError as exc:
+        return {"sha256": None, "bytes": None, "error": type(exc).__name__ + ":" + str(exc)}
+    return {"sha256": hashlib.sha256(data).hexdigest().upper(), "bytes": len(data)}
+
+
+def _qualify_handshake_result(module: str, action: str, result: dict[str, Any]) -> tuple[str, list[str]]:
+    reasons: list[str] = []
+    key = f"{module} {action}"
+    if result.get("route") != key:
+        reasons.append("ROUTE_IDENTITY_MISMATCH")
+    if (module, action) in WRITE_ROUTES or result.get("is_write_operation") is not False:
+        reasons.append("WRITE_ROUTE_IN_HANDSHAKE")
+    if result.get("process_returncode") != 0:
+        reasons.append("PROCESS_RETURNCODE_NONZERO")
+    if result.get("adapter_status") == "SPARTAN_ROUTE_REFUSED":
+        reasons.append("SPARTAN_ROUTE_REFUSED")
+    if result.get("adapter_status") != "SPARTAN_ROUTE_READ_RESULT":
+        reasons.append("ADAPTER_STATUS_NOT_READ_RESULT")
+    if not isinstance(result.get("status"), str) or not result.get("status"):
+        reasons.append("RESULT_STATUS_MISSING")
+    digest = result.get("adapter_result_sha256")
+    if not isinstance(digest, str) or digest != result_digest(result):
+        reasons.append("RESULT_DIGEST_MISMATCH")
+    if result.get("authority_effect") not in (None, "NONE"):
+        reasons.append("ROUTE_AUTHORITY_EFFECT_CLAIMED")
+    if result.get("native_root_accepted") not in (None, False):
+        reasons.append("ROUTE_NATIVE_ROOT_ACCEPTANCE_CLAIMED")
+    if result.get("protected_effects") not in (None, 0):
+        reasons.append("ROUTE_REPORTED_PROTECTED_EFFECTS")
+    return ("OBSERVED" if not reasons else "UNQUALIFIED"), reasons
+
+
+def _reported_protected_effects(result: dict[str, Any]) -> int:
+    value = result.get("protected_effects")
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, (int, float)):
+        return int(value)
+    if isinstance(value, (list, tuple, set, dict)):
+        return len(value)
+    return 0
 
 
 def run_route(module: str, action: str, timeout=None, **kwargs) -> dict[str, Any]:
@@ -132,6 +200,7 @@ def run_route(module: str, action: str, timeout=None, **kwargs) -> dict[str, Any
         result["adapter_status"] = "SPARTAN_ROUTE_WRITE_COMPLETE"
     else:
         result["adapter_status"] = "SPARTAN_ROUTE_READ_RESULT"
+    result["adapter_result_sha256"] = result_digest(result)
     
     return result
 
@@ -176,86 +245,153 @@ Synthesize this into actionable insights for the Fabrica Ultima estate."""
 _hermes_bridge = HermesBridge()
 
 
-def collect_handshake() -> dict[str, Any]:
-    """Collect actual orientation, qualification and owner-source observations."""
-    import hashlib
-    root = Path(__file__).resolve().parent
-    owner = root / "SPARTAN_300_AGENTS.md"
-    gate = Path(r"C:\Users\iamhu\Documents\ChatGPT\Root Brain\work\ROOT_OWNER_ROOT_FIRST_RECONSTRUCTION_R001_20261106\root_mission_priority_gate_r002.py")
-    
-    def digest(path):
-        return hashlib.sha256(path.read_bytes()).hexdigest().upper()
-    
-    owner_observation = {"status": "NOT_ESTABLISHED", "loaded_worker_generation": "NOT_ESTABLISHED"}
-    try:
-        before = digest(owner)
-        gate_before = digest(gate)
-        proc = subprocess.run([r"C:\Python312\python.exe", "-I", "-B", str(gate)],
-                              capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL)
-        evidence = json.loads(proc.stdout)
-        stable = before == digest(owner) and gate_before == digest(gate)
-        verified = proc.returncode == 0 and stable and evidence.get("status") == "PASS_OWNER_LOCAL_DIRECTION_BOOTSTRAP"
-        owner_observation.update({
-            "status": "VERIFIED_OWNER_LOCAL_SOURCE" if verified else "NOT_VERIFIED",
-            "path": str(owner), "sha256": before, "gate_sha256": gate_before,
-            "process_returncode": proc.returncode, "stable_during_verification": stable,
-            "bootstrap": evidence
-        })
-    except Exception as exc:
-        owner_observation.update({"status": "NOT_VERIFIED", "reason": type(exc).__name__ + ":" + str(exc)})
-    
-    # Test ALL routes, not just read-only
-    expected = [
-        ("models", "status", "PASS"),
-        ("models", "selftest", "PASS"),
-        ("source", "selftest", "PASS"),
-        ("source", "scan", "FAIL_CLOSED"),
-        ("worktree", "selftest", "PASS"),
-        ("worktree", "status", "PASS_REAL_CLONE_TWO_GIT_WORKTREES_PATCH_TEST_ROLLBACK"),
-        ("custody", "selftest", "PASS"),
-        ("custody", "status", "PASS_COLD_VERIFIED_ROOT_BATON_CUSTODY_R005"),
-        ("reviewed", "selftest", "PASS"),
-        ("reviewed", "status", "PASS_OWNER_LOCAL_REVIEWED_SOURCE_CUSTODY_R006"),
-        ("qa", "selftest", "FAIL_CLOSED"),
-        ("qa", "status", "FAIL_CLOSED"),
-        ("worker", "selftest", "PASS_READONLY_CAUSAL_PREFLIGHT_SELFTEST"),
-        ("worker", "status", "FAIL_CLOSED"),
-    ]
-    
-    results = []
-    dispositions = {}
-    for module, action, status in expected:
-        key = module + " " + action
+def collect_handshake(root: Optional[Path] = None) -> dict[str, Any]:
+    """Observe read-only route integrity and current owner source without authority claims.
+
+    Write-classified routes are never invoked. The historical bootstrap gate is
+    not a prerequisite for the clean successor's owner-source observation.
+    """
+    observed_at = _utc_now()
+    root_path = Path(root) if root is not None else Path(__file__).resolve().parent
+    owner = root_path / "SPARTAN_300_AGENTS.md"
+    adapter_path = Path(__file__).resolve()
+    selected_paths = [owner, adapter_path]
+
+    def snapshot_sources() -> dict[str, dict[str, Any]]:
+        return {str(path): _source_observation(path) for path in selected_paths}
+
+    before_sources = snapshot_sources()
+    owner_before = before_sources[str(owner)]
+    adapter_before = before_sources[str(adapter_path)]
+
+    owner_observation: dict[str, Any] = {
+        "path": str(owner),
+        "sha256": owner_before.get("sha256"),
+        "bytes": owner_before.get("bytes"),
+        "basis": "DIRECT_OWNER_DOCUMENT_DIGEST_READBACK",
+        "historical_gate_dependency": "NONE",
+        "loaded_worker_generation": "NOT_ESTABLISHED",
+    }
+    if owner_before.get("sha256"):
+        owner_observation["status"] = "VERIFIED_OWNER_LOCAL_SOURCE"
+    else:
+        owner_observation["status"] = "NOT_VERIFIED"
+        owner_observation["reason"] = "OWNER_SOURCE_UNREADABLE:" + owner_before.get("error", "missing")
+
+    results: list[dict[str, Any]] = []
+    dispositions: dict[str, str] = {}
+    qualifications: dict[str, dict[str, Any]] = {}
+    route_statuses: dict[str, str] = {}
+    write_routes_invoked = 0
+    reported_protected_effects = 0
+
+    for module, action in HANDSHAKE_ROUTES:
+        key = f"{module} {action}"
         try:
             result = run_route(module, action)
-            good = (isinstance(result, dict) 
-                    and result.get("status") == status)
-            dispositions[key] = "OBSERVED" if good else "UNQUALIFIED"
-            results.append(result)
         except Exception as exc:
+            reason = type(exc).__name__ + ":" + str(exc)
             dispositions[key] = "UNAVAILABLE"
-            results.append({"route": key, "status": "UNAVAILABLE",
-                            "reason": type(exc).__name__ + ":" + str(exc)})
-    
-    try:
-        if owner_observation.get("sha256") != digest(owner) or owner_observation.get("gate_sha256") != digest(gate):
+            qualifications[key] = {
+                "disposition": "UNAVAILABLE",
+                "reasons": ["ROUTE_EXCEPTION"],
+                "error": reason,
+            }
+            route_statuses[key] = "UNAVAILABLE"
+            results.append({"route": key, "status": "UNAVAILABLE", "reason": reason})
+            continue
+        if not isinstance(result, dict):
+            dispositions[key] = "UNAVAILABLE"
+            qualifications[key] = {
+                "disposition": "UNAVAILABLE",
+                "reasons": ["RESULT_NOT_STRUCTURED"],
+            }
+            route_statuses[key] = "UNAVAILABLE"
+            results.append({"route": key, "status": "UNAVAILABLE", "reason": "RESULT_NOT_STRUCTURED"})
+            continue
+
+        disposition, reasons = _qualify_handshake_result(module, action, result)
+        dispositions[key] = disposition
+        qualifications[key] = {
+            "disposition": disposition,
+            "reasons": reasons,
+            "process_returncode": result.get("process_returncode"),
+            "adapter_status": result.get("adapter_status"),
+            "adapter_result_sha256": result.get("adapter_result_sha256"),
+        }
+        status_value = result.get("status")
+        route_statuses[key] = status_value if isinstance(status_value, str) and status_value else "MISSING"
+        if (module, action) in WRITE_ROUTES or result.get("is_write_operation") is True:
+            write_routes_invoked += 1
+        reported_protected_effects += _reported_protected_effects(result)
+        results.append(result)
+
+    after_sources = snapshot_sources()
+    selected_sources: list[dict[str, Any]] = []
+    measured = True
+    changed = False
+    for path in selected_paths:
+        key = str(path)
+        before = before_sources[key]
+        after = after_sources[key]
+        before_sha = before.get("sha256")
+        after_sha = after.get("sha256")
+        if before_sha is None or after_sha is None:
+            measured = False
+            unchanged = False
+        else:
+            unchanged = before_sha == after_sha
+        if not unchanged:
+            changed = True
+        selected_sources.append({
+            "path": key,
+            "before_sha256": before_sha,
+            "after_sha256": after_sha,
+            "unchanged": unchanged,
+        })
+
+    owner_after = after_sources[str(owner)]
+    if owner_before.get("sha256"):
+        if owner_after.get("sha256") != owner_before.get("sha256"):
             owner_observation["status"] = "SOURCE_CHANGED_DURING_HANDSHAKE"
-    except OSError:
-        owner_observation["status"] = "NOT_VERIFIED"
-    
-    historical = results[0] if isinstance(results[0], dict) else {}
-    complete = all(v == "OBSERVED" for v in dispositions.values()) and owner_observation["status"] == "VERIFIED_OWNER_LOCAL_SOURCE"
-    
+            owner_observation["after_sha256"] = owner_after.get("sha256")
+            owner_observation["stable_during_verification"] = False
+        else:
+            owner_observation["stable_during_verification"] = True
+
+    selected_source_measurement = "MEASURED" if measured else "UNMEASURED"
+    selected_source_modified = changed if measured else None
+
+    historical = results[0] if results and isinstance(results[0], dict) else {}
+    complete = (
+        all(dispositions.get(f"{module} {action}") == "OBSERVED" for module, action in HANDSHAKE_ROUTES)
+        and owner_observation.get("status") == "VERIFIED_OWNER_LOCAL_SOURCE"
+        and selected_source_measurement == "MEASURED"
+        and selected_source_modified is False
+        and write_routes_invoked == 0
+        and reported_protected_effects == 0
+    )
+
     return {
-        "schema": "BG_ROOT_M001_HERMES_SPARTAN_FULL_HANDSHAKE_V1",
+        "schema": HANDSHAKE_SCHEMA,
         "status": "PASS" if complete else "PARTIAL",
-        "scope": "FULL_READ_WRITE_OBSERVATION_NOT_WORK_ADMISSION",
+        "scope": "READ_ONLY_OBSERVATION_NOT_WORK_ADMISSION",
         "authority_effect": "NONE",
         "native_root_accepted": False,
-        "protected_effects": 0,
-        "selected_source_modified": False,
+        "protected_effects": reported_protected_effects,
+        "protected_effects_basis": "SUM_OF_ROUTE_REPORTED_PROTECTED_EFFECTS",
+        "selected_source_modified": selected_source_modified,
+        "selected_source_measurement": selected_source_measurement,
+        "selected_sources": selected_sources,
+        "observed_at_utc": observed_at,
+        "completed_at_utc": _utc_now(),
+        "source_sha256": owner_observation.get("sha256"),
+        "adapter_sha256": adapter_before.get("sha256"),
         "results": results,
         "route_dispositions": dispositions,
+        "route_qualifications": qualifications,
+        "route_statuses": route_statuses,
+        "routes_invoked": [f"{module} {action}" for module, action in HANDSHAKE_ROUTES],
         "current_owner_source": owner_observation,
         "historical_worker_source": {
             "scope": "COMMITTED_WORKTREE_PROJECTION_NOT_CURRENT_OWNER_DOCUMENT",
@@ -269,6 +405,8 @@ def collect_handshake() -> dict[str, Any]:
         "hermes_bridge": "AVAILABLE" if _hermes_bridge.hermes_available else "UNAVAILABLE",
         "write_routes_exposed": len(WRITE_ROUTES),
         "read_routes_exposed": len(READ_ONLY_ROUTES),
+        "handshake_routes_inspected": len(HANDSHAKE_ROUTES),
+        "write_routes_invoked": write_routes_invoked,
     }
 
 
@@ -377,7 +515,7 @@ if FastMCP is not None:
 
     @mcp.tool()
     def spartan_handshake() -> dict[str, Any]:
-        """Perform full read/write handshake with Hermes bridge status."""
+        """Perform the read-only observational handshake with Hermes bridge status."""
         return collect_handshake()
 
     @mcp.tool()
