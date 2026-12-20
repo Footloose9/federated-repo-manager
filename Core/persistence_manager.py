@@ -42,10 +42,11 @@ class PersistenceManager:
         self._cap_frag_cache = {}
         self._morph_frag_cache = {}
     
-    def save_engine_state(self, engine, force: bool = False) -> bool:
-        """Save complete engine state to disk."""
+    def save_engine_state(self, engine, force: bool = False, allow_heavy: bool = True) -> bool:
+        """Save engine state to disk.  allow_heavy=False forces the light path
+        (cycle count + GodMode) even on a heavy-save cycle."""
         try:
-            heavy = force or (engine.cycle_count % self.save_interval == 0)
+            heavy = allow_heavy and (force or (engine.cycle_count % self.save_interval == 0))
             if heavy:
                 return self._save_heavy(engine)
             # Light path: cycle count + GodMode only (small files)

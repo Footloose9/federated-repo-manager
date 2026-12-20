@@ -127,14 +127,14 @@ class SelfActualizationEndToEndTests(unittest.TestCase):
 
             first_entries = self._read_ledger()
             self.assertEqual([e["cycle"] for e in first_entries], [1, 2, 3, 4, 5])
-            # The ledger records each cycle's own reported evidence.  Heavy
-            # persistence (every 5th cycle) consolidates dead-end synthesis AFTER
-            # that record is written, so only non-heavy cycles equal live state;
-            # every entry must still equal the result returned by its cycle.
+            # R222: heavy persistence (every 5th cycle) consolidates dead-end
+            # synthesis BEFORE evidence is measured, so the ledger, the returned
+            # result and the live persisted state all report the same fidelity.
             for entry, result in zip(first_entries, results):
                 self.assertAlmostEqual(entry["excelsior_fidelity"], entry["evidence"]["fidelity"])
                 self.assertAlmostEqual(entry["excelsior_fidelity"], result.excelsior_fidelity)
-            self.assertAlmostEqual(results[-1].excelsior_fidelity, first_entries[-1]["excelsior_fidelity"])
+            self.assertAlmostEqual(first_entries[-1]["excelsior_fidelity"], fidelity_before)
+            self.assertAlmostEqual(results[-1].excelsior_fidelity, fidelity_before)
 
         # Restart against the same persisted state: cycle count, capabilities,
         # morphisms and measured fidelity must survive; the next cycle appends

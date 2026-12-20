@@ -1659,6 +1659,15 @@ class AutonomousReconciliationEngine:
                 print(f"[Cycle {cycle}] Excelsior error: {e}", flush=True)
             print(f"[Cycle {cycle}] Excelsior done in {time.time() - t_strat:.3f}s", flush=True)
         
+        # R222: persist before measuring evidence so the heavy-save consolidation
+        # (dead-end synthesis pruning) is reflected in the result, evidence ledger
+        # and restart state alike.  The light save after event emission picks up
+        # GodMode counter and lineage updates.
+        try:
+            self._persistence.save_engine_state(self)
+        except Exception as e:
+            print(f"[PERSIST] Save warning: {e}", flush=True)
+
         # Evidence score: measured (proven) morphisms only. The relaxation
         # maximum is retained separately as a hypothesis, never as evidence.
         hypothesis_fidelity = excelsior_fidelity
@@ -1768,9 +1777,11 @@ class AutonomousReconciliationEngine:
             source_faculty="autonomous_engine",
         ))
 
-        # === PERSISTENCE: Save engine state for continuity across restarts ===
+        # === PERSISTENCE: Light save for event-updated counters/lineage ===
         try:
-            self._persistence.save_engine_state(self)
+            # Heavy state was already saved before evidence measurement; force the
+            # light path here so heavy consolidation cannot run twice in a cycle.
+            self._persistence.save_engine_state(self, allow_heavy=False)
             # Also save cycle checkpoint
             stats = {
                 'treasures': result.treasures_acquired,
