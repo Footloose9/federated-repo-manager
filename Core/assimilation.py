@@ -21,6 +21,17 @@ MAX_FILE_BYTES = 2_000_000        # skip monster dumps; ledgers distill separate
 MAX_CHARS_PER_DOC = 4000          # head distillation window
 
 
+def assimilation_roots_key(roots, max_depth=None):
+    """Stable key for the configured assimilation root set.
+
+    The persisted candidate list is only reusable while this key matches the
+    active configuration; changing roots or depth invalidates the cache.
+    """
+    norm = sorted({os.path.normcase(os.path.abspath(r)) for r in (roots or [])})
+    return json.dumps({'roots': norm, 'depth': max_depth}, sort_keys=True,
+                      separators=(',', ':'))
+
+
 def iter_knowledge_files(roots, max_files=None, max_depth=None):
     """scandir-based walk (os.walk is pathologically slow on this corpus's
     network-backed drive — 290s vs 2s for the same tree)."""
@@ -114,7 +125,25 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
     store = getattr(engine, '_assimilation_store', None)
     if store is None:
         store = engine._assimilation_store = {}
-    stats = {'scanned': 0, 'registered': 0, 'dup_hash': 0, 'dup_name': 0, 'empty': 0}
+    stats = {'scanned': 0, 'registered': 0, 'dup_hash': 0, 'dup_name': 0,
+             'empty': 0, 'unchanged': 0}
+    path_index = getattr(engine, '_assimilation_path_index', None)
+    use_index = isinstance(path_index, dict)
+
+    def remember(path, st, content_hash):
+        # Path index is an acceleration hint only; the store remains authoritative.
+        if st is None:
+            try:
+                st = os.stat(path)
+            except OSError:
+                return
+        entry = [st.st_size, st.st_mtime_ns, content_hash]
+        if path_index.get(path) != entry:
+            path_index[path] = entry
+            dirty = getattr(engine, '_assimilation_index_dirty', None)
+            if dirty is not None:
+                dirty.append(path)
+    processed = 0
     if sweep:
         if candidates is None:
             candidates = _enumerate_candidates(roots, max_depth)
@@ -122,9 +151,20 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
         if max_files is None:
             max_files = 500
         start = sweep_offset % max(1, n)
-        files = iter([candidates[(start + i) % n]
-                      for i in range(min(max_files, n))]) if n else iter([])
-        stats['next_offset'] = (start + max_files) % max(1, n)
+
+        # R230: the budget counts files that actually need distillation, not
+        # cached-unchanged skips. Once the path index is warm, one pass can
+        # stat-walk a full ring and spend all its reads on unseen/changed files.
+        def _sweep_iter():
+            pos = start
+            remaining = n
+            while remaining > 0 and processed < max_files:
+                remaining -= 1
+                p = candidates[pos]
+                pos = (pos + 1) % n
+                yield p
+            stats['next_offset'] = pos if n else 0
+        files = _sweep_iter()
         stats['total_candidates'] = n
     else:
         files = iter_knowledge_files(roots, max_files, max_depth)
@@ -133,12 +173,27 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
         stats['scanned'] += 1
         if verbose and stats['scanned'] % 2000 == 0:
             print(f"[ASSIMILATE] scanned {stats['scanned']}, registered {stats['registered']}", flush=True)
+        st = None
+        if use_index:
+            try:
+                st = os.stat(path)
+                ent = path_index.get(path)
+                if (ent and len(ent) >= 3 and ent[0] == st.st_size
+                        and ent[1] == st.st_mtime_ns and ent[2] in known_hashes):
+                    stats['dup_hash'] += 1
+                    stats['unchanged'] += 1
+                    continue
+            except OSError:
+                st = None
+        processed += 1
         rec = distill(path)
         if rec is None:
             stats['empty'] += 1
             continue
         if rec['hash'] in known_hashes:
             stats['dup_hash'] += 1
+            if use_index:
+                remember(path, st, rec['hash'])
             continue
         name = f"assimilated.{rec['title'][:80]}.{rec['hash'][:8]}"
         if name in idx:
@@ -155,6 +210,8 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
         engine.transfer_engine.register_capability(cap)
         store[name] = rec
         known_hashes.add(rec['hash'])
+        if use_index:
+            remember(path, st, rec['hash'])
         stats['registered'] += 1
     if verbose:
         print(f"[ASSIMILATE] {stats}")

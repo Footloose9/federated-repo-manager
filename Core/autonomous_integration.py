@@ -376,6 +376,12 @@ class AutonomousReconciliationEngine:
         self.NATIVE_PATH_PAIR_BUDGET = 1_000_000   # pairs composed per cycle
         self._assimilation_candidates = None    # cached estate enumeration (sorted)
         self._assimilation_enum_passes: int = 0
+        self._assimilation_enum_roots_key: str = ''  # binds cached candidates to config
+        self._assimilation_enum_dirty: bool = False
+        # R230: path -> [size, mtime_ns, hash] acceleration hint. Store is still
+        # the authority; entries only skip reads when their hash is already known.
+        self._assimilation_path_index = {}
+        self._assimilation_index_dirty = []
         self.ASSIMILATION_ENUM_REFRESH = 25     # re-enumerate estate every N passes
         # G6.4: with cycle cost down to 5-50s, one 500-file pass per 10 cycles left
         # the 228k-file estate ~48 days away at the 15-min self-drive cadence. Sweep
@@ -531,7 +537,16 @@ class AutonomousReconciliationEngine:
         caller (god_mode_continuous, system, self_drive), so tuned pacing never took
         effect. Pass explicit values only to override.
         """
-        self._assimilation_roots = list(roots)
+        from Core.assimilation import assimilation_roots_key
+        new_roots = list(roots)
+        new_key = assimilation_roots_key(new_roots, max_depth)
+        if getattr(self, '_assimilation_enum_roots_key', None) != new_key:
+            # Cached enumeration is only valid for the exact roots/depth that produced it.
+            self._assimilation_candidates = None
+            self._assimilation_enum_passes = 0
+            self._assimilation_enum_roots_key = new_key
+            self._assimilation_enum_dirty = True
+        self._assimilation_roots = new_roots
         self._assimilation_depth = max_depth
         if interval is not None:
             self.ASSIMILATION_INTERVAL = interval
@@ -1307,13 +1322,17 @@ class AutonomousReconciliationEngine:
             print(f"[Cycle {cycle}] Strategy 3.5: Incremental assimilation...", flush=True)
             t_strat = time.time()
             try:
-                from Core.assimilation import assimilate, _enumerate_candidates
+                from Core.assimilation import (assimilate, _enumerate_candidates,
+                                               assimilation_roots_key)
                 self._assimilation_enum_passes += 1
                 if (self._assimilation_candidates is None
                         or self._assimilation_enum_passes % self.ASSIMILATION_ENUM_REFRESH == 0):
                     t_enum = time.time()
                     self._assimilation_candidates = _enumerate_candidates(
                         self._assimilation_roots, self._assimilation_depth)
+                    self._assimilation_enum_roots_key = assimilation_roots_key(
+                        self._assimilation_roots, self._assimilation_depth)
+                    self._assimilation_enum_dirty = True
                     print(f"[Cycle {cycle}] Assimilation estate enumeration: "
                           f"{len(self._assimilation_candidates)} candidates "
                           f"in {time.time() - t_enum:.1f}s", flush=True)
@@ -1329,6 +1348,7 @@ class AutonomousReconciliationEngine:
                 if astats['registered'] or astats['scanned']:
                     print(f"[Cycle {cycle}] Assimilation: +{astats['registered']} knowledge caps "
                           f"(scanned {astats['scanned']}, dup {astats['dup_hash']}, "
+                          f"unchanged {astats.get('unchanged', 0)}, "
                           f"estate {astats.get('total_candidates', '?')} files, "
                           f"cursor {self._assimilation_sweep_offset}) "
                           f"in {time.time() - t_strat:.3f}s", flush=True)

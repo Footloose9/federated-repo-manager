@@ -25,6 +25,9 @@ class PersistenceManager:
         self.meta_learner_path = os.path.join(self.state_dir, "meta_learner.json")
         self.assimilation_path = os.path.join(self.state_dir, "assimilation_store.json")
         self.assimilation_cursor_path = os.path.join(self.state_dir, "assimilation_cursor.json")
+        # R230: cached estate enumeration + append-only path acceleration index.
+        self.assimilation_enum_path = os.path.join(self.state_dir, "assimilation_enum.json")
+        self.assimilation_index_path = os.path.join(self.state_dir, "assimilation_path_index.jsonl")
         self.composition_cursor_path = os.path.join(self.state_dir, "composition_cursor.json")
         self.concept_path = os.path.join(self.state_dir, "concept_store.json")
         self.recursive_programs_path = os.path.join(self.state_dir, "recursive_programs.json")
@@ -44,6 +47,53 @@ class PersistenceManager:
         self._cap_frag_cache = {}
         self._morph_frag_cache = {}
     
+    def _save_assimilation_cursor(self, engine):
+        """Persist the sweep cursor plus the cached-enumeration validity key."""
+        if not getattr(engine, '_assimilation_roots', None):
+            return
+        data = {
+            'sweep_offset': getattr(engine, '_assimilation_sweep_offset', 0),
+            'cycle_count': engine.cycle_count,
+            'enum_passes': int(getattr(engine, '_assimilation_enum_passes', 0) or 0),
+            'enum_roots_key': getattr(engine, '_assimilation_enum_roots_key', '') or '',
+        }
+        with open(self.assimilation_cursor_path, 'w') as f:
+            json.dump(data, f)
+
+    def _save_assimilation_enum(self, engine):
+        """Write the sorted candidate list only when enumeration produced a new one."""
+        if not getattr(engine, '_assimilation_enum_dirty', False):
+            return
+        candidates = getattr(engine, '_assimilation_candidates', None)
+        if candidates is None:
+            return
+        tmp = self.assimilation_enum_path + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump({'schema': 'assimilation_enum_v1', 'candidates': candidates}, f,
+                      ensure_ascii=False)
+        os.replace(tmp, self.assimilation_enum_path)
+        engine._assimilation_enum_dirty = False
+
+    def _flush_assimilation_path_index(self, engine):
+        """Append dirty path->(size, mtime_ns, hash) entries, then clear the dirty list."""
+        dirty = getattr(engine, '_assimilation_index_dirty', None)
+        if not dirty:
+            return
+        index = getattr(engine, '_assimilation_path_index', None) or {}
+        rows = []
+        for path in dirty:
+            entry = index.get(path)
+            if not entry or len(entry) < 3:
+                continue
+            rows.append(json.dumps({'path': path, 'size': entry[0],
+                                    'mtime_ns': entry[1], 'hash': entry[2]},
+                                   ensure_ascii=False))
+        if rows:
+            with open(self.assimilation_index_path, 'a', encoding='utf-8', newline='\n') as f:
+                for row in rows:
+                    f.write(row + '\n')
+        engine._assimilation_index_dirty = []
+
     def save_engine_state(self, engine, force: bool = False, allow_heavy: bool = True) -> bool:
         """Save engine state to disk.  allow_heavy=False forces the light path
         (cycle count + GodMode) even on a heavy-save cycle."""
@@ -54,11 +104,12 @@ class PersistenceManager:
             # Light path: cycle count + GodMode only (small files)
             with open(self.cycle_count_path, 'w') as f:
                 json.dump({'cycle_count': engine.cycle_count}, f)
-            # Assimilation sweep cursor: estate-wide convergence must survive restarts.
+            # Assimilation sweep cursor + cached enumeration + path index:
+            # estate-wide convergence must survive restarts without re-reading.
             if getattr(engine, '_assimilation_roots', None):
-                with open(self.assimilation_cursor_path, 'w') as f:
-                    json.dump({'sweep_offset': getattr(engine, '_assimilation_sweep_offset', 0),
-                               'cycle_count': engine.cycle_count}, f)
+                self._save_assimilation_cursor(engine)
+                self._save_assimilation_enum(engine)
+                self._flush_assimilation_path_index(engine)
             # Native-path composition cursor: bounded rotating sweep resumes across rests.
             if hasattr(engine, 'transfer_engine'):
                 with open(self.composition_cursor_path, 'w') as f:
@@ -376,6 +427,9 @@ class PersistenceManager:
                 with open(self.assimilation_path, 'w', encoding='utf-8') as f:
                     json.dump(assim_store, f, ensure_ascii=False)
                 print(f"[PERSIST] Saved assimilation store: {len(assim_store)} records")
+            self._save_assimilation_cursor(engine)
+            self._save_assimilation_enum(engine)
+            self._flush_assimilation_path_index(engine)
 
             concept_dict = getattr(engine, '_concept_dictionary', None)
             if concept_dict:
@@ -581,9 +635,46 @@ class PersistenceManager:
                     with open(self.assimilation_cursor_path, 'r', encoding='utf-8') as f:
                         cur = json.load(f)
                     engine._assimilation_sweep_offset = int(cur.get('sweep_offset', 0))
+                    engine._assimilation_enum_passes = int(cur.get('enum_passes', 0) or 0)
+                    engine._assimilation_enum_roots_key = cur.get('enum_roots_key', '') or ''
                     print(f"[PERSIST] Restored assimilation sweep cursor: {engine._assimilation_sweep_offset}")
                 except (OSError, ValueError, TypeError) as e:
                     print(f"[PERSIST] Assimilation cursor restore skipped: {e}")
+            if os.path.exists(self.assimilation_enum_path):
+                try:
+                    with open(self.assimilation_enum_path, 'r', encoding='utf-8') as f:
+                        enum_data = json.load(f)
+                    cands = enum_data.get('candidates')
+                    if isinstance(cands, list):
+                        engine._assimilation_candidates = [str(c) for c in cands]
+                    engine._assimilation_enum_dirty = False
+                    print(f"[PERSIST] Restored assimilation candidates: {len(engine._assimilation_candidates or [])}")
+                except (OSError, ValueError, TypeError) as e:
+                    print(f"[PERSIST] Assimilation candidate cache restore skipped: {e}")
+            if os.path.exists(self.assimilation_index_path):
+                try:
+                    idx = {}
+                    with open(self.assimilation_index_path, 'r', encoding='utf-8') as f:
+                        for line in f:
+                            line = line.strip()
+                            if not line:
+                                continue
+                            try:
+                                row = json.loads(line)
+                            except ValueError:
+                                continue
+                            path = row.get('path')
+                            size = row.get('size')
+                            mtime = row.get('mtime_ns')
+                            content_hash = row.get('hash')
+                            if (isinstance(path, str) and isinstance(size, int)
+                                    and isinstance(mtime, int) and isinstance(content_hash, str)):
+                                idx[path] = [size, mtime, content_hash]
+                    engine._assimilation_path_index = idx
+                    engine._assimilation_index_dirty = []
+                    print(f"[PERSIST] Restored assimilation path index: {len(idx)} paths")
+                except OSError as e:
+                    print(f"[PERSIST] Assimilation path index restore skipped: {e}")
             # Restore the native-path composition sweep cursor (same rotation contract).
             if os.path.exists(self.composition_cursor_path):
                 try:
