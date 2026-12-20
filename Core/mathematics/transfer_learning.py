@@ -73,7 +73,12 @@ class CapabilityMorphism:
         If self: A -> B and other: B -> C, returns A -> C.
         Fidelity multiplies (information loss compounds).
         """
-        if self.target_capability != other.source_capability:
+        # Capability identity in this kernel is the NAME: morphisms are keyed and
+        # matched by name everywhere (find_morphisms, register, persistence). Same
+        # name with a re-registered or reconstructed Capability object (different
+        # description/version) is the same junction and MUST compose; a genuinely
+        # different name must still refuse.
+        if self.target_capability.name != other.source_capability.name:
             raise ValueError("Capability morphisms do not compose: target != source")
         
         def composed_transfer(x: Any) -> Any:

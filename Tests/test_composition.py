@@ -74,3 +74,45 @@ class CompositionQualification(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+def test_compose_matches_by_name_not_object_identity():
+    """Regression: same-name re-registered Capability objects must compose.
+    Kernel identity primitive is the capability name (find_morphisms, register,
+    persistence all key on .name); compose() must be consistent or run_cycle dies."""
+    from Core.mathematics.transfer_learning import (
+        Capability, CapabilityMorphism, TransferDirection)
+    a = Capability(name="A", faculty="f", description="a", input_contract="i",
+                   output_contract="o", requires=(), provides=(), version="1")
+    b_v1 = Capability(name="B", faculty="f", description="b", input_contract="i",
+                      output_contract="o", requires=(), provides=(), version="1")
+    b_v2 = Capability(name="B", faculty="f2", description="b-re-registered",
+                      input_contract="i", output_contract="o", requires=(),
+                      provides=(), version="2")
+    c = Capability(name="C", faculty="f", description="c", input_contract="i",
+                   output_contract="o", requires=(), provides=(), version="1")
+    m1 = CapabilityMorphism(source_capability=a, target_capability=b_v1,
+                            direction=TransferDirection.FORWARD,
+                            transfer_function=lambda x: x, fidelity=0.8)
+    m2 = CapabilityMorphism(source_capability=b_v2, target_capability=c,
+                            direction=TransferDirection.FORWARD,
+                            transfer_function=lambda x: x, fidelity=0.5)
+    composed = m1.compose(m2)  # must not raise despite b_v1 != b_v2 as objects
+    assert composed.source_capability.name == "A"
+    assert composed.target_capability.name == "C"
+    assert abs(composed.fidelity - 0.4) < 1e-9
+
+
+def test_compose_refuses_genuinely_different_names():
+    import pytest
+    from Core.mathematics.transfer_learning import (
+        Capability, CapabilityMorphism, TransferDirection)
+    mk = lambda n: Capability(name=n, faculty="f", description=n, input_contract="i",
+                              output_contract="o", requires=(), provides=(), version="1")
+    m1 = CapabilityMorphism(source_capability=mk("A"), target_capability=mk("B"),
+                            direction=TransferDirection.FORWARD,
+                            transfer_function=lambda x: x, fidelity=0.8)
+    m2 = CapabilityMorphism(source_capability=mk("X"), target_capability=mk("C"),
+                            direction=TransferDirection.FORWARD,
+                            transfer_function=lambda x: x, fidelity=0.5)
+    with pytest.raises(ValueError):
+        m1.compose(m2)
