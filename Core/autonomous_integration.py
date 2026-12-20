@@ -368,6 +368,11 @@ class AutonomousReconciliationEngine:
         self._assimilation_roots: List[str] = []
         self._assimilation_depth: Optional[int] = None
         self._assimilation_sweep_offset: int = 0  # rotating cursor; wraps, idempotent
+        # Native path composition: bounded rotating sweep over the pair space
+        # (snapshot edge x edges leaving its target). Persisted like the
+        # assimilation cursor so coverage resumes across restarts.
+        self._composition_sweep_offset: int = 0
+        self.NATIVE_PATH_PAIR_BUDGET = 1_000_000   # pairs composed per cycle
         self._assimilation_candidates = None    # cached estate enumeration (sorted)
         self._assimilation_enum_passes: int = 0
         self.ASSIMILATION_ENUM_REFRESH = 25     # re-enumerate estate every N passes
@@ -393,7 +398,15 @@ class AutonomousReconciliationEngine:
         self._initialize_framework()
     
     def _compose_native_paths(self) -> Dict[str, Any]:
-        """Compose one structural layer of adjacent native morphism paths.
+        """Compose adjacent native morphism paths as a bounded rotating sweep.
+
+        The pair space (every edge of the morphism snapshot paired with each
+        edge leaving its target) is walked from a persisted cursor with a fixed
+        pair budget, wrapping around the snapshot so coverage is deterministic
+        and complete over time. A full-space walk per cycle is what exploded
+        in vivo: 34M-75M pairs per cycle (minutes of CPU) plus hundreds of
+        thousands of duplicate composites registered per cycle, which fed the
+        next cycle's pair space.
 
         The morphism graph is snapshotted before composition, so newly
         registered composites become eligible only at the next activity boundary
@@ -409,37 +422,72 @@ class AutonomousReconciliationEngine:
         for morph in snapshot:
             by_source.setdefault(morph.source_capability.name, []).append(morph)
 
+        via_lists = [by_source.get(first.target_capability.name, ()) for first in snapshot]
+        total_pairs = sum(len(v) for v in via_lists)
+        budget = int(getattr(self, "NATIVE_PATH_PAIR_BUDGET", 1_000_000))
+        offset = (int(getattr(self, "_composition_sweep_offset", 0)) % total_pairs) if total_pairs else 0
+
         considered = 0
         candidates: Dict[Tuple[str, str], Tuple[CapabilityMorphism, List[str]]] = {}
         failures: List[Dict[str, Any]] = []
-        for first in snapshot:
-            via = first.target_capability.name
-            for second in by_source.get(via, ()):
-                considered += 1
+
+        if snapshot and total_pairs:
+            # Locate the snapshot edge and in-edge position the cursor points at.
+            cursor_left = offset
+            start_i = 0
+            for idx, vl in enumerate(via_lists):
+                if cursor_left < len(vl):
+                    start_i = idx
+                    break
+                cursor_left -= len(vl)
+            else:
+                start_i, cursor_left = 0, 0
+
+            i = start_i
+            j = cursor_left
+            n = len(snapshot)
+            processed = 0
+            while processed < budget and processed < total_pairs:
+                first = snapshot[i]
+                via = first.target_capability.name
+                vl = via_lists[i]
                 source = first.source_capability.name
-                target = second.target_capability.name
-                if source == target:
-                    continue
-                try:
-                    composed = first.compose(second)
-                except Exception as exc:
-                    failures.append({
-                        "source": source,
-                        "via": via,
-                        "target": target,
-                        "error": f"{type(exc).__name__}: {exc}",
-                    })
-                    continue
-                key = (source, target)
-                previous = candidates.get(key)
-                if previous is None or composed.fidelity > previous[0].fidelity:
-                    candidates[key] = (composed, [source, via, target])
+                while j < len(vl) and processed < budget:
+                    second = vl[j]
+                    considered += 1
+                    processed += 1
+                    j += 1
+                    target = second.target_capability.name
+                    if source == target:
+                        continue
+                    try:
+                        composed = first.compose(second)
+                    except Exception as exc:
+                        failures.append({
+                            "source": source,
+                            "via": via,
+                            "target": target,
+                            "error": f"{type(exc).__name__}: {exc}",
+                        })
+                        continue
+                    key = (source, target)
+                    previous = candidates.get(key)
+                    if previous is None or composed.fidelity > previous[0].fidelity:
+                        candidates[key] = (composed, [source, via, target])
+                i += 1
+                if i >= n:
+                    i = 0
+                j = 0
+            self._composition_sweep_offset = (offset + processed) % total_pairs
 
         registered = 0
         skipped = 0
         for (source, target), (composed, path) in candidates.items():
             existing = self.transfer_engine.find_morphisms(source, target)
-            best_existing = max((m.fidelity for m in existing if m.proven), default=0.0)
+            # Compare against evidence AND existing hypotheses: re-registering an
+            # identical composite every cycle was the duplicate-growth engine.
+            # (Selection still outranks hypotheses by evidence - find_best_morphism.)
+            best_existing = max((m.fidelity for m in existing), default=0.0)
             if existing and best_existing >= composed.fidelity:
                 skipped += 1
                 continue

@@ -25,6 +25,7 @@ class PersistenceManager:
         self.meta_learner_path = os.path.join(self.state_dir, "meta_learner.json")
         self.assimilation_path = os.path.join(self.state_dir, "assimilation_store.json")
         self.assimilation_cursor_path = os.path.join(self.state_dir, "assimilation_cursor.json")
+        self.composition_cursor_path = os.path.join(self.state_dir, "composition_cursor.json")
         self.concept_path = os.path.join(self.state_dir, "concept_store.json")
         self.recursive_programs_path = os.path.join(self.state_dir, "recursive_programs.json")
         self.cycle_count_path = os.path.join(self.state_dir, "cycle_count.json")
@@ -57,6 +58,11 @@ class PersistenceManager:
             if getattr(engine, '_assimilation_roots', None):
                 with open(self.assimilation_cursor_path, 'w') as f:
                     json.dump({'sweep_offset': getattr(engine, '_assimilation_sweep_offset', 0),
+                               'cycle_count': engine.cycle_count}, f)
+            # Native-path composition cursor: bounded rotating sweep resumes across rests.
+            if hasattr(engine, 'transfer_engine'):
+                with open(self.composition_cursor_path, 'w') as f:
+                    json.dump({'sweep_offset': getattr(engine, '_composition_sweep_offset', 0),
                                'cycle_count': engine.cycle_count}, f)
             god_mode = getattr(engine, '_god_mode', None)
             if god_mode and hasattr(god_mode, '_state'):
@@ -162,6 +168,10 @@ class PersistenceManager:
                         del morphs[source]
         for n in dead:
             del idx[n]
+        # morphisms were mutated directly: drop the reverse target index.
+        invalidate = getattr(engine.transfer_engine, 'invalidate_target_index', None)
+        if invalidate:
+            invalidate()
         return len(dead), pruned_morphs
 
     def _save_heavy(self, engine) -> bool:
@@ -425,6 +435,9 @@ class PersistenceManager:
                     print(f"[PERSIST] Snapshot restore failed, falling back to JSON: {e}")
                     engine.transfer_engine.capability_index = {}
                     engine.transfer_engine.morphisms = {}
+                    invalidate = getattr(engine.transfer_engine, 'invalidate_target_index', None)
+                    if invalidate:
+                        invalidate()
 
             # Load capabilities into transfer_engine
             if not snapshot_ok and os.path.exists(self.capabilities_path):
@@ -571,6 +584,15 @@ class PersistenceManager:
                     print(f"[PERSIST] Restored assimilation sweep cursor: {engine._assimilation_sweep_offset}")
                 except (OSError, ValueError, TypeError) as e:
                     print(f"[PERSIST] Assimilation cursor restore skipped: {e}")
+            # Restore the native-path composition sweep cursor (same rotation contract).
+            if os.path.exists(self.composition_cursor_path):
+                try:
+                    with open(self.composition_cursor_path, 'r', encoding='utf-8') as f:
+                        ccur = json.load(f)
+                    engine._composition_sweep_offset = int(ccur.get('sweep_offset', 0))
+                    print(f"[PERSIST] Restored composition sweep cursor: {engine._composition_sweep_offset}")
+                except (OSError, ValueError, TypeError) as e:
+                    print(f"[PERSIST] Composition cursor restore skipped: {e}")
 
             # Restore concept dictionary (deterministic SCM layer)
             if os.path.exists(self.concept_path):

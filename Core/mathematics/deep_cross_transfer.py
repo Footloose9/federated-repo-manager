@@ -463,15 +463,20 @@ class FabricaUltimaSynthesizer(Generic[T]):
             # Proven components live in the backing TransferEngine (the
             # registry's own flat dict only holds what it registered itself).
             _engine = getattr(self.transfer_registry, 'transfer_engine', None)
-            _engine_morphs = getattr(_engine, 'morphisms', {}) if _engine else {}
-            _flat = []
-            for v in _engine_morphs.values():
-                _flat.extend(v if isinstance(v, list) else [v])
-            components = [
-                m for m in _flat
-                if getattr(m.target_capability, 'name', None) == cap.name
-                and getattr(m, 'proven', False)
-            ]
+            if _engine is not None and hasattr(_engine, 'find_morphisms_to'):
+                # Indexed inbound lookup: O(in-degree). Previously this flattened
+                # the entire morphism store for every capability of every attempt,
+                # which made synthesis O(|morphisms|) per call (~1.4B iterations
+                # per cycle once the store passed ~400k).
+                components = _engine.find_morphisms_to(cap.name, proven_only=True)
+            else:
+                _engine_morphs = getattr(_engine, 'morphisms', {}) if _engine else {}
+                components = []
+                for v in _engine_morphs.values():
+                    for m in (v if isinstance(v, list) else [v]):
+                        if (getattr(m.target_capability, 'name', None) == cap.name
+                                and getattr(m, 'proven', False)):
+                            components.append(m)
             if not components:
                 continue
             parent = max(components, key=lambda m: m.fidelity)

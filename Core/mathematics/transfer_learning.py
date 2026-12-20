@@ -132,6 +132,13 @@ class TransferEngine:
         self.morphisms: dict[str, list[CapabilityMorphism]] = {}  # source_name -> [morphisms]
         self.capability_index: dict[str, Capability] = {}  # name -> capability
         self.transfer_history: list[CapabilityTransfer] = []
+        # Reverse index: target_name -> [morphisms]. Built lazily on the first
+        # inbound lookup and kept current by register_morphism. Callers that
+        # mutate ``morphisms`` directly (pruning, reloads) must call
+        # invalidate_target_index(). Proven status is read at lookup time
+        # because metadata['proven'] is set in place by the exercise step.
+        self._target_index: Optional[dict[str, list[CapabilityMorphism]]] = None
+        self._target_index_source = None
     
     def register_capability(self, capability: Capability) -> None:
         """Register a capability in the engine."""
@@ -143,9 +150,37 @@ class TransferEngine:
         if source_name not in self.morphisms:
             self.morphisms[source_name] = []
         self.morphisms[source_name].append(morphism)
+        if self._target_index is not None:
+            self._target_index.setdefault(morphism.target_capability.name, []).append(morphism)
         # Also register capabilities
         self.register_capability(morphism.source_capability)
         self.register_capability(morphism.target_capability)
+
+    def invalidate_target_index(self) -> None:
+        """Drop the lazy reverse index after direct mutation of ``morphisms``."""
+        self._target_index = None
+        self._target_index_source = None
+
+    def _get_target_index(self) -> dict[str, list[CapabilityMorphism]]:
+        if self._target_index is None or self._target_index_source is not self.morphisms:
+            index: dict[str, list[CapabilityMorphism]] = {}
+            for morph_list in self.morphisms.values():
+                for morphism in morph_list:
+                    index.setdefault(morphism.target_capability.name, []).append(morphism)
+            self._target_index = index
+            self._target_index_source = self.morphisms
+        return self._target_index
+
+    def find_morphisms_to(self, target_name: str, proven_only: bool = False) -> list[CapabilityMorphism]:
+        """Inbound morphisms into ``target_name``, in registration order.
+
+        O(in-degree) through the reverse index instead of flattening the whole
+        morphism store (was O(|morphisms|) per lookup in cross-faculty synthesis).
+        """
+        hits = self._get_target_index().get(target_name, [])
+        if proven_only:
+            return [m for m in hits if m.proven]
+        return list(hits)
     
     def find_morphisms(self, source_name: str, target_name: str) -> list[CapabilityMorphism]:
         """Find all morphisms from source to target capability."""
