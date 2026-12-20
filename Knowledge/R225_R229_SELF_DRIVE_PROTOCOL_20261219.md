@@ -139,12 +139,20 @@ The elevated promotion step is packaged in version control:
 - `self_drive_status.json` heartbeat, `self_drive_trend.jsonl` line (cycle 228),
   `treasure_monster_ledger.jsonl` cycle-228 entry, and `cycle_count.json` (228)
   agree; next scheduled slot is 2026-12-20T00:09:02.
-- Caveat: cycle 228 ran with the concurrent actor's uncommitted G6.4 pacing
-  changes in the working tree (`ASSIMILATION_INTERVAL=1`,
-  `ASSIMILATION_FILE_BUDGET=5000`), which raised the per-cycle assimilation
-  budget and explains the larger proven-morphism population; those files remain
-  untouched by R228. Cycle 227 was advanced by a non-scheduled cycle between
+- Baseline caveat: the concurrent actor's G6.4/G6.5 commit `6462f98` landed at
+  23:49:19 ET, before cycle 228 started. It changed `Core/autonomous_integration.py`
+  pacing (`ASSIMILATION_INTERVAL=1`, `ASSIMILATION_FILE_BUDGET=5000`) and removed
+  the exercise backlog ceiling, so cycle 228 is the first data point on the new
+  baseline; the measured-fidelity change from 0.6220 (cycle 226) to 0.5717
+  (cycle 228) must be read against that change, not as ordinary drift. R228 did
+  not touch those files. Cycle 227 was advanced by a non-scheduled cycle between
   23:40 and 23:54; no overlapping driver was present at the 23:54 start.
+- Open configuration drift (found 23:58 ET): G6.5 changed
+  `Scripts/Register-SelfDriveTask.ps1` and the exported XML to
+  `ExecutionTimeLimit PT0S`, while the live task registered at 23:45 remains
+  `ExecutionTimeLimit PT45M`. Resolve before the next elevated re-registration;
+  the task-level limit is the only external liveness bound on a driver whose
+  internal PowerShell scan timeout was just removed.
 - R229 review checkpoint is scheduled autonomously for 2026-12-20T02:10:00-05:00
   (Hermes cron job `bbb3bbaf3cef`) after at least 8 S4U cycles; it will write
   `Knowledge/R229_AUTONOMY_REVIEW_20261220.md` and commit only Knowledge files.
