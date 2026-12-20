@@ -1,7 +1,7 @@
 """Sweep-cursor tests for Core.assimilation (estate-wide convergence)."""
 import os, sys, tempfile, importlib, unittest
 
-sys.path.insert(0, r"C:\Users\iamhu\FabricaUltima")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 class _TE:

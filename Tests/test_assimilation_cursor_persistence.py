@@ -1,7 +1,7 @@
 """Assimilation sweep-cursor persistence: convergence survives restarts."""
 import json, os, sys, tempfile
 
-sys.path.insert(0, r"C:\Users\iamhu\FabricaUltima")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 class _StubEngine:
