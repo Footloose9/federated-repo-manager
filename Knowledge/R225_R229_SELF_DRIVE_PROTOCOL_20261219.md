@@ -112,3 +112,20 @@ The elevated promotion step is packaged in version control:
   the exported `Scripts/BlueprintGenesis-M001-SelfDrive-Autonomous.xml`.
 - Pre-R228 Interactive baseline XML is preserved at
   `Scripts/BlueprintGenesis-M001-SelfDrive-Autonomous.pre-r228.xml`.
+
+## R228 registration completed (2026-12-19 23:45 ET)
+
+- Owner-approved elevation (UAC) ran `Scripts/Register-SelfDriveTask.ps1` at
+  23:44:56-23:45:10 ET; transcript shows `Mode: Registered`, `State: Ready`,
+  `LogonType: S4U`, `UserId: iamhu`, `StartBoundary: 2026-12-19T22:09:02-05:00`,
+  `RepetitionInterval: PT15M`, `MultipleInstances: IgnoreNew`,
+  `ExecutionTimeLimit: PT45M`, `RestartCount: 3`, `RestartInterval: PT1M`.
+- Exported task XML `Scripts/BlueprintGenesis-M001-SelfDrive-Autonomous.xml`
+  shows `<LogonType>S4U</LogonType>`, `<RestartOnFailure><Count>3</Count>
+  <Interval>PT1M</Interval></RestartOnFailure>` and remains tracked beside the
+  pre-R228 Interactive baseline.
+- Live state at 23:45 ET: cycle 226 completed by scheduled runs 220->221->223->226
+  after the 22:54 takeover; `cycle_count.json` = 226; trend has 4 entries;
+  next scheduled slot 23:54:02 ET is the first S4U-attributed run.
+- Pre-existing uncommitted G6.4 changes by another actor (`Core/autonomous_integration.py`,
+  `Tests/test_assimilation_pacing.py`) were left untouched and are not part of R228.
