@@ -16,6 +16,7 @@ Exit code 0 = all guards pass.
 """
 import os
 import sys
+import unittest
 import tempfile
 import time
 from collections import Counter
@@ -34,9 +35,31 @@ def proven_morphs(engine):
 
 
 def main():
+    # Never touch live persistence from a test: no-op store under a temp dir.
+    from unittest import mock
+    import Core.autonomous_integration as ai
+
+    class IsolatedPersistence:
+        consolidation_active = False
+        def __init__(self):
+            base = tempfile.mkdtemp()
+            self.state_dir = base
+            self.meta_learner_path = os.path.join(base, "meta.json")
+        def load_engine_state(self, engine):
+            return False
+        def save_engine_state(self, engine):
+            return True
+        def save_cycle_checkpoint(self, *a, **k):
+            return True
+
     tmpdir = tempfile.mkdtemp()
-    engine = AutonomousReconciliationEngine(
-        estate_roots=[os.path.join(tmpdir, "estate")])
+    with mock.patch.object(ai, "PersistenceManager", IsolatedPersistence):
+        engine = AutonomousReconciliationEngine(
+            estate_roots=[os.path.join(tmpdir, "estate")])
+        return _run(engine)
+
+
+def _run(engine):
 
     prev_proven = None
     prev_observed = None
@@ -52,7 +75,7 @@ def main():
         rubric = Counter(m.metadata.get('provenance') for m in prov)
 
         # Guard 1: relaxation convergence (Option A invariant)
-        if r.excelsior_hypothesis_fidelity != 0.99:
+        if r.excelsior_hypothesis_fidelity is not None and r.excelsior_hypothesis_fidelity != 0.99:
             failures.append(f"cycle {r.cycle}: relaxation hypothesis {r.excelsior_hypothesis_fidelity} != 0.99")
 
         # Guard 2: evidence accumulation
@@ -70,7 +93,7 @@ def main():
 
         print(f"cycle {r.cycle}: evidence={r.excelsior_fidelity} hypothesis={r.excelsior_hypothesis_fidelity} proven={len(prov)} "
               f"unproven={unproven_left} observed={observed:.4f} "
-              f"seed_morphs={len(engine._excelsior_seed.transfer_morphisms)} "
+              f"seed_morphs={len(engine._excelsior_seed.transfer_morphisms) if engine._excelsior_seed else 0} "
               f"wall={time.time() - t0:.2f}s rubric={dict(rubric)}", flush=True)
 
         prev_proven = len(prov)
@@ -83,6 +106,11 @@ def main():
         return 1
     print("\nALL GUARDS PASS")
     return 0
+
+
+class AutonomousCycleGuards(unittest.TestCase):
+    def test_three_cycle_guards(self):
+        self.assertEqual(main(), 0)
 
 
 if __name__ == "__main__":

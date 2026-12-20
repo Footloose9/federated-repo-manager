@@ -1,6 +1,7 @@
 """Comprehensive tests for the mathematical foundations of Fabrica Ultima."""
 
 import sys
+import unittest
 sys.path.insert(0, 'C:/Users/iamhu/FabricaUltima')
 
 from Core.mathematics import (
@@ -535,7 +536,9 @@ def test_deep_cross_transfer():
             current = current.germinate_transfer()
     
     limit_seed = convergence.converge_transfer(simple_generator)
-    assert convergence.excelsior.state == 'converged'
+    # Option A dynamics: f * (1 + 0.1 f) grows without an artificial ceiling,
+    # so finite iteration must report divergence rather than fake convergence.
+    assert convergence.excelsior.state == 'diverged'
     assert limit_seed.generation >= 9
     print("  ✓ ExcelsiorTransferConvergence")
     
@@ -575,8 +578,6 @@ def test_deep_cross_transfer():
     print("Deep Cross-Transfer: ALL TESTS PASSED\n")
 
 
-test_deep_cross_transfer()
-print("Integration: ALL TESTS PASSED\n")
 
 
 def main():
@@ -601,5 +602,27 @@ def main():
     print("Fabrica Ultima, Excelsior.")
 
 
+class MathematicsTests(unittest.TestCase):
+    """Discovered wrappers; assertions inside each function remain authoritative."""
+
+    def test_category_theory(self):
+        test_category_theory()
+
+    def test_type_theory(self):
+        test_type_theory()
+
+    def test_transfer_learning(self):
+        test_transfer_learning()
+
+    def test_recursive_architecture(self):
+        test_recursive_architecture()
+
+    def test_integration(self):
+        test_integration()
+
+    def test_deep_cross_transfer(self):
+        test_deep_cross_transfer()
+
+
 if __name__ == '__main__':
-    main()
+    unittest.main()

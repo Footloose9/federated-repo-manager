@@ -1,5 +1,5 @@
 """Sweep-cursor tests for Core.assimilation (estate-wide convergence)."""
-import os, sys, tempfile, importlib
+import os, sys, tempfile, importlib, unittest
 
 sys.path.insert(0, r"C:\Users\iamhu\FabricaUltima")
 
@@ -78,8 +78,16 @@ def test_legacy_head_mode_unchanged():
         assert st["scanned"] == 3 and "next_offset" not in st
 
 
+class AssimilationSweepTests(unittest.TestCase):
+    def test_sweep_converges_over_whole_tree(self):
+        test_sweep_converges_over_whole_tree()
+
+    def test_sweep_offset_wraps(self):
+        test_sweep_offset_wraps()
+
+    def test_legacy_head_mode_unchanged(self):
+        test_legacy_head_mode_unchanged()
+
+
 if __name__ == "__main__":
-    test_sweep_converges_over_whole_tree()
-    test_sweep_offset_wraps()
-    test_legacy_head_mode_unchanged()
-    print("ALL SWEEP TESTS PASSED")
+    unittest.main()
