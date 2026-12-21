@@ -52,7 +52,18 @@ def _revalidate_rehydrated(engine):
                     and (md.get("proven") or md.get("acceptance_state") == "accepted")):
                 checked += 1
                 try:
-                    ok, fid, meta = independent_acceptance_check(m, cycle)
+                    ev_fn = getattr(engine, "_acceptance_task_evidence", None)
+                    tasks = ev_fn() if callable(ev_fn) else None
+                    if not tasks:
+                        from Core.autonomous_integration import task_evidence_from_estate_roots
+                        tasks = task_evidence_from_estate_roots(
+                            getattr(engine, "estate_roots", None), limit=5)
+                    if tasks:
+                        ok, fid, meta = independent_acceptance_check(
+                            m, cycle, task_evidence=tasks)
+                    else:
+                        # Empty evidence must not mask persisted task evidence.
+                        ok, fid, meta = independent_acceptance_check(m, cycle)
                 except Exception as e:
                     ok, fid, meta = False, None, {"acceptance_reason": f"exception:{e}"}
                 same = ok and fid is not None and abs(float(fid) - float(m.fidelity)) <= 1e-9
