@@ -11,6 +11,76 @@ from datetime import datetime
 from Core.mathematics.transfer_learning import Capability, CapabilityMorphism, TransferDirection
 
 
+def _rehydrate_morphism(CM, TD, source, target, direction, fidelity, metadata, identity):
+    """Build a morphism from persisted metadata, restoring only declarative specs."""
+    from Core.mathematics.transfer_spec import compile_spec
+    md = dict(metadata or {})
+    fn = compile_spec(md.get("transfer_spec"))
+    if fn is None:
+        # Legacy lambda without a recoverable declaration: terminal, never re-queued.
+        md["proven"] = False
+        md["acceptance_state"] = "rejected"
+        md["provenance"] = md.get("provenance") or "unrehydratable"
+        md["rehydration_status"] = "unrehydratable"
+        md["acceptance_reason"] = "no_recoverable_spec"
+        fn = identity
+    else:
+        md["rehydration_status"] = "rehydrated"
+    return CM(source_capability=source, target_capability=target,
+              direction=TD(direction), transfer_function=fn,
+              fidelity=fidelity, metadata=md)
+
+
+def _revalidate_rehydrated(engine):
+    """Re-run independent acceptance after rehydration; never trust old claims."""
+    try:
+        from Core.autonomous_integration import independent_acceptance_check
+        from dataclasses import replace as _dc_replace
+    except Exception as e:
+        print(f"[PERSIST] Rehydration revalidation unavailable: {e}")
+        return
+    te = getattr(engine, "transfer_engine", None)
+    if te is None:
+        return
+    cycle = int(getattr(engine, "cycle_count", 0) or 0)
+    checked = accepted = rejected = 0
+    for src_name, morph_list in list(getattr(te, "morphisms", {}).items()):
+        new_list = []
+        for m in morph_list:
+            md = m.metadata or {}
+            if (md.get("rehydration_status") == "rehydrated"
+                    and (md.get("proven") or md.get("acceptance_state") == "accepted")):
+                checked += 1
+                try:
+                    ok, fid, meta = independent_acceptance_check(m, cycle)
+                except Exception as e:
+                    ok, fid, meta = False, None, {"acceptance_reason": f"exception:{e}"}
+                same = ok and fid is not None and abs(float(fid) - float(m.fidelity)) <= 1e-9
+                if same:
+                    accepted += 1
+                    m2 = _dc_replace(m, metadata={
+                        **md, **meta, "acceptance_state": "accepted", "proven": True,
+                        "provenance": md.get("provenance", "independent-acceptance"),
+                        "rehydration_status": "rehydrated",
+                        "rehydrated_acceptance": "reproduced"})
+                else:
+                    rejected += 1
+                    m2 = _dc_replace(m, metadata={
+                        **md, **meta, "acceptance_state": "rejected", "proven": False,
+                        "provenance": "rehydration-rejected",
+                        "rehydration_status": "rehydrated",
+                        "rehydrated_acceptance": "failed"})
+                new_list.append(m2)
+            else:
+                new_list.append(m)
+        te.morphisms[src_name] = new_list
+    invalidate = getattr(te, "invalidate_target_index", None)
+    if invalidate:
+        invalidate()
+    if checked:
+        print(f"[PERSIST] Rehydration acceptance: checked {checked}, reproduced {accepted}, rejected {rejected}")
+
+
 class PersistenceManager:
     """Manages persistence of the autonomous engine state."""
     
@@ -484,7 +554,7 @@ class PersistenceManager:
                         snap = pickle.load(f)
                     from Core.mathematics.transfer_learning import CapabilityMorphism as _CM, TransferDirection as _TD
                     engine.transfer_engine.capability_index = dict(snap['capabilities'])
-                    identity = lambda x: x  # placeholder transfer function, same as JSON path
+                    identity = lambda x: x  # only for legacy records without a spec
                     TD = _TD
                     CM = _CM
                     idx = engine.transfer_engine.capability_index
@@ -493,9 +563,7 @@ class PersistenceManager:
                         source = idx.get(s_name)
                         target = idx.get(t_name)
                         if source and target:
-                            register(CM(source_capability=source, target_capability=target,
-                                        direction=TD(d), transfer_function=identity,
-                                        fidelity=fid, metadata=md))
+                            register(_rehydrate_morphism(CM, TD, source, target, d, fid, md, identity))
                     loaded = True
                     snapshot_ok = True
                     print(f"[PERSIST] Snapshot restore: {len(idx)} capabilities, {len(snap['morphs'])} morphisms")
@@ -535,17 +603,16 @@ class PersistenceManager:
                     target = engine.transfer_engine.capability_index.get(data['target'])
                     if source and target:
                         from Core.mathematics.transfer_learning import CapabilityMorphism, TransferDirection
-                        morph = CapabilityMorphism(
-                            source_capability=source,
-                            target_capability=target,
-                            direction=TransferDirection(data['direction']),
-                            transfer_function=lambda x: x,  # placeholder
-                            fidelity=data['fidelity'],
-                            metadata=data.get('metadata', {}),
-                        )
+                        morph = _rehydrate_morphism(
+                            CapabilityMorphism, TransferDirection, source, target,
+                            data['direction'], data['fidelity'], data.get('metadata', {}),
+                            lambda x: x)
                         engine.transfer_engine.register_morphism(morph)
                 loaded = True
                 print(f"[PERSIST] Loaded {len(morphs_data)} morphisms")
+
+            # Re-run independent acceptance on every rehydrated accepted claim.
+            _revalidate_rehydrated(engine)
             
             # Load meta-learner
             if os.path.exists(self.meta_learner_path) and hasattr(engine, 'meta_learner'):
@@ -584,14 +651,10 @@ class PersistenceManager:
                             source = engine.transfer_engine.capability_index.get(m['source'])
                             target = engine.transfer_engine.capability_index.get(m['target'])
                             if source and target:
-                                morph = CapabilityMorphism(
-                                    source_capability=source,
-                                    target_capability=target,
-                                    direction=TransferDirection(m['direction']),
-                                    transfer_function=lambda x: x,
-                                    fidelity=m['fidelity'],
-                                    metadata=m.get('metadata', {}),
-                                )
+                                morph = _rehydrate_morphism(
+                                    CapabilityMorphism, TransferDirection, source, target,
+                                    m['direction'], m['fidelity'], m.get('metadata', {}),
+                                    lambda x: x)
                                 morphs.append(morph)
                         return tuple(morphs)
                     

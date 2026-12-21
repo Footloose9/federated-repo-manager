@@ -24,6 +24,7 @@ from Core.mathematics.transfer_learning import (
     TransferRegistry, faculty_category, transfer_engine
 )
 from Core.mathematics.type_theory import Type, ProofTerm, Context
+from Core.mathematics.transfer_spec import template_transform, template_spec
 
 T = TypeVar('T')
 U = TypeVar('U')
@@ -340,13 +341,14 @@ class MetaTransferLearner(Generic[T]):
                         source_capability=src,
                         target_capability=tgt,
                         direction=TransferDirection.FORWARD,
-                        transfer_function=lambda x, s=src, t=tgt: f"{t.name}({x})",
+                        transfer_function=template_transform(f"{tgt.name}(", ")"),
                         fidelity=fid,
                         metadata={'analogical': True,
                                   'evidence_pair': f"{fa}->{fb}",
                                   'evidence_mean_fidelity': round(mean_fid, 4),
                                   'discount': discount,
-                                  'proven': False}
+                                  'proven': False,
+                                  'transfer_spec': template_spec(f"{tgt.name}(", ")")}
                     ))
         return discovered
 
@@ -383,11 +385,12 @@ class MetaTransferLearner(Generic[T]):
                         source_capability=source,
                         target_capability=target,
                         direction=TransferDirection.FORWARD,
-                        transfer_function=lambda x, s=source, t=target: f"{t.name}({x})",
+                        transfer_function=template_transform(f"{target.name}(", ")"),
                         fidelity=avg_score,
                         metadata={'discovered': True, 'confidence': avg_score,
                                   'synthetic_probe_score': avg_score,
-                                  'proven': False, 'provenance': 'pattern-probe-unaccepted'}
+                                  'proven': False, 'provenance': 'pattern-probe-unaccepted',
+                                  'transfer_spec': template_spec(f"{target.name}(", ")")}
                     )
                     discovered.append(new_morphism)
         
@@ -780,10 +783,16 @@ def create_fabrica_transfer_seed(
                     source_capability=cap_a if direction == TransferDirection.FORWARD else cap_b,
                     target_capability=cap_b if direction == TransferDirection.FORWARD else cap_a,
                     direction=direction,
-                    transfer_function=lambda x, src=cap_a.name, tgt=cap_b.name: f"{tgt}({src}({x}))",
+                    transfer_function=template_transform(
+                        f"{cap_b.name if direction == TransferDirection.FORWARD else cap_a.name}("
+                        f"{cap_a.name if direction == TransferDirection.FORWARD else cap_b.name}(",
+                        "))"),
                     fidelity=initial_fidelity,
                     metadata={'fabrica_ultima': True, 'pair': (cap_a.name, cap_b.name),
-                              'proven': False, 'provenance': 'synthetic-transfer-seed'}
+                              'proven': False, 'provenance': 'synthetic-transfer-seed',
+                              'transfer_spec': template_spec(
+                                  f"{cap_b.name if direction == TransferDirection.FORWARD else cap_a.name}("
+                                  f"{cap_a.name if direction == TransferDirection.FORWARD else cap_b.name}(", "))")}
                 )
                 morphisms.append(morph)
     
@@ -952,16 +961,18 @@ def demonstrate_deep_cross_transfer():
     math_to_physics = CapabilityMorphism(
         source_capability=math_cap, target_capability=physics_cap,
         direction=TransferDirection.FORWARD,
-        transfer_function=lambda x: f"physics_model({x})",
-        fidelity=0.5
+        transfer_function=template_transform("physics_model(", ")"),
+        fidelity=0.5,
+        metadata={'transfer_spec': template_spec("physics_model(", ")")}
     )
     cap_tree.add_transfer_edge((), (0,), math_to_physics)
     
     physics_to_logic = CapabilityMorphism(
         source_capability=physics_cap, target_capability=logic_cap,
         direction=TransferDirection.FORWARD,
-        transfer_function=lambda x: f"logic_proof({x})",
-        fidelity=0.5
+        transfer_function=template_transform("logic_proof(", ")"),
+        fidelity=0.5,
+        metadata={'transfer_spec': template_spec("logic_proof(", ")")}
     )
     cap_tree.add_transfer_edge((0,), (1,), physics_to_logic)
     

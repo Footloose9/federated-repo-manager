@@ -1,6 +1,7 @@
 """
 Cloud Glory Augmenter - Researches external knowledge and injects into the glory cycle.
 """
+from Core.mathematics.transfer_spec import template_transform, template_spec
 import json
 import subprocess
 import sys
@@ -79,9 +80,10 @@ print(json.dumps(result))
                         source_capability=meta_caps[0],
                         target_capability=cloud_cap,
                         direction=TransferDirection.FORWARD,
-                        transfer_function=lambda x, t=topic: f"cloud_research({t}): {x}",
+                        transfer_function=template_transform(f"cloud_research({topic}): ", ""),
                         fidelity=0.7,
-                        metadata={'cloud_sourced': True, 'topic': topic, 'cycle': cycle, 'urls': urls}
+                        metadata={'cloud_sourced': True, 'topic': topic, 'cycle': cycle, 'urls': urls,
+                                  'transfer_spec': template_spec(f"cloud_research({topic}): ", "")}
                     )
                     self.engine.transfer_engine.register_morphism(morphism)
                 

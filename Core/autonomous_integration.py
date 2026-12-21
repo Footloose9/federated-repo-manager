@@ -7,6 +7,7 @@ Assimilates estate knowledge without inheriting historical defects.
 """
 
 from __future__ import annotations
+from Core.mathematics.transfer_spec import template_transform, template_spec
 
 import json
 import os
@@ -408,9 +409,10 @@ class MorphismBuilder:
                 source_capability=src,
                 target_capability=tgt,
                 direction=direction,
-                transfer_function=lambda x, s=src.name, t=tgt.name: f"{t}_adapter({s}({x}))",
+                transfer_function=template_transform(f"{tgt.name}_adapter({src.name}(", "))"),
                 fidelity=min(max(fidelity, 0.3), 0.95),  # Clamp (prior, not evidence)
-                metadata={'auto_generated': True, 'proven': False}
+                metadata={'auto_generated': True, 'proven': False,
+                          'transfer_spec': template_spec(f"{tgt.name}_adapter({src.name}(", "))")}
             )
             self.engine.register_morphism(morph)
 
@@ -1241,9 +1243,10 @@ class AutonomousReconciliationEngine:
                                 source_capability=src,
                                 target_capability=tgt,
                                 direction=TransferDirection.FORWARD,
-                                transfer_function=lambda x, s=src.name, t=tgt.name: f"{t}_synth({s}({x}))",
+                                transfer_function=template_transform(f"{tgt.name}_synth({src.name}(", "))"),
                                 fidelity=CapabilityMorphism.UNPROVEN_PRIOR,  # neutral prior; was hash-invented
-                                metadata={'synthesis': True, 'faculties': (f1, f2), 'proven': False}
+                                metadata={'synthesis': True, 'faculties': (f1, f2), 'proven': False,
+                                          'transfer_spec': template_spec(f"{tgt.name}_synth({src.name}(", "))")}
                             )
                             measured_existing = [m.fidelity for m in existing if m.proven]
                             best_measured = max(measured_existing, default=0.0)
