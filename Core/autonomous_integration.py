@@ -1302,6 +1302,8 @@ class AutonomousReconciliationEngine:
         if trigger_event is not None:
             print(f"[Cycle {cycle}] Trigger event: subject={trigger_subject} "
                   f"actionable_paths={len(self._trigger_changed_paths)}", flush=True)
+        event_mode = (trigger_event is not None
+                      and trigger_subject != "estate_startup_scan")
 
         # Cache invalidation follows structural change, not a cycle modulus.
         all_caps = list(self.transfer_engine.capability_index.values())
@@ -1698,7 +1700,8 @@ class AutonomousReconciliationEngine:
                 self._assimilation_enum_passes += 1
                 old_candidates = self._assimilation_candidates
                 if (old_candidates is None
-                        or self._assimilation_enum_passes % self.ASSIMILATION_ENUM_REFRESH == 0):
+                        or (self._assimilation_enum_passes % self.ASSIMILATION_ENUM_REFRESH == 0
+                            and not (event_mode and old_candidates is not None))):
                     t_enum = time.time()
                     current_key = assimilation_roots_key(
                         self._assimilation_roots, self._assimilation_depth)
@@ -1713,9 +1716,10 @@ class AutonomousReconciliationEngine:
                     print(f"[Cycle {cycle}] Assimilation estate enumeration: "
                           f"{len(self._assimilation_candidates)} candidates "
                           f"in {time.time() - t_enum:.1f}s", flush=True)
+                periodic_budget = 0 if event_mode else self.ASSIMILATION_FILE_BUDGET
                 astats = assimilate(self, self._assimilation_roots,
-                                    max_files=self.ASSIMILATION_FILE_BUDGET,
-                                    max_scan=self.ASSIMILATION_FILE_BUDGET,
+                                    max_files=periodic_budget,
+                                    max_scan=periodic_budget,
                                     max_depth=self._assimilation_depth,
                                     verbose=False,
                                     sweep=True,
@@ -1733,9 +1737,9 @@ class AutonomousReconciliationEngine:
                 if new_paths:
                     nstats = assimilate(self, self._assimilation_roots,
                                         max_files=min(len(new_paths),
-                                                      self.ASSIMILATION_FILE_BUDGET),
+                                                      periodic_budget),
                                         max_scan=min(len(new_paths),
-                                                     self.ASSIMILATION_FILE_BUDGET),
+                                                      periodic_budget),
                                         max_depth=self._assimilation_depth,
                                         verbose=False,
                                         sweep=True, sweep_offset=0,
