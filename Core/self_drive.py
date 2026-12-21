@@ -234,13 +234,16 @@ def main(argv: Optional[list] = None) -> int:
     parser.add_argument("--log-file", default=None)
     parser.add_argument("--cycles", type=int, default=1)
     parser.add_argument("--interval", type=float, default=0.0)
+    parser.add_argument("--watch", action="store_true",
+                        help="R242: event-driven mode. Watch the estate and advance "
+                             "only when the actual state changes; --cycles/--interval unused.")
     parser.add_argument("--ledger", default=None)
     parser.add_argument("--trend", required=True)
     parser.add_argument("--runs", default=None)
     parser.add_argument("--status", default=None)
     parser.add_argument("--state-base", default=None)
     args = parser.parse_args(argv)
-    if args.cycles < 1:
+    if args.cycles < 1 and not args.watch:
         parser.error("--cycles must be >= 1")
     if args.interval < 0:
         parser.error("--interval must be >= 0")
@@ -306,8 +309,28 @@ def main(argv: Optional[list] = None) -> int:
                         engine.configure_concept_model()
                 elif args.concept_model:
                     engine.configure_concept_model()
-                chain = SelfDriveChain(engine, args.trend, interval=args.interval)
-                summary = chain.run(args.cycles)
+                # R242: event-driven mode. One startup scan, then only estate
+                # state changes are causal. No cycle counter, no sleep interval.
+                if args.watch:
+                    from Core.event_daemon import EventDrivenDaemon
+                    watch_roots = []
+                    for r in list(args.estate_root) + list(args.assimilation_root):
+                        ar = os.path.abspath(r)
+                        if ar not in watch_roots and os.path.isdir(ar):
+                            watch_roots.append(ar)
+                    print(f"[{_stamp()}] self_drive watch pid={os.getpid()} roots={watch_roots}",
+                          flush=True)
+                    daemon = EventDrivenDaemon(engine=engine, roots=watch_roots,
+                                               startup_scan=True)
+                    daemon.run_forever()
+                    summary = {
+                        "mode": "watch",
+                        "cycles_run": (getattr(engine, "cycle_count", 0) -
+                                       (cycle_before or 0)),
+                    }
+                else:
+                    chain = SelfDriveChain(engine, args.trend, interval=args.interval)
+                    summary = chain.run(args.cycles)
                 # R236: one-shot driver must flush the full store/capabilities to disk;
                 # heavy save otherwise waits for the periodic interval and is lost at exit.
                 pers = getattr(engine, "_persistence", None)

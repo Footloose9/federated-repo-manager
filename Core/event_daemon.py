@@ -56,6 +56,9 @@ class EstateEventHandler(FileSystemEventHandler):
             '*.pyc', '*.pyo', '*.pyd', '*.so', '*.dll', '*.exe',
             '*.log', '*.tmp', '*.temp', '*.swp', '*.swo', '*~',
             '.DS_Store', 'Thumbs.db', '*.lock', '*.sqlite-wal', '*.sqlite-shm',
+            # R242: the engine's own outputs must never feed back as triggers.
+            'engine_state', 'treasure_monster_ledger', 'node_modules',
+            '.codex-remote-attachments',
         }
         self._pending_paths: Set[str] = set()
         self._condition = threading.Condition()
@@ -140,6 +143,9 @@ class EstateEventHandler(FileSystemEventHandler):
             return
 
         src_path = Path(event.src_path)
+        # R242: only state-addressed knowledge formats are causal triggers.
+        if src_path.suffix.lower() not in {'.md', '.json', '.jsonl', '.txt', '.py'}:
+            return
         if not self._is_under_root(src_path):
             return
         if self._is_ignored(src_path):
@@ -181,7 +187,9 @@ class EventDrivenDaemon:
 
         # Ensure engine is bound to event bus
         if not self.engine.activity_enabled:
-            self.engine.bind_activity()
+            bind_activity = getattr(self.engine, "bind_activity", None)
+            if callable(bind_activity):
+                bind_activity()
 
     def _on_file_changes(self, changed_paths: Set[str]):
         """Callback triggered when file changes are detected."""
@@ -206,8 +214,8 @@ class EventDrivenDaemon:
         print("[EventDaemon] Running reconciliation cycle...")
         result = self.engine.run_cycle(trigger_event=trigger_event)
         print(f"[EventDaemon] Cycle {result.cycle} complete: {result.assessment}")
-        print(f"  Components: {result.components_scanned}, Descriptors: {result.capabilities_extracted}")
-        print(f"  Morphisms: {result.morphisms_created}, Evidence: {list(result.evidence.keys()) if result.evidence else 'none'}")
+        print(f"  Synthesis count: {getattr(result, 'synthesis_count', None)}, "
+              f"Evidence keys: {list(result.evidence.keys()) if result.evidence else 'none'}")
 
     def _on_delivery_failure(self, error, paths, remaining):
         try:
@@ -266,8 +274,8 @@ class EventDrivenDaemon:
                 print("[EventDaemon] Running initial reconciliation cycle...")
                 result = self.engine.run_cycle(trigger_event=trigger_event)
                 print(f"[EventDaemon] Cycle {result.cycle} complete: {result.assessment}")
-                print(f"  Components: {result.components_scanned}, Descriptors: {result.capabilities_extracted}")
-                print(f"  Morphisms: {result.morphisms_created}, Evidence: {list(result.evidence.keys()) if result.evidence else 'none'}")
+                print(f"  Synthesis count: {getattr(result, 'synthesis_count', None)}, "
+                      f"Evidence keys: {list(result.evidence.keys()) if result.evidence else 'none'}")
 
             self._handler.start()
         except BaseException as error:

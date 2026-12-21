@@ -573,6 +573,7 @@ class AutonomousReconciliationEngine:
     # R240: explicit per-cycle birth cap for cross-faculty syntheses.
     MAX_SYNTHESIS_PER_CYCLE = 64
     
+    MAX_COMPOSITION_BIRTHS_PER_CYCLE = 64   # R241: cap per cycle for native composition births
     def __init__(
         self,
         estate_roots: List[str],
@@ -739,7 +740,13 @@ class AutonomousReconciliationEngine:
 
         registered = 0
         skipped = 0
+        born_this_cycle = 0
+        deferred = 0
+        birth_cap = getattr(self, "MAX_COMPOSITION_BIRTHS_PER_CYCLE", 64)
         for (source, target), (composed, path) in candidates.items():
+            if born_this_cycle >= birth_cap:
+                deferred += 1
+                continue
             existing = self.transfer_engine.find_morphisms(source, target)
             # Compare against evidence AND existing hypotheses: re-registering an
             # identical composite every cycle was the duplicate-growth engine.
@@ -757,11 +764,13 @@ class AutonomousReconciliationEngine:
             })
             self.transfer_engine.register_morphism(composed)
             registered += 1
+            born_this_cycle += 1
 
         report = {
             "considered": considered,
             "registered": registered,
             "skipped": skipped,
+            "deferred": deferred,
             "failures": failures,
         }
         self._last_composition = report
@@ -1242,14 +1251,67 @@ class AutonomousReconciliationEngine:
         
         print(f"[Cycle {cycle}] Starting...", flush=True)
         t_cycle_start = time.time()
-        
-        if cycle % 10 == 0:
-            self.clear_discovery_cache()
-            print(f"[Cycle {cycle}] Cleared discovery cache", flush=True)
-        
+
+        # R242: the trigger event is causal input, not a decorative argument.
+        # Work is scoped to the actual state delta carried by the event.
+        self._active_trigger_event = trigger_event
+        trigger_subject = getattr(trigger_event, "subject", None) if trigger_event is not None else None
+
+        def _within(path, roots):
+            for r in roots:
+                try:
+                    if os.path.commonpath([path, os.path.abspath(r)]) == os.path.abspath(r):
+                        return True
+                except ValueError:
+                    continue
+            return False
+
+        changed_paths: List[str] = []
+        if trigger_event is not None:
+            payload = getattr(trigger_event, "payload", None) or {}
+            raw = payload.get("changed_paths") or payload.get("paths") or []
+            if isinstance(raw, str):
+                raw = [raw]
+            try:
+                from Core.assimilation import KNOWLEDGE_EXTS as _KNOWLEDGE_EXTS
+                root_list = [os.path.abspath(r) for r in
+                             (list(getattr(self, "estate_roots", []) or []) +
+                              list(self._assimilation_roots or []))]
+                for item in raw:
+                    try:
+                        p = os.path.abspath(str(item))
+                    except Exception:
+                        continue
+                    if not os.path.isfile(p):
+                        continue
+                    if os.path.splitext(p)[1].lower() not in _KNOWLEDGE_EXTS:
+                        continue
+                    if root_list and not any(
+                        os.path.commonpath([p, r]) == r for r in root_list
+                        if os.path.commonpath([p, r]) == r
+                    ):
+                        continue
+                    changed_paths.append(p)
+            except Exception:
+                changed_paths = []
+        self._trigger_changed_paths = sorted(set(changed_paths))[:200]
+        self._assimilation_trigger_paths = [
+            p for p in self._trigger_changed_paths
+            if _within(p, self._assimilation_roots or [])
+        ]
+        if trigger_event is not None:
+            print(f"[Cycle {cycle}] Trigger event: subject={trigger_subject} "
+                  f"actionable_paths={len(self._trigger_changed_paths)}", flush=True)
+
+        # Cache invalidation follows structural change, not a cycle modulus.
         all_caps = list(self.transfer_engine.capability_index.values())
         all_morphs = self._get_all_morphisms()
         fidelities = [m.fidelity for m in all_morphs]
+        cache_sig = (len(all_caps), len(all_morphs))
+        if getattr(self, "_discovery_cache_signature", None) != cache_sig:
+            self.clear_discovery_cache()
+            self._discovery_cache_signature = cache_sig
+            print(f"[Cycle {cycle}] Cleared discovery cache (structure changed)", flush=True)
         
         print(f"[Cycle {cycle}] Capabilities: {len(all_caps)}, Morphisms: {len(all_morphs)}", flush=True)
         
@@ -1270,13 +1332,21 @@ class AutonomousReconciliationEngine:
         treasures_acquired = []
         monsters_slain = []
         
-                # One structural composition layer per activity boundary. Composites are
-        # unproven hypotheses until exercised; new edges wait for the next cycle.
+        structural_event = (
+            trigger_event is None
+            or trigger_subject == "estate_startup_scan"
+            or any(p.lower().endswith(".py") for p in self._trigger_changed_paths)
+        )
         try:
-            composition = self._compose_native_paths()
-            if composition["registered"]:
-                self.clear_discovery_cache()
-            print(f"[Cycle {cycle}] Native path composition: {composition}", flush=True)
+            if structural_event:
+                composition = self._compose_native_paths()
+                if composition["registered"]:
+                    self.clear_discovery_cache()
+                    self._discovery_cache_signature = None
+                print(f"[Cycle {cycle}] Native path composition: {composition}", flush=True)
+            else:
+                print(f"[Cycle {cycle}] Native path composition: deferred "
+                      f"(no structural change in trigger event)", flush=True)
         except Exception as exc:
             print(f"[Cycle {cycle}] Native path composition failed: {exc}", flush=True)
 
@@ -1589,6 +1659,32 @@ class AutonomousReconciliationEngine:
               f"{' [RECOVERY morphs ' + str(morph_count) + '/' + str(self.RECOVERY_MORPH_TARGET) + ']' if recovery else ''}", flush=True)
         
         # Strategy 3.5: Periodic incremental assimilation of past-work knowledge.
+        # R243: justified transfer only from verified estate records. The math
+        # knowledge corpus is read directly; no capability is born without a
+        # declared dependency and verification evidence in the estate.
+        try:
+            from Core.mathematics.justified_transfer import justified_transfers
+            knowledge_records = []
+            for root in (self._assimilation_roots or []):
+                kp = os.path.join(root, "work", "math_knowledge")
+                if not os.path.isdir(kp):
+                    continue
+                for fn in sorted(os.listdir(kp)):
+                    if not fn.endswith(".jsonl"):
+                        continue
+                    with open(os.path.join(kp, fn), encoding="utf-8") as fh:
+                        for line in fh:
+                            line = line.strip()
+                            if line:
+                                knowledge_records.append(json.loads(line))
+            justified = justified_transfers(knowledge_records)
+            print(f"[Cycle {cycle}] R243 justified transfers: "
+                  f"{len(justified)} from verified dependency records", flush=True)
+            if justified:
+                self._last_justified_transfers = justified
+        except Exception as exc:
+            print(f"[Cycle {cycle}] R243 justified transfer scan failed "
+                  f"(non-fatal): {exc}", flush=True)
         # Bounded per cycle (file budget) so it never dominates; content-hash
         # dedup makes it idempotent. Assimilation faculty feeds synthesis like any other.
         if cycle % self.ASSIMILATION_INTERVAL == 0 and self._assimilation_roots:
@@ -1649,6 +1745,24 @@ class AutonomousReconciliationEngine:
                         astats[key] = astats.get(key, 0) + nstats.get(key, 0)
                     print(f"[Cycle {cycle}] Assimilation frontier priority: "
                           f"{len(new_paths)} new paths, +{nstats['registered']} caps",
+                          flush=True)
+                # R242: event-priority assimilation. Paths named by the trigger
+                # event are distilled first; the rotating sweep cursor is untouched.
+                event_paths = getattr(self, '_assimilation_trigger_paths', [])
+                if event_paths:
+                    t_evt = time.time()
+                    estats = assimilate(self, self._assimilation_roots,
+                                        max_files=min(len(event_paths), 200),
+                                        max_scan=min(len(event_paths), 200),
+                                        max_depth=self._assimilation_depth,
+                                        verbose=False, sweep=True, sweep_offset=0,
+                                        candidates=event_paths)
+                    for key in ('scanned', 'registered', 'dup_hash', 'dup_name',
+                                'empty', 'unchanged'):
+                        astats[key] = astats.get(key, 0) + estats.get(key, 0)
+                    print(f"[Cycle {cycle}] Event-priority assimilation: "
+                          f"{len(event_paths)} changed paths, "
+                          f"+{estats['registered']} caps in {time.time() - t_evt:.2f}s",
                           flush=True)
                 if astats['registered'] or astats['scanned']:
                     print(f"[Cycle {cycle}] Assimilation: +{astats['registered']} knowledge caps "
