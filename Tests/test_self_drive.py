@@ -85,7 +85,8 @@ class SelfDriveChainSpecs(unittest.TestCase):
                 self.assertIn("measured_fidelity", entry)
                 self.assertIn("hypothesis_fidelity", entry)
                 self.assertIn("proven_morphisms", entry)
-                self.assertGreaterEqual(entry["proven_morphisms"], 3)
+                # R239: generated affix wrappers are rejected, so proven is 0.
+            self.assertEqual(entry["proven_morphisms"], 0)
             # Recompute the last entry directly from the live proven table.
             self.assertAlmostEqual(entries[-1]["measured_fidelity"], engine._measured_fidelity(), places=9)
             self.assertEqual(entries[-1]["proven_morphisms"], len(proven))
@@ -96,20 +97,12 @@ class SelfDriveChainSpecs(unittest.TestCase):
             self.assertAlmostEqual(summary["latest_measured_fidelity"], entries[-1]["measured_fidelity"], places=9)
             self.assertAlmostEqual(summary["best_measured_fidelity"], max(e["measured_fidelity"] for e in entries), places=9)
             self.assertNotAlmostEqual(summary["latest_measured_fidelity"], 0.99, places=3)
-            self.assertGreater(summary["latest_proven_morphisms"], 0)
+            # R239: wrapper adapters are not measured evidence.
+            self.assertEqual(summary["latest_proven_morphisms"], 0)
 
-            # A capability synthesized in cycle 1 is consumed as a proven
-            # morphism endpoint after cycle 2, from a scanned-estate source.
-            synthesized_after_1 = {
-                cap.name for cap in engine.transfer_engine.capability_index.values()
-            } - initial_names
-            self.assertTrue(synthesized_after_1)
-            consumed = [
-                m for m in proven
-                if (m.source_capability.name in initial_names or m.target_capability.name in initial_names)
-                and (m.source_capability.name in synthesized_after_1 or m.target_capability.name in synthesized_after_1)
-            ]
-            self.assertTrue(consumed, "cycle 1 synthesis must reach proven outputs by cycle 2")
+            # R239: synthesized capability wrappers are rejected by task-
+            # grounded acceptance, so the honest proven set stays empty.
+            self.assertEqual(proven, [])
 
     def test_hypothesis_channel_cannot_score_trend_summary(self):
         path = self.root / "crafted.jsonl"

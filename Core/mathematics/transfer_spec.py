@@ -1,14 +1,16 @@
-"""R238: declarative, inspectable transfer specifications.
+"""R238/R239: declarative, inspectable transfer specifications.
 
 A persisted morphism carries a small data-only spec in its metadata.  The spec is
-never code: compile_spec() only accepts a validated affine string template.
-Legacy morphisms without a spec cannot be rehydrated into executable transforms.
+never code: compile_spec() only accepts a validated affine string template or a
+named unary operation from the whitelist.  Legacy morphisms without a spec cannot
+be rehydrated into executable transforms.
 """
 from __future__ import annotations
 
 from typing import Any, Callable, Optional
 
 SCHEME = "fu-transfer-spec-v1"
+VALID_OPS = ("upper", "lower", "strip", "swapcase")
 
 
 def template_spec(prefix: str, suffix: str) -> dict[str, Any]:
@@ -33,15 +35,49 @@ def template_bundle(prefix: str, suffix: str) -> tuple[Callable[[Any], str], dic
     return fn, template_spec(prefix, suffix)
 
 
+def op_spec(op: str) -> dict[str, Any]:
+    if op not in VALID_OPS:
+        raise ValueError(f"unsupported transfer op: {op!r}")
+    return {"scheme": SCHEME, "kind": "op", "op": op}
+
+
+def op_transform(op: str) -> Callable[[Any], str]:
+    if op not in VALID_OPS:
+        raise ValueError(f"unsupported transfer op: {op!r}")
+
+    def transform(x: Any) -> str:
+        s = str(x)
+        if op == "upper":
+            return s.upper()
+        if op == "lower":
+            return s.lower()
+        if op == "strip":
+            return s.strip()
+        return s.swapcase()
+
+    transform.__transfer_spec__ = op_spec(op)  # type: ignore[attr-defined]
+    return transform
+
+
+def op_bundle(op: str) -> tuple[Callable[[Any], str], dict[str, Any]]:
+    return op_transform(op), op_spec(op)
+
+
 def compile_spec(spec: Any) -> Optional[Callable[[Any], Any]]:
-    if not isinstance(spec, dict):
+    if not isinstance(spec, dict) or spec.get("scheme") != SCHEME:
         return None
-    if spec.get("scheme") != SCHEME or spec.get("kind") != "template":
-        return None
-    prefix = spec.get("prefix")
-    suffix = spec.get("suffix")
-    if not isinstance(prefix, str) or not isinstance(suffix, str):
-        return None
-    if len(prefix) > 200 or len(suffix) > 200:
-        return None
-    return template_transform(prefix, suffix)
+    kind = spec.get("kind")
+    if kind == "template":
+        prefix = spec.get("prefix")
+        suffix = spec.get("suffix")
+        if not isinstance(prefix, str) or not isinstance(suffix, str):
+            return None
+        if len(prefix) > 200 or len(suffix) > 200:
+            return None
+        return template_transform(prefix, suffix)
+    if kind == "op":
+        op = spec.get("op")
+        if op not in VALID_OPS:
+            return None
+        return op_transform(op)
+    return None

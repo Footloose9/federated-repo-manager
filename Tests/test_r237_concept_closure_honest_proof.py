@@ -31,19 +31,34 @@ def _morphism(fn, src="A", tgt="B"):
         fidelity=0.9, metadata={"auto_generated": True, "proven": False})
 
 
+def _real_tasks():
+    # Real estate inputs drawn from a repository source file (deterministic).
+    p = ROOT / "Core" / "events.py"
+    out = []
+    for raw in p.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if 24 <= len(line) <= 120 and "token" not in line.lower():
+            out.append({"task_id": f"repo:events:{len(out)}", "input": line[:120]})
+        if len(out) >= 4:
+            break
+    return out
+
+
 class R237HonestProofTests(unittest.TestCase):
     def test_identity_is_not_independently_accepted(self):
-        ok, fid, meta = ai.independent_acceptance_check(_morphism(lambda x: x))
+        ok, fid, meta = ai.independent_acceptance_check(
+            _morphism(lambda x: x), task_evidence=_real_tasks())
         self.assertFalse(ok)
         self.assertIsNone(fid)
         self.assertEqual(meta["acceptance_reason"], "identity_no_transform")
 
-    def test_nontrivial_transform_is_accepted_on_independent_probes(self):
+    def test_nontrivial_transform_is_accepted_on_task_evidence(self):
         ok, fid, meta = ai.independent_acceptance_check(
-            _morphism(lambda x, s="A", t="B": f"{t}_synth({s}({x}))"))
+            _morphism(lambda x: x.upper()), task_evidence=_real_tasks())
         self.assertTrue(ok)
         self.assertGreaterEqual(fid, 0.55)
-        self.assertEqual(meta["acceptance_scheme"], "independent-acceptance-v1")
+        self.assertEqual(meta["acceptance_scheme"],
+                         "independent-acceptance-v2-task-grounded")
         self.assertNotEqual(meta["acceptance_reason"], "identity_no_transform")
 
     def test_nondeterministic_transform_is_rejected(self):
@@ -51,13 +66,15 @@ class R237HonestProofTests(unittest.TestCase):
         def flip(x):
             state["n"] += 1
             return f"x{state['n']}"
-        ok, fid, meta = ai.independent_acceptance_check(_morphism(flip))
+        ok, fid, meta = ai.independent_acceptance_check(
+            _morphism(flip), task_evidence=_real_tasks())
         self.assertFalse(ok)
         self.assertIsNone(fid)
         self.assertEqual(meta["acceptance_reason"], "nondeterministic")
 
     def test_degenerate_transform_is_rejected(self):
-        ok, fid, meta = ai.independent_acceptance_check(_morphism(lambda x: "same"))
+        ok, fid, meta = ai.independent_acceptance_check(
+            _morphism(lambda x: "same"), task_evidence=_real_tasks())
         self.assertFalse(ok)
         self.assertEqual(meta["acceptance_reason"], "degenerate_constant")
         self.assertIsNone(fid)

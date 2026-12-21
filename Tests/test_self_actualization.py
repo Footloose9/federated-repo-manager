@@ -87,20 +87,22 @@ class SelfActualizationEndToEndTests(unittest.TestCase):
             first = engine.run_cycle()
             second = engine.run_cycle()
 
-            measured = [m for m in engine._get_all_morphisms() if m.proven]
-            self.assertTrue(measured, "estate execution must produce proven morphisms")
-            self.assertAlmostEqual(
-                second.excelsior_fidelity,
-                sum(m.fidelity for m in measured) / len(measured),
-                places=9,
-            )
+            # R239: an adapter that only wraps the input in constant affixes
+            # is not task-grounded evidence. The estate's auto-generated
+            # adapters are therefore rejected, and the honest measured score
+            # is zero while the exploratory hypothesis still relaxes upward.
+            all_morphs = engine._get_all_morphisms()
+            measured = [m for m in all_morphs if m.proven]
+            rejected = [m for m in all_morphs
+                        if (m.metadata or {}).get("acceptance_state") == "rejected"]
+            self.assertEqual(measured, [],
+                             "trivial wrapper adapters must not be marked proven")
+            self.assertTrue(any(
+                (m.metadata or {}).get("acceptance_reason") == "trivial_wrapper_only"
+                for m in rejected))
+            self.assertEqual(second.excelsior_fidelity, 0.0)
             self.assertIsNotNone(second.excelsior_hypothesis_fidelity)
-            self.assertGreater(second.excelsior_hypothesis_fidelity, second.excelsior_fidelity)
-            self.assertGreaterEqual(len(measured), 3)
-            self.assertTrue(
-                any(m.source_capability.name in initial_names for m in measured),
-                "a morphism must originate from a scanned estate capability",
-            )
+            self.assertGreater(second.excelsior_hypothesis_fidelity, 0.0)
             self.assertTrue(
                 all((m.metadata or {}).get("provenance") != "relaxation-seed" for m in measured),
                 "relaxation seed morphisms must never enter measured evidence",
@@ -155,7 +157,8 @@ class SelfActualizationEndToEndTests(unittest.TestCase):
         entries = self._read_ledger()
         self.assertEqual([e["cycle"] for e in entries], [1, 2, 3, 4, 5, 6])
         self.assertAlmostEqual(entries[-1]["excelsior_fidelity"], sixth.excelsior_fidelity)
-        self.assertGreaterEqual(entries[-1]["evidence"]["measured_morphisms"], 3)
+        # R239: wrapper adapters are not measured evidence.
+        self.assertEqual(entries[-1]["evidence"]["measured_morphisms"], 0)
 
 
 if __name__ == "__main__":

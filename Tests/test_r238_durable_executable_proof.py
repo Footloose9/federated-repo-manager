@@ -26,8 +26,8 @@ def _cap(name):
 
 
 def _accepted_template_morphism(src, tgt):
-    from Core.mathematics.transfer_spec import template_bundle
-    fn, spec = template_bundle("B_synth(A(", "))")
+    from Core.mathematics.transfer_spec import op_bundle
+    fn, spec = op_bundle("upper")
     return CapabilityMorphism(
         source_capability=src, target_capability=tgt,
         direction=TransferDirection.FORWARD, transfer_function=fn,
@@ -38,6 +38,14 @@ def _accepted_template_morphism(src, tgt):
 
 
 class R238TransferSpecTests(unittest.TestCase):
+    def test_declarative_ops_compile_and_round_trip(self):
+        from Core.mathematics.transfer_spec import op_bundle, compile_spec
+        fn, spec = op_bundle("upper")
+        restored = compile_spec(json.loads(json.dumps(spec)))
+        self.assertEqual(restored("abc"), fn("abc"))
+        self.assertEqual(restored("abc"), "ABC")
+        self.assertIsNone(compile_spec({"scheme": "fu-transfer-spec-v1", "kind": "op", "op": "__import__"}))
+
     def test_declarative_template_round_trips_and_rejects_malformed(self):
         from Core.mathematics.transfer_spec import template_bundle, compile_spec
         fn, spec = template_bundle("P(", ")S")
@@ -71,13 +79,19 @@ class R238RestartProofTests(unittest.TestCase):
         from Core.persistence_manager import PersistenceManager
         src, tgt = _cap("A"), _cap("B")
         m = _accepted_template_morphism(src, tgt)
-        ok, fid, meta = __import__("Core.autonomous_integration", fromlist=["independent_acceptance_check"]).independent_acceptance_check(m)
+        from Core import autonomous_integration as ai
+        tasks = [
+            {"task_id": "estate:r238-a", "input": "def register_capability(self, cap):"},
+            {"task_id": "estate:r238-b", "input": "class CapabilityRegistrationRecord:"},
+            {"task_id": "estate:r238-c", "input": "return deterministic_acceptance(out)"},
+        ]
+        ok, fid, meta = ai.independent_acceptance_check(m, task_evidence=tasks)
         self.assertTrue(ok, meta)
         m = CapabilityMorphism(source_capability=src, target_capability=tgt,
                                direction=TransferDirection.FORWARD,
                                transfer_function=m.transfer_function,
                                fidelity=fid,
-                               metadata={**m.metadata,
+                               metadata={**m.metadata, **meta,
                                          "acceptance_state": "accepted",
                                          "proven": True})
         pm = PersistenceManager(str(self.root))
@@ -106,7 +120,7 @@ class R238RestartProofTests(unittest.TestCase):
         payload = json.loads(out.stdout.strip().splitlines()[-1])
         self.assertTrue(payload["loaded"])
         self.assertEqual(payload["n"], 1)
-        self.assertEqual(payload["out"], "B_synth(A(probe))")
+        self.assertEqual(payload["out"], "PROBE")
         self.assertTrue(payload["accept_ok"])
         self.assertEqual(payload["fid"], fid)
         self.assertTrue(payload["proven"])
