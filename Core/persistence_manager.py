@@ -320,6 +320,55 @@ class PersistenceManager:
             invalidate()
         return len(dead), pruned_morphs
 
+    def _prune_rejected_hypotheses(self, engine, keep=2000):
+        """Bound rejected hypothesis history: archive all but the newest ``keep``.
+
+        Terminal rejected hypotheses are unproven and never re-queued. Keeping an
+        unbounded tail is noise, not evidence. Accepted/proven morphisms are never
+        touched. Returns (removed, kept).
+        """
+        te = getattr(engine, "transfer_engine", None)
+        if te is None:
+            return 0, 0
+        morphs = te.morphisms
+        rejected = []
+        for src, mlist in morphs.items():
+            for m in mlist:
+                md = getattr(m, "metadata", None) or {}
+                if md.get("acceptance_state") == "rejected" and not md.get("proven"):
+                    rejected.append((src, m))
+        total = len(rejected)
+        if total <= keep:
+            return 0, total
+        remove_ids = {id(m) for _, m in rejected[: total - keep]}
+        removed = 0
+        try:
+            with open(self.archive_path, "a") as f:
+                for src, mlist in list(morphs.items()):
+                    kept_list = []
+                    for m in mlist:
+                        if id(m) in remove_ids:
+                            removed += 1
+                            f.write(json.dumps({"morphism": {
+                                "source": m.source_capability.name,
+                                "target": m.target_capability.name,
+                                "direction": m.direction.value,
+                                "fidelity": m.fidelity,
+                                "metadata": m.metadata}}) + "\n")
+                        else:
+                            kept_list.append(m)
+                    if kept_list:
+                        morphs[src] = kept_list
+                    else:
+                        del morphs[src]
+        except OSError as e:
+            print(f"[PERSIST] Rejected-hypothesis prune skipped: {e}", flush=True)
+            return 0, total
+        invalidate = getattr(te, "invalidate_target_index", None)
+        if invalidate:
+            invalidate()
+        return removed, total - removed
+
     def _save_heavy(self, engine) -> bool:
         """Full state dump (capabilities, morphisms, excelsior, meta-learner, cycle count, GodMode)."""
         try:
@@ -349,6 +398,13 @@ class PersistenceManager:
                 return False
             # Consolidation: prune dead-end synthesized capabilities before serializing.
             # Reversible - pruned entries are archived to capabilities_archive.jsonl.
+            try:
+                pruned_rej, kept_rej = self._prune_rejected_hypotheses(engine)
+                if pruned_rej:
+                    print(f"[PERSIST] Consolidation: pruned {pruned_rej} rejected hypotheses "
+                          f"(archived), kept {kept_rej}", flush=True)
+            except Exception as e:
+                print(f"[PERSIST] Rejected-hypothesis prune skipped: {e}", flush=True)
             try:
                 pruned_caps, pruned_morphs = self._prune_dead_synthesis(engine)
                 if pruned_caps:

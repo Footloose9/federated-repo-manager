@@ -453,6 +453,7 @@ class FabricaUltimaSynthesizer(Generic[T]):
             provides=(synthesized_name,)
         )
         
+        registered = 0
         for cap in capabilities:
             # Option 3 (compose, don't stub): if a PROVEN morphism already
             # routes into this source capability, the synthesis contribution
@@ -483,6 +484,14 @@ class FabricaUltimaSynthesizer(Generic[T]):
                             components.append(m)
             if not components:
                 continue
+            # R240: never birth an ungrounded hypothesis. A synthesized
+            # capability exists only if at least one proven parent route
+            # produced a real contribution; otherwise return None below.
+            if _engine is not None and hasattr(_engine, 'find_morphisms_to'):
+                already = [m for m in _engine.find_morphisms_to(synthesized.name)
+                           if m.source_capability.name == cap.name]
+                if already:
+                    continue
             parent = max(components, key=lambda m: m.fidelity)
             pf = parent.transfer_function
             inherited = min(round(parent.fidelity * 0.9, 4), 0.6)
@@ -497,7 +506,10 @@ class FabricaUltimaSynthesizer(Generic[T]):
                           'sources': [c.name for c in capabilities], 'suffix': suffix}
             )
             self.transfer_registry.register(morphism)
-        
+            registered += 1
+        # R240: a phantom capability with zero morphisms is not a synthesis.
+        if not registered:
+            return None
         return synthesized
     
     def _find_faculty_by_capability(self, capability_name: str) -> Optional[FractalFaculty[T]]:

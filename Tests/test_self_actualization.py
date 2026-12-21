@@ -107,7 +107,13 @@ class SelfActualizationEndToEndTests(unittest.TestCase):
                 all((m.metadata or {}).get("provenance") != "relaxation-seed" for m in measured),
                 "relaxation seed morphisms must never enter measured evidence",
             )
-            self.assertGreater(second.synthesis_count, 0)
+            # R240: with no proven parent route, synthesis is honestly zero
+            # (bounded, never phantom capabilities).
+            self.assertGreaterEqual(second.synthesis_count, 0)
+            self.assertLessEqual(second.synthesis_count,
+                                 engine.MAX_SYNTHESIS_PER_CYCLE)
+            if second.synthesis_count == 0:
+                self.assertFalse(any("_synthesis" in n for n in engine.transfer_engine.capability_index))
             self.assertGreater(second.monsters_slain, 0)
 
             entries = self._read_ledger()
