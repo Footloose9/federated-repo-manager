@@ -10,6 +10,7 @@
     python -B -m Core.recomposition lexicon --action list|show|links|verify|translate|seed|propagate [--term T] [--text S] [--lexicon PATH]
     python -B -m Core.recomposition godmode
     python -B -m Core.recomposition consume --action status|step|run [--max N] [--store PATH]
+    python -B -m Core.recomposition local-bridge --action status|ask [--model M] [--term T] [--question Q]
 
 Reading subcommands open the ledger read-only. Only ``run``, ``step`` and
 ``request-grant`` append, and only to the ``decision`` table. The ``lexicon``
@@ -24,7 +25,7 @@ import sys
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import anchors, authority, consume, godmode, lexicon, loop
+from Core.recomposition import anchors, authority, consume, godmode, lexicon, local_bridge, loop
 
 
 def _print(obj) -> None:
@@ -61,7 +62,26 @@ def main(argv=None) -> int:
     cp.add_argument("--action", choices=("status", "step", "run"), default="status")
     cp.add_argument("--max", type=int, default=1000)
     cp.add_argument("--store", default=None)
+    lb = sub.add_parser("local-bridge")
+    lb.add_argument("--action", choices=("status", "ask"), default="status")
+    lb.add_argument("--model", default=local_bridge.DEFAULT_MODEL)
+    lb.add_argument("--term", action="append", default=None)
+    lb.add_argument("--question", default=None)
+    lb.add_argument("--timeout", type=float, default=180.0)
     args = ap.parse_args(argv)
+
+    if args.cmd == "local-bridge":
+        if args.action == "status":
+            _print(local_bridge.status())
+            return 0
+        rec = local_bridge.exchange(Path(loop.REPO), model=args.model, terms=args.term,
+                                    question=args.question, timeout=args.timeout)
+        _print({k: rec[k] for k in ("model", "provider_done", "terms", "prompt_sha256",
+                                    "response_sha256", "error", "elapsed_s", "epistemic_state",
+                                    "authority_effect")})
+        print("--- response ---")
+        print(rec["response_text"] or "")
+        return 0
 
     if args.cmd == "consume":
         store_path = Path(args.store) if args.store else consume.STORE

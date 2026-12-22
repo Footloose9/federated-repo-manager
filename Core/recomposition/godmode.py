@@ -175,9 +175,16 @@ def evaluate(repo: Path = REPO) -> dict:
     # 10 local LM bridge
     hits = sorted({h for h in _live_text_has(repo, "ollama") + _live_text_has(repo, "11434")})
     bridged = [h for h in hits if any(k in h.lower() for k in ("lexicon", "semantic", "translat", "concept_model"))]
-    out.append(_c("local_language_model_bridge", "PARTIAL" if bridged else "FAIL",
-                  {"files_mentioning_ollama_or_11434": hits[:10], "lexicon_aware_bridges": bridged,
-                   "note": "lexicon emits machine form; no module yet hands it to a local LM"}))
+    try:
+        from Core.recomposition import local_bridge
+        lbs = local_bridge.status(repo=repo)
+        st_lb = "PASS" if lbs["completed"] > 0 else ("PARTIAL" if (Path(repo) / "Core/recomposition/local_bridge.py").is_file() else "FAIL")
+        ev_lb = {"lexicon_aware_bridges": bridged, "exchanges": lbs["exchanges"], "completed": lbs["completed"],
+                 "models_answered": lbs["models_answered"], "provider_up": lbs["provider_up"],
+                 "files_mentioning_ollama_or_11434": hits[:10]}
+    except Exception as exc:
+        st_lb, ev_lb = "FAIL", {"error": str(exc)[:160]}
+    out.append(_c("local_language_model_bridge", st_lb, ev_lb))
     # 11 proof engine
     proof = _live_text_has(repo, "proof engine")
     out.append(_c("spartan_proof_engine_synergy", "FAIL" if not proof else "PARTIAL",

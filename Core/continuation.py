@@ -164,6 +164,15 @@ def observe_state(repo: Path = REPO) -> dict:
     except Exception as exc:
         state["consumption"] = {"error": str(exc)[:200]}
     try:
+        from Core.recomposition import local_bridge
+        ls = local_bridge.STORE if repo == local_bridge.REPO else repo / "engine_state" / "local_lm_exchanges.jsonl"
+        lbst = local_bridge.status(repo=repo, store_path=ls)
+        state["local_bridge"] = {"exchanges": lbst["exchanges"], "completed": lbst["completed"],
+                                 "models_answered": lbst["models_answered"],
+                                 "order": "authority_effect NONE; responses are HYPOTHESIS"}
+    except Exception as exc:
+        state["local_bridge"] = {"error": str(exc)[:200]}
+    try:
         from Core.recomposition import godmode
         g = godmode.evaluate(repo)
         state["godmode"] = {"pass": g["tally"].get("PASS", 0), "total": g["criteria_total"],
@@ -239,6 +248,13 @@ def render(state: dict, active: str | None, *, generated_at: str | None = None) 
         L.append("- Benchmark monitor: `python -B -m Core.recomposition godmode`")
     elif gm:
         L.append(f"- Full-god-mode benchmark: unavailable ({gm['error']})")
+    lbx = state.get("local_bridge")
+    if lbx and "error" not in lbx:
+        L.append(f"- Local language-model bridge: {lbx['completed']}/{lbx['exchanges']} recorded exchanges "
+                 f"answered by {lbx['models_answered'] or 'no model yet'} ({lbx['order']})")
+        L.append("- Local-model command: `python -B -m Core.recomposition local-bridge --action status|ask [--model M] [--term T]`")
+    elif lbx:
+        L.append(f"- Local language-model bridge: unavailable ({lbx['error']})")
     L.append("")
     if state.get("latest_reports"):
         L.append("### Newest reports in `Knowledge/`")
