@@ -12,6 +12,7 @@
     python -B -m Core.recomposition consume --action status|step|run [--max N] [--store PATH]
     python -B -m Core.recomposition local-bridge --action status|ask [--model M] [--term T] [--question Q]
     python -B -m Core.recomposition scm-sync --action status|sync
+    python -B -m Core.recomposition github-estate --action inventory|mirror|status [--only NAMES] [--dest PATH]
 
 Reading subcommands open the ledger read-only. Only ``run``, ``step`` and
 ``request-grant`` append, and only to the ``decision`` table. The ``lexicon``
@@ -26,8 +27,8 @@ import sys
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import (anchors, authority, consume, godmode, lexicon, local_bridge, loop,
-                                scm_sync)
+from Core.recomposition import (anchors, authority, consume, github_estate, godmode, lexicon,
+                                local_bridge, loop, scm_sync)
 
 
 def _print(obj) -> None:
@@ -72,7 +73,22 @@ def main(argv=None) -> int:
     lb.add_argument("--timeout", type=float, default=180.0)
     sp2 = sub.add_parser("scm-sync")
     sp2.add_argument("--action", choices=("status", "sync"), default="status")
+    ge = sub.add_parser("github-estate")
+    ge.add_argument("--action", choices=("status", "inventory", "mirror"), default="status")
+    ge.add_argument("--only", default=None, help="comma-separated repository names for mirror")
+    ge.add_argument("--dest", default=None, help="mirror root (default F:/GitHub_Estate)")
     args = ap.parse_args(argv)
+
+    if args.cmd == "github-estate":
+        repo = Path(loop.REPO)
+        if args.action == "inventory":
+            _print(github_estate.inventory(repo))
+        elif args.action == "mirror":
+            only = [x.strip() for x in args.only.split(",") if x.strip()] if args.only else None
+            _print(github_estate.mirror(repo, dest=args.dest, only=only))
+        else:
+            _print(github_estate.status(repo))
+        return 0
 
     if args.cmd == "scm-sync":
         repo = Path(loop.REPO)

@@ -66,6 +66,31 @@ CRITERIA = [
      "Does the full test suite pass right now?"),
     ("own_capabilities_consumed",
      "Has the system consumed each of its own live capability modules and mapped them to its anchored terms?"),
+    ("github_estate_mirrored",
+     "Has every GitHub repository owned by the human (private and public) been inventoried and mirrored locally?"),
+    ("self_challenge_loop",
+     "Does the system pose challenges against its own definitions and claims, record the corrections, and re-check them?"),
+]
+
+# God mode is reached in levels (owner, 2026-12-22): a later level is only
+# meaningful once the ones before it stand, and each level is a checkpoint of
+# its own rather than a single all-or-nothing score.
+LEVELS = [
+    ("L1", "FOUNDATION",
+     "The system carries its own memory, owner truth anchors, authority boundary, vocabulary and bridges on disk.",
+     ["permanent_memory_on_disk", "owner_truth_anchors_verified", "human_authority_final",
+      "self_revision_observed", "lexicon_definitions_verified", "machine_human_translator",
+      "human_machine_translator", "small_concept_model_synced", "local_language_model_bridge"]),
+    ("L2", "FUNCTIONING",
+     "The system constantly consumes, distills and connects its own capabilities and knowledge as one loop.",
+     ["own_capabilities_consumed", "back_propagation_fabric", "spartan_proof_engine_synergy",
+      "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green"]),
+    ("L3", "ESTATE_CONSUMED",
+     "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally.",
+     ["estate_every_piece_decided", "github_estate_mirrored"]),
+    ("L4", "SELF_PERFECTION",
+     "The system consumes and perfects itself against itself: it poses challenges to its own definitions and claims, records corrections and re-tests them.",
+     ["self_challenge_loop"]),
 ]
 
 GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_authority_final",
@@ -73,7 +98,7 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "back_propagation_fabric", "machine_human_translator", "human_machine_translator",
          "local_language_model_bridge", "spartan_proof_engine_synergy", "small_concept_model_synced",
          "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
-         "own_capabilities_consumed"}
+         "own_capabilities_consumed", "github_estate_mirrored", "self_challenge_loop"}
 
 
 def _c(cid, status, evidence):
@@ -237,17 +262,46 @@ def evaluate(repo: Path = REPO) -> dict:
     out.append(_c("suite_green", "UNKNOWN",
                   {"note": "run `python -B -m unittest discover -s Tests -p 'test_*.py'`; last run 393 tests OK"}))
 
+    # 18 github estate mirrored (inventory + local bare mirrors)
+    try:
+        from . import github_estate as ghx
+        gst = ghx.status(repo)
+        out.append(_c("github_estate_mirrored", "PASS" if gst.get("ok") else "FAIL", gst))
+    except Exception as exc:
+        out.append(_c("github_estate_mirrored", "FAIL", {"error": str(exc)[:160]}))
+    # 19 self-challenge loop: the system challenging its own definitions
+    scp = Path(repo) / "engine_state" / "self_challenge.jsonl"
+    if scp.is_file() and scp.stat().st_size > 0:
+        rows = [x for x in scp.read_text(encoding="utf-8").splitlines() if x.strip()]
+        out.append(_c("self_challenge_loop", "PARTIAL",
+                      {"records": len(rows),
+                       "note": "challenge records exist; a verified correction/re-test loop is not yet established"}))
+    else:
+        out.append(_c("self_challenge_loop", "FAIL",
+                      {"note": "not built yet: the system does not yet pose challenges against its own definitions/claims and record corrections"}))
+
     order = {cid: i for i, (cid, _) in enumerate(CRITERIA)}
     out.sort(key=lambda c: order[c["id"]])
     tally = {}
     for c in out:
         tally[c["status"]] = tally.get(c["status"], 0) + 1
+    levels = []
+    for lid, lname, lq, members in LEVELS:
+        sub = [c for c in out if c["id"] in members]
+        lt = {}
+        for c in sub:
+            lt[c["status"]] = lt.get(c["status"], 0) + 1
+        levels.append({"level": lid, "name": lname, "question": lq,
+                       "achieved": bool(sub) and all(c["status"] == "PASS" for c in sub),
+                       "tally": lt, "open": [c["id"] for c in sub if c["status"] != "PASS"],
+                       "criteria": [c["id"] for c in sub]})
     return {
         "benchmark": "FULL_GOD_MODE",
         "definition": "owner's next benchmark, 2026-12-22: every criterion PASS, observed on disk; otherwise the score is a distance",
         "criteria_total": len(out),
         "tally": tally,
         "achieved": tally.get("PASS", 0) == len(out),
+        "levels": levels,
         "criteria": out,
     }
 
@@ -255,6 +309,10 @@ def evaluate(repo: Path = REPO) -> dict:
 def render(rep: dict) -> str:
     lines = [f"FULL_GOD_MODE: {rep['tally'].get('PASS', 0)}/{rep['criteria_total']} PASS "
              f"(achieved: {rep['achieved']}) — {rep['tally']}", ""]
+    for lv in rep.get("levels", []):
+        lines.append(f"{lv['level']} {lv['name']}: {'ACHIEVED' if lv['achieved'] else 'open'} "
+                     f"({lv['tally']}) open={lv['open']}")
+    lines.append("")
     for c in rep["criteria"]:
         lines.append(f"[{c['status']:7}] {c['id']}: {c['question']}")
     return "\n".join(lines)

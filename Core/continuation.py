@@ -181,6 +181,14 @@ def observe_state(repo: Path = REPO) -> dict:
     except Exception as exc:
         state["scm_sync"] = {"error": str(exc)[:200]}
     try:
+        from Core.recomposition import github_estate
+        gs = github_estate.status(repo)
+        state["github_estate"] = {"ok": bool(gs.get("ok")), "repositories": gs.get("repositories", 0),
+                                  "mirrored": gs.get("mirrored", 0), "private": gs.get("private", 0),
+                                  "missing": gs.get("missing", []), "mirror_root": gs.get("mirror_root")}
+    except Exception as exc:
+        state["github_estate"] = {"error": str(exc)[:200]}
+    try:
         from Core.recomposition import godmode
         g = godmode.evaluate(repo)
         state["godmode"] = {"pass": g["tally"].get("PASS", 0), "total": g["criteria_total"],
@@ -270,6 +278,13 @@ def render(state: dict, active: str | None, *, generated_at: str | None = None) 
         L.append("- SCM sync command: `python -B -m Core.recomposition scm-sync --action status|sync`")
     elif scx:
         L.append(f"- SCM concept layer: unavailable ({scx['error']})")
+    ghx = state.get("github_estate")
+    if ghx and "error" not in ghx:
+        L.append(f"- GitHub estate: {ghx['mirrored']}/{ghx['repositories']} repositories mirrored locally "
+                 f"({ghx['private']} private) at `{ghx['mirror_root']}`; missing: {', '.join(ghx['missing']) or 'none'}")
+        L.append("- GitHub estate command: `python -B -m Core.recomposition github-estate --action status|inventory|mirror`")
+    elif ghx:
+        L.append(f"- GitHub estate: unavailable ({ghx['error']})")
     L.append("")
     if state.get("latest_reports"):
         L.append("### Newest reports in `Knowledge/`")
