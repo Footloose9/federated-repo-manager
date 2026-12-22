@@ -150,6 +150,14 @@ def observe_state(repo: Path = REPO) -> dict:
             }
         except Exception as exc:  # observed surface, report honestly
             state["lexicon"] = {"path": str(lex), "error": str(exc)[:200]}
+    try:
+        from Core.recomposition import godmode
+        g = godmode.evaluate(repo)
+        state["godmode"] = {"pass": g["tally"].get("PASS", 0), "total": g["criteria_total"],
+                            "achieved": g["achieved"],
+                            "not_pass": [c["id"] for c in g["criteria"] if c["status"] != "PASS"]}
+    except Exception as exc:
+        state["godmode"] = {"error": str(exc)[:200]}
     state["latest_reports"] = latest
     return state
 
@@ -201,6 +209,13 @@ def render(state: dict, active: str | None, *, generated_at: str | None = None) 
                  "from-human --text <S>|propagate`")
     elif lex:
         L.append(f"- Core-attested lexicon: unavailable ({lex['error']})")
+    gm = state.get("godmode")
+    if gm and "error" not in gm:
+        L.append(f"- Full-god-mode benchmark: {gm['pass']}/{gm['total']} criteria PASS "
+                 f"(achieved: {gm['achieved']}); not yet PASS: " + ", ".join(f"`{i}`" for i in gm["not_pass"]))
+        L.append("- Benchmark monitor: `python -B -m Core.recomposition godmode`")
+    elif gm:
+        L.append(f"- Full-god-mode benchmark: unavailable ({gm['error']})")
     L.append("")
     if state.get("latest_reports"):
         L.append("### Newest reports in `Knowledge/`")

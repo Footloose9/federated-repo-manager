@@ -1,0 +1,60 @@
+"""Tests for Core/recomposition/godmode.py — the full-god-mode benchmark monitor."""
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+from Core.recomposition import godmode
+
+
+class GodModeBenchmarkTests(unittest.TestCase):
+    def test_every_criterion_is_answered_once_in_owner_order(self):
+        rep = godmode.evaluate()
+        ids = [c["id"] for c in rep["criteria"]]
+        self.assertEqual(ids, [cid for cid, _ in godmode.CRITERIA])
+        self.assertEqual(rep["criteria_total"], len(godmode.CRITERIA))
+        self.assertEqual(sum(rep["tally"].values()), rep["criteria_total"])
+
+    def test_statuses_are_from_the_closed_vocabulary(self):
+        rep = godmode.evaluate()
+        for c in rep["criteria"]:
+            self.assertIn(c["status"], {"PASS", "PARTIAL", "FAIL", "UNKNOWN"})
+            self.assertTrue(c["question"].endswith("?"))
+
+    def test_achieved_only_when_every_criterion_passes(self):
+        rep = godmode.evaluate()
+        self.assertEqual(rep["achieved"], rep["tally"].get("PASS", 0) == rep["criteria_total"])
+        # This benchmark was never claimed achieved by assumption.
+        self.assertFalse(rep["achieved"])
+
+    def test_evaluate_is_read_only_on_the_ledger_and_lexicon(self):
+        paths = [godmode.LEDGER, godmode.LEXICON]
+        before = {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in paths if p.is_file()}
+        godmode.evaluate()
+        after = {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in paths if p.is_file()}
+        self.assertEqual(before, after)
+
+    def test_missing_surfaces_fail_instead_of_passing(self):
+        old = (godmode.LEDGER, godmode.LEXICON, godmode.NOW)
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                missing = Path(td) / "absent"
+                godmode.LEDGER = godmode.LEXICON = godmode.NOW = missing
+                rep = godmode.evaluate()
+                by = {c["id"]: c for c in rep["criteria"]}
+                self.assertEqual(by["permanent_memory_on_disk"]["status"], "FAIL")
+                self.assertEqual(by["lexicon_definitions_verified"]["status"], "FAIL")
+                self.assertEqual(by["back_propagation_fabric"]["status"], "FAIL")
+        finally:
+            godmode.LEDGER, godmode.LEXICON, godmode.NOW = old
+
+    def test_render_names_the_tally_and_every_criterion(self):
+        rep = godmode.evaluate()
+        text = godmode.render(rep)
+        self.assertIn("FULL_GOD_MODE", text)
+        for cid, _ in godmode.CRITERIA:
+            self.assertIn(cid, text)
+
+
+if __name__ == "__main__":
+    unittest.main()

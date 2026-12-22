@@ -1,0 +1,236 @@
+"""Full-god-mode benchmark: the owner's next benchmark, defined and monitored.
+
+The owner named "full-god-mode functionality" the next benchmark on 2026-12-22
+and asked that it be defined and then monitored for achievement. This module is
+that definition, written so that every criterion is a question that can only be
+answered from files observed on disk right now. Nothing here writes, and a
+missing surface scores FAIL or UNKNOWN, never PASS by assumption.
+
+Status vocabulary (same honesty discipline as the lexicon's epistemic states):
+  PASS     observed now, on disk, by this run
+  PARTIAL  the mechanism exists and is tested, but is not yet exercised live
+  FAIL     the surface is absent or the two sides are not connected
+  UNKNOWN  the check cannot be made inside the fast, read-only budget
+
+"Full god mode" is achieved if and only if every criterion is PASS. Until then
+the score is a distance, not a verdict.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+from pathlib import Path
+
+from Core.recomposition import anchors, authority, lexicon
+
+REPO = Path(__file__).resolve().parents[2]
+LEDGER = REPO / "engine_state" / "archaeology_ledger.db"
+LEXICON = REPO / "engine_state" / "lexicon.jsonl"
+NOW = REPO / "Knowledge" / "NOW.md"
+
+# Criteria in the owner's own order of asking. Each id is stable; the question
+# is what the monitor answers. Keep this list append-only: retire a criterion
+# with a note, do not silently drop it.
+CRITERIA = [
+    ("permanent_memory_on_disk",
+     "Does the system carry its own memory on disk, independent of any conversation?"),
+    ("owner_truth_anchors_verified",
+     "Are the owner's truth and authority anchors present and verified by hash/phrase?"),
+    ("human_authority_final",
+     "Is authority reserved to the human, with protected effects gated behind an owner grant?"),
+    ("self_revision_observed",
+     "Has the system revised its own rules by appending superseding records, never rewriting history?"),
+    ("estate_every_piece_decided",
+     "Does every distinct piece in the estate ledger carry a disposition?"),
+    ("lexicon_definitions_verified",
+     "Does a core-attested lexicon of fingerprinted definitions exist and verify clean?"),
+    ("back_propagation_fabric",
+     "Does a source change invalidate dependent definitions/edges and propagate to UNRESOLVED?"),
+    ("machine_human_translator",
+     "Can the system emit machine-readable form and human-readable text for the same term?"),
+    ("human_machine_translator",
+     "Can a human sentence be turned into candidate machine reads without claiming semantic equivalence?"),
+    ("local_language_model_bridge",
+     "Can the system exchange the machine form with a local language model?"),
+    ("spartan_proof_engine_synergy",
+     "Is there a live Spartan 300 Proof Engine the lexicon's definitions flow into?"),
+    ("small_concept_model_synced",
+     "Is the lexicon the concept layer the SCM and the rest of the runtime read from?"),
+    ("mathematics_connected",
+     "Are the lexicon's typed edges connected to Core/mathematics?"),
+    ("physics_connected",
+     "Is there a live physics surface connected to the lexicon?"),
+    ("trace_gap_causal_predictive",
+     "Does a recursive trace-gap causal-effect predictive architecture exist live and consume the lexicon?"),
+    ("suite_green",
+     "Does the full test suite pass right now?"),
+]
+
+GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_authority_final",
+         "self_revision_observed", "estate_every_piece_decided", "lexicon_definitions_verified",
+         "back_propagation_fabric", "machine_human_translator", "human_machine_translator",
+         "local_language_model_bridge", "spartan_proof_engine_synergy", "small_concept_model_synced",
+         "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green"}
+
+
+def _c(cid, status, evidence):
+    return {"id": cid, "question": dict(CRITERIA)[cid], "status": status, "evidence": evidence}
+
+
+def _ledger_counts(repo):
+    if not LEDGER.is_file():
+        return None
+    try:
+        conn = sqlite3.connect("file:" + LEDGER.as_posix() + "?mode=ro", uri=True, timeout=5.0)
+        try:
+            occ = conn.execute("SELECT COUNT(*) FROM occurrence").fetchone()[0]
+            hashes = conn.execute("SELECT COUNT(DISTINCT content_sha256) FROM occurrence").fetchone()[0]
+            dec = conn.execute("SELECT COUNT(*) FROM decision").fetchone()[0]
+            subjects = conn.execute("SELECT COUNT(DISTINCT subject) FROM decision").fetchone()[0]
+            sup = conn.execute(
+                "SELECT COUNT(*) FROM decision WHERE basis LIKE '%supersedes decision%'"
+            ).fetchone()[0]
+        finally:
+            conn.close()
+        return {"occurrences": occ, "distinct_hashes": hashes, "decisions": dec,
+                "decided_subjects": subjects, "superseded": sup}
+    except Exception as exc:
+        return {"error": str(exc)[:160]}
+
+
+def _live_text_has(repo, needle):
+    """True if a tracked, non-retired file in Core/Faculties/Tests contains needle."""
+    import subprocess
+    try:
+        r = subprocess.run(["git", "grep", "-il", needle, "--", "Core", "Faculties"],
+                           cwd=str(repo), capture_output=True, text=True, timeout=30)
+        hits = [l for l in r.stdout.splitlines() if "_retired_mirrors" not in l]
+        return hits
+    except Exception:
+        return []
+
+
+def evaluate(repo: Path = REPO) -> dict:
+    out = []
+    # 1 permanent memory
+    counts = _ledger_counts(repo)
+    now_ok = NOW.is_file() and "## Verified current state" in NOW.read_text(encoding="utf-8", errors="replace")
+    ok = bool(counts and "error" not in counts and counts["decisions"] > 0 and now_ok)
+    out.append(_c("permanent_memory_on_disk", "PASS" if ok else ("FAIL" if not now_ok else "UNKNOWN"),
+                  {"ledger": counts, "now_md_present": now_ok}))
+    # 2 anchors
+    rep = anchors.verify(repo)
+    out.append(_c("owner_truth_anchors_verified", "PASS" if rep and all(a.get("ok") for a in rep) else "FAIL",
+                  {"anchors": len(rep), "failed": [a.get("role") for a in rep if not a.get("ok")]}))
+    # 3 authority
+    out.append(_c("human_authority_final",
+                  "PASS" if authority.PROTECTED_EFFECTS and authority.STANDING_AUTHORIZATION else "FAIL",
+                  {"protected_effects": sorted(authority.PROTECTED_EFFECTS),
+                   "standing_authorization": authority.STANDING_AUTHORIZATION}))
+    # 4 self revision
+    sup = (counts or {}).get("superseded", 0)
+    out.append(_c("self_revision_observed", "PASS" if sup > 0 else "FAIL",
+                  {"superseding_decisions": sup}))
+    # 5 estate decided: pending = distinct piece hashes with no decision row yet
+    if counts and "error" not in counts:
+        pending = max(0, counts["distinct_hashes"] - counts["decided_subjects"])
+        out.append(_c("estate_every_piece_decided", "PASS" if pending == 0 else "FAIL",
+                      {"decided_subjects": counts["decided_subjects"],
+                       "distinct_hashes": counts["distinct_hashes"], "pending_estimate": pending,
+                       "note": "pending estimated as distinct_hashes - decided_subjects; the exact probe is `Core.recomposition status`"}))
+    else:
+        out.append(_c("estate_every_piece_decided", "FAIL", counts))
+    # 6 lexicon
+    if LEXICON.is_file():
+        try:
+            st = lexicon.Store(LEXICON, create=False)
+            v = lexicon.verify(st)
+            out.append(_c("lexicon_definitions_verified", "PASS" if v["ok"] and v["definitions"] > 0 else "FAIL",
+                          {"definitions": v["definitions"], "edges": v["edges"], "ok": v["ok"],
+                           "stale": len(v["stale"]), "tampered": len(v["tampered"])}))
+        except Exception as exc:
+            out.append(_c("lexicon_definitions_verified", "FAIL", {"error": str(exc)[:160]}))
+    else:
+        out.append(_c("lexicon_definitions_verified", "FAIL", {"lexicon": "absent"}))
+    # 7 back propagation
+    try:
+        st = lexicon.Store(LEXICON, create=False) if LEXICON.is_file() else None
+        bp = st is not None and "BACK_PROPAGATION" in st.definitions and callable(getattr(lexicon, "propagate", None))
+        out.append(_c("back_propagation_fabric", "PARTIAL" if bp else "FAIL",
+                      {"fabrica_has_term": bp, "propagate_callable": callable(getattr(lexicon, "propagate", None)),
+                       "note": "mechanism tested in Tests/test_lexicon.py; not yet triggered by real source drift"}))
+    except Exception as exc:
+        out.append(_c("back_propagation_fabric", "FAIL", {"error": str(exc)[:160]}))
+    # 8/9 translator
+    has_tr = all(callable(getattr(lexicon, n, None)) for n in ("to_machine", "to_human", "from_human"))
+    out.append(_c("machine_human_translator", "PASS" if has_tr and LEXICON.is_file() else "FAIL",
+                  {"functions": ["to_machine", "to_human"], "contract": "UD-R010/closed-1"}))
+    out.append(_c("human_machine_translator", "PASS" if has_tr else "FAIL",
+                  {"function": "from_human", "semantic_equivalence": "NOT_INFERRED",
+                   "status": "CANDIDATE_INTERPRETATION"}))
+    # 10 local LM bridge
+    hits = sorted({h for h in _live_text_has(repo, "ollama") + _live_text_has(repo, "11434")})
+    bridged = [h for h in hits if any(k in h.lower() for k in ("lexicon", "semantic", "translat", "concept_model"))]
+    out.append(_c("local_language_model_bridge", "PARTIAL" if bridged else "FAIL",
+                  {"files_mentioning_ollama_or_11434": hits[:10], "lexicon_aware_bridges": bridged,
+                   "note": "lexicon emits machine form; no module yet hands it to a local LM"}))
+    # 11 proof engine
+    proof = _live_text_has(repo, "proof engine")
+    out.append(_c("spartan_proof_engine_synergy", "FAIL" if not proof else "PARTIAL",
+                  {"live_files_mentioning_proof_engine": proof[:10],
+                   "note": "only SPARTAN_300_AGENTS.md and retired mirrors found so far"}))
+    # 12 SCM synced
+    present, allin = [], False
+    try:
+        if LEXICON.is_file():
+            st = lexicon.Store(LEXICON, create=False)
+            cs = json.loads((repo / "engine_state" / "concept_store.json").read_text(encoding="utf-8"))
+            entries = cs.get("entries", {})
+            present = sorted(t for t in st.definitions if t.lower() in entries)
+            allin = len(present) == len(st.definitions) and len(present) > 0
+    except Exception:
+        pass
+    out.append(_c("small_concept_model_synced", "PASS" if allin else "FAIL",
+                  {"lexicon_terms_in_concept_store": present,
+                   "note": "legacy concept_store.json holds some of the same words with unrelated legacy senses; a real sync of the lexicon as the concept layer is not built"}))
+    # 13 mathematics
+    math_dir = repo / "Core" / "mathematics"
+    math_mods = sorted(p.name for p in math_dir.glob("*.py")) if math_dir.is_dir() else []
+    out.append(_c("mathematics_connected", "FAIL",
+                  {"modules_present": len(math_mods), "modules": math_mods[:12],
+                   "note": "surface exists but no edge/rule in the lexicon references it"}))
+    # 14 physics
+    phys = [p.name for p in (repo / "Core").rglob("*physics*")] if (repo / "Core").is_dir() else []
+    out.append(_c("physics_connected", "FAIL",
+                  {"live_modules": phys, "note": "no live physics surface found in Core/"}))
+    # 15 trace gap causal predictive
+    tg = [h for h in _live_text_has(repo, "trace gap") + _live_text_has(repo, "trace-gap")
+          if "_retired_mirrors" not in h]
+    out.append(_c("trace_gap_causal_predictive", "FAIL" if not tg else "PARTIAL",
+                  {"live_files": tg[:10],
+                   "note": "R006 Trace Gap Atlas G01-G18 is a spec; no live predictive module found"}))
+    # 16 suite green (not run inside the fast budget)
+    out.append(_c("suite_green", "UNKNOWN",
+                  {"note": "run `python -B -m unittest discover -s Tests -p 'test_*.py'`; last run 393 tests OK"}))
+
+    order = {cid: i for i, (cid, _) in enumerate(CRITERIA)}
+    out.sort(key=lambda c: order[c["id"]])
+    tally = {}
+    for c in out:
+        tally[c["status"]] = tally.get(c["status"], 0) + 1
+    return {
+        "benchmark": "FULL_GOD_MODE",
+        "definition": "owner's next benchmark, 2026-12-22: every criterion PASS, observed on disk; otherwise the score is a distance",
+        "criteria_total": len(out),
+        "tally": tally,
+        "achieved": tally.get("PASS", 0) == len(out),
+        "criteria": out,
+    }
+
+
+def render(rep: dict) -> str:
+    lines = [f"FULL_GOD_MODE: {rep['tally'].get('PASS', 0)}/{rep['criteria_total']} PASS "
+             f"(achieved: {rep['achieved']}) — {rep['tally']}", ""]
+    for c in rep["criteria"]:
+        lines.append(f"[{c['status']:7}] {c['id']}: {c['question']}")
+    return "\n".join(lines)

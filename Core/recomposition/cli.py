@@ -8,6 +8,7 @@
     python -B -m Core.recomposition grants
     python -B -m Core.recomposition request-grant --subject <subject> --effect <protected effect> --rationale <text> [--scope <text>]
     python -B -m Core.recomposition lexicon --action list|show|links|verify|translate|seed|propagate [--term T] [--text S] [--lexicon PATH]
+    python -B -m Core.recomposition godmode
 
 Reading subcommands open the ledger read-only. Only ``run``, ``step`` and
 ``request-grant`` append, and only to the ``decision`` table. The ``lexicon``
@@ -21,7 +22,7 @@ import json
 import sys
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import anchors, authority, lexicon, loop
+from Core.recomposition import anchors, authority, godmode, lexicon, loop
 
 
 def _print(obj) -> None:
@@ -53,7 +54,12 @@ def main(argv=None) -> int:
                                 "from-human", "seed", "propagate"])
     p_lex.add_argument("--term", default=None)
     p_lex.add_argument("--text", default=None)
+    sub.add_parser("godmode")
     args = ap.parse_args(argv)
+
+    if args.cmd == "godmode":
+        _print(godmode.evaluate())
+        return 0
 
     if args.cmd == "lexicon":
         write = args.action in ("seed", "propagate")
