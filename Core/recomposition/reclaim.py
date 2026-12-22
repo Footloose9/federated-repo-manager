@@ -63,6 +63,15 @@ def plan(root: str, ledger_path=None, *, out=None, max_items: int = 200) -> dict
     """Read-only candidate plan for terminating redundant copies under ``root``."""
     root = _norm(root).rstrip("/")
     led = Ledger(ledger_path or LEDGER, readonly=True)
+    gone = set()
+    if RECORD.is_file():
+        for line in RECORD.read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if r.get("outcome") == "deleted":
+                gone.add(_norm(r.get("path", "")))
     try:
         rows = led._conn.execute(  # noqa: SLF001
             "SELECT content_sha256 AS h, path, size FROM occurrence WHERE root=? ORDER BY path",
@@ -70,6 +79,8 @@ def plan(root: str, ledger_path=None, *, out=None, max_items: int = 200) -> dict
         candidates, skipped = [], []
         for r in rows:
             h, path = str(r["h"]), _norm(r["path"])
+            if path in gone:
+                continue
             others = sorted({str(x["root"]).rstrip("/") for x in led._conn.execute(  # noqa: SLF001
                 "SELECT DISTINCT root FROM occurrence WHERE content_sha256=? AND root<>?", (h, root))})
             if not others:
@@ -188,12 +199,27 @@ def execute(plan_path=None, grant_id: int = 0, *, record_path=None, ledger_path=
                        "root": plan_obj["root"], "lineage_point": plan_obj["lineage_point"],
                        "grant_decision_id": grant["decision_id"], "plan_sha256": sha,
                        "reason": c["reason"], "custody_roots": c["custody_roots"]}
+                custody_ok = False
+                for x in led._conn.execute(  # noqa: SLF001
+                        "SELECT DISTINCT path FROM occurrence WHERE content_sha256=? AND root<>?",
+                        (c["sha256"], plan_obj["root"])).fetchall():
+                    cp = Path(str(x["path"]))
+                    try:
+                        if cp.is_file() and _sha(cp) == c["sha256"]:
+                            row["custody_verified_path"] = _norm(str(cp))
+                            custody_ok = True
+                            break
+                    except OSError:
+                        continue
                 try:
                     if not p.is_file():
                         row["outcome"] = "already_absent"
                         already += 1
                     elif _sha(p) != c["sha256"]:
                         row["outcome"] = "skipped_changed"
+                        changed += 1
+                    elif not custody_ok:
+                        row["outcome"] = "skipped_no_live_custody"
                         changed += 1
                     else:
                         p.unlink()

@@ -69,6 +69,16 @@ class TestReclaim(unittest.TestCase):
         self.assertEqual((res["deleted"], res["skipped_changed"]), (0, 1))
         self.assertTrue(self.a.is_file())
 
+    def test_missing_live_custody_blocks_deletion(self):
+        reclaim.plan(self.root_a, self.led, out=self.plan_path)
+        grant = reclaim.record_owner_grant(self.plan_path, "", self.led)
+        self.b.unlink()  # ledger still records custody, but bytes are gone
+        res = reclaim.execute(self.plan_path, grant["grant_decision_id"],
+                              record_path=self.rec, ledger_path=self.led)
+        self.assertEqual((res["deleted"], res["skipped_changed"]), (0, 1))
+        self.assertTrue(self.a.is_file())
+        self.assertEqual(json.loads(self.rec.read_text().strip())["outcome"], "skipped_no_live_custody")
+
     def test_tampered_plan_is_refused(self):
         reclaim.plan(self.root_a, self.led, out=self.plan_path)
         data = json.loads(self.plan_path.read_text())
