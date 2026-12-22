@@ -21,10 +21,12 @@ def _out(obj) -> None:
 def cmd_status(args) -> int:
     from Core.archaeology.ledger import Ledger
     from Core.archaeology.resolver import multiplicity_distribution
+    from Core.archaeology.walk import DECLARED_ROOTS, coverage
     led = Ledger(Path(args.ledger) if args.ledger else None, readonly=True)
     out = {"ledger": str(led.path), "counts": led.counts(),
            "multiplicity_distribution": {str(k): v for k, v in
-                                         multiplicity_distribution(led).items()}}
+                                         multiplicity_distribution(led).items()},
+           "walk_coverage": [coverage(led, r) for r in DECLARED_ROOTS]}
     led.close()
     _out(out)
     return 0
@@ -54,6 +56,26 @@ def cmd_probe(args) -> int:
     ]
     for root in roots:
         _out(probe_population(root, sample=args.sample))
+    return 0
+
+
+def cmd_walk(args) -> int:
+    from Core.archaeology.ledger import Ledger
+    from Core.archaeology.walk import DECLARED_ROOTS, DEFAULT_MAX_FILE_BYTES, walk
+    roots = args.roots or list(DECLARED_ROOTS)
+    led = Ledger(Path(args.ledger) if args.ledger else None)
+    try:
+        res = walk(led, roots, offset=args.offset, max_files=args.max_files,
+                   budget_seconds=args.budget_seconds,
+                   max_file_bytes=(args.max_file_bytes if args.max_file_bytes is not None
+                                   else DEFAULT_MAX_FILE_BYTES),
+                   max_depth=args.max_depth, emit_events=not args.no_events,
+                   workers=args.workers)
+        res["ledger"] = str(led.path)
+        res["counts"] = led.counts()
+    finally:
+        led.close()
+    _out(res)
     return 0
 
 
@@ -187,6 +209,16 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--sample", type=int, default=250)
     s.add_argument("--roots", nargs="*")
     s.set_defaults(func=cmd_probe)
+    s = sub.add_parser("walk")
+    s.add_argument("--roots", nargs="*")
+    s.add_argument("--offset", type=int, default=0)
+    s.add_argument("--max-files", type=int, default=None)
+    s.add_argument("--budget-seconds", type=float, default=None)
+    s.add_argument("--max-file-bytes", type=int, default=None)
+    s.add_argument("--max-depth", type=int, default=None)
+    s.add_argument("--workers", type=int, default=1)
+    s.add_argument("--no-events", action="store_true")
+    s.set_defaults(func=cmd_walk)
     s = sub.add_parser("duplicates")
     s.add_argument("--limit", type=int, default=10)
     s.set_defaults(func=cmd_duplicates)

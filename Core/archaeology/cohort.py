@@ -46,15 +46,27 @@ def iter_files(roots: Iterable[str | Path], *, max_depth: Optional[int] = None,
             dirnames[:] = sorted(d for d in dirnames if d not in ex)
             if max_depth is not None and depth >= max_depth:
                 dirnames[:] = []
+            if not filenames:
+                continue
+            # Reuse the directory-scan metadata the OS already returned: on wide
+            # directories a per-file stat() costs orders of magnitude more than
+            # the cached DirEntry fields (R:/FabricaUltima: 69s -> 1.7s / 1500).
+            try:
+                with os.scandir(dirpath) as it:
+                    entries = {e.name: e for e in it}
+            except OSError:
+                entries = {}
             for name in sorted(filenames):
-                p = os.path.join(dirpath, name)
+                e = entries.get(name)
+                if e is None:
+                    continue
                 try:
-                    st = os.stat(p)
+                    st = e.stat()
                 except OSError:
                     continue
-                if not os.path.isfile(p):
+                if not e.is_file():
                     continue
-                yield p, st
+                yield os.path.join(dirpath, name), st
 
 
 def scan_map(root: str, *, limit: Optional[int] = None, deadline: Optional[float] = None) -> dict:

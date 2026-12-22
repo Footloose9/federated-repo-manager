@@ -27,6 +27,7 @@ RECORD_SURFACE_DIRS = frozenset({"_retired_mirrors", "checkpoints", "engine_stat
                                  "_restoration_staging", "_optimization_reports"})
 RECORD_SURFACE_PREFIXES = ("checkpoint_scan_",)
 MIN_REFERRER_NAME = 6
+NAME_RUN = re.compile(r"[a-z0-9_.\-]+")
 
 
 def code_only_python(text: str) -> str:
@@ -135,6 +136,8 @@ class LiveReferenceIndex:
             total += len(text)
             self.files.append((p.replace("\\", "/"), text.lower()))
         self._patterns: dict[str, re.Pattern] = {}
+        self._token_index: Optional[dict[str, list[int]]] = None
+        self._hits: dict[str, list[str]] = {}
 
     def _pattern(self, name: str) -> re.Pattern:
         pat = self._patterns.get(name)
@@ -147,11 +150,37 @@ class LiveReferenceIndex:
         low = (name or "").lower()
         return len(low) >= MIN_REFERRER_NAME and low not in self.basenames
 
+    def _build_token_index(self) -> None:
+        """name -> [file index], from the maximal ``[a-z0-9_.-]`` run per file.
+
+        For a name made only of those characters the boundary pattern below
+        matches exactly when the name is one such maximal run, so this index
+        answers with the same files as the regex scan, in file order.
+        """
+        index: dict[str, list[int]] = {}
+        for i, (_p, t) in enumerate(self.files):
+            for tok in set(NAME_RUN.findall(t)):
+                index.setdefault(tok, []).append(i)
+        self._token_index = index
+
+    def _matching_files(self, name: str) -> list[str]:
+        low = name.lower()
+        hits = self._hits.get(low)
+        if hits is None:
+            if NAME_RUN.fullmatch(low):
+                if self._token_index is None:
+                    self._build_token_index()
+                hits = [self.files[i][0] for i in (self._token_index.get(low) or ())]
+            else:
+                pat = self._pattern(low)
+                hits = [p for p, t in self.files if pat.search(t)]
+            self._hits[low] = hits
+        return hits
+
     def referrers(self, name: str, limit: int = 5) -> list[str]:
         if not self.is_discriminating(name):
             return []
-        pat = self._pattern(name.lower())
-        return [p for p, t in self.files if pat.search(t)][:limit]
+        return self._matching_files(name)[:limit]
 
     def refers(self, name: str) -> bool:
         return bool(self.referrers(name, limit=1))
