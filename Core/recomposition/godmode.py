@@ -187,13 +187,26 @@ def evaluate(repo: Path = REPO) -> dict:
             out.append(_c("lexicon_definitions_verified", "FAIL", {"error": str(exc)[:160]}))
     else:
         out.append(_c("lexicon_definitions_verified", "FAIL", {"lexicon": "absent"}))
-    # 7 back propagation
+    # 7 back propagation: a real source change invalidated a live definition, the
+    #   invalidation became an UNRESOLVED revision, and the store re-verified after re-attestation
     try:
         st = lexicon.Store(LEXICON, create=False) if LEXICON.is_file() else None
-        bp = st is not None and "BACK_PROPAGATION" in st.definitions and callable(getattr(lexicon, "propagate", None))
-        out.append(_c("back_propagation_fabric", "PARTIAL" if bp else "FAIL",
-                      {"fabrica_has_term": bp, "propagate_callable": callable(getattr(lexicon, "propagate", None)),
-                       "note": "mechanism tested in Tests/test_lexicon.py; not yet triggered by real source drift"}))
+        bp_term = st is not None and "BACK_PROPAGATION" in st.definitions
+        inv = []
+        vv = {"ok": False, "stale": [], "stale_edges": [], "tampered": []}
+        if st is not None:
+            for r0 in st.rows:
+                if r0.get("kind") == "definition" and r0.get("state") == "UNRESOLVED":
+                    ps = r0.get("proof") or {}
+                    if ps.get("status") == "INVALIDATED" and str(r0.get("basis", "")).startswith("back-propagation"):
+                        inv.append({"term": r0.get("term"), "revision": r0.get("revision"), "basis": r0.get("basis", "")[:80]})
+            vv = lexicon.verify(st)
+        ok_bp = bool(bp_term and inv and vv.get("ok") and not vv.get("stale") and not vv.get("stale_edges"))
+        out.append(_c("back_propagation_fabric", "PASS" if ok_bp else ("PARTIAL" if bp_term else "FAIL"),
+                      {"fabrica_has_term": bp_term, "propagate_callable": callable(getattr(lexicon, "propagate", None)),
+                       "real_invalidations": inv, "relink_callable": callable(getattr(lexicon, "relink", None)),
+                       "lexicon_ok_now": vv.get("ok"), "stale_now": len(vv.get("stale", [])),
+                       "stale_edges_now": len(vv.get("stale_edges", []))}))
     except Exception as exc:
         out.append(_c("back_propagation_fabric", "FAIL", {"error": str(exc)[:160]}))
     # 8/9 translator
@@ -287,12 +300,26 @@ def evaluate(repo: Path = REPO) -> dict:
     except Exception as exc:
         st_p, ev_p = "FAIL", {"error": str(exc)[:160]}
     out.append(_c("physics_connected", st_p, ev_p))
-    # 15 trace gap causal predictive
-    tg = [h for h in _live_text_has(repo, "trace gap") + _live_text_has(repo, "trace-gap")
-          if "_retired_mirrors" not in h]
-    out.append(_c("trace_gap_causal_predictive", "FAIL" if not tg else "PARTIAL",
-                  {"live_files": tg[:10],
-                   "note": "R006 Trace Gap Atlas G01-G18 is a spec; no live predictive module found"}))
+    # 15 trace gap causal predictive: live gap detector with falsifiable predictions
+    try:
+        from Core.recomposition import trace_gap as tgm
+        tgs = tgm.status(repo=repo)
+        stt = tgs.get("self_test") or {}
+        ok_t = bool(tgs.get("present") and tgs.get("fresh") and tgs.get("ok")
+                    and tgs.get("rules", 0) >= 4 and stt.get("ok")
+                    and tgs.get("predictions_unverified", 0) == 0)
+        st_t = "PASS" if ok_t else ("PARTIAL" if tgs.get("present") else "FAIL")
+        ev_t = {"engine": tgs.get("engine"), "present": tgs.get("present"), "fresh": tgs.get("fresh"),
+                "rules": tgs.get("rules"), "open_gaps": tgs.get("open_gaps"),
+                "gap_ids": [g.get("id") for g in tgs.get("gaps", [])],
+                "predictions_verified": tgs.get("predictions_verified"),
+                "predictions_unverified": tgs.get("predictions_unverified"),
+                "self_test": stt, "digest": tgs.get("digest")}
+        if not tgs.get("present"):
+            ev_t["note"] = "run `python -B -m Core.recomposition trace-gap --action run`"
+    except Exception as exc:
+        st_t, ev_t = "FAIL", {"error": str(exc)[:160]}
+    out.append(_c("trace_gap_causal_predictive", st_t, ev_t))
     # 17 own capabilities consumed: every live module recorded at its current hash
     cstore = consume.STORE if Path(repo) == REPO else Path(repo) / "engine_state" / "consumption.jsonl"
     if cstore.is_file():

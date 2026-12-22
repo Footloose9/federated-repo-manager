@@ -192,6 +192,10 @@ class Store:
         if row.get("kind") == "definition":
             self.definitions[row["term"]] = row
         elif row.get("kind") == "edge":
+            sup = row.get("supersedes")
+            if sup:
+                for fp in ([sup] if isinstance(sup, str) else sup):
+                    self.edges.pop(fp, None)
             self.edges[row["fingerprint"]] = row
 
     def append(self, row):
@@ -269,6 +273,28 @@ def link(store: Store, subject, predicate, obj, basis="") -> dict:
         "subject_fingerprint": store.definitions[s]["fingerprint"],
         "object_fingerprint": store.definitions[o]["fingerprint"],
         "basis": basis,
+    }
+    rec["fingerprint"] = edge_fingerprint(rec)
+    if rec["fingerprint"] in store.edges:
+        return store.edges[rec["fingerprint"]]
+    return store.append(rec)
+
+
+def relink(store: Store, subject, predicate, obj, basis="relink after revision") -> dict:
+    """Re-pin an edge after one of its terms was revised. The superseded edge
+    stays in the append-only log but no longer counts as a live pin."""
+    s, p, o = normalize_term(subject), predicate.strip().upper(), normalize_term(obj)
+    if s not in store.definitions or o not in store.definitions:
+        raise ValueError("unknown endpoint")
+    old = [e for e in store.edges.values()
+           if e["subject"] == s and e["predicate"] == p and e["object"] == o]
+    if not old:
+        return link(store, s, p, o, basis=basis)
+    rec = {
+        "schema": SCHEMA, "kind": "edge", "subject": s, "predicate": p, "object": o,
+        "subject_fingerprint": store.definitions[s]["fingerprint"],
+        "object_fingerprint": store.definitions[o]["fingerprint"],
+        "basis": basis, "supersedes": [e["fingerprint"] for e in old],
     }
     rec["fingerprint"] = edge_fingerprint(rec)
     if rec["fingerprint"] in store.edges:

@@ -33,7 +33,7 @@ from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
 from Core.recomposition import (anchors, authority, consume, github_digest, github_estate, github_intake, godmode, lexicon,
-                                local_bridge, loop, math_bridge, physics_bridge, proof, reclaim, scm_sync, suite)
+                                local_bridge, loop, math_bridge, physics_bridge, proof, reclaim, trace_gap, scm_sync, suite)
 
 
 def _print(obj) -> None:
@@ -98,6 +98,8 @@ def main(argv=None) -> int:
     mb.add_argument("--action", choices=("status", "run"), default="status")
     pb = sub.add_parser("physics-bridge")
     pb.add_argument("--action", choices=("status", "run"), default="status")
+    tg = sub.add_parser("trace-gap")
+    tg.add_argument("--action", choices=("status", "run"), default="status")
     rc = sub.add_parser("reclaim")
     rc.add_argument("--action", choices=("status", "plan", "approve", "execute"), default="status")
     rc.add_argument("--root", default=None)
@@ -115,6 +117,9 @@ def main(argv=None) -> int:
         _print({"kind": "github_digest_run", "files": s["files"],
                 "dispositions": s["dispositions"], "files_with_any_term": s["files_with_any_term"],
                 "digest": s["digest"]})
+        return 0
+    if args.cmd == "trace-gap":
+        _print(trace_gap.status() if args.action == "status" else trace_gap.run())
         return 0
     if args.cmd == "physics-bridge":
         if args.action == "status":

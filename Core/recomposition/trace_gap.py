@@ -1,0 +1,156 @@
+"""Trace Gap causal-predictive engine (R006 live implementation).
+
+A causal trace is an ordered chain: source change -> derived snapshot ->
+God Mode criterion.  A *trace gap* is a node whose recorded snapshot no longer
+matches the source it was derived from.  The engine detects open gaps and
+predicts the exact effect (the criterion that must now be non-PASS), then
+verifies the prediction against the live criterion state.
+
+Read-only over sources; writes append-only engine_state/trace_gap_ledger.jsonl
+and snapshot engine_state/trace_gap.json.  It never repairs anything.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import tempfile
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+ENGINE = "TRACE_GAP_CAUSAL_PREDICTIVE_R001"
+SNAP_NAME = "trace_gap.json"
+LEDGER_NAME = "trace_gap_ledger.jsonl"
+
+# (gap id, source file, derived snapshot, engine that owns it, criterion predicted non-PASS)
+RULES = (
+    ("G01", "engine_state/lexicon.jsonl", "engine_state/proof.json",
+     "Core.recomposition.proof", "spartan_proof_engine_synergy"),
+    ("G02", "engine_state/lexicon.jsonl", "engine_state/math_bridge.json",
+     "Core.recomposition.math_bridge", "mathematics_connected"),
+    ("G03", "engine_state/lexicon.jsonl", "engine_state/physics_surface.json",
+     "Core.recomposition.physics_bridge", "physics_connected"),
+    ("G04", "engine_state/lexicon.jsonl", "engine_state/lexicon_scm_dictionary.json",
+     "Core.recomposition.scm_sync", "lexicon_scm_synced"),
+    ("G05", "Tests", "engine_state/test_run.json",
+     "Core.recomposition.suite", "suite_green"),
+)
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _mtime(path: Path) -> float:
+    return max((p.stat().st_mtime for p in path.rglob("*.py")), default=0.0) if path.is_dir() else path.stat().st_mtime
+
+
+def detect(repo=None) -> list:
+    base = Path(repo) if repo else REPO
+    gaps = []
+    lpath = base / "engine_state" / "lexicon.jsonl"
+    lsha = _sha(lpath) if lpath.is_file() else None
+    for gid, src, snap, engine, crit in RULES:
+        sp = base / snap
+        ssrc = base / src
+        where = base / "engine_state"
+        if not sp.is_file():
+            gaps.append({"id": gid, "kind": "snapshot_missing", "source": src, "snapshot": snap,
+                         "engine": engine, "predicted_criterion": crit,
+                         "predicted_effect": f"{crit} must be non-PASS until {Path(snap).stem} exists"})
+            continue
+        if gid == "G05":
+            try:
+                stamp_start = json.loads(sp.read_text(encoding="utf-8")).get("started_epoch") or 0
+            except Exception:
+                stamp_start = 0
+            newer = _mtime(ssrc) > stamp_start
+            if newer:
+                gaps.append({"id": gid, "kind": "source_newer_than_stamp", "source": src, "snapshot": snap,
+                             "engine": engine, "predicted_criterion": crit,
+                             "predicted_effect": f"{crit} must be non-PASS: test files changed after last run"})
+            continue
+        try:
+            snap_lex = json.loads(sp.read_text(encoding="utf-8")).get("lexicon_sha")
+        except Exception:
+            snap_lex = None
+        if gid == "G04":
+            snap_lex = json.loads(sp.read_text(encoding="utf-8")).get("source_sha") or snap_lex
+        if snap_lex is not None and lsha and snap_lex != lsha:
+            gaps.append({"id": gid, "kind": "lexicon_drift", "source": src, "snapshot": snap,
+                         "engine": engine, "predicted_criterion": crit,
+                         "snapshot_lexicon_sha": snap_lex, "current_lexicon_sha": lsha,
+                         "predicted_effect": f"{crit} must be non-PASS: lexicon changed after {snap} was derived"})
+    return gaps
+
+
+def _actual_statuses(repo=None) -> dict:
+    from . import godmode
+    rep = godmode.evaluate(Path(repo)) if repo else godmode.evaluate()
+    return {c["id"]: c["status"] for c in rep["criteria"]}
+
+
+def _self_test(base: Path) -> dict:
+    """Execute the detector against a synthetic drifted copy: predictions must fire."""
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        (t / "engine_state").mkdir()
+        lexb = (base / "engine_state" / "lexicon.jsonl").read_bytes()
+        (t / "engine_state" / "lexicon.jsonl").write_bytes(lexb)
+        for snap in ("engine_state/proof.json", "engine_state/math_bridge.json",
+                     "engine_state/physics_surface.json", "engine_state/lexicon_scm_dictionary.json"):
+            p = base / snap
+            if p.is_file():
+                d = json.loads(p.read_text(encoding="utf-8"))
+                for k in ("lexicon_sha", "source_sha"):
+                    if k in d:
+                        d[k] = "0" * 64
+                (t / snap).write_text(json.dumps(d), encoding="utf-8")
+        gaps = detect(t)
+        ids = sorted(g["id"] for g in gaps)
+        return {"gaps_detected": len(gaps), "ids": ids,
+                "all_have_prediction": all(g.get("predicted_criterion") and g.get("predicted_effect") for g in gaps),
+                "ok": {"G01", "G02", "G03"}.issubset(set(ids)) and all(g.get("predicted_effect") for g in gaps)}
+
+
+def run(repo=None) -> dict:
+    base = Path(repo) if repo else REPO
+    gaps = detect(base)
+    actual = _actual_statuses(base)
+    for g in gaps:
+        g["actual_status"] = actual.get(g["predicted_criterion"], "UNKNOWN")
+        g["prediction_verified"] = g["actual_status"] != "PASS"
+    st = _self_test(base)
+    unverified = sum(1 for g in gaps if not g["prediction_verified"])
+    payload = {"engine": ENGINE, "rules": len(RULES), "open_gaps": len(gaps),
+               "gaps": gaps, "verification": actual,
+               "predictions_verified": sum(1 for g in gaps if g["prediction_verified"]),
+               "predictions_unverified": unverified,
+               "self_test": st,
+               "note": "predictions are falsifiable: a gap whose criterion still PASSes is an unverified prediction"}
+    digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+    od = base / "engine_state"
+    od.mkdir(parents=True, exist_ok=True)
+    ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    row = {"kind": "trace_gap_run", "ts": ts, "digest": digest, "open_gaps": len(gaps),
+           "gap_ids": [g["id"] for g in gaps], "predictions_verified": payload["predictions_verified"],
+           "predictions_unverified": unverified, "self_test_ok": st["ok"],
+           "authority": "prediction only; nothing repaired"}
+    with open(od / LEDGER_NAME, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, sort_keys=True) + "\n")
+    snap = dict(payload, present=True, digest=digest, ts=ts,
+                ok=bool(st["ok"] and unverified == 0))
+    (od / SNAP_NAME).write_text(json.dumps(snap, indent=1, sort_keys=True), encoding="utf-8")
+    return snap
+
+
+def status(repo=None) -> dict:
+    base = Path(repo) if repo else REPO
+    sp = base / "engine_state" / SNAP_NAME
+    if not sp.is_file():
+        return {"present": False, "engine": ENGINE, "fresh": False,
+                "note": "run `python -B -m Core.recomposition trace-gap --action run`"}
+    snap = json.loads(sp.read_text(encoding="utf-8"))
+    snap["fresh"] = bool(snap.get("ok") and sorted(g["id"] for g in detect(base)) == sorted(g["id"] for g in snap.get("gaps", [])))
+    return snap
