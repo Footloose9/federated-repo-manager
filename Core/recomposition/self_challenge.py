@@ -11,10 +11,24 @@ Assimilates, without importing or executing any legacy module:
   never decides — it only challenges;
 * **dogfooding**: every task is generated from the estate's own live lexicon pins, proof
   and bridge snapshots, so the system consumes its own capability and tests itself
-  against itself.
+  against itself;
+* the **R013 frozen-oracle response-format contract** (retired Anima R002, assimilated not
+  imported): answer field types are declared before inference, the oracle is frozen in a
+  content-addressed store before any student answers, and every student answer is checked
+  for exact keys and scalar types independently of provider decoding — a malformed answer
+  is scored ``UNSCORABLE_FORMAT`` and never counted correct;
+* an **optional local-model participant route** (``Core.recomposition.local_bridge``,
+  loopback only): comparative work requires at least two distinct resident model digests
+  (aliases sharing a digest collapse to one identity), each model answers a bounded,
+  deterministic sample of tasks with the frozen JSON response format, and every such
+  answer is recorded as ``HYPOTHESIS`` with ``authority_effect NONE``.  A route that is
+  unavailable, insufficient or malformed is recorded honestly and never silently retried
+  or promoted.
 
-Deterministic and offline.  Writes append-only ``engine_state/self_challenge.jsonl``,
-persistent ``engine_state/self_challenge_elo.json`` and snapshot
+Deterministic and offline by default.  Writes append-only
+``engine_state/self_challenge.jsonl``, append-only content-addressed
+``engine_state/self_challenge_oracle_store.jsonl``, persistent
+``engine_state/self_challenge_elo.json`` and snapshot
 ``engine_state/self_challenge.json``.  Read-only over every input; never edits the
 lexicon, never repairs anything.
 """
@@ -33,6 +47,17 @@ ELO_NAME = "self_challenge_elo.json"
 
 STUDENTS = ("pin_existence", "pin_size", "pin_digest")
 ROUNDS = ("live_round", "falsification_round")
+# R013 frozen answer-shape contract: scalar answer field types, frozen before inference.
+ANSWER_FIELD_TYPES = {"pin_current": "boolean"}
+RESPONSE_FORMAT = {"type": "object",
+                   "properties": {"pin_current": {"type": "boolean"}},
+                   "required": ["pin_current"], "additionalProperties": False}
+SUPPORTED_FIELD_TYPES = ("integer", "boolean", "string")
+ORACLE_STORE_NAME = "self_challenge_oracle_store.jsonl"
+LOCAL_PREFIX = "local:"
+LOCAL_MAX_MODELS = 2
+LOCAL_MAX_TASKS = 4
+LOCAL_NUM_PREDICT = 48
 INPUTS = ("engine_state/lexicon.jsonl", "engine_state/proof.json",
           "engine_state/math_bridge.json", "engine_state/physics_surface.json",
           "engine_state/trace_gap.json")
@@ -137,6 +162,123 @@ def _oracle(pin: dict, data: bytes | None) -> dict:
                                 and pin.get("sha256") == _bytes_sha(data))}
 
 
+def response_format(field_types: dict) -> dict:
+    """Frozen response shape declared at the provider boundary (R013).  No silent coercion."""
+    if (type(field_types) is not dict or not field_types or
+            any(type(k) is not str or not k or type(v) is not str or v not in SUPPORTED_FIELD_TYPES
+                for k, v in field_types.items())):
+        raise ValueError("explicit supported answer field types required")
+    return {"type": "object",
+            "properties": {k: {"type": v} for k, v in sorted(field_types.items())},
+            "required": sorted(field_types), "additionalProperties": False}
+
+
+def answer_conforms(answer, field_types: dict) -> bool:
+    """Exact keys and scalar types, checked independently of any provider's decoding."""
+    expected = {"integer": int, "boolean": bool, "string": str}
+    return (type(answer) is dict and set(answer) == set(field_types) and
+            all(type(answer[k]) is expected.get(v) for k, v in field_types.items()))
+
+
+def parse_answer(text) -> dict | None:
+    """Strict JSON parse: object only, no duplicate keys, no non-finite numbers."""
+    if type(text) is not str:
+        return None
+    try:
+        def pairs(items):
+            out = {}
+            for k, v in items:
+                if k in out:
+                    raise ValueError("duplicate field")
+                out[k] = v
+            return out
+        val = json.loads(text, object_pairs_hook=pairs,
+                         parse_constant=lambda _x: (_ for _ in ()).throw(ValueError("nonfinite")))
+        return val if type(val) is dict else None
+    except (ValueError, TypeError):
+        return None
+
+
+def _store_oracle(path: Path, task_id: str, oracle: dict) -> dict:
+    """Content-addressed oracle store: the frozen oracle is retained before inference."""
+    canon = _canon(oracle)
+    raw = canon.encode("utf-8")
+    ref = {"sha256": _bytes_sha(raw), "bytes": len(raw)}
+    rec = {"sha256": ref["sha256"], "bytes": ref["bytes"], "task_id": task_id, "oracle": oracle}
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(_canon(rec) + "\n")
+    return ref
+
+
+def _verify_oracle(path: Path, ref: dict) -> bool:
+    """Recompute the frozen oracle bytes from the store and compare with the reference."""
+    if not ref or not path.is_file():
+        return False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            rec = json.loads(line)
+        except (ValueError, TypeError):
+            continue
+        if rec.get("sha256") == ref.get("sha256") and rec.get("bytes") == ref.get("bytes"):
+            raw = _canon(rec.get("oracle")).encode("utf-8")
+            return _bytes_sha(raw) == ref["sha256"] and len(raw) == ref["bytes"]
+    return False
+
+
+def local_routes(url: str | None = None) -> list:
+    """Resident local-provider models with distinct digests; aliases collapse to one identity."""
+    from Core.recomposition import local_bridge
+    u = local_bridge.DEFAULT_URL if url is None else url
+    try:
+        d = local_bridge._get(u, "/api/tags", timeout=5)
+    except Exception:
+        return []
+    seen, routes = set(), []
+    for m in sorted(d.get("models", []), key=lambda x: str(x.get("name", ""))):
+        name = m.get("name") or ""
+        digest = m.get("digest") or ""
+        fam = (m.get("details") or {}).get("family") or ""
+        if not name or not digest or "embed" in name or fam == "nomic-bert":
+            continue
+        if digest in seen:
+            continue
+        seen.add(digest)
+        routes.append({"name": name, "digest": digest, "family": fam, "bytes": m.get("size")})
+    return routes
+
+
+def _local_prompt(task: dict) -> str:
+    pin, data = task["pin"], task["data"]
+    obs = ("the pinned file does not exist" if data is None else
+           f"present, bytes {len(data)}, sha256 {_bytes_sha(data)}")
+    return ("You are a Student answering one sealed task. Return ONLY a JSON object, no other text. "
+            "Question: is the recorded source pin current for this term? "
+            "Rule: pin_current is true if and only if the pinned bytes exist and their size and sha256 "
+            f"equal the recorded values. Term {pin['term']}. Recorded: bytes {pin['bytes']}, "
+            f"sha256 {pin['sha256']}, locator {pin['locator']}. Observed now: {obs}. "
+            'Answer with exactly one field: {"pin_current": true} or {"pin_current": false}.')
+
+
+def _local_answer(ask_fn, model: str, prompt: str) -> dict:
+    """One local-model answer under the frozen contract; malformed is never coerced."""
+    res = ask_fn(model, prompt) or {}
+    resp = res.get("response")
+    text = resp.get("response") if isinstance(resp, dict) else None
+    err = res.get("error")
+    if isinstance(text, str):
+        text = text.rsplit("</think>", 1)[-1].strip()
+    parsed = parse_answer(text)
+    conforms = bool(parsed is not None and answer_conforms(parsed, ANSWER_FIELD_TYPES))
+    if err is None and isinstance(text, str) and text:
+        status = "COMMITTED"
+    else:
+        status = "UNRESOLVED_NO_AUTOMATIC_RETRY"
+    return {"status": status, "raw_text": text, "parsed": parsed,
+            "conforms": conforms, "error": err}
+
+
 def _tasks(base: Path) -> tuple[list, list]:
     """Live tasks (unmutated data) and falsification tasks (content mutated by one byte)."""
     pins = collect_pins(base)
@@ -156,22 +298,34 @@ def _tasks(base: Path) -> tuple[list, list]:
     return live, mutated
 
 
-def _load_elo(path: Path) -> dict:
+def _load_elo(path: Path, known=None) -> dict:
+    """Persistent ratings for deterministic students and any recorded local participants."""
+    known = tuple(STUDENTS) if known is None else tuple(known)
+    stored = {}
     if path.is_file():
         try:
             d = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(d, dict):
-                return {k: float(v) for k, v in d.items() if k in STUDENTS}
+                stored = {k: float(v) for k, v in d.items()
+                          if k in STUDENTS or k.startswith(LOCAL_PREFIX)}
         except Exception:
-            pass
-    return {s: 1000.0 for s in STUDENTS}
+            stored = {}
+    elo = {s: stored.get(s, 1000.0) for s in known}
+    for k, v in stored.items():
+        elo.setdefault(k, v)
+    return elo
 
 
 def _update_elo(elo: dict, scores: dict, k: float = 32.0) -> dict:
-    """One round: score in [0,1] against the mean rating of the other students."""
+    """One round: each scored participant against the mean rating of the others."""
     out = dict(elo)
-    for s in STUDENTS:
-        others = [elo[o] for o in STUDENTS if o != s]
+    names = sorted(elo)
+    for s in sorted(scores):
+        if s not in elo:
+            continue
+        others = [elo[o] for o in names if o != s]
+        if not others:
+            continue
         avg = sum(others) / len(others)
         expected = 1.0 / (1.0 + 10.0 ** ((avg - elo[s]) / 400.0))
         out[s] = round(elo[s] + k * (float(scores.get(s, 0.0)) - expected), 3)
@@ -205,12 +359,15 @@ def _faculty_challenge(base: Path, pin: dict, data: bytes | None) -> dict:
                 "error": type(exc).__name__ + ": " + str(exc)}
 
 
-def run(repo=None) -> dict:
+def run(repo=None, local_models=None, local_ask=None, url=None,
+        local_max_tasks: int = LOCAL_MAX_TASKS, local_num_predict: int = LOCAL_NUM_PREDICT) -> dict:
     base = Path(repo) if repo else REPO
     od = base / "engine_state"
     od.mkdir(parents=True, exist_ok=True)
     ledger_path = od / LEDGER_NAME
+    oracle_store_path = od / ORACLE_STORE_NAME
     seq = sum(1 for l in ledger_path.read_text(encoding="utf-8").splitlines() if l.strip()) if ledger_path.is_file() else 0
+    emitted: list = []
 
     def emit(row: dict) -> dict:
         nonlocal seq
@@ -218,49 +375,137 @@ def run(repo=None) -> dict:
         row = dict(row, seq=seq, ts=_ts(), engine=ENGINE)
         with open(ledger_path, "a", encoding="utf-8") as fh:
             fh.write(_canon(row) + "\n")
+        emitted.append(row)
         return row
 
     live, mutated = _tasks(base)
-    elo = _load_elo(od / ELO_NAME)
-    rounds_out = []
     round_tasks = {"live_round": live, "falsification_round": mutated}
+
+    # --- Optional local-model participant route (R013 comparative route).
+    route_status = "NOT_REQUESTED"
+    routes_detail = []
+    local_list = list(local_models) if local_models is not None else []
+    if local_models is not None or local_ask is not None:
+        if local_ask is None:
+            from Core.recomposition import local_bridge
+            u = local_bridge.DEFAULT_URL if url is None else url
+            local_ask = lambda m, p: local_bridge.ask(m, p, url=u, num_predict=local_num_predict)
+        if not local_list:
+            rs = sorted(local_routes(url), key=lambda r: (r.get("bytes") or 0, r["name"]))
+            local_list = [r["name"] for r in rs[:LOCAL_MAX_MODELS]]
+            routes_detail = rs[:LOCAL_MAX_MODELS]
+        else:
+            routes_detail = [{"name": m} for m in local_list]
+        if len(set(local_list)) >= 2:
+            route_status = "SELECTED"
+        elif local_list:
+            route_status = "INSUFFICIENT_DISTINCT_ROUTES"
+        else:
+            route_status = "NO_RESIDENT_MODELS"
+    local_ids = [LOCAL_PREFIX + m for m in local_list] if route_status == "SELECTED" else []
+    sample_per_round = max(1, int(local_max_tasks) // len(ROUNDS))
+    sampled_ids = {f"{r}/{t['id']}" for r in ROUNDS for t in round_tasks[r][:sample_per_round]} if local_ids else set()
+    emit({"kind": "local_route", "status": route_status, "models": list(local_list),
+          "routes": routes_detail, "min_distinct_models": 2,
+          "provider": "loopback local provider (Core.recomposition.local_bridge)",
+          "sampled_tasks": sorted(sampled_ids),
+          "note": "local model answers are HYPOTHESIS with authority_effect NONE; aliases sharing a digest collapse to one identity"})
+
+    elo = _load_elo(od / ELO_NAME, tuple(STUDENTS) + tuple(local_ids))
+    rounds_out = []
     commit_ok_all = True
+    freeze_ok_all = True
     scores_by_round = {}
 
     for rname in ROUNDS:
         tasks = round_tasks[rname]
         correct = {s: 0 for s in STUDENTS}
+        attempted = {s: 0 for s in STUDENTS}
         for t in tasks:
             task_id = f"{rname}/{t['id']}"
             oracle_truth = _oracle(t["pin"], t["data"])
             commitment = _commit(oracle_truth)
+            oref = _store_oracle(oracle_store_path, task_id, oracle_truth)
+            oracle_ok = bool(answer_conforms(oracle_truth, ANSWER_FIELD_TYPES) and RESPONSE_FORMAT.get("additionalProperties") is False)
+            freeze_ok = bool(oracle_ok and _verify_oracle(oracle_store_path, oref))
+            freeze_ok_all = freeze_ok_all and freeze_ok
             prompt = {"task_id": task_id, "term": t["pin"]["term"], "case": t["case"],
                       "question": "is the recorded source pin current for this term?",
                       "criteria": "pin_current is true iff the pinned bytes exist and their size and sha256 equal the recorded values",
-                      "strategies": list(STUDENTS)}
+                      "strategies": list(STUDENTS),
+                      "answer_field_types": dict(ANSWER_FIELD_TYPES),
+                      "response_format": RESPONSE_FORMAT}
+            emit({"kind": "oracle_freeze", "task_id": task_id, "oracle_commitment": commitment,
+                  "oracle_ref": oref, "answer_field_types": dict(ANSWER_FIELD_TYPES),
+                  "response_format": RESPONSE_FORMAT, "frozen_before_inference": True})
             emit({"kind": "assignment", "task_id": task_id, "professor": "Core/recomposition/self_challenge.py",
                   "question": prompt["question"], "prompt_sha": _commit(prompt),
-                  "oracle_commitment": commitment})
+                  "oracle_commitment": commitment, "oracle_ref": oref,
+                  "answer_field_types": dict(ANSWER_FIELD_TYPES), "response_format": RESPONSE_FORMAT})
             answers = {}
+            conforms = {}
             for s in STUDENTS:
                 ans = _answer(s, t["pin"], t["data"])
-                answers[s] = ans
-                emit({"kind": "student_answer", "task_id": task_id, "student": s, "answer": ans})
-            reveal = {"task_id": task_id, "oracle": oracle_truth}
+                cf = answer_conforms(ans, ANSWER_FIELD_TYPES)
+                answers[s], conforms[s] = ans, cf
+                attempted[s] += 1
+                emit({"kind": "student_answer", "task_id": task_id, "student": s, "answer": ans,
+                      "conforms": cf, "source": "deterministic_strategy",
+                      "assessment": ("MATCHED_DECLARED_ORACLE" if ans == oracle_truth
+                                     else "DIFFERS_FROM_DECLARED_ORACLE") if cf else "UNSCORABLE_FORMAT"})
+            if route_status == "SELECTED" and task_id in sampled_ids:
+                lp = _local_prompt(t)
+                lp_sha = hashlib.sha256(lp.encode("utf-8")).hexdigest()
+                for lm in local_list:
+                    sid = LOCAL_PREFIX + lm
+                    try:
+                        lr = _local_answer(local_ask, lm, lp)
+                    except Exception as exc:  # transport failure recorded, never fatal
+                        lr = {"status": "UNRESOLVED_NO_AUTOMATIC_RETRY", "raw_text": None,
+                              "parsed": None, "conforms": False,
+                              "error": type(exc).__name__ + ": " + str(exc)[:160]}
+                    attempted[sid] = attempted.get(sid, 0) + 1
+                    cf = bool(lr["conforms"])
+                    ans = lr["parsed"] if cf else None
+                    if cf:
+                        answers[sid] = ans
+                        conforms[sid] = True
+                        assessment = ("MATCHED_DECLARED_ORACLE" if ans == oracle_truth
+                                      else "DIFFERS_FROM_DECLARED_ORACLE")
+                        correct[sid] = correct.get(sid, 0) + (1 if ans == oracle_truth else 0)
+                    else:
+                        assessment = "UNSCORABLE_FORMAT" if lr["status"] == "COMMITTED" else "UNRESOLVED"
+                    raw = lr.get("raw_text") or ""
+                    emit({"kind": "student_answer", "task_id": task_id, "student": sid,
+                          "answer": ans, "raw_text": raw if ans is None else None,
+                          "conforms": cf, "source": "local_model", "model": lm,
+                          "prompt_sha256": lp_sha,
+                          "response_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
+                          "status": lr["status"], "assessment": assessment,
+                          "error": lr.get("error"), "epistemic_state": "HYPOTHESIS",
+                          "authority_effect": "NONE"})
             commit_ok = _commit(oracle_truth) == commitment
-            commit_ok_all = commit_ok_all and commit_ok
+            ref_ok = _verify_oracle(oracle_store_path, oref)
+            commit_ok_all = commit_ok_all and commit_ok and ref_ok and oracle_ok
             emit({"kind": "reveal", "task_id": task_id, "oracle": oracle_truth,
-                  "commitment_ok": commit_ok, "answers": answers})
+                  "commitment_ok": commit_ok, "answers": answers,
+                  "oracle_ref_verified": ref_ok, "oracle_conforms": oracle_ok})
             for s in STUDENTS:
-                if answers[s] == oracle_truth:
+                if conforms.get(s) and answers.get(s) == oracle_truth:
                     correct[s] += 1
         n = len(tasks) or 1
         scores = {s: round(correct[s] / n, 4) for s in STUDENTS}
+        scored = list(STUDENTS)
+        for sid in local_ids:
+            att = attempted.get(sid, 0)
+            if att:
+                scores[sid] = round(correct.get(sid, 0) / att, 4)
+                scored.append(sid)
         elo = _update_elo(elo, scores)
-        winner = max(STUDENTS, key=lambda s: (scores[s], elo[s], s))
+        winner = max(scored, key=lambda s: (scores[s], elo.get(s, 1000.0), s))
         scores_by_round[rname] = scores
         emit({"kind": "playoff_round", "round": rname, "tasks": len(tasks),
-              "scores": scores, "winner": winner, "elo": dict(elo)})
+              "scores": scores, "winner": winner, "elo": dict(elo), "participants": scored})
         rounds_out.append({"round": rname, "tasks": len(tasks), "scores": scores,
                            "winner": winner})
 
@@ -313,23 +558,54 @@ def run(repo=None) -> dict:
           "applicable": fac.get("applicable"), "supported": fac.get("supported"),
           "event_id": fac.get("event_id"), "reason": fac.get("reason")})
 
-    # --- Post-commit Cheater review: order, commitments, and expected falsification.
+    # --- Post-commit Cheater review: order, commitments, contract and expected falsification.
     fals_addr = scores_by_round.get("falsification_round", {})
     naive_falsified = fals_addr.get("pin_existence", 1.0) < 1.0 and fals_addr.get("pin_digest", 0.0) == 1.0
+    freeze_seqs = {r["task_id"]: r["seq"] for r in emitted if r.get("kind") == "oracle_freeze"}
+    assign_seqs = {r["task_id"]: r["seq"] for r in emitted if r.get("kind") == "assignment"}
+    reveal_seq = {r["task_id"]: r["seq"] for r in emitted if r.get("kind") == "reveal"}
+    student_rows = [r for r in emitted if r.get("kind") == "student_answer"]
+    local_answers = [r for r in student_rows if r.get("source") == "local_model"]
+    reveal_rows = [r for r in emitted if r.get("kind") == "reveal"]
+    freeze_order_ok = bool(freeze_seqs) and bool(assign_seqs) and all(
+        tid in freeze_seqs and freeze_seqs[tid] < aseq for tid, aseq in assign_seqs.items())
+    answer_order_ok = bool(student_rows) and all(
+        assign_seqs.get(r["task_id"], 10 ** 9) < r["seq"] < reveal_seq.get(r["task_id"], -1)
+        for r in student_rows)
+    reveal_contract_ok = bool(reveal_rows) and all(
+        r.get("commitment_ok") and r.get("oracle_ref_verified") and r.get("oracle_conforms")
+        for r in reveal_rows)
+    answers_assessed_ok = all(
+        r.get("conforms") or r.get("assessment") in ("UNSCORABLE_FORMAT", "UNRESOLVED") for r in student_rows)
     review_checks = {
         "oracle_commitments_verified": bool(commit_ok_all),
         "students_at_least_two": len(STUDENTS) >= 2,
-        "all_answers_precede_reveal": True,
+        "all_answers_precede_reveal": bool(answer_order_ok),
         "falsification_round_falsifies_naive": bool(naive_falsified),
         "faculty_gadfly_ran": bool(fac.get("ok") and fac.get("applicable")),
+        "oracle_frozen_before_inference": bool(freeze_order_ok and freeze_ok_all and reveal_contract_ok),
+        "response_format_declared": bool(RESPONSE_FORMAT.get("additionalProperties") is False
+                                         and sorted(RESPONSE_FORMAT.get("required") or []) == sorted(ANSWER_FIELD_TYPES)),
+        "answers_conform_or_explicitly_unscorable": bool(answers_assessed_ok),
     }
     review = {"kind": "review", "reviewer": "post_commit_cheater",
               "checks": review_checks, "verdict": "CLEAN" if all(review_checks.values()) else "FLAGGED"}
     emit(review)
 
     # --- aggregate
-    totals = {s: sum(scores_by_round[r][s] for r in ROUNDS) for s in STUDENTS}
+    totals = {s: sum(scores_by_round[r].get(s, 0.0) for r in ROUNDS) for s in STUDENTS}
+    for sid in local_ids:
+        totals[sid] = sum(scores_by_round[r][sid] for r in ROUNDS if sid in scores_by_round[r])
     champion = max(STUDENTS, key=lambda s: (totals[s], elo[s], s))
+    local_summary = {
+        "status": route_status, "models": list(local_ids), "routes": routes_detail,
+        "sampled_tasks": sorted(sampled_ids), "answers": len(local_answers),
+        "scored": {sid: [scores_by_round[r][sid] for r in ROUNDS if sid in scores_by_round[r]] for sid in local_ids},
+        "assessments": {a: sum(1 for r in local_answers if r.get("assessment") == a)
+                        for a in ("MATCHED_DECLARED_ORACLE", "DIFFERS_FROM_DECLARED_ORACLE",
+                                  "UNSCORABLE_FORMAT", "UNRESOLVED")},
+        "epistemic_state": "HYPOTHESIS", "authority_effect": "NONE",
+    }
     challenges = [{"source": "self_challenge_internal", "verdict": challenge_internal["verdict"]},
                   {"source": "Faculties.gadfly.Gadfly", "ok": bool(fac.get("ok")),
                    "supported": bool(fac.get("supported")), "event_id": fac.get("event_id")}]
@@ -338,12 +614,14 @@ def run(repo=None) -> dict:
               and naive_falsified and challenge_internal["verdict"] == "OPPOSED"
               and retest["status"] == "PASS" and fac.get("ok") and fac.get("applicable"))
     lsha = _file_sha(od / "lexicon.jsonl")
-    payload = {"engine": ENGINE, "rounds": rounds_out, "students": list(STUDENTS),
+    payload = {"engine": ENGINE, "rounds": rounds_out, "students": list(STUDENTS) + list(local_ids),
                "tasks": {"live": len(live), "falsification": len(mutated)},
                "champion": champion, "elo": elo, "challenges": challenges,
                "correction": correction, "retests": [retest], "review": review,
+               "answer_field_types": dict(ANSWER_FIELD_TYPES), "response_format": RESPONSE_FORMAT,
+               "local_participants": local_summary,
                "assets": assets, "lexicon_sha": lsha, "inputs_sha": inputs_sha(base),
-               "note": "AlphaGo-style self-play: tasks are the estate's own live pins; students answer independently; the Professor seals the oracle first; Gadfly tries to falsify; post-commit review audits the transcript"}
+               "note": "AlphaGo-style self-play under the R013 frozen-oracle contract: tasks are the estate's own live pins; answer field types and oracle are frozen before any student answers; deterministic strategies and any local-model participants answer independently; Gadfly tries to falsify; post-commit review audits the transcript"}
     digest = _commit(payload)
     emit({"kind": "run", "digest": digest, "ok": ok, "champion": champion,
           "tasks_live": len(live), "tasks_falsification": len(mutated),

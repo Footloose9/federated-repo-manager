@@ -102,6 +102,10 @@ def main(argv=None) -> int:
     tg.add_argument("--action", choices=("status", "run"), default="status")
     sc = sub.add_parser("self-challenge")
     sc.add_argument("--action", choices=("status", "run"), default="status")
+    sc.add_argument("--local", action="store_true",
+                    help="include up to LOCAL_MAX_MODELS resident local models as comparative participants (hypothesis only)")
+    sc.add_argument("--local-model", action="append", default=None,
+                    help="explicit local model name (repeatable); requires --local semantics")
     stw = sub.add_parser("steward")
     stw.add_argument("--action", choices=("status", "step", "run"), default="status")
     stw.add_argument("--max-steps", type=int, default=12)
@@ -127,7 +131,12 @@ def main(argv=None) -> int:
         _print(trace_gap.status() if args.action == "status" else trace_gap.run())
         return 0
     if args.cmd == "self-challenge":
-        _print(self_challenge.status() if args.action == "status" else self_challenge.run())
+        if args.action == "status":
+            _print(self_challenge.status())
+        elif args.local or args.local_model:
+            _print(self_challenge.run(local_models=args.local_model if args.local_model else []))
+        else:
+            _print(self_challenge.run())
         return 0
     if args.cmd == "steward":
         _print(steward.status() if args.action == "status" else (steward.step() if args.action == "step" else steward.run(max_steps=args.max_steps)))
