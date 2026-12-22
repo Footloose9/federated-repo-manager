@@ -190,20 +190,17 @@ def evaluate(repo: Path = REPO) -> dict:
     out.append(_c("spartan_proof_engine_synergy", "FAIL" if not proof else "PARTIAL",
                   {"live_files_mentioning_proof_engine": proof[:10],
                    "note": "only SPARTAN_300_AGENTS.md and retired mirrors found so far"}))
-    # 12 SCM synced
-    present, allin = [], False
+    # 12 SCM synced: the lexicon projected into a Core.concept_model ConceptDictionary
     try:
-        if LEXICON.is_file():
-            st = lexicon.Store(LEXICON, create=False)
-            cs = json.loads((repo / "engine_state" / "concept_store.json").read_text(encoding="utf-8"))
-            entries = cs.get("entries", {})
-            present = sorted(t for t in st.definitions if t.lower() in entries)
-            allin = len(present) == len(st.definitions) and len(present) > 0
-    except Exception:
-        pass
-    out.append(_c("small_concept_model_synced", "PASS" if allin else "FAIL",
-                  {"lexicon_terms_in_concept_store": present,
-                   "note": "legacy concept_store.json holds some of the same words with unrelated legacy senses; a real sync of the lexicon as the concept layer is not built"}))
+        from Core.recomposition import scm_sync
+        ss = scm_sync.status(repo)
+        st_scm = "PASS" if ss.get("ok") else "FAIL"
+        ev_scm = {k: ss.get(k) for k in ("definitions", "edges", "in_dictionary", "relations",
+                                          "definitions_match", "relations_match", "digest", "fresh")}
+        ev_scm["legacy_concept_store"] = "raw material, not read"
+    except Exception as exc:
+        st_scm, ev_scm = "FAIL", {"error": str(exc)[:160]}
+    out.append(_c("small_concept_model_synced", st_scm, ev_scm))
     # 13 mathematics
     math_dir = repo / "Core" / "mathematics"
     math_mods = sorted(p.name for p in math_dir.glob("*.py")) if math_dir.is_dir() else []

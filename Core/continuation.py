@@ -173,6 +173,14 @@ def observe_state(repo: Path = REPO) -> dict:
     except Exception as exc:
         state["local_bridge"] = {"error": str(exc)[:200]}
     try:
+        from Core.recomposition import scm_sync
+        sc = scm_sync.status(repo)
+        state["scm_sync"] = {"ok": bool(sc.get("ok")), "definitions": sc.get("definitions", 0),
+                             "edges": sc.get("edges", 0), "relations": sc.get("relations", 0),
+                             "in_dictionary": sc.get("in_dictionary", 0)}
+    except Exception as exc:
+        state["scm_sync"] = {"error": str(exc)[:200]}
+    try:
         from Core.recomposition import godmode
         g = godmode.evaluate(repo)
         state["godmode"] = {"pass": g["tally"].get("PASS", 0), "total": g["criteria_total"],
@@ -255,6 +263,13 @@ def render(state: dict, active: str | None, *, generated_at: str | None = None) 
         L.append("- Local-model command: `python -B -m Core.recomposition local-bridge --action status|ask [--model M] [--term T]`")
     elif lbx:
         L.append(f"- Local language-model bridge: unavailable ({lbx['error']})")
+    scx = state.get("scm_sync")
+    if scx and "error" not in scx:
+        L.append(f"- SCM concept layer: {'in sync' if scx['ok'] else 'OUT OF SYNC'} "
+                 f"({scx['in_dictionary']} concepts, {scx['relations']}/{scx['edges']} relations; legacy concept_store not read)")
+        L.append("- SCM sync command: `python -B -m Core.recomposition scm-sync --action status|sync`")
+    elif scx:
+        L.append(f"- SCM concept layer: unavailable ({scx['error']})")
     L.append("")
     if state.get("latest_reports"):
         L.append("### Newest reports in `Knowledge/`")

@@ -11,6 +11,7 @@
     python -B -m Core.recomposition godmode
     python -B -m Core.recomposition consume --action status|step|run [--max N] [--store PATH]
     python -B -m Core.recomposition local-bridge --action status|ask [--model M] [--term T] [--question Q]
+    python -B -m Core.recomposition scm-sync --action status|sync
 
 Reading subcommands open the ledger read-only. Only ``run``, ``step`` and
 ``request-grant`` append, and only to the ``decision`` table. The ``lexicon``
@@ -25,7 +26,8 @@ import sys
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import anchors, authority, consume, godmode, lexicon, local_bridge, loop
+from Core.recomposition import (anchors, authority, consume, godmode, lexicon, local_bridge, loop,
+                                scm_sync)
 
 
 def _print(obj) -> None:
@@ -68,8 +70,14 @@ def main(argv=None) -> int:
     lb.add_argument("--term", action="append", default=None)
     lb.add_argument("--question", default=None)
     lb.add_argument("--timeout", type=float, default=180.0)
+    sp2 = sub.add_parser("scm-sync")
+    sp2.add_argument("--action", choices=("status", "sync"), default="status")
     args = ap.parse_args(argv)
 
+    if args.cmd == "scm-sync":
+        repo = Path(loop.REPO)
+        _print(scm_sync.sync(repo) if args.action == "sync" else scm_sync.status(repo))
+        return 0
     if args.cmd == "local-bridge":
         if args.action == "status":
             _print(local_bridge.status())
