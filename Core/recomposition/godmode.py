@@ -216,11 +216,24 @@ def evaluate(repo: Path = REPO) -> dict:
     except Exception as exc:
         st_lb, ev_lb = "FAIL", {"error": str(exc)[:160]}
     out.append(_c("local_language_model_bridge", st_lb, ev_lb))
-    # 11 proof engine
-    proof = _live_text_has(repo, "proof engine")
-    out.append(_c("spartan_proof_engine_synergy", "FAIL" if not proof else "PARTIAL",
-                  {"live_files_mentioning_proof_engine": proof[:10],
-                   "note": "only SPARTAN_300_AGENTS.md and retired mirrors found so far"}))
+    # 11 proof engine: every lexicon definition proved by the Spartan 300 proof engine
+    try:
+        from Core.recomposition import proof as pfe
+        ps = pfe.status(repo=repo)
+        counts = ps.get("counts") or {}
+        ok_pf = bool(ps.get("present") and ps.get("fresh") and ps.get("definitions", 0) > 0
+                     and ps.get("definitions") == ps.get("lexicon_definitions_now")
+                     and counts.get("INVALIDATED", 0) == 0 and counts.get("UNPROVEN", 0) == 0
+                     and counts.get("CORE_ATTESTED", 0) == ps.get("definitions"))
+        st_pf = "PASS" if ok_pf else ("PARTIAL" if ps.get("present") else "FAIL")
+        ev_pf = {"engine": ps.get("engine"), "present": ps.get("present"), "fresh": ps.get("fresh"),
+                 "definitions": ps.get("definitions"), "edges": ps.get("edges"), "counts": counts,
+                 "digest": ps.get("digest")}
+        if not ps.get("present"):
+            ev_pf["note"] = "run `python -B -m Core.recomposition proof-engine --action run`"
+    except Exception as exc:
+        st_pf, ev_pf = "FAIL", {"error": str(exc)[:160]}
+    out.append(_c("spartan_proof_engine_synergy", st_pf, ev_pf))
     # 12 SCM synced: the lexicon projected into a Core.concept_model ConceptDictionary
     try:
         from Core.recomposition import scm_sync

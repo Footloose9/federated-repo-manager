@@ -33,7 +33,7 @@ from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
 from Core.recomposition import (anchors, authority, consume, github_digest, github_estate, github_intake, godmode, lexicon,
-                                local_bridge, loop, reclaim, scm_sync, suite)
+                                local_bridge, loop, proof, reclaim, scm_sync, suite)
 
 
 def _print(obj) -> None:
@@ -92,6 +92,8 @@ def main(argv=None) -> int:
     su = sub.add_parser("suite")
     su.add_argument("--action", choices=("status", "run"), default="status")
     su.add_argument("--pattern", default="test_*.py")
+    pe = sub.add_parser("proof-engine")
+    pe.add_argument("--action", choices=("status", "run"), default="status")
     rc = sub.add_parser("reclaim")
     rc.add_argument("--action", choices=("status", "plan", "approve", "execute"), default="status")
     rc.add_argument("--root", default=None)
@@ -109,6 +111,14 @@ def main(argv=None) -> int:
         _print({"kind": "github_digest_run", "files": s["files"],
                 "dispositions": s["dispositions"], "files_with_any_term": s["files_with_any_term"],
                 "digest": s["digest"]})
+        return 0
+    if args.cmd == "proof-engine":
+        if args.action == "status":
+            _print(proof.status())
+            return 0
+        s = proof.run()
+        _print({"kind": "proof_engine_run", "engine": s.get("engine"), "definitions": s.get("definitions"),
+                "edges": s.get("edges"), "counts": s.get("counts"), "digest": s.get("digest")})
         return 0
     if args.cmd == "suite":
         if args.action == "status":
