@@ -1,0 +1,90 @@
+"""CLI for the recomposition loop.
+
+    python -B -m Core.recomposition status
+    python -B -m Core.recomposition anchors
+    python -B -m Core.recomposition authority
+    python -B -m Core.recomposition run --max 25 [--sha <sha> ...]
+    python -B -m Core.recomposition step [--sha <sha>]
+    python -B -m Core.recomposition grants
+    python -B -m Core.recomposition request-grant --subject <subject> --effect <protected effect> --rationale <text> [--scope <text>]
+
+Reading subcommands open the ledger read-only. Only ``run``, ``step`` and
+``request-grant`` append, and only to the ``decision`` table.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from Core.archaeology.ledger import Ledger
+from Core.recomposition import anchors, authority, loop
+
+
+def _print(obj) -> None:
+    print(json.dumps(obj, indent=2, sort_keys=True))
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="python -B -m Core.recomposition")
+    ap.add_argument("--ledger", default=None, help="ledger path (default: engine_state ledger)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("status")
+    sub.add_parser("anchors")
+    sub.add_parser("authority")
+    sub.add_parser("grants")
+    p_run = sub.add_parser("run")
+    p_run.add_argument("--max", type=int, default=25)
+    p_run.add_argument("--sha", action="append", dest="shas", default=None)
+    p_step = sub.add_parser("step")
+    p_step.add_argument("--sha", default=None)
+    p_req = sub.add_parser("request-grant")
+    p_req.add_argument("--subject", required=True)
+    p_req.add_argument("--effect", required=True)
+    p_req.add_argument("--rationale", required=True)
+    p_req.add_argument("--scope", default="")
+    args = ap.parse_args(argv)
+
+    if args.cmd == "anchors":
+        _print({"verify": anchors.verify(), "summary": anchors.summary()})
+        return 0
+    if args.cmd == "authority":
+        _print(authority.protected_summary())
+        return 0
+    if args.cmd == "status":
+        led = Ledger(args.ledger, readonly=True)
+        _print(loop.status(led))
+        return 0
+    if args.cmd == "grants":
+        led = Ledger(args.ledger, readonly=True)
+        _print({"open": authority.open_grant_requests(led)})
+        return 0
+    if args.cmd == "request-grant":
+        led = Ledger(args.ledger)
+        did = authority.request_owner_grant(
+            led, subject=args.subject, effect=args.effect,
+            rationale=args.rationale, requested_scope=args.scope,
+        )
+        _print({"decision_id": did, "status": "open"})
+        return 0
+    if args.cmd in ("run", "step"):
+        led = Ledger(args.ledger)
+        shas = args.shas if args.cmd == "run" else ([args.sha] if args.sha else None)
+        if args.cmd == "run":
+            ctx = loop.LoopContext(tracked=loop.tracked_files())
+            _print(loop.run(led, max_pieces=args.max, shas=shas, ctx=ctx))
+            return 0
+        pending = shas or loop.pending_pieces(led)[:1]
+        if not pending:
+            _print({"processed": 0, "pending_after": 0})
+            return 0
+        ctx = loop.LoopContext(tracked=loop.tracked_files())
+        rec = loop.record_piece(led, pending[0], ctx)
+        rec["pending_after"] = len(loop.pending_pieces(led))
+        _print(rec)
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
