@@ -2,7 +2,7 @@
 
 Owner-local reconstruction workspace, 2026-12-13. This note routes work; it is not a new grant, registry, runtime, or authority. The Human Principal directs this independent clean reconstruction. Original Root M001 remains a historical genesis record.
 
-The sole governing entrypoint is C:/Users/iamhu/FabricaUltima/SPARTAN_300_AGENTS.md. This knowledge note is downstream of that file. Its filename does not establish an entrypoint.
+The sole governing entrypoint is C:/Users/iamhu/FabricaUltima/SPARTAN_300_AGENTS.md. This knowledge note is downstream of that file. Its filename does not establish an entrypoint. For where the work stands now, read [[NOW]] before this log: it is regenerated from observed native state and names the active increment; this file remains the accumulated knowledge record.
 
 ## Spartan ownership and inference-role clarification (Human Principal, 2026-12-14)
 

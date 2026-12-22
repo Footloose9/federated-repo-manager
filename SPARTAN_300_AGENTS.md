@@ -2,7 +2,7 @@
 
 ## Sole governing entrypoint (Human Principal, 2026-12-13)
 
-All workers operating on the clean Fabrica Ultima begin directly with C:/Users/iamhu/FabricaUltima/SPARTAN_300_AGENTS.md. There is one governing instruction entrypoint, this file. All other agent instruction files, knowledge documents, skills and worker configurations are downstream and subordinate to it. No alternative entrypoint, compatibility governing file or historical instruction source is authorized. Configure each applicable interface to locate this file directly. Consult Knowledge/START_HERE.md and other native knowledge only as downstream context. Preserve the remainder of this document and all legitimate existing governing instructions.
+All workers operating on the clean Fabrica Ultima begin directly with C:/Users/iamhu/FabricaUltima/SPARTAN_300_AGENTS.md. There is one governing instruction entrypoint, this file. All other agent instruction files, knowledge documents, skills and worker configurations are downstream and subordinate to it. No alternative entrypoint, compatibility governing file or historical instruction source is authorized. Configure each applicable interface to locate this file directly. For state of play and continuation, read C:/Users/iamhu/FabricaUltima/Knowledge/NOW.md immediately after this file: it is a native projection regenerated from observed state by `python -B -m Core.continuation` and carries the owner-directed active increment and the next action. Consult Knowledge/START_HERE.md and other native knowledge only as downstream context. Preserve the remainder of this document and all legitimate existing governing instructions.
 
 ## Foundational Truth and human sovereignty (Human Principal, 2026-12-13)
 

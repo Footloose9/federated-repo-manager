@@ -1,0 +1,227 @@
+"""Native continuation note: regenerate ``Knowledge/NOW.md`` from observed state.
+
+The point of this module is that a fresh session — Hermes, OpenClaw, or any
+other worker — reads the native setup, not a conversation, to learn where the
+work stands:
+
+    python -B -m Core.continuation
+
+The *verified* section of NOW.md is derived only from what can be observed on
+disk right now (git HEAD, cycle counter, archaeology ledger counts, newest
+Knowledge reports). Nothing in it is remembered or asserted from chat history.
+The *active increment* section is owner-directed prose carried forward verbatim
+between HTML comment markers; it is the one part a worker maintains by hand and
+this generator never invents.
+
+Read-only with respect to every observed surface except NOW.md itself.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+NOW_PATH = REPO / "Knowledge" / "NOW.md"
+
+BEGIN = "<!-- ACTIVE_INCREMENT_BEGIN -->"
+END = "<!-- ACTIVE_INCREMENT_END -->"
+
+_DEFAULT_ACTIVE = (
+    "No active increment is recorded in this native note. Read the newest "
+    "report in `Knowledge/` and the outstanding items it lists, then ask the "
+    "Human Principal which increment to run."
+)
+
+
+def _git(repo: Path, *args: str) -> str:
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(repo), *args],
+            capture_output=True, text=True, timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:  # pragma: no cover
+        return f"<git unavailable: {exc}>"
+    if out.returncode != 0:
+        return f"<git error: {out.stderr.strip()[:200]}>"
+    return out.stdout.strip()
+
+
+def read_active_block(path: Path) -> str | None:
+    """Return the prose between the active-increment markers, or None."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    m = re.search(
+        re.escape(BEGIN) + r"\n?(.*?)\n?" + re.escape(END), text, re.DOTALL
+    )
+    return m.group(1).strip() if m else None
+
+
+def observe_state(repo: Path = REPO) -> dict:
+    """Collect only what is observable right now. Never raises on a missing surface."""
+    state: dict = {}
+    state["repo"] = str(repo)
+    state["git_head"] = _git(repo, "rev-parse", "HEAD")
+    state["git_subject"] = _git(repo, "log", "-1", "--format=%h %ad %s",
+                                 "--date=short")
+    porcelain = _git(repo, "status", "--porcelain")
+    state["git_dirty_files"] = len([l for l in porcelain.splitlines() if l.strip()]) \
+        if not porcelain.startswith("<git") else None
+    state["git_branch"] = _git(repo, "branch", "--show-current")
+
+    cc = repo / "engine_state" / "cycle_count.json"
+    try:
+        state["cycle_count"] = int(json.loads(cc.read_text(encoding="utf-8"))["cycle_count"])
+    except (OSError, ValueError, KeyError, TypeError):
+        state["cycle_count"] = None
+
+    ledger = repo / "engine_state" / "archaeology_ledger.db"
+    state["ledger"] = None
+    if ledger.is_file():
+        try:
+            import sqlite3
+            conn = sqlite3.connect(
+                "file:" + ledger.as_posix() + "?mode=ro", uri=True, timeout=5.0
+            )
+            try:
+                occ = conn.execute("SELECT COUNT(*) FROM occurrence").fetchone()[0]
+                hashes = conn.execute(
+                    "SELECT COUNT(DISTINCT content_sha256) FROM occurrence"
+                ).fetchone()[0]
+                events = conn.execute("SELECT COUNT(*) FROM event").fetchone()[0]
+                decisions = conn.execute("SELECT COUNT(*) FROM decision").fetchone()[0]
+            finally:
+                conn.close()
+            state["ledger"] = {
+                "path": ledger.relative_to(repo).as_posix(),
+                "occurrences": occ, "distinct_hashes": hashes,
+                "events": events, "decisions": decisions,
+            }
+        except Exception as exc:  # observed surface, report honestly
+            state["ledger"] = {"path": str(ledger), "error": str(exc)[:200]}
+
+    reports = []
+    kdir = repo / "Knowledge"
+    if kdir.is_dir():
+        for p in kdir.glob("R*.md"):
+            if not re.match(r"^R\d", p.name):
+                continue
+            try:
+                st = p.stat()
+            except OSError:
+                continue
+            reports.append((st.st_mtime, p))
+    reports.sort(reverse=True)
+    latest = []
+    for mtime, p in reports[:5]:
+        title = ""
+        try:
+            with p.open(encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    if line.startswith("#"):
+                        title = line.lstrip("#").strip()
+                        break
+        except OSError:
+            pass
+        latest.append({
+            "file": "Knowledge/" + p.name,
+            "title": title,
+            "modified": _dt.datetime.fromtimestamp(mtime).isoformat(timespec="seconds"),
+        })
+    state["latest_reports"] = latest
+    return state
+
+
+def render(state: dict, active: str | None, *, generated_at: str | None = None) -> str:
+    generated_at = generated_at or _dt.datetime.now().astimezone().isoformat(timespec="seconds")
+    L: list[str] = []
+    L.append("# NOW — Fabrica Ultima state of play (native continuation entry)")
+    L.append("")
+    L.append(f"Generated {generated_at} by `python -B -m Core.continuation` from state "
+             "observed on disk. The verified block below is never remembered from a "
+             "conversation; the active increment is owner-directed prose carried forward "
+             "between markers. This note is a projection, not an authority: "
+             "`SPARTAN_300_AGENTS.md` governs.")
+    L.append("")
+    L.append("A fresh session continues by reading, in this order: "
+             "`SPARTAN_300_AGENTS.md` -> this file -> the latest report it names.")
+    L.append("")
+    L.append("## Active increment (owner-directed, in progress)")
+    L.append("")
+    L.append(BEGIN)
+    L.append((active if active is not None else _DEFAULT_ACTIVE).strip())
+    L.append(END)
+    L.append("")
+    L.append("## Verified current state (observed on disk)")
+    L.append("")
+    L.append(f"- Repository: `{state['repo']}` (branch `{state.get('git_branch') or '(detached)'}`)")
+    L.append(f"- Git HEAD: `{state['git_subject']}` (`{state['git_head']}`)")
+    dirty = state.get("git_dirty_files")
+    L.append(f"- Working tree: {'clean' if dirty == 0 else (str(dirty) + ' changed path(s)') if dirty is not None else 'unknown'}")
+    L.append(f"- Runtime cycle: {state['cycle_count'] if state['cycle_count'] is not None else 'unknown'}")
+    led = state.get("ledger")
+    if led and "error" not in led:
+        L.append(f"- Archaeology ledger `{led['path']}`: {led['occurrences']} occurrences, "
+                 f"{led['distinct_hashes']} distinct hashes, {led['events']} events, "
+                 f"{led['decisions']} decisions")
+    elif led:
+        L.append(f"- Archaeology ledger: unavailable ({led['error']})")
+    else:
+        L.append("- Archaeology ledger: not present")
+    L.append("")
+    if state.get("latest_reports"):
+        L.append("### Newest reports in `Knowledge/`")
+        L.append("")
+        for r in state["latest_reports"]:
+            L.append(f"- `{r['file']}` — {r['title']} (modified {r['modified']})")
+        L.append("")
+    L.append("## Where to look next")
+    L.append("")
+    L.append("- Governing entrypoint: `SPARTAN_300_AGENTS.md`")
+    L.append("- Accumulated knowledge log: `Knowledge/START_HERE.md`")
+    L.append("- Contract for any restoration/historical work: `docs/RESTORATION_CONTRACT.md`")
+    L.append("- Archaeology fabric CLI: `python -B -m Core.archaeology status`")
+    L.append("")
+    return "\n".join(L).rstrip("\n") + "\n"
+
+
+def write_now(path: Path = NOW_PATH, repo: Path = REPO, *,
+              active: str | None = None) -> dict:
+    """Regenerate NOW.md, preserving the active-increment block unless one is passed."""
+    previous = read_active_block(path)
+    if active is None:
+        active = previous
+    state = observe_state(repo)
+    text = render(state, active)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text.replace("\n", "\r\n"), encoding="utf-8", newline="")
+    tmp.replace(path)
+    return {"path": str(path), "active_preserved": previous is not None and active == previous,
+            "bytes": len(text), "state": state}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Regenerate Knowledge/NOW.md from observed state")
+    ap.add_argument("--print", dest="to_stdout", action="store_true",
+                    help="print the note to stdout and do not write")
+    ap.add_argument("--path", default=str(NOW_PATH))
+    args = ap.parse_args(argv)
+    target = Path(args.path)
+    if args.to_stdout:
+        sys.stdout.write(render(observe_state(REPO), read_active_block(target)))
+        return 0
+    res = write_now(target)
+    print(json.dumps({"path": res["path"], "active_preserved": res["active_preserved"],
+                      "bytes": res["bytes"]}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
