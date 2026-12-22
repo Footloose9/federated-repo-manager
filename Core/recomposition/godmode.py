@@ -21,7 +21,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from Core.recomposition import anchors, authority, lexicon
+from Core.recomposition import anchors, authority, consume, lexicon
 
 REPO = Path(__file__).resolve().parents[2]
 LEDGER = REPO / "engine_state" / "archaeology_ledger.db"
@@ -64,13 +64,16 @@ CRITERIA = [
      "Does a recursive trace-gap causal-effect predictive architecture exist live and consume the lexicon?"),
     ("suite_green",
      "Does the full test suite pass right now?"),
+    ("own_capabilities_consumed",
+     "Has the system consumed each of its own live capability modules and mapped them to its anchored terms?"),
 ]
 
 GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_authority_final",
          "self_revision_observed", "estate_every_piece_decided", "lexicon_definitions_verified",
          "back_propagation_fabric", "machine_human_translator", "human_machine_translator",
          "local_language_model_bridge", "spartan_proof_engine_synergy", "small_concept_model_synced",
-         "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green"}
+         "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
+         "own_capabilities_consumed"}
 
 
 def _c(cid, status, evidence):
@@ -104,7 +107,8 @@ def _live_text_has(repo, needle):
     try:
         r = subprocess.run(["git", "grep", "-il", needle, "--", "Core", "Faculties"],
                            cwd=str(repo), capture_output=True, text=True, timeout=30)
-        hits = [l for l in r.stdout.splitlines() if "_retired_mirrors" not in l]
+        hits = [l for l in r.stdout.splitlines()
+                if "_retired_mirrors" not in l and not l.endswith("Core/recomposition/godmode.py")]
         return hits
     except Exception:
         return []
@@ -209,6 +213,22 @@ def evaluate(repo: Path = REPO) -> dict:
     out.append(_c("trace_gap_causal_predictive", "FAIL" if not tg else "PARTIAL",
                   {"live_files": tg[:10],
                    "note": "R006 Trace Gap Atlas G01-G18 is a spec; no live predictive module found"}))
+    # 17 own capabilities consumed: every live module recorded at its current hash
+    cstore = consume.STORE if Path(repo) == REPO else Path(repo) / "engine_state" / "consumption.jsonl"
+    if cstore.is_file():
+        try:
+            cst = consume.status(repo, consume.Store(cstore, create=False))
+            ok = cst["live_modules"] > 0 and cst["pending"] == 0 and cst["rows"] > 0
+            out.append(_c("own_capabilities_consumed", "PASS" if ok else "FAIL",
+                          {"consumed": cst["consumed"], "live_modules": cst["live_modules"],
+                           "tally": cst["tally"], "terms_with_capability": cst["terms_with_capability"],
+                           "terms": cst["terms"], "terms_without_capability": cst["terms_without_capability"]}))
+        except Exception as exc:
+            out.append(_c("own_capabilities_consumed", "UNKNOWN", {"error": str(exc)[:160]}))
+    else:
+        out.append(_c("own_capabilities_consumed", "FAIL",
+                      {"note": "no consumption records yet; run `python -B -m Core.recomposition consume --action run`"}))
+
     # 16 suite green (not run inside the fast budget)
     out.append(_c("suite_green", "UNKNOWN",
                   {"note": "run `python -B -m unittest discover -s Tests -p 'test_*.py'`; last run 393 tests OK"}))

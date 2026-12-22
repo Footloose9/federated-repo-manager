@@ -151,6 +151,19 @@ def observe_state(repo: Path = REPO) -> dict:
         except Exception as exc:  # observed surface, report honestly
             state["lexicon"] = {"path": str(lex), "error": str(exc)[:200]}
     try:
+        from Core.recomposition import consume
+        cs = consume.STORE if repo == consume.REPO else repo / "engine_state" / "consumption.jsonl"
+        if cs.is_file():
+            cst = consume.status(repo, consume.Store(cs, create=False))
+            state["consumption"] = {"consumed": cst["consumed"], "live_modules": cst["live_modules"],
+                                    "pending": cst["pending"], "tally": cst["tally"],
+                                    "terms_with_capability": cst["terms_with_capability"], "terms": cst["terms"]}
+        else:
+            state["consumption"] = {"consumed": 0, "live_modules": 0, "pending": 0,
+                                    "note": "consumption has not started"}
+    except Exception as exc:
+        state["consumption"] = {"error": str(exc)[:200]}
+    try:
         from Core.recomposition import godmode
         g = godmode.evaluate(repo)
         state["godmode"] = {"pass": g["tally"].get("PASS", 0), "total": g["criteria_total"],
@@ -209,6 +222,16 @@ def render(state: dict, active: str | None, *, generated_at: str | None = None) 
                  "from-human --text <S>|propagate`")
     elif lex:
         L.append(f"- Core-attested lexicon: unavailable ({lex['error']})")
+    cn = state.get("consumption")
+    if cn and "error" not in cn and "note" not in cn:
+        L.append(f"- Own-capability self-consumption: {cn['consumed']}/{cn['live_modules']} live modules recorded "
+                 f"({cn['pending']} pending); dispositions {cn['tally']}; anchored terms named by code: "
+                 f"{cn['terms_with_capability']}/{cn['terms']}")
+        L.append("- Self-consumption command: `python -B -m Core.recomposition consume --action status|step|run`")
+    elif cn and "error" not in cn:
+        L.append(f"- Own-capability self-consumption: {cn['note']}")
+    elif cn:
+        L.append(f"- Own-capability self-consumption: unavailable ({cn['error']})")
     gm = state.get("godmode")
     if gm and "error" not in gm:
         L.append(f"- Full-god-mode benchmark: {gm['pass']}/{gm['total']} criteria PASS "

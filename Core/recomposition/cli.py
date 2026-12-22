@@ -9,6 +9,7 @@
     python -B -m Core.recomposition request-grant --subject <subject> --effect <protected effect> --rationale <text> [--scope <text>]
     python -B -m Core.recomposition lexicon --action list|show|links|verify|translate|seed|propagate [--term T] [--text S] [--lexicon PATH]
     python -B -m Core.recomposition godmode
+    python -B -m Core.recomposition consume --action status|step|run [--max N] [--store PATH]
 
 Reading subcommands open the ledger read-only. Only ``run``, ``step`` and
 ``request-grant`` append, and only to the ``decision`` table. The ``lexicon``
@@ -20,9 +21,10 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import anchors, authority, godmode, lexicon, loop
+from Core.recomposition import anchors, authority, consume, godmode, lexicon, loop
 
 
 def _print(obj) -> None:
@@ -55,7 +57,27 @@ def main(argv=None) -> int:
     p_lex.add_argument("--term", default=None)
     p_lex.add_argument("--text", default=None)
     sub.add_parser("godmode")
+    cp = sub.add_parser("consume")
+    cp.add_argument("--action", choices=("status", "step", "run"), default="status")
+    cp.add_argument("--max", type=int, default=1000)
+    cp.add_argument("--store", default=None)
     args = ap.parse_args(argv)
+
+    if args.cmd == "consume":
+        store_path = Path(args.store) if args.store else consume.STORE
+        if args.action == "status":
+            if not store_path.is_file():
+                _print({"store": str(store_path), "rows": 0, "note": "consumption has not started"})
+                return 0
+            _print(consume.status(Path(loop.REPO), consume.Store(store_path, create=False)))
+            return 0
+        st = consume.Store(store_path, create=True)
+        if args.action == "step":
+            rec = consume.step(Path(loop.REPO), st)
+            _print({"processed": 1 if rec else 0, "record": rec})
+            return 0
+        _print(consume.run(Path(loop.REPO), st, args.max))
+        return 0
 
     if args.cmd == "godmode":
         _print(godmode.evaluate())
