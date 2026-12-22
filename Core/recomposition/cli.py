@@ -13,6 +13,10 @@
     python -B -m Core.recomposition local-bridge --action status|ask [--model M] [--term T] [--question Q]
     python -B -m Core.recomposition scm-sync --action status|sync
     python -B -m Core.recomposition github-estate --action inventory|mirror|status [--only NAMES] [--dest PATH]
+    python -B -m Core.recomposition reclaim --action plan --root PATH [--max N]
+    python -B -m Core.recomposition reclaim --action approve --plan PATH --note TEXT   (OWNER ONLY)
+    python -B -m Core.recomposition reclaim --action execute --plan PATH --grant ID   (OWNER GRANT REQUIRED)
+    python -B -m Core.recomposition reclaim --action status
 
 Reading subcommands open the ledger read-only. Only ``run``, ``step`` and
 ``request-grant`` append, and only to the ``decision`` table. The ``lexicon``
@@ -28,7 +32,7 @@ from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
 from Core.recomposition import (anchors, authority, consume, github_estate, godmode, lexicon,
-                                local_bridge, loop, scm_sync)
+                                local_bridge, loop, reclaim, scm_sync)
 
 
 def _print(obj) -> None:
@@ -77,7 +81,32 @@ def main(argv=None) -> int:
     ge.add_argument("--action", choices=("status", "inventory", "mirror"), default="status")
     ge.add_argument("--only", default=None, help="comma-separated repository names for mirror")
     ge.add_argument("--dest", default=None, help="mirror root (default F:/GitHub_Estate)")
+    rc = sub.add_parser("reclaim")
+    rc.add_argument("--action", choices=("status", "plan", "approve", "execute"), default="status")
+    rc.add_argument("--root", default=None)
+    rc.add_argument("--plan", default=None)
+    rc.add_argument("--note", default="")
+    rc.add_argument("--grant", type=int, default=0)
+    rc.add_argument("--max", type=int, default=200)
     args = ap.parse_args(argv)
+
+    if args.cmd == "reclaim":
+        if args.action == "status":
+            _print(reclaim.status())
+            return 0
+        if args.action == "plan":
+            if not args.root:
+                ap.error("reclaim plan requires --root")
+            _print(reclaim.plan(args.root, args.ledger, max_items=args.max))
+            return 0
+        if args.action == "approve":
+            _print(reclaim.record_owner_grant(args.plan, args.note, args.ledger))
+            return 0
+        if not args.grant:
+            ap.error("reclaim execute requires --grant DECISION_ID from the owner's approval")
+        res = reclaim.execute(args.plan, args.grant, ledger_path=args.ledger)
+        _print(res)
+        return 0 if res["ok"] else 1
 
     if args.cmd == "github-estate":
         repo = Path(loop.REPO)
