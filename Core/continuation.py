@@ -134,6 +134,22 @@ def observe_state(repo: Path = REPO) -> dict:
             "title": title,
             "modified": _dt.datetime.fromtimestamp(mtime).isoformat(timespec="seconds"),
         })
+    state["lexicon"] = None
+    lex = repo / "engine_state" / "lexicon.jsonl"
+    if lex.is_file():
+        try:
+            from Core.recomposition import lexicon as _lex
+            store = _lex.Store(lex, create=False)
+            rep = _lex.verify(store)
+            state["lexicon"] = {
+                "path": lex.relative_to(repo).as_posix(),
+                "definitions": rep["definitions"], "edges": rep["edges"],
+                "ok": rep["ok"], "stale": len(rep["stale"]),
+                "stale_edges": len(rep["stale_edges"]),
+                "terms": sorted(store.definitions),
+            }
+        except Exception as exc:  # observed surface, report honestly
+            state["lexicon"] = {"path": str(lex), "error": str(exc)[:200]}
     state["latest_reports"] = latest
     return state
 
@@ -173,7 +189,18 @@ def render(state: dict, active: str | None, *, generated_at: str | None = None) 
     elif led:
         L.append(f"- Archaeology ledger: unavailable ({led['error']})")
     else:
-        L.append("- Archaeology ledger: not present")
+        L.append(f"- Archaeology ledger: not present")
+    lex = state.get("lexicon")
+    if lex and "error" not in lex:
+        L.append(f"- Core-attested lexicon `{lex['path']}`: {lex['definitions']} terms, "
+                 f"{lex['edges']} typed edges, verify {'ok' if lex['ok'] else 'FAILED'} "
+                 f"({lex['stale']} stale source(s), {lex['stale_edges']} stale edge(s))")
+        L.append("  Terms: " + ", ".join(f"`{t}`" for t in lex["terms"]))
+        L.append("- Semantics commands: `python -B -m Core.recomposition lexicon "
+                 "--action verify|list|show --term <T>|translate --term <T>|"
+                 "from-human --text <S>|propagate`")
+    elif lex:
+        L.append(f"- Core-attested lexicon: unavailable ({lex['error']})")
     L.append("")
     if state.get("latest_reports"):
         L.append("### Newest reports in `Knowledge/`")

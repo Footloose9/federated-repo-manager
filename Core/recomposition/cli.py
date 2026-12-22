@@ -7,9 +7,12 @@
     python -B -m Core.recomposition step [--sha <sha>]
     python -B -m Core.recomposition grants
     python -B -m Core.recomposition request-grant --subject <subject> --effect <protected effect> --rationale <text> [--scope <text>]
+    python -B -m Core.recomposition lexicon --action list|show|links|verify|translate|seed|propagate [--term T] [--text S] [--lexicon PATH]
 
 Reading subcommands open the ledger read-only. Only ``run``, ``step`` and
-``request-grant`` append, and only to the ``decision`` table.
+``request-grant`` append, and only to the ``decision`` table. The ``lexicon``
+subcommand reads the append-only lexicon store read-only except for ``seed``
+and ``propagate``, which append revisions there and touch nothing else.
 """
 from __future__ import annotations
 
@@ -18,7 +21,7 @@ import json
 import sys
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import anchors, authority, loop
+from Core.recomposition import anchors, authority, lexicon, loop
 
 
 def _print(obj) -> None:
@@ -28,6 +31,7 @@ def _print(obj) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -B -m Core.recomposition")
     ap.add_argument("--ledger", default=None, help="ledger path (default: engine_state ledger)")
+    ap.add_argument("--lexicon", default=None, help="lexicon store path (default: engine_state/lexicon.jsonl)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")
     sub.add_parser("anchors")
@@ -43,7 +47,47 @@ def main(argv=None) -> int:
     p_req.add_argument("--effect", required=True)
     p_req.add_argument("--rationale", required=True)
     p_req.add_argument("--scope", default="")
+    p_lex = sub.add_parser("lexicon")
+    p_lex.add_argument("--action", required=True,
+                       choices=["list", "show", "links", "verify", "translate",
+                                "from-human", "seed", "propagate"])
+    p_lex.add_argument("--term", default=None)
+    p_lex.add_argument("--text", default=None)
     args = ap.parse_args(argv)
+
+    if args.cmd == "lexicon":
+        write = args.action in ("seed", "propagate")
+        store = lexicon.Store(args.lexicon, create=write)
+        if args.action == "seed":
+            _print(lexicon.seed(store))
+            return 0
+        if args.action == "propagate":
+            _print(lexicon.propagate(store))
+            return 0
+        if args.action == "list":
+            _print({"definitions": [
+                {"term": t, "state": r["state"], "revision": r["revision"],
+                 "fingerprint": r["fingerprint"]}
+                for t, r in sorted(store.definitions.items())],
+                "edges": len(store.edges)})
+            return 0
+        if args.action == "show":
+            _print(lexicon.to_human(store, args.term or ""))
+            return 0
+        if args.action == "links":
+            _print({"edges": lexicon.edges_of(store, args.term)})
+            return 0
+        if args.action == "translate":
+            _print(lexicon.to_machine(store, args.term or ""))
+            return 0
+        if args.action == "from-human":
+            _print(lexicon.from_human(store, args.text or ""))
+            return 0
+        if args.action == "verify":
+            rep = lexicon.verify(store)
+            _print(rep)
+            return 0 if rep["ok"] else 1
+        return 2
 
     if args.cmd == "anchors":
         _print({"verify": anchors.verify(), "summary": anchors.summary()})
