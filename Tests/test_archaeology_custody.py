@@ -7,7 +7,7 @@ from pathlib import Path
 import _test_state  # noqa: F401  (isolates engine state base)
 
 from Core.archaeology.ledger import Ledger
-from Core.archaeology.retirement import verify_custody
+from Core.archaeology.retirement import consolidation_plan, verify_custody
 
 
 def _sha(body: bytes) -> str:
@@ -64,6 +64,16 @@ class TestCustodyVerification(unittest.TestCase):
         self.assertFalse(rep["executable"])
         self.assertFalse(rep["deletion_performed"])
         self.assertEqual(rep["authority_effect"], "NONE")
+
+    def test_consolidation_plan_recognises_windows_style_live_root(self):
+        # ledger roots are stored with forward slashes; a caller passing a
+        # Windows-style live root must still be recognised as a custody holder
+        plan = consolidation_plan(self.ledger, f_root=str(self.f_root),
+                                  custody_roots=[str(self.r_root)],
+                                  live_roots=[str(self.live).replace("/", "\\")],
+                                  reference_check_limit=0)
+        self.assertEqual(plan["counts"]["preserve_required"], 0)
+        self.assertEqual(plan["counts"]["redundant_with_custody"], 4)
 
     def test_workers_match_sequential_counts(self):
         seq = self._verify()

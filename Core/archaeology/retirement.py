@@ -25,8 +25,12 @@ def consolidation_plan(ledger: Ledger, *, f_root: str = "F:/FabricaUltima",
                        custody_roots: Iterable[str] = ("R:/FabricaUltima",),
                        live_roots: Iterable[str] = (),
                        reference_check_limit: int = 200) -> dict:
-    custody = {c.rstrip("/") for c in custody_roots}
-    live = {l.rstrip("/") for l in live_roots}
+    def _norm_root(x) -> str:
+        return str(x).replace("\\", "/").rstrip("/")
+
+    f_root = _norm_root(f_root)
+    custody = {_norm_root(c) for c in custody_roots}
+    live = {_norm_root(l) for l in live_roots}
     rows = ledger._conn.execute(  # noqa: SLF001
         "SELECT content_sha256 AS h, COUNT(*) AS n, MIN(path) AS sample_path "
         "FROM occurrence WHERE root=? GROUP BY content_sha256 ORDER BY h",
@@ -38,7 +42,7 @@ def consolidation_plan(ledger: Ledger, *, f_root: str = "F:/FabricaUltima",
     }
     checked = 0
     for h, _n, sample in rows:
-        roots = {r[0].rstrip("/") for r in ledger._conn.execute(  # noqa: SLF001
+        roots = {_norm_root(r[0]) for r in ledger._conn.execute(  # noqa: SLF001
             "SELECT DISTINCT root FROM occurrence WHERE content_sha256=?", (h,)).fetchall()}
         has_custody = bool(roots & (custody | live))
         if not has_custody:
