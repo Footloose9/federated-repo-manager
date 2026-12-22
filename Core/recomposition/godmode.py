@@ -21,7 +21,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from Core.recomposition import anchors, authority, consume, lexicon, self_challenge
+from Core.recomposition import anchors, authority, consume, lexicon, self_challenge, steward
 
 REPO = Path(__file__).resolve().parents[2]
 LEDGER = REPO / "engine_state" / "archaeology_ledger.db"
@@ -74,6 +74,8 @@ CRITERIA = [
      "Has every recorded GitHub mirror file been decided (known / cross-repo duplicate / raw material) and routed against the core lexicon terms?"),
     ("self_challenge_loop",
      "Does the system pose challenges against its own definitions and claims, record the corrections, and re-check them?"),
+    ("self_drive_steward",
+     "Does the system itself detect stale estate state and drive the repair chain to a converged state without being told what to run?"),
 ]
 
 # God mode is reached in levels (owner, 2026-12-22): a later level is only
@@ -96,6 +98,9 @@ LEVELS = [
     ("L4", "SELF_PERFECTION",
      "The system consumes and perfects itself against itself: it poses challenges to its own definitions and claims, records corrections and re-tests them.",
      ["self_challenge_loop"]),
+    ("L5", "SELF_DIRECTED",
+     "Software drives the next session: the system computes its own next safe work from live on-disk state and drives itself to a converged state without being told what to run.",
+     ["self_drive_steward"]),
 ]
 
 GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_authority_final",
@@ -104,7 +109,7 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "local_language_model_bridge", "spartan_proof_engine_synergy", "small_concept_model_synced",
          "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
          "own_capabilities_consumed", "github_estate_mirrored", "github_intake_consumed",
-         "github_intake_digested", "self_challenge_loop"}
+         "github_intake_digested", "self_challenge_loop", "self_drive_steward"}
 
 
 def _c(cid, status, evidence):
@@ -417,6 +422,21 @@ def evaluate(repo: Path = REPO) -> dict:
                        "review": rev, "kinds": sorted(k for k in kinds if k)}))
     except Exception as exc:
         out.append(_c("self_challenge_loop", "FAIL", {"error": str(exc)[:160]}))
+
+    try:
+        stw = steward.status(Path(repo))
+        ok = bool(stw.get("present") and stw.get("fresh") and stw.get("ok")
+                  and stw.get("converged") and stw.get("actions_ok", 0) >= 1
+                  and stw.get("converged_runs", 0) >= 1)
+        out.append(_c("self_drive_steward", "PASS" if ok else ("PARTIAL" if stw.get("present") else "FAIL"),
+                      {"digest": stw.get("digest"), "fresh": stw.get("fresh"),
+                       "converged": stw.get("converged"),
+                       "needs": [n["action"] for n in stw.get("needs") or []],
+                       "escalations": stw.get("escalations"),
+                       "actions_ok": stw.get("actions_ok"), "actions_failed": stw.get("actions_failed"),
+                       "converged_runs": stw.get("converged_runs"), "log_rows": stw.get("log_rows")}))
+    except Exception as exc:
+        out.append(_c("self_drive_steward", "FAIL", {"error": str(exc)[:160]}))
 
     order = {cid: i for i, (cid, _) in enumerate(CRITERIA)}
     out.sort(key=lambda c: order[c["id"]])

@@ -33,7 +33,7 @@ from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
 from Core.recomposition import (anchors, authority, consume, github_digest, github_estate, github_intake, godmode, lexicon,
-                                local_bridge, loop, math_bridge, physics_bridge, proof, reclaim, self_challenge, trace_gap, scm_sync, suite)
+                                local_bridge, loop, math_bridge, physics_bridge, proof, reclaim, self_challenge, steward, trace_gap, scm_sync, suite)
 
 
 def _print(obj) -> None:
@@ -102,6 +102,9 @@ def main(argv=None) -> int:
     tg.add_argument("--action", choices=("status", "run"), default="status")
     sc = sub.add_parser("self-challenge")
     sc.add_argument("--action", choices=("status", "run"), default="status")
+    stw = sub.add_parser("steward")
+    stw.add_argument("--action", choices=("status", "step", "run"), default="status")
+    stw.add_argument("--max-steps", type=int, default=12)
     rc = sub.add_parser("reclaim")
     rc.add_argument("--action", choices=("status", "plan", "approve", "execute"), default="status")
     rc.add_argument("--root", default=None)
@@ -125,6 +128,9 @@ def main(argv=None) -> int:
         return 0
     if args.cmd == "self-challenge":
         _print(self_challenge.status() if args.action == "status" else self_challenge.run())
+        return 0
+    if args.cmd == "steward":
+        _print(steward.status() if args.action == "status" else (steward.step() if args.action == "step" else steward.run(max_steps=args.max_steps)))
         return 0
     if args.cmd == "physics-bridge":
         if args.action == "status":

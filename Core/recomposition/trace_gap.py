@@ -139,7 +139,10 @@ def run(repo=None) -> dict:
            "authority": "prediction only; nothing repaired"}
     with open(od / LEDGER_NAME, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, sort_keys=True) + "\n")
-    snap = dict(payload, present=True, digest=digest, ts=ts,
+    # Snapshot bytes are deterministic for identical state: ts lives only in the
+    # append-only ledger, so a lexicon term pinned to this snapshot is not
+    # invalidated merely because the engine ran again with nothing to report.
+    snap = dict(payload, present=True, digest=digest,
                 ok=bool(st["ok"] and unverified == 0))
     (od / SNAP_NAME).write_text(json.dumps(snap, indent=1, sort_keys=True), encoding="utf-8")
     return snap
