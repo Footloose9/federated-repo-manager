@@ -260,9 +260,13 @@ def evaluate(repo: Path = REPO) -> dict:
         out.append(_c("own_capabilities_consumed", "FAIL",
                       {"note": "no consumption records yet; run `python -B -m Core.recomposition consume --action run`"}))
 
-    # 16 suite green (not run inside the fast budget)
-    out.append(_c("suite_green", "UNKNOWN",
-                  {"note": "run `python -B -m unittest discover -s Tests -p 'test_*.py'`; last run 393 tests OK"}))
+    # 16 suite green: read the recorded run stamp; never launch the suite here
+    try:
+        from . import suite as suite_mod
+        sst = suite_mod.status(repo)
+        out.append(_c("suite_green", sst.get("status", "UNKNOWN"), sst))
+    except Exception as exc:
+        out.append(_c("suite_green", "UNKNOWN", {"error": str(exc)[:160]}))
 
     # 18 github estate mirrored (inventory + local bare mirrors)
     try:

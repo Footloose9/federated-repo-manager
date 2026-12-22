@@ -33,7 +33,7 @@ from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
 from Core.recomposition import (anchors, authority, consume, github_estate, github_intake, godmode, lexicon,
-                                local_bridge, loop, reclaim, scm_sync)
+                                local_bridge, loop, reclaim, scm_sync, suite)
 
 
 def _print(obj) -> None:
@@ -86,6 +86,9 @@ def main(argv=None) -> int:
     gi.add_argument("--action", choices=("status", "run"), default="status")
     gi.add_argument("--repo", default=None, help="comma-separated mirror names")
     gi.add_argument("--force", action="store_true", help="rescan unchanged mirrors")
+    su = sub.add_parser("suite")
+    su.add_argument("--action", choices=("status", "run"), default="status")
+    su.add_argument("--pattern", default="test_*.py")
     rc = sub.add_parser("reclaim")
     rc.add_argument("--action", choices=("status", "plan", "approve", "execute"), default="status")
     rc.add_argument("--root", default=None)
@@ -95,6 +98,14 @@ def main(argv=None) -> int:
     rc.add_argument("--max", type=int, default=200)
     args = ap.parse_args(argv)
 
+    if args.cmd == "suite":
+        if args.action == "status":
+            _print(suite.status())
+            return 0
+        st = suite.run(pattern=args.pattern)
+        _print({"kind": "suite_run", "ok": st["ok"], "tests": st["tests"],
+                "returncode": st["returncode"], "ts": st["ts"]})
+        return 0 if st["ok"] else 1
     if args.cmd == "github-intake":
         if args.action == "status":
             _print(github_intake.status())

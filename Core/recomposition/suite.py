@@ -1,0 +1,86 @@
+"""Recorded test-suite runs, so the fast benchmark can tell a fresh green run from a stale note.
+
+The god-mode benchmark is read-only and fast; it must never launch the suite itself.
+This module runs the suite (``run``) and writes a small stamp file; ``status`` reads
+the stamp and checks that no source/test file has changed since the run finished.
+
+No authority effect: runs tests only, writes one JSON stamp under engine_state/.
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+STAMP_NAME = "test_run.json"
+WATCHED = ("Core", "Faculties", "Tests")
+
+
+def _stamp_path(repo=None):
+    base = Path(repo) if repo else REPO
+    return base / "engine_state" / STAMP_NAME
+
+
+def _newest_source_mtime(repo: Path) -> float:
+    newest = 0.0
+    for top in WATCHED:
+        d = repo / top
+        if not d.is_dir():
+            continue
+        for p in d.rglob("*.py"):
+            if "__pycache__" in p.parts:
+                continue
+            try:
+                m = p.stat().st_mtime
+            except OSError:
+                continue
+            if m > newest:
+                newest = m
+    return newest
+
+
+def run(repo=None, pattern: str = "test_*.py", timeout: int = 1200) -> dict:
+    repo = Path(repo) if repo else REPO
+    started = time.time()
+    proc = subprocess.run(
+        [sys.executable, "-B", "-m", "unittest", "discover", "-s", "Tests", "-p", pattern],
+        cwd=str(repo), capture_output=True, text=True, timeout=timeout,
+    )
+    finished = time.time()
+    tail = (proc.stderr or "")[-4000:]
+    m = re.search(r"Ran (\d+) tests?", tail)
+    tests = int(m.group(1)) if m else 0
+    lines = [x.strip() for x in tail.strip().splitlines() if x.strip()]
+    ok = proc.returncode == 0 and bool(lines) and lines[-1].startswith("OK")
+    stamp = {"kind": "test_run", "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(finished)),
+             "epoch": round(finished, 3), "started_epoch": round(started, 3),
+             "returncode": proc.returncode, "tests": tests, "ok": bool(ok),
+             "pattern": pattern, "tail": tail[-600:], "authority_effect": "NONE"}
+    sp = _stamp_path(repo)
+    sp.parent.mkdir(parents=True, exist_ok=True)
+    sp.write_text(json.dumps(stamp, indent=1, sort_keys=True), encoding="utf-8")
+    return stamp
+
+
+def status(repo=None) -> dict:
+    repo = Path(repo) if repo else REPO
+    sp = _stamp_path(repo)
+    if not sp.is_file():
+        return {"present": False, "fresh": False, "ok": False, "status": "UNKNOWN",
+                "note": "no recorded run; run `python -B -m Core.recomposition suite --action run`"}
+    try:
+        st = json.loads(sp.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return {"present": True, "fresh": False, "ok": False, "status": "UNKNOWN", "note": str(exc)[:160]}
+    newest = _newest_source_mtime(repo)
+    fresh = float(st.get("epoch") or 0) >= newest
+    ok = bool(st.get("ok"))
+    verdict = "PASS" if (ok and fresh) else ("FAIL" if (not ok and fresh) else "UNKNOWN")
+    return {"present": True, "fresh": fresh, "ok": ok, "tests": st.get("tests"),
+            "returncode": st.get("returncode"), "ts": st.get("ts"),
+            "newest_source_epoch": round(newest, 3), "status": verdict,
+            "note": "stale: source changed after the recorded run" if not fresh else ""}
