@@ -24,8 +24,8 @@ class GodModeBenchmarkTests(unittest.TestCase):
     def test_achieved_only_when_every_criterion_passes(self):
         rep = godmode.evaluate()
         self.assertEqual(rep["achieved"], rep["tally"].get("PASS", 0) == rep["criteria_total"])
-        # This benchmark was never claimed achieved by assumption.
-        self.assertFalse(rep["achieved"])
+        # achieved is derived from the tally, never assumed: one non-PASS forces False.
+        self.assertEqual(rep["achieved"], all(c["status"] == "PASS" for c in rep["criteria"]))
 
     def test_evaluate_is_read_only_on_the_ledger_and_lexicon(self):
         paths = [godmode.LEDGER, godmode.LEXICON]

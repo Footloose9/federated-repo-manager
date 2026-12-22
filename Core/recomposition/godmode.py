@@ -21,7 +21,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from Core.recomposition import anchors, authority, consume, lexicon
+from Core.recomposition import anchors, authority, consume, lexicon, self_challenge
 
 REPO = Path(__file__).resolve().parents[2]
 LEDGER = REPO / "engine_state" / "archaeology_ledger.db"
@@ -384,16 +384,39 @@ def evaluate(repo: Path = REPO) -> dict:
                            "files_with_any_term": dst.get("files_with_any_term")}))
     except Exception as exc:
         out.append(_c("github_intake_digested", "FAIL", {"error": str(exc)[:160]}))
-    # 19 self-challenge loop: the system challenging its own definitions
-    scp = Path(repo) / "engine_state" / "self_challenge.jsonl"
-    if scp.is_file() and scp.stat().st_size > 0:
-        rows = [x for x in scp.read_text(encoding="utf-8").splitlines() if x.strip()]
-        out.append(_c("self_challenge_loop", "PARTIAL",
-                      {"records": len(rows),
-                       "note": "challenge records exist; a verified correction/re-test loop is not yet established"}))
-    else:
-        out.append(_c("self_challenge_loop", "FAIL",
-                      {"note": "not built yet: the system does not yet pose challenges against its own definitions/claims and record corrections"}))
+    # 19 self-challenge loop: the system challenging its own definitions (L4)
+    try:
+        st = self_challenge.status(Path(repo))
+        rows = []
+        scp = Path(repo) / "engine_state" / "self_challenge.jsonl"
+        if scp.is_file():
+            rows = [json.loads(x) for x in scp.read_text(encoding="utf-8").splitlines() if x.strip()]
+        kinds = {r.get("kind") for r in rows}
+        corrections = [r for r in rows if r.get("kind") == "correction"]
+        retests = [r for r in rows if r.get("kind") == "retest"]
+        rounds = st.get("rounds") or []
+        challenges = st.get("challenges") or []
+        rev = st.get("review") or {}
+        ok = bool(st.get("present") and st.get("ok") and st.get("fresh")
+                  and {"assignment", "student_answer", "reveal", "playoff_round",
+                       "gadfly_challenge", "correction", "retest", "review"} <= kinds
+                  and len(rounds) >= 2 and len(st.get("students") or []) >= 2
+                  and corrections and corrections[-1].get("status") == "RECORDED"
+                  and retests and retests[-1].get("status") == "PASS"
+                  and any(c.get("verdict") == "OPPOSED" for c in challenges)
+                  and any(c.get("ok") for c in challenges)
+                  and rev.get("verdict") == "CLEAN" and all((rev.get("checks") or {}).values())
+                  and st.get("tasks", {}).get("live", 0) >= 5
+                  and st.get("tasks", {}).get("falsification", 0) >= 2)
+        out.append(_c("self_challenge_loop", "PASS" if ok else "FAIL",
+                      {"digest": st.get("digest"), "fresh": st.get("fresh"),
+                       "rounds": len(rounds), "students": len(st.get("students") or []),
+                       "champion": st.get("champion"), "elo": st.get("elo"),
+                       "tasks": st.get("tasks"), "challenges": challenges,
+                       "corrections": len(corrections), "retests": len(retests),
+                       "review": rev, "kinds": sorted(k for k in kinds if k)}))
+    except Exception as exc:
+        out.append(_c("self_challenge_loop", "FAIL", {"error": str(exc)[:160]}))
 
     order = {cid: i for i, (cid, _) in enumerate(CRITERIA)}
     out.sort(key=lambda c: order[c["id"]])
