@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import (anchors, authority, consume, github_estate, github_intake, godmode, lexicon,
+from Core.recomposition import (anchors, authority, consume, github_digest, github_estate, github_intake, godmode, lexicon,
                                 local_bridge, loop, reclaim, scm_sync, suite)
 
 
@@ -86,6 +86,9 @@ def main(argv=None) -> int:
     gi.add_argument("--action", choices=("status", "run"), default="status")
     gi.add_argument("--repo", default=None, help="comma-separated mirror names")
     gi.add_argument("--force", action="store_true", help="rescan unchanged mirrors")
+    gd = sub.add_parser("github-digest")
+    gd.add_argument("--action", choices=("status", "run"), default="status")
+    gd.add_argument("--repo", action="append", dest="repo_filter", default=[])
     su = sub.add_parser("suite")
     su.add_argument("--action", choices=("status", "run"), default="status")
     su.add_argument("--pattern", default="test_*.py")
@@ -98,6 +101,15 @@ def main(argv=None) -> int:
     rc.add_argument("--max", type=int, default=200)
     args = ap.parse_args(argv)
 
+    if args.cmd == "github-digest":
+        if args.action == "status":
+            _print(github_digest.status(repo=repo))
+            return 0
+        s = github_digest.run(only=args.repo_filter or None)
+        _print({"kind": "github_digest_run", "files": s["files"],
+                "dispositions": s["dispositions"], "files_with_any_term": s["files_with_any_term"],
+                "digest": s["digest"]})
+        return 0
     if args.cmd == "suite":
         if args.action == "status":
             _print(suite.status())
