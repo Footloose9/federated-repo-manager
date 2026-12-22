@@ -652,7 +652,24 @@ class AutonomousReconciliationEngine:
         # "recovery" no longer applies - the archived morphisms were deliberately
         # consolidated, not lost. Archive existence disables recovery permanently.
         self._consolidation_active = self._persistence.consolidation_active
-        
+
+        # Archaeology fabric (R245): occurrence + event ledger fed by the same
+        # ingest and cycle lifecycle. Subordinate evidence stage, no scheduler;
+        # ledger lives beside the other engine state so isolation follows
+        # PersistenceManager automatically.
+        self._archaeology_observer = None
+        self.ARCHAEOLOGY_ENABLED = True
+        self._archaeology_last_flush = None
+        if self.ARCHAEOLOGY_ENABLED:
+            try:
+                from Core.archaeology import ArchaeologyObserver
+                from Core.archaeology.ledger import Ledger
+                self._archaeology_observer = ArchaeologyObserver(
+                    Ledger(os.path.join(self._persistence.state_dir,
+                                        "archaeology_ledger.db")))
+            except Exception:
+                self._archaeology_observer = None
+
         self._initialize_framework()
     
     def _compose_native_paths(self) -> Dict[str, Any]:
@@ -2284,6 +2301,19 @@ class AutonomousReconciliationEngine:
             self._persistence.save_cycle_checkpoint(self, cycle, stats)
         except Exception as e:
             print(f"[PERSIST] Save warning: {e}", flush=True)
+
+        # Archaeology fabric: record the cycle boundary in the same event stream
+        # as the occurrence events it produced (observation time, no inference).
+        if self._archaeology_observer is not None:
+            try:
+                self._archaeology_observer.observe_cycle(cycle, {
+                    'treasures': result.treasures_acquired,
+                    'monsters': result.monsters_slain,
+                    'syntheses': result.synthesis_count,
+                    'capability_index': len(self.transfer_engine.capability_index),
+                })
+            except Exception:
+                pass
 
         return result
     

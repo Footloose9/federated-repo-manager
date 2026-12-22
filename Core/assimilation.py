@@ -510,6 +510,23 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
              'sweep_after': sweep_after if isinstance(sweep_after, str) else ''}
     path_index = getattr(engine, '_assimilation_path_index', None)
     use_index = isinstance(path_index, dict)
+    # Archaeology fabric hook (R245): observe copies and registrations in the
+    # occurrence ledger. Absent on engines without the fabric; never fatal.
+    _arch = getattr(engine, '_archaeology_observer', None)
+    if _arch is not None and not getattr(_arch, 'roots', None):
+        try:
+            _arch.set_roots(roots)
+        except Exception:
+            _arch = None
+
+    def _arch_note(path, sha, st, outcome):
+        if _arch is None:
+            return
+        try:
+            _arch.note(path, sha, size=getattr(st, 'st_size', None),
+                       mtime_ns=getattr(st, 'st_mtime_ns', None), outcome=outcome)
+        except Exception:
+            pass
 
     def remember(path, st, content_hash):
         # Path index is an acceleration hint only; the store remains authoritative.
@@ -588,12 +605,14 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
             continue
         if rec['hash'] in known_hashes:
             stats['dup_hash'] += 1
+            _arch_note(path, rec.get('content_sha256') or rec['hash'], st, 'dup_hash')
             if use_index:
                 remember(path, st, rec['hash'])
             continue
         name = f"assimilated.{rec['title'][:80]}.{rec['hash'][:8]}"
         if name in idx:
             stats['dup_name'] += 1
+            _arch_note(path, rec.get('content_sha256') or rec['hash'], st, 'dup_name')
             continue
         cap = Capability(
             name=name,
@@ -609,6 +628,12 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
         if use_index:
             remember(path, st, rec['hash'])
         stats['registered'] += 1
+        _arch_note(path, rec.get('content_sha256') or rec['hash'], st, 'registered')
+    if _arch is not None:
+        try:
+            engine._archaeology_last_flush = _arch.flush()
+        except Exception:
+            pass
     if verbose:
         print(f"[ASSIMILATE] {stats}")
     return stats
