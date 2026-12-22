@@ -9,6 +9,7 @@ from typing import Dict, Any, List, Optional
 from datetime import datetime
 
 from Core.mathematics.transfer_learning import Capability, CapabilityMorphism, TransferDirection
+from Core.capability_accounting import publish_counts
 
 
 def _rehydrate_morphism(CM, TD, source, target, direction, fidelity, metadata, identity):
@@ -857,7 +858,7 @@ class PersistenceManager:
                 'cycle': cycle,
                 'timestamp': datetime.now().isoformat(),
                 'stats': stats,
-                'capabilities_count': len(engine.transfer_engine.capability_index),
+                **publish_counts(len(engine.transfer_engine.capability_index)),
                 'morphisms_count': sum(len(v) for v in engine.transfer_engine.morphisms.values()),
                 'excelsior_generation': exc.generation if exc else 0,
                 'excelsior_fidelity': exc.best_fidelity if exc else 0.0,

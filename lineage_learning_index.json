@@ -3,7 +3,7 @@
   "created_cycle": 50,
   "historical_cycles": 1033,
   "historical_cycles_with_fidelity": 904,
-  "current_capabilities": 42722,
+  "current_capabilities": 54,
   "current_morphisms": 14961,
   "current_fidelity": 1.3519234330877128,
   "current_generation": 120,
@@ -405,5 +405,16 @@
     "cross_faculty_transfer": "continuous",
     "capability_discovery": "autonomous_deterministic",
     "reverse_chronological_assimilation": "complete"
+  },
+  "legacy_evidence_corpus_count": 42722,
+  "capability_basis": "ast_module_inventory",
+  "capability_accounting": {
+    "capabilities_count": 54,
+    "capabilities_tested": 39,
+    "capabilities_consumed": 33,
+    "modules_total": 59,
+    "evidence_index_count": 162890,
+    "superseded_field": "current_capabilities (previously evidence corpus size)",
+    "corrected_at": "2026-12-22T03:50:37Z"
   }
 }

@@ -38,6 +38,7 @@ from Core.mathematics.deep_cross_transfer import (
 )
 from Core.mathematics.recursive_architecture import FractalFaculty
 from Core.persistence_manager import PersistenceManager
+from Core.capability_accounting import publish_counts
 
 
 # =============================================================================
@@ -2271,7 +2272,7 @@ class AutonomousReconciliationEngine:
                 "excelsior_fidelity": result.excelsior_fidelity,
                 "excelsior_hypothesis_fidelity": result.excelsior_hypothesis_fidelity,
                 "assessment": result.assessment,
-                "capabilities_count": len(self.transfer_engine.capability_index),
+                **publish_counts(len(self.transfer_engine.capability_index)),
                 "morphisms_count": len(self._get_all_morphisms()),
                 "monster_queue_size": len(self.monster_driven_queue),
                 "thresholds": {

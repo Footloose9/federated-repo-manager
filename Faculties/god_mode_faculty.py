@@ -215,6 +215,10 @@ class GodModeFaculty:
                     "assessment": payload.get("assessment", ""),
                     "synthesis_count": payload.get("synthesis_count", 0),
                     "capabilities_count": payload.get("capabilities_count", 0),
+                    "capabilities_tested": payload.get("capabilities_tested"),
+                    "capabilities_consumed": payload.get("capabilities_consumed"),
+                    "evidence_index_count": payload.get("evidence_index_count"),
+                    "capability_basis": payload.get("capability_basis"),
                 }
                 self._state.treasure_monster_lineage.append(lineage_entry)
                 
