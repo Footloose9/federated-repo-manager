@@ -68,6 +68,8 @@ CRITERIA = [
      "Has the system consumed each of its own live capability modules and mapped them to its anchored terms?"),
     ("github_estate_mirrored",
      "Has every GitHub repository owned by the human (private and public) been inventoried and mirrored locally?"),
+    ("github_intake_consumed",
+     "Has every file in the mirrored GitHub repositories been read, hashed and recorded against the estate ledger?"),
     ("self_challenge_loop",
      "Does the system pose challenges against its own definitions and claims, record the corrections, and re-check them?"),
 ]
@@ -86,8 +88,8 @@ LEVELS = [
      ["own_capabilities_consumed", "back_propagation_fabric", "spartan_proof_engine_synergy",
       "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green"]),
     ("L3", "ESTATE_CONSUMED",
-     "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally.",
-     ["estate_every_piece_decided", "github_estate_mirrored"]),
+     "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
+     ["estate_every_piece_decided", "github_estate_mirrored", "github_intake_consumed"]),
     ("L4", "SELF_PERFECTION",
      "The system consumes and perfects itself against itself: it poses challenges to its own definitions and claims, records corrections and re-tests them.",
      ["self_challenge_loop"]),
@@ -98,7 +100,7 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "back_propagation_fabric", "machine_human_translator", "human_machine_translator",
          "local_language_model_bridge", "spartan_proof_engine_synergy", "small_concept_model_synced",
          "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
-         "own_capabilities_consumed", "github_estate_mirrored", "self_challenge_loop"}
+         "own_capabilities_consumed", "github_estate_mirrored", "github_intake_consumed", "self_challenge_loop"}
 
 
 def _c(cid, status, evidence):
@@ -269,6 +271,23 @@ def evaluate(repo: Path = REPO) -> dict:
         out.append(_c("github_estate_mirrored", "PASS" if gst.get("ok") else "FAIL", gst))
     except Exception as exc:
         out.append(_c("github_estate_mirrored", "FAIL", {"error": str(exc)[:160]}))
+    # 20 github intake: every mirrored file read, hashed and recorded
+    try:
+        from . import github_intake as gix
+        ist = gix.status(repo=repo)
+        tot = ist.get("totals") or {}
+        if not ist.get("present") or not tot.get("files"):
+            out.append(_c("github_intake_consumed", "FAIL",
+                          {"note": "run `python -B -m Core.recomposition github-intake --action run`"}))
+        elif ist.get("file_rows", 0) < tot.get("files", 0):
+            out.append(_c("github_intake_consumed", "PARTIAL", ist))
+        else:
+            out.append(_c("github_intake_consumed", "PASS",
+                          {"files": tot.get("files"), "bytes": tot.get("bytes"),
+                           "repositories": tot.get("repositories"),
+                           "new_files": tot.get("new_files")}))
+    except Exception as exc:
+        out.append(_c("github_intake_consumed", "FAIL", {"error": str(exc)[:160]}))
     # 19 self-challenge loop: the system challenging its own definitions
     scp = Path(repo) / "engine_state" / "self_challenge.jsonl"
     if scp.is_file() and scp.stat().st_size > 0:

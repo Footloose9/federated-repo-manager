@@ -189,6 +189,15 @@ def observe_state(repo: Path = REPO) -> dict:
     except Exception as exc:
         state["github_estate"] = {"error": str(exc)[:200]}
     try:
+        from Core.recomposition import github_intake
+        gi = github_intake.status(repo=repo)
+        state["github_intake"] = {"present": gi.get("present", False),
+                                  "files": (gi.get("totals") or {}).get("files", 0),
+                                  "new_files": (gi.get("totals") or {}).get("new_files", 0),
+                                  "repositories": len(gi.get("repositories", []))}
+    except Exception as exc:
+        state["github_intake"] = {"error": str(exc)[:200]}
+    try:
         from Core.recomposition import godmode
         g = godmode.evaluate(repo)
         state["godmode"] = {"pass": g["tally"].get("PASS", 0), "total": g["criteria_total"],
@@ -285,6 +294,15 @@ def render(state: dict, active: str | None, *, generated_at: str | None = None) 
         L.append("- GitHub estate command: `python -B -m Core.recomposition github-estate --action status|inventory|mirror`")
     elif ghx:
         L.append(f"- GitHub estate: unavailable ({ghx['error']})")
+    gix = state.get("github_intake")
+    if gix and "error" not in gix:
+        if gix.get("present"):
+            L.append(f"- GitHub intake: {gix['files']} files across {gix['repositories']} repos read and hashed; "
+                     f"{gix['new_files']} files are new to the estate ledger; record in `engine_state/github_intake_files.jsonl`")
+        else:
+            L.append("- GitHub intake: not yet run (`python -B -m Core.recomposition github-intake --action run`)")
+    elif gix:
+        L.append(f"- GitHub intake: unavailable ({gix['error']})")
     L.append("")
     if state.get("latest_reports"):
         L.append("### Newest reports in `Knowledge/`")

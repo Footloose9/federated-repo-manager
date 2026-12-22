@@ -13,6 +13,7 @@
     python -B -m Core.recomposition local-bridge --action status|ask [--model M] [--term T] [--question Q]
     python -B -m Core.recomposition scm-sync --action status|sync
     python -B -m Core.recomposition github-estate --action inventory|mirror|status [--only NAMES] [--dest PATH]
+    python -B -m Core.recomposition github-intake --action status|run [--repo NAMES] [--force]
     python -B -m Core.recomposition reclaim --action plan --root PATH [--max N]
     python -B -m Core.recomposition reclaim --action approve --plan PATH --note TEXT   (OWNER ONLY)
     python -B -m Core.recomposition reclaim --action execute --plan PATH --grant ID   (OWNER GRANT REQUIRED)
@@ -31,7 +32,7 @@ import sys
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import (anchors, authority, consume, github_estate, godmode, lexicon,
+from Core.recomposition import (anchors, authority, consume, github_estate, github_intake, godmode, lexicon,
                                 local_bridge, loop, reclaim, scm_sync)
 
 
@@ -81,6 +82,10 @@ def main(argv=None) -> int:
     ge.add_argument("--action", choices=("status", "inventory", "mirror"), default="status")
     ge.add_argument("--only", default=None, help="comma-separated repository names for mirror")
     ge.add_argument("--dest", default=None, help="mirror root (default F:/GitHub_Estate)")
+    gi = sub.add_parser("github-intake")
+    gi.add_argument("--action", choices=("status", "run"), default="status")
+    gi.add_argument("--repo", default=None, help="comma-separated mirror names")
+    gi.add_argument("--force", action="store_true", help="rescan unchanged mirrors")
     rc = sub.add_parser("reclaim")
     rc.add_argument("--action", choices=("status", "plan", "approve", "execute"), default="status")
     rc.add_argument("--root", default=None)
@@ -90,6 +95,18 @@ def main(argv=None) -> int:
     rc.add_argument("--max", type=int, default=200)
     args = ap.parse_args(argv)
 
+    if args.cmd == "github-intake":
+        if args.action == "status":
+            _print(github_intake.status())
+            return 0
+        only = [x.strip() for x in args.repo.split(",") if x.strip()] if args.repo else None
+        res = github_intake.run(only=only, force=args.force)
+        _print({"kind": "github_intake_run", "totals": res["totals"],
+                "repositories": [{"repo": r["repo"], "files": r["files"], "bytes": r["bytes"],
+                                  "new_files": r["new_to_estate"]["files"]} for r in res["repositories"]],
+                "cross_repo_same_bytes": res["cross_repo_same_bytes"]["count"],
+                "skipped": res["skipped"]})
+        return 0
     if args.cmd == "reclaim":
         if args.action == "status":
             _print(reclaim.status())
