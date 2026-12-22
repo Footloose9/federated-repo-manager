@@ -269,10 +269,24 @@ def evaluate(repo: Path = REPO) -> dict:
     except Exception as exc:
         st_m, ev_m = "FAIL", {"error": str(exc)[:160], "modules_present": len(math_mods)}
     out.append(_c("mathematics_connected", st_m, ev_m))
-    # 14 physics
-    phys = [p.name for p in (repo / "Core").rglob("*physics*")] if (repo / "Core").is_dir() else []
-    out.append(_c("physics_connected", "FAIL",
-                  {"live_modules": phys, "note": "no live physics surface found in Core/"}))
+    # 14 physics: live dimension/law surface bound read-only to the lexicon
+    try:
+        from Core.recomposition import physics_bridge as pbr
+        pst = pbr.status(repo=repo)
+        ok_p = bool(pst.get("present") and pst.get("fresh") and pst.get("valid")
+                    and pst.get("laws_total", 0) > 0 and pst.get("laws_passed") == pst.get("laws_total")
+                    and bool(pst.get("lexicon_sha")))
+        st_p = "PASS" if ok_p else ("PARTIAL" if pst.get("present") else "FAIL")
+        ev_p = {"engine": pst.get("engine"), "present": pst.get("present"), "fresh": pst.get("fresh"),
+                "valid": pst.get("valid"), "laws_total": pst.get("laws_total"),
+                "laws_passed": pst.get("laws_passed"), "lexicon_sha": pst.get("lexicon_sha"),
+                "concepts_bound": pst.get("concepts_bound"), "concepts_unmapped": pst.get("concepts_unmapped"),
+                "physics_files": pst.get("physics_files"), "digest": pst.get("digest")}
+        if not pst.get("present"):
+            ev_p["note"] = "run `python -B -m Core.recomposition physics-bridge --action run`"
+    except Exception as exc:
+        st_p, ev_p = "FAIL", {"error": str(exc)[:160]}
+    out.append(_c("physics_connected", st_p, ev_p))
     # 15 trace gap causal predictive
     tg = [h for h in _live_text_has(repo, "trace gap") + _live_text_has(repo, "trace-gap")
           if "_retired_mirrors" not in h]
