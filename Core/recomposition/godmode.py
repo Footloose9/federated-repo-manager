@@ -245,12 +245,30 @@ def evaluate(repo: Path = REPO) -> dict:
     except Exception as exc:
         st_scm, ev_scm = "FAIL", {"error": str(exc)[:160]}
     out.append(_c("small_concept_model_synced", st_scm, ev_scm))
-    # 13 mathematics
+    # 13 mathematics: lexicon typed edges as a category over Core/mathematics
     math_dir = repo / "Core" / "mathematics"
     math_mods = sorted(p.name for p in math_dir.glob("*.py")) if math_dir.is_dir() else []
-    out.append(_c("mathematics_connected", "FAIL",
-                  {"modules_present": len(math_mods), "modules": math_mods[:12],
-                   "note": "surface exists but no edge/rule in the lexicon references it"}))
+    try:
+        from Core.recomposition import math_bridge as mbr
+        mst = mbr.status(repo=repo)
+        ok_m = bool(mst.get("present") and mst.get("fresh") and mst.get("valid")
+                    and mst.get("objects") == mst.get("definitions_now")
+                    and mst.get("morphisms") == mst.get("edges_now")
+                    and mst.get("well_typed") == mst.get("edges_now")
+                    and mst.get("identity_laws") and mst.get("associativity")
+                    and mst.get("triples_checked", 0) > 0)
+        st_m = "PASS" if ok_m else ("PARTIAL" if mst.get("present") else "FAIL")
+        ev_m = {"engine": mst.get("engine"), "present": mst.get("present"), "fresh": mst.get("fresh"),
+                "objects": mst.get("objects"), "morphisms": mst.get("morphisms"),
+                "well_typed": mst.get("well_typed"), "identity_laws": mst.get("identity_laws"),
+                "associativity": mst.get("associativity"), "triples_checked": mst.get("triples_checked"),
+                "composites": mst.get("composites"), "modules_present": len(math_mods),
+                "digest": mst.get("digest")}
+        if not mst.get("present"):
+            ev_m["note"] = "run `python -B -m Core.recomposition math-bridge --action run`"
+    except Exception as exc:
+        st_m, ev_m = "FAIL", {"error": str(exc)[:160], "modules_present": len(math_mods)}
+    out.append(_c("mathematics_connected", st_m, ev_m))
     # 14 physics
     phys = [p.name for p in (repo / "Core").rglob("*physics*")] if (repo / "Core").is_dir() else []
     out.append(_c("physics_connected", "FAIL",

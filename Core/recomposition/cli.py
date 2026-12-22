@@ -33,7 +33,7 @@ from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
 from Core.recomposition import (anchors, authority, consume, github_digest, github_estate, github_intake, godmode, lexicon,
-                                local_bridge, loop, proof, reclaim, scm_sync, suite)
+                                local_bridge, loop, math_bridge, proof, reclaim, scm_sync, suite)
 
 
 def _print(obj) -> None:
@@ -94,6 +94,8 @@ def main(argv=None) -> int:
     su.add_argument("--pattern", default="test_*.py")
     pe = sub.add_parser("proof-engine")
     pe.add_argument("--action", choices=("status", "run"), default="status")
+    mb = sub.add_parser("math-bridge")
+    mb.add_argument("--action", choices=("status", "run"), default="status")
     rc = sub.add_parser("reclaim")
     rc.add_argument("--action", choices=("status", "plan", "approve", "execute"), default="status")
     rc.add_argument("--root", default=None)
@@ -111,6 +113,17 @@ def main(argv=None) -> int:
         _print({"kind": "github_digest_run", "files": s["files"],
                 "dispositions": s["dispositions"], "files_with_any_term": s["files_with_any_term"],
                 "digest": s["digest"]})
+        return 0
+    if args.cmd == "math-bridge":
+        if args.action == "status":
+            _print(math_bridge.status())
+            return 0
+        s = math_bridge.run()
+        _print({"kind": "math_bridge_run", "engine": s.get("engine"), "objects": s.get("objects"),
+                "morphisms": s.get("morphisms"), "well_typed": s.get("well_typed"),
+                "identity_laws": s.get("identity_laws"), "associativity": s.get("associativity"),
+                "triples_checked": s.get("triples_checked"), "composites": s.get("composites"),
+                "valid": s.get("valid"), "digest": s.get("digest")})
         return 0
     if args.cmd == "proof-engine":
         if args.action == "status":
