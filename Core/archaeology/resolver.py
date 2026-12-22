@@ -6,7 +6,11 @@ anything still living refer to it. Read-only.
 """
 from __future__ import annotations
 
+import ast
+import io
 import os
+import re
+import tokenize
 from typing import Iterable, Optional
 
 from Core.archaeology.ledger import Ledger
@@ -14,6 +18,143 @@ from Core.archaeology.cohort import iter_files, DEFAULT_EXCLUDES
 
 TEXT_EXT = {".py", ".md", ".json", ".jsonl", ".txt", ".xml", ".ps1", ".sh",
             ".cfg", ".ini", ".toml", ".yaml", ".yml", ".csv", ".html", ".js"}
+
+# A live *referrer* for restoration purposes is a dangling use by living
+# code/config. Narrative mentions in reports and docs, and anything inside a
+# record of the past, are not uses.
+CODE_EXT = {".py", ".ps1", ".sh", ".js", ".toml", ".cfg", ".ini", ".yaml", ".yml"}
+RECORD_SURFACE_DIRS = frozenset({"_retired_mirrors", "checkpoints", "engine_state",
+                                 "_restoration_staging", "_optimization_reports"})
+RECORD_SURFACE_PREFIXES = ("checkpoint_scan_",)
+MIN_REFERRER_NAME = 6
+
+
+def code_only_python(text: str) -> str:
+    """Python source with comments and docstrings removed.
+
+    A narrative mention inside a docstring or comment is documentation, not a
+    use by living code.
+    """
+    try:
+        tree = ast.parse(text)
+        tokens = list(tokenize.generate_tokens(io.StringIO(text).readline))
+    except (SyntaxError, ValueError, tokenize.TokenError):
+        return text
+    doc_lines: set[int] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            body = getattr(node, "body", None) or []
+            if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) \
+                    and isinstance(body[0].value.value, str):
+                expr = body[0]
+                doc_lines.update(range(expr.lineno - 1, (expr.end_lineno or expr.lineno)))
+    comments: dict[int, list[tuple[int, int]]] = {}
+    for tok in tokens:
+        if tok.type == tokenize.COMMENT:
+            comments.setdefault(tok.start[0] - 1, []).append((tok.start[1], tok.end[1]))
+    out: list[str] = []
+    for i, line in enumerate(text.splitlines(keepends=True)):
+        if i in doc_lines:
+            out.append("\n" if line.endswith("\n") else "")
+            continue
+        if i in comments:
+            chars = list(line)
+            for a, b in comments[i]:
+                for j in range(a, min(b, len(chars))):
+                    if chars[j] not in "\r\n":
+                        chars[j] = " "
+            line = "".join(chars)
+        out.append(line)
+    return "".join(out)
+
+
+def basename_owner_counts(ledger: Ledger) -> dict[str, int]:
+    """How many distinct recorded paths share each basename (lower-case).
+
+    A basename with more than one owner cannot identify a lost file from a
+    bare mention, so it is not referrer evidence.
+    """
+    counts: dict[str, int] = {}
+    rows = ledger._conn.execute("SELECT DISTINCT path FROM occurrence").fetchall()
+    for (path,) in rows:
+        base = os.path.basename(str(path).replace("\\", "/")).lower()
+        if base:
+            counts[base] = counts.get(base, 0) + 1
+    return counts
+
+
+def is_record_surface(path: str) -> bool:
+    """True for paths that record the past rather than live in the present."""
+    norm = str(path).replace("\\", "/").lower()
+    parts = [p for p in norm.split("/") if p]
+    if any(d in RECORD_SURFACE_DIRS for d in parts[:-1]):
+        return True
+    base = parts[-1] if parts else ""
+    return any(base.startswith(pref) for pref in RECORD_SURFACE_PREFIXES)
+
+
+class LiveReferenceIndex:
+    """Live code/config mentions of a filename, under discriminating rules.
+
+    A referrer counts only when all of these hold:
+      - the file mentioning it is live code/config (not a doc, report or record),
+        and for Python the mention is executable text, not a docstring or comment;
+      - the mentioned basename does not already exist among live files (a
+        mention of ``README.md`` says nothing about which README is meant);
+      - the mention stands on token boundaries (not inside a longer name);
+      - the basename is long enough to be a name rather than a fixture stub.
+    Read-only; one pass over the live roots.
+    """
+
+    def __init__(self, roots: Iterable[str], *, max_files: int = 20000,
+                 max_bytes: int = 64_000_000):
+        self.roots = list(roots)
+        self.basenames: set[str] = set()
+        self.files: list[tuple[str, str]] = []
+        self.scanned = 0
+        total = 0
+        for p, _st in iter_files(self.roots, excludes=DEFAULT_EXCLUDES):
+            if is_record_surface(p):
+                continue
+            base = os.path.basename(p).lower()
+            self.basenames.add(base)
+            if len(self.files) >= max_files or total >= max_bytes:
+                continue
+            if os.path.splitext(base)[1] not in CODE_EXT:
+                continue
+            try:
+                if os.path.getsize(p) > 4_000_000:
+                    continue
+                with open(p, "r", encoding="utf-8", errors="ignore") as fh:
+                    text = fh.read()
+            except OSError:
+                continue
+            if os.path.splitext(base)[1] == ".py":
+                text = code_only_python(text)
+            self.scanned += 1
+            total += len(text)
+            self.files.append((p.replace("\\", "/"), text.lower()))
+        self._patterns: dict[str, re.Pattern] = {}
+
+    def _pattern(self, name: str) -> re.Pattern:
+        pat = self._patterns.get(name)
+        if pat is None:
+            pat = re.compile(r"(?<![a-z0-9_.\-])" + re.escape(name) + r"(?![a-z0-9_.\-])")
+            self._patterns[name] = pat
+        return pat
+
+    def is_discriminating(self, name: str) -> bool:
+        low = (name or "").lower()
+        return len(low) >= MIN_REFERRER_NAME and low not in self.basenames
+
+    def referrers(self, name: str, limit: int = 5) -> list[str]:
+        if not self.is_discriminating(name):
+            return []
+        pat = self._pattern(name.lower())
+        return [p for p, t in self.files if pat.search(t)][:limit]
+
+    def refers(self, name: str) -> bool:
+        return bool(self.referrers(name, limit=1))
 
 
 def multiplicity_distribution(ledger: Ledger) -> dict[int, int]:

@@ -15,7 +15,7 @@ import os
 from typing import Iterable
 
 from Core.archaeology.ledger import Ledger
-from Core.archaeology.resolver import find_referrers, referenced_in
+from Core.archaeology.resolver import LiveReferenceIndex, basename_owner_counts
 
 DISPOSITIONS = (
     "restoration_candidate",
@@ -36,7 +36,9 @@ def is_policy_retired(path: str) -> bool:
 
 
 def classify_loss(candidate: dict, ledger: Ledger, *, live_roots: Iterable[str],
-                  later_root_complete: bool, live_corpus: str | None = None) -> dict:
+                  later_root_complete: bool,
+                  live_index: LiveReferenceIndex | None = None,
+                  name_owners: dict[str, int] | None = None) -> dict:
     """Classify one loss candidate from ``resolver.loss_candidates``."""
     sha = candidate["sha256"]
     earlier_path = candidate["earlier_path"]
@@ -57,12 +59,18 @@ def classify_loss(candidate: dict, ledger: Ledger, *, live_roots: Iterable[str],
                 "incomplete_history": False, "basis": basis}
 
     name = os.path.basename(earlier_path.replace("\\", "/"))
-    if live_corpus is not None:
-        found = bool(name) and len(name) >= 4 and referenced_in(name, live_corpus)
-        referrers = [f"<referenced in live corpus: {name}>"] if found else []
+    owners = name_owners if name_owners is not None else basename_owner_counts(ledger)
+    index = live_index if live_index is not None else LiveReferenceIndex(live_roots)
+    if owners.get(name.lower(), 0) > 1:
+        # The name belongs to several recorded paths; a bare mention cannot say
+        # which file it means, so it is not evidence that this one was lost.
+        referrers = []
+        rule = "ambiguous_basename_not_evidence_v2"
     else:
-        referrers = find_referrers(name, live_roots, limit=5) if name else []
+        referrers = index.referrers(name, limit=5) if name else []
+        rule = "live_code_unique_basename_word_boundary_v2"
     basis["live_referrers"] = referrers[:5]
+    basis["live_referrer_rule"] = rule
     if referrers:
         return {"sha256": sha, "disposition": "restoration_candidate",
                 "incomplete_history": False, "basis": basis,

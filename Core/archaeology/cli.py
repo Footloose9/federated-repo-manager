@@ -110,18 +110,19 @@ def cmd_retire_plan(args) -> int:
 
 def cmd_loss(args) -> int:
     from Core.archaeology.ledger import Ledger
-    from Core.archaeology.resolver import loss_candidates, live_text_corpus
+    from Core.archaeology.resolver import loss_candidates, LiveReferenceIndex, basename_owner_counts
     from Core.archaeology.planner import classify_loss, record_decision
     led = Ledger(Path(args.ledger) if args.ledger else None, readonly=not args.record)
     cands = loss_candidates(led, earlier_root=args.earlier_root,
                             later_root=args.later_root, limit=args.limit)
     live = args.live or [str(REPO)]
-    corpus = live_text_corpus(live)
+    index = LiveReferenceIndex(live)
+    owners = basename_owner_counts(led)
     verdicts = []
     tally: dict[str, int] = {}
     for c in cands:
         v = classify_loss(c, led, live_roots=live, later_root_complete=args.complete,
-                          live_corpus=corpus)
+                          live_index=index, name_owners=owners)
         tally[v["disposition"]] = tally.get(v["disposition"], 0) + 1
         if args.record:
             record_decision(led, v)

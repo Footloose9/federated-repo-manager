@@ -226,10 +226,10 @@ class TestPlannerAndRetirement(_Tmp):
     def test_content_equivalent_and_referenced_candidate(self):
         live = self.dir / "live"
         live.mkdir()
-        (live / "notes.md").write_text("we once used legacy_module.py here", encoding="utf-8")
+        (live / "runner.py").write_text(
+            "REFERENCE = 'legacy_module.py'\n", encoding="utf-8")
         obs = ArchaeologyObserver(self.ledger)
         obs.note("F:/x/legacy_module.py", "c" * 64, root="F:/x")
-        obs.note("C:/other/legacy_module.py", "c" * 64, root="C:/other")
         obs.flush(ts=1.0)
         v = planner.classify_loss(
             {"sha256": "c" * 64, "earlier_path": "F:/x/legacy_module.py",
@@ -242,6 +242,91 @@ class TestPlannerAndRetirement(_Tmp):
             self.ledger, live_roots=[str(live)], later_root_complete=True)
         self.assertEqual(v2["disposition"], "restoration_candidate")
         self.assertTrue(v2["human_application_required"])
+        self.assertTrue(v2["basis"]["live_referrers"][0].endswith("live/runner.py"))
+
+    def test_doc_mention_and_record_surface_are_not_live_referrers(self):
+        live = self.dir / "live_docs"
+        (live / "_retired_mirrors").mkdir(parents=True)
+        (live / "checkpoints").mkdir()
+        (live / "notes.md").write_text("we once used legacy_module.py here", encoding="utf-8")
+        (live / "_retired_mirrors" / "m.py").write_text(
+            "X = 'legacy_module.py'\n", encoding="utf-8")
+        (live / "checkpoints" / "probe.py").write_text(
+            "X = 'legacy_module.py'\n", encoding="utf-8")
+        (live / "runner.py").write_text("print('ok')\n", encoding="utf-8")
+        v = planner.classify_loss(
+            {"sha256": "d" * 64, "earlier_path": "F:/x/legacy_module.py",
+             "occurrences_anywhere": 0},
+            self.ledger, live_roots=[str(live)], later_root_complete=True)
+        self.assertEqual(v["disposition"], "archive_no_restoration")
+        self.assertEqual(v["basis"]["live_referrers"], [])
+
+    def test_generic_basename_mention_is_not_a_referrer(self):
+        live = self.dir / "live_generic"
+        (live / "Core").mkdir(parents=True)
+        (live / "Core" / "README.md").write_text("readme", encoding="utf-8")
+        (live / "Core" / "runner.py").write_text(
+            "open('README.md').read()\n", encoding="utf-8")
+        v = planner.classify_loss(
+            {"sha256": "e" * 64, "earlier_path": "F:/x/README.md",
+             "occurrences_anywhere": 0},
+            self.ledger, live_roots=[str(live)], later_root_complete=True)
+        self.assertEqual(v["disposition"], "archive_no_restoration")
+
+    def test_substring_mention_is_not_a_referrer(self):
+        live = self.dir / "live_substr"
+        live.mkdir()
+        (live / "runner.py").write_text(
+            "A = 'my_legacy_module.py'\nB = 'legacy_module.py.bak'\n", encoding="utf-8")
+        v = planner.classify_loss(
+            {"sha256": "f" * 64, "earlier_path": "F:/x/legacy_module.py",
+             "occurrences_anywhere": 0},
+            self.ledger, live_roots=[str(live)], later_root_complete=True)
+        self.assertEqual(v["disposition"], "archive_no_restoration")
+
+    def test_path_mention_in_live_code_names_the_referrer(self):
+        live = self.dir / "live_path"
+        (live / "Core").mkdir(parents=True)
+        (live / "Core" / "loader.py").write_text(
+            "PATH = 'Core/legacy_module.py'\n", encoding="utf-8")
+        v = planner.classify_loss(
+            {"sha256": "9" * 64, "earlier_path": "F:/x/legacy_module.py",
+             "occurrences_anywhere": 0},
+            self.ledger, live_roots=[str(live)], later_root_complete=True)
+        self.assertEqual(v["disposition"], "restoration_candidate")
+        self.assertTrue(v["basis"]["live_referrers"][0].endswith("Core/loader.py"))
+
+    def test_ambiguous_basename_mention_is_not_a_referrer(self):
+        live = self.dir / "live_ambig"
+        live.mkdir()
+        (live / "runner.py").write_text(
+            "PATH = 'engine_state/CHECKPOINT.json'\n", encoding="utf-8")
+        obs = ArchaeologyObserver(self.ledger)
+        obs.note("R:/stage/M045/CHECKPOINT.json", "1" * 64, root="R:/stage")
+        obs.note("R:/stage/M056/CHECKPOINT.json", "2" * 64, root="R:/stage")
+        obs.flush(ts=1.0)
+        v = planner.classify_loss(
+            {"sha256": "1" * 64, "earlier_path": "R:/stage/M045/CHECKPOINT.json",
+             "occurrences_anywhere": 0},
+            self.ledger, live_roots=[str(live)], later_root_complete=True)
+        self.assertEqual(v["disposition"], "archive_no_restoration")
+        self.assertEqual(v["basis"]["live_referrers"], [])
+        self.assertEqual(v["basis"]["live_referrer_rule"],
+                         "ambiguous_basename_not_evidence_v2")
+
+    def test_docstring_and_comment_mentions_are_not_code_uses(self):
+        live = self.dir / "live_docs_py"
+        live.mkdir()
+        (live / "loader.py").write_text(
+            '"""Loader. We replaced unique_old_module.py with this."""\n'
+            "# see unique_old_module.py for the old approach\n"
+            "VALUE = 1\n", encoding="utf-8")
+        v = planner.classify_loss(
+            {"sha256": "3" * 64, "earlier_path": "F:/x/unique_old_module.py",
+             "occurrences_anywhere": 0},
+            self.ledger, live_roots=[str(live)], later_root_complete=True)
+        self.assertEqual(v["disposition"], "archive_no_restoration")
+        self.assertEqual(v["basis"]["live_referrers"], [])
 
     def test_retirement_plan_classifies_without_deleting(self):
         obs = ArchaeologyObserver(self.ledger)
