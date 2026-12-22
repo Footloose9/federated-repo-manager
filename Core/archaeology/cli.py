@@ -130,6 +130,21 @@ def cmd_retire_plan(args) -> int:
     return 0
 
 
+def cmd_custody_check(args) -> int:
+    from Core.archaeology.ledger import Ledger
+    from Core.archaeology.retirement import verify_custody
+    led = Ledger(Path(args.ledger) if args.ledger else None)
+    try:
+        rep = verify_custody(led, f_root=args.f_root, custody_roots=args.custody,
+                             live_roots=args.live or [str(REPO)],
+                             limit=args.limit, workers=args.workers,
+                             record_event=not args.no_record)
+    finally:
+        led.close()
+    _out(rep)
+    return 0
+
+
 def cmd_loss(args) -> int:
     from Core.archaeology.ledger import Ledger
     from Core.archaeology.resolver import loss_candidates, LiveReferenceIndex, basename_owner_counts
@@ -234,6 +249,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--live", nargs="*", default=None)
     s.add_argument("--reference-checks", type=int, default=200)
     s.set_defaults(func=cmd_retire_plan)
+    s = sub.add_parser("custody-check")
+    s.add_argument("--f-root", default="F:/FabricaUltima")
+    s.add_argument("--custody", nargs="*", default=["R:/FabricaUltima"])
+    s.add_argument("--live", nargs="*", default=None)
+    s.add_argument("--limit", type=int, default=None)
+    s.add_argument("--workers", type=int, default=1)
+    s.add_argument("--no-record", action="store_true")
+    s.set_defaults(func=cmd_custody_check)
     s = sub.add_parser("git-census")
     s.add_argument("--repo", required=True)
     s.add_argument("--baseline", default=None)
