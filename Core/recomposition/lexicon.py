@@ -236,7 +236,9 @@ def revise(store: Store, term, **changes) -> dict:
     old = store.definitions[t]
     merged = {k: old[k] for k in
               ("statement", "scope", "state", "sources", "core", "refs", "basis")}
-    merged["predicates"] = list(old["machine"]["predicates_used"])
+    # Handle missing 'machine' field (older definitions may not have it)
+    predicates_used = old.get("machine", {}).get("predicates_used", [])
+    merged["predicates"] = list(predicates_used)
     merged["proof_status"] = old["proof"]["status"]
     merged["obligations"] = list(old["proof"]["obligations"])
     merged.update(changes)
@@ -461,13 +463,13 @@ def from_human(store: Store, text: str) -> dict:
 # --------------------------------------------------------------------------
 # Seed: the owner's anchors, stated verbatim where he said them
 # --------------------------------------------------------------------------
-_ROOT = "C:/Users/iamhu/Documents/ChatGPT/Root Brain"
-_WORK = _ROOT + "/work"
-OWNER_STATEMENTS = _WORK + "/ROOT_SPARTAN_FABRICA_GLOBAL_PROPOSAL_CHALLENGE_R001_20261201/OWNER_TRUTH_ACTOR_SEMANTICS_2936F3415C1D8351/OWNER_STATEMENTS.json"
-HIERARCHY_DRAFT = _WORK + "/ROOT_GOD_MODE_SOVEREIGN_CORE_DRAFT_R001_20261130/DRAFT_HIERARCHY_OF_VALUES.md"
-HUMAN_PRINCIPLE_DRAFT = _WORK + "/ROOT_GOD_MODE_SOVEREIGN_CORE_DRAFT_R001_20261130/DRAFT_SOVEREIGN_HUMAN_PRINCIPLE.md"
+_ROOT = str(REPO / "sources")
+_WORK = _ROOT
+OWNER_STATEMENTS = _WORK + "/OWNER_STATEMENTS.json"
+HIERARCHY_DRAFT = _WORK + "/DRAFT_HIERARCHY_OF_VALUES.md"
+HUMAN_PRINCIPLE_DRAFT = _WORK + "/DRAFT_SOVEREIGN_HUMAN_PRINCIPLE.md"
 MRS4_DEFINITION = _WORK + "/MRS4_FABRICA_ULTIMA_OWNER_DEFINITION_R001_20261031.md"
-SCM_CONSOLIDATION = _ROOT + "/docs/SCM_HYBRID_SLM_RESEARCH_CONSOLIDATION_20261219.md"
+SCM_CONSOLIDATION = _WORK + "/SCM_HYBRID_SLM_RESEARCH_CONSOLIDATION_20261219.md"
 
 
 def _core(rule: str) -> dict:

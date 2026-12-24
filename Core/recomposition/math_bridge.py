@@ -103,14 +103,14 @@ def run(repo=None) -> dict:
     for term, rec in sorted(store.definitions.items()):
         if rec.get("fingerprint"):
             cat.add_object(rec["fingerprint"], term)
-    edges = list(store.edges.values())
+    edges = list(store.edges.items())
     well_typed = 0
-    for e in edges:
+    for edge_fp, e in edges:
         s, o = e.get("subject_fingerprint"), e.get("object_fingerprint")
         ftype = FunctionType(domain=BaseType(e.get("subject", "")), codomain=BaseType(e.get("object", "")))
         if s in cat.objects and o in cat.objects and isinstance(ftype, FunctionType):
             cat.add_morphism(Morphism(source=s, target=o,
-                                      name=f"{e.get('subject')}--{e.get('predicate')}-->{e.get('object')}"))
+                                      name=f"{e.get('subject')}--{e.get('predicate')}-->{e.get('object')}--{edge_fp[:12]}"))
             well_typed += 1
     identity_ok = True
     for m in cat.morphisms.values():

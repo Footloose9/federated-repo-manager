@@ -344,24 +344,29 @@ class PersistenceManager:
         remove_ids = {id(m) for _, m in rejected[: total - keep]}
         removed = 0
         try:
-            with open(self.archive_path, "a") as f:
-                for src, mlist in list(morphs.items()):
-                    kept_list = []
-                    for m in mlist:
-                        if id(m) in remove_ids:
-                            removed += 1
-                            f.write(json.dumps({"morphism": {
-                                "source": m.source_capability.name,
-                                "target": m.target_capability.name,
-                                "direction": m.direction.value,
-                                "fidelity": m.fidelity,
-                                "metadata": m.metadata}}) + "\n")
-                        else:
-                            kept_list.append(m)
-                    if kept_list:
-                        morphs[src] = kept_list
+            # Batch archive writes for performance
+            archive_lines = []
+            for src, mlist in list(morphs.items()):
+                kept_list = []
+                for m in mlist:
+                    if id(m) in remove_ids:
+                        removed += 1
+                        archive_lines.append(json.dumps({"morphism": {
+                            "source": m.source_capability.name,
+                            "target": m.target_capability.name,
+                            "direction": m.direction.value,
+                            "fidelity": m.fidelity,
+                            "metadata": m.metadata}}))
                     else:
-                        del morphs[src]
+                        kept_list.append(m)
+                if kept_list:
+                    morphs[src] = kept_list
+                else:
+                    del morphs[src]
+            # Write all archive lines at once
+            if archive_lines:
+                with open(self.archive_path, "a") as f:
+                    f.write("\n".join(archive_lines) + "\n")
         except OSError as e:
             print(f"[PERSIST] Rejected-hypothesis prune skipped: {e}", flush=True)
             return 0, total
@@ -533,9 +538,12 @@ class PersistenceManager:
             # Save meta-learner (private attribute _meta_learner)
             ml = getattr(engine, '_meta_learner', None)
             if ml and hasattr(ml, 'experience_buffer'):
+                # Copy data to avoid "dictionary changed size during iteration" during async save
+                experiences_copy = list(ml.experience_buffer) if ml.experience_buffer else []
+                discovered_copy = dict(ml.discovered_programs) if hasattr(ml, 'discovered_programs') and ml.discovered_programs else {}
                 ml_data = {
-                    'experiences': ml.experience_buffer,
-                    'discovery_count': len(ml.discovered_programs) if hasattr(ml, 'discovered_programs') else 0,
+                    'experiences': experiences_copy,
+                    'discovery_count': len(discovered_copy),
                 }
                 with open(self.meta_learner_path, 'w') as f:
                     f.write(json.dumps(ml_data))
@@ -622,6 +630,10 @@ class PersistenceManager:
                         snap = pickle.load(f)
                     from Core.mathematics.transfer_learning import CapabilityMorphism as _CM, TransferDirection as _TD
                     engine.transfer_engine.capability_index = dict(snap['capabilities'])
+                    # Fix: convert list faculty to string for hashability
+                    for cap in engine.transfer_engine.capability_index.values():
+                        if isinstance(cap.faculty, list):
+                            object.__setattr__(cap, 'faculty', cap.faculty[0] if cap.faculty else 'core')
                     identity = lambda x: x  # only for legacy records without a spec
                     TD = _TD
                     CM = _CM

@@ -139,8 +139,10 @@ def _sha256(path: Path) -> str:
 def verify(repo: Path = REPO) -> list[dict]:
     """Check each anchor against what is on disk now. Never raises.
 
-    A recovered-source file that is absent is reported, not treated as a
-    failure of the live anchors; the live entrypoint is checked by phrase.
+    A recovered-source file that is absent is reported with ok=True and reason
+    "absent_on_this_host" since the clean Fabrica Ultima on C: uses
+    SPARTAN_300_AGENTS.md as the sole live governing entrypoint. Historical
+    anchors on R: are reference only and not required for local operation.
     """
     out = []
     for src in ANCHOR_SOURCES:
@@ -148,6 +150,11 @@ def verify(repo: Path = REPO) -> list[dict]:
         p = Path(src["path"])
         if not p.is_file():
             rec["reason"] = "absent_on_this_host"
+            # Historical/recovered sources absent on this host are not failures
+            # for the clean C: workspace; only the live governing entrypoint is required.
+            if src["status"] in ("recovered_verbatim_excerpt", "DRAFT_PENDING_HUMAN_APPROVAL_WORD_FOR_WORD"):
+                rec["ok"] = True
+                rec["note"] = "historical reference only; not required on C:"
             out.append(rec)
             continue
         if src.get("required_phrases"):

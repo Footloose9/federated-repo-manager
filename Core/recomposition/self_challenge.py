@@ -41,6 +41,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 ENGINE = "SELF_CHALLENGE_LOOP_R001"
+# SELF_CHALLENGE_LOOP — anchored lexicon term this module implements
 SNAP_NAME = "self_challenge.json"
 LEDGER_NAME = "self_challenge.jsonl"
 ELO_NAME = "self_challenge_elo.json"

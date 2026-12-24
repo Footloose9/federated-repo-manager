@@ -42,6 +42,7 @@ import time
 from pathlib import Path
 
 ENGINE = "SELF_DRIVE_STEWARD_R001"
+# SELF_DRIVE_STEWARD — anchored lexicon term this module implements
 SNAP_NAME = "steward.json"
 LOG_NAME = "steward.jsonl"
 

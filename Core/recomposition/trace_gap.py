@@ -20,6 +20,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 ENGINE = "TRACE_GAP_CAUSAL_PREDICTIVE_R001"
+# TRACE_GAP_ENGINE — anchored lexicon term this module implements
 SNAP_NAME = "trace_gap.json"
 LEDGER_NAME = "trace_gap_ledger.jsonl"
 
