@@ -119,6 +119,7 @@ def _make_doc(env, *, epoch=3, issued=None, root=None, challenge=None, payloads=
         return d
 
     doc = _build(base_payloads)
+    doc['round_id'] = base_payloads.get('laptop', {}).get('round_id', 'TEST')
     try:
         reg = policy_floor.parse_registry(doc['reg'], root_anchor=gate.load_root_anchor()[3],
                                           require_phone_for_tier2=True)
@@ -133,10 +134,38 @@ def _make_doc(env, *, epoch=3, issued=None, root=None, challenge=None, payloads=
                                               require_phone_for_tier2=True)
         rv = quorum.verify_quorum(reg, doc['challenge'], doc['bundles'], tier='tier2')
         doc['round_digest'] = rv.round_digest
+        # P3: when the phone is in the round, attach the phone-signed round log
+        # binding this round id to the phone checkpoint digest.
+        if any(w.get('vertex') == 'phone' for w in witnesses):
+            doc['round_id'] = base_payloads.get('laptop', {}).get('round_id', 'TEST')
+            _attach_phone_round_log(env, doc, witnesses=witnesses)
     except Exception:
         doc['round_digest'] = '00' * 32  # attacker-rooted doc cannot be parsed under the pinned anchor
     doc['source'] = 'pytest'
+    doc.setdefault('round_id', base_payloads.get('laptop', {}).get('round_id', 'TEST'))
     return doc
+
+
+def _attach_phone_round_log(env, doc, *, witnesses=None, entries=None, key_id=None):
+    """Sign an mw/round-log/v1 proof with the fixture phone witness key."""
+    import base64
+    from Core.mutual_witness.checkpoint import checkpoint_digest
+    witnesses = witnesses if witnesses is not None else env['witnesses']
+    phone = next(w for w in witnesses if w['vertex'] == 'phone')
+    phone_cp = next(b['checkpoint'] for b in doc['bundles'] if b['checkpoint']['vertex'] == 'phone')
+    digest = checkpoint_digest(phone_cp)
+    kid = key_id or phone['signer'].key_id
+    if entries is None:
+        entries = [{'round_id': doc['round_id'], 'round_digest': digest,
+                    'recorded_ms': 1766760000000, 'laptop_head': '', 'pi_head': ''}]
+    obj = {'schema': 'mw/round-log/v1', 'key_id': kid, 'entries': entries}
+    canon = canonical_bytes(obj)
+    base = getattr(phone['signer'], '_base', phone['signer'])
+    sig = base._key.sign(crypto.PREFIX + b'round_log\n' + canon).hex()
+    proof = {'schema': 'mw/round-log/v1', 'key_id': kid, 'sig': sig,
+             'log_canon_b64': base64.b64encode(canon).decode('ascii')}
+    doc['phone_round_log'] = proof
+    return proof
 
 
 def _anchor_note():
