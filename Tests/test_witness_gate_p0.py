@@ -15,6 +15,7 @@ R6  older registry epoch after a higher epoch was consumed is rejected (EPOCH_RO
 R7  bound owner approval: TTL, nonce single-use, params binding, bare secret rejected
 R12 rewritten audit-ledger line is detected (tip_mismatch)
 """
+import copy
 import os, sys, json, tempfile, datetime, importlib
 
 import pytest
@@ -35,6 +36,11 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey 
 
 import protected_gate as gate  # noqa: E402
 import protected_effect_engine as engine  # noqa: E402
+
+# P1 tiered policy used by the 4-witness fixture (tier2 requires the phone).
+TIER_POLICY = {"threshold": 3, "min_hardware_domains": 2, "require_hw_endorsement": True,
+               "tier1_threshold": 2, "tier1_min_hardware_domains": 1,
+               "tier2_require_phone": True}
 
 
 # ------------------------------------------------------------------ fixtures
@@ -88,21 +94,30 @@ def env(tmp_path, monkeypatch):
         {'signer': crypto.Signer.generate(), 'vertex': 'laptop', 'fault_domain': 'laptop', 'root_type': 'software'},
         {'signer': _HwWitness(), 'vertex': 'laptop-tpm', 'fault_domain': 'laptop-tpm', 'root_type': 'hardware'},
         {'signer': _HwWitness(), 'vertex': 'pi5', 'fault_domain': 'pi5-tpm', 'root_type': 'hardware'},
+        {'signer': _HwWitness(), 'vertex': 'phone', 'fault_domain': 'phone', 'root_type': 'hardware'},
     ]
     return {'tmp': tmp_path, 'root': root, 'witnesses': witnesses}
 
 
-def _make_doc(env, *, epoch=3, issued=None, root=None, challenge=None, payloads=None):
+def _make_doc(env, *, epoch=3, issued=None, root=None, challenge=None, payloads=None, witnesses=None):
+    witnesses = witnesses if witnesses is not None else env['witnesses']
     issued = issued or datetime.datetime.now(datetime.timezone.utc)
     issued_utc = _utc(issued)
     challenge = challenge or os.urandom(32).hex()
     payloads = payloads or {w['vertex']: {'kind': 'attestation-refresh', 'round_id': 'TEST', 'audit_tip': 'x' * 64}
-                            for w in env['witnesses']}
-    doc = engine.build_quorum_attestation(root or env['root'], env['witnesses'], challenge, payloads,
+                            for w in witnesses}
+    signer = root or env['root']
+    doc = engine.build_quorum_attestation(signer, witnesses, challenge, payloads,
                                           issued_utc=issued_utc, epoch=epoch)
+    # P1: protected effects verify under a tiered registry (tier2 requires phone).
+    unsigned = {'schema': doc['reg']['schema'], 'epoch': doc['reg']['epoch'],
+                'policy': dict(TIER_POLICY), 'witnesses': doc['reg']['witnesses']}
+    sig = signer.sign_object('registry', copy.deepcopy(unsigned))
+    doc['reg'] = dict(unsigned, root_sigs=[{'key_id': signer.key_id, 'sig': sig}])
     try:
-        reg = policy_floor.parse_registry(doc['reg'], root_anchor=gate.load_root_anchor()[3])
-        rv = quorum.verify_quorum(reg, doc['challenge'], doc['bundles'])
+        reg = policy_floor.parse_registry(doc['reg'], root_anchor=gate.load_root_anchor()[3],
+                                          require_phone_for_tier2=True)
+        rv = quorum.verify_quorum(reg, doc['challenge'], doc['bundles'], tier='tier2')
         doc['round_digest'] = rv.round_digest
     except Exception:
         doc['round_digest'] = '00' * 32  # attacker-rooted doc cannot be parsed under the pinned anchor
@@ -343,3 +358,20 @@ def test_protected_universe_covers_recomposition_effects():
     assert set(authority.PROTECTED_EFFECTS) <= set(universe)
     assert engine.is_protected('publish.external') is True
     assert engine.is_protected('read.file') is False
+
+
+# ------------------------------------------------------------------ P1 tiers
+def test_p1_tier1_bundle_passes_routine_quorum_but_not_protected_gate(env):
+    """A 3-vertex routine bundle without the phone is valid tier1, yet the
+    protected gate verifies at tier2 and therefore must refuse it."""
+    wits = [w for w in env['witnesses'] if w['vertex'] != 'phone']
+    doc = _make_doc(env, witnesses=wits)
+    # tier1 routine quorum accepts the phone-less 3-vertex bundle
+    reg = policy_floor.parse_registry(doc['reg'], root_anchor=_anchor_note(),
+                                      require_phone_for_tier2=True)
+    rv = quorum.verify_quorum(reg, doc['challenge'], doc['bundles'], tier='tier1')
+    assert rv.approved is True
+    # the same document is not enough for a protected effect (tier2)
+    res = gate.verify_attestation_document(doc)
+    assert res['verified'] is False
+    assert 'quorum_verified' in [c['criterion_id'] for c in res['blocking_criteria']]
