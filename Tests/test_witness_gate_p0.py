@@ -104,19 +104,33 @@ def _make_doc(env, *, epoch=3, issued=None, root=None, challenge=None, payloads=
     issued = issued or datetime.datetime.now(datetime.timezone.utc)
     issued_utc = _utc(issued)
     challenge = challenge or os.urandom(32).hex()
-    payloads = payloads or {w['vertex']: {'kind': 'attestation-refresh', 'round_id': 'TEST', 'audit_tip': 'x' * 64}
-                            for w in witnesses}
+    import manifest_digest
     signer = root or env['root']
-    doc = engine.build_quorum_attestation(signer, witnesses, challenge, payloads,
-                                          issued_utc=issued_utc, epoch=epoch)
-    # P1: protected effects verify under a tiered registry (tier2 requires phone).
-    unsigned = {'schema': doc['reg']['schema'], 'epoch': doc['reg']['epoch'],
-                'policy': dict(TIER_POLICY), 'witnesses': doc['reg']['witnesses']}
-    sig = signer.sign_object('registry', copy.deepcopy(unsigned))
-    doc['reg'] = dict(unsigned, root_sigs=[{'key_id': signer.key_id, 'sig': sig}])
+    base_payloads = payloads or {w['vertex']: {'kind': 'attestation-refresh', 'round_id': 'TEST', 'audit_tip': 'x' * 64}
+                                 for w in witnesses}
+
+    def _build(pl):
+        d = engine.build_quorum_attestation(signer, witnesses, challenge, pl,
+                                            issued_utc=issued_utc, epoch=epoch)
+        unsigned = {'schema': d['reg']['schema'], 'epoch': d['reg']['epoch'],
+                    'policy': dict(TIER_POLICY), 'witnesses': d['reg']['witnesses']}
+        sig = signer.sign_object('registry', copy.deepcopy(unsigned))
+        d['reg'] = dict(unsigned, root_sigs=[{'key_id': signer.key_id, 'sig': sig}])
+        return d
+
+    doc = _build(base_payloads)
     try:
         reg = policy_floor.parse_registry(doc['reg'], root_anchor=gate.load_root_anchor()[3],
                                           require_phone_for_tier2=True)
+        # P2: bind the current estate + policy manifest digests into each signed payload.
+        est = manifest_digest.estate_manifest()['digest']
+        pol = manifest_digest.policy_manifest(gate=gate, reg=reg)['digest']
+        if payloads is None:
+            bound = {v: dict(pl, estate_manifest_digest=est, policy_manifest_digest=pol)
+                     for v, pl in base_payloads.items()}
+            doc = _build(bound)
+            reg = policy_floor.parse_registry(doc['reg'], root_anchor=gate.load_root_anchor()[3],
+                                              require_phone_for_tier2=True)
         rv = quorum.verify_quorum(reg, doc['challenge'], doc['bundles'], tier='tier2')
         doc['round_digest'] = rv.round_digest
     except Exception:
