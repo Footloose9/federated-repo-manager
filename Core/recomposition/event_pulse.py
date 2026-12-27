@@ -121,6 +121,9 @@ def _pid_alive(pid: int) -> bool:
     try:
         import psutil  # noqa: PLC0415
     except ImportError:
+        # Windows raises OSError WinError 87 for a live pid, so os.kill(pid, 0)
+        # cannot separate "gone" from "unsupported": assume the holder is alive
+        # rather than deleting a guard that may still be live.
         try:
             os.kill(pid, 0)
         except OSError:
