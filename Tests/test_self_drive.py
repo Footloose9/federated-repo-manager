@@ -136,6 +136,7 @@ class _FakeEngine:
         self.concept_model_calls = 0
         self.vault_projection_calls = []
         self.weave_projection_calls = []
+        self.knowledge_sync_calls = []
         self._cycle = 0
         self.cycle_count = 0
         type(self).last = self
@@ -149,6 +150,10 @@ class _FakeEngine:
     def configure_weave_projection(self, enabled=True, scene=True, every=1):
         self.weave_projection_calls.append(
             {"enabled": enabled, "scene": scene, "every": every})
+        return bool(enabled)
+
+    def configure_knowledge_sync(self, enabled=True, every=1):
+        self.knowledge_sync_calls.append({"enabled": enabled, "every": every})
         return bool(enabled)
 
     def configure_vault_projection(self, vault_root, every=1, estate_root=None):
@@ -309,6 +314,19 @@ class ScheduledSelfDriveCliSpecs(unittest.TestCase):
         self.assertEqual(call["vault_root"], str(vault))
         self.assertEqual(call["every"], 3)
         self.assertIsNone(call["estate_root"])
+        self.assertEqual(engine.knowledge_sync_calls, [{"enabled": True, "every": 3}])
+
+    def test_cli_can_disable_knowledge_sync(self):
+        with mock.patch.object(ai, "AutonomousReconciliationEngine", _FakeEngine), \
+                contextlib.redirect_stdout(io.StringIO()):
+            rc = self_drive.main([
+                "--estate-root", str(self.estate),
+                "--trend", str(self.trend),
+                "--no-knowledge-sync",
+                "--cycles", "1",
+            ])
+        self.assertEqual(rc, 0)
+        self.assertEqual(_FakeEngine.last.knowledge_sync_calls, [])
 
 
 if __name__ == "__main__":
