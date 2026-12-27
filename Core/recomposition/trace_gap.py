@@ -36,6 +36,8 @@ RULES = (
      "Core.recomposition.scm_sync", "lexicon_scm_synced"),
     ("G05", "Tests", "engine_state/test_run.json",
      "Core.recomposition.suite", "suite_green"),
+    ("G06", "engine_state/components.json", "engine_state/weave_runtime.json",
+     "Core.recomposition.weave", "weave_projection_current"),
 )
 
 
@@ -71,6 +73,20 @@ def detect(repo=None) -> list:
                 gaps.append({"id": gid, "kind": "source_newer_than_stamp", "source": src, "snapshot": snap,
                              "engine": engine, "predicted_criterion": crit,
                              "predicted_effect": f"{crit} must be non-PASS: test files changed after last run"})
+            continue
+        if gid == "G06":
+            try:
+                from . import weave as wvm
+                wst = wvm.status(base)
+            except Exception:
+                wst = {"present": False}
+            if not (wst.get("present") and wst.get("fresh") and wst.get("ok")):
+                gaps.append({"id": gid, "kind": "weave_digest_drift" if not wst.get("fresh") else "weave_health_drift",
+                             "source": src, "snapshot": snap, "engine": engine,
+                             "predicted_criterion": crit,
+                             "snapshot_digest": wst.get("runtime_digest"),
+                             "current_digest": wst.get("digest"),
+                             "predicted_effect": f"{crit} must be non-PASS: estate weave sources changed after {snap} was derived"})
             continue
         try:
             snap_lex = json.loads(sp.read_text(encoding="utf-8")).get("lexicon_sha")

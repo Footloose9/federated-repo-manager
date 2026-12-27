@@ -36,7 +36,7 @@ from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
 from Core.recomposition import (anchors, answer_check, authority, consume, github_digest, github_estate, github_intake, godmode, lexicon,
-                                local_bridge, loop, math_bridge, physics_bridge, proof, reclaim, self_challenge, steward, trace_gap, scm_sync, suite)
+                                local_bridge, loop, math_bridge, physics_bridge, proof, reclaim, self_challenge, steward, trace_gap, scm_sync, suite, weave)
 
 
 def _print(obj) -> None:
@@ -141,6 +141,11 @@ def main(argv=None) -> int:
     rc.add_argument("--note", default="")
     rc.add_argument("--grant", type=int, default=0)
     rc.add_argument("--max", type=int, default=200)
+    wv = sub.add_parser("weave")
+    wv.add_argument("--action", choices=("status", "run"), default="status")
+    wv.add_argument("--no-scene", action="store_true", help="refresh weave data/live layers only; leave the .blend as is")
+    wv.add_argument("--render", action="store_true", help="also re-render estate_weave_overview.png / estate_weave_top.png")
+    wv.add_argument("--force", action="store_true", help="rebuild even when the canonical source digest is unchanged")
     args = ap.parse_args(argv)
 
     if args.cmd == "github-digest":
@@ -151,6 +156,12 @@ def main(argv=None) -> int:
         _print({"kind": "github_digest_run", "files": s["files"],
                 "dispositions": s["dispositions"], "files_with_any_term": s["files_with_any_term"],
                 "digest": s["digest"]})
+        return 0
+    if args.cmd == "weave":
+        if args.action == "status":
+            _print(weave.status())
+            return 0
+        _print(weave.refresh(scene=not args.no_scene, render=args.render, force=args.force))
         return 0
     if args.cmd == "trace-gap":
         _print(trace_gap.status() if args.action == "status" else trace_gap.run())

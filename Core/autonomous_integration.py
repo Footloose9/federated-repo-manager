@@ -920,6 +920,49 @@ class AutonomousReconciliationEngine:
         self._vault_projection_last_status = None
         return self._vault_projection_root
 
+    def configure_weave_projection(self, enabled: bool = True, scene: bool = True, every: int = 1):
+        """Enable the deterministic ESTATE WEAVE refresh after each cycle.
+
+        The weave projection (engine_state/estate_weave.blend + weave_runtime.json) follows
+        estate state: the hook calls Core.recomposition.weave.refresh(), which is a no-op when
+        the canonical source digest is unchanged. Read-only projection; authority NONE.
+        """
+        self._weave_projection_enabled = bool(enabled)
+        self._weave_projection_scene = bool(scene)
+        try:
+            self._weave_projection_every = max(1, int(every))
+        except (TypeError, ValueError):
+            self._weave_projection_every = 1
+        self._weave_projection_last_cycle = None
+        self._weave_projection_last_status = None
+        return self._weave_projection_enabled
+
+    def _project_weave_after_cycle(self, result) -> None:
+        if not getattr(self, '_weave_projection_enabled', False):
+            return
+        cycle = getattr(result, 'cycle', None) or getattr(self, 'cycle_count', 0)
+        last = getattr(self, '_weave_projection_last_cycle', None)
+        every = getattr(self, '_weave_projection_every', 1) or 1
+        if last is not None and (cycle - last) < every:
+            return
+        try:
+            from Core.recomposition import weave as weave_runtime
+            out = weave_runtime.refresh(scene=getattr(self, '_weave_projection_scene', True))
+            self._weave_projection_last_status = {
+                'cycle': cycle, 'ok': out.get('ok'), 'changed': out.get('changed'),
+                'digest': out.get('digest'), 'weave_cycle': out.get('cycle'),
+                'stage': out.get('stage')}
+            if out.get('ok'):
+                print(f"[WEAVE] Projection {'refreshed' if out.get('changed') else 'current'} "
+                      f"digest={str(out.get('digest'))[:12]} cycle={out.get('cycle')}", flush=True)
+            else:
+                print(f"[WEAVE] Projection warning: {out.get('stage')} {str(out.get('error'))[:160]}", flush=True)
+        except Exception as exc:
+            self._weave_projection_last_status = {
+                'cycle': cycle, 'error': f'{type(exc).__name__}: {exc}'}
+            print(f"[WEAVE] Projection warning: {exc}", flush=True)
+        self._weave_projection_last_cycle = cycle
+
     def _project_vault_after_cycle(self, result) -> None:
         root = getattr(self, '_vault_projection_root', None)
         if not root:
@@ -2421,6 +2464,10 @@ class AutonomousReconciliationEngine:
         # Core -> vault post-cycle projection: refresh the human read contract
         # after state persistence and archaeology have recorded this cycle.
         self._project_vault_after_cycle(result)
+
+        # Core -> weave post-cycle projection: the Blender estate weave follows estate
+        # state deterministically; no-op when the canonical source digest is unchanged.
+        self._project_weave_after_cycle(result)
 
         return result
     

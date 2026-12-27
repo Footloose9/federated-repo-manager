@@ -135,6 +135,7 @@ class _FakeEngine:
         self.assimilation_calls = []
         self.concept_model_calls = 0
         self.vault_projection_calls = []
+        self.weave_projection_calls = []
         self._cycle = 0
         self.cycle_count = 0
         type(self).last = self
@@ -144,6 +145,11 @@ class _FakeEngine:
 
     def configure_concept_model(self):
         self.concept_model_calls += 1
+
+    def configure_weave_projection(self, enabled=True, scene=True, every=1):
+        self.weave_projection_calls.append(
+            {"enabled": enabled, "scene": scene, "every": every})
+        return bool(enabled)
 
     def configure_vault_projection(self, vault_root, every=1, estate_root=None):
         self.vault_projection_calls.append(

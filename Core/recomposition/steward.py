@@ -12,7 +12,7 @@ command to put the estate back in agreement with itself.
 Fixed core-outward order (never random, never adaptive):
 
     proof -> math_bridge -> physics_bridge -> scm_sync -> suite
-    -> trace_gap -> reattest_lexicon -> self_challenge
+    -> weave -> trace_gap -> reattest_lexicon -> self_challenge
     -> decide_pending_pieces -> consume
 
 The one lexicon act the steward may take is the back-propagation cycle for a
@@ -53,6 +53,7 @@ ACTIONS = [
     ("physics_bridge", ["physics-bridge", "--action", "run"], 300),
     ("scm_sync", ["scm-sync", "--action", "sync"], 300),
     ("suite", ["suite", "--action", "run"], 1800),
+    ("weave", ["weave", "--action", "run"], 900),
     ("trace_gap", ["trace-gap", "--action", "run"], 300),
     ("reattest_lexicon", ["__reattest__"], 120),
     ("self_challenge", ["self-challenge", "--action", "run"], 300),
@@ -154,6 +155,10 @@ def _probe(action: str, repo: Path):
         from . import suite as m
         st = m.status(repo)
         return (not (st.get("present") and st.get("ok") and st.get("fresh"))), {"present": st.get("present"), "ok": st.get("ok"), "fresh": st.get("fresh"), "status": st.get("status")}
+    if action == "weave":
+        from . import weave as m
+        st = m.status(repo)
+        return (not (st.get("present") and st.get("fresh") and st.get("ok"))), {"present": st.get("present"), "fresh": st.get("fresh"), "ok": st.get("ok"), "checks": st.get("checks")}
     raise KeyError(action)
 
 

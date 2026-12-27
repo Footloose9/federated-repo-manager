@@ -310,6 +310,8 @@ def main(argv: Optional[list] = None) -> int:
                         help="Obsidian vault root for post-cycle projection; defaults to "
                              "FABRICA_OBSIDIAN_VAULT / C:\\Users\\iamhu\\Obsidian when not "
                              "using --state-base; pass '' to disable.")
+    parser.add_argument("--no-weave-projection", action="store_true",
+                        help="do not refresh the estate weave projection (Blender scene) after cycles")
     parser.add_argument("--projection-every", type=int, default=1,
                         help="Project every Nth completed cycle (default 1).")
     args = parser.parse_args(argv)
@@ -390,6 +392,11 @@ def main(argv: Optional[list] = None) -> int:
                     if default_vault:
                         engine.configure_vault_projection(
                             default_vault, every=args.projection_every)
+                # Core -> weave: the Blender estate weave follows estate state
+                # after each cycle for the real estate (no-op when the canonical
+                # source digest is unchanged); --state-base stays isolated.
+                if not args.state_base and not args.no_weave_projection:
+                    engine.configure_weave_projection(True, scene=True)
                 # R242: event-driven mode. One startup scan, then only estate
                 # state changes are causal. No cycle counter, no sleep interval.
                 if args.watch:

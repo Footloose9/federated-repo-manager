@@ -50,3 +50,7 @@ Scripts/Get-OpenRouterHermesCredential.ps1
 !Knowledge/R232_ASSIMILATION_THROUGHPUT_20261220.md
 !Knowledge/R244_ADVERSARIAL_REVIEW_ARCHAEOLOGY_AND_CONCATENATION_FABRIC_20261221.md
 !Knowledge/R245_ARCHAEOLOGY_FABRIC_OCCURRENCE_EVENT_LEDGER_20261221.md
+
+# Generated weave viewer copies (engine_state/bundle.py writes these at the repo root each refresh)
+bundle.json
+weave_viewer.html

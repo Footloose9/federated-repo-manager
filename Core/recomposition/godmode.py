@@ -86,6 +86,8 @@ CRITERIA = [
      "Does the system itself detect stale estate state and drive the repair chain to a converged state without being told what to run?"),
     ("state_externally_anchored",
      "Has the control plane's own state been anchored outside the repository, so that a restore, row deletion or scope rewrite inside the checkout is visible as regression?"),
+    ("weave_projection_current",
+     "Does the Blender weave scene follow the live estate deterministically — refreshed from the canonical estate digest and consumed by the runtime rather than left as a static snapshot?"),
 ]
 
 # Adaptive criteria: the owner's core list stays fixed above; the system may
@@ -106,7 +108,8 @@ LEVELS = [
     ("L2", "FUNCTIONING",
      "The system constantly consumes, distills and connects its own capabilities and knowledge as one loop.",
      ["own_capabilities_consumed", "back_propagation_fabric", "spartan_proof_engine_synergy",
-      "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green"]),
+      "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
+      "weave_projection_current"]),
     ("L3", "ESTATE_CONSUMED",
      "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
      ["estate_every_piece_decided", "github_estate_mirrored", "github_intake_consumed",
@@ -150,7 +153,7 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
          "own_capabilities_consumed", "github_estate_mirrored", "github_intake_consumed",
          "github_intake_digested", "self_challenge_loop", "self_drive_steward",
-         "state_externally_anchored"}
+         "state_externally_anchored", "weave_projection_current"}
 
 
 def _c(cid, status, evidence):
@@ -603,7 +606,24 @@ def evaluate(repo: Path = REPO) -> dict:
     except Exception as exc:
         out.append(_c("state_externally_anchored", "FAIL", {"error": str(exc)[:160]}))
 
-    # adaptive criteria registered by the system itself: appended as first-class
+    # weave projection: the Blender estate scene follows the canonical estate digest and is
+    # refreshed by the runtime itself (post-cycle hook, steward action, trace-gap rule G06).
+    try:
+        from . import weave as wvm
+        wst = wvm.status(Path(repo))
+        ok_w = bool(wst.get("present") and wst.get("fresh") and wst.get("ok"))
+        ev_w = {"engine": wst.get("engine"), "digest": wst.get("digest"),
+                "runtime_digest": wst.get("runtime_digest"), "cycle": wst.get("cycle"),
+                "fresh": wst.get("fresh"), "checks": wst.get("checks"),
+                "scene": wst.get("scene"), "generated_utc": wst.get("generated_utc")}
+        if not ok_w:
+            ev_w["note"] = wst.get("note") or "run `python -B -m Core.recomposition weave --action run`"
+        out.append(_c("weave_projection_current",
+                      "PASS" if ok_w else ("PARTIAL" if wst.get("present") else "FAIL"), ev_w))
+    except Exception as exc:
+        out.append(_c("weave_projection_current", "FAIL", {"error": str(exc)[:160]}))
+
+    # adaptive criteria registered by the system itself
     # criteria (their ids were added to CRITERIA at import time).
     for r in adapt_results:
         out.append(_c(r["id"], r["status"],
