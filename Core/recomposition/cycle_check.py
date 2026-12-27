@@ -189,6 +189,43 @@ def _snippet(out: str, n: int = 300) -> str:
         return " | ".join(lines)[-n:]
 
 
+_QUICK_ACTIONS = {
+    "consume": ["consume", "--action", "run"],
+    "weave": ["weave", "--action", "run"],
+    "trace_gap": ["trace-gap", "--action", "run"],
+    "self_challenge": ["self-challenge", "--action", "run"],
+    "proof": ["proof-engine", "--action", "run"],
+    "math_bridge": ["math-bridge", "--action", "run"],
+    "physics_bridge": ["physics-bridge", "--action", "run"],
+    "scm_sync": ["scm-sync", "--action", "sync"],
+    # decide_pending_pieces is handled by `run` + `consume`; the suite is never
+    # started here (an unattended tick must not begin a 4-minute suite).
+    "decide_pending_pieces": None,
+    "suite": None,
+}
+
+
+def _run_quick_actions(root: Path, actions: list, tick: dict) -> list:
+    """Run the non-suite steward needs directly and return the fresh needs.
+
+    The steward is not used for this: its action order puts `suite` in the
+    middle, so a bounded steward run could start the suite mid-tick.
+    """
+    for action in [a for a in actions if a != "suite"]:
+        argv = _QUICK_ACTIONS.get(action)
+        if argv is None:
+            tick["repairs"].append(f"no direct CLI for need {action}")
+            continue
+        rc, out = _run_cli(root, *argv, timeout=SUBPROCESS_TIMEOUT)
+        tick["repairs"].append(f"{action} rc={rc}" + ("" if rc == 0 else f" :: {_snippet(out)}"))
+    st = _steward_state(root)
+    tick["steward"].update({
+        "fresh": st.get("fresh"), "ok": st.get("ok"), "converged": st.get("converged"),
+        "needs": [n.get("action") for n in (st.get("needs") or [])],
+    })
+    return [n.get("action") for n in (st.get("needs") or [])]
+
+
 def _log(entry: dict, log_path: Path) -> None:
     try:
         log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -249,6 +286,9 @@ def main() -> int:
 
     steward_before = _steward_state(root)
     needs = [n.get("action") for n in (steward_before.get("needs") or [])]
+    # the suite action sits 5th in ACTIONS; cap at 4 steps when it is a need so a
+    # tick can never start it
+    steward_steps = 4 if "suite" in needs else args.max_steps
     tick["steward"] = {
         "fresh": steward_before.get("fresh"), "ok": steward_before.get("ok"),
         "converged": steward_before.get("converged"), "needs": needs,
@@ -278,34 +318,39 @@ def main() -> int:
     if "suite" in needs and stale and not nag_suite:
         tick["output"] = ""  # transient; stay silent, the window is not stale yet
 
-    if "suite" not in needs and not args.dry_run:
-        rc, out = _run_cli(root, "steward", "--action", "run", "--max-steps", str(args.max_steps), timeout=SUBPROCESS_TIMEOUT)
+    if not args.dry_run:
+        rc, out = _run_cli(root, "steward", "--action", "run", "--max-steps", str(steward_steps), timeout=SUBPROCESS_TIMEOUT)
         try:
             data = json.loads(out[out.index("{"):])
             tick["repairs"].append(f"steward rc={rc} converged={data.get('converged')}" + ("" if rc == 0 else f" :: {_snippet(out)}"))
         except ValueError:
             tick["repairs"].append(f"steward rc={rc} (no json)" + ("" if rc == 0 else f" :: {_snippet(out)}"))
-    elif "suite" in needs and stale:
-        tick["repairs"].append("steward deferred (suite need, not yet nag-eligible)")
 
-    # any remaining non-suite need: one more bounded steward pass
+    # a second bounded pass covers needs that appeared while the first was running;
+    # the steward is capped at 4 steps when the suite is a need (it sits 5th in
+    # ACTIONS), and any non-suite need left over is run directly instead
     steward_after = _steward_state(root)
     needs_after = [n.get("action") for n in (steward_after.get("needs") or [])]
     tick["steward"].update({
         "fresh": steward_after.get("fresh"), "ok": steward_after.get("ok"),
         "converged": steward_after.get("converged"), "needs": needs_after,
     })
-    if needs_after and "suite" not in needs_after and not args.dry_run:
-        rc, out = _run_cli(root, "steward", "--action", "run", "--max-steps", str(args.max_steps), timeout=SUBPROCESS_TIMEOUT)
-        tick["repairs"].append(f"steward2 rc={rc}" + ("" if rc == 0 else f" :: {_snippet(out)}"))
-        steward_after = _steward_state(root)
-        tick["steward"].update({
-            "fresh": steward_after.get("fresh"), "ok": steward_after.get("ok"),
-            "converged": steward_after.get("converged"),
-            "needs": [n.get("action") for n in (steward_after.get("needs") or [])],
-        })
+    if needs_after and not args.dry_run:
+        if "suite" in needs_after:
+            needs_after = _run_quick_actions(root, needs_after, tick)
+        else:
+            rc, out = _run_cli(root, "steward", "--action", "run", "--max-steps", str(steward_steps), timeout=SUBPROCESS_TIMEOUT)
+            tick["repairs"].append(f"steward2 rc={rc}" + ("" if rc == 0 else f" :: {_snippet(out)}"))
+            steward_after = _steward_state(root)
+            needs_after = [n.get("action") for n in (steward_after.get("needs") or [])]
+            tick["steward"].update({
+                "fresh": steward_after.get("fresh"), "ok": steward_after.get("ok"),
+                "converged": steward_after.get("converged"), "needs": needs_after,
+            })
+            if any(n != "suite" for n in needs_after):
+                needs_after = _run_quick_actions(root, needs_after, tick)
 
-    # anchor LAST, after every other write
+    # anchor LAST: the anchor pins ledger/scope/NOW state, so it follows every write
     anchor_before = _anchor_state(root)
     tick["anchor"] = anchor_before
     if anchor_before.get("anchored") != "CURRENT" and not args.dry_run:
@@ -317,12 +362,16 @@ def main() -> int:
 
     tg = _trace_gap(root)
     tick["trace_gap"] = tg
-    red = bool(tg.get("parse_error")) or tg.get("rc") != 0 or bool(tg.get("nonpass")) or tg.get("criteria", 0) < 28
+    nonpass = tg.get("nonpass") or {}
+    # a suite that is merely stale-but-not-yet-nag-eligible is transient (someone
+    # is editing); only report/red on it once the nag threshold has passed
+    suite_only_stale = bool(stale) and "suite_green" in nonpass and not nag_suite
+    other_red = {k: v for k, v in nonpass.items() if k != "suite_green"}
+    red = bool(tg.get("parse_error")) or tg.get("rc") != 0 or bool(other_red) or tg.get("criteria", 0) < 28
 
-    if red and not args.dry_run and "suite" not in needs_after:
-        # one bounded repair round for non-suite red criteria
-        rc, out = _run_cli(root, "steward", "--action", "run", "--max-steps", str(args.max_steps), timeout=SUBPROCESS_TIMEOUT)
-        tick["repairs"].append(f"repair-round steward rc={rc}" + ("" if rc == 0 else f" :: {_snippet(out)}"))
+    if red and not args.dry_run and not suite_only_stale:
+        # one bounded pass before reporting a red criterion that isn't the suite
+        _run_quick_actions(root, [n.get("action") for n in (_steward_state(root).get("needs") or [])], tick)
         _run_cli(root, "trace-gap", "--action", "run", timeout=300)
         tg2 = _trace_gap(root)
         tick["repairs"].append("trace-gap re-run")
@@ -343,9 +392,9 @@ def main() -> int:
             f"— re-run `suite --action run` when a quiet window exists"
         )
     elif red:
-        detail = ", ".join(f"{k}={v}" for k, v in sorted((tg.get("nonpass") or {}).items())) or "unparseable trace-gap output"
+        detail = ", ".join(f"{k}={v}" for k, v in sorted(other_red.items())) or "unparseable trace-gap output"
         tick["output"] = f"cycle {started}: RED after repairs — {detail} (open_gaps={tg.get('open_gaps')})"
-    elif tick["repairs"]:
+    elif tick["repairs"] and not suite_only_stale:
         tick["output"] = (
             f"cycle {started}: repaired ({'; '.join(tick['repairs'])}); "
             f"trace-gap {tg.get('pass')}/{tg.get('criteria')} PASS"
