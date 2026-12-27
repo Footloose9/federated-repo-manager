@@ -50,6 +50,16 @@ class TestContinuation(unittest.TestCase):
         self.assertIn("Do the increment X.", text)
         self.assertEqual(third["active_preserved"], True)
 
+    def test_restoration_contract_pointer_never_names_an_absent_file(self):
+        state = continuation.observe_state(self.repo)
+        text = continuation.render(state, "x")
+        self.assertNotIn("`docs/RESTORATION_CONTRACT.md`", text)
+        self.assertIn("Core/archaeology/planner.py", text)
+        (self.repo / "docs").mkdir()
+        (self.repo / "docs" / "RESTORATION_CONTRACT.md").write_text("# contract\n", encoding="utf-8")
+        text2 = continuation.render(continuation.observe_state(self.repo), "x")
+        self.assertIn("- Contract for any restoration/historical work: `docs/RESTORATION_CONTRACT.md`", text2)
+
     def test_missing_active_block_falls_back_to_placeholder(self):
         now = self.repo / "Knowledge" / "NOW.md"
         now.write_text("# stale\n", encoding="utf-8")

@@ -314,7 +314,13 @@ def render(state: dict, active: str | None, *, generated_at: str | None = None) 
     L.append("")
     L.append("- Governing entrypoint: `SPARTAN_300_AGENTS.md`")
     L.append("- Accumulated knowledge log: `Knowledge/START_HERE.md`")
-    L.append("- Contract for any restoration/historical work: `docs/RESTORATION_CONTRACT.md`")
+    contract = Path(state["repo"]) / "docs" / "RESTORATION_CONTRACT.md"
+    if contract.is_file():
+        L.append("- Contract for any restoration/historical work: `docs/RESTORATION_CONTRACT.md`")
+    else:
+        L.append("- Restoration/historical rules as implemented (no docs/RESTORATION_CONTRACT.md "
+                 "in this checkout): disposition planner `Core/archaeology/planner.py`, "
+                 "piece loop `Core/recomposition/loop.py`")
     L.append("- Archaeology fabric CLI: `python -B -m Core.archaeology status`")
     L.append("")
     return "\n".join(L).rstrip("\n") + "\n"

@@ -27,6 +27,11 @@ class _Tmp(unittest.TestCase):
 
 
 class TestLedgerAndObserver(_Tmp):
+    def test_decision_subject_is_indexed(self):
+        names = {r[0] for r in self.ledger._conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='index' AND tbl_name='decision'")}
+        self.assertIn("idx_dec_subject", names)
+
     def test_copy_is_an_occurrence_not_a_new_content(self):
         obs = ArchaeologyObserver(self.ledger, roots=[str(self.dir / "a")])
         h = "a" * 64
@@ -165,6 +170,23 @@ class TestResolverAndCohort(_Tmp):
                                          later_root="C:/live")
         self.assertEqual([c["sha256"] for c in cands], ["9" * 64])
         self.assertEqual(cands[0]["occurrences_anywhere"], 0)  # nowhere outside F:/x
+
+    def test_loss_candidates_order_and_limit_follow_first_occurrence(self):
+        obs = ArchaeologyObserver(self.ledger)
+        for n in range(1, 6):
+            obs.note(f"F:/x/lost{n}.py", f"{n}" * 64, root="F:/x")
+            obs.note(f"F:/x/kept{n}.py", f"k{n}" * 32, root="F:/x")
+            obs.note(f"C:/live/kept{n}.py", f"k{n}" * 32, root="C:/live")
+        obs.flush(ts=1.0)
+        cands = resolver.loss_candidates(self.ledger, earlier_root="F:/x",
+                                         later_root="C:/live", limit=3)
+        self.assertEqual([c["sha256"] for c in cands],
+                         [f"{n}" * 64 for n in (1, 2, 3)])
+        all_cands = resolver.loss_candidates(self.ledger, earlier_root="F:/x",
+                                             later_root="C:/live", limit=50)
+        self.assertEqual([c["sha256"] for c in all_cands],
+                         [f"{n}" * 64 for n in (1, 2, 3, 4, 5)])
+        self.assertEqual(all_cands[0]["earlier_path"], "F:/x/lost1.py")
 
     def test_probe_population_and_compare(self):
         pop = self.dir / "pop"

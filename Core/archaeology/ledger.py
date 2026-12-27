@@ -62,6 +62,7 @@ CREATE TABLE IF NOT EXISTS decision (
     basis TEXT NOT NULL DEFAULT '{}',
     actor TEXT NOT NULL DEFAULT 'runtime'
 );
+CREATE INDEX IF NOT EXISTS idx_dec_subject ON decision(subject);
 """
 
 

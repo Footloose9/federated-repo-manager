@@ -232,18 +232,25 @@ def loss_candidates(ledger: Ledger, *, earlier_root: str, later_root: str,
     verdict of loss (the later observation may be partial). Classification is
     the disposition planner's job.
     """
-    rows = ledger._conn.execute(  # noqa: SLF001
-        "SELECT e.content_sha256 AS h, MIN(e.path) AS p FROM occurrence e "
-        "WHERE e.root=? AND NOT EXISTS (SELECT 1 FROM occurrence l "
-        "WHERE l.content_sha256=e.content_sha256 AND l.root=?) "
-        "GROUP BY e.content_sha256 ORDER BY MIN(e.id) LIMIT ?",
-        (earlier_root, later_root, int(limit))).fetchall()
+    conn = ledger._conn  # noqa: SLF001
+    # The anti-join is done here rather than as a correlated NOT EXISTS: SQLite
+    # resolves the subquery through idx_occ_root, re-reading every later-root
+    # row for each earlier-root row (quadratic; measured >7 min on the estate
+    # ledger). Two indexed reads plus a set difference is linear instead.
+    later = {r[0] for r in conn.execute(
+        "SELECT DISTINCT content_sha256 FROM occurrence WHERE root=?",
+        (later_root,))}
+    rows = [r for r in conn.execute(
+        "SELECT content_sha256, MIN(path), MIN(id) FROM occurrence "
+        "WHERE root=? GROUP BY content_sha256", (earlier_root,))
+        if r[0] not in later]
+    rows.sort(key=lambda r: r[2])
     out = []
-    for r in rows:
-        elsewhere = ledger._conn.execute(  # noqa: SLF001
+    for h, p, _first_id in rows[:int(limit)]:
+        elsewhere = conn.execute(
             "SELECT COUNT(*) FROM occurrence WHERE content_sha256=? AND root<>?",
-            (r[0], earlier_root)).fetchone()[0]
-        out.append({"sha256": r[0], "earlier_path": r[1],
+            (h, earlier_root)).fetchone()[0]
+        out.append({"sha256": h, "earlier_path": p,
                     "occurrences_anywhere": int(elsewhere)})
     return out
 
