@@ -36,6 +36,31 @@ class TestEffectGuard(unittest.TestCase):
                 effect_guard.require_witness("delete.any", "plan:abc")
         self.assertTrue(ctx.exception.reason.startswith("enforcement_unavailable"))
 
+    def test_scm_sync_blocks_before_any_git_side_effect(self):
+        import importlib.util
+        import os
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        path = os.path.join(root, "scripts", "scm-sync.py")
+        spec = importlib.util.spec_from_file_location("scm_sync_script_under_test", path)
+        script = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(script)
+        denied = effect_guard.ProtectedEffectDenied(
+            "scm_sync_automations", "scripts/scm-sync.py", "protected_fail_closed_no_approval")
+        with mock.patch.object(script, "check_human_gate", return_value=True), \
+             mock.patch.object(script, "load_mirrors", return_value={}), \
+             mock.patch.object(script, "load_inventory", return_value=[]), \
+             mock.patch.object(script, "load_wire_map", return_value={}), \
+             mock.patch.object(script, "sync_public_repos") as pub, \
+             mock.patch.object(script, "sync_private_repos") as priv, \
+             mock.patch("Core.effect_guard.require_witness", side_effect=denied) as guard:
+            with self.assertRaises(SystemExit) as exited:
+                script.main()
+        self.assertEqual(exited.exception.code, 2)
+        guard.assert_called_once()
+        self.assertEqual(guard.call_args.args[0], "scm_sync_automations")
+        pub.assert_not_called()
+        priv.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()
