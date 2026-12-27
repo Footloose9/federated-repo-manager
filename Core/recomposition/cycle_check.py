@@ -316,7 +316,7 @@ def main() -> int:
         print(tick["output"])
         return 0
     if "suite" in needs and stale and not nag_suite:
-        tick["output"] = ""  # transient; stay silent, the window is not stale yet
+        tick["output"] = ""  # the suite is only briefly stale; the nag thresholds below decide when it matters
 
     if not args.dry_run:
         rc, out = _run_cli(root, "steward", "--action", "run", "--max-steps", str(steward_steps), timeout=SUBPROCESS_TIMEOUT)
