@@ -24,11 +24,42 @@ class TestEffectGuard(unittest.TestCase):
 
     def test_engine_approval_returns_facets(self):
         fake = mock.Mock()
+        fake.is_protected.return_value = True
         fake.decide.return_value = (True, "quorum_attestation_verified",
                                     {"IDENTITY": "witness", "round_digest": "r"})
         with mock.patch.dict(sys.modules, {"engine_state": mock.Mock(protected_effect_engine=fake)}):
             facets = effect_guard.require_witness("delete.any", "plan:abc", params_digest="d")
         self.assertEqual(facets["IDENTITY"], "witness")
+
+    def test_engine_owned_action_is_in_the_canonical_universe(self):
+        fake = mock.Mock()
+        fake.is_protected.return_value = True
+        fake.decide.return_value = (True, "quorum_attestation_verified",
+                                    {"IDENTITY": "witness", "round_digest": "r"})
+        with mock.patch.dict(sys.modules, {"engine_state": mock.Mock(protected_effect_engine=fake)}):
+            effect_guard.require_witness("scm_sync_automations", "scripts/scm-sync.py", params_digest="d")
+        fake.decide.assert_called_once_with("scm_sync_automations", "scripts/scm-sync.py", params_digest="d")
+
+    def test_engine_policy_rejection_is_unknown_protected_effect(self):
+        fake = mock.Mock()
+        fake.is_protected.return_value = False
+        with mock.patch.dict(sys.modules, {"engine_state": mock.Mock(protected_effect_engine=fake)}):
+            with self.assertRaises(effect_guard.ProtectedEffectDenied) as ctx:
+                effect_guard.require_witness("not.a.protected.effect", "subject")
+        self.assertEqual(ctx.exception.reason, "unknown_protected_effect")
+        fake.decide.assert_not_called()
+
+    def test_real_engine_and_guard_share_the_protected_action_universe(self):
+        root = __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        from engine_state import protected_effect_engine as engine
+        universe = engine.protected_action_universe()
+        self.assertIn("delete.any", universe)
+        self.assertIn("scm_sync_automations", universe)
+        self.assertIn("reintegrate_pinned_brain_code_routes", universe)
+        self.assertTrue(engine.is_protected("scm_sync_automations"))
+        self.assertTrue(engine.is_protected("reintegrate_pinned_brain_code_routes"))
 
     def test_missing_engine_fails_closed(self):
         with mock.patch.dict(sys.modules, {"engine_state": None}):
