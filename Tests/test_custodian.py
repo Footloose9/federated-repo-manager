@@ -137,6 +137,25 @@ class TestRelocate(_TmpCase):
         self.assertEqual(rec2["result"], "skipped")
         self.assertEqual(rec2["state_before"], "satisfied")
 
+    def test_fast_inspect_and_blocked_apply_never_measure(self):
+        src, dst, policy = self._setup()
+        with mock.patch.object(C, "measure",
+                               side_effect=AssertionError("must not measure")):
+            row = C.inspect_rule(policy["rules"][0], measure_files=False)
+            self.assertEqual(row["state"], "pending")
+            self.assertEqual(row["bytes"], 0)
+            self.assertEqual(row["files"], 0)
+            self.assertIn("not measured", row["detail"])
+            rec = C.apply_rule(policy["rules"][0], policy, dry_run=True)
+            self.assertEqual(rec["result"], "dry_run")
+        with mock.patch.dict(os.environ,
+                             {"CUSTODIAN_ALLOW_DESTRUCTIVE": "0"}), \
+                mock.patch.object(C, "measure",
+                                  side_effect=AssertionError("must not measure")):
+            rec = C.run_apply(policy)[0]
+        self.assertEqual(rec["result"], "blocked_destructive_disabled")
+        self.assertFalse(os.path.isjunction(src))
+
     def test_relocate_never_unlinks_source(self):
         src, dst, policy = self._setup()
         with mock.patch("os.unlink", side_effect=AssertionError("unlink forbidden")), \

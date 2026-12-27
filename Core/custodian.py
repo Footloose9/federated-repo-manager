@@ -182,8 +182,14 @@ def _strip_prefix(p: str) -> str:
 # --------------------------------------------------------------------------
 # rule inspection
 # --------------------------------------------------------------------------
-def inspect_rule(rule: dict) -> dict:
-    """Describe the current state of one rule: satisfied / pending / missing."""
+def inspect_rule(rule: dict, measure_files: bool = True) -> dict:
+    """Describe the current state of one rule: satisfied / pending / missing.
+
+    ``measure_files=False`` skips the robocopy size scan.  The scheduled apply
+    pass uses that fast path so a multi-million-file tree cannot make a dry run
+    or a policy-blocked receipt hang; sizes are measured only after the witness
+    quorum has approved an actual move.
+    """
     action = rule["action"]
     path = rule["path"]
     out = {"id": rule["id"], "action": action, "path": path,
@@ -230,8 +236,11 @@ def inspect_rule(rule: dict) -> dict:
     if not exists:
         out["state"] = "missing"
         return out
-    b, f = measure(path)
-    out.update(bytes=b, files=f)
+    if measure_files:
+        b, f = measure(path)
+        out.update(bytes=b, files=f)
+    else:
+        out["detail"] = "size not measured (fast inspect)"
     return out
 
 
@@ -252,8 +261,8 @@ def _purge_scan(path: str, max_age_hours: float) -> tuple[int, int, int]:
     return b, f, f
 
 
-def plan(policy: dict) -> list[dict]:
-    return [inspect_rule(r) for r in policy["rules"]]
+def plan(policy: dict, measure_files: bool = True) -> list[dict]:
+    return [inspect_rule(r, measure_files=measure_files) for r in policy["rules"]]
 
 
 # --------------------------------------------------------------------------
@@ -466,7 +475,7 @@ def _make_junction(path: str, target: str) -> bool:
 
 def apply_rule(rule: dict, policy: dict, dry_run: bool = False) -> dict:
     """Action one rule.  Returns a receipt dict (never raises for I/O)."""
-    insp = inspect_rule(rule)
+    insp = inspect_rule(rule, measure_files=False)
     receipt = {"ts": _now(), "id": rule["id"], "action": rule["action"],
                "path": rule["path"], "to": rule.get("to"),
                "why": rule.get("why", ""), "state_before": insp["state"],
@@ -543,6 +552,16 @@ def apply_rule(rule: dict, policy: dict, dry_run: bool = False) -> dict:
         receipt["free_c_after"] = free_bytes("C:\\")
         return receipt
 
+    # Measure only after the quorum has approved this exact move.  A giant tree
+    # cannot stall the fast pass or the policy-blocked receipt path above.
+    try:
+        b, f = measure(src)
+    except Exception as exc:
+        receipt.update(result="measure_failed", verified=False,
+                       detail=f"size scan failed: {type(exc).__name__}: {exc}")
+        return receipt
+    insp["bytes"], insp["files"] = b, f
+    receipt["bytes"], receipt["files"] = b, f
     reserve = int(policy.get("reserve_gb", 15) * 1e9)
     need = insp["bytes"] + reserve
     avail = free_bytes(dst)
@@ -724,7 +743,7 @@ def run_apply(policy: dict, rule_ids: set[str] | None = None,
         receipts.append(rec)
         if not dry_run:
             record(rec)
-    rows = plan(policy)
+    rows = plan(policy, measure_files=False)
     if not dry_run:
         write_status(policy, rows)
     return receipts
