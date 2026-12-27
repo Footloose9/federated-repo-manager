@@ -108,16 +108,25 @@ def _suite_state(root: Path) -> dict:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {"exists": False}
-    fresh = bool(data.get("fresh"))
+    newest = _newest_source_mtime(root)
+    started = data.get("started_epoch")
+    if "fresh" in data:
+        fresh = bool(data.get("fresh"))
+    elif started is not None:
+        # the suite record does not always carry `fresh`; derive it from
+        # the start stamp so a suite run after the last edit counts as fresh
+        fresh = started >= newest
+    else:
+        fresh = False
     return {
         "exists": True,
         "ok": bool(data.get("ok")),
         "tests": data.get("tests"),
         "ts": data.get("ts"),
-        "started_epoch": data.get("started_epoch"),
+        "started_epoch": started,
         "fresh": fresh,
-        "newest_source_mtime": _newest_source_mtime(root),
-        "quiet_s": round(time.time() - _newest_source_mtime(root), 1),
+        "newest_source_mtime": newest,
+        "quiet_s": round(time.time() - newest, 1),
     }
 
 
