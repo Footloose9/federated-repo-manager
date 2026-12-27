@@ -1,0 +1,39 @@
+{
+  "provenance": {
+    "source_path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-evidence\\PB-TRANSITION-ASSURANCE-R001\\watcher-assurance.json",
+    "source_sha256": "5ffc35b0ec18b725824a99926df8219b6df549c63f47c7bcec4a2ab4d77ccc84",
+    "classification": "HISTORICAL_DIAGNOSTIC_NOT_AUTHORITY"
+  },
+  "receipt": {
+    "assurance_ref": "PB_TRANSITION_ASSURANCE:29192c837605343bff3e4cf658b899377ad4c172d86988be7db4b12a0bd544aa",
+    "authority_effect": "NONE",
+    "authority_granted": false,
+    "components": [
+      {
+        "active_generation": "021",
+        "component_id": "runtime-watcher",
+        "failed_checks": [],
+        "failure_signature": null,
+        "rollback_ref": "EPOCH021_WATCHER",
+        "state": "PROMOTABLE",
+        "target_generation": "022"
+      }
+    ],
+    "dependencies": [],
+    "look_ahead": {
+      "gate_presentable": true,
+      "human_gate_required": false,
+      "non_human_blockers": []
+    },
+    "mutation_performed": false,
+    "promotable_components": [
+      "runtime-watcher"
+    ],
+    "quarantined_components": [],
+    "rollback_scope": [],
+    "schema": "PB_TRANSITION_ASSURANCE_V1",
+    "status": "PROMOTABLE",
+    "transition_id": "EPOCH022_CORE_SERVICE_CONVERGENCE",
+    "whole_epoch_rollback_required": false
+  }
+}

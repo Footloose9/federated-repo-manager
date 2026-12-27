@@ -30,14 +30,44 @@ class ProtectedEffectDenied(PermissionError):
         super().__init__(f"protected effect {action!r} on {subject!r} denied: {reason}")
 
 
-def require_witness(action: str, subject: str, *, params_digest: str = "") -> dict[str, Any]:
+# Executing unreviewed code or restoring candidate bytes into live service is
+# only admissible with a reviewed quarantine event.  The guard checks that
+# evidence itself, before asking the witness engine, so a forged facet passed
+# by a caller cannot substitute for the immutable evidence directory.
+CANDIDATE_GATED_ACTIONS = frozenset({"execute.legacy_code", "apply.restoration_to_live"})
+
+
+def _require_candidate_admission(action: str, subject: str, evidence: Any) -> dict[str, Any]:
+    if not isinstance(evidence, dict):
+        raise ProtectedEffectDenied(action, subject, "candidate_admission_required")
+    try:
+        from Core.control_plane.candidate_admission import require_candidate_admission
+    except Exception as exc:  # fail closed if the admission layer cannot load
+        raise ProtectedEffectDenied(action, subject, f"candidate_admission_unavailable:{type(exc).__name__}") from exc
+    try:
+        return require_candidate_admission(**evidence)
+    except Exception as exc:
+        reason = getattr(exc, "reason", None)
+        if not isinstance(reason, str) or not reason:
+            reason = "candidate_admission_error:" + type(exc).__name__
+        raise ProtectedEffectDenied(action, subject, reason, {"candidate_admission": {"status": "DENIED", "reason": reason}}) from exc
+
+
+def require_witness(action: str, subject: str, *, params_digest: str = "",
+                    candidate_admission: dict[str, Any] | None = None) -> dict[str, Any]:
     """Return witness decision facets or raise ``ProtectedEffectDenied``.
 
     The action must be a declared protected effect.  Any failure is a denial;
-    there is no caller-supplied approval/attestation shortcut here.
+    there is no caller-supplied approval/attestation shortcut here.  Candidate
+    execution and live restoration additionally require a ``candidate_admission``
+    request whose fields name the immutable evidence directory and candidate;
+    the guard evaluates that evidence itself and fails closed.
     """
     if not isinstance(subject, str) or not subject:
         raise ProtectedEffectDenied(action, str(subject), "empty_subject")
+    admission = None
+    if action in CANDIDATE_GATED_ACTIONS:
+        admission = _require_candidate_admission(action, subject, candidate_admission)
     try:
         from engine_state import protected_effect_engine as engine
     except Exception as exc:  # fail closed if the enforcement layer cannot load
@@ -54,4 +84,7 @@ def require_witness(action: str, subject: str, *, params_digest: str = "") -> di
         raise ProtectedEffectDenied(action, subject, f"enforcement_error:{type(exc).__name__}") from exc
     if not ok:
         raise ProtectedEffectDenied(action, subject, reason, facets)
+    if admission is not None:
+        facets = dict(facets or {})
+        facets["candidate_admission"] = admission
     return facets
