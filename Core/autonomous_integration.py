@@ -963,6 +963,49 @@ class AutonomousReconciliationEngine:
             print(f"[WEAVE] Projection warning: {exc}", flush=True)
         self._weave_projection_last_cycle = cycle
 
+    def configure_knowledge_sync(self, enabled: bool = True, every: int = 1):
+        """Enable the post-cycle vault refresh of the librarian + RAG indexes.
+
+        Only the vault rows/chunks are rebuilt (``Core.knowledge_layer_sync.sync_vault``),
+        so the estate side of both indexes is never re-hashed and an unchanged vault writes
+        nothing. Read-only toward the estate; keeps vault coverage equal to the notes on disk.
+        """
+        self._knowledge_sync_enabled = bool(enabled)
+        try:
+            self._knowledge_sync_every = max(1, int(every))
+        except (TypeError, ValueError):
+            self._knowledge_sync_every = 1
+        self._knowledge_sync_last_cycle = None
+        self._knowledge_sync_last_status = None
+        return self._knowledge_sync_enabled
+
+    def _sync_knowledge_after_cycle(self, result) -> None:
+        if not getattr(self, '_knowledge_sync_enabled', False):
+            return
+        cycle = getattr(result, 'cycle', None) or getattr(self, 'cycle_count', 0)
+        last = getattr(self, '_knowledge_sync_last_cycle', None)
+        every = getattr(self, '_knowledge_sync_every', 1) or 1
+        if last is not None and (cycle - last) < every:
+            return
+        try:
+            from Core.knowledge_layer_sync import sync_vault
+            out = sync_vault()
+            self._knowledge_sync_last_status = {
+                'cycle': cycle, 'ok': out.get('ok'), 'changed': out.get('changed'),
+                'librarian': (out.get('librarian') or {}).get('vault_rows'),
+                'rag': (out.get('rag') or {}).get('vault_chunks')}
+            if out.get('ok'):
+                lib = out.get('librarian') or {}
+                rag = out.get('rag') or {}
+                print(f"[KNOWLEDGE] vault sync {'refreshed' if out.get('changed') else 'current'} "
+                      f"librarian_rows={lib.get('vault_rows')} rag_chunks={rag.get('vault_chunks')}", flush=True)
+            else:
+                print(f"[KNOWLEDGE] vault sync warning: {out.get('stage')} {str(out.get('error'))[:160]}", flush=True)
+        except Exception as exc:
+            self._knowledge_sync_last_status = {'cycle': cycle, 'error': f'{type(exc).__name__}: {exc}'}
+            print(f"[KNOWLEDGE] vault sync warning: {exc}", flush=True)
+        self._knowledge_sync_last_cycle = cycle
+
     def _project_vault_after_cycle(self, result) -> None:
         root = getattr(self, '_vault_projection_root', None)
         if not root:
@@ -2468,6 +2511,10 @@ class AutonomousReconciliationEngine:
         # Core -> weave post-cycle projection: the Blender estate weave follows estate
         # state deterministically; no-op when the canonical source digest is unchanged.
         self._project_weave_after_cycle(result)
+
+        # Core -> knowledge layer: keep the librarian + RAG indexes' vault coverage equal
+        # to the notes on disk; vault rows/chunks only, no write when nothing changed.
+        self._sync_knowledge_after_cycle(result)
 
         return result
     

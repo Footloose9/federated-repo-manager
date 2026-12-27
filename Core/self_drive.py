@@ -312,6 +312,8 @@ def main(argv: Optional[list] = None) -> int:
                              "using --state-base; pass '' to disable.")
     parser.add_argument("--no-weave-projection", action="store_true",
                         help="do not refresh the estate weave projection (Blender scene) after cycles")
+    parser.add_argument("--no-knowledge-sync", action="store_true",
+                        help="do not refresh the vault rows/chunks of the librarian and RAG indexes after cycles")
     parser.add_argument("--projection-every", type=int, default=1,
                         help="Project every Nth completed cycle (default 1).")
     args = parser.parse_args(argv)
@@ -397,6 +399,10 @@ def main(argv: Optional[list] = None) -> int:
                 # source digest is unchanged); --state-base stays isolated.
                 if not args.state_base and not args.no_weave_projection:
                     engine.configure_weave_projection(True, scene=True)
+                # Core -> knowledge layer: vault coverage of the librarian/RAG indexes
+                # follows the notes on disk (vault rows/chunks only, no-op when unchanged).
+                if not args.state_base and not args.no_knowledge_sync:
+                    engine.configure_knowledge_sync(True, every=args.projection_every)
                 # R242: event-driven mode. One startup scan, then only estate
                 # state changes are causal. No cycle counter, no sleep interval.
                 if args.watch:
