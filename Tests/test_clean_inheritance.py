@@ -80,10 +80,10 @@ def test_default_full_sequence_does_not_duplicate_census():
     assert seen==["bootstrap","assimilate_knowledge","run_reconciliation_cycle","achieve_self_actualization","run_reconciliation_cycle","save_state","print_status"]
     seen.clear()
     g.run_full_assimilation(review_quarantine=True)
-    assert ("review",{"max_blobs":None}) in seen
+    assert ("review",{"max_quarantine_blobs":None}) in seen
     seen.clear()
     g.run_full_assimilation(max_quarantine_blobs=3)
-    assert ("review",{"max_blobs":3}) in seen
+    assert ("review",{"max_quarantine_blobs":3}) in seen
 
 def test_actualization_queries_all_distinct_capability_pairs():
     names=[f"cap_{i}" for i in range(12)]

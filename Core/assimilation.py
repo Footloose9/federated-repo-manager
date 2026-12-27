@@ -13,13 +13,38 @@ inherit NO defects. Therefore this module:
     faculty with full provenance metadata, so the standard synthesis /
     exercise / consolidation machinery treats it as first-class evidence
 """
-import os, json, hashlib, re, ast
+import os, json, hashlib, re, ast, math
 import bisect
 
 KNOWLEDGE_EXTS = {'.md', '.json', '.jsonl', '.txt', '.py'}
 SKIP_DIR_PAT = re.compile(
     r'(node_modules|\.git|__pycache__|\.venv|venv|site-packages|'
-    r'\.pytest_cache|dist|build|\.codex-remote-attachments)', re.I)
+    r'\.pytest_cache|dist|build|\.codex-remote-attachments|\.obsidian|\.fabrica)', re.I)
+# Core -> vault projection outputs are generated runtime views, not source
+# knowledge. They rewrite every cycle; ingesting them would create unbounded
+# self-referential store growth (content hash changes each write).
+_GENERATED_PROJECTION_FILES = {
+    'progress_tracker.md', 'operating_hud.md', 'core_integration.md',
+}
+_GENERATED_PROJECTION_MARKER = b'<!-- fabrica-ultima:generated-projection v1 -->'
+
+
+def is_generated_projection_file(path):
+    """True for the three EXCELSIOR notes owned by Core.vault_projection.
+
+    The filename alone is insufficient: a human note with the same name must
+    still be assimilated normally.  Only files carrying the projection's own
+    marker are runtime views and therefore ineligible as source knowledge.
+    """
+    norm = os.path.normcase(os.path.abspath(path))
+    parts = norm.replace('/', '\\').split('\\')
+    if len(parts) < 2 or parts[-2] != 'excelsior' or parts[-1] not in _GENERATED_PROJECTION_FILES:
+        return False
+    try:
+        with open(path, 'rb') as fh:
+            return _GENERATED_PROJECTION_MARKER in fh.read(512)
+    except OSError:
+        return False
 MAX_FILE_BYTES = 2_000_000        # skip monster dumps; ledgers distill separately
 MAX_CHARS_PER_DOC = 4000          # head distillation window
 EMPTY_DOC_INDEX_HASH = ''          # sentinel: blank document already examined
@@ -58,6 +83,8 @@ def iter_knowledge_files(roots, max_files=None, max_depth=None):
                         elif entry.is_file(follow_symlinks=False):
                             if os.path.splitext(entry.name)[1].lower() not in KNOWLEDGE_EXTS:
                                 continue
+                            if is_generated_projection_file(entry.path):
+                                continue
                             if entry.stat(follow_symlinks=False).st_size > MAX_FILE_BYTES:
                                 continue
                             yield entry.path
@@ -91,6 +118,8 @@ def _scan_directory_direct(dirpath):
                         subdirs.append(entry.path)
                 elif entry.is_file(follow_symlinks=False):
                     if os.path.splitext(entry.name)[1].lower() not in KNOWLEDGE_EXTS:
+                        continue
+                    if is_generated_projection_file(entry.path):
                         continue
                     if entry.stat(follow_symlinks=False).st_size > MAX_FILE_BYTES:
                         continue
@@ -254,6 +283,15 @@ def reconcile_assimilation(engine):
         'capabilities_without_store': len(assimil_caps - set(store)),
         'store_without_capability': len(set(store) - assimil_caps),
     }
+
+
+DEFAULT_OBSIDIAN_VAULT = r"C:\Users\iamhu\Obsidian"
+
+
+def obsidian_vault_root():
+    """Return the owner Obsidian vault when present (override: FABRICA_OBSIDIAN_VAULT)."""
+    vault = os.environ.get("FABRICA_OBSIDIAN_VAULT") or DEFAULT_OBSIDIAN_VAULT
+    return os.path.abspath(vault) if vault and os.path.isdir(vault) else None
 
 
 def assimilation_roots_for_estate(repo_root, knowledge_dir=None, extra_roots=None):
@@ -611,8 +649,20 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
             continue
         name = f"assimilated.{rec['title'][:80]}.{rec['hash'][:8]}"
         if name in idx:
-            stats['dup_name'] += 1
-            _arch_note(path, rec.get('content_sha256') or rec['hash'], st, 'dup_name')
+            # The capability index can outlive the distilled-body store (older
+            # runs registered names before the store format changed).  The
+            # store is authoritative for bodies: re-attach the record instead
+            # of dropping the knowledge forever as a duplicate name.
+            if name in store:
+                stats['dup_name'] += 1
+                _arch_note(path, rec.get('content_sha256') or rec['hash'], st, 'dup_name')
+                continue
+            store[name] = rec
+            known_hashes.add(rec['hash'])
+            if use_index:
+                remember(path, st, rec['hash'])
+            stats['repaired_store'] = stats.get('repaired_store', 0) + 1
+            _arch_note(path, rec.get('content_sha256') or rec['hash'], st, 'repaired_store')
             continue
         cap = Capability(
             name=name,
@@ -637,3 +687,115 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
     if verbose:
         print(f"[ASSIMILATE] {stats}")
     return stats
+
+# ---------------------------------------------------------------------------
+# Retrieval from the distilled knowledge store
+# ---------------------------------------------------------------------------
+# Natural-language lookup needs to match what a document says, not what its
+# filename happens to be.  Paths and capability names deliberately stay out of
+# the ranking text: only titles and distilled chunk bodies contribute.  BM25
+# gives rare topical terms more weight and normalises for document length, so
+# a short note can outrank a huge generic log when it actually answers the
+# question.  Deterministic, read-only, no model download or network call.
+_SEARCH_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_SEARCH_STOPWORDS = frozenset("""
+a an and are as at be by for from has have how in is it its of on or that the
+this to was were what when where which who why will with without into over
+under across through between after before each every all any some no not but
+if then than so can could may might must should would do does did done being
+been i you we they he she them their our your my me us also more most only
+other such same own too very just now here there about
+""".split())
+
+
+def _search_stem(token):
+    """Light, deterministic stemming shared by index and query terms."""
+    if len(token) > 4 and token.endswith('ies'):
+        return token[:-3] + 'y'
+    for suffix in ('ingly', 'edly', 'ing', 'ed', 'es', 's'):
+        if len(token) > len(suffix) + 2 and token.endswith(suffix):
+            if suffix == 's' and token.endswith(('ss', 'us', 'is')):
+                continue
+            return token[:-len(suffix)]
+    return token
+
+
+def _search_terms(text):
+    return [_search_stem(t) for t in _SEARCH_TOKEN_RE.findall((text or '').lower())
+            if len(t) >= 3 and t not in _SEARCH_STOPWORDS]
+
+
+def retrieve(store, query, limit=10):
+    """Return assimilation records ranked against a natural-language query.
+
+    Scoring uses BM25 over each record's title and distilled chunk text.  File
+    paths and generated capability names are intentionally excluded so a hit
+    demonstrates that the stored knowledge answers the query, not that the
+    caller guessed a filename.  Returns dictionaries with name, title,
+    source_path, score, and a short excerpt; never mutates ``store``.
+    """
+    query_terms = _search_terms(query)
+    if not store or not query_terms:
+        return []
+    try:
+        limit = max(1, int(limit))
+    except (TypeError, ValueError):
+        limit = 10
+    docs = []
+    total_len = 0
+    for name, rec in store.items():
+        if not isinstance(rec, dict):
+            continue
+        chunks = rec.get('chunks') or []
+        chunk_text = '\n'.join(
+            c.get('text', '') for c in chunks if isinstance(c, dict))
+        body = chunk_text or rec.get('body', '') or ''
+        title = rec.get('title', '') or ''
+        toks = _search_terms(title + '\n' + body)
+        if not toks:
+            continue
+        counts = {}
+        for term in toks:
+            counts[term] = counts.get(term, 0) + 1
+        docs.append((name, rec, title, body, toks, counts))
+        total_len += len(toks)
+    if not docs:
+        return []
+    q_counts = {}
+    for term in query_terms:
+        q_counts[term] = q_counts.get(term, 0) + 1
+    wanted = set(q_counts)
+    doc_freq = {}
+    for _, _, _, _, _, counts in docs:
+        for term in wanted:
+            if term in counts:
+                doc_freq[term] = doc_freq.get(term, 0) + 1
+    n_docs = len(docs)
+    avg_len = total_len / n_docs
+    scored = []
+    for name, rec, title, body, toks, counts in docs:
+        score = 0.0
+        dl = len(toks)
+        for term, q_weight in q_counts.items():
+            freq = counts.get(term, 0)
+            if not freq:
+                continue
+            dfreq = doc_freq.get(term, 0)
+            idf = math.log(
+                1.0 + (n_docs - dfreq + 0.5) / (dfreq + 0.5))
+            denom = freq + 1.2 * (1.0 - 0.75 + 0.75 * dl / avg_len)
+            score += q_weight * idf * freq * (1.2 + 1.0) / denom
+        if score > 0.0:
+            scored.append((score, name, rec, title, body))
+    scored.sort(key=lambda item: (-item[0], item[1]))
+    hits = []
+    for score, name, rec, title, body in scored[:limit]:
+        excerpt = re.sub(r'\s+', ' ', body).strip()[:280]
+        hits.append({
+            'name': name,
+            'title': title,
+            'source_path': rec.get('source_path', ''),
+            'score': round(score, 4),
+            'excerpt': excerpt,
+        })
+    return hits

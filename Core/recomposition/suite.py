@@ -77,10 +77,16 @@ def status(repo=None) -> dict:
     except Exception as exc:
         return {"present": True, "fresh": False, "ok": False, "status": "UNKNOWN", "note": str(exc)[:160]}
     newest = _newest_source_mtime(repo)
-    fresh = float(st.get("epoch") or 0) >= newest
+    # A run covers the source as of its start: discovery happened then. A file
+    # created or edited while the run was in flight was never exercised by it,
+    # so the stamp is fresh only when the newest source predates started_epoch
+    # (older stamps without the field fall back to their finish epoch).
+    covered_from = float(st.get("started_epoch") or st.get("epoch") or 0)
+    fresh = covered_from >= newest
     ok = bool(st.get("ok"))
     verdict = "PASS" if (ok and fresh) else ("FAIL" if (not ok and fresh) else "UNKNOWN")
     return {"present": True, "fresh": fresh, "ok": ok, "tests": st.get("tests"),
             "returncode": st.get("returncode"), "ts": st.get("ts"),
+            "covered_from_epoch": round(covered_from, 3),
             "newest_source_epoch": round(newest, 3), "status": verdict,
             "note": "stale: source changed after the recorded run" if not fresh else ""}

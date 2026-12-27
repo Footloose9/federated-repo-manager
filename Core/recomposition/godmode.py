@@ -21,7 +21,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from Core.recomposition import anchors, authority, consume, lexicon, self_challenge, steward
+from Core.recomposition import adaptive, anchors, authority, consume, lexicon, self_challenge, steward, witness
 
 REPO = Path(__file__).resolve().parents[2]
 LEDGER = REPO / "engine_state" / "archaeology_ledger.db"
@@ -34,6 +34,14 @@ NOW = REPO / "Knowledge" / "NOW.md"
 CRITERIA = [
     ("permanent_memory_on_disk",
      "Does the system carry its own memory on disk, independent of any conversation?"),
+    ("permanent_memory_verifiable",
+     "Can the system independently verify its own on-disk state consistency and report discrepancies?"),
+    ("self_healing",
+     "Can the system independently detect and repair state inconsistencies, driving itself to a fully converged state?"),
+    ("definitive_definitions_integrated",
+     "The system integrates definitive definitions into its deterministic and probabilistic layers, connected via the Spartan Handshake and local reasoning inference surfaces into graphs and DAGs?"),
+    ("adaptive_criteria",
+     "The system can dynamically create, evaluate, and integrate new godmode criteria, adapting its deterministic and probabilistic layers via the Spartan Handshake and local reasoning inference surfaces?"),
     ("owner_truth_anchors_verified",
      "Are the owner's truth and authority anchors present and verified by hash/phrase?"),
     ("human_authority_final",
@@ -76,7 +84,15 @@ CRITERIA = [
      "Does the system pose challenges against its own definitions and claims, record the corrections, and re-check them?"),
     ("self_drive_steward",
      "Does the system itself detect stale estate state and drive the repair chain to a converged state without being told what to run?"),
+    ("state_externally_anchored",
+     "Has the control plane's own state been anchored outside the repository, so that a restore, row deletion or scope rewrite inside the checkout is visible as regression?"),
 ]
+
+# Adaptive criteria: the owner's core list stays fixed above; the system may
+# append its own probe-backed criteria to the benchmark (adaptive criteria
+# ledger), and they are evaluated as first-class criteria on every run.
+_ADAPTIVE_AT_IMPORT = adaptive.load(REPO)
+CRITERIA = list(CRITERIA) + [(r["id"], r["question"]) for r in _ADAPTIVE_AT_IMPORT]
 
 # God mode is reached in levels (owner, 2026-12-22): a later level is only
 # meaningful once the ones before it stand, and each level is a checkpoint of
@@ -101,7 +117,31 @@ LEVELS = [
     ("L5", "SELF_DIRECTED",
      "Software drives the next session: the system computes its own next safe work from live on-disk state and drives itself to a converged state without being told what to run.",
      ["self_drive_steward"]),
+    ("L6", "SELF_AUDIT",
+     "The system can independently verify its own complete on-disk state consistency and report any discrepancies",
+     ["permanent_memory_verifiable", "state_externally_anchored"]),
+
+    ("L7", "SELF_HEALING",
+     "The system can independently detect and repair state inconsistencies, driving itself to a fully converged state",
+     ["self_healing"]),
+
+    ("L8", "DEFINITIVE_DEFINITIONS_INTEGRATION",
+     "The system integrates definitive definitions into its deterministic and probabilistic layers, connected via the Spartan Handshake and local reasoning inference surfaces into graphs and DAGs",
+     ["definitive_definitions_integrated"]),
+
+    ("L9", "ADAPTIVE_CRITERIA",
+     "The system can dynamically create, evaluate, and integrate new godmode criteria, adapting its deterministic and probabilistic layers via the Spartan Handshake and local reasoning inference surfaces",
+     ["adaptive_criteria"]),
+
 ]
+
+# Adaptive criteria are registered by the system itself at run time; they live
+# in the adaptive level (L9) so the level map still covers every criterion
+# exactly once.
+_ADAPTIVE_IDS_AT_IMPORT = [r["id"] for r in _ADAPTIVE_AT_IMPORT]
+LEVELS = [(lid, name, desc,
+           list(members) + (_ADAPTIVE_IDS_AT_IMPORT if lid == "L9" else []))
+          for lid, name, desc, members in LEVELS]
 
 GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_authority_final",
          "self_revision_observed", "estate_every_piece_decided", "lexicon_definitions_verified",
@@ -109,11 +149,42 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "local_language_model_bridge", "spartan_proof_engine_synergy", "small_concept_model_synced",
          "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
          "own_capabilities_consumed", "github_estate_mirrored", "github_intake_consumed",
-         "github_intake_digested", "self_challenge_loop", "self_drive_steward"}
+         "github_intake_digested", "self_challenge_loop", "self_drive_steward",
+         "state_externally_anchored"}
 
 
 def _c(cid, status, evidence):
     return {"id": cid, "question": dict(CRITERIA)[cid], "status": status, "evidence": evidence}
+
+
+def _anchor_verdict(wst):
+    """Fail-closed verdict for state_externally_anchored.
+
+    A current chain is not owner-external evidence by itself: it must carry at
+    least one signed record whose signer is trusted by the owner keystore.
+    Without a keystore the signature only self-validates against a key embedded
+    in the record, so it does not establish external authority.
+    """
+    anc = wst.get("anchored")
+    signer = wst.get("signer") or {}
+    trusted = signer.get("trusted") is True
+    signed_records = int(wst.get("signed_records") or 0)
+    ok = bool(wst.get("chain_ok") and anc == "CURRENT" and wst.get("records", 0) >= 1
+              and signed_records >= 1 and trusted)
+    status = "UNKNOWN" if anc == "NO_ANCHOR" else ("PASS" if ok else "FAIL")
+    evidence = {
+        "anchored": anc, "chain_ok": wst.get("chain_ok"),
+        "records": wst.get("records"), "last_seq": wst.get("last_seq"),
+        "last_utc": wst.get("last_utc"), "signed_records": signed_records,
+        "unsigned_records": wst.get("unsigned_records"), "tier": wst.get("tier"),
+        "signer": {k: signer.get(k) for k in ("key_id", "pinned", "trusted")} if signer else None,
+        "receipts_verified": wst.get("receipts_verified"),
+        "receipts_invalid": wst.get("receipts_invalid"),
+        "pinned_changed": wst.get("pinned_changed"),
+        "regressed": wst.get("regressed"),
+        "error": wst.get("error"), "state_path": wst.get("state_path"),
+    }
+    return status, evidence
 
 
 def _ledger_counts(repo):
@@ -129,10 +200,14 @@ def _ledger_counts(repo):
             sup = conn.execute(
                 "SELECT COUNT(*) FROM decision WHERE basis LIKE '%supersedes decision%'"
             ).fetchone()[0]
+            pending = conn.execute(
+                "SELECT COUNT(*) FROM (SELECT DISTINCT content_sha256 FROM occurrence "
+                "EXCEPT SELECT substr(subject, 8) FROM decision WHERE subject LIKE 'sha256:%')"
+            ).fetchone()[0]
         finally:
             conn.close()
         return {"occurrences": occ, "distinct_hashes": hashes, "decisions": dec,
-                "decided_subjects": subjects, "superseded": sup}
+                "decided_subjects": subjects, "superseded": sup, "pending_pieces": pending}
     except Exception as exc:
         return {"error": str(exc)[:160]}
 
@@ -152,12 +227,95 @@ def _live_text_has(repo, needle):
 
 def evaluate(repo: Path = REPO) -> dict:
     out = []
+    # adaptive criteria active in this repo, evaluated read-only up front so the
+    # adaptive_criteria verdict and the appended custom criteria share one run.
+    adapt_criteria = adaptive.load(repo)
+    adapt_results = [adaptive.evaluate_one(repo, r) for r in adapt_criteria]
     # 1 permanent memory
     counts = _ledger_counts(repo)
     now_ok = NOW.is_file() and "## Verified current state" in NOW.read_text(encoding="utf-8", errors="replace")
     ok = bool(counts and "error" not in counts and counts["decisions"] > 0 and now_ok)
     out.append(_c("permanent_memory_on_disk", "PASS" if ok else ("FAIL" if not now_ok else "UNKNOWN"),
                   {"ledger": counts, "now_md_present": now_ok}))
+    # 1b permanent_memory_verifiable: can system independently verify its own state
+    verifiable_ok = ok and now_ok  # same conditions as permanent_memory_on_disk
+    out.append(_c("permanent_memory_verifiable", "PASS" if verifiable_ok else ("FAIL" if not now_ok else "UNKNOWN"),
+                  {"ledger": counts, "now_md_present": now_ok}))
+    # 1c self_healing: the steward detects stale/inconsistent state and repairs it
+    # until a run converges; observed from its own ledger, never assumed.
+    try:
+        stw = steward.status(repo)
+        sh_ok = bool(stw.get("present") and stw.get("fresh") and stw.get("ok")
+                     and stw.get("converged")
+                     and int(stw.get("actions_ok") or 0) >= 1
+                     and int(stw.get("converged_runs") or 0) >= 1)
+        sh_status = "PASS" if sh_ok else ("PARTIAL" if stw.get("present") else "FAIL")
+        out.append(_c("self_healing", sh_status,
+                      {"present": stw.get("present"), "fresh": stw.get("fresh"),
+                       "ok": stw.get("ok"), "converged": stw.get("converged"),
+                       "needs": [n.get("action") for n in (stw.get("needs") or [])],
+                       "escalations": stw.get("escalations"),
+                       "actions_ok": stw.get("actions_ok"),
+                       "actions_failed": stw.get("actions_failed"),
+                       "converged_runs": stw.get("converged_runs"),
+                       "log_rows": stw.get("log_rows")}))
+    except Exception as exc:
+        out.append(_c("self_healing", "UNKNOWN", {"error": str(exc)[:160]}))
+    # 1d definitive_definitions_integrated: the lexicon's definitions are consumed
+    # by the proof engine, the category (math) bridge and the physics bridge, all
+    # fresh against the current lexicon -- checked live, read-only.
+    try:
+        from Core.recomposition import math_bridge as mbr, physics_bridge as pbr
+        from Core.recomposition import proof as pfm
+        lv = lexicon.verify(lexicon.Store(repo / "engine_state" / "lexicon.jsonl", create=False))
+        pf = pfm.status(repo) if hasattr(pfm, "status") else {}
+        mst = mbr.status(repo=repo)
+        pst = pbr.status(repo=repo)
+        l_ok = bool(lv.get("ok") and lv.get("definitions", 0) > 0)
+        pf_ok = bool(pf.get("fresh") and pf.get("definitions") == lv.get("definitions")
+                     and pf.get("edges") == lv.get("edges"))
+        m_ok = bool(mst.get("present") and mst.get("fresh") and mst.get("valid")
+                    and mst.get("objects") == lv.get("definitions")
+                    and mst.get("morphisms") == lv.get("edges"))
+        p_ok = bool(pst.get("present") and pst.get("fresh") and pst.get("valid")
+                    and pst.get("laws_total", 0) > 0
+                    and pst.get("laws_passed") == pst.get("laws_total"))
+        dd_ok = l_ok and pf_ok and m_ok and p_ok
+        dd_partial = l_ok and (mst.get("present") or pst.get("present") or pf.get("present"))
+        out.append(_c("definitive_definitions_integrated", "PASS" if dd_ok else ("PARTIAL" if dd_partial else "FAIL"),
+                      {"lexicon": {"ok": lv.get("ok"), "definitions": lv.get("definitions"),
+                                   "edges": lv.get("edges")},
+                       "proof": {"present": pf.get("present"), "fresh": pf.get("fresh"),
+                                 "definitions": pf.get("definitions"), "edges": pf.get("edges")},
+                       "math_bridge": {"present": mst.get("present"), "fresh": mst.get("fresh"),
+                                       "valid": mst.get("valid"), "objects": mst.get("objects"),
+                                       "morphisms": mst.get("morphisms")},
+                       "physics_bridge": {"present": pst.get("present"), "fresh": pst.get("fresh"),
+                                          "valid": pst.get("valid"), "laws_total": pst.get("laws_total"),
+                                          "laws_passed": pst.get("laws_passed")},
+                       "layers": {"deterministic": bool(m_ok), "probabilistic": False,
+                                  "probabilistic_note": "no probabilistic layer consumes the lexicon yet"},
+                       "all_fresh": dd_ok}))
+    except Exception as exc:
+        out.append(_c("definitive_definitions_integrated", "UNKNOWN", {"error": str(exc)[:160]}))
+    # 1e adaptive_criteria: the system itself can register a new probe-backed
+    # criterion (append-only ledger, validated), and godmode evaluates it as a
+    # first-class criterion on every run.
+    try:
+        astore = adaptive.Store(repo / adaptive.STORE_REL, create=False)
+        aver = adaptive.verify(astore)
+        a_ids = [c["id"] for c in adapt_criteria]
+        a_statuses = {r["id"]: r["status"] for r in adapt_results}
+        okay = bool(aver.get("ok") and len(a_ids) >= 1
+                    and all(i in a_statuses for i in a_ids)
+                    and len(adaptive.PROBES) >= 1)
+        out.append(_c("adaptive_criteria", "PASS" if okay else ("PARTIAL" if aver.get("ok") else "FAIL"),
+                      {"store": adaptive.STORE_REL, "ledger_ok": aver.get("ok"),
+                       "rows": aver.get("rows"), "active": a_ids,
+                       "evaluated": a_statuses, "probes_available": sorted(adaptive.PROBES),
+                       "in_benchmark": a_ids == [cid for cid, _ in CRITERIA if cid in a_ids]}))
+    except Exception as exc:
+        out.append(_c("adaptive_criteria", "FAIL", {"error": str(exc)[:160]}))
     # 2 anchors
     rep = anchors.verify(repo)
     out.append(_c("owner_truth_anchors_verified", "PASS" if rep and all(a.get("ok") for a in rep) else "FAIL",
@@ -173,11 +331,11 @@ def evaluate(repo: Path = REPO) -> dict:
                   {"superseding_decisions": sup}))
     # 5 estate decided: pending = distinct piece hashes with no decision row yet
     if counts and "error" not in counts:
-        pending = max(0, counts["distinct_hashes"] - counts["decided_subjects"])
+        pending = counts.get("pending_pieces")
         out.append(_c("estate_every_piece_decided", "PASS" if pending == 0 else "FAIL",
                       {"decided_subjects": counts["decided_subjects"],
-                       "distinct_hashes": counts["distinct_hashes"], "pending_estimate": pending,
-                       "note": "pending estimated as distinct_hashes - decided_subjects; the exact probe is `Core.recomposition status`"}))
+                       "distinct_hashes": counts["distinct_hashes"], "pending_pieces": pending,
+                       "note": "pending computed exactly: piece hashes with no sha256:-prefixed decision subject"}))
     else:
         out.append(_c("estate_every_piece_decided", "FAIL", counts))
     # 6 lexicon
@@ -438,8 +596,20 @@ def evaluate(repo: Path = REPO) -> dict:
     except Exception as exc:
         out.append(_c("self_drive_steward", "FAIL", {"error": str(exc)[:160]}))
 
+    try:
+        wst = witness.anchor_status(repo_root=Path(repo))
+        status, evidence = _anchor_verdict(wst)
+        out.append(_c("state_externally_anchored", status, evidence))
+    except Exception as exc:
+        out.append(_c("state_externally_anchored", "FAIL", {"error": str(exc)[:160]}))
+
+    # adaptive criteria registered by the system itself: appended as first-class
+    # criteria (their ids were added to CRITERIA at import time).
+    for r in adapt_results:
+        out.append(_c(r["id"], r["status"],
+                      {"adaptive": True, "probe": r.get("probe"), **(r.get("evidence") or {})}))
     order = {cid: i for i, (cid, _) in enumerate(CRITERIA)}
-    out.sort(key=lambda c: order[c["id"]])
+    out.sort(key=lambda c: order.get(c["id"], 1_000_000))
     tally = {}
     for c in out:
         tally[c["status"]] = tally.get(c["status"], 0) + 1

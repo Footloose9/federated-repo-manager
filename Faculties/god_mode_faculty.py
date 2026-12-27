@@ -194,7 +194,7 @@ class GodModeFaculty:
                 
                 # Update state from engine's cycle
                 treasures = payload.get("treasures_acquired", 0)
-                monsters = payload.get("monsters_slain", 0)
+                monsters = payload.get("monsters_detected", 0)
                 
                 self._state.cycles_completed = max(self._state.cycles_completed, cycle)
                 self._state.treasures_discovered += treasures
@@ -544,7 +544,7 @@ class GodModeFaculty:
             )
         
         # Feed monster-like experiences
-        monsters = payload.get("monsters_slain", 0)
+        monsters = payload.get("monsters_detected", 0)
         if monsters > 0:
             self._meta_learner.learn_from_experience(
                 morphism=dummy_morph,

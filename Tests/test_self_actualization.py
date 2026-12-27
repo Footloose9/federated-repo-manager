@@ -78,7 +78,9 @@ class SelfActualizationEndToEndTests(unittest.TestCase):
     def test_distilled_estate_becomes_downstream_measured_evidence(self):
         with mock.patch.object(ai, "PersistenceManager", IsolatedPersistence):
             engine = ai.AutonomousReconciliationEngine(
-                estate_roots=[str(self.estate)], ledger_path=str(self.ledger)
+                estate_roots=[str(self.estate)],
+                source_roots=[str(self.estate)],
+                ledger_path=str(self.ledger),
             )
             self.assertEqual(engine.scanner.files_scanned, len(_SOURCES))
             initial_names = {
@@ -114,7 +116,7 @@ class SelfActualizationEndToEndTests(unittest.TestCase):
                                  engine.MAX_SYNTHESIS_PER_CYCLE)
             if second.synthesis_count == 0:
                 self.assertFalse(any("_synthesis" in n for n in engine.transfer_engine.capability_index))
-            self.assertGreater(second.monsters_slain, 0)
+            self.assertGreater(second.monsters_detected, 0)
 
             entries = self._read_ledger()
             self.assertEqual([e["cycle"] for e in entries], [1, 2])
@@ -125,7 +127,9 @@ class SelfActualizationEndToEndTests(unittest.TestCase):
     def test_ledger_replay_and_restart_continuity(self):
         with mock.patch.object(ai, "PersistenceManager", self._real_persistence_factory):
             engine = ai.AutonomousReconciliationEngine(
-                estate_roots=[str(self.estate)], ledger_path=str(self.ledger)
+                estate_roots=[str(self.estate)],
+                source_roots=[str(self.estate)],
+                ledger_path=str(self.ledger),
             )
             results = [engine.run_cycle() for _ in range(5)]
             caps_before = len(engine.transfer_engine.capability_index)
@@ -150,7 +154,9 @@ class SelfActualizationEndToEndTests(unittest.TestCase):
         # one more ledger entry rather than restarting at cycle 1.
         with mock.patch.object(ai, "PersistenceManager", self._real_persistence_factory):
             resumed = ai.AutonomousReconciliationEngine(
-                estate_roots=[str(self.estate)], ledger_path=str(self.ledger)
+                estate_roots=[str(self.estate)],
+                source_roots=[str(self.estate)],
+                ledger_path=str(self.ledger),
             )
             self.assertEqual(resumed.cycle_count, 5)
             self.assertGreaterEqual(len(resumed.transfer_engine.capability_index), caps_before)

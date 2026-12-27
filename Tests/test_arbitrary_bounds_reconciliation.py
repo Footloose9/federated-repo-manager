@@ -65,7 +65,7 @@ class DeterministicStop(unittest.TestCase):
         class _Engine:
             def run_cycle(self):
                 time.sleep(0.01)
-                return SimpleNamespace(treasures_acquired=0, monsters_slain=0,
+                return SimpleNamespace(treasures_acquired=0, monsters_detected=0,
                                        synthesis_count=0, excelsior_fidelity=0.5, cycle=1)
 
         r = CloudGloryRunner(_Engine(), interval=3600.0)

@@ -9,8 +9,11 @@
     python -B -m Core.recomposition request-grant --subject <subject> --effect <protected effect> --rationale <text> [--scope <text>]
     python -B -m Core.recomposition lexicon --action list|show|links|verify|translate|seed|propagate [--term T] [--text S] [--lexicon PATH]
     python -B -m Core.recomposition godmode
+    python -B -m Core.recomposition witness --action status|anchor [--state PATH] [--note TEXT]
     python -B -m Core.recomposition consume --action status|step|run [--max N] [--store PATH]
     python -B -m Core.recomposition local-bridge --action status|ask [--model M] [--term T] [--question Q]
+    python -B -m Core.recomposition local-bridge --action check --bundle B --bundle-sha256 H --exchange-sha256 R
+    python -B -m Core.recomposition local-bridge --action verify --bundle B --bundle-sha256 H [--provider P] [--model M]
     python -B -m Core.recomposition scm-sync --action status|sync
     python -B -m Core.recomposition github-estate --action inventory|mirror|status [--only NAMES] [--dest PATH]
     python -B -m Core.recomposition github-intake --action status|run [--repo NAMES] [--force]
@@ -32,7 +35,7 @@ import sys
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import (anchors, authority, consume, github_digest, github_estate, github_intake, godmode, lexicon,
+from Core.recomposition import (anchors, answer_check, authority, consume, github_digest, github_estate, github_intake, godmode, lexicon,
                                 local_bridge, loop, math_bridge, physics_bridge, proof, reclaim, self_challenge, steward, trace_gap, scm_sync, suite)
 
 
@@ -66,16 +69,31 @@ def main(argv=None) -> int:
     p_lex.add_argument("--term", default=None)
     p_lex.add_argument("--text", default=None)
     sub.add_parser("godmode")
+    p_wit = sub.add_parser("witness")
+    p_wit.add_argument("--action", choices=("status", "anchor", "export"), default="status")
+    p_wit.add_argument("--state", default=None)
+    p_wit.add_argument("--note", default="")
+    p_wit.add_argument("--key", default=None,
+                       help="Ed25519 private key file (OpenSSH or PEM); signs the anchor")
+    p_wit.add_argument("--out", default=None, help="export destination for --action export")
+    p_wit.add_argument("--rebaseline", default=None, metavar="REASON",
+                       help="owner-ratified acceptance of shrinking counts; reason is signed into the record")
     cp = sub.add_parser("consume")
     cp.add_argument("--action", choices=("status", "step", "run"), default="status")
     cp.add_argument("--max", type=int, default=1000)
     cp.add_argument("--store", default=None)
     lb = sub.add_parser("local-bridge")
-    lb.add_argument("--action", choices=("status", "ask"), default="status")
-    lb.add_argument("--model", default=local_bridge.DEFAULT_MODEL)
+    lb.add_argument("--action", choices=("status", "ask", "check", "verify"), default="status")
+    lb.add_argument("--provider", choices=local_bridge.PROVIDERS, default="ollama")
+    lb.add_argument("--url", default=None,
+                    help="loopback endpoint (default: Ollama 11434 or resident llama-server 18080)")
+    lb.add_argument("--model", default=None)
     lb.add_argument("--term", action="append", default=None)
     lb.add_argument("--question", default=None)
     lb.add_argument("--timeout", type=float, default=180.0)
+    lb.add_argument("--bundle", default=None, help="pinned fact bundle JSON (answer check/verify)")
+    lb.add_argument("--bundle-sha256", default=None, help="exact SHA-256 pin of the bundle file")
+    lb.add_argument("--exchange-sha256", default=None, help="response_sha256 of a recorded exchange")
     sp2 = sub.add_parser("scm-sync")
     sp2.add_argument("--action", choices=("status", "sync"), default="status")
     ge = sub.add_parser("github-estate")
@@ -106,6 +124,13 @@ def main(argv=None) -> int:
                     help="include up to LOCAL_MAX_MODELS resident local models as comparative participants (hypothesis only)")
     sc.add_argument("--local-model", action="append", default=None,
                     help="explicit local model name (repeatable); requires --local semantics")
+    sc.add_argument("--local-url", default=None,
+                    help="loopback bridge base URL for the local-model route (default: local_bridge.DEFAULT_URL)")
+    sc.add_argument("--local-provider", default=None, choices=["ollama", "llama_cpp"],
+                    help="resident local provider; default auto-detects from the URL listing")
+    sc.add_argument("--local-route", action="append", default=None, metavar="URL[,PROVIDER[,MODEL]]",
+                    help="explicit local endpoint route (repeatable); each route resolves through its "
+                         "own model listing and its identity is the provider digest")
     stw = sub.add_parser("steward")
     stw.add_argument("--action", choices=("status", "step", "run"), default="status")
     stw.add_argument("--max-steps", type=int, default=12)
@@ -131,12 +156,32 @@ def main(argv=None) -> int:
         _print(trace_gap.status() if args.action == "status" else trace_gap.run())
         return 0
     if args.cmd == "self-challenge":
+        has_modifier = bool(args.local_url or args.local_provider or args.local_model or args.local_route)
+        has_selector = bool(args.local or args.local_model or args.local_route)
+        if args.action != "run" and (args.local or has_modifier):
+            ap.error("self-challenge local flags require --action run")
+        if has_modifier and not has_selector:
+            ap.error("--local-url/--local-provider require --local, --local-model or --local-route")
+        if args.local_route:
+            if args.local_url or args.local_provider:
+                ap.error("--local-route cannot be combined with --local-url/--local-provider")
+            if args.local_model:
+                ap.error("--local-route cannot be combined with --local-model; name the model in the route spec")
         if args.action == "status":
             _print(self_challenge.status())
-        elif args.local or args.local_model:
-            _print(self_challenge.run(local_models=args.local_model if args.local_model else []))
-        else:
-            _print(self_challenge.run())
+            return 0
+        try:
+            if args.local_route:
+                endpoints = [self_challenge.parse_local_route(s) for s in args.local_route]
+                _print(self_challenge.run(local_models=[], local_endpoints=endpoints))
+            elif args.local or args.local_model:
+                _print(self_challenge.run(local_models=args.local_model if args.local_model else [],
+                                          url=args.local_url, local_provider=args.local_provider))
+            else:
+                _print(self_challenge.run())
+        except ValueError as exc:
+            _print({"kind": "self_challenge_error", "error": type(exc).__name__, "detail": str(exc)})
+            return 2
         return 0
     if args.cmd == "steward":
         _print(steward.status() if args.action == "status" else (steward.step() if args.action == "step" else steward.run(max_steps=args.max_steps)))
@@ -224,12 +269,41 @@ def main(argv=None) -> int:
         _print(scm_sync.sync(repo) if args.action == "sync" else scm_sync.status(repo))
         return 0
     if args.cmd == "local-bridge":
+        provider = args.provider
+        url = args.url or (local_bridge.RESIDENT_URL if provider == "llama_cpp"
+                           else local_bridge.DEFAULT_URL)
+        model = args.model or (local_bridge.RESIDENT_MODEL if provider == "llama_cpp"
+                               else local_bridge.DEFAULT_MODEL)
         if args.action == "status":
-            _print(local_bridge.status())
+            _print(local_bridge.status(url=url, provider=provider))
             return 0
-        rec = local_bridge.exchange(Path(loop.REPO), model=args.model, terms=args.term,
-                                    question=args.question, timeout=args.timeout)
-        _print({k: rec[k] for k in ("model", "provider_done", "terms", "prompt_sha256",
+        if args.action in ("check", "verify"):
+            if not args.bundle or not args.bundle_sha256:
+                _print({"error": "bundle and bundle-sha256 are required"})
+                return 2
+            try:
+                if args.action == "check":
+                    if not args.exchange_sha256:
+                        _print({"error": "exchange-sha256 is required for check"})
+                        return 2
+                    out = answer_check.check_exchange(
+                        Path(loop.REPO), bundle_path=args.bundle,
+                        bundle_sha256=args.bundle_sha256,
+                        exchange_sha256=args.exchange_sha256)
+                else:
+                    out = answer_check.verify_bundle(
+                        Path(loop.REPO), args.bundle, args.bundle_sha256,
+                        model=model, url=url, provider=provider, timeout=args.timeout)
+            except (answer_check.BundleError, LookupError, ValueError) as exc:
+                _print({"error": type(exc).__name__, "detail": str(exc)})
+                return 2
+            _print(out)
+            return 0 if out.get("outcome") == "ACCEPT" else 3
+        rec = local_bridge.exchange(Path(loop.REPO), model=model, terms=args.term,
+                                    question=args.question, timeout=args.timeout,
+                                    url=url, provider=provider)
+        _print({k: rec[k] for k in ("provider", "endpoint", "model", "model_digest",
+                                    "provider_done", "terms", "prompt_sha256",
                                     "response_sha256", "error", "elapsed_s", "epistemic_state",
                                     "authority_effect")})
         print("--- response ---")
@@ -254,6 +328,17 @@ def main(argv=None) -> int:
 
     if args.cmd == "godmode":
         _print(godmode.evaluate())
+        return 0
+
+    if args.cmd == "witness":
+        from Core.recomposition import witness
+        if args.action == "anchor":
+            _print(witness.record_anchor(state_path=args.state, note=args.note,
+                                         key_path=args.key, rebaseline=args.rebaseline))
+        elif args.action == "export":
+            _print(witness.export_anchor(state_path=args.state, out_path=args.out))
+        else:
+            _print(witness.anchor_status(state_path=args.state))
         return 0
 
     if args.cmd == "lexicon":

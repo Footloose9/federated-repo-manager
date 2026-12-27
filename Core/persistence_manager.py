@@ -695,7 +695,7 @@ class PersistenceManager:
             _revalidate_rehydrated(engine)
             
             # Load meta-learner
-            if os.path.exists(self.meta_learner_path) and hasattr(engine, 'meta_learner'):
+            if os.path.exists(self.meta_learner_path) and hasattr(engine, '_meta_learner'):
                 with open(self.meta_learner_path, 'r') as f:
                     ml_data = json.load(f)
                 # Meta-learner experiences would be restored here

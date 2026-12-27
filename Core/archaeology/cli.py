@@ -209,6 +209,24 @@ def cmd_git_verify(args) -> int:
     return 0 if res["ok"] else 2
 
 
+def cmd_custody_trace(args) -> int:
+    from Core.archaeology.ledger import Ledger
+    from Core.archaeology.custody import trace
+    led = Ledger(Path(args.ledger) if args.ledger else None, readonly=True)
+    try:
+        _out(trace(led, sha=args.sha, path=args.path, rule_id=args.rule_id,
+                   generation=args.generation, limit=args.limit))
+    finally:
+        led.close()
+    return 0
+
+
+def cmd_custody_flush(args) -> int:
+    from Core.archaeology.custody import flush_pending
+    _out(flush_pending(ledger_path=args.ledger, pending_path=args.pending))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m Core.archaeology")
     p.add_argument("--ledger", default=None, help="ledger path override")
@@ -278,7 +296,39 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--limit", type=int, default=200)
     s.add_argument("--show", type=int, default=20)
     s.set_defaults(func=cmd_loss)
+    s = sub.add_parser("custody-trace")
+    s.add_argument("--ledger", default=None)
+    s.add_argument("--sha", default=None)
+    s.add_argument("--path", default=None)
+    s.add_argument("--rule-id", default=None)
+    s.add_argument("--generation", default=None)
+    s.add_argument("--limit", type=int, default=5000)
+    s.set_defaults(func=cmd_custody_trace)
+    s = sub.add_parser("custody-flush")
+    s.add_argument("--ledger", default=None)
+    s.add_argument("--pending", default=None)
+    s.set_defaults(func=cmd_custody_flush)
+    s = sub.add_parser("move-reconcile")
+    s.add_argument("--root", action="append", default=None,
+                   help="root to scan (repeatable; default: God Mode + archive roots)")
+    s.add_argument("--db", default=None, help="god_mode_state.db (default: GOD_MODE_STATE_DB or repo)")
+    s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--no-record-missing", action="store_true")
+    s.set_defaults(func=cmd_move_reconcile)
     return p
+
+
+def cmd_move_reconcile(args) -> int:
+    from Core.archaeology.move_reconciler import reconcile_moves
+    import sys
+
+    def _progress(info):
+        print(json.dumps({"progress": info}), file=sys.stderr, flush=True)
+
+    out = reconcile_moves(roots=args.root, db_path=args.db, dry_run=args.dry_run,
+                          record_missing=not args.no_record_missing, progress=_progress)
+    print(json.dumps(out, indent=2))
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -121,6 +121,43 @@ class SelfChallengeTests(unittest.TestCase):
         with mock.patch.object(local_bridge, "_get", side_effect=OSError("down")):
             self.assertEqual(sc.local_routes("http://127.0.0.1:11434"), [])
 
+    def test_llama_cpp_listing_fallback_and_provider_forwarded(self):
+        from unittest import mock
+        from Core.recomposition import local_bridge
+        body = {"data": [
+            {"id": "g2-1b", "meta": {"size": 807694464, "ftype": "Q8_0"}},
+            {"id": "g2-3b", "meta": {"size": 2019377696, "ftype": "Q4_K_M"}},
+        ]}
+        seen = []
+
+        def fake_get(url, path, timeout=5):
+            seen.append(path)
+            if path == "/api/tags":
+                raise OSError("404")
+            return body
+
+        with mock.patch.object(local_bridge, "_get", side_effect=fake_get):
+            self.assertEqual([r["name"] for r in sc.local_routes("http://127.0.0.1:18080")],
+                             ["g2-1b", "g2-3b"])
+            self.assertEqual(sc.local_routes("http://127.0.0.1:18080", "llama_cpp")[0]["digest"],
+                             "meta:807694464:Q8_0")
+            calls = []
+
+            def fake_ask(model, prompt, **kw):
+                calls.append(dict(kw, model=model))
+                return {"response": {"response": "nope"}, "error": None}
+
+            with tempfile.TemporaryDirectory() as td:
+                tmp = pathlib.Path(td)
+                _fixture(tmp)
+                with mock.patch.object(local_bridge, "ask", side_effect=fake_ask):
+                    snap = sc.run(tmp, local_models=[], url="http://127.0.0.1:18080")
+            self.assertTrue(calls)
+            self.assertTrue(all(c["url"] == "http://127.0.0.1:18080" and c["provider"] == "llama_cpp"
+                                for c in calls))
+            self.assertEqual([r["name"] for r in snap["local_participants"]["routes"]],
+                             ["g2-1b", "g2-3b"])
+
     def test_local_model_participant_route_is_hypothesis_and_honest_when_malformed(self):
         with tempfile.TemporaryDirectory() as td:
             tmp = pathlib.Path(td)
@@ -130,7 +167,10 @@ class SelfChallengeTests(unittest.TestCase):
             def fake_ask(model, prompt):
                 calls.append(model)
                 if model == "m-good":
-                    return {"response": {"response": '{"pin_current": true}'}, "error": None}
+                    body = prompt.split("REQUIRED LINES (emit every one, exact wording):\n", 1)[1]
+                    body = body.split("\n\nOPTIONAL LINES", 1)[0].splitlines()
+                    return {"response": {"response": "\n".join(body + ['{"pin_current": true}'])},
+                            "error": None}
                 return {"response": {"response": "pin_current: true"}, "error": None}
 
             snap = sc.run(tmp, local_models=["m-good", "m-bad"], local_ask=fake_ask)
@@ -187,6 +227,209 @@ class SelfChallengeTests(unittest.TestCase):
             lp = snap["local_participants"]
             self.assertEqual(lp["assessments"]["UNRESOLVED"], lp["answers"])
             self.assertGreater(lp["answers"], 0)
+
+    def test_local_answer_gate_accepts_only_exact_pinned_rendering(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            _fixture(tmp)
+
+            def required(prompt):
+                body = prompt.split("REQUIRED LINES (emit every one, exact wording):\n", 1)[1]
+                return body.split("\n\nOPTIONAL LINES", 1)[0].splitlines()
+
+            def ask(model, prompt):
+                body = required(prompt)
+                if model == "m-exact":
+                    text = "\n".join(body + ['{"pin_current": true}'])
+                elif model == "m-opposite":
+                    text = "\n".join(body + ['{"pin_current": false}'])
+                elif model == "m-dropped":
+                    text = '{"pin_current": true}'
+                elif model == "m-reworded":
+                    text = "\n".join(body[:-1] + [body[-1] + " now"] + ['{"pin_current": true}'])
+                else:
+                    text = "\n".join(body + body + ['{"pin_current": true}'])
+                return {"response": {"response": text}, "error": None}
+
+            snap = sc.run(tmp, local_models=["m-exact", "m-opposite", "m-dropped", "m-reworded", "m-dup"], local_ask=ask)
+            self.assertTrue(snap["ok"], snap.get("review"))
+            rows = [json.loads(l) for l in (tmp / "engine_state" / "self_challenge.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+            by = {r["model"]: r for r in rows if r.get("kind") == "student_answer" and r.get("source") == "local_model"}
+            self.assertEqual(len(by), 5)
+            for name in ("m-exact", "m-opposite"):
+                self.assertEqual(by[name]["gate_outcome"], "ACCEPT")
+                self.assertEqual(by[name]["status"], "COMMITTED")
+                self.assertTrue(by[name]["conforms"])
+            self.assertEqual({by["m-exact"]["assessment"], by["m-opposite"]["assessment"]},
+                             {"MATCHED_DECLARED_ORACLE", "DIFFERS_FROM_DECLARED_ORACLE"})
+            for name, token in (("m-dropped", "MISSING_REQUIRED"), ("m-reworded", "UNSUPPORTED_LINES"),
+                                ("m-dup", "DUPLICATE_LINES")):
+                r = by[name]
+                self.assertEqual(r["gate_outcome"], "REJECT")
+                self.assertEqual(r["status"], "REJECTED_BY_ANSWER_GATE")
+                self.assertIsNone(r["answer"])
+                self.assertFalse(r["conforms"])
+                self.assertIn(token, r["gate_reason"])
+            self.assertIn("UNSUPPORTED_LINES", by["m-reworded"]["gate_reason"])
+            self.assertIn("MISSING_REQUIRED", by["m-reworded"]["gate_reason"])
+            gate = snap["local_participants"]["answer_gate"]
+            self.assertEqual(gate["contract"], "FABRICA_ANSWER_CHECK_V1")
+            self.assertEqual((gate["accepted"], gate["rejected"], gate["unresolved"]), (8, 12, 0))
+
+    def test_cli_forwards_local_url_to_local_route(self):
+        from unittest import mock
+        from Core.recomposition import cli
+        with mock.patch.object(sc, "run", return_value={"ok": True}) as run, \
+                mock.patch.object(cli, "_print"):
+            rc = cli.main(["self-challenge", "--action", "run", "--local",
+                           "--local-url", "http://127.0.0.1:18080"])
+            self.assertEqual(rc, 0)
+            run.assert_called_once_with(local_models=[], url="http://127.0.0.1:18080",
+                                        local_provider=None)
+            run.reset_mock()
+            cli.main(["self-challenge", "--action", "run", "--local"])
+            run.assert_called_once_with(local_models=[], url=None, local_provider=None)
+            run.reset_mock()
+            cli.main(["self-challenge", "--action", "run", "--local",
+                      "--local-provider", "llama_cpp"])
+            run.assert_called_once_with(local_models=[], url=None, local_provider="llama_cpp")
+            run.reset_mock()
+            cli.main(["self-challenge", "--action", "run"])
+            run.assert_called_once_with()
+
+    def test_explicit_model_aliases_sharing_digest_are_rejected(self):
+        from unittest import mock
+        from Core.recomposition import local_bridge
+        tags = {"models": [
+            {"name": "a:1", "digest": "dA", "size": 10, "details": {"family": "qwen"}},
+            {"name": "a:1-hermes", "digest": "dA", "size": 10, "details": {"family": "qwen"}},
+            {"name": "b:1", "digest": "dB", "size": 20, "details": {"family": "qwen"}},
+        ]}
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            _fixture(tmp)
+            with mock.patch.object(local_bridge, "_get", return_value=tags):
+                with self.assertRaises(sc.LocalRouteError) as cm:
+                    sc.run(tmp, local_models=["a:1", "a:1-hermes"],
+                           url="http://127.0.0.1:11434")
+        self.assertIn("duplicate local route digest", str(cm.exception))
+
+    def test_explicit_local_endpoint_failure_is_not_silent(self):
+        from unittest import mock
+        from Core.recomposition import local_bridge
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            _fixture(tmp)
+            with mock.patch.object(local_bridge, "_get", side_effect=OSError("connection refused")):
+                with self.assertRaises(sc.LocalRouteError) as cm:
+                    sc.run(tmp, local_models=["x"], url="http://127.0.0.1:11434")
+            self.assertIn("unreachable local endpoint", str(cm.exception))
+            with self.assertRaises(sc.LocalRouteError) as cm:
+                sc.run(tmp, local_models=[], local_endpoints=[{"url": "http://192.0.2.1:11434"}])
+            self.assertIn("loopback", str(cm.exception))
+
+    def test_local_endpoints_route_each_provider_by_digest(self):
+        from unittest import mock
+        from Core.recomposition import local_bridge
+        tags = {"models": [
+            {"name": "a:1", "digest": "dA", "size": 10, "details": {"family": "qwen"}}]}
+        llama = {"data": [{"id": "b:1", "meta": {"size": 10, "ftype": "Q4_K_M"}}]}
+
+        def fake_get(url, path, timeout=5):
+            if url == "http://127.0.0.1:11434" and path == "/api/tags":
+                return tags
+            if url == "http://127.0.0.1:18080" and path == "/v1/models":
+                return llama
+            raise OSError("404")
+
+        calls = []
+
+        def fake_ask(model, prompt, **kw):
+            calls.append(dict(kw, model=model))
+            return {"response": {"response": "nope"}, "error": None}
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            _fixture(tmp)
+            with mock.patch.object(local_bridge, "_get", side_effect=fake_get), \
+                    mock.patch.object(local_bridge, "ask", side_effect=fake_ask):
+                snap = sc.run(tmp, local_models=[], local_endpoints=[
+                    {"url": "http://127.0.0.1:11434", "provider": None, "model": None},
+                    {"url": "http://127.0.0.1:18080", "provider": "llama_cpp", "model": "b:1"},
+                ])
+        lp = snap["local_participants"]
+        self.assertEqual(lp["status"], "SELECTED")
+        self.assertEqual(lp["models"], ["local:a:1", "local:b:1"])
+        routes = {r["name"]: r for r in lp["routes"]}
+        self.assertEqual((routes["a:1"]["provider"], routes["a:1"]["url"]),
+                         ("ollama", "http://127.0.0.1:11434"))
+        self.assertEqual((routes["b:1"]["provider"], routes["b:1"]["url"]),
+                         ("llama_cpp", "http://127.0.0.1:18080"))
+        self.assertEqual(routes["a:1"]["digest"], "dA")
+        self.assertEqual(routes["b:1"]["digest"], "meta:10:Q4_K_M")
+        self.assertEqual({(c["model"], c["provider"], c["url"]) for c in calls},
+                         {("a:1", "ollama", "http://127.0.0.1:11434"),
+                          ("b:1", "llama_cpp", "http://127.0.0.1:18080")})
+
+    def test_local_endpoints_reject_duplicate_digest_across_endpoints(self):
+        from unittest import mock
+        from Core.recomposition import local_bridge
+
+        def fake_get(url, path, timeout=5):
+            if path != "/api/tags":
+                raise OSError("404")
+            return {"models": [{"name": "a:1" if "11434" in url else "b:1",
+                                "digest": "dSAME", "details": {"family": "x"}}]}
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            _fixture(tmp)
+            with mock.patch.object(local_bridge, "_get", side_effect=fake_get):
+                with self.assertRaises(sc.LocalRouteError) as cm:
+                    sc.run(tmp, local_models=[], local_endpoints=[
+                        {"url": "http://127.0.0.1:11434"},
+                        {"url": "http://127.0.0.1:11435"},
+                    ])
+        self.assertIn("duplicate local route digest", str(cm.exception))
+
+    def test_cli_local_route_validation_and_forwarding(self):
+        import contextlib
+        import io
+        from unittest import mock
+        from Core.recomposition import cli
+        bad_invocations = [
+            ["self-challenge", "--action", "run", "--local-url", "http://127.0.0.1:11434"],
+            ["self-challenge", "--action", "status", "--local"],
+            ["self-challenge", "--action", "run", "--local-route", "http://127.0.0.1:11434",
+             "--local-model", "a:1"],
+            ["self-challenge", "--action", "run", "--local-route", "http://127.0.0.1:11434",
+             "--local-url", "http://127.0.0.1:11434"],
+        ]
+        with mock.patch.object(sc, "run", return_value={"ok": True}) as run:
+            for argv in bad_invocations:
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as cm:
+                    cli.main(argv)
+                self.assertEqual(cm.exception.code, 2, argv)
+                run.assert_not_called()
+            with mock.patch.object(cli, "_print"):
+                rc = cli.main(["self-challenge", "--action", "run",
+                               "--local-route", "http://127.0.0.1:11434,ollama",
+                               "--local-route", "http://127.0.0.1:18080,llama_cpp,b:1"])
+            self.assertEqual(rc, 0)
+            run.assert_called_once_with(local_models=[], local_endpoints=[
+                {"url": "http://127.0.0.1:11434", "provider": "ollama", "model": None},
+                {"url": "http://127.0.0.1:18080", "provider": "llama_cpp", "model": "b:1"},
+            ])
+            run.reset_mock()
+            printed = []
+            run.side_effect = sc.LocalRouteError("unreachable local endpoint")
+            with mock.patch.object(cli, "_print", side_effect=printed.append):
+                rc = cli.main(["self-challenge", "--action", "run",
+                               "--local-route", "http://127.0.0.1:11434"])
+            self.assertEqual(rc, 2)
+            self.assertEqual(printed[-1]["error"], "LocalRouteError")
+            self.assertIn("unreachable", printed[-1]["detail"])
 
     def test_lexicon_term_pins_engine_file(self):
         from Core.recomposition import lexicon

@@ -39,8 +39,11 @@ import json
 import time
 from pathlib import Path
 
+from . import answer_check
+from . import witness as _witness
+
 REPO = Path(__file__).resolve().parents[2]
-ENGINE = "SELF_CHALLENGE_LOOP_R001"
+ENGINE = "SELF_CHALLENGE_LOOP_R002"
 # SELF_CHALLENGE_LOOP — anchored lexicon term this module implements
 SNAP_NAME = "self_challenge.json"
 LEDGER_NAME = "self_challenge.jsonl"
@@ -228,56 +231,251 @@ def _verify_oracle(path: Path, ref: dict) -> bool:
     return False
 
 
-def local_routes(url: str | None = None) -> list:
-    """Resident local-provider models with distinct digests; aliases collapse to one identity."""
+class LocalRouteError(ValueError):
+    """Explicit routing failure: unreachable/non-loopback endpoint, missing model or duplicate digest."""
+
+
+def _routes_with_provider(url=None, provider=None, strict=False, dedupe=True):
+    """Resident models plus the bridge provider that served the listing.
+
+    Non-strict mode is the historical probe: an unavailable endpoint yields an
+    empty list.  Strict mode is for explicit route requests: an invalid or
+    unreachable endpoint raises LocalRouteError instead of silently degrading
+    to a baseline run with no local participants.
+    """
     from Core.recomposition import local_bridge
     u = local_bridge.DEFAULT_URL if url is None else url
+    if provider not in (None, "ollama", "llama_cpp"):
+        raise ValueError("unknown provider: " + str(provider))
+    if strict:
+        try:
+            u = local_bridge._check_url(u)
+        except Exception as exc:
+            raise LocalRouteError(
+                "local endpoint must be loopback http: %r (%s)" % (u, exc)) from exc
+    ollama_exc = None
+    if provider in (None, "ollama"):
+        try:
+            d = local_bridge._get(u, "/api/tags", timeout=5)
+            seen, routes = set(), []
+            for m in sorted(d.get("models", []), key=lambda x: str(x.get("name", ""))):
+                name = m.get("name") or ""
+                digest = m.get("digest") or ""
+                fam = (m.get("details") or {}).get("family") or ""
+                if not name or not digest or "embed" in name or fam == "nomic-bert":
+                    continue
+                if dedupe and digest in seen:
+                    continue
+                seen.add(digest)
+                routes.append({"name": name, "digest": digest, "family": fam, "bytes": m.get("size")})
+            if strict or routes or provider == "ollama":
+                return routes, "ollama"
+        except Exception as exc:
+            if provider == "ollama":
+                if strict:
+                    raise LocalRouteError(
+                        "unreachable local endpoint %s (provider ollama): %s: %s"
+                        % (u, type(exc).__name__, exc)) from exc
+                return [], "ollama"
+            if strict:
+                ollama_exc = exc
+    # llama.cpp server: OpenAI-style listing with a hybrid "data"/"models" body.
     try:
-        d = local_bridge._get(u, "/api/tags", timeout=5)
-    except Exception:
-        return []
+        d = local_bridge._get(u, "/v1/models", timeout=5)
+    except Exception as exc:
+        if strict:
+            detail = "(%s: %s)" % (type(exc).__name__, exc)
+            if provider is None and ollama_exc is not None:
+                detail += "; ollama probe: %s: %s" % (
+                    type(ollama_exc).__name__, ollama_exc)
+            raise LocalRouteError(
+                "unreachable local endpoint %s: %s" % (u, detail)) from exc
+        return [], "llama_cpp"
     seen, routes = set(), []
-    for m in sorted(d.get("models", []), key=lambda x: str(x.get("name", ""))):
-        name = m.get("name") or ""
-        digest = m.get("digest") or ""
-        fam = (m.get("details") or {}).get("family") or ""
-        if not name or not digest or "embed" in name or fam == "nomic-bert":
+    for m in d.get("data") or []:
+        name = m.get("id") or ""
+        meta = m.get("meta") or {}
+        size = meta.get("size")
+        ftype = meta.get("ftype") or ""
+        digest = "meta:%s:%s" % (size, ftype) if size else name
+        if not name or "embed" in name:
             continue
-        if digest in seen:
+        if dedupe and digest in seen:
             continue
         seen.add(digest)
-        routes.append({"name": name, "digest": digest, "family": fam, "bytes": m.get("size")})
-    return routes
+        routes.append({"name": name, "digest": digest, "family": ftype, "bytes": size})
+    return routes, "llama_cpp"
 
 
-def _local_prompt(task: dict) -> str:
+def local_routes(url: str | None = None, provider: str | None = None) -> list:
+    """Resident local-provider models with distinct digests; aliases collapse to one identity."""
+    return _routes_with_provider(url, provider)[0]
+
+
+def parse_local_route(spec: str) -> dict:
+    """Parse ``URL[,provider[,model]]`` into an explicit local-route request."""
+    parts = [p.strip() for p in str(spec).split(",")]
+    if not 1 <= len(parts) <= 3 or not parts[0]:
+        raise LocalRouteError("--local-route must be URL[,provider[,model]]; got %r" % (spec,))
+    url = parts[0]
+    provider = parts[1] if len(parts) > 1 and parts[1] else None
+    model = parts[2] if len(parts) > 2 and parts[2] else None
+    if provider not in (None, "ollama", "llama_cpp"):
+        raise LocalRouteError("unknown provider in --local-route: %r" % (provider,))
+    return {"url": url, "provider": provider, "model": model}
+
+
+def _checked_route_listing(url, provider, dedupe=True):
+    """Strict listing for an explicit endpoint; returns (normalized_url, provider, routes)."""
+    from Core.recomposition import local_bridge
+    u = local_bridge.DEFAULT_URL if url is None else url
+    rs, prov = _routes_with_provider(u, provider, strict=True, dedupe=dedupe)
+    return local_bridge._check_url(u), prov, rs
+
+
+def resolve_local_endpoints(endpoints, max_models: int = LOCAL_MAX_MODELS) -> list:
+    """Resolve every explicit endpoint spec through its own model listing.
+
+    Route identity is the provider digest, never the model-name string.  A
+    digest seen twice across specs is an explicit error (aliases and repeated
+    endpoints cannot masquerade as independent routes).
+    """
+    routes, seen_digests, seen_names = [], {}, {}
+    for i, ep in enumerate(endpoints or []):
+        if not isinstance(ep, dict) or not ep.get("url"):
+            raise LocalRouteError("local route #%d has no endpoint URL" % (i + 1))
+        u, prov, listed = _checked_route_listing(
+            ep["url"], ep.get("provider"), dedupe=not ep.get("model"))
+        target = ep.get("model")
+        if target:
+            listed = [r for r in listed if r["name"] == target]
+            if not listed:
+                raise LocalRouteError(
+                    "local model %r is not resident at %s (provider %s)" % (target, u, prov))
+        if not listed:
+            raise LocalRouteError(
+                "no resident local models at %s (provider %s)" % (u, prov))
+        for r in listed:
+            r = dict(r, url=u, provider=prov)
+            dig = r.get("digest") or r["name"]
+            if dig in seen_digests:
+                raise LocalRouteError(
+                    "duplicate local route digest %s: %s (%s) and %s (%s)"
+                    % (dig, seen_digests[dig]["name"], seen_digests[dig]["url"], r["name"], u))
+            if r["name"] in seen_names:
+                raise LocalRouteError(
+                    "duplicate local route name %r across endpoints %s and %s"
+                    % (r["name"], seen_names[r["name"]], u))
+            seen_digests[dig] = r
+            seen_names[r["name"]] = u
+            routes.append(r)
+    return routes[:max_models]
+
+
+def resolve_local_names(models, url=None, provider=None) -> tuple:
+    """Resolve explicit --local-model names through the endpoint listing.
+
+    Returns (normalized_url, provider, routes).  Names sharing a provider digest
+    are rejected so two aliases of one resident model cannot satisfy the
+    two-distinct-route requirement.  Unknown names are explicit errors.
+    """
+    u, prov, listed = _checked_route_listing(url, provider, dedupe=False)
+    by_name = {r["name"]: r for r in listed}
+    routes, seen_digests = [], {}
+    for name in models:
+        if name not in by_name:
+            raise LocalRouteError("local model %r is not resident at %s (provider %s)"
+                                  % (name, u, prov))
+        r = dict(by_name[name], url=u, provider=prov)
+        dig = r.get("digest") or r["name"]
+        if dig in seen_digests:
+            raise LocalRouteError(
+                "duplicate local route digest %s: %r and %r are aliases of one resident model"
+                % (dig, seen_digests[dig], name))
+        seen_digests[dig] = name
+        routes.append(r)
+    return u, prov, routes
+
+
+_VERDICT_IDS = ("verdict_true", "verdict_false")
+_VERDICT_CLAIMS = {"verdict_true": '{"pin_current": true}',
+                   "verdict_false": '{"pin_current": false}'}
+_CRITERION = ("The recorded source pin is current only if the pinned bytes exist "
+              "and their size and sha256 equal the recorded values.")
+
+
+def _render_bundle(task: dict) -> dict:
+    """Deterministic fact bundle: observed premise + rule required; both verdicts optional.
+
+    The model may only render pinned lines.  The observation and rule are required
+    (exact copying), the two candidate verdict lines are optional and the caller
+    requires exactly one of them to be covered; choosing the wrong one is still a
+    conforming rendering and is scored against the frozen oracle, never coerced.
+    """
+    from . import answer_check
     pin, data = task["pin"], task["data"]
     obs = ("the pinned file does not exist" if data is None else
            f"present, bytes {len(data)}, sha256 {_bytes_sha(data)}")
-    return ("You are a Student answering one sealed task. Return ONLY a JSON object, no other text. "
-            "Question: is the recorded source pin current for this term? "
-            "Rule: pin_current is true if and only if the pinned bytes exist and their size and sha256 "
-            f"equal the recorded values. Term {pin['term']}. Recorded: bytes {pin['bytes']}, "
-            f"sha256 {pin['sha256']}, locator {pin['locator']}. Observed now: {obs}. "
-            'Answer with exactly one field: {"pin_current": true} or {"pin_current": false}.')
+    premise = (f"Term {pin['term']}; locator {pin['locator']}; recorded bytes {pin['bytes']}; "
+               f"recorded sha256 {pin['sha256']}; observed now: {obs}.")
+    facts = [
+        {"id": "premise", "claim": premise, "required": True},
+        {"id": "criterion", "claim": _CRITERION, "required": True},
+        {"id": "verdict_true", "claim": _VERDICT_CLAIMS["verdict_true"], "required": False},
+        {"id": "verdict_false", "claim": _VERDICT_CLAIMS["verdict_false"], "required": False},
+    ]
+    bundle = {"contract": answer_check.BUNDLE_CONTRACT,
+              "bundle_id": "SELF_CHALLENGE:" + str(task["id"]), "facts": facts}
+    bundle["_sha256"] = hashlib.sha256(_canon(bundle).encode("utf-8")).hexdigest()
+    return bundle
 
 
-def _local_answer(ask_fn, model: str, prompt: str) -> dict:
-    """One local-model answer under the frozen contract; malformed is never coerced."""
+def _gated_local_answer(ask_fn, model: str, task: dict) -> dict:
+    """One local-model answer forced through the deterministic R264 answer gate.
+
+    The exchange is bound to its deterministic prompt and pinned bundle; the only
+    accepted answer is a rendering of the pinned lines covering exactly one verdict
+    candidate.  Anything else is refused (fail closed) and never scored.
+    """
+    from . import answer_check
+    bundle = _render_bundle(task)
+    prompt = answer_check.build_bundle_prompt(bundle)
+    prompt_sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
     res = ask_fn(model, prompt) or {}
     resp = res.get("response")
     text = resp.get("response") if isinstance(resp, dict) else None
     err = res.get("error")
     if isinstance(text, str):
         text = text.rsplit("</think>", 1)[-1].strip()
-    parsed = parse_answer(text)
-    conforms = bool(parsed is not None and answer_conforms(parsed, ANSWER_FIELD_TYPES))
+    raw_sha = hashlib.sha256((text or "").encode("utf-8")).hexdigest()
+    gate = {"contract": answer_check.CONTRACT, "bundle_sha256": bundle["_sha256"],
+            "bundle_id": bundle["bundle_id"], "prompt_sha256": prompt_sha,
+            "response_sha256": raw_sha, "outcome": None, "reason": None,
+            "covered_fact_ids": [], "missing_fact_ids": [],
+            "unsupported_lines": [], "chosen_verdict": None}
+    parsed, conforms = None, False
     if err is None and isinstance(text, str) and text:
-        status = "COMMITTED"
+        a = answer_check.assess_response(bundle, text)
+        gate.update({"outcome": a["outcome"], "reason": a["reason"],
+                     "covered_fact_ids": a["covered_fact_ids"],
+                     "missing_fact_ids": a["missing_fact_ids"],
+                     "unsupported_lines": a["unsupported_lines"]})
+        chosen = [i for i in _VERDICT_IDS if i in a["covered_fact_ids"]]
+        if a["outcome"] == "ACCEPT" and len(chosen) == 1:
+            gate["chosen_verdict"] = chosen[0]
+            parsed = parse_answer(_VERDICT_CLAIMS[chosen[0]])
+            conforms = bool(parsed is not None and answer_conforms(parsed, ANSWER_FIELD_TYPES))
+            status = "COMMITTED" if conforms else "REJECTED_BY_ANSWER_GATE"
+            if not conforms:
+                gate["reason"] = (gate["reason"] + "+" if gate["reason"] else "") + "VERDICT_PARSE_FAILED"
+        else:
+            status = "REJECTED_BY_ANSWER_GATE"
+            if a["outcome"] == "ACCEPT":
+                gate["reason"] = "VERDICT_LINE_COUNT_" + str(len(chosen))
     else:
         status = "UNRESOLVED_NO_AUTOMATIC_RETRY"
-    return {"status": status, "raw_text": text, "parsed": parsed,
-            "conforms": conforms, "error": err}
+    return {"status": status, "raw_text": text, "parsed": parsed, "conforms": conforms,
+            "error": err, "gate": gate}
 
 
 def _tasks(base: Path) -> tuple[list, list]:
@@ -360,8 +558,9 @@ def _faculty_challenge(base: Path, pin: dict, data: bytes | None) -> dict:
                 "error": type(exc).__name__ + ": " + str(exc)}
 
 
-def run(repo=None, local_models=None, local_ask=None, url=None,
-        local_max_tasks: int = LOCAL_MAX_TASKS, local_num_predict: int = LOCAL_NUM_PREDICT) -> dict:
+def run(repo=None, local_models=None, local_ask=None, url=None, local_provider=None,
+        local_max_tasks: int = LOCAL_MAX_TASKS, local_num_predict: int = LOCAL_NUM_PREDICT,
+        local_endpoints=None) -> dict:
     base = Path(repo) if repo else REPO
     od = base / "engine_state"
     od.mkdir(parents=True, exist_ok=True)
@@ -386,18 +585,49 @@ def run(repo=None, local_models=None, local_ask=None, url=None,
     route_status = "NOT_REQUESTED"
     routes_detail = []
     local_list = list(local_models) if local_models is not None else []
-    if local_models is not None or local_ask is not None:
-        if local_ask is None:
-            from Core.recomposition import local_bridge
+    bridge_url = None
+    bridge_provider = local_provider or "ollama"
+    if local_models is not None or local_ask is not None or local_endpoints is not None:
+        from Core.recomposition import local_bridge
+        if local_endpoints is not None and local_ask is None:
+            if local_list:
+                raise LocalRouteError("local_endpoints cannot be combined with explicit local_models")
+            routes_detail = resolve_local_endpoints(local_endpoints)
+            local_list = [r["name"] for r in routes_detail]
+            bridge_url = routes_detail[0]["url"] if routes_detail else None
+            provs = {r["provider"] for r in routes_detail}
+            bridge_provider = next(iter(provs)) if len(provs) == 1 else ("mixed" if provs else "ollama")
+            if routes_detail:
+                by_name = {r["name"]: r for r in routes_detail}
+
+                def _ask(m, p, _by=by_name):
+                    r = _by[m]
+                    return local_bridge.ask(m, p, url=r["url"], num_predict=local_num_predict,
+                                            provider=r["provider"])
+                local_ask = _ask
+        elif local_ask is None and local_list:
+            # Explicit model names must be resolved through the endpoint's own
+            # listing; route identity is the provider digest, not the string.
+            u, bridge_provider, rs = resolve_local_names(local_list, url, local_provider)
+            bridge_url = u
+            routes_detail = rs
+            local_list = [r["name"] for r in routes_detail]
+            local_ask = lambda m, p: local_bridge.ask(m, p, url=u, num_predict=local_num_predict,
+                                                      provider=bridge_provider)
+        elif not local_list and not routes_detail:
             u = local_bridge.DEFAULT_URL if url is None else url
-            local_ask = lambda m, p: local_bridge.ask(m, p, url=u, num_predict=local_num_predict)
-        if not local_list:
-            rs = sorted(local_routes(url), key=lambda r: (r.get("bytes") or 0, r["name"]))
+            bridge_url = u
+            rs, bridge_provider = _routes_with_provider(url, local_provider)
+            rs = sorted(rs, key=lambda r: (r.get("bytes") or 0, r["name"]))
             local_list = [r["name"] for r in rs[:LOCAL_MAX_MODELS]]
             routes_detail = rs[:LOCAL_MAX_MODELS]
-        else:
+            if local_ask is None:
+                local_ask = lambda m, p: local_bridge.ask(m, p, url=u, num_predict=local_num_predict,
+                                                          provider=bridge_provider)
+        elif not routes_detail:
             routes_detail = [{"name": m} for m in local_list]
-        if len(set(local_list)) >= 2:
+        identity = {r.get("digest") or r["name"] for r in routes_detail}
+        if len(identity) >= 2:
             route_status = "SELECTED"
         elif local_list:
             route_status = "INSUFFICIENT_DISTINCT_ROUTES"
@@ -409,6 +639,7 @@ def run(repo=None, local_models=None, local_ask=None, url=None,
     emit({"kind": "local_route", "status": route_status, "models": list(local_list),
           "routes": routes_detail, "min_distinct_models": 2,
           "provider": "loopback local provider (Core.recomposition.local_bridge)",
+          "bridge_provider": bridge_provider, "url": bridge_url,
           "sampled_tasks": sorted(sampled_ids),
           "note": "local model answers are HYPOTHESIS with authority_effect NONE; aliases sharing a digest collapse to one identity"})
 
@@ -455,16 +686,22 @@ def run(repo=None, local_models=None, local_ask=None, url=None,
                       "assessment": ("MATCHED_DECLARED_ORACLE" if ans == oracle_truth
                                      else "DIFFERS_FROM_DECLARED_ORACLE") if cf else "UNSCORABLE_FORMAT"})
             if route_status == "SELECTED" and task_id in sampled_ids:
-                lp = _local_prompt(t)
+                bundle = _render_bundle(t)
+                lp = answer_check.build_bundle_prompt(bundle)
                 lp_sha = hashlib.sha256(lp.encode("utf-8")).hexdigest()
                 for lm in local_list:
                     sid = LOCAL_PREFIX + lm
                     try:
-                        lr = _local_answer(local_ask, lm, lp)
+                        lr = _gated_local_answer(local_ask, lm, t)
                     except Exception as exc:  # transport failure recorded, never fatal
                         lr = {"status": "UNRESOLVED_NO_AUTOMATIC_RETRY", "raw_text": None,
                               "parsed": None, "conforms": False,
-                              "error": type(exc).__name__ + ": " + str(exc)[:160]}
+                              "error": type(exc).__name__ + ": " + str(exc)[:160],
+                              "gate": {"contract": answer_check.CONTRACT,
+                                       "bundle_sha256": bundle["_sha256"],
+                                       "bundle_id": bundle["bundle_id"],
+                                       "prompt_sha256": lp_sha, "outcome": None,
+                                       "reason": None}}
                     attempted[sid] = attempted.get(sid, 0) + 1
                     cf = bool(lr["conforms"])
                     ans = lr["parsed"] if cf else None
@@ -475,13 +712,21 @@ def run(repo=None, local_models=None, local_ask=None, url=None,
                                       else "DIFFERS_FROM_DECLARED_ORACLE")
                         correct[sid] = correct.get(sid, 0) + (1 if ans == oracle_truth else 0)
                     else:
-                        assessment = "UNSCORABLE_FORMAT" if lr["status"] == "COMMITTED" else "UNRESOLVED"
+                        assessment = ("UNSCORABLE_FORMAT"
+                                      if lr["status"] in ("COMMITTED", "REJECTED_BY_ANSWER_GATE")
+                                      else "UNRESOLVED")
                     raw = lr.get("raw_text") or ""
+                    gate = lr.get("gate") or {}
                     emit({"kind": "student_answer", "task_id": task_id, "student": sid,
                           "answer": ans, "raw_text": raw if ans is None else None,
                           "conforms": cf, "source": "local_model", "model": lm,
                           "prompt_sha256": lp_sha,
                           "response_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
+                          "bundle_sha256": gate.get("bundle_sha256"),
+                          "answer_check_contract": gate.get("contract"),
+                          "gate_outcome": gate.get("outcome"),
+                          "gate_reason": gate.get("reason"),
+                          "gate_chosen_verdict": gate.get("chosen_verdict"),
                           "status": lr["status"], "assessment": assessment,
                           "error": lr.get("error"), "epistemic_state": "HYPOTHESIS",
                           "authority_effect": "NONE"})
@@ -605,6 +850,17 @@ def run(repo=None, local_models=None, local_ask=None, url=None,
         "assessments": {a: sum(1 for r in local_answers if r.get("assessment") == a)
                         for a in ("MATCHED_DECLARED_ORACLE", "DIFFERS_FROM_DECLARED_ORACLE",
                                   "UNSCORABLE_FORMAT", "UNRESOLVED")},
+        "answer_gate": {
+            "contract": answer_check.CONTRACT,
+            "accepted": sum(1 for r in local_answers
+                            if r.get("gate_outcome") == "ACCEPT" and r.get("status") == "COMMITTED"),
+            "rejected": sum(1 for r in local_answers
+                            if r.get("status") == "REJECTED_BY_ANSWER_GATE"),
+            "unresolved": sum(1 for r in local_answers
+                              if r.get("status") == "UNRESOLVED_NO_AUTOMATIC_RETRY"),
+            "reject_reasons": sorted({str(r.get("gate_reason")) for r in local_answers
+                                      if r.get("status") == "REJECTED_BY_ANSWER_GATE"}),
+        },
         "epistemic_state": "HYPOTHESIS", "authority_effect": "NONE",
     }
     challenges = [{"source": "self_challenge_internal", "verdict": challenge_internal["verdict"]},
@@ -615,13 +871,23 @@ def run(repo=None, local_models=None, local_ask=None, url=None,
               and naive_falsified and challenge_internal["verdict"] == "OPPOSED"
               and retest["status"] == "PASS" and fac.get("ok") and fac.get("applicable"))
     lsha = _file_sha(od / "lexicon.jsonl")
+    # One operating system: the loop consumes the mutual-witness layer's own
+    # verdict rather than operating blind to whether the control plane is anchored.
+    wa = _witness.anchor_status(repo_root=base)
+    witness_state = {
+        "anchored": wa.get("anchored"), "chain_ok": wa.get("chain_ok"),
+        "records": wa.get("records"), "last_seq": wa.get("last_seq"),
+        "signed": wa.get("signed"), "tier": wa.get("tier"),
+        "material_digest": wa.get("material_digest"),
+    }
     payload = {"engine": ENGINE, "rounds": rounds_out, "students": list(STUDENTS) + list(local_ids),
                "tasks": {"live": len(live), "falsification": len(mutated)},
                "champion": champion, "elo": elo, "challenges": challenges,
                "correction": correction, "retests": [retest], "review": review,
                "answer_field_types": dict(ANSWER_FIELD_TYPES), "response_format": RESPONSE_FORMAT,
                "local_participants": local_summary,
-               "assets": assets, "lexicon_sha": lsha, "inputs_sha": inputs_sha(base),
+               "assets": assets, "witness_anchor": witness_state,
+               "lexicon_sha": lsha, "inputs_sha": inputs_sha(base),
                "note": "AlphaGo-style self-play under the R013 frozen-oracle contract: tasks are the estate's own live pins; answer field types and oracle are frozen before any student answers; deterministic strategies and any local-model participants answer independently; Gadfly tries to falsify; post-commit review audits the transcript"}
     digest = _commit(payload)
     emit({"kind": "run", "digest": digest, "ok": ok, "champion": champion,

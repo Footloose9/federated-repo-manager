@@ -9,6 +9,7 @@ Assimilates estate knowledge without inheriting historical defects.
 from __future__ import annotations
 from Core.mathematics.transfer_spec import template_transform, template_spec
 
+import hashlib
 import json
 import os
 import threading
@@ -287,6 +288,7 @@ class DiscoveredComponent:
     type: str
     capabilities: List[str]
     metadata: Dict[str, Any] = field(default_factory=dict)
+    content_hash: str = ""
 
 
 class EstateScanner:
@@ -297,10 +299,12 @@ class EstateScanner:
         self.components: Dict[str, DiscoveredComponent] = {}
         self.max_files = max_files
         self.files_scanned = 0
+        self.coverage: Dict[str, Any] = {"body_dispositions": {}}
     
     def scan(self) -> Dict[str, DiscoveredComponent]:
         self.components = {}
         self.files_scanned = 0
+        self.coverage = {"body_dispositions": {"descriptor_observed": 0}}
         for root in self.estate_roots:
             if root.exists():
                 self._scan_directory(root)
@@ -313,30 +317,44 @@ class EstateScanner:
             for path in directory.rglob("*.py"):
                 if self.files_scanned >= self.max_files:
                     break
-                if self._should_skip(path):
+                if self._should_skip(path, directory):
                     continue
                 comp = self._analyze_file(path)
                 if comp:
                     self.components[str(path)] = comp
                     self.files_scanned += 1
+                    self.coverage["body_dispositions"]["descriptor_observed"] += 1
         except (PermissionError, OSError):
             pass
     
-    def _should_skip(self, path: Path) -> bool:
-        skip_patterns = [
-            '__pycache__', '.pyc', 'test_', '_test.py', 'conftest.py',
-            'node_modules', '.git', '.venv', 'venv', 'env', '.env',
+    def _should_skip(self, path: Path, root: Optional[Path] = None) -> bool:
+        # Skip decisions must be made against the path relative to the scan
+        # root. Absolute temp directories such as AppData/Local/Temp are valid
+        # estate roots (and test fixtures); only structural directories inside
+        # the estate are ignored.
+        try:
+            rel = path.relative_to(root) if root is not None else path
+        except ValueError:
+            rel = path
+        parts = [part.lower() for part in rel.parts]
+        if not parts:
+            return False
+        name = parts[-1]
+        if name.endswith('.pyc') or name.startswith('test_') or name.endswith('_test.py') or name == 'conftest.py':
+            return True
+        skip_dirs = {
+            '__pycache__', 'node_modules', '.git', '.venv', 'venv', 'env', '.env',
             'dist', 'build', '.tox', '.pytest_cache', '.mypy_cache',
-            'site-packages', 'Lib', 'Scripts', 'Include', 'share',
-            'AppData', 'Local', 'Roaming', 'Temp', 'Cache',
-            'pruned', '__pycache__', '.idea', '.vscode'
-        ]
-        path_str = str(path)
-        return any(p in path_str for p in skip_patterns)
+            'site-packages', 'lib', 'scripts', 'include', 'share',
+            'appdata', 'local', 'roaming', 'temp', 'cache', 'pruned',
+            '.idea', '.vscode'
+        }
+        return any(part in skip_dirs for part in parts[:-1])
     
     def _analyze_file(self, path: Path) -> Optional[DiscoveredComponent]:
         try:
-            content = path.read_text(encoding='utf-8')
+            raw = path.read_bytes()
+            content = raw.decode('utf-8')
         except Exception:
             return None
         
@@ -345,13 +363,15 @@ class EstateScanner:
             return None
         
         capabilities = self._extract_capabilities(path, content, comp_type)
+        content_hash = hashlib.sha256(raw).hexdigest()
         
         return DiscoveredComponent(
             path=str(path),
             name=path.stem,
             type=comp_type,
             capabilities=capabilities,
-            metadata={'size': len(content), 'lines': content.count('\n')}
+            metadata={'size': len(content), 'lines': content.count('\n')},
+            content_hash=content_hash,
         )
     
     def _classify_component(self, path: Path, content: str) -> str:
@@ -398,12 +418,29 @@ class CapabilityExtractor:
         self.scanner = scanner
         self.source_roots = [Path(r).resolve() for r in source_roots] if source_roots else []
         self.synthesized_caps: Dict[str, Capability] = {}
+        self.reference_paths: Set[str] = set()
+    
+    def _in_scope(self, path: str) -> bool:
+        if not self.source_roots:
+            return True
+        candidate = Path(path).resolve()
+        for root in self.source_roots:
+            try:
+                candidate.relative_to(root)
+                return True
+            except ValueError:
+                continue
+        return False
     
     def extract_all(self) -> Dict[str, Capability]:
         capabilities = {}
         capabilities.update(self.synthesized_caps)
+        self.reference_paths = set()
         
         for path, comp in self.scanner.components.items():
+            if not self._in_scope(path):
+                self.reference_paths.add(str(Path(path).resolve()))
+                continue
             cap = self._extract_capability(path, comp)
             if cap:
                 capabilities[path] = cap
@@ -561,6 +598,7 @@ class ReconciliationResult:
     cycle: int
     treasures_acquired: int = 0
     monsters_slain: int = 0
+    monsters_detected: int = 0
     synthesis_count: int = 0
     excelsior_fidelity: Optional[float] = None
     excelsior_hypothesis_fidelity: Optional[float] = None
@@ -580,15 +618,17 @@ class AutonomousReconciliationEngine:
         estate_roots: List[str],
         event_bus: Optional[EventBus] = None,
         ledger_path: Optional[str] = None,
-        native=None
+        native=None,
+        source_roots: Optional[List[str]] = None,
     ):
         self.estate_roots = estate_roots
+        self.source_roots = list(source_roots) if source_roots else [str(Path(__file__).resolve().parent)]
         self.event_bus = event_bus or EventBus()
         self.ledger_path = ledger_path
         self.native = native
         
         self.scanner = EstateScanner(estate_roots)
-        self.extractor = CapabilityExtractor(self.scanner, source_roots=[Path(r).resolve() for r in estate_roots])
+        self.extractor = CapabilityExtractor(self.scanner, source_roots=[Path(r).resolve() for r in self.source_roots])
         self.transfer_engine = TransferEngine()
         self.morphism_builder = MorphismBuilder(self.transfer_engine)
         
@@ -672,6 +712,11 @@ class AutonomousReconciliationEngine:
                 self._archaeology_observer = None
 
         self._initialize_framework()
+
+    @property
+    def meta_learner(self):
+        """Public read-only name for the engine's MetaTransferLearner."""
+        return self._meta_learner
     
     def _compose_native_paths(self) -> Dict[str, Any]:
         """Compose adjacent native morphism paths as a bounded rotating sweep.
@@ -846,6 +891,59 @@ class AutonomousReconciliationEngine:
             self.ASSIMILATION_INTERVAL = interval
         if file_budget is not None:
             self.ASSIMILATION_FILE_BUDGET = file_budget
+
+    def retrieve_knowledge(self, query: str, limit: int = 10):
+        """Return assimilated knowledge ranked by relevance to a query.
+
+        Read-only over the in-memory distilled store; matching uses document
+        title and body text rather than paths or capability names.  This is
+        the engine-level entry point for asking what past work already says
+        about a topic.
+        """
+        from Core.assimilation import retrieve
+        return retrieve(getattr(self, '_assimilation_store', None) or {}, query, limit)
+
+    def configure_vault_projection(self, vault_root: Optional[str], every: int = 1,
+                                   estate_root: Optional[str] = None):
+        """Enable post-cycle projection into the Obsidian vault.
+
+        ``vault_root`` is the vault directory; pass ``None`` or ``''`` to disable.
+        Projection is advisory read-contract output, never a lease or gate.
+        """
+        self._vault_projection_root = str(vault_root) if vault_root else None
+        try:
+            self._vault_projection_every = max(1, int(every))
+        except (TypeError, ValueError):
+            self._vault_projection_every = 1
+        self._vault_projection_estate_root = estate_root
+        self._vault_projection_last_cycle = None
+        self._vault_projection_last_status = None
+        return self._vault_projection_root
+
+    def _project_vault_after_cycle(self, result) -> None:
+        root = getattr(self, '_vault_projection_root', None)
+        if not root:
+            return
+        cycle = getattr(result, 'cycle', None) or getattr(self, 'cycle_count', 0)
+        last = getattr(self, '_vault_projection_last_cycle', None)
+        every = getattr(self, '_vault_projection_every', 1) or 1
+        if last is not None and (cycle - last) < every:
+            return
+        try:
+            from Core.vault_projection import project_core_to_vault
+            outcome = project_core_to_vault(
+                self, result, vault_root=root,
+                estate_root=getattr(self, '_vault_projection_estate_root', None))
+            self._vault_projection_last_status = {
+                'cycle': outcome.get('cycle'),
+                'projected_at_utc': outcome.get('projected_at_utc'),
+                'written': outcome.get('written', []),
+            }
+        except Exception as exc:
+            self._vault_projection_last_status = {
+                'cycle': cycle, 'error': f'{type(exc).__name__}: {exc}'}
+            print(f"[VAULT] Projection warning: {exc}", flush=True)
+        self._vault_projection_last_cycle = cycle
 
     def configure_concept_model(self, interval: Optional[int] = None, record_budget: Optional[int] = None):
         """Enable the deterministic SCM concept layer over the assimilation store."""
@@ -2185,21 +2283,25 @@ class AutonomousReconciliationEngine:
 
         result.treasures_acquired = len(treasures_acquired)
         result.monsters_slain = len(monsters_slain)
+        result.monsters_detected = result.monsters_slain
         result.synthesis_count = synthesis_count
-        # Assessment based on measured evidence and measured maturity only.
+        # Assessment based on measured (proven-morphism) fidelity only — computed fresh
+        # each cycle. Uses only coherence and total_morphs derived from measured morphs,
+        # not the excelsior_fidelity variable from the Excelsior convergence loop.
         total_morphs = len(measured_morphs)
         high_fid_count = sum(1 for m in measured_morphs if m.fidelity > 0.8)
         coherence = high_fid_count / total_morphs if total_morphs > 0 else 0
         
-        if excelsior_fidelity and excelsior_fidelity > 0.85 and coherence > 0.2 and total_morphs > 500:
+        if coherence > 0.2 and total_morphs > 500:
             assessment = "COMPLETE"
-        elif excelsior_fidelity and excelsior_fidelity > 0.75 and coherence > 0.15 and total_morphs > 300:
+        elif coherence > 0.15 and total_morphs > 300:
             assessment = "MATURE"
-        elif excelsior_fidelity and excelsior_fidelity > 0.65 and coherence > 0.1 and total_morphs > 100:
+        elif coherence > 0.1 and total_morphs > 100:
             assessment = "DEVELOPING"
-        elif excelsior_fidelity and excelsior_fidelity > 0.9:
+        elif coherence > 0.05 and total_morphs > 0:
             assessment = "CONVERGING"
         else:
+            assessment = "IN_PROGRESS"
             assessment = "IN_PROGRESS"
         
         result.assessment = assessment
@@ -2316,6 +2418,10 @@ class AutonomousReconciliationEngine:
             except Exception:
                 pass
 
+        # Core -> vault post-cycle projection: refresh the human read contract
+        # after state persistence and archaeology have recorded this cycle.
+        self._project_vault_after_cycle(result)
+
         return result
     
     def _log_cycle(self, result: ReconciliationResult):
@@ -2381,6 +2487,7 @@ class AutonomousReconciliationEngine:
             'excelsior_fidelity': self._measured_fidelity(),
             'excelsior_hypothesis_fidelity': hypothesis_fidelity,
             'excelsior_generation': excelsior_generation,
+            'reference_descriptors': len(getattr(self.extractor, 'reference_paths', ())),
         }
 
 

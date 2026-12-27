@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "updated": "2026-12-22",
+  "reserve_gb": 15,
+  "principal": "C: carries live runtime only. Historical, cold and cache data belongs on F: (primary cold) or R: (secondary cold). Every rule states why.",
+  "rules": [
+    {
+      "id": "keep-repo",
+      "action": "keep",
+      "path": "C:/Users/iamhu/FabricaUltima",
+      "why": "canonical Fabrica Ultima workspace; live runtime and source of truth"
+    },
+    {
+      "id": "keep-hermes-profile",
+      "action": "keep",
+      "path": "C:/Users/iamhu/AppData/Local/hermes",
+      "why": "Hermes Agent runtime, profiles, sessions and the running model links"
+    },
+    {
+      "id": "keep-openclaw",
+      "action": "keep",
+      "path": "C:/Users/iamhu/OpenClaw",
+      "why": "OpenClaw gateway and tray data in active use; relocation needs its own increment"
+    },
+    {
+      "id": "keep-windows",
+      "action": "keep",
+      "path": "C:/Windows",
+      "why": "operating system"
+    },
+    {
+      "id": "purge-user-temp",
+      "action": "purge",
+      "path": "C:/Users/iamhu/AppData/Local/Temp",
+      "max_age_hours": 24,
+      "why": "user temp scratch; nothing here is meant to outlive a day"
+    },
+    {
+      "id": "purge-windows-temp",
+      "action": "purge",
+      "path": "C:/Windows/Temp",
+      "max_age_hours": 24,
+      "why": "system temp scratch; deletable by definition"
+    },
+    {
+      "id": "purge-hermes-scratch",
+      "action": "purge",
+      "path": "C:/Users/iamhu/AppData/Local/hermes/cache/scratch",
+      "max_age_hours": 72,
+      "why": "Hermes probe scratch; disposable working files, 24h idle prune already applies"
+    },
+    {
+      "id": "purge-chrome-cache",
+      "action": "purge",
+      "path": "C:/Users/iamhu/AppData/Local/Google/Chrome/User Data/Default/Cache",
+      "max_age_hours": 168,
+      "why": "browser HTTP cache; re-fetched on demand"
+    },
+    {
+      "id": "purge-chrome-code-cache",
+      "action": "purge",
+      "path": "C:/Users/iamhu/AppData/Local/Google/Chrome/User Data/Default/Code Cache",
+      "max_age_hours": 336,
+      "why": "browser compiled-script cache; regenerable"
+    },
+    {
+      "id": "purge-chrome-gpu-cache",
+      "action": "purge",
+      "path": "C:/Users/iamhu/AppData/Local/Google/Chrome/User Data/Default/GPUCache",
+      "max_age_hours": 336,
+      "why": "browser GPU shader cache; regenerable"
+    },
+    {
+      "id": "relocate-pnpm",
+      "action": "relocate",
+      "path": "C:/Users/iamhu/AppData/Local/pnpm",
+      "to": "F:/Caches/pnpm",
+      "why": "package store is a re-downloadable cache; junction keeps pnpm paths working"
+    },
+    {
+      "id": "relocate-uv",
+      "action": "relocate",
+      "path": "C:/Users/iamhu/AppData/Local/uv",
+      "to": "F:/Caches/uv",
+      "why": "python package cache; re-downloadable, junction keeps uv paths working"
+    },
+    {
+      "id": "relocate-documents-chatgpt",
+      "action": "relocate",
+      "path": "C:/Users/iamhu/Documents/ChatGPT",
+      "to": "F:/EstateArchive/Documents_ChatGPT",
+      "why": "historical Root Brain / Fabrica Ultima conversation estate; not read by the live runtime, junction preserves every absolute path reference"
+    },
+    {
+      "id": "relocate-documents-codex",
+      "action": "relocate",
+      "path": "C:/Users/iamhu/Documents/Codex",
+      "to": "F:/EstateArchive/Documents_Codex",
+      "why": "Codex CLI session history; cold record, junction preserves paths"
+    },
+    {
+      "id": "archive-clawmas-2026",
+      "action": "archive",
+      "path": "C:/Users/iamhu/Documents/CLAWMAS_2026",
+      "to": "F:/EstateArchive/Documents_CLAWMAS_2026",
+      "why": "finished CLAWMAS 2026 campaign artifacts; F: already holds the CLAWMAS_2026 tree"
+    },
+    {
+      "id": "archive-github-reconciliation",
+      "action": "archive",
+      "path": "C:/Users/iamhu/Documents/GitHub_Reconciliation_20261216",
+      "to": "F:/EstateArchive/GitHub_Reconciliation_20261216",
+      "why": "one-off December reconciliation snapshot; F:/GitHub_Estate is the live estate"
+    },
+    {
+      "id": "archive-openclaw-backups",
+      "action": "archive",
+      "path": "C:/Users/iamhu/AppData/Local/OpenClawBackups",
+      "to": "F:/EstateArchive/OpenClawBackups",
+      "why": "dated OpenClaw backup versions; cold recovery copies, new backups are written fresh"
+    },
+    {
+      "id": "archive-drivefs-cache",
+      "action": "archive",
+      "path": "C:/Users/iamhu/AppData/Local/Google/DriveFS",
+      "to": "F:/EstateArchive/Google_DriveFS_20261222",
+      "why": "Google Drive streaming cache from an account not signed in since 2026-12-08; archived rather than deleted because lost_and_found content cannot be proven re-downloadable"
+    },
+    {
+      "id": "archive-anaconda3",
+      "action": "archive",
+      "path": "C:/Users/iamhu/anaconda3",
+      "to": "F:/EstateArchive/anaconda3",
+      "why": "untouched since 2025-08; all Python work runs on C:/Python312 and uv"
+    },
+    {
+      "id": "relocate-r052k6-evidence",
+      "action": "relocate",
+      "path": "C:/Users/iamhu/Documents/R052K6",
+      "to": "F:/EstateArchive/R052K6",
+      "why": "cold R-series checkpoint evidence, untouched since 2026-11-07; junction keeps the original path working"
+    },
+    {
+      "id": "relocate-projectbrain",
+      "action": "relocate",
+      "path": "C:/Users/iamhu/Documents/ProjectBrain",
+      "to": "F:/EstateArchive/ProjectBrain",
+      "why": "cold Project Brain handoffs, untouched since 2026-10-23; junction keeps the original path working"
+    },
+    {
+      "id": "relocate-scientia-universalis",
+      "action": "relocate",
+      "path": "C:/Users/iamhu/Documents/ScientiaUniversalis",
+      "to": "F:/EstateArchive/ScientiaUniversalis",
+      "why": "research repo last committed 2026-12-22; junction keeps the working-tree path and git metadata addressable while freeing C:"
+    }
+  ]
+}

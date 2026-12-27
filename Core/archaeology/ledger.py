@@ -19,7 +19,7 @@ import os
 import sqlite3
 import time
 from pathlib import Path
-from typing import Any, Iterable, Optional
+from typing import Any, Iterable, Iterator, Optional
 
 SCHEMA_VERSION = "archaeology_ledger_v1"
 
@@ -185,6 +185,57 @@ class Ledger:
         return {"occurrences": occ, "distinct_hashes": hashes,
                 "redundant_occurrences": occ - hashes, "events": events,
                 "decisions": decisions, "by_root": roots}
+
+    def record_occurrences_bulk(self, rows: Iterable[dict], *,
+                                commit: bool = True) -> dict:
+        """Insert or refresh many occurrence rows in one transaction.
+
+        Each row carries content_sha256, path and optional root, volume, size,
+        mtime_ns, outcome, generation, first_event, ts.  Existing rows only
+        refresh last_seen.  Returns {"rows": processed, "new": inserted}.
+        """
+        if self.readonly:
+            raise PermissionError("ledger opened read-only")
+        now = time.time()
+        before = int(self._conn.execute(
+            "SELECT count(*) FROM occurrence").fetchone()[0])
+
+        def params() -> Iterator[tuple]:
+            for row in rows:
+                ts = float(row.get("ts") if row.get("ts") is not None else now)
+                yield (row["content_sha256"], row["path"], row.get("root", ""),
+                       row.get("volume", ""), row.get("size"), row.get("mtime_ns"),
+                       ts, ts, row.get("first_event"), row.get("outcome", ""),
+                       row.get("generation", ""))
+
+        processed = 0
+
+        def counted() -> Iterator[tuple]:
+            nonlocal processed
+            for item in params():
+                processed += 1
+                yield item
+
+        try:
+            self._conn.executemany(
+                "INSERT INTO occurrence(content_sha256, path, root, volume, size, "
+                "mtime_ns, first_seen, last_seen, first_event, outcome, generation) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?,?) "
+                "ON CONFLICT(content_sha256, path, generation) "
+                "DO UPDATE SET last_seen=excluded.last_seen",
+                counted(),
+            )
+            after = int(self._conn.execute(
+                "SELECT count(*) FROM occurrence").fetchone()[0])
+            if commit:
+                self._conn.commit()
+        except Exception:
+            try:
+                self._conn.rollback()
+            except Exception:
+                pass
+            raise
+        return {"rows": processed, "new": after - before}
 
     def occurrence_rows(self, *, sha: Optional[str] = None, path: Optional[str] = None,
                         root: Optional[str] = None, limit: int = 1000) -> list[dict]:

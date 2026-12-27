@@ -242,6 +242,12 @@ def main(argv: Optional[list] = None) -> int:
     parser.add_argument("--runs", default=None)
     parser.add_argument("--status", default=None)
     parser.add_argument("--state-base", default=None)
+    parser.add_argument("--vault-root", default=None,
+                        help="Obsidian vault root for post-cycle projection; defaults to "
+                             "FABRICA_OBSIDIAN_VAULT / C:\\Users\\iamhu\\Obsidian when not "
+                             "using --state-base; pass '' to disable.")
+    parser.add_argument("--projection-every", type=int, default=1,
+                        help="Project every Nth completed cycle (default 1).")
     args = parser.parse_args(argv)
     if args.cycles < 1 and not args.watch:
         parser.error("--cycles must be >= 1")
@@ -309,6 +315,18 @@ def main(argv: Optional[list] = None) -> int:
                         engine.configure_concept_model()
                 elif args.concept_model:
                     engine.configure_concept_model()
+                # Core -> vault: projection is on by default for the real
+                # estate; tests using --state-base stay isolated unless they
+                # pass --vault-root explicitly.
+                if args.vault_root:
+                    engine.configure_vault_projection(
+                        args.vault_root, every=args.projection_every)
+                elif args.vault_root is None and not args.state_base:
+                    from Core.vault_projection import default_vault_root
+                    default_vault = default_vault_root()
+                    if default_vault:
+                        engine.configure_vault_projection(
+                            default_vault, every=args.projection_every)
                 # R242: event-driven mode. One startup scan, then only estate
                 # state changes are causal. No cycle counter, no sleep interval.
                 if args.watch:

@@ -107,6 +107,18 @@ class SpartanIntelligence:
         )
         
         # Wire God Mode with the autonomous engine
+        # Core-outward ingestion: owner knowledge roots + the Obsidian vault.
+        # Vault Markdown enters the same bounded cycle as estate knowledge;
+        # `.obsidian` configuration is excluded by Core.assimilation's skip list.
+        from Core.assimilation import obsidian_vault_root
+        _assim_roots = [r for r in [
+            os.path.join(os.path.dirname(os.path.abspath(__file__)), "Knowledge"),
+            r"C:/Users/iamhu/Documents/ChatGPT/Root Brain",
+            obsidian_vault_root(),
+        ] if r and os.path.exists(r)]
+        if _assim_roots:
+            self.engine.configure_assimilation(_assim_roots)
+            self.engine.configure_concept_model()
         self.system.initialize_god_mode(self.engine)
         
         self.cycles_run = 0
@@ -152,14 +164,39 @@ class SpartanIntelligence:
     
     def get_status(self):
         """Get system status."""
-        last_fidelity = self.history[-1].excelsior_fidelity if self.history else None
+        last = self.history[-1] if self.history else None
+        last_fidelity = last.excelsior_fidelity if last else None
+        ev = (last.evidence if last else {}) or {}
+        cycles = self.cycles_run
+        if not cycles:
+            try:
+                cycles = self.engine._god_mode._state.cycles_completed
+            except Exception:
+                cycles = 0
+        if last_fidelity is None:
+            try:
+                last_fidelity = self.engine._god_mode._state.excelsior_fidelity
+            except Exception:
+                last_fidelity = None
+        caps = ev.get("total_capabilities")
+        if caps is None:
+            try:
+                caps = len(self.engine.transfer_engine.capability_index)
+            except Exception:
+                caps = None
+        morphs = ev.get("total_morphisms")
+        if morphs is None:
+            try:
+                morphs = len(self.engine._get_all_morphisms())
+            except Exception:
+                morphs = None
         return {
-            "cycles_run": self.cycles_run,
+            "cycles_run": cycles,
             "last_fidelity": f"{last_fidelity:.4f}" if last_fidelity is not None else "N/A",
-            "components_scanned": self.history[-1].components_scanned if self.history else None,
-            "capabilities_extracted": self.history[-1].capabilities_extracted if self.history else None,
-            "morphisms_created": self.history[-1].morphisms_created if self.history else None,
-            "meta_learner_buffer": len(self.engine.meta_learner.experience_buffer),
+            "components_scanned": ev.get("components_scanned"),
+            "capabilities_extracted": caps,
+            "morphisms_created": morphs,
+            "meta_learner_buffer": len(getattr(self.engine.meta_learner, "experience_buffer", []) or []),
             "ledger_entries": self._count_ledger_entries(),
             "content_store": str(self.system.content_store.root),
             "estate_roots": self.config.get("estate_roots", "default"),
@@ -229,13 +266,12 @@ def cmd_cycle(args):
         fidelity = f"{result.excelsior_fidelity:.4f}" if result.excelsior_fidelity is not None else "N/A (discovery mode)"
         print(f"Cycle complete: Fidelity={fidelity}")
         print(f"   Assessment: {result.assessment}")
-        print(f"   Components: {result.components_scanned}")
-        print(f"   Capabilities: {result.capabilities_extracted}")
-        print(f"   Morphisms: {result.morphisms_created}")
+        print(f"   Capabilities: {result.evidence.get('total_capabilities')}")
+        print(f"   Morphisms: {result.evidence.get('total_morphisms')}")
         if result.treasures_acquired:
             print(f"   Treasures: {result.treasures_acquired}")
-        if result.monsters_slain:
-            print(f"   Monsters: {result.monsters_slain}")
+        if result.monsters_detected:
+            print(f"   Monsters: {result.monsters_detected}")
     else:
         results = spartan.run_cycles(args.count)
         print(f"\n{len(results)} cycles complete")
@@ -257,7 +293,8 @@ def cmd_status(args):
     print("Fabrica Ultima Status")
     print(f"   Cycles run: {status['cycles_run']}")
     print(f"   Last fidelity: {status['last_fidelity']}")
-    print(f"   Components scanned: {status['components_scanned']}")
+    _comp = status["components_scanned"]
+    print(f"   Components scanned: {_comp if _comp is not None else 'N/A (per-cycle metric)'}")
     print(f"   Capabilities extracted: {status['capabilities_extracted']}")
     print(f"   Morphisms created: {status['morphisms_created']}")
     print(f"   Meta-learner buffer: {status['meta_learner_buffer']}")

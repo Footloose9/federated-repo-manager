@@ -58,7 +58,11 @@ class EstateEventHandler(FileSystemEventHandler):
             '.DS_Store', 'Thumbs.db', '*.lock', '*.sqlite-wal', '*.sqlite-shm',
             # R242: the engine's own outputs must never feed back as triggers.
             'engine_state', 'treasure_monster_ledger', 'node_modules',
-            '.codex-remote-attachments',
+            '.codex-remote-attachments', '.fabrica',
+            # Core -> vault projection notes are engine outputs, not triggers.
+            'EXCELSIOR\\PROGRESS_TRACKER.md', 'EXCELSIOR/PROGRESS_TRACKER.md',
+            'EXCELSIOR\\OPERATING_HUD.md', 'EXCELSIOR/OPERATING_HUD.md',
+            'EXCELSIOR\\CORE_INTEGRATION.md', 'EXCELSIOR/CORE_INTEGRATION.md',
         }
         self._pending_paths: Set[str] = set()
         self._condition = threading.Condition()

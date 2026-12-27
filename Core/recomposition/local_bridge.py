@@ -30,9 +30,12 @@ from Core.recomposition import lexicon
 REPO = Path(__file__).resolve().parents[2]
 STORE = REPO / "engine_state" / "local_lm_exchanges.jsonl"
 DEFAULT_URL = "http://127.0.0.1:11434"
+RESIDENT_URL = "http://127.0.0.1:18080"
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 CONTRACT = "FABRICA_LOCAL_LM_EXCHANGE_V1"
 DEFAULT_MODEL = "llama3.2:1b"
+RESIDENT_MODEL = "g2-1b"
+PROVIDERS = ("ollama", "llama_cpp")
 
 
 class NotLoopback(ValueError):
@@ -65,17 +68,23 @@ def _post(url: str, path: str, payload: dict, timeout: float = 180.0) -> dict:
         return json.loads(r.read(4_000_000))
 
 
-def live_models(url: str = DEFAULT_URL) -> list:
+def live_models(url: str = DEFAULT_URL, provider: str = "ollama") -> list:
     """Model names the local provider reports installed, sorted."""
+    if provider not in PROVIDERS:
+        raise ValueError(f"unknown provider: {provider}")
     try:
+        if provider == "llama_cpp":
+            d = _get(url, "/v1/models", timeout=5)
+            return sorted(m.get("id", "") for m in d.get("data", []) if m.get("id"))
         d = _get(url, "/api/tags", timeout=5)
     except Exception:
         return []
     return sorted(m.get("name", "") for m in d.get("models", []) if m.get("name"))
 
 
-def available(url: str = DEFAULT_URL, model: str = DEFAULT_MODEL) -> bool:
-    return model in live_models(url)
+def available(url: str = DEFAULT_URL, model: str = DEFAULT_MODEL,
+              provider: str = "ollama") -> bool:
+    return model in live_models(url, provider=provider)
 
 
 def machine_form(store: lexicon.Store, terms=None) -> dict:
@@ -105,14 +114,23 @@ def build_prompt(machine: dict, question: str | None = None, statements: dict | 
 
 
 def ask(model: str, prompt: str, url: str = DEFAULT_URL, timeout: float = 180.0,
-        num_predict: int = 160) -> dict:
+        num_predict: int = 160, provider: str = "ollama") -> dict:
     """One deterministic generation request against the local provider."""
-    payload = {"model": model, "prompt": prompt, "stream": False,
-               "options": {"temperature": 0, "seed": 0, "num_predict": num_predict}}
+    if provider not in PROVIDERS:
+        raise ValueError(f"unknown provider: {provider}")
+    if provider == "llama_cpp":
+        payload = {"model": model, "messages": [{"role": "user", "content": prompt}],
+                   "stream": False, "temperature": 0, "seed": 0,
+                   "max_tokens": num_predict}
+        path = "/v1/chat/completions"
+    else:
+        payload = {"model": model, "prompt": prompt, "stream": False,
+                   "options": {"temperature": 0, "seed": 0, "num_predict": num_predict}}
+        path = "/api/generate"
     _check_url(url)  # refuses non-loopback before any transport attempt
     t0 = time.time()
     try:
-        resp = _post(url, "/api/generate", payload, timeout=timeout)
+        resp = _post(url, path, payload, timeout=timeout)
         err = None
     except Exception as exc:  # recorded, not raised
         resp, err = None, f"{type(exc).__name__}: {str(exc)[:200]}"
@@ -120,22 +138,46 @@ def ask(model: str, prompt: str, url: str = DEFAULT_URL, timeout: float = 180.0,
             "elapsed_s": round(time.time() - t0, 3)}
 
 
+def _response_text(resp, provider: str):
+    if not isinstance(resp, dict):
+        return None, False
+    if provider == "llama_cpp":
+        choices = resp.get("choices") or []
+        if not choices:
+            return None, False
+        ch = choices[0] if isinstance(choices[0], dict) else {}
+        msg = ch.get("message") if isinstance(ch.get("message"), dict) else {}
+        text = msg.get("content")
+        done = ch.get("finish_reason") in ("stop", "length")
+        return text, bool(done)
+    return resp.get("response"), resp.get("done") is True
+
+
 def exchange(repo, model: str = DEFAULT_MODEL, terms=None, question: str | None = None,
-             store_path=None, url: str = DEFAULT_URL, timeout: float = 180.0) -> dict:
+             store_path=None, url: str = DEFAULT_URL, timeout: float = 180.0,
+             provider: str = "ollama", prompt_override: str | None = None) -> dict:
     """Send the machine form to a local LM and append one exchange record."""
+    if provider not in PROVIDERS:
+        raise ValueError(f"unknown provider: {provider}")
     repo = Path(repo)
-    lex = lexicon.Store(repo / "engine_state" / "lexicon.jsonl", create=False)
-    mf = machine_form(lex, terms)
-    statements = {t: lex.definitions[t]["statement"] for t in mf if t in lex.definitions}
-    prompt = build_prompt(mf, question, statements)
-    res = ask(model, prompt, url=url, timeout=timeout)
+    if prompt_override is None:
+        lex = lexicon.Store(repo / "engine_state" / "lexicon.jsonl", create=False)
+        mf = machine_form(lex, terms)
+        statements = {t: lex.definitions[t]["statement"] for t in mf if t in lex.definitions}
+        prompt = build_prompt(mf, question, statements)
+    else:
+        mf = {}
+        prompt = prompt_override
+    res = ask(model, prompt, url=url, timeout=timeout, provider=provider)
     resp = res["response"] or {}
-    text = resp.get("response") if isinstance(resp, dict) else None
+    text, done = _response_text(resp, provider)
     rec = {
         "contract": CONTRACT,
+        "provider": provider,
+        "endpoint": url,
         "model": model,
         "model_digest": resp.get("model") if isinstance(resp, dict) else None,
-        "provider_done": bool(isinstance(resp, dict) and resp.get("done") is True),
+        "provider_done": done,
         "prompt": prompt,
         "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
         "terms": sorted(mf),
@@ -168,16 +210,19 @@ def read_store(path=None) -> list:
     return out
 
 
-def status(repo=None, store_path=None, url: str = DEFAULT_URL) -> dict:
+def status(repo=None, store_path=None, url: str = DEFAULT_URL,
+           provider: str = "ollama") -> dict:
     rows = read_store(store_path)
     ok = [r for r in rows if r.get("provider_done") and not r.get("error")]
     return {
         "contract": CONTRACT,
+        "provider": provider,
+        "endpoint": url,
         "store": str(Path(store_path) if store_path else STORE),
         "exchanges": len(rows),
         "completed": len(ok),
         "models_answered": sorted({r.get("model") for r in ok if r.get("model")}),
-        "provider_up": bool(live_models(url)),
+        "provider_up": bool(live_models(url, provider=provider)),
         "order": "authority_effect NONE; responses are HYPOTHESIS",
     }
 

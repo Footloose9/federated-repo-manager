@@ -91,10 +91,14 @@ def _pending_pieces(repo):
         try:
             hashes = conn.execute("SELECT COUNT(DISTINCT content_sha256) FROM occurrence").fetchone()[0]
             subjects = conn.execute("SELECT COUNT(DISTINCT subject) FROM decision").fetchone()[0]
+            pending = conn.execute(
+                "SELECT COUNT(*) FROM (SELECT DISTINCT content_sha256 FROM occurrence "
+                "EXCEPT SELECT substr(subject, 8) FROM decision WHERE subject LIKE 'sha256:%')"
+            ).fetchone()[0]
         finally:
             conn.close()
         return {"distinct_hashes": hashes, "decided_subjects": subjects,
-                "pending": max(0, hashes - subjects)}
+                "pending": pending}
     except Exception as exc:
         return {"error": str(exc)[:120]}
 

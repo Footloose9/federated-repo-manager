@@ -59,6 +59,39 @@ class LocalBridgeTests(unittest.TestCase):
         self.assertEqual(st["completed"], 2)
         self.assertEqual(st["models_answered"], ["llama3.2:1b"])
 
+    def test_llama_cpp_resident_provider_uses_chat_completions(self):
+        fake = {"model": "g2-1b", "choices": [{"finish_reason": "stop",
+                "message": {"role": "assistant", "content": "resident answer"}}]}
+        with mock.patch.object(local_bridge, "_post", return_value=fake) as p:
+            rec = local_bridge.exchange(self.repo, model="g2-1b", terms=["TRUTH"],
+                                        store_path=self.store,
+                                        url=local_bridge.RESIDENT_URL, provider="llama_cpp")
+        self.assertEqual(p.call_args[0][1], "/v1/chat/completions")
+        payload = p.call_args[0][2]
+        self.assertEqual(payload["messages"][0]["role"], "user")
+        self.assertEqual(payload["temperature"], 0)
+        self.assertEqual(payload["seed"], 0)
+        self.assertFalse(payload["stream"])
+        self.assertEqual(rec["provider"], "llama_cpp")
+        self.assertEqual(rec["endpoint"], "http://127.0.0.1:18080")
+        self.assertTrue(rec["provider_done"])
+        self.assertEqual(rec["response_text"], "resident answer")
+        self.assertEqual(rec["epistemic_state"], "HYPOTHESIS")
+        self.assertEqual(rec["authority_effect"], "NONE")
+        with mock.patch.object(local_bridge, "live_models", return_value=["g2-1b"]):
+            st = local_bridge.status(store_path=self.store, url=local_bridge.RESIDENT_URL,
+                                     provider="llama_cpp")
+        self.assertEqual(st["provider"], "llama_cpp")
+        self.assertTrue(st["provider_up"])
+        self.assertEqual(st["completed"], 1)
+
+    def test_llama_cpp_provider_still_refuses_non_loopback(self):
+        with self.assertRaises(local_bridge.NotLoopback):
+            local_bridge.ask("g2-1b", "p", url="http://192.168.40.41:18080",
+                             provider="llama_cpp")
+        with self.assertRaises(ValueError):
+            local_bridge.ask("g2-1b", "p", provider="unknown")
+
     def test_provider_failure_is_recorded_not_raised(self):
         with mock.patch.object(local_bridge, "_post", side_effect=OSError("refused")):
             r = local_bridge.exchange(self.repo, model="x", terms=["TRUTH"], store_path=self.store)

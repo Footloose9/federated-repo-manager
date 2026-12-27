@@ -20,11 +20,12 @@ class TestSuiteStamp(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def _stamp(self, epoch, ok=True):
-        (self.t / "engine_state" / "test_run.json").write_text(
-            json.dumps({"kind": "test_run", "epoch": epoch, "ok": ok, "tests": 3,
-                        "returncode": 0 if ok else 1, "ts": "2026-01-01T00:00:00Z"}),
-            encoding="utf-8")
+    def _stamp(self, epoch, ok=True, started=None):
+        doc = {"kind": "test_run", "epoch": epoch, "ok": ok, "tests": 3,
+               "returncode": 0 if ok else 1, "ts": "2026-01-01T00:00:00Z"}
+        if started is not None:
+            doc["started_epoch"] = started
+        (self.t / "engine_state" / "test_run.json").write_text(json.dumps(doc), encoding="utf-8")
 
     def test_absent_stamp_is_unknown(self):
         st = suite.status(self.t)
@@ -46,6 +47,25 @@ class TestSuiteStamp(unittest.TestCase):
     def test_fresh_red_stamp_fails(self):
         self._stamp(time.time() + 1.0, ok=False)
         self.assertEqual(suite.status(self.t)["status"], "FAIL")
+
+    def test_source_touched_while_run_in_flight_is_stale(self):
+        now = time.time()
+        src = self.t / "Tests" / "test_x.py"
+        os.utime(src, (now, now))
+        # discovered before the edit (started), finished after it: never exercised
+        self._stamp(now + 50.0, ok=True, started=now - 50.0)
+        st = suite.status(self.t)
+        self.assertFalse(st["fresh"])
+        self.assertEqual(st["status"], "UNKNOWN")
+
+    def test_stamp_started_after_source_is_fresh(self):
+        now = time.time()
+        src = self.t / "Tests" / "test_x.py"
+        os.utime(src, (now - 100.0, now - 100.0))
+        self._stamp(now + 10.0, ok=True, started=now)
+        st = suite.status(self.t)
+        self.assertTrue(st["fresh"])
+        self.assertEqual(st["status"], "PASS")
 
 
 if __name__ == "__main__":

@@ -65,7 +65,9 @@ class SelfDriveChainSpecs(unittest.TestCase):
     def test_chain_schedules_cycles_records_measured_trend_and_consumes_synthesis(self):
         slept = []
         with mock.patch.object(ai, "PersistenceManager", IsolatedPersistence):
-            engine = ai.AutonomousReconciliationEngine(estate_roots=[str(self.estate)])
+            engine = ai.AutonomousReconciliationEngine(
+                estate_roots=[str(self.estate)], source_roots=[str(self.estate)]
+            )
             initial_names = {cap.name for cap in engine.transfer_engine.capability_index.values()}
             chain = SelfDriveChain(engine, self.trend, interval=1.25, sleep=slept.append)
 
@@ -132,6 +134,7 @@ class _FakeEngine:
         self.transfer_engine = types.SimpleNamespace(capability_index={})
         self.assimilation_calls = []
         self.concept_model_calls = 0
+        self.vault_projection_calls = []
         self._cycle = 0
         self.cycle_count = 0
         type(self).last = self
@@ -141,6 +144,11 @@ class _FakeEngine:
 
     def configure_concept_model(self):
         self.concept_model_calls += 1
+
+    def configure_vault_projection(self, vault_root, every=1, estate_root=None):
+        self.vault_projection_calls.append(
+            {"vault_root": vault_root, "every": every, "estate_root": estate_root})
+        return str(vault_root)
 
     def run_cycle(self):
         self._cycle += 1
@@ -275,6 +283,26 @@ class ScheduledSelfDriveCliSpecs(unittest.TestCase):
         status = json.loads((self.root / "self_drive_status.json").read_text(encoding="utf-8"))
         self.assertEqual(status["last_outcome"], "failed")
         self.assertIn("RuntimeError: boom", status["last_error"])
+
+    def test_cli_wires_vault_projection_root_and_every(self):
+        vault = self.root / "vault"
+        vault.mkdir()
+        with mock.patch.object(ai, "AutonomousReconciliationEngine", _FakeEngine), \
+                contextlib.redirect_stdout(io.StringIO()):
+            rc = self_drive.main([
+                "--estate-root", str(self.estate),
+                "--trend", str(self.trend),
+                "--vault-root", str(vault),
+                "--projection-every", "3",
+                "--cycles", "1",
+            ])
+        self.assertEqual(rc, 0)
+        engine = _FakeEngine.last
+        self.assertEqual(len(engine.vault_projection_calls), 1)
+        call = engine.vault_projection_calls[0]
+        self.assertEqual(call["vault_root"], str(vault))
+        self.assertEqual(call["every"], 3)
+        self.assertIsNone(call["estate_root"])
 
 
 if __name__ == "__main__":

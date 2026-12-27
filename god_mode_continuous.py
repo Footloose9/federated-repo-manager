@@ -815,10 +815,12 @@ class GodModeContinuous:
                 self.engine.reconciliation_engine = self.reconciliation_engine
                 # Self-actualization core: bounded rotating assimilation of estate
                 # knowledge + deterministic concept layer (owner directive).
+                from Core.assimilation import obsidian_vault_root
                 assim_roots = [r for r in [
                     r"C:/Users/iamhu/FabricaUltima/Knowledge",
                     r"C:/Users/iamhu/Documents/ChatGPT/Root Brain",
-                ] if os.path.exists(r)]
+                    obsidian_vault_root(),
+                ] if r and os.path.exists(r)]
                 if assim_roots:
                     self.reconciliation_engine.configure_assimilation(assim_roots)
                     self.reconciliation_engine.configure_concept_model()
@@ -1052,8 +1054,7 @@ class GodModeContinuous:
                 cf.write(json.dumps(report) + "\n")
         except Exception:
             pass  # churn report must never break the sync
-        return {"new": new_rows, "identical_skipped": identical, "mutated": mutated,
-                "historical_entries_folded": batch_folds, "synced": new_rows + mutated}
+        return new_rows + mutated
     def _persist_change(self, event: ChangeEvent):
         # Skip engine-internal state files to prevent self-referential change_log churn
         ENGINE_INTERNAL_PATTERNS = ('god_mode_state', 'engine_state')

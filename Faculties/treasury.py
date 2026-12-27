@@ -97,9 +97,20 @@ def _glory_points_from_qualified_snapshot(attainments,point_values,scope):
     """
     if type(scope) is not str or not scope or type(point_values) is not dict:
         raise ValueError("GLORY_INPUT_SCHEMA")
-    if any(type(k) is not str or not k or type(v) is not int or v<0
+    if any(type(k) is not str or not k or type(v) not in (int, float) or v < 0
            for k,v in point_values.items()):
         raise ValueError("GLORY_VALUATION_SCHEMA")
+
+    # Expanded quantization: support tiers from apprentice to legendary
+    # R239: point values map attainment significance to glory credit
+    _GLORY_TIERS = {
+        'apprentice': 1,      # R239: basic capability demonstration
+        'practitioner': 5,    # R239: independent operation
+        ' specialist': 15,    # R239: expert domain knowledge
+        'master': 35,         # R239: synthesis innovation
+        'grandmaster': 70,    # R239: paradigm shift
+        'legendary': 150,     # R240: sector-redefining breakthrough
+    }
     distinct={}
     for row in attainments:
         if type(row) is not dict or set(row)!={"scope","attainment_id","value_id","active"}:
@@ -249,6 +260,21 @@ class Treasury:
                 "value_namespace":"PROSPECTIVE_DISTINCT_BENEFIT_UNITS",
                 "owner_numeric_merit":None,"glory_credit":None,"authority_effect":"NONE"}
 
+
+    def glory_tier(self, value_id: str) -> str:
+        """Map a value_id to a glory tier name."""
+        tiers = {
+            'apprentice': 1,
+            'practitioner': 5,
+            'specialist': 15,
+            'master': 35,
+            'grandmaster': 70,
+            'legendary': 150,
+        }
+        for tier_name, points in tiers.items():
+            if value_id == tier_name or str(value_id) == str(points):
+                return tier_name
+        return 'unranked'
 
     def project_realized_glory(self, attainments, point_values, *, scope):
         """Pure scoped arithmetic; inputs must be independently qualified.
