@@ -49,6 +49,7 @@ $arguments = @(
     '--concept-model --skip-if-other-driver',
     "--log-file `"$repoFwd/engine_state/self_drive_scheduler.log`"",
     '--cycles 1 --interval 0',
+    '--log-max-bytes 33554432 --log-backups 2',
     "--ledger `"$repoFwd/treasure_monster_ledger.jsonl`"",
     "--trend `"$repoFwd/engine_state/self_drive_trend.jsonl`""
 ) -join ' '

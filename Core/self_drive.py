@@ -22,6 +22,66 @@ TREND_SCHEMA = "proven_fidelity_trend_v1"
 RUN_SCHEMA = "self_drive_run_v1"
 STATUS_SCHEMA = "self_drive_status_v1"
 
+DEFAULT_LOG_MAX_BYTES = 32 * 1024 * 1024
+DEFAULT_LOG_BACKUPS = 2
+
+
+class RotatingLogFile:
+    """Append-only text sink that rolls over by size.
+
+    self_drive --watch redirects stdout/stderr into one file and runs for
+    days; the plain append handle had no bound and grew to 385 MB of
+    watchdog overflow warnings. The roll happens on the write that would
+    cross the cap, keeping `backups` older files beside the active one.
+    """
+
+    def __init__(self, path, max_bytes: int = DEFAULT_LOG_MAX_BYTES,
+                 backups: int = DEFAULT_LOG_BACKUPS):
+        self.path = Path(path)
+        self.max_bytes = int(max_bytes)
+        self.backups = max(0, int(backups))
+        self._handle = None
+        self._written = 0
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._written = self.path.stat().st_size if self.path.exists() else 0
+        if self.max_bytes > 0 and self._written >= self.max_bytes:
+            self._rollover()
+        else:
+            self._handle = self.path.open("a", encoding="utf-8")
+
+    def _rollover(self) -> None:
+        if self._handle is not None:
+            self._handle.close()
+            self._handle = None
+        for i in range(self.backups, 0, -1):
+            src = self.path if i == 1 else self.path.with_name(f"{self.path.name}.{i - 1}")
+            dst = self.path.with_name(f"{self.path.name}.{i}")
+            if src.exists():
+                if dst.exists():
+                    dst.unlink()
+                src.replace(dst)
+        self._written = 0
+        self._handle = self.path.open("a", encoding="utf-8")
+
+    def write(self, text: str) -> int:
+        size = len(text.encode("utf-8"))
+        if self.max_bytes > 0 and self._written and self._written + size > self.max_bytes:
+            self._rollover()
+        written = self._handle.write(text)
+        self._written += size
+        return written
+
+    def flush(self) -> None:
+        self._handle.flush()
+
+    def close(self) -> None:
+        if self._handle is not None:
+            self._handle.close()
+            self._handle = None
+
+    def isatty(self) -> bool:
+        return False
+
 
 class SelfDriveChain:
     """Drive an engine for a fixed number of scheduled cycles."""
@@ -232,6 +292,10 @@ def main(argv: Optional[list] = None) -> int:
     parser.add_argument("--concept-model", action="store_true")
     parser.add_argument("--skip-if-other-driver", action="store_true")
     parser.add_argument("--log-file", default=None)
+    parser.add_argument("--log-max-bytes", type=int, default=DEFAULT_LOG_MAX_BYTES,
+                        help="Roll --log-file over once it exceeds this size (0 disables).")
+    parser.add_argument("--log-backups", type=int, default=DEFAULT_LOG_BACKUPS,
+                        help="Rotated log files kept beside --log-file.")
     parser.add_argument("--cycles", type=int, default=1)
     parser.add_argument("--interval", type=float, default=0.0)
     parser.add_argument("--watch", action="store_true",
@@ -269,9 +333,8 @@ def main(argv: Optional[list] = None) -> int:
 
     log_handle = None
     if args.log_file:
-        log_path = Path(args.log_file)
-        log_path.parent.mkdir(parents=True, exist_ok=True)
-        log_handle = log_path.open("a", encoding="utf-8")
+        log_handle = RotatingLogFile(args.log_file, max_bytes=args.log_max_bytes,
+                                     backups=args.log_backups)
     try:
         with contextlib.ExitStack() as stack:
             if log_handle is not None:

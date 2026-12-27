@@ -4,8 +4,10 @@ Replaces time-driven polling with file system event triggers.
 Uses watchdog to monitor estate roots and triggers reconciliation
 cycles on relevant file system changes.
 """
+import logging
 import os
 import threading
+import time
 import warnings
 from pathlib import Path
 from typing import Callable, Optional, Set
@@ -22,6 +24,56 @@ except ImportError:
 
 from Core.events import EventBus, EventKind, Event
 from Core.autonomous_integration import AutonomousReconciliationEngine
+
+
+# Sentinel queued by EstateEventHandler.on_events_lost: the synthetic "path"
+# makes the delivery thread run one reconciliation cycle per lost batch.
+RESCAN_SENTINEL = "<events-lost:rescan>"
+
+# watchdog logs a lost-event batch on these loggers; the Windows backend is the
+# one this host uses, the inotify names keep the filter meaningful on Linux.
+WATCHDOG_OVERFLOW_LOGGERS = (
+    "watchdog.observers.read_directory_changes",
+    "watchdog.observers.inotify",
+    "watchdog.observers.inotify_c",
+)
+
+
+class EventsLostCoalescer(logging.Filter):
+    """Admit one watchdog overflow warning per cooldown window.
+
+    A recursive watch over a large tree (Root Brain) overflows the backend
+    buffer over and over, and every overflow wrote its own warning line: the
+    scheduler log reached 385 MB with no bound from ~2000 such lines repeated.
+    The loss itself is no longer dropped silently (on_events_lost schedules a
+    rescan), so the warning only has to say that losses happened and how many
+    followed inside the window.
+    """
+
+    def __init__(self, cooldown_seconds: float = 60.0, clock=time.monotonic):
+        super().__init__()
+        self.cooldown_seconds = float(cooldown_seconds)
+        self._clock = clock
+        self._last_admitted = None
+        self._suppressed = 0
+        self.total = 0
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        self.total += 1
+        now = self._clock()
+        if self._last_admitted is not None and now - self._last_admitted < self.cooldown_seconds:
+            self._suppressed += 1
+            return False
+        if self._suppressed:
+            record.msg = (
+                f"{record.getMessage()} "
+                f"({self._suppressed} more watchdog overflow warning(s) suppressed "
+                f"in the previous {self.cooldown_seconds:g}s)"
+            )
+            record.args = ()
+        self._suppressed = 0
+        self._last_admitted = now
+        return True
 
 
 class EstateDeliveryError(RuntimeError):
@@ -161,6 +213,21 @@ class EstateEventHandler(FileSystemEventHandler):
             self._pending_paths.add(str(src_path))
             self._condition.notify()
 
+    def on_events_lost(self, event) -> None:
+        """watchdog routes a lost-event batch here, never through on_any_event.
+
+        An overflow drops events for the whole watch, so the only honest
+        response is a rescan; queue the sentinel and let the delivery thread
+        run one reconciliation cycle.
+        """
+        print(f"[EventDaemon] file events lost under {getattr(event, 'src_path', '?')}; "
+              "scheduling a rescan", flush=True)
+        with self._condition:
+            if not self._accepting:
+                return
+            self._pending_paths.add(RESCAN_SENTINEL)
+            self._condition.notify()
+
 
 class EventDrivenDaemon:
     """Event-driven daemon that triggers reconciliation on file system changes."""
@@ -188,6 +255,8 @@ class EventDrivenDaemon:
         self._running = False
         self._shutdown_event = threading.Event()
         self._lifecycle_lock = threading.RLock()
+        self._overflow_coalescer: Optional[EventsLostCoalescer] = None
+        self._overflow_loggers: list = []
 
         # Ensure engine is bound to event bus
         if not self.engine.activity_enabled:
@@ -235,6 +304,22 @@ class EventDrivenDaemon:
         with self._lifecycle_lock:
             self._start()
 
+    def _install_overflow_coalescer(self):
+        self._overflow_coalescer = EventsLostCoalescer()
+        for name in WATCHDOG_OVERFLOW_LOGGERS:
+            logger = logging.getLogger(name)
+            logger.addFilter(self._overflow_coalescer)
+            self._overflow_loggers.append(logger)
+
+    def _remove_overflow_coalescer(self):
+        coalescer = self._overflow_coalescer
+        if coalescer is None:
+            return
+        for logger in self._overflow_loggers:
+            logger.removeFilter(coalescer)
+        self._overflow_loggers = []
+        self._overflow_coalescer = None
+
     def _start(self):
         """Start observation before scanning, but serialize scan and delivery."""
         if self._running:
@@ -253,6 +338,7 @@ class EventDrivenDaemon:
             on_failure=self._on_delivery_failure,
         )
         self._observer = Observer()
+        self._install_overflow_coalescer()
         for root in self.roots:
             abs_root = os.path.abspath(root)
             if os.path.exists(abs_root):
@@ -312,6 +398,7 @@ class EventDrivenDaemon:
                 if self._handler:
                     self._handler.close()
             finally:
+                self._remove_overflow_coalescer()
                 self._shutdown_event.set()
         print("[EventDaemon] Event-driven daemon stopped.")
 
