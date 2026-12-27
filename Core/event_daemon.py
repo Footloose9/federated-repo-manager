@@ -238,6 +238,7 @@ class EventDrivenDaemon:
         roots: list[str],
         debounce_seconds: float = 0.0,
         startup_scan: bool = True,
+        on_cycle: Optional[Callable] = None,
     ):
         if not WATCHDOG_AVAILABLE:
             raise RuntimeError(
@@ -249,6 +250,7 @@ class EventDrivenDaemon:
         self.roots = roots
         self.debounce_seconds = debounce_seconds
         self.startup_scan = startup_scan
+        self.on_cycle = on_cycle
 
         self._observer: Optional[Observer] = None
         self._handler: Optional[EstateEventHandler] = None
@@ -263,6 +265,15 @@ class EventDrivenDaemon:
             bind_activity = getattr(self.engine, "bind_activity", None)
             if callable(bind_activity):
                 bind_activity()
+
+    def _publish_cycle(self, result) -> None:
+        """Hand a completed cycle to the optional observer; an observer error must not stop watching."""
+        if self.on_cycle is None:
+            return
+        try:
+            self.on_cycle(result)
+        except Exception as exc:
+            print(f"[EventDaemon] on_cycle observer failed: {type(exc).__name__}: {exc}")
 
     def _on_file_changes(self, changed_paths: Set[str]):
         """Callback triggered when file changes are detected."""
@@ -289,6 +300,7 @@ class EventDrivenDaemon:
         print(f"[EventDaemon] Cycle {result.cycle} complete: {result.assessment}")
         print(f"  Synthesis count: {getattr(result, 'synthesis_count', None)}, "
               f"Evidence keys: {list(result.evidence.keys()) if result.evidence else 'none'}")
+        self._publish_cycle(result)
 
     def _on_delivery_failure(self, error, paths, remaining):
         try:
@@ -366,6 +378,7 @@ class EventDrivenDaemon:
                 print(f"[EventDaemon] Cycle {result.cycle} complete: {result.assessment}")
                 print(f"  Synthesis count: {getattr(result, 'synthesis_count', None)}, "
                       f"Evidence keys: {list(result.evidence.keys()) if result.evidence else 'none'}")
+                self._publish_cycle(result)
 
             self._handler.start()
         except BaseException as error:

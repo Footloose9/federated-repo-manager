@@ -182,6 +182,35 @@ def summarize_trend(trend_path) -> dict:
     }
 
 
+def _watch_cycle_publisher(engine, trend_path, status_path, started_at: float, cycle_before):
+    """Publish a trend observation and a status heartbeat for every watched cycle.
+
+    Watch mode runs until stopped, so a status written only at exit would always look stale;
+    it observes the same trend schema as the bounded chain.
+    """
+    chain = SelfDriveChain(engine, trend_path)
+    seen = {"cycles": 0}
+
+    def publish(result) -> None:
+        record = chain._observe(result)
+        seen["cycles"] += 1
+        _write_status(
+            status_path,
+            outcome="watching",
+            started_at=started_at,
+            cycles_requested=0,
+            cycles_run=seen["cycles"],
+            active_drivers=[],
+            cycle_before=cycle_before,
+            cycle_after=getattr(engine, "cycle_count", getattr(result, "cycle", None)),
+            measured_fidelity=record.get("measured_fidelity"),
+            proven_morphisms=record.get("proven_morphisms"),
+            error=None,
+        )
+
+    return publish
+
+
 def _other_live_drivers(own_pid: Optional[int] = None) -> list:
     """Return other Python processes already driving a live Fabrica Ultima engine.
 
@@ -220,6 +249,57 @@ def _stamp() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%S")
 
 
+def _read_status(status_path) -> dict:
+    """Previous status heartbeat, or {} when absent or unreadable."""
+    try:
+        return json.loads(Path(status_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _write_status(
+    status_path,
+    *,
+    outcome: str,
+    started_at: float,
+    cycles_requested: int,
+    cycles_run: int,
+    active_drivers: list,
+    cycle_before,
+    cycle_after,
+    measured_fidelity,
+    proven_morphisms,
+    error,
+    measured_at: Optional[float] = None,
+) -> dict:
+    """Replace the status heartbeat atomically; measured_at dates the measurement it carries."""
+    finished_at = time.time()
+    if measured_at is None and measured_fidelity is not None:
+        measured_at = finished_at
+    status = {
+        "schema": STATUS_SCHEMA,
+        "updated_at": finished_at,
+        "last_outcome": outcome,
+        "pid": os.getpid(),
+        "duration_seconds": round(max(0.0, finished_at - started_at), 6),
+        "cycles_requested": cycles_requested,
+        "cycles_run": cycles_run,
+        "active_drivers": list(active_drivers or []),
+        "cycle_before": cycle_before,
+        "cycle_after": cycle_after,
+        "measured_fidelity": measured_fidelity,
+        "proven_morphisms": proven_morphisms,
+        "measured_at": measured_at,
+        "last_error": error,
+    }
+    status_path = Path(status_path)
+    status_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = status_path.with_name(status_path.name + ".tmp")
+    tmp.write_text(json.dumps(status, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(tmp, status_path)
+    return status
+
+
 def _record_run(
     runs_path,
     status_path,
@@ -236,6 +316,7 @@ def _record_run(
     error,
     log_file,
     trend_path,
+    measured_at: Optional[float] = None,
 ) -> None:
     """Append one structured invocation record and replace the status heartbeat."""
     finished_at = time.time()
@@ -265,24 +346,20 @@ def _record_run(
     status_path.parent.mkdir(parents=True, exist_ok=True)
     with runs_path.open("a", encoding="utf-8", newline="") as handle:
         handle.write(json.dumps(record, sort_keys=True) + "\n")
-    status = {
-        "schema": STATUS_SCHEMA,
-        "updated_at": finished_at,
-        "last_outcome": outcome,
-        "pid": record["pid"],
-        "duration_seconds": record["duration_seconds"],
-        "cycles_requested": cycles_requested,
-        "cycles_run": cycles_run,
-        "active_drivers": drivers,
-        "cycle_before": cycle_before,
-        "cycle_after": cycle_after,
-        "measured_fidelity": measured_fidelity,
-        "proven_morphisms": proven_morphisms,
-        "last_error": error,
-    }
-    tmp = status_path.with_name(status_path.name + ".tmp")
-    tmp.write_text(json.dumps(status, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    os.replace(tmp, status_path)
+    _write_status(
+        status_path,
+        outcome=outcome,
+        started_at=started_at,
+        cycles_requested=cycles_requested,
+        cycles_run=cycles_run,
+        active_drivers=drivers,
+        cycle_before=cycle_before,
+        cycle_after=cycle_after,
+        measured_fidelity=measured_fidelity,
+        proven_morphisms=proven_morphisms,
+        error=error,
+        measured_at=measured_at,
+    )
 
 
 def main(argv: Optional[list] = None) -> int:
@@ -352,13 +429,22 @@ def main(argv: Optional[list] = None) -> int:
                     print(f"[{_stamp()}] skipped: active live driver(s): {active}", flush=True)
                     outcome = "skipped"
                     active_drivers = list(active)
+                    # A skip measured nothing; carrying the prior measurement keeps the
+                    # heartbeat from reading as fidelity 0/None when another driver holds the estate.
+                    prior = _read_status(status_path)
+                    kept_fidelity = prior.get("measured_fidelity")
+                    kept_at = prior.get("measured_at")
+                    if kept_at is None and kept_fidelity is not None:
+                        kept_at = prior.get("updated_at")
                     _record_run(
                         runs_path, status_path,
                         outcome=outcome, started_at=started_at,
                         cycles_requested=args.cycles, cycles_run=0,
                         active_drivers=active_drivers, cycle_before=None, cycle_after=None,
-                        measured_fidelity=None, proven_morphisms=None, error=None,
+                        measured_fidelity=kept_fidelity,
+                        proven_morphisms=prior.get("proven_morphisms"), error=None,
                         log_file=args.log_file, trend_path=args.trend,
+                        measured_at=kept_at,
                     )
                     recorded = True
                     return 0
@@ -414,8 +500,10 @@ def main(argv: Optional[list] = None) -> int:
                             watch_roots.append(ar)
                     print(f"[{_stamp()}] self_drive watch pid={os.getpid()} roots={watch_roots}",
                           flush=True)
-                    daemon = EventDrivenDaemon(engine=engine, roots=watch_roots,
-                                               startup_scan=True)
+                    daemon = EventDrivenDaemon(
+                        engine=engine, roots=watch_roots, startup_scan=True,
+                        on_cycle=_watch_cycle_publisher(
+                            engine, args.trend, status_path, started_at, cycle_before))
                     daemon.run_forever()
                     summary = {
                         "mode": "watch",
