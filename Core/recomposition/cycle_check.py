@@ -29,6 +29,7 @@ when a criterion is still red, or when a stale suite needs a re-run.
 from __future__ import annotations
 
 import argparse
+import atexit
 import json
 import os
 import sqlite3
@@ -40,9 +41,10 @@ from pathlib import Path
 
 REPO_DEFAULT = Path(r"C:/Users/iamhu/FabricaUltima")
 LOG_DEFAULT = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/cycle_check.jsonl")
+LOCK_DEFAULT = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/cycle.lock")
 WITNESS_KEY = r"C:/Users/iamhu/AppData/Local/FabricaUltima/witness/keys/laptop_signer.pem"
 MAX_PENDING_PER_TICK = 30
-STEWARD_MAX_STEPS = 6
+STEWARD_MAX_STEPS = 4
 STALE_NAG_S = 600
 QUIET_S = 300
 SUBPROCESS_TIMEOUT = 420
@@ -245,10 +247,90 @@ def _last_log(log_path: Path) -> dict:
         return {}
 
 
+class _CycleLock:
+    """Cross-process single-writer lock for the protocol cycle.
+
+    The 30-minute tick and the event pulse drive the same repairs; without a
+    lock they could interleave ledger/anchor writes. It lives outside the
+    estate so a cycle cannot mint a ledger occurrence of itself. The holder's
+    process start time is stored so a recycled PID cannot look like a live
+    holder (which would wedge every cycle until that PID exited).
+    """
+
+    def __init__(self, path: Path):
+        self.path = path
+        self.fh = None
+
+    @staticmethod
+    def _create_time(pid: int) -> float:
+        try:
+            import psutil  # noqa: PLC0415
+            return float(psutil.Process(pid).create_time())
+        except Exception:
+            return 0.0
+
+    @classmethod
+    def _alive(cls, pid: int, create: float = 0.0) -> bool:
+        if pid <= 0:
+            return False
+        try:
+            import psutil  # noqa: PLC0415
+        except ImportError:
+            return True
+        if not psutil.pid_exists(pid):
+            return False
+        if not create:
+            return True
+        try:
+            return abs(psutil.Process(pid).create_time() - create) < 2.0
+        except Exception:
+            return False
+
+    def acquire(self, tries: int = 6, delay: float = 0.25) -> bool:
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            return False
+        for _ in range(tries):
+            try:
+                self.fh = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(self.fh, f"{os.getpid()}\n{self._create_time(os.getpid())}\n".encode())
+                return True
+            except FileExistsError:
+                try:
+                    raw = self.path.read_text(encoding="utf-8").splitlines()
+                    pid = int(raw[0] or 0)
+                    create = float(raw[1]) if len(raw) > 1 else 0.0
+                except (ValueError, IndexError):
+                    pid, create = 0, 0.0
+                if self._alive(pid, create):
+                    time.sleep(delay)
+                    continue
+                try:
+                    self.path.unlink()
+                except OSError:
+                    pass
+        return False
+
+    def release(self) -> None:
+        if self.fh is not None:
+            try:
+                os.close(self.fh)
+            except OSError:
+                pass
+            self.fh = None
+        try:
+            self.path.unlink()
+        except OSError:
+            pass
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", default=str(REPO_DEFAULT))
     ap.add_argument("--log", default=str(LOG_DEFAULT))
+    ap.add_argument("--lock", default=str(LOCK_DEFAULT),
+                    help="writer lock path (outside the estate)")
     ap.add_argument("--dry-run", action="store_true", help="report only, write nothing")
     ap.add_argument("--max-pending", type=int, default=MAX_PENDING_PER_TICK)
     ap.add_argument("--max-steps", type=int, default=STEWARD_MAX_STEPS)
@@ -262,6 +344,17 @@ def main() -> int:
         sys.path.insert(0, str(root))
     log_path = Path(args.log)
     started = _now()
+    lock = None if args.dry_run else _CycleLock(Path(args.lock))
+    if lock is not None and not lock.acquire():
+        # Another cycle (tick or pulse) owns the writer; the next one covers it
+        _log({"ts": started, "busy": True, "repairs": [], "pending": {},
+              "steward": {}, "anchor": {}, "trace_gap": {}, "output": "",
+              "lock_busy": True}, log_path)
+        if args.verbose:
+            print("busy: another cycle holds the writer lock; skipped")
+        return 0
+    if lock is not None:
+        atexit.register(lock.release)
     tick: dict = {"ts": started, "busy": False, "repairs": [], "pending": {}, 
                   "steward": {}, "anchor": {}, "trace_gap": {}, "output": ""}
 
@@ -288,7 +381,9 @@ def main() -> int:
     needs = [n.get("action") for n in (steward_before.get("needs") or [])]
     # the suite action sits 5th in ACTIONS; cap at 4 steps when it is a need so a
     # tick can never start it
-    steward_steps = 4 if "suite" in needs else args.max_steps
+    # the suite sits 5th in ACTIONS; 4 steps makes it unreachable, so the
+    # tick can never start an unattended suite regardless of the needs
+    steward_steps = min(args.max_steps, 4)
     tick["steward"] = {
         "fresh": steward_before.get("fresh"), "ok": steward_before.get("ok"),
         "converged": steward_before.get("converged"), "needs": needs,
@@ -319,16 +414,23 @@ def main() -> int:
         tick["output"] = ""  # the suite is only briefly stale; the nag thresholds below decide when it matters
 
     if not args.dry_run:
-        rc, out = _run_cli(root, "steward", "--action", "run", "--max-steps", str(steward_steps), timeout=SUBPROCESS_TIMEOUT)
-        try:
-            data = json.loads(out[out.index("{"):])
-            tick["repairs"].append(f"steward rc={rc} converged={data.get('converged')}" + ("" if rc == 0 else f" :: {_snippet(out)}"))
-        except ValueError:
-            tick["repairs"].append(f"steward rc={rc} (no json)" + ("" if rc == 0 else f" :: {_snippet(out)}"))
+        if "suite" in needs:
+            # the steward action list includes the suite, so even a bounded
+            # steward run can start it; run the non-suite needs directly
+            # and leave the suite to the owner's quiet window
+            needs = _run_quick_actions(root, needs, tick)
+        else:
+            rc, out = _run_cli(root, "steward", "--action", "run", "--max-steps", str(steward_steps), timeout=SUBPROCESS_TIMEOUT)
+            try:
+                data = json.loads(out[out.index("{"):])
+                tick["repairs"].append(f"steward rc={rc} converged={data.get('converged')}" + ("" if rc == 0 else f" :: {_snippet(out)}"))
+            except ValueError:
+                tick["repairs"].append(f"steward rc={rc} (no json)" + ("" if rc == 0 else f" :: {_snippet(out)}"))
 
-    # a second bounded pass covers needs that appeared while the first was running;
-    # the steward is capped at 4 steps when the suite is a need (it sits 5th in
-    # ACTIONS), and any non-suite need left over is run directly instead
+    # a second bounded pass covers needs that appeared while the first was
+    # running; when the suite is a need the steward is not run at all (its
+    # action list includes the suite), so leftover non-suite needs go
+    # through their direct CLIs and the suite need is reported, not started
     steward_after = _steward_state(root)
     needs_after = [n.get("action") for n in (steward_after.get("needs") or [])]
     tick["steward"].update({
