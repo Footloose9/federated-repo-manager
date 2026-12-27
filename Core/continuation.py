@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import json
+import os
 import re
 import subprocess
 import sys
@@ -342,6 +343,58 @@ def write_now(path: Path = NOW_PATH, repo: Path = REPO, *,
             "bytes": len(text), "state": state}
 
 
+ANCHOR_NOTE = "continuation: Knowledge/NOW.md regenerated"
+
+
+def _owner_key_path() -> Path | None:
+    """Owner signing key used to keep the anchor chain current after NOW.md is
+    regenerated.
+
+    ``FABRICA_WITNESS_KEY`` wins; otherwise the first key file under the
+    witness state dir's ``keys/`` whose key_id is pinned in the owner keystore
+    (``owner_keys.json``) is used.  A key that is not pinned is never chosen.
+    """
+    env = os.environ.get("FABRICA_WITNESS_KEY")
+    if env:
+        p = Path(env)
+        return p if p.is_file() else None
+    try:
+        from Core.recomposition import witness
+        state = witness.default_state_path()
+        store = witness.load_owner_keys(state) or {}
+        keys_dir = state.parent / "keys"
+        if not store or not keys_dir.is_dir():
+            return None
+        for cand in sorted(keys_dir.glob("*.pem")):
+            try:
+                signer = witness.load_owner_signer(str(cand))
+            except Exception:
+                continue
+            if getattr(signer, "key_id", None) in store:
+                return cand
+    except Exception:
+        return None
+    return None
+
+
+def _anchor_now_md(note: str = ANCHOR_NOTE) -> dict | None:
+    """Record a signed owner anchor after NOW.md changes, so the pinned note
+    (anchor material field ``now_md_sha256``) never leaves the chain DRIFTED.
+
+    Returns None when no pinned owner key is available; an anchor refusal
+    (e.g. REGRESSION, KEY_UNREADABLE) is reported as ``{"error": ...}`` and
+    never blocks the note itself.
+    """
+    key = _owner_key_path()
+    if key is None:
+        return None
+    from Core.recomposition import witness
+    try:
+        return witness.record_anchor(note=note, key_path=str(key))
+    except Exception as exc:
+        return {"error": str(exc)[:200]}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Regenerate Knowledge/NOW.md from observed state")
     ap.add_argument("--print", dest="to_stdout", action="store_true",
@@ -353,8 +406,17 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.write(render(observe_state(REPO), read_active_block(target)))
         return 0
     res = write_now(target)
-    print(json.dumps({"path": res["path"], "active_preserved": res["active_preserved"],
-                      "bytes": res["bytes"]}, indent=2))
+    out = {"path": res["path"], "active_preserved": res["active_preserved"],
+           "bytes": res["bytes"]}
+    # NOW.md is pinned in the witness anchor material (now_md_sha256): refresh
+    # the signed anchor as part of the same regeneration so the chain does not
+    # sit DRIFTED until someone remembers to anchor by hand.  Only the real
+    # repository note is anchored, never a --path scratch copy.
+    if target.resolve() == NOW_PATH.resolve():
+        anchor = _anchor_now_md()
+        if anchor is not None:
+            out["anchor"] = anchor
+    print(json.dumps(out, indent=2))
     return 0
 
 

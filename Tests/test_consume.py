@@ -21,6 +21,7 @@ class ConsumptionTests(unittest.TestCase):
 
     def _w(self, rel, text):
         p = self.repo / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
         return rel
 
@@ -95,6 +96,56 @@ class ConsumptionTests(unittest.TestCase):
         self.assertEqual(st["pending"], 0)
         self.assertEqual(st["terms_with_capability"], 1)
         self.assertEqual(st["terms_without_capability"], ["INTEGRITY"])
+
+    def test_live_modules_reads_working_tree_including_untracked(self):
+        self._w("Core/a.py", "x=1\n")
+        self._w("Core/sub/b.py", "y=1\n")
+        self._w("Core/_retired_mirrors/old.py", "z=1\n")
+        (self.repo / "Core" / "__pycache__").mkdir(exist_ok=True)
+        (self.repo / "Core" / "__pycache__" / "junk.py").write_text("j=1\n", encoding="utf-8")
+        self.assertEqual(consume.live_modules(self.repo), ["Core/a.py", "Core/sub/b.py"])
+
+    def test_imported_module_is_retain_active_not_orphan(self):
+        m_imp = self._w("Core/uses.py", "import Core.helper\n")
+        m_dep = self._w("Core/helper.py", "def h():\n    return 1\n")
+        got = {r["path"]: r for r in self._run([m_imp, m_dep], [])}
+        self.assertEqual(got[m_dep]["disposition"], "retain_active")
+        self.assertEqual(got[m_dep]["imported_by"], ["Core/uses.py"])
+        self.assertTrue(got[m_dep]["has_import_reference"])
+        self.assertEqual(got[m_imp]["disposition"], "orphan_candidate")
+
+    def test_relative_import_and_test_import_are_import_references(self):
+        (self.repo / "Core" / "pkg").mkdir()
+        (self.repo / "Core" / "pkg" / "__init__.py").write_text("", encoding="utf-8")
+        (self.repo / "Core" / "pkg" / "leaf.py").write_text("v=1\n", encoding="utf-8")
+        (self.repo / "Core" / "pkg" / "user.py").write_text("from . import leaf\n", encoding="utf-8")
+        (self.repo / "Tests").mkdir(exist_ok=True)
+        (self.repo / "Tests" / "test_x.py").write_text("from Core import onlytested\n", encoding="utf-8")
+        self._w("Core/onlytested.py", "w=1\n")
+        self._w("Core/lonely.py", "w=2\n")
+        idx = consume.import_index(self.repo)
+        self.assertIn("Core/pkg/user.py", idx["Core/pkg/leaf.py"])
+        self.assertIn("Tests/test_x.py", idx["Core/onlytested.py"])
+        self.assertNotIn("Core/lonely.py", idx)
+
+    def test_rule_change_reclassifies_unchanged_module(self):
+        m = self._w("Core/a.py", "x=1\n")
+        (first,) = self._run([m], [])
+        self.assertEqual(first["rule"], consume.RULE_VERSION)
+        rows = [dict(r) for r in self.store.rows]
+        rows[-1].pop("rule")
+        rows[-1].pop("imported_by", None)
+        rows[-1]["disposition"] = "orphan_candidate"
+        self.store_path.write_text("\n".join(__import__("json").dumps(r) for r in rows) + "\n", encoding="utf-8")
+        store2 = consume.Store(self.store_path)
+        self.assertEqual(consume.pending(self.repo, store2), [m])
+        with mock.patch.object(consume, "live_modules", return_value=[m]), \
+             mock.patch.object(consume, "_terms", return_value=[]):
+            rec = consume.step(self.repo, store2)
+            self.assertEqual(rec["disposition"], "orphan_candidate")
+            self.assertEqual(rec["rule"], consume.RULE_VERSION)
+            self.assertIn("rules r1 -> " + consume.RULE_VERSION, rec["basis"])
+            self.assertIsNone(consume.step(self.repo, store2))
 
 
 if __name__ == "__main__":

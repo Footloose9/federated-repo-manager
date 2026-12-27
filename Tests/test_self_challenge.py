@@ -431,6 +431,22 @@ class SelfChallengeTests(unittest.TestCase):
             self.assertEqual(printed[-1]["error"], "LocalRouteError")
             self.assertIn("unreachable", printed[-1]["detail"])
 
+    def test_trace_gap_snapshot_is_not_a_freshness_input(self):
+        """trace_gap.json is a verification OUTPUT that itself reads this loop's
+        freshness (godmode self_challenge_loop).  Hashing it as an input made
+        every trace-gap run invalidate the snapshot it had just verified."""
+        self.assertNotIn("engine_state/trace_gap.json", sc.INPUTS)
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            _fixture(tmp)
+            snap = sc.run(tmp)
+            self.assertTrue(snap["ok"], snap.get("review"))
+            self.assertTrue(sc.status(tmp)["fresh"])
+            tg = tmp / "engine_state" / "trace_gap.json"
+            tg.write_text(tg.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+            self.assertTrue(sc.status(tmp)["fresh"],
+                            "a changed trace-gap snapshot must not stale the challenge loop")
+
     def test_lexicon_term_pins_engine_file(self):
         from Core.recomposition import lexicon
         st = lexicon.Store(str(REPO / "engine_state" / "lexicon.jsonl"), create=False)

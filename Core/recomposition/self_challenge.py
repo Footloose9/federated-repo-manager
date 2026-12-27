@@ -62,9 +62,16 @@ LOCAL_PREFIX = "local:"
 LOCAL_MAX_MODELS = 2
 LOCAL_MAX_TASKS = 4
 LOCAL_NUM_PREDICT = 48
+# Freshness inputs of the challenge loop.  ``engine_state/trace_gap.json`` is
+# deliberately NOT here: the trace-gap snapshot is a verification OUTPUT that
+# itself reads this loop's freshness (godmode ``self_challenge_loop`` ->
+# ``self_challenge.status()['fresh']``).  Hashing it here made every trace-gap
+# run that changed its snapshot invalidate the very loop freshness that the
+# run had just verified (self_challenge -> trace_gap -> self_challenge churn).
+# The loop actually consumes the lexicon (definition pins); proof / math /
+# physics snapshots stay as upstream estate inputs.
 INPUTS = ("engine_state/lexicon.jsonl", "engine_state/proof.json",
-          "engine_state/math_bridge.json", "engine_state/physics_surface.json",
-          "engine_state/trace_gap.json")
+          "engine_state/math_bridge.json", "engine_state/physics_surface.json")
 # (path, role in this loop) — every one is a real estate artifact consumed by the loop
 ASSETS = (
     ("Core/recomposition/self_challenge.py", "loop engine (professor/students/playoff/cheater)"),
