@@ -132,7 +132,8 @@ def _make_doc(env, *, epoch=3, issued=None, root=None, challenge=None, payloads=
             doc = _build(bound)
             reg = policy_floor.parse_registry(doc['reg'], root_anchor=gate.load_root_anchor()[3],
                                               require_phone_for_tier2=True)
-        rv = quorum.verify_quorum(reg, doc['challenge'], doc['bundles'], tier='tier2')
+        tier = 'tier2' if any(w.get('vertex') == 'phone' for w in witnesses) else 'tier_local'
+        rv = quorum.verify_quorum(reg, doc['challenge'], doc['bundles'], tier=tier)
         doc['round_digest'] = rv.round_digest
         # P3: when the phone is in the round, attach the phone-signed round log
         # binding this round id to the phone checkpoint digest.

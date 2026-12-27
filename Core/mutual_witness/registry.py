@@ -23,6 +23,10 @@ ROOT_TYPES = ("hardware", "software")
 _TOP = {"schema", "policy", "witnesses", "sig"}
 _TOP_V2 = {"schema", "epoch", "policy", "witnesses", "root_sigs"}
 _POLICY = {"threshold", "min_hardware_domains", "require_hw_endorsement"}
+# Tier declarations (P1): Tier-2 is the protected-action barrier and requires the
+# owner phone; Tier-1 is routine refresh and may run laptop + pi5 without it.
+_TIER_KEYS = {"tier1_threshold", "tier1_min_hardware_domains", "tier2_require_phone"}
+_POLICY_TIERED = _POLICY | _TIER_KEYS
 
 
 @dataclass(frozen=True)
@@ -98,6 +102,30 @@ class Policy:
     threshold: int
     min_hardware_domains: int
     require_hw_endorsement: bool = False
+    tier1_threshold: int = None
+    tier1_min_hardware_domains: int = None
+    tier2_require_phone: bool = None
+
+    def tier_limits(self, tier):
+        """Return (threshold, min_hardware_domains, phone_required) for a tier.
+
+        tier None keeps the historical single-tier reading of the policy.
+        """
+        if tier == "tier1":
+            thr = self.tier1_threshold if self.tier1_threshold is not None else self.threshold
+            hw = self.tier1_min_hardware_domains
+            if hw is None:
+                hw = min(1, self.min_hardware_domains)
+            return thr, hw, False
+        if tier == "tier2":
+            return self.threshold, self.min_hardware_domains, True
+        if tier == "tier_local":
+            # Non-phone protected-local tier: same main threshold and hardware
+            # floor as tier2, but the owner phone is not required. The neutral
+            # pi5 witness remains mandatory when fewer than 3 hardware domains
+            # are present, so laptop + Pi enforce protected local effects.
+            return self.threshold, self.min_hardware_domains, False
+        return self.threshold, self.min_hardware_domains, False
 
 
 class Registry:
@@ -138,6 +166,17 @@ class Registry:
 
     def domains(self):
         return sorted({r.fault_domain for r in self.records})
+
+    def domain_root_type(self, domain: str) -> str:
+        """A fault domain is a hardware domain only if every record in it is
+        hardware-rooted.  A domain that mixes a hardware key with a software
+        key (the laptop: software vertex + TPM vertex) is one physical host and
+        counts as a single software domain, never as hardware."""
+        kinds = {r.root_type for r in self.records if r.fault_domain == domain}
+        return "hardware" if kinds == {"hardware"} else "software"
+
+    def hardware_domains(self):
+        return sorted(d for d in self.domains() if self.domain_root_type(d) == "hardware")
 
 
 def _validate_record(w, by_key_id, seen_vertices, require_hw_endorsement=False):
@@ -247,7 +286,10 @@ def parse_registry(reg, root_pub_raw: bytes = None, *,
                    root_anchor: RootAnchor = None,
                    minimum_epoch: int = None,
                    minimum_hw_domains: int = None,
-                   require_hw_endorsement: bool = None) -> Registry:
+                   require_hw_endorsement: bool = None,
+                   minimum_tier1_domains: int = None,
+                   minimum_tier1_hw_domains: int = None,
+                   require_phone_for_tier2: bool = None) -> Registry:
     """Verify a registry under an out-of-band root anchor and policy floor.
 
     ``minimum_epoch`` and the two policy floor arguments model the verifier's
@@ -262,8 +304,9 @@ def parse_registry(reg, root_pub_raw: bytes = None, *,
 
     pol = reg["policy"]
     if type(pol) is not dict or set(pol) not in (
-            _POLICY - {"require_hw_endorsement"}, _POLICY):
+            _POLICY - {"require_hw_endorsement"}, _POLICY, _POLICY_TIERED):
         raise RegistryInvalid("policy_fields")
+    tiered = set(pol) == _POLICY_TIERED
     req = pol.get("require_hw_endorsement", False)
     if type(req) is not bool:
         raise RegistryInvalid("policy_types")
@@ -272,6 +315,16 @@ def parse_registry(reg, root_pub_raw: bytes = None, *,
     threshold, hw = pol["threshold"], pol["min_hardware_domains"]
     if threshold < 1 or hw < 0 or hw > threshold:
         raise RegistryInvalid("policy_range")
+    t1thr = t1hw = t2phone = None
+    if tiered:
+        t1thr, t1hw = pol["tier1_threshold"], pol["tier1_min_hardware_domains"]
+        t2phone = pol["tier2_require_phone"]
+        if type(t2phone) is not bool:
+            raise RegistryInvalid("policy_types")
+        if not (_is_int(t1thr) and _is_int(t1hw)):
+            raise RegistryInvalid("policy_types")
+        if not (1 <= t1thr <= threshold) or not (0 <= t1hw <= min(t1thr, hw)):
+            raise RegistryInvalid("policy_range_tier1")
 
     # Verifier-pinned floors: the registry cannot lower these by its own sig.
     if minimum_epoch is not None:
@@ -289,6 +342,25 @@ def parse_registry(reg, root_pub_raw: bytes = None, *,
             raise RegistryInvalid("require_hw_endorsement_argument")
         if require_hw_endorsement and not req:
             raise RegistryInvalid("policy_ratchet_require_hw_endorsement")
+    if require_phone_for_tier2 is not None:
+        if type(require_phone_for_tier2) is not bool:
+            raise RegistryInvalid("require_phone_for_tier2_argument")
+        if require_phone_for_tier2 and not tiered:
+            raise RegistryInvalid("policy_ratchet_require_phone_for_tier2")
+        if require_phone_for_tier2 and not t2phone:
+            raise RegistryInvalid("policy_ratchet_require_phone_for_tier2")
+    if tiered:
+        # Cannot lower the tier floors once any tiered registry is observed.
+        if minimum_tier1_domains is not None:
+            if type(minimum_tier1_domains) is not int or minimum_tier1_domains < 0:
+                raise RegistryInvalid("minimum_tier1_domains_argument")
+            if t1thr < minimum_tier1_domains:
+                raise RegistryInvalid("policy_ratchet_tier1_threshold")
+        if minimum_tier1_hw_domains is not None:
+            if type(minimum_tier1_hw_domains) is not int or minimum_tier1_hw_domains < 0:
+                raise RegistryInvalid("minimum_tier1_hw_domains_argument")
+            if t1hw < minimum_tier1_hw_domains:
+                raise RegistryInvalid("policy_ratchet_tier1_hw_domains")
 
     ws = reg["witnesses"]
     if type(ws) is not list or not ws:
@@ -326,20 +398,29 @@ def parse_registry(reg, root_pub_raw: bytes = None, *,
         if len(chain) > 1 and chain[-1]["valid_seq_to"] is None and chain[-2]["valid_seq_to"] is None:
             raise RegistryInvalid("chain_overlap:" + vertex)
 
-    # one fault domain must not mix hardware and software roots
+    # A tiered registry may place several vertices of one physical host in one
+    # fault domain (laptop software key + laptop TPM key).  Mixed domains are
+    # software-only for hardware counting: only an all-hardware domain counts
+    # as a hardware domain.  Legacy registries stay strict.
     kinds = {}
     for r in records:
-        if kinds.setdefault(r.fault_domain, r.root_type) != r.root_type:
-            raise RegistryInvalid("domain_root_type_mixed:" + r.fault_domain)
+        kinds.setdefault(r.fault_domain, set()).add(r.root_type)
+    if not tiered:
+        for d, k in kinds.items():
+            if len(k) > 1:
+                raise RegistryInvalid("domain_root_type_mixed:" + d)
+    hw_domains = {d for d, k in kinds.items() if k == {"hardware"}}
 
-    domains = {r.fault_domain for r in records}
-    hw_domains = {r.fault_domain for r in records if r.root_type == "hardware"}
+    domains = set(kinds)
     if threshold > len(domains):
         raise RegistryInvalid("threshold_exceeds_domains")
     if hw > len(hw_domains):
         raise RegistryInvalid("hardware_domains_insufficient")
+    if tiered and t1thr > len(domains):
+        raise RegistryInvalid("tier1_threshold_exceeds_domains")
 
-    return Registry(unsigned, records, Policy(threshold, hw, req), epoch=epoch)
+    return Registry(unsigned, records,
+                    Policy(threshold, hw, req, t1thr, t1hw, t2phone), epoch=epoch)
 
 
 def build_registry(root_signer, policy: dict, entries) -> dict:
@@ -380,6 +461,9 @@ def build_registry(root_signer, policy: dict, entries) -> dict:
             ("threshold", policy["threshold"]),
             ("min_hardware_domains", policy["min_hardware_domains"]),
             ("require_hw_endorsement", policy.get("require_hw_endorsement")),
+            ("tier1_threshold", policy.get("tier1_threshold")),
+            ("tier1_min_hardware_domains", policy.get("tier1_min_hardware_domains")),
+            ("tier2_require_phone", policy.get("tier2_require_phone")),
         ) if v is not None},
         "witnesses": witnesses,
     }
@@ -438,6 +522,9 @@ def build_threshold_registry(root_signers, root_threshold: int, epoch: int,
             ("threshold", policy["threshold"]),
             ("min_hardware_domains", policy["min_hardware_domains"]),
             ("require_hw_endorsement", policy.get("require_hw_endorsement")),
+            ("tier1_threshold", policy.get("tier1_threshold")),
+            ("tier1_min_hardware_domains", policy.get("tier1_min_hardware_domains")),
+            ("tier2_require_phone", policy.get("tier2_require_phone")),
         ) if v is not None},
         "witnesses": _build_witness_entries(entries),
     }

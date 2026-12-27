@@ -9,7 +9,22 @@ A round is accepted only if every one of these holds (fail-closed):
      (rollback / fork / replay refused);
   5. the bundles cover at least `threshold` distinct fault domains as
      recorded in the root-signed registry, and at least
-     `min_hardware_domains` of those domains have root_type "hardware";
+     `min_hardware_domains` of those domains are all-hardware domains (a fault
+     domain that mixes a hardware and a software key, e.g. the laptop's
+     software key plus its TPM key, is ONE physical host and counts as a
+     software domain only -- hardware is counted per physical host, never per
+     key); when fewer than 3 hardware domains are present, the neutral vertex
+     "pi5" must be one of them (`neutral_witness_required:pi5`) -- for the
+     legacy single tier this applies when min_hardware_domains >= 2;
+     with `tier="tier1"` (routine refresh) the registry's tier1_threshold /
+     tier1_min_hardware_domains apply and the phone is optional;
+     with `tier="tier2"` (high-risk protected effects) the main threshold
+     applies and the owner phone MUST be present as a hardware-rooted witness
+     (`phone_witness_required:tier2`);
+     with `tier="tier_local"` (protected local effects) the same main
+     threshold and hardware floor apply, but the owner phone is optional; the
+     neutral pi5 witness still anchors hardware when fewer than 3 hardware
+     domains are present, so the laptop and Pi enforce without the phone;
   6. every bundle is cosigned in this round by another bundle's vertex from
      a different fault domain, and the cosignature names this exact signed
      checkpoint (digest, vertex, seq) and that cosigner's own seq this round.
@@ -29,6 +44,7 @@ from .errors import (ChallengeMismatch, CosignatureInvalid, CosignatureMissing,
                      DuplicateVertex, QuorumNotMet, TypeValidationError)
 
 BUNDLE_KEYS = {"checkpoint", "payload", "cosignatures"}
+NEUTRAL_VERTEX = "pi5"
 
 
 @dataclass(frozen=True)
@@ -39,15 +55,21 @@ class QuorumRound:
     domains: tuple
     hardware_domains: tuple
     round_digest: str
+    tier: str = None
 
 
-def verify_quorum(reg, challenge, bundles, state=None, commit=False) -> QuorumRound:
+TIERS = (None, "tier1", "tier2", "tier_local")
+
+
+def verify_quorum(reg, challenge, bundles, state=None, commit=False, tier=None) -> QuorumRound:
     if not is_challenge(challenge):
         raise TypeValidationError("round_challenge")
     if type(bundles) not in (list, tuple) or not bundles:
         raise TypeValidationError("round_bundles")
     if commit and state is None:
         raise TypeValidationError("commit_without_state")
+    if tier not in TIERS:
+        raise TypeValidationError("round_tier")
 
     views = {}
     digests = {}
@@ -71,13 +93,22 @@ def verify_quorum(reg, challenge, bundles, state=None, commit=False) -> QuorumRo
     domains = {}
     for v, view in views.items():
         domains.setdefault(view.fault_domain, []).append(v)
-    hw_domains = sorted(d for d in domains if reg.root_type_of(domains[d][0]) == "hardware")
+    hw_domains = sorted(d for d in domains if reg.domain_root_type(d) == "hardware")
 
-    if len(domains) < reg.policy.threshold:
-        raise QuorumNotMet("domains=%d<threshold=%d" % (len(domains), reg.policy.threshold))
-    if len(hw_domains) < reg.policy.min_hardware_domains:
+    thr, min_hw, phone_required = reg.policy.tier_limits(tier)
+    if len(domains) < thr:
+        raise QuorumNotMet("domains=%d<threshold=%d" % (len(domains), thr))
+    if len(hw_domains) < min_hw:
         raise QuorumNotMet("hardware_domains=%d<required=%d" % (
-            len(hw_domains), reg.policy.min_hardware_domains))
+            len(hw_domains), min_hw))
+    if phone_required:
+        pv = views.get("phone")
+        if pv is None or pv.root_type != "hardware" or pv.fault_domain != "phone":
+            raise QuorumNotMet("phone_witness_required:tier2")
+    if (tier is not None or min_hw >= 2) and len(hw_domains) < 3:
+        hw_vertices = {v for d in hw_domains for v in domains[d]}
+        if NEUTRAL_VERTEX not in hw_vertices:
+            raise QuorumNotMet("neutral_witness_required:" + NEUTRAL_VERTEX)
     if reg.policy.require_hw_endorsement:
         missing = sorted(v for v, view in views.items()
                          if view.root_type == "hardware" and not view.hardware_endorsed)
@@ -125,7 +156,7 @@ def verify_quorum(reg, challenge, bundles, state=None, commit=False) -> QuorumRo
     return QuorumRound(
         challenge=challenge, approved=True, vertices=tuple(sorted(views)),
         domains=tuple(sorted(domains)), hardware_domains=tuple(hw_domains),
-        round_digest=round_digest)
+        round_digest=round_digest, tier=tier)
 
 
 def make_bundle(checkpoint: dict, payload, cosignatures) -> dict:
