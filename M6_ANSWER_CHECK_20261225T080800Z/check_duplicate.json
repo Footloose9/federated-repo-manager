@@ -1,0 +1,28 @@
+{
+  "answer_lines": 12,
+  "authority_effect": "NONE",
+  "bundle_id": "M6-RESIDENT-ANSWER-CHECK-ACCEPT-20261225",
+  "bundle_sha256": "73a0b96dbd46debc79da7bab71a3162f655d82d412f634eb08ec17d498b1d31e",
+  "checked_at": "2026-12-25T08:11:46Z",
+  "contract": "FABRICA_ANSWER_CHECK_V1",
+  "covered_fact_ids": [
+    "F1",
+    "F2"
+  ],
+  "duplicate_lines": [
+    "The deterministic layer pins the fact wording.",
+    "The local model answer is a hypothesis, not proof."
+  ],
+  "epistemic_state": "EXACT_RENDERING_CHECK",
+  "exchange_sha256": "8c1b51cd19efc3e4f35882ed1e4157cf0f10f0415d90547f4072af209fb3b925",
+  "interpretation": "deterministic exact-line check; acceptance is rendering-only, not truth and not authority",
+  "missing_fact_ids": [],
+  "model": "g2-1b",
+  "outcome": "REJECT",
+  "provider": "llama_cpp",
+  "reason": "DUPLICATE_LINES",
+  "required_covered": 2,
+  "required_total": 2,
+  "response_sha256": "8c1b51cd19efc3e4f35882ed1e4157cf0f10f0415d90547f4072af209fb3b925",
+  "unsupported_lines": []
+}

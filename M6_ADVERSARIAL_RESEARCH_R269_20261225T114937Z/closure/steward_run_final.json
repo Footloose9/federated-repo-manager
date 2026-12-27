@@ -1,0 +1,11 @@
+{
+  "actions": [],
+  "actions_failed": 110,
+  "actions_ok": 277,
+  "authority_effect": "NONE",
+  "converged": true,
+  "digest": "bd2dedda003f258415318b9ac8584bb44be5cec3f0c5a475c624a62c9a27285b",
+  "engine": "SELF_DRIVE_STEWARD_R001",
+  "escalations": [],
+  "needs_after": []
+}

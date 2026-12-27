@@ -1,0 +1,12 @@
+{
+ "revision": 6,
+ "state": "DERIVED",
+ "proof": {
+  "obligations": [],
+  "status": "CORE_ATTESTED"
+ },
+ "core_sha256": "f171fb8354f246d0742a9c878169436b77d73b3c10eca04a67bcfae60900a061",
+ "verify_ok": true,
+ "stale_definitions": null,
+ "stale_edges": 0
+}

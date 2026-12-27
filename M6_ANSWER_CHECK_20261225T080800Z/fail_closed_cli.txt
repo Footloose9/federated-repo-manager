@@ -1,0 +1,16 @@
+--- verify without bundle ---
+{
+  "error": "bundle and bundle-sha256 are required"
+}
+RC=2
+--- check without exchange-sha256 ---
+{
+  "error": "exchange-sha256 is required for check"
+}
+RC=2
+--- verify with wrong bundle pin ---
+{
+  "detail": "bundle_digest_mismatch",
+  "error": "BundleError"
+}
+RC=2

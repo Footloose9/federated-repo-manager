@@ -1,0 +1,7 @@
+usage: python -B -m Core.recomposition self-challenge [-h]
+                                                      [--action {status,run}]
+                                                      [--local]
+                                                      [--local-model LOCAL_MODEL]
+                                                      [--local-url LOCAL_URL]
+                                                      [--local-provider {ollama,llama_cpp}]
+python -B -m Core.recomposition self-challenge: error: argument --action: invalid choice: 'continuation' (choose from 'status', 'run')

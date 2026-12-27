@@ -1,0 +1,114 @@
+{
+  "actions": [
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    }
+  ],
+  "actions_failed": 110,
+  "actions_ok": 240,
+  "authority_effect": "NONE",
+  "converged": false,
+  "digest": "da92fce2bc19d128b35f3ebfa2c1ef8aedabdf0e75df543d219a4aed1a7e6aff",
+  "engine": "SELF_DRIVE_STEWARD_R001",
+  "escalations": [],
+  "needs_after": [
+    "decide_pending_pieces"
+  ]
+}

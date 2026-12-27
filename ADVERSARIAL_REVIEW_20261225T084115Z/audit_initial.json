@@ -1,0 +1,349 @@
+{
+  "answer_check_records": {
+    "count": 3,
+    "records": [
+      {
+        "outcome": "REJECT",
+        "reason": "UNSUPPORTED_LINES+MISSING_REQUIRED_CLAIMS",
+        "bundle_id": "M6-RESIDENT-ANSWER-CHECK-20261225",
+        "bundle_sha256": "bc91ec6c40c9027910f10644eefd612a1b7df6a9de22477b632bf81c91b08dc9",
+        "exchange_sha256": "eabc2fa3421d69b2440c93cb69765a8b38315dde9ed437b715bb599f516a2fed",
+        "response_sha256": "eabc2fa3421d69b2440c93cb69765a8b38315dde9ed437b715bb599f516a2fed",
+        "authority_effect": "NONE",
+        "epistemic_state": "EXACT_RENDERING_CHECK",
+        "duplicate_lines": [],
+        "unsupported_lines": [
+          "Authority: NONE."
+        ],
+        "missing_fact_ids": [
+          "F1"
+        ]
+      },
+      {
+        "outcome": "REJECT",
+        "reason": "DUPLICATE_LINES",
+        "bundle_id": "M6-RESIDENT-ANSWER-CHECK-ACCEPT-20261225",
+        "bundle_sha256": "73a0b96dbd46debc79da7bab71a3162f655d82d412f634eb08ec17d498b1d31e",
+        "exchange_sha256": "8c1b51cd19efc3e4f35882ed1e4157cf0f10f0415d90547f4072af209fb3b925",
+        "response_sha256": "8c1b51cd19efc3e4f35882ed1e4157cf0f10f0415d90547f4072af209fb3b925",
+        "authority_effect": "NONE",
+        "epistemic_state": "EXACT_RENDERING_CHECK",
+        "duplicate_lines": [
+          "The deterministic layer pins the fact wording.",
+          "The local model answer is a hypothesis, not proof."
+        ],
+        "unsupported_lines": [],
+        "missing_fact_ids": []
+      },
+      {
+        "outcome": "ACCEPT",
+        "reason": "ALL_REQUIRED_EXACT_LINES_PRESENT",
+        "bundle_id": "M6-RESIDENT-ANSWER-CHECK-ACCEPT-20261225",
+        "bundle_sha256": "73a0b96dbd46debc79da7bab71a3162f655d82d412f634eb08ec17d498b1d31e",
+        "exchange_sha256": "7ae95e316a1ede35c218629af32644d45256c770e4b4192c0a854ebffa5347f1",
+        "response_sha256": "7ae95e316a1ede35c218629af32644d45256c770e4b4192c0a854ebffa5347f1",
+        "authority_effect": "NONE",
+        "epistemic_state": "EXACT_RENDERING_CHECK",
+        "duplicate_lines": [],
+        "unsupported_lines": [],
+        "missing_fact_ids": []
+      }
+    ]
+  },
+  "check_files": {
+    "check_reword.json": {
+      "keys": [
+        "answer_lines",
+        "authority_effect",
+        "bundle_id",
+        "bundle_sha256",
+        "checked_at",
+        "contract",
+        "covered_fact_ids",
+        "duplicate_lines",
+        "epistemic_state",
+        "exchange_sha256",
+        "interpretation",
+        "missing_fact_ids",
+        "model",
+        "outcome",
+        "provider",
+        "reason",
+        "required_covered",
+        "required_total",
+        "response_sha256",
+        "unsupported_lines"
+      ],
+      "outcome": "REJECT",
+      "reason": "UNSUPPORTED_LINES+MISSING_REQUIRED_CLAIMS",
+      "answer_lines": 3,
+      "unsupported_lines": [
+        "Authority: NONE."
+      ],
+      "duplicate_lines": [],
+      "error": null,
+      "response_sha256": "eabc2fa3421d69b2440c93cb69765a8b38315dde9ed437b715bb599f516a2fed",
+      "bundle_sha256": "bc91ec6c40c9027910f10644eefd612a1b7df6a9de22477b632bf81c91b08dc9"
+    },
+    "check_duplicate.json": {
+      "keys": [
+        "answer_lines",
+        "authority_effect",
+        "bundle_id",
+        "bundle_sha256",
+        "checked_at",
+        "contract",
+        "covered_fact_ids",
+        "duplicate_lines",
+        "epistemic_state",
+        "exchange_sha256",
+        "interpretation",
+        "missing_fact_ids",
+        "model",
+        "outcome",
+        "provider",
+        "reason",
+        "required_covered",
+        "required_total",
+        "response_sha256",
+        "unsupported_lines"
+      ],
+      "outcome": "REJECT",
+      "reason": "DUPLICATE_LINES",
+      "answer_lines": 12,
+      "unsupported_lines": [],
+      "duplicate_lines": [
+        "The deterministic layer pins the fact wording.",
+        "The local model answer is a hypothesis, not proof."
+      ],
+      "error": null,
+      "response_sha256": "8c1b51cd19efc3e4f35882ed1e4157cf0f10f0415d90547f4072af209fb3b925",
+      "bundle_sha256": "73a0b96dbd46debc79da7bab71a3162f655d82d412f634eb08ec17d498b1d31e"
+    },
+    "check_accept.json": {
+      "keys": [
+        "answer_lines",
+        "authority_effect",
+        "bundle_id",
+        "bundle_sha256",
+        "checked_at",
+        "contract",
+        "covered_fact_ids",
+        "duplicate_lines",
+        "epistemic_state",
+        "exchange_sha256",
+        "interpretation",
+        "missing_fact_ids",
+        "model",
+        "outcome",
+        "provider",
+        "reason",
+        "required_covered",
+        "required_total",
+        "response_sha256",
+        "unsupported_lines"
+      ],
+      "outcome": "ACCEPT",
+      "reason": "ALL_REQUIRED_EXACT_LINES_PRESENT",
+      "answer_lines": 2,
+      "unsupported_lines": [],
+      "duplicate_lines": [],
+      "error": null,
+      "response_sha256": "7ae95e316a1ede35c218629af32644d45256c770e4b4192c0a854ebffa5347f1",
+      "bundle_sha256": "73a0b96dbd46debc79da7bab71a3162f655d82d412f634eb08ec17d498b1d31e"
+    },
+    "verify_live.json": {
+      "keys": [
+        "answer_lines",
+        "authority_effect",
+        "bundle_id",
+        "bundle_sha256",
+        "checked_at",
+        "contract",
+        "covered_fact_ids",
+        "epistemic_state",
+        "exchange",
+        "exchange_sha256",
+        "interpretation",
+        "missing_fact_ids",
+        "model",
+        "outcome",
+        "provider",
+        "reason",
+        "required_covered",
+        "required_total",
+        "response_sha256",
+        "unsupported_lines"
+      ],
+      "outcome": "REJECT",
+      "reason": "UNSUPPORTED_LINES+MISSING_REQUIRED_CLAIMS",
+      "answer_lines": 3,
+      "unsupported_lines": [
+        "Authority: NONE."
+      ],
+      "duplicate_lines": null,
+      "error": null,
+      "response_sha256": "eabc2fa3421d69b2440c93cb69765a8b38315dde9ed437b715bb599f516a2fed",
+      "bundle_sha256": "bc91ec6c40c9027910f10644eefd612a1b7df6a9de22477b632bf81c91b08dc9"
+    },
+    "verify_accept_live.json": {
+      "keys": [
+        "answer_lines",
+        "authority_effect",
+        "bundle_id",
+        "bundle_sha256",
+        "checked_at",
+        "contract",
+        "covered_fact_ids",
+        "epistemic_state",
+        "exchange",
+        "exchange_sha256",
+        "interpretation",
+        "missing_fact_ids",
+        "model",
+        "outcome",
+        "provider",
+        "reason",
+        "required_covered",
+        "required_total",
+        "response_sha256",
+        "unsupported_lines"
+      ],
+      "outcome": "ACCEPT",
+      "reason": "ALL_REQUIRED_EXACT_LINES_PRESENT",
+      "answer_lines": 12,
+      "unsupported_lines": [],
+      "duplicate_lines": null,
+      "error": null,
+      "response_sha256": "8c1b51cd19efc3e4f35882ed1e4157cf0f10f0415d90547f4072af209fb3b925",
+      "bundle_sha256": "73a0b96dbd46debc79da7bab71a3162f655d82d412f634eb08ec17d498b1d31e"
+    },
+    "verify_accept_live2.json": {
+      "keys": [
+        "answer_lines",
+        "authority_effect",
+        "bundle_id",
+        "bundle_sha256",
+        "checked_at",
+        "contract",
+        "covered_fact_ids",
+        "duplicate_lines",
+        "epistemic_state",
+        "exchange",
+        "exchange_sha256",
+        "interpretation",
+        "missing_fact_ids",
+        "model",
+        "outcome",
+        "provider",
+        "reason",
+        "required_covered",
+        "required_total",
+        "response_sha256",
+        "unsupported_lines"
+      ],
+      "outcome": "ACCEPT",
+      "reason": "ALL_REQUIRED_EXACT_LINES_PRESENT",
+      "answer_lines": 2,
+      "unsupported_lines": [],
+      "duplicate_lines": [],
+      "error": null,
+      "response_sha256": "7ae95e316a1ede35c218629af32644d45256c770e4b4192c0a854ebffa5347f1",
+      "bundle_sha256": "73a0b96dbd46debc79da7bab71a3162f655d82d412f634eb08ec17d498b1d31e"
+    }
+  },
+  "evidence_manifests": {
+    "M6_ANSWER_CHECK_20261225T080800Z": {
+      "exists": true,
+      "rows": 21,
+      "bad": [],
+      "readme": true
+    },
+    "M6_GATE5_20261225T060032Z": {
+      "exists": true,
+      "rows": 14,
+      "bad": [],
+      "readme": true
+    },
+    "M6_PREFLIGHT_20261225T014427Z": {
+      "exists": true,
+      "rows": 9,
+      "bad": [],
+      "readme": false
+    },
+    "M6_R1_CGROUP_MEMORY_BASELINE_20261225T031932Z": {
+      "exists": true,
+      "rows": 4,
+      "bad": [],
+      "readme": false
+    },
+    "M6_RESIDENT_20261225T061923Z": {
+      "exists": true,
+      "rows": 30,
+      "bad": [],
+      "readme": true
+    },
+    "M6_WORKER_20261225T050413Z": {
+      "exists": true,
+      "rows": 39,
+      "bad": [],
+      "readme": true
+    }
+  },
+  "reports": {
+    "R260_M6_SANDBOXED_WORKER_BENCHMARK_20261225.md": {
+      "bytes": 7446,
+      "lines": 123,
+      "status": "Status: DONE (owner-authorized worker install and benchmark executed; gates 1\u20134 PASS; gate 5 pending; authority NONE)",
+      "authority": "Authority: NONE"
+    },
+    "R261_M6_GATE5_VERDICT_20261225.md": {
+      "bytes": 3615,
+      "lines": 38,
+      "status": "Status: DONE (owner-local; gate 5 executed twice; execution PASS, content acceptance FAIL; authority NONE)",
+      "authority": "Authority: NONE"
+    },
+    "R262_M6_RESIDENT_WORKER_20261225.md": {
+      "bytes": 5548,
+      "lines": 48,
+      "status": "Status: DONE (owner-local; resident 1B service installed, enabled, cold-boot verified; authority NONE)",
+      "authority": "Authority: NONE"
+    },
+    "R263_PI5_RESIDENT_SURVEY_AND_HYBRID_RECOVERY_20261225.md": {
+      "bytes": 6543,
+      "lines": 44,
+      "status": "Status: DONE (owner-local; research evidence captured; authority NONE)",
+      "authority": "Authority: NONE"
+    },
+    "R264_DETERMINISTIC_ANSWER_CHECK_20261225.md": {
+      "bytes": 5702,
+      "lines": 50,
+      "status": "Status: DONE (owner-local; tests green; live accept and reject verified; authority NONE)",
+      "authority": "Authority: NONE"
+    }
+  },
+  "closure_files": {
+    "witness_status.json": {
+      "records": 32,
+      "chain_ok": true,
+      "ok": null,
+      "head_seq": null,
+      "latest_seq": null
+    },
+    "godmode.json": {
+      "achieved": true,
+      "criteria_total": 28,
+      "tally": {
+        "PASS": 28
+      }
+    },
+    "steward_status.json": {
+      "converged": true,
+      "actions_ok": 220,
+      "actions_failed": 110,
+      "fresh": true,
+      "ok": true
+    },
+    "suite_after_answer_check_rerun.txt": "{\n  \"kind\": \"suite_run\",\n  \"ok\": true,\n  \"returncode\": 0,\n  \"tests\": 595,\n  \"ts\": \"2026-12-25T08:24:50Z\"\n}"
+  }
+}

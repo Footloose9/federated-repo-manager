@@ -1,0 +1,187 @@
+{
+  "answer_field_types": {
+    "pin_current": "boolean"
+  },
+  "assets": [
+    {
+      "path": "Core/recomposition/self_challenge.py",
+      "role": "loop engine (professor/students/playoff/cheater)",
+      "sha256": "38a707a3fd4aa82f2139e7bdaa40601da23222461b258454b1088a35b0c7722b"
+    },
+    {
+      "path": "Faculties/gadfly.py",
+      "role": "Gadfly challenge faculty, driven live through EventBus",
+      "sha256": "089f5aff8c49dc1815d1c444553f2db82213ac59888f1dcf97d0deb3540e1e22"
+    },
+    {
+      "path": "Core/gadfly_counterexamples.py",
+      "role": "structural counterexample suite (reference pattern only)",
+      "sha256": "b5c2172dd7461db83d03c0e11d43a16cd55eee8617b336654c68fb770e7c6dbe"
+    },
+    {
+      "path": "_retired_mirrors/Anima_Recovery_20261214_R001_spartan_deterministic_neural_facade_candidate_20261214_R002.py",
+      "role": "retired Professor/Students/Cheaters protocol \u2014 assimilated, never imported",
+      "sha256": "2c2704606f9d2e61964adfd35fe00ff4afc607aa7a4b7147ebe556ed1835584c"
+    },
+    {
+      "path": "Core/recomposition/consume.py",
+      "role": "dogfooding: self-consumption of own modules",
+      "sha256": "242e8604e75619958058b10634ee101fae29cfedd3dfa461af8991e0bd1dba51"
+    },
+    {
+      "path": "Core/recomposition/trace_gap.py",
+      "role": "self-check target: falsifiable snapshots",
+      "sha256": "578a91e50545d061b3f59b7ec101849cf15c131800d3c9f3a89b4ed628220f69"
+    },
+    {
+      "path": "engine_state/lexicon.jsonl",
+      "role": "task source: live definition pins",
+      "sha256": "5d7e66b0f905967e7dc7cc8094451001d3fe6ddf3e87d48c4eaf2aef579600be"
+    },
+    {
+      "path": "engine_state/proof.json",
+      "role": "self-check target: proof engine snapshot",
+      "sha256": "7bff1a3e4588294043d6bd52fdd87d090fb3487fa1c176158737ede38ddbd434"
+    }
+  ],
+  "challenges": [
+    {
+      "source": "self_challenge_internal",
+      "verdict": "OPPOSED"
+    },
+    {
+      "event_id": "1be8a51a7c1840c6a1cab973f5ea5b5d",
+      "ok": true,
+      "source": "Faculties.gadfly.Gadfly",
+      "supported": true
+    }
+  ],
+  "champion": "pin_size",
+  "correction": {
+    "after": "a source pin is current only when the recorded byte count and sha256 equal the recomputed values",
+    "before": "a source pin is current whenever its recorded file exists",
+    "evidence": {
+      "counterexample_sha": "b3d9821ad82bc26de4bf0a562fe33ba138ac4ffeb481d1e521a77aa6188cdb30"
+    },
+    "kind": "correction",
+    "status": "RECORDED",
+    "target": "pin_currency_rule"
+  },
+  "digest": "51db608072937240b53a97b6635c310d802f07b75a6f647333a31ea65558b580",
+  "elo": {
+    "local:deepseek-r1:1.5b": 986.23,
+    "local:deepseek-r1:1.5b-hermes-64k": 986.23,
+    "local:llama3.2:1b": 1012.116,
+    "local:llama3.2:1b-hermes-64k": 1012.116,
+    "pin_digest": 1618.335,
+    "pin_existence": 1175.358,
+    "pin_size": 1618.335
+  },
+  "engine": "SELF_CHALLENGE_LOOP_R002",
+  "inputs_sha": "11ebbe488d75032c093cb5f116af57056bb69b682937e240c958344839c69cfb",
+  "lexicon_sha": "5d7e66b0f905967e7dc7cc8094451001d3fe6ddf3e87d48c4eaf2aef579600be",
+  "local_participants": {
+    "answer_gate": {
+      "accepted": 0,
+      "contract": "FABRICA_ANSWER_CHECK_V1",
+      "reject_reasons": [],
+      "rejected": 0,
+      "unresolved": 0
+    },
+    "answers": 0,
+    "assessments": {
+      "DIFFERS_FROM_DECLARED_ORACLE": 0,
+      "MATCHED_DECLARED_ORACLE": 0,
+      "UNRESOLVED": 0,
+      "UNSCORABLE_FORMAT": 0
+    },
+    "authority_effect": "NONE",
+    "epistemic_state": "HYPOTHESIS",
+    "models": [],
+    "routes": [],
+    "sampled_tasks": [],
+    "scored": {},
+    "status": "NO_RESIDENT_MODELS"
+  },
+  "note": "AlphaGo-style self-play under the R013 frozen-oracle contract: tasks are the estate's own live pins; answer field types and oracle are frozen before any student answers; deterministic strategies and any local-model participants answer independently; Gadfly tries to falsify; post-commit review audits the transcript",
+  "ok": true,
+  "present": true,
+  "response_format": {
+    "additionalProperties": false,
+    "properties": {
+      "pin_current": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "pin_current"
+    ],
+    "type": "object"
+  },
+  "retests": [
+    {
+      "counterexample_rejected": true,
+      "kind": "retest",
+      "live_all_current": true,
+      "live_pins": 12,
+      "status": "PASS",
+      "target": "pin_currency_rule"
+    }
+  ],
+  "review": {
+    "checks": {
+      "all_answers_precede_reveal": true,
+      "answers_conform_or_explicitly_unscorable": true,
+      "faculty_gadfly_ran": true,
+      "falsification_round_falsifies_naive": true,
+      "oracle_commitments_verified": true,
+      "oracle_frozen_before_inference": true,
+      "response_format_declared": true,
+      "students_at_least_two": true
+    },
+    "kind": "review",
+    "reviewer": "post_commit_cheater",
+    "verdict": "CLEAN"
+  },
+  "rounds": [
+    {
+      "round": "live_round",
+      "scores": {
+        "pin_digest": 1.0,
+        "pin_existence": 1.0,
+        "pin_size": 1.0
+      },
+      "tasks": 12,
+      "winner": "pin_size"
+    },
+    {
+      "round": "falsification_round",
+      "scores": {
+        "pin_digest": 1.0,
+        "pin_existence": 0.0,
+        "pin_size": 1.0
+      },
+      "tasks": 4,
+      "winner": "pin_size"
+    }
+  ],
+  "students": [
+    "pin_existence",
+    "pin_size",
+    "pin_digest"
+  ],
+  "tasks": {
+    "falsification": 4,
+    "live": 12
+  },
+  "ts": "2026-12-25T10:30:13Z",
+  "witness_anchor": {
+    "anchored": "DRIFTED",
+    "chain_ok": true,
+    "last_seq": 34,
+    "material_digest": "167aab1c3c130b9ee2c95b31dffd93bddd373f5909bae3ef32c643db9c33ae89",
+    "records": 34,
+    "signed": true,
+    "tier": "owner_ed25519"
+  }
+}

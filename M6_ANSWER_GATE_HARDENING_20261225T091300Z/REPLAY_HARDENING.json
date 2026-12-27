@@ -1,0 +1,18 @@
+{
+  "check_accept.json": {
+    "outcome": "ACCEPT",
+    "prompt_sha256": "81e9bb35987e58856373dcb316e1b794f273d0acaff70e6c12d17c4a3d0d5522",
+    "reason": "ALL_REQUIRED_EXACT_LINES_PRESENT",
+    "replay": "ACCEPTED"
+  },
+  "check_duplicate.json": {
+    "checks_written": false,
+    "error": "ValueError: exchange_prompt_mismatch",
+    "replay": "REFUSED"
+  },
+  "check_reword.json": {
+    "checks_written": false,
+    "error": "ValueError: exchange_prompt_mismatch",
+    "replay": "REFUSED"
+  }
+}

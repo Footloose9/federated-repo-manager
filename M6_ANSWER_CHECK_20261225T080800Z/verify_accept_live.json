@@ -1,0 +1,37 @@
+{
+  "answer_lines": 12,
+  "authority_effect": "NONE",
+  "bundle_id": "M6-RESIDENT-ANSWER-CHECK-ACCEPT-20261225",
+  "bundle_sha256": "73a0b96dbd46debc79da7bab71a3162f655d82d412f634eb08ec17d498b1d31e",
+  "checked_at": "2026-12-25T08:08:59Z",
+  "contract": "FABRICA_ANSWER_CHECK_V1",
+  "covered_fact_ids": [
+    "F1",
+    "F2"
+  ],
+  "epistemic_state": "EXACT_RENDERING_CHECK",
+  "exchange": {
+    "authority_effect": "NONE",
+    "elapsed_s": 13.601,
+    "endpoint": "http://127.0.0.1:18080",
+    "epistemic_state": "HYPOTHESIS",
+    "error": null,
+    "model": "g2-1b",
+    "prompt_sha256": "dd919e444af3504c05264ebda558aa45f07fcbbb33a200384ed516dd6118f0bb",
+    "provider": "llama_cpp",
+    "provider_done": true,
+    "response_sha256": "8c1b51cd19efc3e4f35882ed1e4157cf0f10f0415d90547f4072af209fb3b925",
+    "response_text": "The local model answer is a hypothesis, not proof.\nThe deterministic layer pins the fact wording.\nThe local model answer is a hypothesis, not proof.\nThe deterministic layer pins the fact wording.\nThe local model answer is a hypothesis, not proof.\nThe deterministic layer pins the fact wording.\nThe local model answer is a hypothesis, not proof.\nThe deterministic layer pins the fact wording.\nThe local model answer is a hypothesis, not proof.\nThe deterministic layer pins the fact wording.\nThe local model answer is a hypothesis, not proof.\nThe deterministic layer pins the fact wording."
+  },
+  "exchange_sha256": "8c1b51cd19efc3e4f35882ed1e4157cf0f10f0415d90547f4072af209fb3b925",
+  "interpretation": "deterministic exact-line check; acceptance is rendering-only, not truth and not authority",
+  "missing_fact_ids": [],
+  "model": "g2-1b",
+  "outcome": "ACCEPT",
+  "provider": "llama_cpp",
+  "reason": "ALL_REQUIRED_EXACT_LINES_PRESENT",
+  "required_covered": 2,
+  "required_total": 2,
+  "response_sha256": "8c1b51cd19efc3e4f35882ed1e4157cf0f10f0415d90547f4072af209fb3b925",
+  "unsupported_lines": []
+}

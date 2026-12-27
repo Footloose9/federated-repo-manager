@@ -1,0 +1,97 @@
+{
+  "actions": [
+    {
+      "action": "proof",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "math_bridge",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "physics_bridge",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "scm_sync",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "self_challenge",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "consume",
+      "ok": true,
+      "rc": 0
+    }
+  ],
+  "actions_failed": 110,
+  "actions_ok": 276,
+  "authority_effect": "NONE",
+  "converged": true,
+  "digest": "154b75a396b73ed4507717a9651086b9b834db0ca7e7d066bd92f44aa01c656e",
+  "engine": "SELF_DRIVE_STEWARD_R001",
+  "escalations": [],
+  "needs_after": []
+}

@@ -1,0 +1,16 @@
+{
+  "pending_after": 0,
+  "processed": 1,
+  "sample": [
+    {
+      "decision_id": 330654,
+      "disposition": "unversioned_live_copy",
+      "next_action": "flag_unversioned",
+      "subject": "sha256:30a3a8c9893265579b30ddb6b985550356ff5fc390a41e6ff35d8d81f0cdd315",
+      "verdict": "keep_observed"
+    }
+  ],
+  "tally": {
+    "unversioned_live_copy": 1
+  }
+}

@@ -1,0 +1,91 @@
+===== Core/recomposition/self_challenge.py bytes=34061 lines=657 =====
+44: REPO = Path(__file__).resolve().parents[2]
+45: ENGINE = "SELF_CHALLENGE_LOOP_R002"
+47: SNAP_NAME = "self_challenge.json"
+48: LEDGER_NAME = "self_challenge.jsonl"
+49: ELO_NAME = "self_challenge_elo.json"
+51: STUDENTS = ("pin_existence", "pin_size", "pin_digest")
+52: ROUNDS = ("live_round", "falsification_round")
+54: ANSWER_FIELD_TYPES = {"pin_current": "boolean"}
+55: RESPONSE_FORMAT = {"type": "object",
+58: SUPPORTED_FIELD_TYPES = ("integer", "boolean", "string")
+59: ORACLE_STORE_NAME = "self_challenge_oracle_store.jsonl"
+60: LOCAL_PREFIX = "local:"
+61: LOCAL_MAX_MODELS = 2
+62: LOCAL_MAX_TASKS = 4
+63: LOCAL_NUM_PREDICT = 48
+64: INPUTS = ("engine_state/lexicon.jsonl", "engine_state/proof.json",
+68: ASSETS = (
+81: def _canon(obj) -> str:
+85: def _commit(oracle) -> str:
+89: def _bytes_sha(data: bytes) -> str:
+93: def _file_sha(path: Path) -> str | None:
+100: def _ts() -> str:
+104: def inputs_sha(base: Path) -> str:
+111: def _load_rows(base: Path) -> list:
+118: def live_definitions(base: Path) -> dict:
+133: def collect_pins(base: Path) -> list:
+149: def _answer(strategy: str, pin: dict, data: bytes | None) -> dict:
+163: def _oracle(pin: dict, data: bytes | None) -> dict:
+168: def response_format(field_types: dict) -> dict:
+179: def answer_conforms(answer, field_types: dict) -> bool:
+186: def parse_answer(text) -> dict | None:
+205: def _store_oracle(path: Path, task_id: str, oracle: dict) -> dict:
+216: def _verify_oracle(path: Path, ref: dict) -> bool:
+233: def local_routes(url: str | None = None) -> list:
+255: def _local_prompt(task: dict) -> str:
+267: def _local_answer(ask_fn, model: str, prompt: str) -> dict:
+285: def _tasks(base: Path) -> tuple[list, list]:
+304: def _load_elo(path: Path, known=None) -> dict:
+322: def _update_elo(elo: dict, scores: dict, k: float = 32.0) -> dict:
+338: def _faculty_challenge(base: Path, pin: dict, data: bytes | None) -> dict:
+365: def run(repo=None, local_models=None, local_ask=None, url=None,
+648: def status(repo=None) -> dict:
+===== Tests/test_self_challenge.py bytes=11402 lines=203 =====
+10: REPO = pathlib.Path(__file__).resolve().parents[1]
+13: def _fixture(tmp: pathlib.Path):
+37: class SelfChallengeTests(unittest.TestCase):
+===== Core/recomposition/cli.py bytes=19841 lines=394 =====
+42: def _print(obj) -> None:
+46: def main(argv=None) -> int:
+===== Knowledge/R261_M6_GATE5_VERDICT_20261225.md bytes=3577 lines=39 =====
+# R261 — M6 gate 5: feed one real task, measure the cycle, keep-or-remove verdict
+
+Status: DONE (owner-local; gate 5 executed twice; execution PASS, content acceptance FAIL; authority NONE)
+Authority: NONE
+Date: 2026-12-25 UTC
+
+## 1. Gate 5 question
+
+Feed the sandboxed Pi worker one real, plain-English task; measure wall time, CPU, memory, swap and output; then decide keep or remove. The task was: write a four-sentence owner status note covering (1) worker installed, transient, no persistent service or auto-start; (2) gates 1–4 passed; (3) the refused larger-model candidate was 3B with 16-bit KV at 65,536 tokens, not fitting 8 GB; (4) the single pending step is gate 5 itself.
+
+Prompt: `M6_GATE5_20261225T060032Z/prompt.txt`, 7,986 bytes, sha256 `28e87c82…5f9`.
+
+## 2. Execution measurements
+
+| Run | Model / KV | Start (UTC) | End (UTC) | rc | Wall | Memory peak | Swap | CPU time | Perf |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| 1 | 1B, 16-bit KV | 06:00:54 | 06:02:13 | 0 | 79.494 s | 3.6G | 0 B | 3min 23.274s | 48.71 prompt / 5.95 gen tok/s |
+| 2 | 3B, q4_0 KV | 06:02:41 | 06:06:13 | success | 174.1 s | 5,369,741,312 B (5.37G) | ~3.8 MB | detached | 17.13 prompt / 3.48 gen tok/s |
+
+Cold warm-up: 1B 48,889.98 ms; 3B q4_0-KV 138,988.37 ms. Post-run Pi at 06:07:23Z: 7,740 MB available, 0 swap, 52.7 °C, `throttled=0x0`; no `g2-infer*` unit remained (transient test). Neither run OOM-killed or thermally throttled.
+===== SPARTAN_300_AGENTS.md bytes=17144 lines=94 =====
+# Original Root M001 / Fabrica Ultima — Dynamic, Recursive Learning, and Human Operator Adaptable Project Intention
+
+## Sole governing entrypoint (Human Principal, 2026-12-13)
+
+All workers operating on the clean Fabrica Ultima begin directly with C:/Users/iamhu/FabricaUltima/SPARTAN_300_AGENTS.md. There is one governing instruction entrypoint, this file. All other agent instruction files, knowledge documents, skills and worker configurations are downstream and subordinate to it. No alternative entrypoint, compatibility governing file or historical instruction source is authorized. Configure each applicable interface to locate this file directly. For state of play and continuation, read C:/Users/iamhu/FabricaUltima/Knowledge/NOW.md immediately after this file: it is a native projection regenerated from observed state by `python -B -m Core.continuation` and carries the owner-directed active increment and the next action. Consult Knowledge/START_HERE.md and other native knowledge only as downstream context. Preserve the remainder of this document and all legitimate existing governing instructions.
+
+## Foundational Truth and human sovereignty (Human Principal, 2026-12-13)
+
+The one absolute Truth (capital T) is the unknowable totality of actuality. Particular truths can be known. No finite proposition, observation, model or software is absolute Truth. Proof establishes a derivation under declared premises and rules; it neither confers authority nor establishes absolute Truth. Distinguish actuality, assertions, falsifiability, evidence, knowledge and uncertainty.
+
+The living Sovereign Human Principal exists independently of software and originates its governing authority. ACTOR:HUMAN_PRINCIPAL is a representation, not an independent authority. The Sovereign Human Principle expresses the governing doctrine and values. Integrity is first in the retained owner statements. Authority and value ordering are distinct; do not substitute a software-generated hierarchy for the human hierarchy. Human authority does not determine factual truth. Preserve uncertainty, challenge assertions and correct errors. Apply these foundations throughout clean SEM/SCM, Librarian, Ariadne, Spartan and mathematics. See the master design for recovered sources. No new authority system or historical approval dependency.
+
+## Recursive semantic assimilation and cross-transfer
+
+Use the existing causal lifecycle as one recursive learning process: observe a concrete occurrence, changed evidence, useful capability or defect; recover relevant prior definitions, research, code and counterexamples; distinguish the referent, exact claim, scope, evidence, authority, values and actual effect; challenge the proposed relationship and identify what would falsify it; select the smallest useful assimilation; transfer the invariant into another relevant domain with explicitly stated premises and limits; verify actual behavior and independent readback; retain the original evidence, result, uncertainty, counterexample and recovery path; continue from the resulting causal delta. Do not create a separate workflow controller. Skip redundant investigation when existing evidence answers the question. A scoped unresolved claim does not block unrelated work.
+
+Distinguish source recovery, historical replay, independently recomputed results, tested implementation, actual consumer integration and demonstrated effect. Never promote one into another by relabeling. Reference identity alone is not proof of unchanged content; use content-bound references when material, and treat changes in applicability, premise, scope or evidence qualification as material to the appropriate observation. Preserve human authority independently of epistemic conclusions and motivational scoring. A failed cross-transfer is useful learning, not a reason to discard the originating principle or force a universal abstraction. Retain the actual result and use it to improve the existing semantics and tests.
+
+## Native ownership of knowledge and capabilities (Human Principal, 2026-12-13)

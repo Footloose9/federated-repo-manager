@@ -1,0 +1,26 @@
+{
+  "actions_failed": 110,
+  "actions_ok": 220,
+  "authority_effect": "NONE",
+  "converged": false,
+  "converged_runs": 36,
+  "digest": "291c1df712f2896e8a21ba3eca98e85ce0b040ab1e3a076ec619e8620dc57524",
+  "engine": "SELF_DRIVE_STEWARD_R001",
+  "escalations": [],
+  "fresh": false,
+  "kind": "steward",
+  "log_rows": 373,
+  "needs": [
+    {
+      "action": "decide_pending_pieces",
+      "evidence": {
+        "decided_subjects": 328125,
+        "distinct_hashes": 329949,
+        "pending": 1825
+      }
+    }
+  ],
+  "ok": false,
+  "present": true,
+  "signature": "6f8db5d7e436e388c111442d9e97ec436a6bc1d03a9e35ee6bd1428d15f0fcfd"
+}

@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "review_verdict": "CLEAN",
+ "tasks_live": null,
+ "tasks_falsification": null,
+ "champion": "pin_size",
+ "lp_status": "INSUFFICIENT_DISTINCT_ROUTES",
+ "lp_models": [],
+ "lp_answers": 0,
+ "lp_assessments": {
+  "DIFFERS_FROM_DECLARED_ORACLE": 0,
+  "MATCHED_DECLARED_ORACLE": 0,
+  "UNRESOLVED": 0,
+  "UNSCORABLE_FORMAT": 0
+ },
+ "answer_gate": {
+  "accepted": 0,
+  "contract": "FABRICA_ANSWER_CHECK_V1",
+  "reject_reasons": [],
+  "rejected": 0,
+  "unresolved": 0
+ },
+ "routes": [
+  {
+   "bytes": 799862912,
+   "digest": "meta:799862912:Q4_K - Medium",
+   "family": "Q4_K - Medium",
+   "name": "g2-1b"
+  }
+ ],
+ "epistemic": "HYPOTHESIS",
+ "authority_effect": "NONE",
+ "sample_assessment": null
+}

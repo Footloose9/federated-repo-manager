@@ -1,0 +1,17 @@
+{
+  "actions_failed": 110,
+  "actions_ok": 259,
+  "authority_effect": "NONE",
+  "converged": true,
+  "converged_runs": 39,
+  "digest": "7ea70db5511661419d3642d0d3cae2cdc07bf130328b79d79bd4cdaeb9421312",
+  "engine": "SELF_DRIVE_STEWARD_R001",
+  "escalations": [],
+  "fresh": true,
+  "kind": "steward",
+  "log_rows": 416,
+  "needs": [],
+  "ok": true,
+  "present": true,
+  "signature": "50e1102be7f9e58e8bb8ddde3028bb3d1048ec58c5325a5873ad204374cff41e"
+}

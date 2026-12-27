@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "built_at": "2026-12-24T01:45:20.509124",
+  "total_capabilities_in_db": 818284,
+  "indexed_capabilities": 0,
+  "total_morphisms": 521,
+  "morphism_breakdown": {
+    "dependency": 105,
+    "semantic": 418
+  },
+  "faculties": 23,
+  "ppd_sequence": [
+    "code",
+    "data",
+    "documentation",
+    "quarantine",
+    "reconciliation",
+    "config",
+    "governance",
+    "knowledge",
+    "other"
+  ],
+  "category_distribution": {
+    "code": 0,
+    "data": 0,
+    "documentation": 0,
+    "quarantine": 0,
+    "reconciliation": 0,
+    "config": 0,
+    "governance": 0,
+    "knowledge": 0,
+    "other": 0,
+    "unknown": 4384
+  },
+  "faculty_priority_weights": {},
+  "inference_routing": {
+    "mode_distribution": {
+      "local_only": 60,
+      "cloud_assisted": 30,
+      "hybrid": 10
+    },
+    "priority_based_routing": true,
+    "meta_learner_informed": true,
+    "experience_count": 2123
+  },
+  "capability_activation": {
+    "deterministic_routing": true,
+    "synergy_detection": true,
+    "cross_faculty_transfer": true,
+    "autonomous_activation": true
+  },
+  "meta_learner_state": {
+    "experiences_accumulated": 2123,
+    "yield_trends_established": true,
+    "priority_optimization_active": true,
+    "auto_sequencing_enabled": true
+  }
+}

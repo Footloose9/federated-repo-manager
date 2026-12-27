@@ -1,0 +1,38 @@
+{
+  "advanced": [
+    "ledger.event.max_id",
+    "ledger.event.rows",
+    "ledger.occurrence.max_id",
+    "ledger.occurrence.rows"
+  ],
+  "anchored": "CURRENT",
+  "chain_ok": true,
+  "changed": [
+    "ledger.event.max_id",
+    "ledger.event.rows",
+    "ledger.occurrence.max_id",
+    "ledger.occurrence.rows"
+  ],
+  "last_seq": 35,
+  "last_utc": "2026-12-25T11:10:13Z",
+  "material_digest": "3766e901066cebf535411ef2d3f112631349b1aff52877c7c7c4128a5f78c498",
+  "pinned_changed": [],
+  "receipts_invalid": [],
+  "receipts_verified": 8,
+  "records": 35,
+  "regressed": [],
+  "schema": "mw/control-anchor/v1",
+  "signed": true,
+  "signed_records": 31,
+  "signer": {
+    "key_id": "4d500f74d612266f82f20b243713c4eb",
+    "pinned": true,
+    "pub": "f86a84859a0ab6f25ad462888695e1173eb7ff5a3295355d292e8d34f369f5e2",
+    "sig_verified": true,
+    "trusted": true
+  },
+  "state_path": "C:\\Users\\iamhu\\AppData\\Local\\FabricaUltima\\witness\\anchors.jsonl",
+  "tier": "owner_ed25519",
+  "trusted_keys": "C:\\Users\\iamhu\\AppData\\Local\\FabricaUltima\\witness\\owner_keys.json",
+  "unsigned_records": 4
+}

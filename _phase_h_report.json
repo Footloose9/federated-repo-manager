@@ -1,0 +1,83 @@
+{
+  "phase": "H",
+  "timestamp": "2026-12-26T01:28:30.262089",
+  "verification_summary": {
+    "overall_pass": false,
+    "total_checks": 8,
+    "passed_checks": 5,
+    "failed_checks": 3
+  },
+  "checks": [
+    [
+      "All components integrated",
+      false
+    ],
+    [
+      "Orphan candidates resolved",
+      false
+    ],
+    [
+      "GodMode criteria resolved",
+      true
+    ],
+    [
+      "Lineage consistent",
+      true
+    ],
+    [
+      "Phase F backfill complete",
+      true
+    ],
+    [
+      "Phase G integration complete",
+      false
+    ],
+    [
+      "Sufficient cross-transferred verified",
+      true
+    ],
+    [
+      "Phase F/G in treasure ledger",
+      true
+    ]
+  ],
+  "state_totals": {
+    "consumption_total": 184,
+    "by_disposition": {
+      "retain_active": 43,
+      "cross_transferred_verified": 132,
+      "retired_orphan": 6,
+      "cross_transferred": 3
+    },
+    "lineage_generation": 126,
+    "lineage_max_generation": 126,
+    "godmode_cycles_completed": 0,
+    "godmode_assessment": "IN_PROGRESS",
+    "godmode_fidelity": 0.9091,
+    "capabilities_tested": 11,
+    "capabilities_consumed": 10
+  },
+  "phase_f_backfill": {
+    "segments_processed": 31,
+    "orphans_handled": 0,
+    "dispositions_assigned": 0,
+    "segments_with_orphans": 0
+  },
+  "phase_g_integration": {
+    "core_integrated": 2,
+    "expanded_integrated": 1,
+    "periphery_integrated": 0,
+    "total_integrated": 3,
+    "integration_complete": false
+  },
+  "godmode_analysis": {
+    "cycles_completed": 0,
+    "assessment": "IN_PROGRESS",
+    "fidelity": 0.9091,
+    "checks_passed": 10,
+    "checks_total": 11,
+    "resolution_ratio": 0.9090909090909091,
+    "phase_fg_entries": 31
+  },
+  "treasure_ledger_phase_fg": 31
+}

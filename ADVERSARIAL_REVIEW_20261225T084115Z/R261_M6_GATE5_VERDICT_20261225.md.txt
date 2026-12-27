@@ -1,0 +1,38 @@
+# R261 — M6 gate 5: feed one real task, measure the cycle, keep-or-remove verdict
+
+Status: DONE (owner-local; gate 5 executed twice; execution PASS, content acceptance FAIL; authority NONE)
+Authority: NONE
+Date: 2026-12-25 UTC
+
+## 1. Gate 5 question
+
+Feed the sandboxed Pi worker one real, plain-English task; measure wall time, CPU, memory, swap and output; then decide keep or remove. The task was: write a four-sentence owner status note covering (1) worker installed, transient, no persistent service or auto-start; (2) gates 1–4 passed; (3) the refused larger-model candidate was 3B with 16-bit KV at 65,536 tokens, not fitting 8 GB; (4) the single pending step is gate 5 itself.
+
+Prompt: `M6_GATE5_20261225T060032Z/prompt.txt`, 7,986 bytes, sha256 `28e87c82…5f9`.
+
+## 2. Execution measurements
+
+| Run | Model / KV | Start (UTC) | End (UTC) | rc | Wall | Memory peak | Swap | CPU time | Perf |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| 1 | 1B, 16-bit KV | 06:00:54 | 06:02:13 | 0 | 79.494 s | 3.6G | 0 B | 3min 23.274s | 48.71 prompt / 5.95 gen tok/s |
+| 2 | 3B, q4_0 KV | 06:02:41 | 06:06:13 | success | 174.1 s | 5,369,741,312 B (5.37G) | ~3.8 MB | detached | 17.13 prompt / 3.48 gen tok/s |
+
+Cold warm-up: 1B 48,889.98 ms; 3B q4_0-KV 138,988.37 ms. Post-run Pi at 06:07:23Z: 7,740 MB available, 0 swap, 52.7 °C, `throttled=0x0`; no `g2-infer*` unit remained (transient test). Neither run OOM-killed or thermally throttled.
+
+## 3. Output fidelity — the part that fails
+
+Run 1 produced four sentences but omitted the gates 1–4 result, named the wrong pending step ("installation and change of the record"), and described the refused candidate loosely as "3B Q4_K_M". Run 2 correctly named gate 5 as pending and gates 1–4 as passed, but said the "3B Q4_K_M configuration was refused" — wrong and self-contradictory, because run 2 itself ran 3B with quantized KV and succeeded; the only refused candidate was 3B with 16-bit KV. It also dropped the transient/no-persistent-service fact.
+
+Result: 0 of 2 answers met all four required facts with no invented claim. This is a genuine failure of the model-output acceptance test, not a harness failure.
+
+## 4. Verdict
+
+- **Execution: PASS.** The cycle completes deterministically; resource use is bounded and visible; outputs are recorded with hashes; no thermal or memory incident.
+- **Acceptance: FAIL.** Both answers misstate recorded facts. Gate 5's no-invention bar is not met, so M6 is **not certified** and nothing from M6 gains authority.
+- **Keep or remove:** keep the installed files and the 1B resident service only as a non-authoritative local assistant under `M6_RESIDENT-20261225`; do NOT expose or auto-start a 3B service, and do NOT route model output into any decision, proof, anchor, or automated action without a deterministic checker. The 3B q4_0-KV candidate is parked (files retained), not promoted.
+- **Architectural consequence:** this is the concrete case for the recovered hybrid direction (`SCM_HYBRID_SLM_RESEARCH_CONSOLIDATION_20261219.md`): the small language model supplies fluent language; a deterministic layer must supply the facts and refuse wrong claims. Fluent-but-wrong output cannot be fixed by more warm-up or more RAM.
+
+## 5. Evidence
+
+- `engine_state/g2_hardware/M6_GATE5_20261225T060032Z/`: `task.md`, `prompt.txt`, `gate5_1b.log`, `gate5_3b.log`, `gate5_3b_poll1.txt`, `gate5_3b_poll2.txt`, `gate5_3b_done.txt`, `post_state.txt`, plus `README.md` and `MANIFEST.sha256`.
+- Related: R260 (install and benchmarks), R262 (resident service), R263 (Pi setup survey).

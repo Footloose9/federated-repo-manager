@@ -1,0 +1,48 @@
+# R262 — M6 resident local worker: 24/7 loaded 1B service, cold-boot proof and OS bridge
+
+Status: DONE (owner-local; resident 1B service installed, enabled, cold-boot verified; authority NONE)
+Authority: NONE
+Date: 2026-12-25 UTC
+
+## 1. Owner requirement and what changed
+
+The owner required models to stop paying the warm-up cost on every use: keep them pre-loaded and resident on the Pi 5, 24/7, ready for back-and-forth with the OS layer. At the owner's direction the earlier "transient worker only" constraint was superseded for one narrow service by decision record `M6_RESIDENT-20261225`.
+
+Only the 1B model is resident. Reason: measured 65,536-token resident cost is about 3.9 GB for 1B (fits 8 GB with ~4.9 GB host-available) versus 5.37 GB peak for 3B q4_0-KV, which leaves too little headroom and touched swap. Resident 3B is refused; its files stay read-only for research.
+
+## 2. Service as installed
+
+- Unit: `/etc/systemd/system/g2-infer-resident.service` (root:root 0644, enabled, `WantedBy=multi-user.target`), identical to the approved draft after LF normalisation (normalised sha256 `8ad04d5b59270b4bfbe2fee31e512cd59afd80041ca321939bbfd88e2fffbd3c`, recorded in `unit_reconciliation.txt`).
+- Process: `/opt/g2-infer/llama-server` b13709 as user `infer:infer`, model `/opt/g2-models/Llama-3.2-1B-Instruct-Q4_K_M.gguf` (pinned sha256 `6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83`), alias `g2-1b`, `--ctx-size 65536 --threads 4 --threads-batch 4 --flash-attn on --parallel 1 --host 127.0.0.1 --port 18080 --no-webui --no-slots`.
+- Keep-alive: `Restart=always`, `RestartSec=5`, `StartLimitIntervalSec=0`.
+- Fences: `MemoryHigh=4G`, `MemoryMax=4800M`, `MemorySwapMax=256M`, `CPUQuota=300%`, `TasksMax=128`, `LimitNOFILE=4096`.
+- Hardening: `NoNewPrivileges=yes`, `ProtectSystem=strict`, `ProtectHome=yes`, `ReadWritePaths=/var/lib/g2-infer`, `PrivateTmp=yes`, `PrivateDevices=yes`, `ProtectKernelTunables=yes`, `ProtectKernelModules=yes`, `ProtectControlGroups=yes`, restricted syscall set. Network delta: `RestrictAddressFamilies=AF_UNIX AF_INET`, `IPAddressDeny=any`, `IPAddressAllow=127.0.0.0/8` — loopback only, no LAN listener.
+
+## 3. Cold-boot verification (the honest test of "always there")
+
+- Reboot issued 2026-12-25 ~06:28Z after saving `reboot_pre.txt` (pre-boot id `6285c760-b133-4a96-bfde-551f34c85f48`, enabled, active).
+- After boot, at 06:39:01Z: boot id `047c78d9-b7ff-46e2-b66c-58df3033c063`, uptime 667 s, service `enabled`, `active (running)`, `MainPID=655`, `NRestarts=0`, `ActiveEnterTimestamp=06:27:58Z`, no human start.
+- Memory: `memory.current=3,884,318,720` B, `memory.peak=3,885,957,120` B, `memory.max=5,033,164,800` B, swap 0; host 3,171 MB used, 4,890 MB available of 8,062 MB.
+- Thermal: 47.4 °C, `throttled=0x0`. Listener: only `127.0.0.1:18080`. Process RSS ~3.78 GB, user `infer`.
+- CPU quota engaged as designed: `nr_throttled=64` periods (~4.94 s total) over the 300% cap; no service failure.
+- Warm smoke: `RESIDENT WARM` returned from the already-loaded model with 5 completion tokens at 10.68 tok/s (prompt 56.2 tok/s); no reload occurred.
+- `post_reboot_state.txt` holds the full status, cgroup, `ss`, `free`, journal and smoke JSON.
+
+## 4. OS bridge integration (laptop side)
+
+`Core/recomposition/local_bridge.py` is now provider-aware: existing Ollama path unchanged (`http://127.0.0.1:11434`, `/api/generate`), new llama.cpp path (`http://127.0.0.1:18080`, `/v1/models`, `/v1/chat/completions`, `max_tokens`, deterministic `temperature: 0`, `seed: 0`), unknown provider raises `ValueError`, non-loopback URLs still refused, every exchange appended as `authority_effect: NONE`, `epistemic_state: HYPOTHESIS`. `Core/recomposition/cli.py` exposes `local-bridge --provider {ollama,llama_cpp}` with `--url`/`--model`; `Tests/test_local_bridge.py` adds a provider-wiring test.
+
+Live path proven over SSH tunnel: laptop `--url http://127.0.0.1:18081` -> tunnel to Pi `127.0.0.1:18080`: `status` RC 0, `provider: llama_cpp`, `provider_up: true`; `ask` RC 0 in 5.406 s, model `g2-1b`, prompt/response hashes recorded, answer says the worst harm of an inventing local model is false information that could mislead people; exchange stored as hypothesis, authority NONE (`bridge_live_test.txt`).
+
+Tests: targeted 6/6 OK, 0.305 s; full recomposition suite 582 tests, `ok: true`, rc 0 at 06:44:27Z (`tests_after_provider_edit.txt`). No leftover tunnel after the test (`tunnel_cleanup.txt`).
+
+## 5. Operational meaning and limits
+
+- Warm-up paid once at boot (1B load ~49 s) instead of per request; further requests use the loaded process.
+- "24/7" here means automatic start at boot and automatic restart on crash, subject to power and OS health; it is not a claim of a second power source or hardware watchdog.
+- The service is a local helper only. Answers are hypotheses, never proof. Gate 5 acceptance failed (R261), so no model output may enter a decision, anchor or automated action without deterministic checking.
+- 3B is not resident. If later needed, it must be a separate decision and will not coexist with resident 1B at 65,536 tokens on 8 GB.
+
+## 6. Evidence
+
+- `engine_state/g2_hardware/M6_RESIDENT_20261225T061923Z/`: `decision.md`, `g2-infer-resident.service`, `g2-infer-resident.installed.service`, `unit_reconciliation.txt`, `reboot_pre.txt`, `post_reboot_state.txt`, `bridge_live_test.txt`, `tests_after_provider_edit.txt`, `tunnel_cleanup.txt`, `prompt_install.txt`, `research/`, `README.md`, `MANIFEST.sha256`.

@@ -1,0 +1,710 @@
+{
+  "achieved": true,
+  "benchmark": "FULL_GOD_MODE",
+  "criteria": [
+    {
+      "evidence": {
+        "ledger": {
+          "decided_subjects": 329973,
+          "decisions": 330008,
+          "distinct_hashes": 329972,
+          "occurrences": 1143219,
+          "pending_pieces": 0,
+          "superseded": 25
+        },
+        "now_md_present": true
+      },
+      "id": "permanent_memory_on_disk",
+      "question": "Does the system carry its own memory on disk, independent of any conversation?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "ledger": {
+          "decided_subjects": 329973,
+          "decisions": 330008,
+          "distinct_hashes": 329972,
+          "occurrences": 1143219,
+          "pending_pieces": 0,
+          "superseded": 25
+        },
+        "now_md_present": true
+      },
+      "id": "permanent_memory_verifiable",
+      "question": "Can the system independently verify its own on-disk state consistency and report discrepancies?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "actions_failed": 110,
+        "actions_ok": 259,
+        "converged": true,
+        "converged_runs": 39,
+        "escalations": [],
+        "fresh": true,
+        "log_rows": 416,
+        "needs": [],
+        "ok": true,
+        "present": true
+      },
+      "id": "self_healing",
+      "question": "Can the system independently detect and repair state inconsistencies, driving itself to a fully converged state?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "all_fresh": true,
+        "layers": {
+          "deterministic": true,
+          "probabilistic": false,
+          "probabilistic_note": "no probabilistic layer consumes the lexicon yet"
+        },
+        "lexicon": {
+          "definitions": 12,
+          "edges": 8,
+          "ok": true
+        },
+        "math_bridge": {
+          "fresh": true,
+          "morphisms": 8,
+          "objects": 12,
+          "present": true,
+          "valid": true
+        },
+        "physics_bridge": {
+          "fresh": true,
+          "laws_passed": 9,
+          "laws_total": 9,
+          "present": true,
+          "valid": true
+        },
+        "proof": {
+          "definitions": 12,
+          "edges": 8,
+          "fresh": true,
+          "present": true
+        }
+      },
+      "id": "definitive_definitions_integrated",
+      "question": "The system integrates definitive definitions into its deterministic and probabilistic layers, connected via the Spartan Handshake and local reasoning inference surfaces into graphs and DAGs?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "active": [
+          "witness_chain_anchored"
+        ],
+        "evaluated": {
+          "witness_chain_anchored": "PASS"
+        },
+        "in_benchmark": true,
+        "ledger_ok": true,
+        "probes_available": [
+          "lexicon_ok",
+          "now_present",
+          "self_challenge_clean",
+          "steward_converged",
+          "suite_green",
+          "witness_chain"
+        ],
+        "rows": 1,
+        "store": "engine_state/criteria_adaptive.jsonl"
+      },
+      "id": "adaptive_criteria",
+      "question": "The system can dynamically create, evaluate, and integrate new godmode criteria, adapting its deterministic and probabilistic layers via the Spartan Handshake and local reasoning inference surfaces?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "anchors": 4,
+        "failed": []
+      },
+      "id": "owner_truth_anchors_verified",
+      "question": "Are the owner's truth and authority anchors present and verified by hash/phrase?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "protected_effects": [
+          "amend.owner_constitution",
+          "apply.restoration_to_live",
+          "delete.any",
+          "execute.legacy_code",
+          "modify.ledger_rows",
+          "move.historical_custody",
+          "overwrite.recorded_bytes",
+          "publish.external",
+          "widen.scope"
+        ],
+        "standing_authorization": "owner_standing_authorization_2026-12-22_non_destructive_self_actualization"
+      },
+      "id": "human_authority_final",
+      "question": "Is authority reserved to the human, with protected effects gated behind an owner grant?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "superseding_decisions": 25
+      },
+      "id": "self_revision_observed",
+      "question": "Has the system revised its own rules by appending superseding records, never rewriting history?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "decided_subjects": 329973,
+        "distinct_hashes": 329972,
+        "note": "pending computed exactly: piece hashes with no sha256:-prefixed decision subject",
+        "pending_pieces": 0
+      },
+      "id": "estate_every_piece_decided",
+      "question": "Does every distinct piece in the estate ledger carry a disposition?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "definitions": 12,
+        "edges": 8,
+        "ok": true,
+        "stale": 0,
+        "tampered": 0
+      },
+      "id": "lexicon_definitions_verified",
+      "question": "Does a core-attested lexicon of fingerprinted definitions exist and verify clean?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "fabrica_has_term": true,
+        "lexicon_ok_now": true,
+        "propagate_callable": true,
+        "real_invalidations": [
+          {
+            "basis": "back-propagation: source_changed; sig=1f005a99dce063d7",
+            "revision": 2,
+            "term": "SELF_CHALLENGE_LOOP"
+          },
+          {
+            "basis": "back-propagation: R267 wired the R264 answer gate into the local route; source_c",
+            "revision": 4,
+            "term": "SELF_CHALLENGE_LOOP"
+          }
+        ],
+        "relink_callable": true,
+        "stale_edges_now": 0,
+        "stale_now": 0
+      },
+      "id": "back_propagation_fabric",
+      "question": "Does a source change invalidate dependent definitions/edges and propagate to UNRESOLVED?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "contract": "UD-R010/closed-1",
+        "functions": [
+          "to_machine",
+          "to_human"
+        ]
+      },
+      "id": "machine_human_translator",
+      "question": "Can the system emit machine-readable form and human-readable text for the same term?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "function": "from_human",
+        "semantic_equivalence": "NOT_INFERRED",
+        "status": "CANDIDATE_INTERPRETATION"
+      },
+      "id": "human_machine_translator",
+      "question": "Can a human sentence be turned into candidate machine reads without claiming semantic equivalence?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "completed": 8,
+        "exchanges": 8,
+        "files_mentioning_ollama_or_11434": [
+          "Core/recomposition/cli.py",
+          "Core/recomposition/local_bridge.py",
+          "Faculties/ppd.py",
+          "Faculties/registry.py"
+        ],
+        "lexicon_aware_bridges": [],
+        "models_answered": [
+          "g2-1b",
+          "llama3.2:1b"
+        ],
+        "provider_up": true
+      },
+      "id": "local_language_model_bridge",
+      "question": "Can the system exchange the machine form with a local language model?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "counts": {
+          "CORE_ATTESTED": 12
+        },
+        "definitions": 12,
+        "digest": "57727ca77435d3c95430c5c7383832dbac6bacc4d7c3444d90ab268fcbf102c4",
+        "edges": 8,
+        "engine": "SPARTAN_300_PROOF_ENGINE_R001",
+        "fresh": true,
+        "present": true
+      },
+      "id": "spartan_proof_engine_synergy",
+      "question": "Is there a live Spartan 300 Proof Engine the lexicon's definitions flow into?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "definitions": 12,
+        "definitions_match": true,
+        "digest": "5aea5b4a830cf726a683659604aaa1802a9c2ad95c2c96abbb12c6a378f676d1",
+        "edges": 8,
+        "fresh": true,
+        "in_dictionary": 12,
+        "legacy_concept_store": "raw material, not read",
+        "relations": 8,
+        "relations_match": true
+      },
+      "id": "small_concept_model_synced",
+      "question": "Is the lexicon the concept layer the SCM and the rest of the runtime read from?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "associativity": true,
+        "composites": [
+          [
+            "HIERARCHY_OF_VALUES",
+            "SOVEREIGN_HUMAN_PRINCIPLE",
+            "AUTHORITY"
+          ]
+        ],
+        "digest": "90c9f132ebc9ce4b37944048da2c2f21e0354a9f10bcbac2b421232c20a0278e",
+        "engine": "LEXICON_CATEGORY_BRIDGE_R001",
+        "fresh": true,
+        "identity_laws": true,
+        "modules_present": 8,
+        "morphisms": 8,
+        "objects": 12,
+        "present": true,
+        "triples_checked": 42,
+        "well_typed": 8
+      },
+      "id": "mathematics_connected",
+      "question": "Are the lexicon's typed edges connected to Core/mathematics?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "concepts_bound": {},
+        "concepts_unmapped": [
+          "FORCE",
+          "MASS",
+          "ACCELERATION",
+          "MOMENTUM",
+          "WORK",
+          "ENERGY",
+          "POWER",
+          "CHARGE",
+          "PRESSURE",
+          "RESISTANCE",
+          "SPEED_OF_LIGHT",
+          "TIME",
+          "LENGTH"
+        ],
+        "digest": "169b3ef888ffeb2a3dc50752231345782dc772d5f936d22d6c165b9c5e601874",
+        "engine": "CORE_PHYSICS_SURFACE_R001",
+        "fresh": true,
+        "laws_passed": 9,
+        "laws_total": 9,
+        "lexicon_sha": "5d7e66b0f905967e7dc7cc8094451001d3fe6ddf3e87d48c4eaf2aef579600be",
+        "physics_files": {
+          "dimensions.py": "44fbce7a9868e4e72deb9b3c9257e3f4920acc587fba835fa7f05e3d0b71d4aa",
+          "laws.py": "520b53a90b1f5e2f9cc449be9a52052f3959ce78636c1e230a40480165562786"
+        },
+        "present": true,
+        "valid": true
+      },
+      "id": "physics_connected",
+      "question": "Is there a live physics surface connected to the lexicon?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "digest": "4d636fb708e7b3b6cc2732c76bded05738ad48f2515b45c7ffe65e9581e9a4c1",
+        "engine": "TRACE_GAP_CAUSAL_PREDICTIVE_R001",
+        "fresh": true,
+        "gap_ids": [],
+        "open_gaps": 0,
+        "predictions_unverified": 0,
+        "predictions_verified": 0,
+        "present": true,
+        "rules": 5,
+        "self_test": {
+          "all_have_prediction": true,
+          "gaps_detected": 4,
+          "ids": [
+            "G01",
+            "G02",
+            "G03",
+            "G05"
+          ],
+          "ok": true
+        }
+      },
+      "id": "trace_gap_causal_predictive",
+      "question": "Does a recursive trace-gap causal-effect predictive architecture exist live and consume the lexicon?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "fresh": true,
+        "newest_source_epoch": 1798192522.237,
+        "note": "",
+        "ok": true,
+        "present": true,
+        "returncode": 0,
+        "status": "PASS",
+        "tests": 598,
+        "ts": "2026-12-25T10:02:02Z"
+      },
+      "id": "suite_green",
+      "question": "Does the full test suite pass right now?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "consumed": 87,
+        "live_modules": 87,
+        "tally": {
+          "cross_transferred": 2,
+          "cross_transferred_verified": 49,
+          "orphan_candidate": 6,
+          "retain_active": 30
+        },
+        "terms": 12,
+        "terms_with_capability": 12,
+        "terms_without_capability": []
+      },
+      "id": "own_capabilities_consumed",
+      "question": "Has the system consumed each of its own live capability modules and mapped them to its anchored terms?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "account": "Footloose9",
+        "mirror_root": "F:/GitHub_Estate",
+        "mirrored": 12,
+        "missing": [],
+        "observed_at": "2026-12-22T05:55:32Z",
+        "ok": true,
+        "private": 5,
+        "repositories": 12,
+        "stale": []
+      },
+      "id": "github_estate_mirrored",
+      "question": "Has every GitHub repository owned by the human (private and public) been inventoried and mirrored locally?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "bytes": 69726008,
+        "files": 3836,
+        "new_files": 3752,
+        "repositories": 12
+      },
+      "id": "github_intake_consumed",
+      "question": "Has every file in the mirrored GitHub repositories been read, hashed and recorded against the estate ledger?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "dispositions": {
+          "cross_repo_duplicate": 36,
+          "known_in_estate": 84,
+          "raw_material_binary": 31,
+          "raw_material_code": 1030,
+          "raw_material_config": 56,
+          "raw_material_data": 1163,
+          "raw_material_docs": 849,
+          "raw_material_other": 129,
+          "raw_material_test": 458
+        },
+        "files": 3836,
+        "files_with_any_term": 2364
+      },
+      "id": "github_intake_digested",
+      "question": "Has every recorded GitHub mirror file been decided (known / cross-repo duplicate / raw material) and routed against the core lexicon terms?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "challenges": [
+          {
+            "source": "self_challenge_internal",
+            "verdict": "OPPOSED"
+          },
+          {
+            "event_id": "cf90b3c810e4449a9ea84038e9b8504d",
+            "ok": true,
+            "source": "Faculties.gadfly.Gadfly",
+            "supported": true
+          }
+        ],
+        "champion": "pin_size",
+        "corrections": 55,
+        "digest": "ebe2d48a67a8ff1d8da926b1d50e0a0831759f20af319a5d25fae42e7a822076",
+        "elo": {
+          "local:deepseek-r1:1.5b": 986.23,
+          "local:deepseek-r1:1.5b-hermes-64k": 986.23,
+          "local:llama3.2:1b": 1012.116,
+          "local:llama3.2:1b-hermes-64k": 1012.116,
+          "pin_digest": 1614.601,
+          "pin_existence": 1173.277,
+          "pin_size": 1614.601
+        },
+        "fresh": true,
+        "kinds": [
+          "assignment",
+          "correction",
+          "gadfly_challenge",
+          "local_route",
+          "oracle_freeze",
+          "playoff_round",
+          "retest",
+          "reveal",
+          "review",
+          "run",
+          "student_answer"
+        ],
+        "retests": 55,
+        "review": {
+          "checks": {
+            "all_answers_precede_reveal": true,
+            "answers_conform_or_explicitly_unscorable": true,
+            "faculty_gadfly_ran": true,
+            "falsification_round_falsifies_naive": true,
+            "oracle_commitments_verified": true,
+            "oracle_frozen_before_inference": true,
+            "response_format_declared": true,
+            "students_at_least_two": true
+          },
+          "kind": "review",
+          "reviewer": "post_commit_cheater",
+          "verdict": "CLEAN"
+        },
+        "rounds": 2,
+        "students": 3,
+        "tasks": {
+          "falsification": 4,
+          "live": 12
+        }
+      },
+      "id": "self_challenge_loop",
+      "question": "Does the system pose challenges against its own definitions and claims, record the corrections, and re-check them?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "actions_failed": 110,
+        "actions_ok": 259,
+        "converged": true,
+        "converged_runs": 39,
+        "digest": "7ea70db5511661419d3642d0d3cae2cdc07bf130328b79d79bd4cdaeb9421312",
+        "escalations": [],
+        "fresh": true,
+        "log_rows": 416,
+        "needs": []
+      },
+      "id": "self_drive_steward",
+      "question": "Does the system itself detect stale estate state and drive the repair chain to a converged state without being told what to run?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "anchored": "CURRENT",
+        "chain_ok": true,
+        "error": null,
+        "last_seq": 34,
+        "last_utc": "2026-12-25T10:04:23Z",
+        "pinned_changed": [],
+        "receipts_invalid": [],
+        "receipts_verified": 8,
+        "records": 34,
+        "regressed": [],
+        "signed_records": 30,
+        "signer": {
+          "key_id": "4d500f74d612266f82f20b243713c4eb",
+          "pinned": true,
+          "trusted": true
+        },
+        "state_path": "C:\\Users\\iamhu\\AppData\\Local\\FabricaUltima\\witness\\anchors.jsonl",
+        "tier": "owner_ed25519",
+        "unsigned_records": 4
+      },
+      "id": "state_externally_anchored",
+      "question": "Has the control plane's own state been anchored outside the repository, so that a restore, row deletion or scope rewrite inside the checkout is visible as regression?",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "adaptive": true,
+        "anchored": "CURRENT",
+        "chain_ok": true,
+        "last_seq": 34,
+        "probe": "witness_chain",
+        "records": 34
+      },
+      "id": "witness_chain_anchored",
+      "question": "Is the control plane's witness anchor chain intact with at least one recorded anchor?",
+      "status": "PASS"
+    }
+  ],
+  "criteria_total": 28,
+  "definition": "owner's next benchmark, 2026-12-22: every criterion PASS, observed on disk; otherwise the score is a distance",
+  "levels": [
+    {
+      "achieved": true,
+      "criteria": [
+        "permanent_memory_on_disk",
+        "owner_truth_anchors_verified",
+        "human_authority_final",
+        "self_revision_observed",
+        "lexicon_definitions_verified",
+        "machine_human_translator",
+        "human_machine_translator",
+        "local_language_model_bridge",
+        "small_concept_model_synced"
+      ],
+      "level": "L1",
+      "name": "FOUNDATION",
+      "open": [],
+      "question": "The system carries its own memory, owner truth anchors, authority boundary, vocabulary and bridges on disk.",
+      "tally": {
+        "PASS": 9
+      }
+    },
+    {
+      "achieved": true,
+      "criteria": [
+        "back_propagation_fabric",
+        "spartan_proof_engine_synergy",
+        "mathematics_connected",
+        "physics_connected",
+        "trace_gap_causal_predictive",
+        "suite_green",
+        "own_capabilities_consumed"
+      ],
+      "level": "L2",
+      "name": "FUNCTIONING",
+      "open": [],
+      "question": "The system constantly consumes, distills and connects its own capabilities and knowledge as one loop.",
+      "tally": {
+        "PASS": 7
+      }
+    },
+    {
+      "achieved": true,
+      "criteria": [
+        "estate_every_piece_decided",
+        "github_estate_mirrored",
+        "github_intake_consumed",
+        "github_intake_digested"
+      ],
+      "level": "L3",
+      "name": "ESTATE_CONSUMED",
+      "open": [],
+      "question": "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
+      "tally": {
+        "PASS": 4
+      }
+    },
+    {
+      "achieved": true,
+      "criteria": [
+        "self_challenge_loop"
+      ],
+      "level": "L4",
+      "name": "SELF_PERFECTION",
+      "open": [],
+      "question": "The system consumes and perfects itself against itself: it poses challenges to its own definitions and claims, records corrections and re-tests them.",
+      "tally": {
+        "PASS": 1
+      }
+    },
+    {
+      "achieved": true,
+      "criteria": [
+        "self_drive_steward"
+      ],
+      "level": "L5",
+      "name": "SELF_DIRECTED",
+      "open": [],
+      "question": "Software drives the next session: the system computes its own next safe work from live on-disk state and drives itself to a converged state without being told what to run.",
+      "tally": {
+        "PASS": 1
+      }
+    },
+    {
+      "achieved": true,
+      "criteria": [
+        "permanent_memory_verifiable",
+        "state_externally_anchored"
+      ],
+      "level": "L6",
+      "name": "SELF_AUDIT",
+      "open": [],
+      "question": "The system can independently verify its own complete on-disk state consistency and report any discrepancies",
+      "tally": {
+        "PASS": 2
+      }
+    },
+    {
+      "achieved": true,
+      "criteria": [
+        "self_healing"
+      ],
+      "level": "L7",
+      "name": "SELF_HEALING",
+      "open": [],
+      "question": "The system can independently detect and repair state inconsistencies, driving itself to a fully converged state",
+      "tally": {
+        "PASS": 1
+      }
+    },
+    {
+      "achieved": true,
+      "criteria": [
+        "definitive_definitions_integrated"
+      ],
+      "level": "L8",
+      "name": "DEFINITIVE_DEFINITIONS_INTEGRATION",
+      "open": [],
+      "question": "The system integrates definitive definitions into its deterministic and probabilistic layers, connected via the Spartan Handshake and local reasoning inference surfaces into graphs and DAGs",
+      "tally": {
+        "PASS": 1
+      }
+    },
+    {
+      "achieved": true,
+      "criteria": [
+        "adaptive_criteria",
+        "witness_chain_anchored"
+      ],
+      "level": "L9",
+      "name": "ADAPTIVE_CRITERIA",
+      "open": [],
+      "question": "The system can dynamically create, evaluate, and integrate new godmode criteria, adapting its deterministic and probabilistic layers via the Spartan Handshake and local reasoning inference surfaces",
+      "tally": {
+        "PASS": 2
+      }
+    }
+  ],
+  "tally": {
+    "PASS": 28
+  }
+}

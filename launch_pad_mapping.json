@@ -1,0 +1,1114 @@
+{
+  "metadata": {
+    "total_components": 108,
+    "god_mode_cycles": 109,
+    "excelsior_fidelity": 0.9673,
+    "proven_morphisms": 2000,
+    "morphisms_total": 2000,
+    "brain_code_routes_recovered": true,
+    "timestamp": 1798284732.7229674
+  },
+  "component_distribution": {
+    "value_score": {
+      "gold_primary_ge_044": 31,
+      "silver_secondary_043_0439": 31,
+      "copper_tier4_0407_0429": 46
+    },
+    "stitch_type": {
+      "gold_primary": 31,
+      "silver_secondary": 48,
+      "copper_tier4": 29
+    },
+    "marker_intensity": {
+      "ten_markers": 98,
+      "zero_markers": 10
+    }
+  },
+  "components": {
+    "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R001": {
+      "id": "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R001",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R002": {
+      "id": "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R002",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R003": {
+      "id": "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R003",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R004": {
+      "id": "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R004",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R005": {
+      "id": "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R005",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R006": {
+      "id": "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R006",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R007": {
+      "id": "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R007",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R008": {
+      "id": "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R008",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R009": {
+      "id": "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R009",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R010": {
+      "id": "ARIADNE_R014_ANIMA_DETERMINISTIC_CAUSAL_FEEDBACK_R010",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_ANIMA_INVESTIGATIVE_CONSUMER_OPERATIONAL_ELIGIBILITY_8F51C1B155F77117": {
+      "id": "ARIADNE_R014_ANIMA_INVESTIGATIVE_CONSUMER_OPERATIONAL_ELIGIBILITY_8F51C1B155F77117",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_ANIMA_INVESTIGATIVE_CONSUMER_SELF_ACTUALIZATION_90F9DB5224F6DE19": {
+      "id": "ARIADNE_R014_ANIMA_INVESTIGATIVE_CONSUMER_SELF_ACTUALIZATION_90F9DB5224F6DE19",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_C05_R008_VERSIONED_SOURCE_REVIEW_CANDIDATE_R001_20261128": {
+      "id": "ARIADNE_R014_C05_R008_VERSIONED_SOURCE_REVIEW_CANDIDATE_R001_20261128",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "ARIADNE_R014_J70_GENERATION_CLOSURE_R313_R024_61D5C971ED8E42B4": {
+      "id": "ARIADNE_R014_J70_GENERATION_CLOSURE_R313_R024_61D5C971ED8E42B4",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "ARIADNE_R014_J70_GENERATION_CLOSURE_R352_DISABLED_01A8868ECD6E76B0": {
+      "id": "ARIADNE_R014_J70_GENERATION_CLOSURE_R352_DISABLED_01A8868ECD6E76B0",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "ARIADNE_R014_J70_GENERATION_CLOSURE_R352_ENABLED_CE9D81C0E24A22DB": {
+      "id": "ARIADNE_R014_J70_GENERATION_CLOSURE_R352_ENABLED_CE9D81C0E24A22DB",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "ARIADNE_R014_J70_SOURCE_CLOSURE_PPD_FACADE_8A00D24BB116AC41": {
+      "id": "ARIADNE_R014_J70_SOURCE_CLOSURE_PPD_FACADE_8A00D24BB116AC41",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_J70_SOURCE_CLOSURE_R005_ADMISSION_CHILD_10341A79447B421C": {
+      "id": "ARIADNE_R014_J70_SOURCE_CLOSURE_R005_ADMISSION_CHILD_10341A79447B421C",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_J70_SOURCE_CLOSURE_R061_PREFLIGHT_5A66952260BDB893": {
+      "id": "ARIADNE_R014_J70_SOURCE_CLOSURE_R061_PREFLIGHT_5A66952260BDB893",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_R010_R065_VERSIONED_RETAINED_JOURNAL_SUCCESSOR_R001_20261128": {
+      "id": "ARIADNE_R014_R010_R065_VERSIONED_RETAINED_JOURNAL_SUCCESSOR_R001_20261128",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "ARIADNE_R014_R012_CAUSAL_WORKER_7000860FBEDB890A": {
+      "id": "ARIADNE_R014_R012_CAUSAL_WORKER_7000860FBEDB890A",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "ARIADNE_R014_R012_CAUSAL_WORKER_92C11743B75C9B32": {
+      "id": "ARIADNE_R014_R012_CAUSAL_WORKER_92C11743B75C9B32",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "ARIADNE_R014_R065_C05_REBASED_R008_READONLY_SUCCESSOR_R001_20261128": {
+      "id": "ARIADNE_R014_R065_C05_REBASED_R008_READONLY_SUCCESSOR_R001_20261128",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "ARIADNE_R014_R065_R008_COUPLED_SUPERVISOR_CANDIDATE_R001_20261128": {
+      "id": "ARIADNE_R014_R065_R008_COUPLED_SUPERVISOR_CANDIDATE_R001_20261128",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_R065_R099_22_SOURCE_HISTORICAL_CURRENT_VERSIONED_CANDIDATE_R001_20261128": {
+      "id": "ARIADNE_R014_R065_R099_22_SOURCE_HISTORICAL_CURRENT_VERSIONED_CANDIDATE_R001_20261128",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_R177_EVIDENCE_CONSUMER_CANDIDATE_7BF45B144107E199": {
+      "id": "ARIADNE_R014_R177_EVIDENCE_CONSUMER_CANDIDATE_7BF45B144107E199",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_R177_EVIDENCE_CONSUMER_SUCCESSOR_R001": {
+      "id": "ARIADNE_R014_R177_EVIDENCE_CONSUMER_SUCCESSOR_R001",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "ARIADNE_R014_R177_PUBLICATION_GUARD_CANDIDATE_F07B2515E7626202": {
+      "id": "ARIADNE_R014_R177_PUBLICATION_GUARD_CANDIDATE_F07B2515E7626202",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "ARIADNE_R014_R183_SOURCE_ONLY_9CF1EBBC27DCD13A": {
+      "id": "ARIADNE_R014_R183_SOURCE_ONLY_9CF1EBBC27DCD13A",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "ARIADNE_R014_R183_SOURCE_ONLY_CE000D9CA8D2FCDA": {
+      "id": "ARIADNE_R014_R183_SOURCE_ONLY_CE000D9CA8D2FCDA",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "ARIADNE_R014_R351_R003_CURRENT_SOURCE_CANDIDATE_D74C2107D2DD801A": {
+      "id": "ARIADNE_R014_R351_R003_CURRENT_SOURCE_CANDIDATE_D74C2107D2DD801A",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ARIADNE_R014_VERSIONED_SEMANTIC_STAGE_SOURCE_CANDIDATE_R001_20261128": {
+      "id": "ARIADNE_R014_VERSIONED_SEMANTIC_STAGE_SOURCE_CANDIDATE_R001_20261128",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "PPD_FACET_CANDIDATE": {
+      "id": "PPD_FACET_CANDIDATE",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "PPD_FACET_CANDIDATE_ALIAS": {
+      "id": "PPD_FACET_CANDIDATE_ALIAS",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "PPD_FACET_CANDIDATE_CAPACITY": {
+      "id": "PPD_FACET_CANDIDATE_CAPACITY",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "PPD_FACET_CANDIDATE_SAMPLE": {
+      "id": "PPD_FACET_CANDIDATE_SAMPLE",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "PPD_R004_CANDIDATE": {
+      "id": "PPD_R004_CANDIDATE",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "PPD_R004_CANDIDATE_ALIAS": {
+      "id": "PPD_R004_CANDIDATE_ALIAS",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "PPD_R004_CANDIDATE_CAPACITY": {
+      "id": "PPD_R004_CANDIDATE_CAPACITY",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "PPD_R004_CANDIDATE_SAMPLE": {
+      "id": "PPD_R004_CANDIDATE_SAMPLE",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "PREIMAGE_r014_exact_identity_generation_admission": {
+      "id": "PREIMAGE_r014_exact_identity_generation_admission",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "R001_AGENTS_CANDIDATE": {
+      "id": "R001_AGENTS_CANDIDATE",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "R001_AGENTS_CANDIDATE_CAPACITY": {
+      "id": "R001_AGENTS_CANDIDATE_CAPACITY",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "R002_AGENTS_CANDIDATE": {
+      "id": "R002_AGENTS_CANDIDATE",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "R002_AGENTS_CANDIDATE_ALIAS": {
+      "id": "R002_AGENTS_CANDIDATE_ALIAS",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "R002_AGENTS_CANDIDATE_CAPACITY": {
+      "id": "R002_AGENTS_CANDIDATE_CAPACITY",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "R002_AGENTS_CANDIDATE_SAMPLE": {
+      "id": "R002_AGENTS_CANDIDATE_SAMPLE",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "R004_CURRENT_PPD_PROGRESS_CANDIDATE": {
+      "id": "R004_CURRENT_PPD_PROGRESS_CANDIDATE",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "R061_PPD_FACADE_CANDIDATE": {
+      "id": "R061_PPD_FACADE_CANDIDATE",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "SPARTAN_LOCAL_INFERENCE_REGISTRY": {
+      "id": "SPARTAN_LOCAL_INFERENCE_REGISTRY",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 0,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "SPARTAN_LOCAL_INFERENCE_REGISTRY_OPTIMIZED": {
+      "id": "SPARTAN_LOCAL_INFERENCE_REGISTRY_OPTIMIZED",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 0,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "ariadne": {
+      "id": "ariadne",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 0,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "canonical_Faculties_gadfly": {
+      "id": "canonical_Faculties_gadfly",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 0,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "canonical_Faculties_librarian": {
+      "id": "canonical_Faculties_librarian",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 0,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "canonical_Faculties_ppd": {
+      "id": "canonical_Faculties_ppd",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 0,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "canonical_encrypted_Faculties_gadfly": {
+      "id": "canonical_encrypted_Faculties_gadfly",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 0,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "canonical_encrypted_Faculties_librarian": {
+      "id": "canonical_encrypted_Faculties_librarian",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 0,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "canonical_encrypted_Faculties_ppd": {
+      "id": "canonical_encrypted_Faculties_ppd",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 0,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "canonical_encrypted_quarantine_HistoricalAgents_20261213_spartan_librarian_multiplicity_candidate_20261214_R001": {
+      "id": "canonical_encrypted_quarantine_HistoricalAgents_20261213_spartan_librarian_multiplicity_candidate_20261214_R001",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 0,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "canonical_quarantine_HistoricalAgents_20261213_spartan_librarian_multiplicity_candidate_20261214_R001": {
+      "id": "canonical_quarantine_HistoricalAgents_20261213_spartan_librarian_multiplicity_candidate_20261214_R001",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "fabrica_capability_registry": {
+      "id": "fabrica_capability_registry",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "gadfly": {
+      "id": "gadfly",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "gadfly_1": {
+      "id": "gadfly_1",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "gadfly_counterexamples": {
+      "id": "gadfly_counterexamples",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "gadfly_gate": {
+      "id": "gadfly_gate",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "historical_canonical_encrypted_Faculties_gadfly": {
+      "id": "historical_canonical_encrypted_Faculties_gadfly",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "historical_canonical_encrypted_Faculties_librarian": {
+      "id": "historical_canonical_encrypted_Faculties_librarian",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "historical_canonical_encrypted_Faculties_ppd": {
+      "id": "historical_canonical_encrypted_Faculties_ppd",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "historical_quarantine_HistoricalAgents_20261213_spartan_recovered_gadfly_candidate_20261214_R001": {
+      "id": "historical_quarantine_HistoricalAgents_20261213_spartan_recovered_gadfly_candidate_20261214_R001",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "historical_quarantine_HistoricalAgents_20261213_spartan_uncapped_frontier_librarian_successor_20261214_R001": {
+      "id": "historical_quarantine_HistoricalAgents_20261213_spartan_uncapped_frontier_librarian_successor_20261214_R001",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "historical_quarantine_HistoricalAgents_20261213_spartan_uncapped_frontier_ppd_successor_20261214_R001": {
+      "id": "historical_quarantine_HistoricalAgents_20261213_spartan_uncapped_frontier_ppd_successor_20261214_R001",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "librarian": {
+      "id": "librarian",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "pneuma_continuity": {
+      "id": "pneuma_continuity",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ppd": {
+      "id": "ppd",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ppd_current_source_facet_r002": {
+      "id": "ppd_current_source_facet_r002",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ppd_current_source_facet_r002.alias": {
+      "id": "ppd_current_source_facet_r002.alias",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "ppd_current_source_facet_r002.capacity": {
+      "id": "ppd_current_source_facet_r002.capacity",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "ppd_current_source_facet_r002.private": {
+      "id": "ppd_current_source_facet_r002.private",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "ppd_current_source_facet_r002.sample": {
+      "id": "ppd_current_source_facet_r002.sample",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "ppd_r004_existing_r200_live_operational_view": {
+      "id": "ppd_r004_existing_r200_live_operational_view",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ppd_r004_existing_r200_live_operational_view.alias": {
+      "id": "ppd_r004_existing_r200_live_operational_view.alias",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ppd_r004_existing_r200_live_operational_view.capacity": {
+      "id": "ppd_r004_existing_r200_live_operational_view.capacity",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "ppd_r004_existing_r200_live_operational_view.private": {
+      "id": "ppd_r004_existing_r200_live_operational_view.private",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "ppd_r004_existing_r200_live_operational_view.sample": {
+      "id": "ppd_r004_existing_r200_live_operational_view.sample",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "qa_exact_alias": {
+      "id": "qa_exact_alias",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "qa_exact_sample": {
+      "id": "qa_exact_sample",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "quarantine_HistoricalAgents_20261213_spartan_recovered_gadfly_candidate_20261214_R001": {
+      "id": "quarantine_HistoricalAgents_20261213_spartan_recovered_gadfly_candidate_20261214_R001",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "quarantine_HistoricalAgents_20261213_spartan_uncapped_frontier_ppd_successor_20261214_R001": {
+      "id": "quarantine_HistoricalAgents_20261213_spartan_uncapped_frontier_ppd_successor_20261214_R001",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "r001_existing_lanes_readonly.capacity": {
+      "id": "r001_existing_lanes_readonly.capacity",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "r001_existing_lanes_readonly.private": {
+      "id": "r001_existing_lanes_readonly.private",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "r002_typed_lanes.alias": {
+      "id": "r002_typed_lanes.alias",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "r002_typed_lanes.capacity": {
+      "id": "r002_typed_lanes.capacity",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "r002_typed_lanes.private": {
+      "id": "r002_typed_lanes.private",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "r002_typed_lanes.sample": {
+      "id": "r002_typed_lanes.sample",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "r007_existing_r061_ppd_original_R006_current_intake_l0": {
+      "id": "r007_existing_r061_ppd_original_R006_current_intake_l0",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "r013_existing_generation_semantic_join": {
+      "id": "r013_existing_generation_semantic_join",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "r014_exact_identity_generation_admission": {
+      "id": "r014_exact_identity_generation_admission",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "r015_existing_librarian_schema_reconciliation": {
+      "id": "r015_existing_librarian_schema_reconciliation",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "r018_exact_ack_existing_librarian_retrieval": {
+      "id": "r018_exact_ack_existing_librarian_retrieval",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "registry": {
+      "id": "registry",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "registry.capability_index": {
+      "id": "registry.capability_index",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "registry.health_monitoring": {
+      "id": "registry.health_monitoring",
+      "value_score": 0.43,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "registry.service_discovery": {
+      "id": "registry.service_discovery",
+      "value_score": 0.438,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\u26aa silver",
+      "mapping_size": "medium",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    },
+    "registry.service_registration": {
+      "id": "registry.service_registration",
+      "value_score": 0.445,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "root_semantic_librarian_r007_capacity": {
+      "id": "root_semantic_librarian_r007_capacity",
+      "value_score": 0.45,
+      "stitch_type": "gold_primary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe1 gold",
+      "mapping_size": "large",
+      "mapping_shape": "\u25d8 diamond-gold",
+      "description": "No description"
+    },
+    "root_semantic_librarian_r007_capacity_1": {
+      "id": "root_semantic_librarian_r007_capacity_1",
+      "value_score": 0.407,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "root_semantic_librarian_r008_dynamic_bindings": {
+      "id": "root_semantic_librarian_r008_dynamic_bindings",
+      "value_score": 0.414,
+      "stitch_type": "copper_tier4",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-copper",
+      "description": "No description"
+    },
+    "spartan_causal_stream_ariadne_candidate_20261214_R001": {
+      "id": "spartan_causal_stream_ariadne_candidate_20261214_R001",
+      "value_score": 0.421,
+      "stitch_type": "silver_secondary",
+      "stitch_markers": 10,
+      "mapping_color": "\ud83d\udfe4 copper",
+      "mapping_size": "small",
+      "mapping_shape": "\u25d8 diamond-silver",
+      "description": "No description"
+    }
+  },
+  "pneuma_continuity": {
+    "active": true,
+    "fidelity": 0.9673,
+    "real_time_tracking": "enabled"
+  }
+}

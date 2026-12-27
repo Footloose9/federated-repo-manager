@@ -1,0 +1,13 @@
+{
+  "digest": "2d59989bad9dc18cdd599ad6315d953b5dcb35031fef8858f4848e3d1eb93ee3",
+  "key_id": "4d500f74d612266f82f20b243713c4eb",
+  "key_pinned": false,
+  "material_digest": "86d33f7870cd0c355546c4e8674b080c74b72f071d8b187825fcf61b3aa84d35",
+  "receipts_verified": 8,
+  "recorded": true,
+  "seq": 35,
+  "sig": "8516e65513984d0ac7b78d65c9fa14a9235f731218dfd1dd0788fa23a4a2eb3315f29859a5db81fa304ea69fbfde3f61327c12816658ad025814522f7345ae0c",
+  "signed": true,
+  "state_path": "C:\\Users\\iamhu\\AppData\\Local\\FabricaUltima\\witness\\anchors.jsonl",
+  "tier": "owner_ed25519"
+}

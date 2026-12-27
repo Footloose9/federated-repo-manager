@@ -1,0 +1,18 @@
+{
+  "segment_date": "2026-11-29",
+  "cycle": 6576999221529880447,
+  "actions": [
+    "fingerprint_184_entries",
+    "absorption_decide:0",
+    "cleanup:0",
+    "assimilate:0"
+  ],
+  "result": {
+    "elapsed_seconds": 0.032281,
+    "dispositions_changed": 0,
+    "pending_decided": 0,
+    "orphans_handled": 0,
+    "components_assimilated": 0
+  },
+  "timestamp": "2026-12-26T01:19:45.887761"
+}

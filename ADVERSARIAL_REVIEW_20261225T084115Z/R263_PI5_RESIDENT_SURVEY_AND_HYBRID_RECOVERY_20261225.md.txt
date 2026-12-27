@@ -1,0 +1,44 @@
+# R263 — Pi 5 resident-LLM setup survey and recovery of the hybrid SCM/SLM research
+
+Status: DONE (owner-local; research evidence captured; authority NONE)
+Authority: NONE
+Date: 2026-12-25 UTC
+
+## 1. What the owner asked
+
+Two questions: (a) was the earlier "hybrid Pi" research recovered and reviewed; (b) what is the best way to run models permanently loaded and ready on a Raspberry Pi 5, based on an exhaustive look at GitHub and online.
+
+## 2. Earlier hybrid research — recovered, with an honest correction
+
+A repo-wide filename sweep found no Pi-hardware-specific "hybrid" document. A content/proximity sweep of `Knowledge/` and `sources/` likewise found no hybrid-Pi hardware report. What does exist and was read in full is `sources/SCM_HYBRID_SLM_RESEARCH_CONSOLIDATION_20261219.md` (85 lines, title "Small Concept Model & Hybrid SLM Deterministic Software — Consolidated Research Synthesis"). It contains **zero** mentions of Pi or Raspberry: it is the conceptual hybrid research, not a Pi setup report.
+
+Its recorded state: research complete through R006/R010/R011/UD-R010; deterministic claim compiler exists and is cold-verified; one-direction human translator exists (80-test cold QA pass); the ontology/inference contract is a candidate, not frozen or independently reviewed; the A–D/G01–G18 benchmark is preregistered only — no trial has run; native Root/Librarian admission is not established; everything is owner-local, `authority_effect=NONE`. Its own recommended next increment: independent review of R006, first authorised G-gap trials starting with G03 (identity/homonymy) and G04 (epistemic calibration), close a nine-term translator subset, and route through the existing composite rather than creating a second store, scheduler or authority plane.
+
+Answering the owner's follow-up ("does that mean it should be hybridized into the OS?"): yes in direction, and R261 gate 5 is the concrete proof of why. The language model alone produced fluent but factually wrong owner summaries. A deterministic fact/claim layer is what makes a small model safe to use: the model turns structured facts into language; the deterministic layer supplies and checks those facts and refuses unsupported claims. That is the same conclusion the recovered synthesis records. The next increment should be a small answer-check step (facts supplied as a pinned bundle, each required claim checked, reject on mismatch), not more model size. This does not grant the model or the translator any authority.
+
+## 3. GitHub/web survey — scope and captured sources
+
+Fourteen public URLs were fetched and their raw/text captures stored under `engine_state/g2_hardware/M6_RESIDENT_20261225T061923Z/research/`, with a second round of five web searches (37 result entries) in `websearch_round2.json`; all files, byte sizes, hashes, URLs and search-result lists are in `research/SOURCES.md`, with a MANIFEST over the bundle. Coverage spans:
+
+- Official llama.cpp server documentation (`tools/server/README.md`) for `--ctx-size`, KV-cache type flags, flash attention, parallel slots, host/port, model alias and server mode.
+- Upstream/community service templates: `chrisspen/llama.cpp-daemon` README and `llama-server.service`, `NikoEller/raspberry-pi-local-llm-lab`, `marcofariasmx/raspberry-pi5-llm`.
+- Pi-specific guides: pidiylab, simplified.guide, dodatathings.dev optimization guide; mylinux.work was fetched twice but both captures are only a bot "security check" page, so it is a pointer, not evidence.
+- Multi-model orchestration: `mostlygeek/llama-swap` README and config example.
+- Long-context-on-Pi community report: `Pleias/pi-cache-augmented-generation` issue 1.
+- Ollama FAQ for comparison with a systemd-managed llama.cpp server.
+
+"Exhaustive" cannot honestly mean every page on the internet. It means primary upstream documentation plus the main GitHub projects and current Pi guides, captured and hash-listed rather than summarised from memory. Any later source can be added to the same bundle.
+
+## 4. What the survey supports for this Pi 5 (8 GB)
+
+1. **A plain systemd service is the standard, simplest always-warm single-model design.** Community guides run `llama-server` as a service enabled at boot and restarted on crash. That matches what is now installed (`Restart=always`, `WantedBy=multi-user.target`).
+2. **Resident means RAM is held even when idle.** Measured here: 3.88 GB current for the 1B at 65,536 tokens, leaving about 4.9 GB available. The Pi guides typically advise small contexts (2,048–8,192) precisely because of this; this estate's hard 65,536-token rule costs memory, so only the 1B fits with safe headroom. Quantized KV (`q4_0`) plus flash attention is the documented way to make long context fit; it made 3B fit during a run (5.37 GB peak) but not with enough margin for a permanent resident service on 8 GB.
+3. **One slot (`--parallel 1`) is right for a single owner.** It avoids multiplying KV memory and matches guides' advice to keep parallelism at one on Pi.
+4. **llama-swap is for switching between several models, not for keeping one warm.** Its README/config describe starting and stopping backend servers on demand; switching away can unload/reload, which reintroduces warm-up. With 1B resident and 3B unable to coexist at 65,536 tokens on 8 GB, hot-swap adds complexity for no gain here. Revisit only if a second model becomes affordable.
+5. **Ollama is a viable alternative but not needed here.** The bridge keeps Ollama as a selectable provider; the resident path uses the already-pinned llama.cpp server, which gives direct control of context, KV type, memory fences and loopback-only binding.
+6. **Hardening combines systemd sandboxing with resource fences.** The unit keeps the M6 protections and adds only the loopback socket permission needed to serve requests (see `decision.md`).
+7. **Operational lesson from the gate-5 failure:** warm models make answers fast, not true. Setup quality and answer reliability are separate problems; the survey's value is the setup, R261's verdict governs trust.
+
+## 5. Resulting recommendation
+
+Keep exactly one resident model: the pinned 1B at 65,536 contexts, loopback-only, as a non-authoritative helper (already installed and cold-boot verified). Do not make 3B resident on 8 GB; keep its read-only files parked. Use the deterministic layer to check any model answer before it is used, and treat the hybrid SCM/SLM next steps from the recovered synthesis as the path to useful, non-invented output.

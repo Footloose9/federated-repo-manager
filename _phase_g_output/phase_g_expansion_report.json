@@ -1,0 +1,118 @@
+{
+  "phase": "G",
+  "timestamp": "2026-12-26T01:23:36.714238",
+  "core_integrated": {
+    "count": 138,
+    "details": [
+      {
+        "hash": "555ad112257f6bbd",
+        "id": "?",
+        "disposition": "cross_transferred_verified"
+      },
+      {
+        "hash": "555ad112257f6bbd",
+        "id": "?",
+        "disposition": "cross_transferred_verified"
+      },
+      {
+        "hash": "80b91591be7c3baa",
+        "id": "?",
+        "disposition": "retired_orphan"
+      },
+      {
+        "hash": "555ad112257f6bbd",
+        "id": "?",
+        "disposition": "cross_transferred_verified"
+      },
+      {
+        "hash": "555ad112257f6bbd",
+        "id": "?",
+        "disposition": "cross_transferred_verified"
+      }
+    ]
+  },
+  "core_expanding_integrated": {
+    "count": 3,
+    "details": [
+      {
+        "hash": "492e51b578d67ca7",
+        "id": "?",
+        "source_segment": "2026-11-26"
+      },
+      {
+        "hash": "492e51b578d67ca7",
+        "id": "?",
+        "source_segment": "2026-11-26"
+      },
+      {
+        "hash": "492e51b578d67ca7",
+        "id": "?",
+        "source_segment": "2026-11-26"
+      }
+    ]
+  },
+  "orphans_resolved": {
+    "count": 0,
+    "details": []
+  },
+  "periphery_integrated": {
+    "count": 43,
+    "details": [
+      {
+        "hash": "03ce4733fa30b2e4",
+        "id": "?",
+        "disposition": "retain_active",
+        "integration_status": "integrated",
+        "integrated_at": "2026-12-26T01:23:36.684807",
+        "lineage_connected": false
+      },
+      {
+        "hash": "03ce4733fa30b2e4",
+        "id": "?",
+        "disposition": "retain_active",
+        "integration_status": "integrated",
+        "integrated_at": "2026-12-26T01:23:36.684807",
+        "lineage_connected": false
+      },
+      {
+        "hash": "03ce4733fa30b2e4",
+        "id": "?",
+        "disposition": "retain_active",
+        "integration_status": "integrated",
+        "integrated_at": "2026-12-26T01:23:36.685816",
+        "lineage_connected": false
+      },
+      {
+        "hash": "03ce4733fa30b2e4",
+        "id": "?",
+        "disposition": "retain_active",
+        "integration_status": "integrated",
+        "integrated_at": "2026-12-26T01:23:36.685816",
+        "lineage_connected": false
+      },
+      {
+        "hash": "03ce4733fa30b2e4",
+        "id": "?",
+        "disposition": "retain_active",
+        "integration_status": "integrated",
+        "integrated_at": "2026-12-26T01:23:36.686818",
+        "lineage_connected": false
+      }
+    ]
+  },
+  "total_components_processed": 184,
+  "core_outward_summary": {
+    "core": 138,
+    "expanded": 3,
+    "resolved_orphans": 0,
+    "periphery": 43,
+    "total_integrated": 184
+  },
+  "phase_f_segments_used": 31,
+  "previous_state": {
+    "orphan_candidates_before": 6,
+    "orphan_candidates_after": 0,
+    "retired_orphans_before": 0,
+    "retired_orphans_after": 6
+  }
+}

@@ -1,0 +1,10 @@
+MainPID=655
+NRestarts=0
+MemoryCurrent=3901587456
+ActiveState=active
+SubState=running
+ActiveEnterTimestamp=Fri 2026-12-25 06:27:58 GMT
+               total        used        free      shared  buff/cache   available
+Mem:            8062        3207        3954          12         982        4855
+LISTEN 0      512        127.0.0.1:18080      0.0.0.0:*   
+{"models":[{"name":"g2-1b","model":"g2-1b","modified_at":"","size":"","digest":"","type":"model","description":"","tags":[""],"capabilities":["completion"],"parameters":"","details":{"parent_model":"","format":"gguf","family":"","families":[""],"parameter_size":"","quantization_level":""}}],"object":"list","data":[{"id":"g2-1b","aliases":["g2-1b"],"tags":[],"object":"model","architecture":{"input_modalities":["text"],"output_modalities":["text"]},"created":1798189011,"owned_by":"llamacpp","meta":{"vocab_type":2,"n_vocab":128256,"n_ctx":65536,"n_ctx_train":131072,"n_embd":2048,"n_params":1235814432,"size":799862912,"ftype":"Q4_K - Medium"}}]}

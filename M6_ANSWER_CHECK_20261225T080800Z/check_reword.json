@@ -1,0 +1,29 @@
+{
+  "answer_lines": 3,
+  "authority_effect": "NONE",
+  "bundle_id": "M6-RESIDENT-ANSWER-CHECK-20261225",
+  "bundle_sha256": "bc91ec6c40c9027910f10644eefd612a1b7df6a9de22477b632bf81c91b08dc9",
+  "checked_at": "2026-12-25T08:11:46Z",
+  "contract": "FABRICA_ANSWER_CHECK_V1",
+  "covered_fact_ids": [
+    "F2",
+    "F3"
+  ],
+  "duplicate_lines": [],
+  "epistemic_state": "EXACT_RENDERING_CHECK",
+  "exchange_sha256": "eabc2fa3421d69b2440c93cb69765a8b38315dde9ed437b715bb599f516a2fed",
+  "interpretation": "deterministic exact-line check; acceptance is rendering-only, not truth and not authority",
+  "missing_fact_ids": [
+    "F1"
+  ],
+  "model": "g2-1b",
+  "outcome": "REJECT",
+  "provider": "llama_cpp",
+  "reason": "UNSUPPORTED_LINES+MISSING_REQUIRED_CLAIMS",
+  "required_covered": 1,
+  "required_total": 2,
+  "response_sha256": "eabc2fa3421d69b2440c93cb69765a8b38315dde9ed437b715bb599f516a2fed",
+  "unsupported_lines": [
+    "Authority: NONE."
+  ]
+}

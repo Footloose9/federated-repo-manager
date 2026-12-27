@@ -1,0 +1,24 @@
+{
+  "actor": "recomposition:consume",
+  "basis": "initial consumption of a live capability module",
+  "bytes": 6713,
+  "classes": 3,
+  "disposition": "retired_orphan",
+  "functions": 1,
+  "has_test_reference": false,
+  "kind": "capability",
+  "lines": 181,
+  "parse_error": false,
+  "path": "Core/vicreg_monitor.py",
+  "public_names": [
+    "CollapseAlert",
+    "RepresentationHealth",
+    "VICRegMonitor",
+    "create_monitor_for_streaming"
+  ],
+  "sha256": "8ec7f566c93755c4de0f3abed9209eca83a62575418b1fd4fcd77326a155fe05",
+  "terms": [],
+  "ts": "2026-12-22T05:18:42Z",
+  "retirement_reason": "no_viable_lineage_in_phase_f",
+  "retired_at": "2026-12-26"
+}

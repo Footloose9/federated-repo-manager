@@ -1,0 +1,806 @@
+### sc365 keys=['content', 'total_lines', 'file_size', 'truncated', 'hint', 'is_binary', 'is_image', 'not_found']
+
+365|def run(repo=None, local_models=None, local_ask=None, url=None,
+366|        local_max_tasks: int = LOCAL_MAX_TASKS, local_num_predict: int = LOCAL_NUM_PREDICT) -> dict:
+367|    base = Path(repo) if repo else REPO
+368|    od = base / "engine_state"
+369|    od.mkdir(parents=True, exist_ok=True)
+370|    ledger_path = od / LEDGER_NAME
+371|    oracle_store_path = od / ORACLE_STORE_NAME
+372|    seq = sum(1 for l in ledger_path.read_text(encoding="utf-8").splitlines() if l.strip()) if ledger_path.is_file() else 0
+373|    emitted: list = []
+374|
+375|    def emit(row: dict) -> dict:
+376|        nonlocal seq
+377|        seq += 1
+378|        row = dict(row, seq=seq, ts=_ts(), engine=ENGINE)
+379|        with open(ledger_path, "a", encoding="utf-8") as fh:
+380|            fh.write(_canon(row) + "\n")
+381|        emitted.append(row)
+382|        return row
+383|
+384|    live, mutated = _tasks(base)
+385|    round_tasks = {"live_round": live, "falsification_round": mutated}
+386|
+387|    # --- Optional local-model participant route (R013 comparative route).
+388|    route_status = "NOT_REQUESTED"
+389|    routes_detail = []
+390|    local_list = list(local_models) if local_models is not None else []
+391|    if local_models is not None or local_ask is not None:
+392|        if local_ask is None:
+393|            from Core.recomposition import local_bridge
+394|            u = local_bridge.DEFAULT_URL if url is None else url
+395|            local_ask = lambda m, p: local_bridge.ask(m, p, url=u, num_predict=local_num_predict)
+396|        if not local_list:
+397|            rs = sorted(local_routes(url), key=lambda r: (r.get("bytes") or 0, r["name"]))
+398|            local_list = [r["name"] for r in rs[:LOCAL_MAX_MODELS]]
+399|            routes_detail = rs[:LOCAL_MAX_MODELS]
+400|        else:
+401|            routes_detail = [{"name": m} for m in local_list]
+402|        if len(set(local_list)) >= 2:
+403|            route_status = "SELECTED"
+404|        elif local_list:
+405|            route_status = "INSUFFICIENT_DISTINCT_ROUTES"
+406|        else:
+407|            route_status = "NO_RESIDENT_MODELS"
+408|    local_ids = [LOCAL_PREFIX + m for m in local_list] if route_status == "SELECTED" else []
+409|    sample_per_round = max(1, int(local_max_tasks) // len(ROUNDS))
+410|    sampled_ids = {f"{r}/{t['id']}" for r in ROUNDS for t in round_tasks[r][:sample_per_round]} if local_ids else set()
+411|    emit({"kind": "local_route", "status": route_status, "models": list(local_list),
+412|          "routes": routes_detail, "min_distinct_models": 2,
+413|          "provider": "loopback local provider (Core.recomposition.local_bridge)",
+414|          "sampled_tasks": sorted(sampled_ids),
+415|          "note": "local model answers are HYPOTHESIS with authority_effect NONE; aliases sharing a digest collapse to one identity"})
+416|
+417|    elo = _load_elo(od / ELO_NAME, tuple(STUDENTS) + tuple(local_ids))
+418|    rounds_out = []
+419|    commit_ok_all = True
+420|    freeze_ok_all = True
+421|    scores_by_round = {}
+422|
+423|    for rname in ROUNDS:
+424|        tasks = round_tasks[rname]
+425|        correct = {s: 0 for s in STUDENTS}
+426|        attempted = {s: 0 for s in STUDENTS}
+427|        for t in tasks:
+428|            task_id = f"{rname}/{t['id']}"
+429|            oracle_truth = _oracle(t["pin"], t["data"])
+430|            commitment = _commit(oracle_truth)
+431|            oref = _store_oracle(oracle_store_path, task_id, oracle_truth)
+432|            oracle_ok = bool(answer_conforms(oracle_truth, ANSWER_FIELD_TYPES) and RESPONSE_FORMAT.get("additionalProperties") is False)
+433|            freeze_ok = bool(oracle_ok and _verify_oracle(oracle_store_path, oref))
+434|            freeze_ok_all = freeze_ok_all and freeze_ok
+435|            prompt = {"task_id": task_id, "term": t["pin"]["term"], "case": t["case"],
+436|                      "question": "is the recorded source pin current for this term?",
+437|                      "criteria": "pin_current is true iff the pinned bytes exist and their size and sha256 equal the recorded values",
+438|                      "strategies": list(STUDENTS),
+439|                      "answer_field_types": dict(ANSWER_FIELD_TYPES),
+440|                      "response_format": RESPONSE_FORMAT}
+441|            emit({"kind": "oracle_freeze", "task_id": task_id, "oracle_commitment": commitment,
+442|                  "oracle_ref": oref, "answer_field_types": dict(ANSWER_FIELD_TYPES),
+443|                  "response_format": RESPONSE_FORMAT, "frozen_before_inference": True})
+444|            emit({"kind": "assignment", "task_id": task_id, "professor": "Core/recomposition/self_challenge.py",
+445|                  "question": prompt["question"], "prompt_sha": _commit(prompt),
+446|                  "oracle_commitment": commitment, "oracle_ref": oref,
+447|                  "answer_field_types": dict(ANSWER_FIELD_TYPES), "response_format": RESPONSE_FORMAT})
+448|            answers = {}
+449|            conforms = {}
+450|            for s in STUDENTS:
+451|                ans = _answer(s, t["pin"], t["data"])
+452|                cf = answer_conforms(ans, ANSWER_FIELD_TYPES)
+453|                answers[s], conforms[s] = ans, cf
+454|                attempted[s] += 1
+455|                emit({"kind": "student_answer", "task_id": task_id, "student": s, "answer": ans,
+456|                      "conforms": cf, "source": "deterministic_strategy",
+457|                      "assessment": ("MATCHED_DECLARED_ORACLE" if ans == oracle_truth
+458|                                     else "DIFFERS_FROM_DECLARED_ORACLE") if cf else "UNSCORABLE_FORMAT"})
+459|            if route_status == "SELECTED" and task_id in sampled_ids:
+460|                lp = _local_prompt(t)
+461|                lp_sha = hashlib.sha256(lp.encode("utf-8")).hexdigest()
+462|                for lm in local_list:
+463|                    sid = LOCAL_PREFIX + lm
+464|                    try:
+
+### sc460 keys=['content', 'total_lines', 'file_size', 'truncated', 'hint', 'is_binary', 'is_image', 'not_found']
+
+460|                lp = _local_prompt(t)
+461|                lp_sha = hashlib.sha256(lp.encode("utf-8")).hexdigest()
+462|                for lm in local_list:
+463|                    sid = LOCAL_PREFIX + lm
+464|                    try:
+465|                        lr = _local_answer(local_ask, lm, lp)
+466|                    except Exception as exc:  # transport failure recorded, never fatal
+467|                        lr = {"status": "UNRESOLVED_NO_AUTOMATIC_RETRY", "raw_text": None,
+468|                              "parsed": None, "conforms": False,
+469|                              "error": type(exc).__name__ + ": " + str(exc)[:160]}
+470|                    attempted[sid] = attempted.get(sid, 0) + 1
+471|                    cf = bool(lr["conforms"])
+472|                    ans = lr["parsed"] if cf else None
+473|                    if cf:
+474|                        answers[sid] = ans
+475|                        conforms[sid] = True
+476|                        assessment = ("MATCHED_DECLARED_ORACLE" if ans == oracle_truth
+477|                                      else "DIFFERS_FROM_DECLARED_ORACLE")
+478|                        correct[sid] = correct.get(sid, 0) + (1 if ans == oracle_truth else 0)
+479|                    else:
+480|                        assessment = "UNSCORABLE_FORMAT" if lr["status"] == "COMMITTED" else "UNRESOLVED"
+481|                    raw = lr.get("raw_text") or ""
+482|                    emit({"kind": "student_answer", "task_id": task_id, "student": sid,
+483|                          "answer": ans, "raw_text": raw if ans is None else None,
+484|                          "conforms": cf, "source": "local_model", "model": lm,
+485|                          "prompt_sha256": lp_sha,
+486|                          "response_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
+487|                          "status": lr["status"], "assessment": assessment,
+488|                          "error": lr.get("error"), "epistemic_state": "HYPOTHESIS",
+489|                          "authority_effect": "NONE"})
+490|            commit_ok = _commit(oracle_truth) == commitment
+491|            ref_ok = _verify_oracle(oracle_store_path, oref)
+492|            commit_ok_all = commit_ok_all and commit_ok and ref_ok and oracle_ok
+493|            emit({"kind": "reveal", "task_id": task_id, "oracle": oracle_truth,
+494|                  "commitment_ok": commit_ok, "answers": answers,
+495|                  "oracle_ref_verified": ref_ok, "oracle_conforms": oracle_ok})
+496|            for s in STUDENTS:
+497|                if conforms.get(s) and answers.get(s) == oracle_truth:
+498|                    correct[s] += 1
+499|        n = len(tasks) or 1
+500|        scores = {s: round(correct[s] / n, 4) for s in STUDENTS}
+501|        scored = list(STUDENTS)
+502|        for sid in local_ids:
+503|            att = attempted.get(sid, 0)
+504|            if att:
+505|                scores[sid] = round(correct.get(sid, 0) / att, 4)
+506|                scored.append(sid)
+507|        elo = _update_elo(elo, scores)
+508|        winner = max(scored, key=lambda s: (scores[s], elo.get(s, 1000.0), s))
+509|        scores_by_round[rname] = scores
+510|        emit({"kind": "playoff_round", "round": rname, "tasks": len(tasks),
+511|              "scores": scores, "winner": winner, "elo": dict(elo), "participants": scored})
+512|        rounds_out.append({"round": rname, "tasks": len(tasks), "scores": scores,
+513|                           "winner": winner})
+514|
+515|    # --- Corrections: the naive existence rule is falsified by a counterexample and corrected.
+516|    counter_pin = dict(live[0]["pin"]) if live else {"term": "SYNTHETIC", "locator": "synthetic", "sha256": "0" * 64, "bytes": 0}
+517|    counter_data = b"counterexample-content"
+518|    counter_pin.update({"sha256": _bytes_sha(b"original"), "bytes": 8})
+519|    naive_before = _answer("pin_existence", counter_pin, counter_data)["pin_current"]
+520|    corrected_after = _answer("pin_digest", counter_pin, counter_data)["pin_current"]
+521|    truth_counter = _oracle(counter_pin, counter_data)["pin_current"]
+522|    challenge_internal = {
+523|        "challenge": "pin_currency_rule",
+524|        "hypothesis": "a source pin is current whenever its recorded file exists",
+525|        "counterexample": {"pin": counter_pin, "data_sha256": _bytes_sha(counter_data),
+526|                           "data_bytes": len(counter_data)},
+527|        "naive_prediction": naive_before, "oracle": truth_counter,
+528|        "verdict": "OPPOSED" if (naive_before and not truth_counter) else "NOT_OPPOSED",
+529|    }
+
+### test110 keys=['content', 'total_lines', 'file_size', 'truncated', 'is_binary', 'is_image', 'not_found']
+
+110|        from unittest import mock
+111|        from Core.recomposition import local_bridge
+112|        tags = {"models": [
+113|            {"name": "a:1", "digest": "d1", "size": 10, "details": {"family": "llama"}},
+114|            {"name": "a:1-hermes", "digest": "d1", "size": 10, "details": {"family": "llama"}},
+115|            {"name": "b:1", "digest": "d2", "size": 20, "details": {"family": "qwen"}},
+116|            {"name": "embed:1", "digest": "d3", "size": 5, "details": {"family": "nomic-bert"}},
+117|        ]}
+118|        with mock.patch.object(local_bridge, "_get", return_value=tags):
+119|            rs = sc.local_routes("http://127.0.0.1:11434")
+120|        self.assertEqual([r["name"] for r in rs], ["a:1", "b:1"])
+121|        with mock.patch.object(local_bridge, "_get", side_effect=OSError("down")):
+122|            self.assertEqual(sc.local_routes("http://127.0.0.1:11434"), [])
+123|
+124|    def test_local_model_participant_route_is_hypothesis_and_honest_when_malformed(self):
+125|        with tempfile.TemporaryDirectory() as td:
+126|            tmp = pathlib.Path(td)
+127|            _fixture(tmp)
+128|            calls = []
+129|
+130|            def fake_ask(model, prompt):
+131|                calls.append(model)
+132|                if model == "m-good":
+133|                    return {"response": {"response": '{"pin_current": true}'}, "error": None}
+134|                return {"response": {"response": "pin_current: true"}, "error": None}
+135|
+136|            snap = sc.run(tmp, local_models=["m-good", "m-bad"], local_ask=fake_ask)
+137|            self.assertTrue(snap["ok"], snap.get("review"))
+138|            self.assertEqual(snap["review"]["verdict"], "CLEAN")
+139|            lp = snap["local_participants"]
+140|            self.assertEqual(lp["status"], "SELECTED")
+141|            self.assertEqual(lp["epistemic_state"], "HYPOTHESIS")
+142|            self.assertEqual(lp["authority_effect"], "NONE")
+143|            self.assertEqual(lp["models"], ["local:m-good", "local:m-bad"])
+144|            rows = [json.loads(l) for l in (tmp / "engine_state" / "self_challenge.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+145|            loc = [r for r in rows if r.get("kind") == "student_answer" and r.get("source") == "local_model"]
+146|            self.assertTrue(loc)
+147|            self.assertTrue(all(r["epistemic_state"] == "HYPOTHESIS" and r["authority_effect"] == "NONE" for r in loc))
+148|            self.assertTrue(all(r["conforms"] for r in loc if r["student"] == "local:m-good"))
+149|            self.assertTrue(all(not r["conforms"] and r["assessment"] == "UNSCORABLE_FORMAT"
+150|                                for r in loc if r["student"] == "local:m-bad"))
+151|            self.assertTrue(all(r["answer"] is None for r in loc if r["student"] == "local:m-bad"))
+152|            # frozen oracle store retains verified bytes; freeze precedes assignment precedes answers precedes reveal
+153|            self.assertTrue((tmp / "engine_state" / sc.ORACLE_STORE_NAME).is_file())
+154|            freeze = {r["task_id"]: r["seq"] for r in rows if r.get("kind") == "oracle_freeze"}
+155|            assign = {r["task_id"]: r["seq"] for r in rows if r.get("kind") == "assignment"}
+156|            reveal = {r["task_id"]: r["seq"] for r in rows if r.get("kind") == "reveal"}
+157|            for tid, aseq in assign.items():
+158|                self.assertLess(freeze[tid], aseq)
+159|            for r in loc:
+160|                self.assertLess(assign[r["task_id"]], r["seq"])
+161|                self.assertLess(r["seq"], reveal[r["task_id"]])
+162|            self.assertTrue(all(r.get("oracle_ref_verified") and r.get("oracle_conforms")
+163|                                for r in rows if r.get("kind") == "reveal"))
+164|            self.assertEqual(set(calls), {"m-good", "m-bad"})
+165|
+166|    def test_single_local_model_is_insufficient_and_route_failure_is_not_fatal(self):
+167|        with tempfile.TemporaryDirectory() as td:
+168|            tmp = pathlib.Path(td)
+169|            _fixture(tmp)
+170|            snap = sc.run(tmp, local_models=["only-one"], local_ask=lambda m, p: {})
+171|            self.assertTrue(snap["ok"])
+172|            self.assertEqual(snap["local_participants"]["status"], "INSUFFICIENT_DISTINCT_ROUTES")
+173|            self.assertEqual(snap["local_participants"]["models"], [])
+174|            self.assertEqual(snap["local_participants"]["answers"], 0)
+175|
+176|    def test_local_transport_error_is_recorded_not_fatal(self):
+177|        with tempfile.TemporaryDirectory() as td:
+178|            tmp = pathlib.Path(td)
+179|            _fixture(tmp)
+180|
+181|            def boom(model, prompt):
+182|                raise OSError("connection refused")
+183|
+184|            snap = sc.run(tmp, local_models=["a", "b"], local_ask=boom)
+185|            self.assertTrue(snap["ok"])
+186|            self.assertEqual(snap["review"]["verdict"], "CLEAN")
+187|            lp = snap["local_participants"]
+188|            self.assertEqual(lp["assessments"]["UNRESOLVED"], lp["answers"])
+189|            self.assertGreater(lp["answers"], 0)
+190|
+191|    def test_lexicon_term_pins_engine_file(self):
+192|        from Core.recomposition import lexicon
+193|        st = lexicon.Store(str(REPO / "engine_state" / "lexicon.jsonl"), create=False)
+194|        self.assertIn("SELF_CHALLENGE_LOOP", st.definitions)
+195|        d = st.definitions["SELF_CHALLENGE_LOOP"]
+196|        self.assertEqual(d["state"], "DERIVED")
+197|        self.assertEqual(d["core"]["file"], "Core/recomposition/self_challenge.py")
+198|        self.assertTrue(any(e.get("subject") == "SELF_CHALLENGE_LOOP" for e in st.edges.values()))
+199|
+200|
+201|if __name__ == "__main__":
+202|    unittest.main()
+
+### answer keys=['content', 'total_lines', 'file_size', 'truncated', 'is_binary', 'is_image', 'not_found']
+
+1|"""Deterministic answer check for a pinned fact bundle.
+2|
+3|A local language model may only render facts that a deterministic layer supplies.
+4|This module checks that every non-empty answer line is an exact line from the
+5|pinned bundle (after whitespace/bullet normalisation) and that every required
+6|fact appears.  Anything else is REJECTED; nothing is silently laundered.
+7|
+8|Acceptance is rendering-only.  The check never creates truth, proof or authority:
+9|records carry ``epistemic_state: EXACT_RENDERING_CHECK`` and
+10|``authority_effect: NONE``.
+11|"""
+12|from __future__ import annotations
+13|
+14|import hashlib
+15|import json
+16|import re
+17|from datetime import datetime, timezone
+18|from pathlib import Path
+19|
+20|from Core.recomposition import local_bridge
+21|
+22|REPO = Path(__file__).resolve().parents[2]
+23|CONTRACT = "FABRICA_ANSWER_CHECK_V1"
+24|BUNDLE_CONTRACT = "FABRICA_FACT_BUNDLE_V1"
+25|CHECK_STORE = REPO / "engine_state" / "answer_checks.jsonl"
+26|
+27|_HEX64 = re.compile(r"^[0-9a-fA-F]{64}$")
+28|_BULLET = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s+")
+29|
+30|
+31|class BundleError(ValueError):
+32|    """The fact bundle is missing, malformed or does not match its pin."""
+33|
+34|
+35|def _norm(text: str) -> str:
+36|    return " ".join(str(text).split())
+37|
+38|
+39|def _now() -> str:
+40|    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+41|
+42|
+43|def load_bundle(path, expected_sha256: str) -> dict:
+44|    """Read a fact bundle and verify its exact SHA-256 pin. Fail closed."""
+45|    p = Path(path)
+46|    try:
+47|        raw = p.read_bytes()
+48|    except OSError as exc:
+49|        raise BundleError(f"bundle_unreadable: {exc}") from exc
+50|    pin = str(expected_sha256 or "")
+51|    if not _HEX64.match(pin):
+52|        raise BundleError("bundle_sha256_not_64_hex")
+53|    actual = hashlib.sha256(raw).hexdigest()
+54|    if actual.lower() != pin.lower():
+55|        raise BundleError("bundle_digest_mismatch")
+56|    try:
+57|        bundle = json.loads(raw.decode("utf-8"))
+58|    except Exception as exc:
+59|        raise BundleError(f"bundle_not_json: {exc}") from exc
+60|    if not isinstance(bundle, dict):
+61|        raise BundleError("bundle_not_object")
+62|    if bundle.get("contract") != BUNDLE_CONTRACT:
+63|        raise BundleError("bundle_contract_mismatch")
+64|    facts = bundle.get("facts")
+65|    if not isinstance(facts, list) or not facts:
+66|        raise BundleError("bundle_facts_empty")
+67|    ids = set()
+68|    claims = set()
+69|    required_count = 0
+70|    for fact in facts:
+71|        if not isinstance(fact, dict):
+72|            raise BundleError("fact_not_object")
+73|        fid = fact.get("id")
+74|        claim = fact.get("claim")
+75|        required = fact.get("required")
+76|        if not isinstance(fid, str) or not fid.strip():
+77|            raise BundleError("fact_id_missing")
+78|        if fid in ids:
+79|            raise BundleError(f"duplicate_fact_id: {fid}")
+80|        if not isinstance(claim, str) or not _norm(claim):
+81|            raise BundleError(f"fact_claim_empty: {fid}")
+82|        if not isinstance(required, bool):
+83|            raise BundleError(f"fact_required_not_bool: {fid}")
+84|        norm = _norm(claim)
+85|        if norm in claims:
+86|            raise BundleError("duplicate_fact_claim")
+87|        ids.add(fid)
+88|        claims.add(norm)
+89|        if required:
+90|            required_count += 1
+91|    if required_count < 1:
+92|        raise BundleError("bundle_has_no_required_fact")
+93|    out = dict(bundle)
+94|    out["_sha256"] = actual
+95|    out["_path"] = str(p)
+96|    return out
+97|
+98|
+99|def assess_response(bundle: dict, answer_text: str | None) -> dict:
+100|    """Classify an answer as ACCEPT or REJECT against exact bundle lines."""
+101|    facts = bundle["facts"]
+102|    allowed = {}
+103|    for fact in facts:
+104|        allowed[_norm(fact["claim"])] = fact
+105|    raw_lines = (answer_text or "").splitlines()
+106|    lines = []
+107|    for line in raw_lines:
+108|        stripped = _BULLET.sub("", line).strip()
+109|        if stripped:
+110|            lines.append(_norm(stripped))
+111|    covered = set()
+112|    unsupported = []
+113|    seen = {}
+114|    for line in lines:
+115|        seen[line] = seen.get(line, 0) + 1
+116|        fact = allowed.get(line)
+117|        if fact is None:
+118|            unsupported.append(line)
+119|        else:
+120|            covered.add(fact["id"])
+121|    duplicates = sorted([line for line, n in seen.items() if n > 1])
+122|    missing = [f["id"] for f in facts if f["required"] and f["id"] not in covered]
+123|    if not lines:
+124|        outcome, reason = "REJECT", "EMPTY_ANSWER"
+125|    else:
+126|        reasons = []
+127|        if unsupported:
+128|            reasons.append("UNSUPPORTED_LINES")
+129|        if duplicates:
+130|            reasons.append("DUPLICATE_LINES")
+131|        if missing:
+132|            reasons.append("MISSING_REQUIRED_CLAIMS")
+133|        if reasons:
+134|            outcome, reason = "REJECT", "+".join(reasons)
+135|        else:
+136|            outcome, reason = "ACCEPT", "ALL_REQUIRED_EXACT_LINES_PRESENT"
+137|    required_ids = [f["id"] for f in facts if f["required"]]
+138|    return {
+139|        "outcome": outcome,
+140|        "reason": reason,
+141|        "bundle_id": bundle.get("bundle_id"),
+142|        "required_total": len(required_ids),
+143|        "required_covered": len([i for i in required_ids if i in covered]),
+144|        "covered_fact_ids": [f["id"] for f in facts if f["id"] in covered],
+145|        "missing_fact_ids": missing,
+146|        "unsupported_lines": unsupported,
+147|        "duplicate_lines": duplicates,
+148|        "answer_lines": len(lines),
+149|    }
+150|
+151|
+152|def _append(path, record: dict) -> Path:
+153|    p = Path(path)
+154|    p.parent.mkdir(parents=True, exist_ok=True)
+155|    with p.open("a", encoding="utf-8") as fh:
+156|        fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+157|    return p
+158|
+159|
+160|def _verify_exchange_binding(bundle: dict, exchange: dict) -> str:
+161|    """Refuse an exchange whose stored text or prompt does not match the bundle."""
+162|    text = exchange.get("response_text")
+163|    if not isinstance(text, str):
+164|        raise ValueError("exchange_response_text_missing")
+165|    response_sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+166|    if response_sha != exchange.get("response_sha256"):
+167|        raise ValueError("exchange_response_hash_mismatch")
+168|    prompt = build_bundle_prompt(bundle)
+169|    prompt_sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+170|    if exchange.get("prompt") != prompt:
+171|        raise ValueError("exchange_prompt_mismatch")
+172|    if exchange.get("prompt_sha256") != prompt_sha:
+173|        raise ValueError("exchange_prompt_hash_mismatch")
+174|    return prompt_sha
+175|
+176|
+177|def _record(bundle: dict, exchange_sha256: str, exchange: dict,
+178|            assessment: dict) -> dict:
+179|    return {
+180|        "contract": CONTRACT,
+181|        "checked_at": _now(),
+182|        "bundle_id": bundle.get("bundle_id"),
+183|        "bundle_sha256": bundle["_sha256"],
+184|        "exchange_sha256": exchange_sha256,
+185|        "response_sha256": exchange.get("response_sha256"),
+186|        "prompt_sha256": exchange.get("prompt_sha256"),
+187|        "provider": exchange.get("provider"),
+188|        "model": exchange.get("model"),
+189|        "outcome": assessment["outcome"],
+190|        "reason": assessment["reason"],
+191|        "required_total": assessment["required_total"],
+192|        "required_covered": assessment["required_covered"],
+193|        "covered_fact_ids": assessment["covered_fact_ids"],
+194|        "missing_fact_ids": assessment["missing_fact_ids"],
+195|        "unsupported_lines": assessment["unsupported_lines"],
+196|        "duplicate_lines": assessment.get("duplicate_lines", []),
+197|        "answer_lines": assessment["answer_lines"],
+198|        "epistemic_state": "EXACT_RENDERING_CHECK",
+199|        "authority_effect": "NONE",
+200|        "interpretation": "deterministic exact-line check; acceptance is rendering-only, not truth and not authority",
+201|    }
+202|
+203|
+204|def build_bundle_prompt(bundle: dict) -> str:
+205|    """Deterministic prompt listing the only lines the model may emit."""
+206|    required = [_norm(f["claim"]) for f in bundle["facts"] if f["required"]]
+207|    optional = [_norm(f["claim"]) for f in bundle["facts"] if not f["required"]]
+208|    parts = [
+209|        "You are a deterministic text renderer. Use only the pinned fact bundle below.",
+210|        f"BUNDLE_ID: {bundle.get('bundle_id')}",
+211|        f"BUNDLE_SHA256: {bundle['_sha256']}",
+212|        "",
+213|        "REQUIRED LINES (emit every one, exact wording):",
+214|    ]
+215|    parts.extend(required)
+216|    if optional:
+217|        parts.extend(["", "OPTIONAL LINES (may emit, exact wording):"])
+218|        parts.extend(optional)
+219|    if optional:
+220|        parts.extend([
+221|            "",
+222|            "Reply with every REQUIRED line exactly as written, one per line, exactly once. "
+223|            "You may also include OPTIONAL lines exactly as written, at most once each.",
+224|            f"Emit all {len(required)} required line(s); no other lines are allowed.",
+225|            "Do not remove, reword, repeat, reorder or explain anything. Use no bullets, numbering or quotes.",
+226|        ])
+227|    else:
+228|        parts.extend([
+229|            "",
+230|            "Reply with each REQUIRED line exactly as written, one per line, exactly once.",
+231|            f"Output exactly {len(required)} line(s).",
+232|            "Do not add, remove, reword, repeat or explain anything. Use no bullets, numbering or quotes.",
+233|        ])
+234|    parts.append("Your reply is a hypothesis rendering, never proof or authority.")
+235|    return "\n".join(parts) + "\n"
+236|
+237|
+238|def check_exchange(repo=None, bundle_path=None, bundle_sha256: str = "",
+239|                   exchange_sha256: str = "", checks_path=None,
+240|                   exchange_store_path=None) -> dict:
+241|    """Check a recorded model exchange against a pinned bundle; append a record."""
+242|    bundle = load_bundle(bundle_path, bundle_sha256)
+243|    rows = local_bridge.read_store(exchange_store_path)
+244|    matches = [r for r in rows
+245|               if r.get("response_sha256") == exchange_sha256
+246|               and isinstance(r.get("response_text"), str)]
+247|    if not matches:
+248|        raise LookupError("exchange_not_found")
+249|    texts = {r["response_text"] for r in matches}
+250|    if len(texts) != 1:
+251|        raise ValueError("ambiguous_exchange_response_text")
+252|    exchange = matches[-1]
+253|    _verify_exchange_binding(bundle, exchange)
+254|    assessment = assess_response(bundle, exchange["response_text"])
+255|    rec = _record(bundle, exchange_sha256, exchange, assessment)
+256|    _append(checks_path or CHECK_STORE, rec)
+257|    return rec
+258|
+259|
+260|def verify_bundle(repo, bundle_path, bundle_sha256: str, model: str,
+261|                  url: str = None, provider: str = "ollama",
+262|                  timeout: float = 180.0, store_path=None,
+263|                  checks_path=None) -> dict:
+264|    """Ask the local model to render the pinned bundle, then check exact lines.
+265|
+266|    Both the exchange and the check record are appended. The returned record is
+267|    the check record plus ``exchange`` metadata; acceptance remains NONE-authority.
+268|    """
+269|    if url is None:
+270|        url = local_bridge.RESIDENT_URL if provider == "llama_cpp" else local_bridge.DEFAULT_URL
+271|    bundle = load_bundle(bundle_path, bundle_sha256)
+272|    prompt = build_bundle_prompt(bundle)
+273|    exchange = local_bridge.exchange(
+274|        repo, model=model, store_path=store_path, url=url, timeout=timeout,
+275|        provider=provider, prompt_override=prompt)
+276|    _verify_exchange_binding(bundle, exchange)
+277|    assessment = assess_response(bundle, exchange.get("response_text"))
+278|    rec = _record(bundle, exchange.get("response_sha256") or "", exchange, assessment)
+279|    _append(checks_path or CHECK_STORE, rec)
+280|    out = dict(rec)
+281|    out["exchange"] = {k: exchange.get(k) for k in
+282|                       ("provider", "endpoint", "model", "provider_done", "response_sha256",
+283|                        "response_text", "error", "elapsed_s", "prompt_sha256",
+284|                        "epistemic_state", "authority_effect")}
+285|    return out
+286|
+287|
+288|def read_checks(path=None) -> list:
+289|    p = Path(path) if path else CHECK_STORE
+290|    if not p.is_file():
+291|        return []
+292|    out = []
+293|    for line in p.read_text(encoding="utf-8").splitlines():
+294|        if line.strip():
+295|            try:
+296|                out.append(json.loads(line))
+297|            except Exception:
+298|                pass
+299|    return out
+
+### bridge keys=['content', 'total_lines', 'file_size', 'truncated', 'hint', 'is_binary', 'is_image', 'not_found']
+
+1|"""Local language-model bridge (owner-local, loopback only).
+2|
+3|Hands the anchored lexicon's machine form to a local language model running
+4|under Ollama on this machine and records the exchange verbatim.
+5|
+6|Rules baked in:
+7|  * transport is loopback only (127.0.0.1 / localhost); any other host is refused.
+8|  * the lexicon is the vocabulary.  Nothing from a model response enters the
+9|    lexicon, the ledger or any definition: ``authority_effect`` is always NONE
+10|    and a response is recorded as a HYPOTHESIS (model assertion, not proof).
+11|  * one exchange per call; each exchange appends one line to
+12|    ``engine_state/local_lm_exchanges.jsonl`` and is never rewritten.
+13|  * deterministic request: same model, same machine form, temperature 0,
+14|    fixed seed, no streaming, so a repeated call is comparable.
+15|
+16|Owner direction of 2026-12-22: the system communicates with local language
+17|models; this module is the speaking end, not a new authority.
+18|"""
+19|from __future__ import annotations
+20|
+21|import hashlib
+22|import json
+23|import time
+24|import urllib.parse
+25|import urllib.request
+26|from pathlib import Path
+27|
+28|from Core.recomposition import lexicon
+29|
+30|REPO = Path(__file__).resolve().parents[2]
+31|STORE = REPO / "engine_state" / "local_lm_exchanges.jsonl"
+32|DEFAULT_URL = "http://127.0.0.1:11434"
+33|RESIDENT_URL = "http://127.0.0.1:18080"
+34|LOOPBACK = {"127.0.0.1", "localhost", "::1"}
+35|CONTRACT = "FABRICA_LOCAL_LM_EXCHANGE_V1"
+36|DEFAULT_MODEL = "llama3.2:1b"
+37|RESIDENT_MODEL = "g2-1b"
+38|PROVIDERS = ("ollama", "llama_cpp")
+39|
+40|
+41|class NotLoopback(ValueError):
+42|    """Raised when a non-loopback endpoint is requested."""
+43|
+44|
+45|def _check_url(url: str) -> str:
+46|    u = urllib.parse.urlsplit(url)
+47|    if u.scheme != "http" or (u.hostname or "") not in LOOPBACK:
+48|        raise NotLoopback(url)
+49|    return url.rstrip("/")
+50|
+51|
+52|def _opener():
+53|    # never route localhost through a system proxy
+54|    return urllib.request.build_opener(urllib.request.ProxyHandler({}))
+55|
+56|
+57|def _get(url: str, path: str, timeout: float = 10.0) -> dict:
+58|    base = _check_url(url)
+59|    with _opener().open(base + path, timeout=timeout) as r:
+60|        return json.loads(r.read(2_000_000))
+61|
+62|
+63|def _post(url: str, path: str, payload: dict, timeout: float = 180.0) -> dict:
+64|    base = _check_url(url)
+65|    req = urllib.request.Request(base + path, data=json.dumps(payload).encode("utf-8"),
+66|                                 headers={"Content-Type": "application/json"}, method="POST")
+67|    with _opener().open(req, timeout=timeout) as r:
+68|        return json.loads(r.read(4_000_000))
+69|
+70|
+71|def live_models(url: str = DEFAULT_URL, provider: str = "ollama") -> list:
+72|    """Model names the local provider reports installed, sorted."""
+73|    if provider not in PROVIDERS:
+74|        raise ValueError(f"unknown provider: {provider}")
+75|    try:
+76|        if provider == "llama_cpp":
+77|            d = _get(url, "/v1/models", timeout=5)
+78|            return sorted(m.get("id", "") for m in d.get("data", []) if m.get("id"))
+79|        d = _get(url, "/api/tags", timeout=5)
+80|    except Exception:
+81|        return []
+82|    return sorted(m.get("name", "") for m in d.get("models", []) if m.get("name"))
+83|
+84|
+85|def available(url: str = DEFAULT_URL, model: str = DEFAULT_MODEL,
+86|              provider: str = "ollama") -> bool:
+87|    return model in live_models(url, provider=provider)
+88|
+89|
+90|def machine_form(store: lexicon.Store, terms=None) -> dict:
+91|    """Lexicon machine form for the named terms (default: every definition)."""
+92|    names = sorted(store.definitions) if not terms else [lexicon.normalize_term(t) for t in terms]
+93|    return {t: lexicon.to_machine(store, t) for t in names}
+94|
+95|
+96|def build_prompt(machine: dict, question: str | None = None, statements: dict | None = None) -> str:
+97|    """Deterministic text prompt carrying the machine form verbatim."""
+98|    blocks = []
+99|    for term in sorted(machine):
+100|        m = machine[term]
+101|        if m.get("status") != "CANDIDATE_INTERPRETATION":
+102|            continue
+103|        blocks.append(
+104|            f"TERM {term} | fingerprint {m['fingerprint']} | revision {m['revision']} | state {m['state']}\n"
+105|            + (f"  statement: {(statements or {}).get(term)}\n" if (statements or {}).get(term) else "")
+106|            + f"  predicates: {', '.join(m.get('predicates') or []) or '(none)'}\n"
+107|            f"  refs: {', '.join(m.get('refs') or []) or '(none)'}")
+108|    q = question or ("For each TERM above, restate in one plain sentence what the machine record asserts, "
+109|                     "and mark anything the record does not support as UNSUPPORTED.")
+110|    return ("You are reading machine-readable records emitted by a deterministic definition core. "
+111|            "Do not invent definitions and do not treat your answer as proof. "
+112|            "If a record is insufficient, say UNSUPPORTED.\n\n"
+113|            + "\n".join(blocks) + "\n\nTASK: " + q + "\n")
+114|
+115|
+116|def ask(model: str, prompt: str, url: str = DEFAULT_URL, timeout: float = 180.0,
+117|        num_predict: int = 160, provider: str = "ollama") -> dict:
+118|    """One deterministic generation request against the local provider."""
+119|    if provider not in PROVIDERS:
+120|        raise ValueError(f"unknown provider: {provider}")
+121|    if provider == "llama_cpp":
+122|        payload = {"model": model, "messages": [{"role": "user", "content": prompt}],
+123|                   "stream": False, "temperature": 0, "seed": 0,
+124|                   "max_tokens": num_predict}
+125|        path = "/v1/chat/completions"
+126|    else:
+127|        payload = {"model": model, "prompt": prompt, "stream": False,
+128|                   "options": {"temperature": 0, "seed": 0, "num_predict": num_predict}}
+129|        path = "/api/generate"
+130|    _check_url(url)  # refuses non-loopback before any transport attempt
+131|    t0 = time.time()
+132|    try:
+133|        resp = _post(url, path, payload, timeout=timeout)
+134|        err = None
+135|    except Exception as exc:  # recorded, not raised
+136|        resp, err = None, f"{type(exc).__name__}: {str(exc)[:200]}"
+137|    return {"request": payload, "response": resp, "error": err,
+138|            "elapsed_s": round(time.time() - t0, 3)}
+139|
+140|
+141|def _response_text(resp, provider: str):
+142|    if not isinstance(resp, dict):
+143|        return None, False
+144|    if provider == "llama_cpp":
+145|        choices = resp.get("choices") or []
+146|        if not choices:
+147|            return None, False
+148|        ch = choices[0] if isinstance(choices[0], dict) else {}
+149|        msg = ch.get("message") if isinstance(ch.get("message"), dict) else {}
+150|        text = msg.get("content")
+151|        done = ch.get("finish_reason") in ("stop", "length")
+152|        return text, bool(done)
+153|    return resp.get("response"), resp.get("done") is True
+154|
+155|
+156|def exchange(repo, model: str = DEFAULT_MODEL, terms=None, question: str | None = None,
+157|             store_path=None, url: str = DEFAULT_URL, timeout: float = 180.0,
+158|             provider: str = "ollama", prompt_override: str | None = None) -> dict:
+159|    """Send the machine form to a local LM and append one exchange record."""
+160|    if provider not in PROVIDERS:
+161|        raise ValueError(f"unknown provider: {provider}")
+162|    repo = Path(repo)
+163|    if prompt_override is None:
+164|        lex = lexicon.Store(repo / "engine_state" / "lexicon.jsonl", create=False)
+165|        mf = machine_form(lex, terms)
+166|        statements = {t: lex.definitions[t]["statement"] for t in mf if t in lex.definitions}
+167|        prompt = build_prompt(mf, question, statements)
+168|    else:
+169|        mf = {}
+170|        prompt = prompt_override
+171|    res = ask(model, prompt, url=url, timeout=timeout, provider=provider)
+172|    resp = res["response"] or {}
+173|    text, done = _response_text(resp, provider)
+174|    rec = {
+175|        "contract": CONTRACT,
+176|        "provider": provider,
+177|        "endpoint": url,
+178|        "model": model,
+179|        "model_digest": resp.get("model") if isinstance(resp, dict) else None,
+180|        "provider_done": done,
+181|        "prompt": prompt,
+182|        "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+183|        "terms": sorted(mf),
+184|        "response_text": text,
+185|        "response_sha256": hashlib.sha256((text or "").encode("utf-8")).hexdigest() if text is not None else None,
+186|        "error": res["error"],
+187|        "elapsed_s": res["elapsed_s"],
+188|        "epistemic_state": "HYPOTHESIS",
+189|        "authority_effect": "NONE",
+190|        "interpretation": "model assertion, not proof and not a definition",
+191|    }
+192|    path = Path(store_path) if store_path else STORE
+193|    path.parent.mkdir(parents=True, exist_ok=True)
+194|    with path.open("a", encoding="utf-8") as f:
+195|        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+196|    return rec
+197|
+198|
+199|def read_store(path=None) -> list:
+200|    p = Path(path) if path else STORE
+201|    if not p.is_file():
+202|        return []
+203|    out = []
+204|    for line in p.read_text(encoding="utf-8").splitlines():
+205|        if line.strip():
+206|            try:
+207|                out.append(json.loads(line))
+208|            except Exception:
+209|                pass
+210|    return out
+211|
+212|
+213|def status(repo=None, store_path=None, url: str = DEFAULT_URL,
+214|           provider: str = "ollama") -> dict:
+215|    rows = read_store(store_path)
+216|    ok = [r for r in rows if r.get("provider_done") and not r.get("error")]
+217|    return {
+218|        "contract": CONTRACT,
+219|        "provider": provider,
+220|        "endpoint": url,
+221|        "store": str(Path(store_path) if store_path else STORE),
+222|        "exchanges": len(rows),
+223|        "completed": len(ok),
+224|        "models_answered": sorted({r.get("model") for r in ok if r.get("model")}),
+225|        "provider_up": bool(live_models(url, provider=provider)),
+226|        "order": "authority_effect NONE; responses are HYPOTHESIS",
+227|    }
+228|
+229|
+230|if __name__ == "__main__":

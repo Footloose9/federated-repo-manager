@@ -1,0 +1,24 @@
+{
+  "actor": "recomposition:consume",
+  "basis": "supersedes sha256:7fce1476d6bafe4343f2b2a69ccc1cd16caefa7f550cb0b7f209db19ca872c11; content changed",
+  "bytes": 3929,
+  "classes": 0,
+  "disposition": "cross_transferred_verified",
+  "functions": 4,
+  "has_test_reference": true,
+  "kind": "capability",
+  "lines": 93,
+  "parse_error": false,
+  "path": "Core/recomposition/suite.py",
+  "public_names": [
+    "_newest_source_mtime",
+    "_stamp_path",
+    "run",
+    "status"
+  ],
+  "sha256": "ec8649268ad6532f1f1f4cec605c6bac014fc24e960a9a0df332284c0b27d1fb",
+  "terms": [
+    "AUTHORITY"
+  ],
+  "ts": "2026-12-26T02:24:01Z"
+}

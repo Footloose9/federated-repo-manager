@@ -1,0 +1,8 @@
+{
+  "contract": "FABRICA_FACT_BUNDLE_V1",
+  "bundle_id": "M6-RESIDENT-ANSWER-CHECK-ACCEPT-20261225",
+  "facts": [
+    {"id": "F1", "claim": "The local model answer is a hypothesis, not proof.", "required": true},
+    {"id": "F2", "claim": "The deterministic layer pins the fact wording.", "required": true}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "actions": [
+    {
+      "action": "decide_pending_pieces",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "action": "consume",
+      "ok": true,
+      "rc": 0
+    }
+  ],
+  "actions_failed": 110,
+  "actions_ok": 220,
+  "authority_effect": "NONE",
+  "converged": true,
+  "digest": "291c1df712f2896e8a21ba3eca98e85ce0b040ab1e3a076ec619e8620dc57524",
+  "engine": "SELF_DRIVE_STEWARD_R001",
+  "escalations": [],
+  "needs_after": []
+}
