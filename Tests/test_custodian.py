@@ -70,6 +70,7 @@ class _TmpCase(unittest.TestCase):
             mock.patch.object(C, "STATUS", self.state / "status.json"),
             mock.patch.dict(os.environ, {"CUSTODIAN_ALLOW_DESTRUCTIVE": "1",
                                         "GOD_MODE_STATE_DB": str(root / "god_mode_state.db")}),
+            mock.patch("Core.effect_guard.require_witness", return_value={"ok": True}),
         ]
         for p in self._patches:
             p.start()

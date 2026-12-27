@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from Core.archaeology.ledger import Ledger
 from Core.recomposition import reclaim
@@ -10,6 +11,9 @@ from Core.recomposition import reclaim
 
 class TestReclaim(unittest.TestCase):
     def setUp(self):
+        self._witness = mock.patch("Core.effect_guard.require_witness",
+                                   return_value={"ok": True, "tier": "tier_local"})
+        self._witness.start()
         self.tmp = tempfile.TemporaryDirectory()
         self.dir = Path(self.tmp.name)
         self.led = self.dir / "ledger.db"
@@ -31,6 +35,7 @@ class TestReclaim(unittest.TestCase):
         led._conn.close()
 
     def tearDown(self):
+        self._witness.stop()
         self.tmp.cleanup()
 
     def test_plan_is_read_only_and_finds_duplicate(self):
@@ -46,6 +51,18 @@ class TestReclaim(unittest.TestCase):
         with self.assertRaises(PermissionError):
             reclaim.execute(self.plan_path, 999, record_path=self.rec, ledger_path=self.led)
         self.assertTrue(self.a.is_file())
+
+    def test_execute_without_witness_quorum_is_refused(self):
+        reclaim.plan(self.root_a, self.led, out=self.plan_path)
+        grant = reclaim.record_owner_grant(self.plan_path, "owner approved", self.led)
+        self._witness.stop()
+        with mock.patch("Core.effect_guard.require_witness",
+                        side_effect=PermissionError("witness denied")):
+            with self.assertRaises(PermissionError):
+                reclaim.execute(self.plan_path, grant["grant_decision_id"],
+                                record_path=self.rec, ledger_path=self.led)
+        self.assertTrue(self.a.is_file())
+        self._witness.start()
 
     def test_execute_deletes_only_listed_and_records_it(self):
         reclaim.plan(self.root_a, self.led, out=self.plan_path)

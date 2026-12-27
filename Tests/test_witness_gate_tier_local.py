@@ -9,6 +9,8 @@ import json
 import os
 import sys
 
+import pytest
+
 REPO = r'C:\Users\iamhu\FabricaUltima'
 ENGINE = os.path.join(REPO, 'engine_state')
 for p in (REPO, ENGINE):
@@ -137,3 +139,18 @@ def test_status_reports_required_tier_and_local_availability(env):
     st_tier2 = engine.status_for('publish.external', 'release.bin')
     assert st_tier2['required_tier'] == 'tier2'
     assert st_tier2['attestation']['available'] is False
+
+
+def test_effect_guard_is_enforced_by_live_tier_local_quorum(env):
+    from Core import effect_guard
+    _write_attestation(_make_doc(env, witnesses=_without_phone(env)))
+    facets = effect_guard.require_witness('delete.any', 'plan:rootA', params_digest='pd')
+    assert facets.get('IDENTITY') == 'witness'
+    with open(gate.AUDIT, encoding='utf-8') as f:
+        entries = [json.loads(line) for line in f if line.strip()]
+    allows = [e for e in entries if e.get('decision') == 'ALLOW'
+              and e.get('subject') == 'plan:rootA']
+    assert allows and allows[-1].get('tier') == 'tier_local'
+    with pytest.raises(effect_guard.ProtectedEffectDenied) as ctx:
+        effect_guard.require_witness('publish.external', 'release.bin')
+    assert ctx.value.reason == 'protected_fail_closed_no_approval'

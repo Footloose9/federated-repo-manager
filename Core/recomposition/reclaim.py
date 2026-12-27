@@ -34,6 +34,7 @@ import time
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
+from Core import effect_guard
 
 REPO = Path(__file__).resolve().parents[2]
 LEDGER = Path(os.environ.get("FABRICA_ARCHAEOLOGY_LEDGER") or REPO / "engine_state" / "archaeology_ledger.db")
@@ -187,6 +188,11 @@ def execute(plan_path=None, grant_id: int = 0, *, record_path=None, ledger_path=
     led = Ledger(ledger_path or LEDGER)
     try:
         grant = _approved_grant(led, grant_id, sha)
+        if plan_obj["candidates"]:
+            # The owner grant decides *what* may be deleted; the witness quorum
+            # attests the live machine state that performs the deletion.  Both
+            # are required for this protected effect, and denial fails closed.
+            effect_guard.require_witness(EFFECT, plan_obj["root"], params_digest=sha)
         rec = Path(record_path) if record_path else RECORD
         rec.parent.mkdir(parents=True, exist_ok=True)
         deleted = already = changed = failed = 0
