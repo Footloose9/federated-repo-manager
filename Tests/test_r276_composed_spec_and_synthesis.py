@@ -113,6 +113,21 @@ class ComposeDerivesChainSpec(unittest.TestCase):
         self.assertFalse(composed.proven)
 
 
+class ChainSpecRehydration(unittest.TestCase):
+    def test_chain_spec_rehydrates_to_the_same_function(self):
+        from Core.persistence_manager import _rehydrate_morphism
+        fn, spec = op_bundle("term")
+        _, tpl = template_bundle("wrap(", ")")
+        chain = chain_specs(spec, tpl)
+        md = {"transfer_spec": chain, "acceptance_state": "accepted", "proven": True}
+        m = _rehydrate_morphism(CapabilityMorphism, TransferDirection,
+                                _cap("A"), _cap("C"), "forward", 1.0, md,
+                                lambda value: value)
+        self.assertEqual(m.metadata.get("rehydration_status"), "rehydrated")
+        self.assertEqual(m.transfer_function("Additive R027"),
+                         "wrap(" + fn("Additive R027") + ")")
+
+
 class ExerciseRefreshesReverseIndex(unittest.TestCase):
     def test_accepted_morphisms_are_visible_to_proven_inbound_lookup(self):
         engine = ai.AutonomousReconciliationEngine(estate_roots=[str(ROOT / "Core")])
