@@ -69,6 +69,25 @@ def _channel_kind(label: str) -> str:
     return "special"
 
 
+def synthesis_window(caps, width: int, rot: int, proven_targets) -> list:
+    """Candidates for cross-faculty synthesis from one faculty this cycle.
+
+    R277: synthesis can only build on a capability that already has a proven
+    inbound morphism (R237 option 2), while a uniform rotation reaches one
+    capability every ``len(caps)`` cycles (654 for the live core faculty). So
+    capabilities with a proven inbound parent take the window first — rotated
+    among themselves when there are more than ``width`` — and the uniform
+    rotation stays the fallback for faculties that have none.
+    """
+    if not caps:
+        return []
+    priority = [c for c in caps if c.name in proven_targets]
+    pool = priority if priority else caps
+    n = len(pool)
+    start = rot % n
+    return [pool[(start + k) % n] for k in range(min(width, n))]
+
+
 def _evidence_digest(task_evidence) -> str:
     """Stable digest of the task evidence bundle (no raw content needed)."""
     import hashlib
@@ -1867,16 +1886,12 @@ class AutonomousReconciliationEngine:
                 by_faculty[cap.faculty].append(cap)
             
             faculty_names = list(by_faculty.keys())
-            # Rotating window (Finding 2): without rotation caps[:N] always drew
-            # from the top of each faculty's list, so the same sources were
-            # recombined every cycle. Rotate by cycle so coverage spreads
-            # across the full capability list over time.
-            def _rot_window(lst, width, rot):
-                if not lst:
-                    return []
-                n = len(lst)
-                start = rot % n
-                return [lst[(start + k) % n] for k in range(min(width, n))]
+            # R277: capabilities with a proven inbound morphism are the only
+            # ones synthesis can build on (R237 option 2); the uniform rotation
+            # reached one every ~654 cycles on the live core faculty. They take
+            # the window first (see synthesis_window); rotation stays the
+            # fallback for faculties that have none.
+            proven_targets = {m.target_capability.name for m in all_morphs if m.proven}
             for i, f1 in enumerate(faculty_names):
                 for j, f2 in enumerate(faculty_names[i+1:]):
                     caps1 = by_faculty[f1]
@@ -1886,8 +1901,8 @@ class AutonomousReconciliationEngine:
                         # sample different offsets in the same cycle.
                         rot1 = cycle + i
                         rot2 = cycle + j
-                        for cap1 in _rot_window(caps1, pair_width, rot1):
-                            for cap2 in _rot_window(caps2, pair_width, rot2):
+                        for cap1 in synthesis_window(caps1, pair_width, rot1, proven_targets):
+                            for cap2 in synthesis_window(caps2, pair_width, rot2, proven_targets):
                                 if cap1.name == cap2.name:
                                     continue
                                 # Deterministic per-cycle suffix (R240): replay and
