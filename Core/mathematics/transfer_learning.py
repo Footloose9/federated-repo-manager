@@ -85,6 +85,20 @@ class CapabilityMorphism:
             intermediate = self.transfer_function(x)
             return other.transfer_function(intermediate)
         
+        # A composite inherits the parents' descriptors, but NOT their
+        # acceptance verdict, task evidence, provenance, or executable spec:
+        # those describe the parent functions, not this new composed one.
+        # The composite must earn acceptance and a spec of its own.
+        inherited = {**self.metadata, **other.metadata}
+        for key in ("acceptance_scheme", "acceptance_reason", "acceptance_cycle",
+                    "accepted", "accepted_probe_count", "distinct_outputs",
+                    "accepted_task_evidence", "task_evidence_count",
+                    "task_evidence_digest", "acceptance_state",
+                    "transfer_spec", "provenance", "synthetic",
+                    "synthetic_fidelity", "exercise_provenance",
+                    "exercised_cycle", "rehydration_status",
+                    "rehydrated_acceptance"):
+            inherited.pop(key, None)
         return CapabilityMorphism(
             source_capability=self.source_capability,
             target_capability=other.target_capability,
@@ -92,8 +106,7 @@ class CapabilityMorphism:
             transfer_function=composed_transfer,
             fidelity=self.fidelity * other.fidelity,
             metadata={
-                **self.metadata,
-                **other.metadata,
+                **inherited,
                 'composed_from': [self.source_capability.name, other.target_capability.name],
                 # Composition inherits parent fidelity mathematically but the
                 # composite itself has never been exercised: born unproven.

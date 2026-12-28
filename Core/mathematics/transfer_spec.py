@@ -10,7 +10,11 @@ from __future__ import annotations
 from typing import Any, Callable, Optional
 
 SCHEME = "fu-transfer-spec-v1"
-VALID_OPS = ("upper", "lower", "strip", "swapcase")
+# "term" is the lexicon's canonical-term normalizer (NFKC upper, underscore
+# separators, 64-char cap). Unlike the four case/space trimmers it exists only
+# because it is the convention the lexicon channel actually accepts; op_transform
+# reuses Core.recomposition.lexicon.normalize_term rather than reimplementing it.
+VALID_OPS = ("upper", "lower", "strip", "swapcase", "term")
 
 
 def template_spec(prefix: str, suffix: str) -> dict[str, Any]:
@@ -44,6 +48,17 @@ def op_spec(op: str) -> dict[str, Any]:
 def op_transform(op: str) -> Callable[[Any], str]:
     if op not in VALID_OPS:
         raise ValueError(f"unsupported transfer op: {op!r}")
+
+    if op == "term":
+        # Reuse the estate's own deterministic normalizer: the transfer must be
+        # the real lexicon convention, not a re-implementation of it.
+        from Core.recomposition.lexicon import normalize_term
+
+        def term_transform(x: Any) -> str:
+            return normalize_term(str(x))
+
+        term_transform.__transfer_spec__ = op_spec(op)  # type: ignore[attr-defined]
+        return term_transform
 
     def transform(x: Any) -> str:
         s = str(x)

@@ -52,6 +52,14 @@ _SENSITIVE_MARKERS = ("api_key", "apikey", "password", "passwd", "secret",
                       "token", "authorization", "bearer ", "private_key",
                       "credential")
 
+# R275: single bounded convention transfer, the first morphism whose transfer
+# function is a real operation rather than a template wrapper. Both capabilities
+# require function:normalize_term in different conventions: concept_model keeps
+# case-folded space-separated terms, the lexicon requires NFKC upper underscore
+# terms capped at 64 chars. lexicon.normalize_term is therefore the actual
+# transform between the two capability channels (op "term").
+CONVENTION_TRANSFER = ("concept_model", "lexicon", "term")
+
 
 def _channel_kind(label: str) -> str:
     if not label or label == "unified":
@@ -866,6 +874,36 @@ class AutonomousReconciliationEngine:
             self._acceptance_task_evidence_cache = ev
         return ev
 
+    def _ensure_convention_transfer(self):
+        """Seed the bounded convention transfer (R275), unproven, once.
+
+        Before this seed every hypothesis generator emitted template wrappers,
+        which the independent acceptance gate rightly rejects, so the measured
+        channel held zero proven morphisms. Here one morphism carries the real
+        lexicon canonical-term operation; it becomes proven only if the
+        exercise step's acceptance check accepts it on task evidence.
+        Any existing morphism for the pair — accepted or rejected — is final,
+        so the seed never duplicates or re-proposes a decided transfer.
+        """
+        src_name, tgt_name, op = CONVENTION_TRANSFER
+        index = self.transfer_engine.capability_index
+        src, tgt = index.get(src_name), index.get(tgt_name)
+        if src is None or tgt is None:
+            return
+        if self.transfer_engine.find_morphisms(src_name, tgt_name):
+            return
+        from Core.mathematics.transfer_spec import op_bundle
+        fn, spec = op_bundle(op)
+        self.transfer_engine.register_morphism(CapabilityMorphism(
+            source_capability=src,
+            target_capability=tgt,
+            direction=TransferDirection.FORWARD,
+            transfer_function=fn,
+            fidelity=CapabilityMorphism.UNPROVEN_PRIOR,
+            metadata={"auto_generated": True, "proven": False,
+                      "provenance": "convention-transfer-seed",
+                      "transfer_spec": spec}))
+
     def configure_assimilation(self, roots: List[str], max_depth: Optional[int] = None,
                                interval: Optional[int] = None, file_budget: Optional[int] = None):
         """Enable standing incremental assimilation of past-work knowledge.
@@ -1152,6 +1190,9 @@ class AutonomousReconciliationEngine:
 
             # Register faculty capabilities from actual faculty modules
             self._register_faculty_capabilities()
+
+            # R275: seed the bounded convention transfer once capabilities exist
+            self._ensure_convention_transfer()
             
             # Initialize GodMode faculty
             self._initialize_god_mode()
@@ -1204,6 +1245,9 @@ class AutonomousReconciliationEngine:
 
             # Register faculty capabilities from actual faculty modules
             self._register_faculty_capabilities()
+
+            # R275: seed the bounded convention transfer once capabilities exist
+            self._ensure_convention_transfer()
             
             # Initialize GodMode faculty
             self._initialize_god_mode()
