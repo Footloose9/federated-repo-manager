@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import (anchors, answer_check, authority, consume, github_digest, github_estate, github_intake, godmode, lexicon,
+from Core.recomposition import (anchors, answer_check, authority, consume, estate_census, github_digest, github_estate, github_intake, godmode, lexicon,
                                 local_bridge, loop, math_bridge, physics_bridge, proof, reclaim, self_challenge, steward, trace_gap, scm_sync, suite, weave)
 
 
@@ -110,6 +110,15 @@ def main(argv=None) -> int:
     su = sub.add_parser("suite")
     su.add_argument("--action", choices=("status", "run"), default="status")
     su.add_argument("--pattern", default="test_*.py")
+    ec = sub.add_parser("estate-census")
+    ec.add_argument("--action", choices=("status", "scan"), default="status")
+    ec.add_argument("--root", action="append", dest="roots", default=None,
+                    help="top-level parent to scan (repeatable; default F:/, R:/, home)")
+    ec.add_argument("--budget", type=float, default=90.0, help="total scan budget in seconds")
+    ec.add_argument("--per-dir-budget", type=float, default=6.0)
+    ec.add_argument("--store", default=None)
+    ec.add_argument("--out", default=None)
+    ec.add_argument("--md", default=None)
     pe = sub.add_parser("proof-engine")
     pe.add_argument("--action", choices=("status", "run"), default="status")
     mb = sub.add_parser("math-bridge")
@@ -234,6 +243,18 @@ def main(argv=None) -> int:
         _print({"kind": "suite_run", "ok": st["ok"], "tests": st["tests"],
                 "returncode": st["returncode"], "ts": st["ts"]})
         return 0 if st["ok"] else 1
+    if args.cmd == "estate-census":
+        if args.action == "status":
+            _print(estate_census.status())
+            return 0
+        rep = estate_census.scan(
+            parents=args.roots, store_path=args.store or estate_census.DEFAULT_STORE,
+            out_path=args.out or estate_census.DEFAULT_OUT,
+            md_path=args.md or estate_census.DEFAULT_MD,
+            total_budget=args.budget, per_dir_budget=args.per_dir_budget)
+        _print({"kind": "estate_census_scan", "generated_utc": rep["generated_utc"],
+                "totals": rep["totals"], "seconds": rep["seconds"]})
+        return 0
     if args.cmd == "github-intake":
         if args.action == "status":
             _print(github_intake.status())
