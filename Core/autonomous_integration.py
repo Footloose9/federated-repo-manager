@@ -36,6 +36,7 @@ from Core.mathematics.deep_cross_transfer import (
     FabricaUltimaSynthesizer,
     MetaTransferLearner,
     ExcelsiorTransferConvergence,
+    SYNTHESIS_EXCLUDED_FACULTIES,
 )
 from Core.mathematics.recursive_architecture import FractalFaculty
 from Core.persistence_manager import PersistenceManager
@@ -1884,6 +1885,11 @@ class AutonomousReconciliationEngine:
             by_faculty = defaultdict(list)
             for cap in all_caps:
                 by_faculty[cap.faculty].append(cap)
+            # R279: excluded faculties (synthesized compounds, the Assimilation
+            # corpus) are not synthesis inputs — drop them before windows are
+            # built so no rotation slot is spent on them.
+            for _excluded in SYNTHESIS_EXCLUDED_FACULTIES:
+                by_faculty.pop(_excluded, None)
             
             faculty_names = list(by_faculty.keys())
             # R277: capabilities with a proven inbound morphism are the only

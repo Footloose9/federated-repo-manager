@@ -30,6 +30,13 @@ T = TypeVar('T')
 U = TypeVar('U')
 V = TypeVar('V')
 
+# R278/R279: faculties that are not synthesis inputs. FabricaUltima holds
+# synthesized compounds (synthesizing again chains _synthesis forever);
+# Assimilation is the ~177k assimilated-document corpus, not capability
+# endpoints (pairing it with a proven target only trickled a useless
+# lexicon × document pair every cycle).
+SYNTHESIS_EXCLUDED_FACULTIES = ("FabricaUltima", "Assimilation")
+
 
 # =============================================================================
 # Seed-Within-Seed: Recursive Capability Transfer
@@ -440,11 +447,12 @@ class FabricaUltimaSynthesizer(Generic[T]):
         if len(capabilities) < 2:
             return None
 
-        # R278: a synthesized capability is a derived compound (faculty
-        # FabricaUltima). Synthesizing again from one produces
-        # "<...>_synthesis_synthesis" chains and keeps the growth going
-        # forever; only base capabilities are synthesis inputs.
-        if any(getattr(c, "faculty", "") == "FabricaUltima" for c in capabilities):
+        # R278/R279: excluded faculties are not synthesis inputs — a
+        # synthesized compound (FabricaUltima) chains _synthesis forever, and
+        # the Assimilation corpus (177k document records) is not a capability
+        # endpoint.
+        if any(getattr(c, "faculty", "") in SYNTHESIS_EXCLUDED_FACULTIES
+               for c in capabilities):
             return None
         
         base_name = "_".join(capability_names)
