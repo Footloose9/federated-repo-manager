@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -332,8 +333,13 @@ def _default_exec(action: str, argv, repo: Path) -> int:
         except Exception:
             return 1
     try:
+        env = dict(os.environ)
+        env["PYTHONUTF8"] = "1"
+        env["PYTHONIOENCODING"] = "utf-8"
         r = subprocess.run([sys.executable, "-B", "-m", "Core.recomposition", *argv],
-                           cwd=str(repo), capture_output=True, text=True, timeout=_TIMEOUT.get(action, 300))
+                           cwd=str(repo), capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", env=env,
+                           timeout=_TIMEOUT.get(action, 300))
         return int(r.returncode)
     except subprocess.TimeoutExpired:
         return 124

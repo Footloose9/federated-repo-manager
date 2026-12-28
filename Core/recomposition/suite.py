@@ -9,6 +9,7 @@ No authority effect: runs tests only, writes one JSON stamp under engine_state/.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -46,9 +47,17 @@ def _newest_source_mtime(repo: Path) -> float:
 def run(repo=None, pattern: str = "test_*.py", timeout: int = 1200) -> dict:
     repo = Path(repo) if repo else REPO
     started = time.time()
+    # Several tests print unicode glyphs (e.g. the check mark in
+    # test_mathematics) to stdout. A suite launched from a cp1252 console or
+    # scheduled task has no UTF-8 mode and fails with UnicodeEncodeError
+    # before any verdict; the outcome must not depend on who launched it.
+    env = dict(os.environ)
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
     proc = subprocess.run(
         [sys.executable, "-B", "-m", "unittest", "discover", "-s", "Tests", "-p", pattern],
-        cwd=str(repo), capture_output=True, text=True, timeout=timeout,
+        cwd=str(repo), capture_output=True, text=True, encoding="utf-8",
+        errors="replace", env=env, timeout=timeout,
     )
     finished = time.time()
     tail = (proc.stderr or "")[-4000:]
