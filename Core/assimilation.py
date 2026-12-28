@@ -703,6 +703,9 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
     deletions before the cursor neither skip nor repeat work. max_files bounds
     files that need distillation; max_scan independently bounds total
     candidates examined. stats reports next_offset and sweep_after.
+
+    candidates, when given, is processed instead of the root walk (R282
+    batch slicing); max_files still bounds the slice when candidates is None.
     """
     from Core.events import Capability
     idx = engine.transfer_engine.capability_index
@@ -773,7 +776,7 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
         files = _sweep_iter()
         stats['total_candidates'] = n
     else:
-        files = iter_knowledge_files(roots, max_files, max_depth)
+        files = candidates if candidates is not None else iter_knowledge_files(roots, max_files, max_depth)
     known_hashes = {v['hash'] for v in store.values()}
     for path in files:
         stats['scanned'] += 1

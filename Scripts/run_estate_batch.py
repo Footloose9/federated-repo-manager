@@ -1,0 +1,92 @@
+"""Run one approved R282 estate batch against the live engine state.
+
+    python -B -m Scripts.run_estate_batch --batch batch1_root_brain
+
+Progress and the full manifest are written under engine_state/ (gitignored
+runtime state). The runner builds the real engine, so the assimilated records
+land in the live assimilation store; re-running is idempotent and resumes
+from the persisted cursor.
+"""
+from __future__ import annotations
+
+import argparse
+import dataclasses
+import json
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from Core.recomposition.estate_assimilation import BATCHES, run_batch  # noqa: E402
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE_DIR = os.path.join(REPO_ROOT, "engine_state")
+
+
+def _log_factory(path):
+    handle = open(path, "a", encoding="utf-8") if path else None
+
+    def log(message):
+        print(message, flush=True)
+        if handle is not None:
+            handle.write(message + "\n")
+            handle.flush()
+
+    return log, handle
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="run_estate_batch")
+    parser.add_argument("--batch", required=True, choices=sorted(BATCHES))
+    parser.add_argument("--progress", default=None)
+    parser.add_argument("--manifest", default=None)
+    parser.add_argument("--save-every", type=int, default=10000)
+    parser.add_argument("--max-files", type=int, default=None)
+    parser.add_argument("--max-bytes", type=int, default=None)
+    args = parser.parse_args(argv)
+
+    import Core.autonomous_integration as ai
+
+    progress = args.progress or os.path.join(
+        STATE_DIR, f"estate_assimilation_progress_{args.batch}.json")
+    manifest_path = args.manifest or os.path.join(
+        STATE_DIR, f"estate_assimilation_manifest_{args.batch}.json")
+    log, handle = _log_factory(os.path.join(STATE_DIR, f"estate_assimilation_{args.batch}.log"))
+    try:
+        batch = BATCHES[args.batch]
+        if args.max_files is not None or args.max_bytes is not None:
+            batch = dataclasses.replace(
+                batch,
+                max_files=args.max_files if args.max_files is not None else batch.max_files,
+                max_bytes=args.max_bytes if args.max_bytes is not None else batch.max_bytes,
+            )
+
+        engine = ai.AutonomousReconciliationEngine(
+            estate_roots=[REPO_ROOT],
+            ledger_path=os.path.join(STATE_DIR, "decisions.db"),
+        )
+        if getattr(engine, "_assimilation_store", None) is None:
+            engine._persistence.load_engine_state(engine)
+        log(f"[RUN] batch={batch.name} roots={len(batch.roots)} "
+            f"slice={batch.max_files} files/{batch.max_bytes} bytes "
+            f"store={len(engine._assimilation_store)}")
+
+        started = time.time()
+        manifest = run_batch(engine, batch, progress_path=progress, log=log,
+                             save_every=args.save_every)
+        manifest["wall_s"] = round(time.time() - started, 1)
+        manifest["store_after"] = len(engine._assimilation_store)
+        with open(manifest_path, "w", encoding="utf-8") as fh:
+            json.dump(manifest, fh, indent=2, sort_keys=True)
+        log(f"[DONE] {batch.name} registered={manifest['registered_total']} "
+            f"duplicates={manifest['duplicate_total']} completed={manifest['completed']} "
+            f"store={manifest['store_after']} wall={manifest['wall_s']}s")
+        return 0 if manifest["completed"] else 2
+    finally:
+        if handle is not None:
+            handle.close()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
