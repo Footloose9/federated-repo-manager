@@ -78,7 +78,37 @@ def op_bundle(op: str) -> tuple[Callable[[Any], str], dict[str, Any]]:
     return op_transform(op), op_spec(op)
 
 
-def compile_spec(spec: Any) -> Optional[Callable[[Any], Any]]:
+MAX_CHAIN_STEPS = 16
+
+
+def _spec_steps(spec: Any) -> list:
+    """Flatten a chain spec into its ordered leaf specs (works for nested chains)."""
+    if isinstance(spec, dict) and spec.get("kind") == "chain" and isinstance(spec.get("steps"), list):
+        flat: list = []
+        for step in spec["steps"]:
+            flat.extend(_spec_steps(step))
+        return flat
+    return [spec]
+
+
+def chain_specs(first: Any, second: Any) -> Optional[dict[str, Any]]:
+    """Composed spec for first-then-second, or None when either side is un-spec'd.
+
+    A composite is only describable when both parents are: an un-spec'd parent
+    (a lambda with no declarative form) leaves the composite a hypothesis, as
+    before. Step order matches CapabilityMorphism.compose: first runs first.
+    """
+    if compile_spec(first) is None or compile_spec(second) is None:
+        return None
+    steps = _spec_steps(first) + _spec_steps(second)
+    if len(steps) > MAX_CHAIN_STEPS:
+        return None
+    return {"scheme": SCHEME, "kind": "chain", "steps": steps}
+
+
+def compile_spec(spec: Any, _depth: int = 0) -> Optional[Callable[[Any], Any]]:
+    if _depth > 4:
+        return None
     if not isinstance(spec, dict) or spec.get("scheme") != SCHEME:
         return None
     kind = spec.get("kind")
@@ -95,4 +125,23 @@ def compile_spec(spec: Any) -> Optional[Callable[[Any], Any]]:
         if op not in VALID_OPS:
             return None
         return op_transform(op)
+    if kind == "chain":
+        steps = spec.get("steps")
+        if not isinstance(steps, list) or not steps or len(steps) > MAX_CHAIN_STEPS:
+            return None
+        compiled = []
+        for step in steps:
+            fn = compile_spec(step, _depth + 1)
+            if fn is None:
+                return None
+            compiled.append(fn)
+
+        def chained(x: Any) -> Any:
+            value = x
+            for fn in compiled:
+                value = fn(value)
+            return value
+
+        chained.__transfer_spec__ = spec  # type: ignore[attr-defined]
+        return chained
     return None

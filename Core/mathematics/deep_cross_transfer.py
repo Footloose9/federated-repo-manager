@@ -24,7 +24,7 @@ from Core.mathematics.transfer_learning import (
     TransferRegistry, faculty_category, transfer_engine
 )
 from Core.mathematics.type_theory import Type, ProofTerm, Context
-from Core.mathematics.transfer_spec import template_transform, template_spec
+from Core.mathematics.transfer_spec import template_transform, template_spec, chain_specs
 
 T = TypeVar('T')
 U = TypeVar('U')
@@ -495,6 +495,13 @@ class FabricaUltimaSynthesizer(Generic[T]):
             parent = max(components, key=lambda m: m.fidelity)
             pf = parent.transfer_function
             inherited = min(round(parent.fidelity * 0.9, 4), 0.6)
+            # R276: the synthesized contribution is the parent transfer wrapped
+            # in one contribution template; when the parent is declaratively
+            # described so is the result (chain spec), so an accepted synthesis
+            # survives rehydration instead of being demoted.
+            synthesis_spec = chain_specs(
+                (parent.metadata or {}).get("transfer_spec"),
+                template_spec(f"{cap.name}_contribution(", ")"))
             morphism = CapabilityMorphism(
                 source_capability=cap,
                 target_capability=synthesized,
@@ -503,7 +510,8 @@ class FabricaUltimaSynthesizer(Generic[T]):
                 fidelity=inherited,
                 metadata={'synthesis': True, 'composed': True,
                           'composed_from': f"{parent.source_capability.name}->{cap.name}",
-                          'sources': [c.name for c in capabilities], 'suffix': suffix}
+                          'sources': [c.name for c in capabilities], 'suffix': suffix,
+                          **({'transfer_spec': synthesis_spec} if synthesis_spec else {})}
             )
             self.transfer_registry.register(morphism)
             registered += 1

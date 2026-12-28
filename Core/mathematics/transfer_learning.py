@@ -12,6 +12,7 @@ from collections.abc import Sequence
 import json
 
 from Core.events import Capability, CapabilityRegistry, capability_registry
+from Core.mathematics.transfer_spec import chain_specs
 from Core.mathematics.category_theory import (
     Category, Functor, Morphism, FacultyCategory, faculty_category,
     SemanticState, FacultyMorphism,
@@ -99,6 +100,13 @@ class CapabilityMorphism:
                     "exercised_cycle", "rehydration_status",
                     "rehydrated_acceptance"):
             inherited.pop(key, None)
+        # R276: when both parents are declaratively described the composite is
+        # too — the ordered chain of their specs (first parent runs first), so
+        # a proven composite can be rehydrated instead of demoted.
+        composed_spec = chain_specs(self.metadata.get("transfer_spec"),
+                                    other.metadata.get("transfer_spec"))
+        if composed_spec is not None:
+            inherited["transfer_spec"] = composed_spec
         return CapabilityMorphism(
             source_capability=self.source_capability,
             target_capability=other.target_capability,

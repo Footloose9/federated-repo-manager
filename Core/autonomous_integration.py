@@ -1722,6 +1722,14 @@ class AutonomousReconciliationEngine:
                                 metadata={'synthesis': True, 'faculties': (f1, f2), 'proven': False,
                                           'transfer_spec': template_spec(f"{tgt.name}_synth({src.name}(", "))")}
                             )
+                            # R276: the independent gate decides proven status.
+                            # The candidate was built with proven=False and the
+                            # branch tested synth_morph.proven — a condition
+                            # that could never be true (dead branch). A
+                            # rejected candidate is terminal and never enters
+                            # the registry.
+                            synth_morph = accept_for_registration(
+                                synth_morph, cycle, self._acceptance_task_evidence(cycle))
                             measured_existing = [m.fidelity for m in existing if m.proven]
                             best_measured = max(measured_existing, default=0.0)
                             if synth_morph.proven and synth_morph.fidelity >= treasure_thresh and synth_morph.fidelity > best_measured + 0.05:
@@ -1901,6 +1909,8 @@ class AutonomousReconciliationEngine:
                             break
                     if synthesis_count >= synthesis_limit:
                         break
+                if synthesis_count >= synthesis_limit:
+                    break
         
         print(f"[Cycle {cycle}] Strategy 3 done: {synthesis_count} syntheses, "
               f"total capabilities: {len(self.transfer_engine.capability_index)} in {time.time() - t_strat:.3f}s"
@@ -2245,6 +2255,12 @@ class AutonomousReconciliationEngine:
                                   "provenance": "synthetic-" + ex_prov.split("synthetic-")[-1]})
                     rejected_count += 1
                 exercised += 1
+            if exercised:
+                # R276: the loop above replaces morphism objects in place; the
+                # reverse target index still points at the old unproven
+                # objects, so proven-only inbound lookups (synthesis) saw
+                # nothing. Drop the index so the next lookup rebuilds it.
+                self.transfer_engine.invalidate_target_index()
         except Exception as e:
             print(f"[Cycle {cycle}] Exercise error: {e}", flush=True)
         print(f"[Cycle {cycle}] Exercise: {exercised} morphs exercised, {accepted_count} accepted, {rejected_count} rejected in {time.time() - t_strat:.3f}s", flush=True)
