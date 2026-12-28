@@ -64,6 +64,172 @@ def assimilation_roots_key(roots, max_depth=None):
                       separators=(',', ':'))
 
 
+
+# --- Research-Informed Qualified Deduplication (R002) ---
+
+def has_meaningful_distinction(comp, canonical) -> bool:
+    """Check if two representations with identical SHA256 preserve meaningful distinctions.
+    
+    Uses SCM Gram matrix verification (Challenge A) and collapse detection (Challenge B).
+    Returns True if distinctions are preserved, False if assimilation would destroy information.
+    """
+    from Core.scm_faculty import SCMFctl
+    scm = SCMFctl()
+    
+    # 1. Structural equivalence via Gram matrix (Challenge A)
+    #    Two representations can have identical SHA256 (same content) but different
+    #    structural relationships — Gram matrix verifies the equivalence preserves
+    #    meaningful distinctions rather than collapsing to identical coordinates.
+    try:
+        repr_a = comp.representation if hasattr(comp, 'representation') else comp.get('representation', [])
+        repr_b = canonical.representation if hasattr(canonical, 'representation') else canonical.get('representation', [])
+    except Exception as e:
+        repr_a = comp.get('sha256', '') if isinstance(comp, dict) else comp
+        repr_b = canonical.get('sha256', '') if isinstance(canonical, dict) else canonical
+    
+    if isinstance(repr_a, list) and isinstance(repr_b, list) and len(repr_a) > 0 and len(repr_b) > 0:
+        gram_a = scm.compute_gram_matrix(repr_a)
+        gram_b = scm.compute_gram_matrix(repr_b)
+        
+        # Challenge A: equivalent Gram matrices with preserved distinctions
+        equivalent = gram_a.matrix == gram_b.matrix and gram_a.dimension == gram_b.dimension
+        
+        if not equivalent:
+            # Different Gram matrices = meaningful distinction preserved
+            return True
+        
+        # equivalent Gram matrices — check for collapse (Challenge B)
+        # Mode 1: All off-diagonal entries zero = representation collapse
+        n = gram_a.dimension
+        all_off_diag_zero = True
+        total_off_diag = n * (n - 1)
+        non_zero_off_diag = 0
+        for i in range(n):
+            for j in range(n):
+                if i != j:
+                    if gram_a.matrix[i][j] != 0:
+                        non_zero_off_diag += 1
+                    if gram_b.matrix[i][j] != 0:
+                        non_zero_off_diag += 1
+        
+        if total_off_diag > 0 and non_zero_off_diag == 0:
+            # All off-diagonal zero = collapse to independent dimensions
+            return False
+        
+        # Mode 2: All vectors identical (rank-1 Gram) = excessive assimilation
+        first_diag = gram_a.matrix[0][0]
+        all_equal = True
+        for i in range(n):
+            for j in range(n):
+                if gram_a.matrix[i][j] != first_diag:
+                    all_equal = False
+                    break
+            if not all_equal:
+                break
+        
+        if all_equal and first_diag > 0:
+            # All vectors identical = excessive assimilation destroys distinctions
+            return False
+        
+        # Equivalent Gram matrices with some distinctions preserved
+        return True
+
+
+def qualified_deduplication(comp, canonical) -> str:
+    """Research-informed qualified deduplication per R002 Integration Plan.
+    
+    Returns one of:
+      - 'PRESERVE_BOTH_AS_VARIANTS': Both are meaningful distinctions
+      - 'RETIRE_DUPLICATE': Duplicate with no meaningful distinction
+      - 'ASSIMILATE': Safe to integrate into the one root
+    """
+    # 1. Exact hash match → structural equivalence (SCM verified)
+    comp_hash = comp.sha256 if hasattr(comp, 'sha256') else comp.get('sha256', '') if isinstance(comp, dict) else str(comp)
+    canonical_hash = canonical.sha256 if hasattr(canonical, 'sha256') else canonical.get('sha256', '') if isinstance(canonical, dict) else str(canonical)
+    
+    if comp_hash == canonical_hash:
+        # 2. But check: meaningful distinction preserved? (Challenge B)
+        if has_meaningful_distinction(comp, canonical):
+            return 'PRESERVE_BOTH_AS_VARIANTS'
+        return 'RETIRE_DUPLICATE'
+    
+    # 3. Different hash, same name → name collision resolution
+    #    Use value_score + provenance + causal lineage
+    comp_name = comp.name if hasattr(comp, 'name') else comp.get('name', '') if isinstance(comp, dict) else ''
+    canonical_name = canonical.name if hasattr(canonical, 'name') else canonical.get('name', '') if isinstance(canonical, dict) else ''
+    
+    same_name = comp_name == canonical_name and comp_name != ''
+    
+    if same_name:
+        # Name collision — resolve with value_score + provenance + causal lineage
+        comp_vs = comp.value_score if hasattr(comp, 'value_score') else comp.get('value_score', 0) if isinstance(comp, dict) else 0
+        can_vs = canonical.value_score if hasattr(canonical, 'value_score') else canonical.get('value_score', 0) if isinstance(canonical, dict) else 0
+        
+        # Value score envelope check [0.407, 0.45]
+        vs_ok = 0.407 <= comp_vs <= 0.45 and 0.407 <= can_vs <= 0.45
+        
+        # Provenance check: Ariadne causal lineage
+        comp_provenance = comp.provenance if hasattr(comp, 'provenance') else comp.get('provenance', '') if isinstance(comp, dict) else ''
+        can_provenance = canonical.provenance if hasattr(canonical, 'provenance') else canonical.get('provenance', '') if isinstance(canonical, dict) else ''
+        
+        # Causal lineage match
+        provenance_match = comp_provenance == can_provenance or (
+            comp_provenance != '' and can_provenance != '' and 
+            comp_provenance[:20] == can_provenance[:20]
+        )
+        
+        if vs_ok and provenance_match:
+            return 'ASSIMILATE'
+        else:
+            return 'RETIRE_DUPLICATE'
+    
+    # 4. Different hash, different name → structural equivalence test
+    #    Compute Gram matrices (SCM) → if equal, qualified assimilation
+    
+    # Get representations for Gram matrix computation
+    try:
+        repr_a = comp.representation if hasattr(comp, 'representation') else comp.get('representation', [])
+        repr_b = canonical.representation if hasattr(canonical, 'representation') else canonical.get('representation', [])
+    except Exception as e:
+        repr_a = comp.get('vectors', comp.get('repr', [])) if isinstance(comp, dict) else []
+        repr_b = canonical.get('vectors', canonical.get('repr', [])) if isinstance(canonical, dict) else []
+    
+    if isinstance(repr_a, list) and isinstance(repr_b, list) and len(repr_a) > 0 and len(repr_b) > 0:
+        # Compute Gram matrices
+        gram_a = scm.compute_gram_matrix(repr_a)
+        gram_b = scm.compute_gram_matrix(repr_b)
+        
+        # Check structural equivalence
+        equivalent = (gram_a.matrix == gram_b.matrix and 
+                      gram_a.dimension == gram_b.dimension)
+        
+        if equivalent:
+            # Qualified assimilation: same structure, different coordinates
+            # This is the key insight from Challenge A: equivalent geometry ≠ identical coordinates
+            return 'ASSIMILATE'
+        
+        # Different structure — meaningful distinction
+        return 'PRESERVE_BOTH_AS_VARIANTS'
+    
+    # 5. Collapse detection: monitor variance of stored representations
+    #    If variance → 0, trigger VICReg-style regularization
+    
+    # VICReg-style: check variance and covariance
+    try:
+        vectors = repr_a if isinstance(repr_a, list) else []
+        if len(vectors) > 0:
+            # Variance check: zero variance = collapse
+            diagonals = [gram_a.matrix[i][i] for i in range(min(len(gram_a.matrix), len(gram_a)))] if 'gram_a' in dir() else []
+            if diagonals:
+                avg_variance = sum(diagonals) / len(diagonals)
+                if avg_variance == 0:
+                    return 'RETIRE_DUPLICATE'  # Zero variance = collapse
+    except Exception as e:
+        pass
+    
+    # Default: preserve both as variants until further evaluation
+    return 'PRESERVE_BOTH_AS_VARIANTS'
+
 def iter_knowledge_files(roots, max_files=None, max_depth=None):
     """scandir-based walk (os.walk is pathologically slow on this corpus's
     network-backed drive — 290s vs 2s for the same tree)."""
@@ -435,7 +601,7 @@ def distill(path):
         return DISTILL_UNREADABLE
     try:
         raw = raw_bytes.decode('utf-8', errors='replace')
-    except Exception:
+    except Exception as e:
         return DISTILL_UNREADABLE
     if not raw.strip():
         return None
@@ -478,7 +644,7 @@ def distill(path):
                     body = json.dumps(keep, ensure_ascii=False)[:MAX_CHARS_PER_DOC]
                 else:
                     body = json.dumps(obj, ensure_ascii=False)[:MAX_CHARS_PER_DOC]
-            except Exception:
+            except Exception as e:
                 body = redacted[:MAX_CHARS_PER_DOC]
         else:
             count, first = 0, None
@@ -490,7 +656,7 @@ def distill(path):
                     count += 1
                     if first is None:
                         first = obj
-                except Exception:
+                except Exception as e:
                     continue
             rec['jsonl_records'] = count
             if isinstance(first, dict):
@@ -554,7 +720,7 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
     if _arch is not None and not getattr(_arch, 'roots', None):
         try:
             _arch.set_roots(roots)
-        except Exception:
+        except Exception as e:
             _arch = None
 
     def _arch_note(path, sha, st, outcome):
@@ -563,7 +729,7 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
         try:
             _arch.note(path, sha, size=getattr(st, 'st_size', None),
                        mtime_ns=getattr(st, 'st_mtime_ns', None), outcome=outcome)
-        except Exception:
+        except Exception as e:
             pass
 
     def remember(path, st, content_hash):
@@ -682,7 +848,7 @@ def assimilate(engine, roots, max_files=None, max_depth=None, verbose=True,
     if _arch is not None:
         try:
             engine._archaeology_last_flush = _arch.flush()
-        except Exception:
+        except Exception as e:
             pass
     if verbose:
         print(f"[ASSIMILATE] {stats}")
@@ -799,3 +965,4 @@ def retrieve(store, query, limit=10):
             'excerpt': excerpt,
         })
     return hits
+
