@@ -439,9 +439,23 @@ class FabricaUltimaSynthesizer(Generic[T]):
         
         if len(capabilities) < 2:
             return None
+
+        # R278: a synthesized capability is a derived compound (faculty
+        # FabricaUltima). Synthesizing again from one produces
+        # "<...>_synthesis_synthesis" chains and keeps the growth going
+        # forever; only base capabilities are synthesis inputs.
+        if any(getattr(c, "faculty", "") == "FabricaUltima" for c in capabilities):
+            return None
         
         base_name = "_".join(capability_names)
         synthesized_name = f"{base_name}_synthesis{suffix}"
+        # R278: idempotent overlap check. A stable name per pair means a
+        # second attempt for the same pair finds the capability already in the
+        # index and returns None instead of minting a duplicate every cycle.
+        _synthed_index = getattr(getattr(self.transfer_registry, 'transfer_engine', None),
+                                 'capability_index', None)
+        if isinstance(_synthed_index, dict) and synthesized_name in _synthed_index:
+            return None
         synthesized = Capability(
             name=synthesized_name,
             faculty="FabricaUltima",

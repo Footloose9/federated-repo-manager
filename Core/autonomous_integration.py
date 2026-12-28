@@ -1905,12 +1905,13 @@ class AutonomousReconciliationEngine:
                             for cap2 in synthesis_window(caps2, pair_width, rot2, proven_targets):
                                 if cap1.name == cap2.name:
                                     continue
-                                # Deterministic per-cycle suffix (R240): replay and
-                                # restarts reproduce the same capability names.
-                                unique_suffix = f"_c{cycle}_{i}_{j}"
+                                # R278: one stable name per pair — no per-cycle
+                                # suffix. Replay still reproduces the same
+                                # capability names, and a pair already
+                                # synthesised is skipped instead of minting a
+                                # new capability every cycle.
                                 synthesized = self._synthesizer.synthesize_cross_faculty_capability(
-                                    [cap1.name, cap2.name],
-                                    suffix=unique_suffix
+                                    [cap1.name, cap2.name]
                                 )
                                 if synthesized:
                                     self.extractor.add_synthesized_capability(synthesized)
