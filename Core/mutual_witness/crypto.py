@@ -31,7 +31,8 @@ _HEX128 = re.compile(r"\A[0-9a-f]{128}\Z")
 _HEX130 = re.compile(r"\A04[0-9a-f]{128}\Z")
 
 DOMAINS = ("registry", "checkpoint", "cosignature", "key-rotation",
-           "control-anchor", "receipt", "runtime-attestation", "exchange")
+           "control-anchor", "receipt", "runtime-attestation", "exchange",
+           "presence_grant")
 
 
 _HEX = {32: _HEX32, 64: _HEX64, 128: _HEX128, 130: _HEX130}

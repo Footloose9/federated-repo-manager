@@ -81,6 +81,10 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(gate, 'ATTESTATION', str(tmp_path / 'attestation.json'))
     monkeypatch.setattr(gate, 'ROOT_ANCHOR_PATH', str(tmp_path / 'root_anchor.json'))
     monkeypatch.setattr(engine, 'AUDIT', gate.AUDIT)
+    # Owner presence: fixtures hold no Windows Hello grant; enforcement itself
+    # is covered by Tests/test_owner_presence_enforcement.py.
+    monkeypatch.setattr(engine, 'presence_gate', lambda now=None: (
+        True, 'test_fixture_grant', {'present': True, 'strength': 'test_fixture'}))
 
     root = crypto.Signer.generate()
     decoy = crypto.Signer.generate()
