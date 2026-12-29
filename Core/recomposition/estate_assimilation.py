@@ -178,14 +178,16 @@ def _slice(paths: List[str], start: int, batch: Batch) -> Tuple[List[str], int, 
 
 
 def run_batch(engine, batch: Batch, progress_path: Optional[str] = None,
-              log=print, max_slices: int = 100000, save_every: int = 5000) -> Dict:
+              log=print, max_slices: int = 100000, save_every: int = 5000,
+              start_cursor: str = "") -> Dict:
     """Run one batch in budget-bounded slices until it is exhausted.
 
     Idempotent by construction: ``assimilate`` skips any content hash already
-    in the store, so a re-run reports zero registrations. Each slice is saved
-    and the cursor persisted, so an interrupted run resumes after the last
-    completed slice rather than re-walking from zero. Raises ValueError when a
-    batch root is forbidden.
+    in the store, so a re-run reports zero registrations. Every save_every
+    registrations are saved and the cursor persisted, so an interrupted run
+    resumes after the last completed slice rather than re-walking from zero
+    (pass that cursor as ``start_cursor``; the runner reads it for you).
+    Raises ValueError when a batch root is forbidden.
     """
     for root in batch.roots:
         if is_forbidden(root):
@@ -201,6 +203,7 @@ def run_batch(engine, batch: Batch, progress_path: Optional[str] = None,
         "batch": batch.name,
         "roots": list(batch.roots),
         "started": _stamp(),
+        "resumed_from": start_cursor or None,
         "slices": [],
         "registered_total": 0,
         "duplicate_total": 0,
@@ -209,7 +212,7 @@ def run_batch(engine, batch: Batch, progress_path: Optional[str] = None,
         "budget_stop": False,
         "slices_run": 0,
     }
-    paths, plan_stats = enumerate_batch(batch)
+    paths, plan_stats = enumerate_batch(batch, start_cursor)
     manifest["skipped"] = dict(plan_stats)
     index = 0
     while index < len(paths) and manifest["slices_run"] < max_slices:

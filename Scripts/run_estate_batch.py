@@ -72,9 +72,20 @@ def main(argv=None) -> int:
             f"slice={batch.max_files} files/{batch.max_bytes} bytes "
             f"store={len(engine._assimilation_store)}")
 
+        start_cursor = ""
+        if os.path.exists(progress):
+            try:
+                with open(progress, encoding="utf-8") as fh:
+                    previous = json.load(fh)
+                if previous.get("batch") == batch.name and previous.get("cursor"):
+                    start_cursor = previous["cursor"]
+                    log(f"[RESUME] {batch.name} from cursor {start_cursor}")
+            except (OSError, ValueError):
+                log(f"[RESUME] progress unreadable, starting from zero: {progress}")
+
         started = time.time()
         manifest = run_batch(engine, batch, progress_path=progress, log=log,
-                             save_every=args.save_every)
+                             save_every=args.save_every, start_cursor=start_cursor)
         manifest["wall_s"] = round(time.time() - started, 1)
         manifest["store_after"] = len(engine._assimilation_store)
         with open(manifest_path, "w", encoding="utf-8") as fh:

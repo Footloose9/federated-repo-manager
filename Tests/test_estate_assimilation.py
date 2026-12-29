@@ -117,6 +117,27 @@ class EstateBatchTests(unittest.TestCase):
         self.assertTrue(second["completed"])
         self.assertEqual(len(engine._assimilation_store), 1)
 
+    def test_resume_skips_completed_prefix(self):
+        from Core.recomposition.estate_assimilation import Batch, run_batch
+
+        for index in range(6):
+            _write(os.path.join(self.estate, f"d{index}.md"), f"document {index}\n")
+        engine = self._engine()
+        batch = Batch("test_resume", (self.estate,), max_files=2, max_bytes=10 ** 9)
+
+        first = run_batch(engine, batch, log=lambda _m: None)
+        self.assertEqual(first["registered_total"], 6)
+        cursor = first["slices"][-1]["to"]
+
+        # A restart picks up after the last completed slice; the remaining
+        # files are the ones added since, and nothing is re-registered.
+        _write(os.path.join(self.estate, "d6.md"), "document 6\n")
+        second = run_batch(engine, batch, start_cursor=cursor, log=lambda _m: None)
+
+        self.assertEqual(second["resumed_from"], cursor)
+        self.assertEqual(second["registered_total"], 1, second["slices"])
+        self.assertEqual(len(engine._assimilation_store), 7)
+
     def test_forbidden_root_refuses_to_run(self):
         from Core.recomposition.estate_assimilation import FORBIDDEN_ROOTS, Batch, run_batch
 
