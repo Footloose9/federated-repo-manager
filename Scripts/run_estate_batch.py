@@ -15,6 +15,7 @@ import json
 import os
 import sys
 import time
+from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -34,6 +35,25 @@ def _log_factory(path):
             handle.flush()
 
     return log, handle
+
+
+def _read_progress(path: str) -> dict:
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _write_progress(path: str, batch: str, cursor: str, registered: int) -> None:
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    tmp = f"{path}.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump({"batch": batch, "cursor": cursor, "registered_total": registered,
+                   "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
+                  fh, indent=2, sort_keys=True)
+    os.replace(tmp, path)
 
 
 def main(argv=None) -> int:
@@ -106,6 +126,8 @@ def main(argv=None) -> int:
                 log(f"[RESUME] progress unreadable, starting from zero: {progress}")
 
         started = time.time()
+        previous = _read_progress(progress)
+        base_registered = int(previous.get("registered_total") or 0)
         manifest = run_batch(engine, batch, progress_path=progress, log=log,
                              save_every=args.save_every, start_cursor=start_cursor,
                              max_total_files=args.max_total_files,
@@ -113,6 +135,15 @@ def main(argv=None) -> int:
                              after_slice=after_slice)
         manifest["wall_s"] = round(time.time() - started, 1)
         manifest["store_after"] = len(engine._assimilation_store)
+        # The progress file is cumulative across resumable chunks; the manifest
+        # per-run total is this chunk only. Carry the baseline forward so a
+        # resumed chunk cannot report the batch as 5,000 after 128,657.
+        cumulative = base_registered + int(manifest.get("registered_total") or 0)
+        manifest["registered_total_cumulative"] = cumulative
+        final_cursor = previous.get("cursor") or start_cursor
+        if manifest.get("slices"):
+            final_cursor = manifest["slices"][-1].get("to") or final_cursor
+        _write_progress(progress, batch.name, final_cursor, cumulative)
         manifest["decisions"] = decisions
         manifest["decisions_total"] = sum(d["processed"] for d in decisions)
         manifest["pending_after"] = decisions[-1]["pending_after"] if decisions else None
