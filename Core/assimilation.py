@@ -19,7 +19,8 @@ import bisect
 KNOWLEDGE_EXTS = {'.md', '.json', '.jsonl', '.txt', '.py'}
 SKIP_DIR_PAT = re.compile(
     r'(node_modules|\.git|__pycache__|\.venv|venv|site-packages|'
-    r'\.pytest_cache|dist|build|\.codex-remote-attachments|\.obsidian|\.fabrica)', re.I)
+    r'\.pytest_cache|\.gradle|\.m2|\.npm|\.idea|dist|build|'
+    r'\.codex-remote-attachments|\.obsidian|\.fabrica)', re.I)
 # Core -> vault projection outputs are generated runtime views, not source
 # knowledge. They rewrite every cycle; ingesting them would create unbounded
 # self-referential store growth (content hash changes each write).

@@ -44,6 +44,10 @@ def main(argv=None) -> int:
     parser.add_argument("--save-every", type=int, default=10000)
     parser.add_argument("--max-files", type=int, default=None)
     parser.add_argument("--max-bytes", type=int, default=None)
+    parser.add_argument("--decide-per-slice", type=int, default=0)
+    parser.add_argument("--max-total-files", type=int, default=0)
+    parser.add_argument("--max-seconds", type=float, default=0.0)
+    parser.add_argument("--max-decisions", type=int, default=0)
     args = parser.parse_args(argv)
 
     import Core.autonomous_integration as ai
@@ -68,6 +72,24 @@ def main(argv=None) -> int:
         )
         if getattr(engine, "_assimilation_store", None) is None:
             engine._persistence.load_engine_state(engine)
+        decisions: list[dict] = []
+        ledger = None
+        after_slice = None
+        if args.decide_per_slice > 0:
+            from Core.archaeology.ledger import Ledger
+            from Core.recomposition import loop
+            ledger = Ledger()
+
+            def after_slice(entry):
+                res = loop.run(ledger, max_pieces=args.decide_per_slice)
+                decisions.append({
+                    "slice_files": entry.get("files"),
+                    "processed": res["processed"],
+                    "tally": res["tally"],
+                    "pending_after": res["pending_after"],
+                })
+                log(f"[DECIDE] cap={args.decide_per_slice} processed={res['processed']} "
+                    f"pending_after={res['pending_after']} tally={res['tally']}")
         log(f"[RUN] batch={batch.name} roots={len(batch.roots)} "
             f"slice={batch.max_files} files/{batch.max_bytes} bytes "
             f"store={len(engine._assimilation_store)}")
@@ -85,13 +107,40 @@ def main(argv=None) -> int:
 
         started = time.time()
         manifest = run_batch(engine, batch, progress_path=progress, log=log,
-                             save_every=args.save_every, start_cursor=start_cursor)
+                             save_every=args.save_every, start_cursor=start_cursor,
+                             max_total_files=args.max_total_files,
+                             max_seconds=args.max_seconds,
+                             after_slice=after_slice)
         manifest["wall_s"] = round(time.time() - started, 1)
         manifest["store_after"] = len(engine._assimilation_store)
+        manifest["decisions"] = decisions
+        manifest["decisions_total"] = sum(d["processed"] for d in decisions)
+        manifest["pending_after"] = decisions[-1]["pending_after"] if decisions else None
+        if ledger is not None:
+            # Top up after the final slice so a bounded chunk finishes with
+            # the ledger caught up, still capped and never a tight loop.
+            while True:
+                remaining = len(loop.pending_pieces(ledger))
+                if remaining == 0:
+                    break
+                if args.max_decisions and manifest["decisions_total"] >= args.max_decisions:
+                    break
+                res = loop.run(ledger, max_pieces=args.decide_per_slice)
+                decisions.append({
+                    "slice_files": 0,
+                    "processed": res["processed"],
+                    "tally": res["tally"],
+                    "pending_after": res["pending_after"],
+                })
+                manifest["decisions_total"] = sum(d["processed"] for d in decisions)
+                manifest["pending_after"] = res["pending_after"]
+                if res["processed"] == 0:
+                    break
         with open(manifest_path, "w", encoding="utf-8") as fh:
             json.dump(manifest, fh, indent=2, sort_keys=True)
         log(f"[DONE] {batch.name} registered={manifest['registered_total']} "
             f"duplicates={manifest['duplicate_total']} completed={manifest['completed']} "
+            f"decisions={manifest['decisions_total']} pending_after={manifest['pending_after']} "
             f"store={manifest['store_after']} wall={manifest['wall_s']}s")
         return 0 if manifest["completed"] else 2
     finally:

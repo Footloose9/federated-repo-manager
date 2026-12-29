@@ -48,7 +48,8 @@ DEFAULT_PARENTS = ("F:/", "R:/", "C:/Users/iamhu")
 DEFAULT_EXPAND = ("C:/Users/iamhu/FabricaUltima", "C:/Users/iamhu/Documents")
 
 SKIP_DIRS = {"$RECYCLE.BIN", "System Volume Information", "AppData", "Application Data",
-             "anaconda3", "node_modules", "__pycache__", ".git", ".venv", "venv"}
+             "anaconda3", "node_modules", "__pycache__", ".git", ".venv", "venv",
+             ".gradle", ".pytest_cache", ".m2", ".npm", ".idea"}
 
 CUSTODY_HINTS = ("laptop-recovery-keys", "founder_key_custody", "private_founder_key")
 CACHE_HINTS = ("cache", "node_modules", "tmp")

@@ -18,7 +18,7 @@ import re
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 from Core.assimilation import (
     KNOWLEDGE_EXTS,
@@ -159,12 +159,14 @@ def _bisect_right(paths: List[str], value: str) -> int:
     return lo
 
 
-def _slice(paths: List[str], start: int, batch: Batch) -> Tuple[List[str], int, int]:
+def _slice(paths: List[str], start: int, batch: Batch,
+           limit: Optional[int] = None) -> Tuple[List[str], int, int]:
     """Take up to max_files files whose combined size stays under max_bytes."""
     chosen: List[str] = []
     total = 0
+    cap = batch.max_files if limit is None else limit
     for path in paths[start:]:
-        if len(chosen) >= batch.max_files:
+        if len(chosen) >= cap:
             break
         try:
             size = os.path.getsize(path)
@@ -179,7 +181,9 @@ def _slice(paths: List[str], start: int, batch: Batch) -> Tuple[List[str], int, 
 
 def run_batch(engine, batch: Batch, progress_path: Optional[str] = None,
               log=print, max_slices: int = 100000, save_every: int = 5000,
-              start_cursor: str = "") -> Dict:
+              start_cursor: str = "", max_total_files: int = 0,
+              max_seconds: float = 0.0,
+              after_slice: Optional[Callable[[dict], None]] = None) -> Dict:
     """Run one batch in budget-bounded slices until it is exhausted.
 
     Idempotent by construction: ``assimilate`` skips any content hash already
@@ -187,7 +191,11 @@ def run_batch(engine, batch: Batch, progress_path: Optional[str] = None,
     registrations are saved and the cursor persisted, so an interrupted run
     resumes after the last completed slice rather than re-walking from zero
     (pass that cursor as ``start_cursor``; the runner reads it for you).
-    Raises ValueError when a batch root is forbidden.
+    ``max_total_files``/``max_seconds`` stop the run with ``budget_stop``
+    set (not completed); ``after_slice`` is called after each persisted slice
+    with its manifest entry, which is how a caller interleaves decisions for
+    the newly assimilated pieces. Raises ValueError when a batch root is
+    forbidden.
     """
     for root in batch.roots:
         if is_forbidden(root):
@@ -199,6 +207,7 @@ def run_batch(engine, batch: Batch, progress_path: Optional[str] = None,
         # store on the engine so the slice loop and assimilate share one dict.
         store = engine._assimilation_store = {}
     started = time.time()
+    files_seen = 0
     manifest = {
         "batch": batch.name,
         "roots": list(batch.roots),
@@ -216,7 +225,17 @@ def run_batch(engine, batch: Batch, progress_path: Optional[str] = None,
     manifest["skipped"] = dict(plan_stats)
     index = 0
     while index < len(paths) and manifest["slices_run"] < max_slices:
-        chosen, total, index = _slice(paths, index, batch)
+        if max_total_files and files_seen >= max_total_files:
+            manifest["budget_stop"] = True
+            break
+        if max_seconds and (time.time() - started) >= max_seconds:
+            manifest["budget_stop"] = True
+            break
+        chosen, total, index = _slice(
+            paths, index, batch,
+            limit=min(batch.max_files, max_total_files - files_seen)
+            if max_total_files else None,
+        )
         if not chosen:
             manifest["budget_stop"] = True
             break
@@ -233,6 +252,7 @@ def run_batch(engine, batch: Batch, progress_path: Optional[str] = None,
             "empty": stats.get("empty", 0),
             "unreadable": stats.get("unreadable", 0),
         })
+        files_seen += len(chosen)
         manifest["registered_total"] += registered
         manifest["duplicate_total"] += stats.get("dup_hash", 0)
         manifest["slices_run"] += 1
@@ -241,10 +261,16 @@ def run_batch(engine, batch: Batch, progress_path: Optional[str] = None,
         if progress_path:
             _write_progress(progress_path, batch.name, chosen[-1],
                             manifest["registered_total"])
+        if after_slice is not None:
+            after_slice(manifest["slices"][-1])
         log(f"[{batch.name}] slice {manifest['slices_run']}: {len(chosen)} files, "
             f"+{registered} records, store={len(store)}, cursor={chosen[-1]}")
     manifest["completed"] = (manifest["slices_run"] < max_slices
-                            and index >= len(paths))
+                            and index >= len(paths)
+                            and not manifest["budget_stop"])
+    manifest["files_seen"] = files_seen
+    manifest["max_total_files"] = max_total_files or None
+    manifest["max_seconds"] = max_seconds or None
     manifest["finished"] = _stamp()
     manifest["elapsed_s"] = round(time.time() - started, 1)
     if persist is not None:
