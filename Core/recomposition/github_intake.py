@@ -87,7 +87,8 @@ def classify_nontest(ext: str) -> str:
 
 
 def _git(gitdir: Path, *args: str, timeout: int = 300) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "--git-dir", str(gitdir), *args], capture_output=True, timeout=timeout)
+    return subprocess.run(["git", "--git-dir", str(gitdir), *args], capture_output=True, timeout=timeout,
+                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
 
 def _ls_tree(gitdir: Path):
@@ -121,7 +122,8 @@ def _hash_blobs(gitdir: Path, entries, chunk_bytes: int = 8_000_000) -> dict:
         shas = [b for b, _ in chunk]
         inp = ("\n".join(shas) + "\n").encode("ascii")
         r = subprocess.run(["git", "--git-dir", str(gitdir), "cat-file", "--batch"],
-                           input=inp, capture_output=True, timeout=600)
+                           input=inp, capture_output=True, timeout=600,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         if r.returncode != 0:
             raise RuntimeError("git cat-file failed: " + r.stderr.decode("utf-8", "replace")[:200])
         data, pos = r.stdout, 0

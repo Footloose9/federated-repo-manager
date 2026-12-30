@@ -71,7 +71,8 @@ def _norm(path: str) -> str:
 def tracked_files(repo: str = REPO) -> set:
     """Lower-case repo-relative paths currently tracked by git."""
     proc = subprocess.run(
-        ["git", "-C", repo, "ls-files", "-z"], capture_output=True
+        ["git", "-C", repo, "ls-files", "-z"], capture_output=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     if proc.returncode != 0:
         raise RuntimeError("git ls-files failed: " + proc.stderr.decode("utf-8", "replace")[:200])

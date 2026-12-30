@@ -56,7 +56,8 @@ def find_gh() -> str | None:
     hits = sorted({h for h in hits if Path(h).is_file()}, reverse=True)
     for h in hits:
         try:
-            r = subprocess.run([h, "--version"], capture_output=True, text=True, timeout=15)
+            r = subprocess.run([h, "--version"], capture_output=True, text=True, timeout=15,
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             if r.returncode == 0:
                 return h
         except Exception:
@@ -73,7 +74,8 @@ def _gh(args, timeout=90):
     if not gh:
         raise GhUnavailable("gh CLI not found (set FABRICA_GH_BIN)")
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
-    r = subprocess.run([gh, *args], capture_output=True, text=True, timeout=timeout, env=env)
+    r = subprocess.run([gh, *args], capture_output=True, text=True, timeout=timeout, env=env,
+                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     if r.returncode:
         raise RuntimeError((r.stderr or r.stdout).strip()[:300])
     return r.stdout
@@ -179,12 +181,15 @@ def mirror(repo=None, dest=None, only=None):
             genv = _git_auth_env()
             if target.is_dir():
                 subprocess.run(["git", "--git-dir", str(target), "remote", "update", "--prune"],
-                               capture_output=True, text=True, timeout=600, check=True, env=genv)
+                               capture_output=True, text=True, timeout=600, check=True, env=genv,
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             else:
                 subprocess.run(["git", "clone", "--mirror", r["clone_url"], str(target)],
-                               capture_output=True, text=True, timeout=600, check=True, env=genv)
+                               capture_output=True, text=True, timeout=600, check=True, env=genv,
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             head = subprocess.run(["git", "--git-dir", str(target), "rev-parse", "HEAD"],
-                                  capture_output=True, text=True, timeout=60).stdout.strip()
+                                  capture_output=True, text=True, timeout=60,
+                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.strip()
             manifest[name] = {"path": str(target).replace("\\", "/"), "head": head,
                               "private": r["private"], "fetched_at": _now()}
         except Exception as exc:

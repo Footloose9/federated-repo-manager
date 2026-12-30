@@ -33,6 +33,7 @@ def iso(tmp_path, monkeypatch):
     monkeypatch.setenv('FU_PROMPT_INTEGRITY_STATE', str(tmp_path / 'pi_state.json'))
     monkeypatch.setenv('FU_PROMPT_TAINT_LEDGER', str(tmp_path / 'taint.jsonl'))
     monkeypatch.setenv('FU_PROMPT_RATE_LEDGER', str(tmp_path / 'rate.jsonl'))
+    pi._atomic_write(str(tmp_path / 'pi_state.json'), pi._default_state())
     return tmp_path
 
 
@@ -244,3 +245,23 @@ def test_decide_still_verifies_attestation_when_guard_clean(env, iso):
         json.dump(doc, fh)
     allow, reason, _ = engine.decide('scm_sync_automations', 'subject-a', params_digest='p')
     assert allow is True, reason
+
+
+def test_protected_file_writes_through_interpreters_are_classified(iso):
+    commands = (
+        "python -c \\\"open('engine_state/protected_gate.py','w').write('x')\\\"",
+        "powershell -Command Set-Content engine_state/protected_gate.py x",
+        "copy x engine_state/protected_gate.py",
+    )
+    for command in commands:
+        result = pi.classify_call('terminal', {'command': command})
+        assert result['protected'] is True, (command, result)
+        assert result['effect'] == 'overwrite.recorded_bytes', result
+
+
+def test_missing_integrity_state_fails_closed(tmp_path, monkeypatch):
+    missing = str(tmp_path / 'missing.json')
+    monkeypatch.setenv('FU_PROMPT_INTEGRITY_STATE', missing)
+    blocked, reason = pi.gate_blocked()
+    assert blocked is True
+    assert reason == 'prompt_integrity_state_missing'

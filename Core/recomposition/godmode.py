@@ -88,6 +88,8 @@ CRITERIA = [
      "Has the control plane's own state been anchored outside the repository, so that a restore, row deletion or scope rewrite inside the checkout is visible as regression?"),
     ("weave_projection_current",
      "Does the Blender weave scene follow the live estate deterministically — refreshed from the canonical estate digest and consumed by the runtime rather than left as a static snapshot?"),
+    ("one_root_one_runtime",
+     "Does the runtime hold one root — one sovereign root brain, with Project Brain, Blueprint Genesis and the Root Brain work as composite brains inside it and one runtime home — rather than plural roots?"),
 ]
 
 # Adaptive criteria: the owner's core list stays fixed above; the system may
@@ -104,7 +106,8 @@ LEVELS = [
      "The system carries its own memory, owner truth anchors, authority boundary, vocabulary and bridges on disk.",
      ["permanent_memory_on_disk", "owner_truth_anchors_verified", "human_authority_final",
       "self_revision_observed", "lexicon_definitions_verified", "machine_human_translator",
-      "human_machine_translator", "small_concept_model_synced", "local_language_model_bridge"]),
+      "human_machine_translator", "small_concept_model_synced", "local_language_model_bridge",
+      "one_root_one_runtime"]),
     ("L2", "FUNCTIONING",
      "The system constantly consumes, distills and connects its own capabilities and knowledge as one loop.",
      ["own_capabilities_consumed", "back_propagation_fabric", "spartan_proof_engine_synergy",
@@ -153,7 +156,7 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
          "own_capabilities_consumed", "github_estate_mirrored", "github_intake_consumed",
          "github_intake_digested", "self_challenge_loop", "self_drive_steward",
-         "state_externally_anchored", "weave_projection_current"}
+         "state_externally_anchored", "weave_projection_current", "one_root_one_runtime"}
 
 
 def _c(cid, status, evidence):
@@ -220,7 +223,8 @@ def _live_text_has(repo, needle):
     import subprocess
     try:
         r = subprocess.run(["git", "grep", "-il", needle, "--", "Core", "Faculties"],
-                           cwd=str(repo), capture_output=True, text=True, timeout=30)
+                           cwd=str(repo), capture_output=True, text=True, timeout=30,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         hits = [l for l in r.stdout.splitlines()
                 if "_retired_mirrors" not in l and not l.endswith("Core/recomposition/godmode.py")]
         return hits
@@ -622,6 +626,27 @@ def evaluate(repo: Path = REPO) -> dict:
                       "PASS" if ok_w else ("PARTIAL" if wst.get("present") else "FAIL"), ev_w))
     except Exception as exc:
         out.append(_c("weave_projection_current", "FAIL", {"error": str(exc)[:160]}))
+
+    # one root: the runtime declares one sovereign root brain, every other named brain a
+    # composite inside it, and one runtime home (Core/recomposition/one_root.py).
+    try:
+        from . import one_root as orm
+        ost = orm.status(Path(repo))
+        ok_o = bool(ost.get("present") and ost.get("fresh") and ost.get("ok"))
+        ev_o = {"engine": ost.get("engine"), "root": (ost.get("root") or {}).get("id"),
+                "sovereign_count": ost.get("sovereign_count"),
+                "composite_brains": [b.get("id") for b in ost.get("composite_brains") or []],
+                "inner_weaves": ost.get("inner_weaves"),
+                "location_families_total": ost.get("location_families_total"),
+                "census_root_labels": ost.get("census_root_labels"),
+                "checks": ost.get("checks"), "digest": ost.get("digest"),
+                "fresh": ost.get("fresh"), "generated_utc": ost.get("generated_utc")}
+        if not ok_o:
+            ev_o["note"] = ost.get("note") or "run `python -B -m Core.recomposition one-root --action run`"
+        out.append(_c("one_root_one_runtime",
+                      "PASS" if ok_o else ("PARTIAL" if ost.get("present") else "FAIL"), ev_o))
+    except Exception as exc:
+        out.append(_c("one_root_one_runtime", "FAIL", {"error": str(exc)[:160]}))
 
     # adaptive criteria registered by the system itself
     # criteria (their ids were added to CRITERIA at import time).

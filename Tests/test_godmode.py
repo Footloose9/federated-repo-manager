@@ -28,11 +28,28 @@ class GodModeBenchmarkTests(unittest.TestCase):
         self.assertEqual(rep["achieved"], all(c["status"] == "PASS" for c in rep["criteria"]))
 
     def test_evaluate_is_read_only_on_the_ledger_and_lexicon(self):
-        paths = [godmode.LEDGER, godmode.LEXICON]
-        before = {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in paths if p.is_file()}
-        godmode.evaluate()
-        after = {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in paths if p.is_file()}
-        self.assertEqual(before, after)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "engine_state").mkdir()
+            ledger = root / "engine_state" / "archaeology_ledger.db"
+            import sqlite3
+            conn = sqlite3.connect(ledger)
+            try:
+                conn.execute("CREATE TABLE occurrence(content_sha256 TEXT)")
+                conn.execute("CREATE TABLE decision(subject TEXT, basis TEXT)")
+            finally:
+                conn.close()
+            lexicon = root / "engine_state" / "lexicon.jsonl"
+            lexicon.write_text("", encoding="utf-8")
+            paths = [ledger, lexicon]
+            before = {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in paths}
+            from unittest.mock import patch
+            with patch.object(godmode, "LEDGER", ledger), \
+                    patch.object(godmode, "LEXICON", lexicon), \
+                    patch.object(godmode, "NOW", root / "Knowledge" / "NOW.md"):
+                godmode.evaluate(repo=root)
+            after = {p: (p.stat().st_mtime_ns, p.stat().st_size) for p in paths}
+            self.assertEqual(before, after)
 
     def test_missing_surfaces_fail_instead_of_passing(self):
         old = (godmode.LEDGER, godmode.LEXICON, godmode.NOW)

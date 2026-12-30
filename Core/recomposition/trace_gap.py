@@ -38,6 +38,8 @@ RULES = (
      "Core.recomposition.suite", "suite_green"),
     ("G06", "engine_state/components.json", "engine_state/weave_runtime.json",
      "Core.recomposition.weave", "weave_projection_current"),
+    ("G07", "engine_state/weave_runtime.json", "engine_state/one_root.json",
+     "Core.recomposition.one_root", "one_root_one_runtime"),
 )
 
 
@@ -87,6 +89,21 @@ def detect(repo=None) -> list:
                              "snapshot_digest": wst.get("runtime_digest"),
                              "current_digest": wst.get("digest"),
                              "predicted_effect": f"{crit} must be non-PASS: estate weave sources changed after {snap} was derived"})
+            continue
+        if gid == "G07":
+            try:
+                from . import one_root as orm
+                ost = orm.status(base)
+            except Exception:
+                ost = {"present": False}
+            if not (ost.get("present") and ost.get("fresh") and ost.get("ok")):
+                gaps.append({"id": gid,
+                             "kind": "one_root_drift" if not ost.get("fresh") else "one_root_health_drift",
+                             "source": src, "snapshot": snap, "engine": engine,
+                             "predicted_criterion": crit,
+                             "snapshot_digest": ost.get("digest"),
+                             "checks": ost.get("checks"),
+                             "predicted_effect": f"{crit} must be non-PASS: the one-root declaration is not fresh/ok against the live weave runtime and census"})
             continue
         try:
             snap_lex = json.loads(sp.read_text(encoding="utf-8")).get("lexicon_sha")

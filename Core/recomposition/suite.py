@@ -54,17 +54,21 @@ def run(repo=None, pattern: str = "test_*.py", timeout: int = 1200) -> dict:
     env = dict(os.environ)
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
+    command = [sys.executable, "-B", "-m", "pytest", "Tests", "-q"]
+    if pattern != "test_*.py":
+        command.extend(["-o", f"python_files={pattern}"])
     proc = subprocess.run(
-        [sys.executable, "-B", "-m", "unittest", "discover", "-s", "Tests", "-p", pattern],
+        command,
         cwd=str(repo), capture_output=True, text=True, encoding="utf-8",
         errors="replace", env=env, timeout=timeout,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     finished = time.time()
-    tail = (proc.stderr or "")[-4000:]
-    m = re.search(r"Ran (\d+) tests?", tail)
-    tests = int(m.group(1)) if m else 0
+    tail = ((proc.stdout or "") + "\n" + (proc.stderr or ""))[-4000:]
+    matches = re.findall(r"(?<!\w)(\d+)\s+(passed|failed|errors?|skipped|xfailed|xpassed)\b", tail, re.IGNORECASE)
+    tests = sum(int(count) for count, _status in matches)
     lines = [x.strip() for x in tail.strip().splitlines() if x.strip()]
-    ok = proc.returncode == 0 and bool(lines) and lines[-1].startswith("OK")
+    ok = proc.returncode == 0 and tests > 0
     stamp = {"kind": "test_run", "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(finished)),
              "epoch": round(finished, 3), "started_epoch": round(started, 3),
              "returncode": proc.returncode, "tests": tests, "ok": bool(ok),

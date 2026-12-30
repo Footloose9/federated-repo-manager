@@ -622,9 +622,13 @@ def run(repo=None, local_models=None, local_ask=None, url=None, local_provider=N
             local_ask = lambda m, p: local_bridge.ask(m, p, url=u, num_predict=local_num_predict,
                                                       provider=bridge_provider)
         elif not local_list and not routes_detail:
+            # Auto-discover models from bridge; use native Ollama URL (without /v1)
             u = local_bridge.DEFAULT_URL if url is None else url
+            # If URL ends with /v1 and provider is ollama, strip /v1 for native API
+            if local_provider == "ollama" and u.endswith("/v1"):
+                u = u[:-3]
             bridge_url = u
-            rs, bridge_provider = _routes_with_provider(url, local_provider)
+            rs, bridge_provider = _routes_with_provider(u, local_provider)
             rs = sorted(rs, key=lambda r: (r.get("bytes") or 0, r["name"]))
             local_list = [r["name"] for r in rs[:LOCAL_MAX_MODELS]]
             routes_detail = rs[:LOCAL_MAX_MODELS]
@@ -640,6 +644,60 @@ def run(repo=None, local_models=None, local_ask=None, url=None, local_provider=N
             route_status = "INSUFFICIENT_DISTINCT_ROUTES"
         else:
             route_status = "NO_RESIDENT_MODELS"
+
+    # --- Deterministic Local Inference Gate (SCM → Proof Engine → Custody Gate → Local Model) ---
+    deterministic_local_gate = {"allowed": False, "reason": "not_checked", "details": {}}
+    if (route_status in ("SELECTED", "INSUFFICIENT_DISTINCT_ROUTES")
+            and (base / "engine_state" / "deterministic_local_inference.py").is_file()):
+        try:
+            # Evaluate the gate from the same estate under test. Isolated fixture
+            # estates intentionally omit this optional production router.
+            import sys
+            engine_state_path = str(base / "engine_state")
+            if engine_state_path not in sys.path:
+                sys.path.insert(0, engine_state_path)
+            from deterministic_local_inference import get_local_router
+            local_router = get_local_router()
+            local_status = local_router.status()
+            deterministic_local_gate = {
+                "allowed": local_status.get("local_inference_enabled", False),
+                "reason": "deterministic_gate",
+                "details": {
+                    "scm_synced": local_status.get("scm", {}).get("synced", False),
+                    "proof_verified": local_status.get("proof_engine", {}).get("verified", False),
+                    "ollama_available": local_status.get("ollama", {}).get("available", False),
+                    "selected_model": local_status.get("ollama", {}).get("selected", "none"),
+                    "generate_test": local_status.get("ollama", {}).get("generate_test", False),
+                    "custody_gate": local_status.get("custody_gate", [False, ""]),
+                    "estate_digest": local_status.get("estate_digest", ""),
+                }
+            }
+            # If deterministic gate blocks, override route status
+            if not deterministic_local_gate["allowed"]:
+                route_status = "DETERMINISTIC_GATE_BLOCKED"
+                local_list = []  # Clear local models
+                local_ids = []
+            else:
+                # Gate passed: use router's selected model for local participation
+                router_model = local_status.get("ollama", {}).get("selected")
+                if router_model and router_model in local_list:
+                    # Move router's selected model to front of list
+                    local_list = [router_model] + [m for m in local_list if m != router_model]
+        except Exception as e:
+            import traceback
+            tb = traceback.format_exc()
+            print(f"[DETERMINISTIC_GATE_ERROR] {type(e).__name__}: {e}", file=sys.stderr)
+            print(tb, file=sys.stderr)
+            deterministic_local_gate = {
+                "allowed": False,
+                "reason": f"deterministic_gate_error: {type(e).__name__}: {e}",
+                "details": {"traceback": tb}
+            }
+            route_status = "DETERMINISTIC_GATE_ERROR"
+            local_list = []
+            local_ids = []
+    else:
+        deterministic_local_gate = {"allowed": False, "reason": "no_local_route_requested", "details": {}}
     local_ids = [LOCAL_PREFIX + m for m in local_list] if route_status == "SELECTED" else []
     sample_per_round = max(1, int(local_max_tasks) // len(ROUNDS))
     sampled_ids = {f"{r}/{t['id']}" for r in ROUNDS for t in round_tasks[r][:sample_per_round]} if local_ids else set()
@@ -648,6 +706,7 @@ def run(repo=None, local_models=None, local_ask=None, url=None, local_provider=N
           "provider": "loopback local provider (Core.recomposition.local_bridge)",
           "bridge_provider": bridge_provider, "url": bridge_url,
           "sampled_tasks": sorted(sampled_ids),
+          "deterministic_gate": deterministic_local_gate,
           "note": "local model answers are HYPOTHESIS with authority_effect NONE; aliases sharing a digest collapse to one identity"})
 
     elo = _load_elo(od / ELO_NAME, tuple(STUDENTS) + tuple(local_ids))

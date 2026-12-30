@@ -39,7 +39,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-REPO_DEFAULT = Path(r"C:/Users/iamhu/FabricaUltima")
+REPO_DEFAULT = Path(__file__).resolve().parents[2]
 LOG_DEFAULT = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/cycle_check.jsonl")
 LOCK_DEFAULT = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/cycle.lock")
 WITNESS_KEY = r"C:/Users/iamhu/AppData/Local/FabricaUltima/witness/keys/laptop_signer.pem"
@@ -54,10 +54,19 @@ def _now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _resolve_root(root: str | Path) -> Path:
+    resolved = Path(root).resolve()
+    expected = REPO_DEFAULT.resolve()
+    if resolved != expected:
+        raise ValueError(f"--root must resolve to the installed repository: {expected}")
+    return resolved
+
+
 def _run_cli(root: Path, *args: str, timeout: int = SUBPROCESS_TIMEOUT):
     proc = subprocess.run(
         [sys.executable, "-B", "-m", "Core.recomposition", *args],
         cwd=str(root), capture_output=True, text=True, timeout=timeout,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
 
@@ -346,7 +355,10 @@ def main() -> int:
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
 
-    root = Path(args.root).resolve()
+    try:
+        root = _resolve_root(args.root)
+    except ValueError as exc:
+        ap.error(str(exc))
     # when executed as a script the repo root is not on sys.path; the steward/witness
     # imports below need it (the cron wrapper runs the copy by path).
     if str(root) not in sys.path:

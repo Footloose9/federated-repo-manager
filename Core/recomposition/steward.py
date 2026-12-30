@@ -12,8 +12,13 @@ command to put the estate back in agreement with itself.
 Fixed core-outward order (never random, never adaptive):
 
     proof -> math_bridge -> physics_bridge -> scm_sync -> suite
-    -> weave -> trace_gap -> reattest_lexicon -> self_challenge
-    -> decide_pending_pieces -> consume
+    -> weave -> one_root -> trace_gap -> reattest_lexicon -> self_challenge
+    -> decide_pending_pieces -> consume -> godmode -> outward -> hud
+
+The last three keep the cycle closed: ``godmode`` re-run the 12-check benchmark
+gate when its snapshot ages out, ``outward`` run the core-outward orchestrator
+when its ledger record ages out, and ``hud`` regenerate the read-only operating
+HUD (machine JSON + human Markdown twins) when stale.
 
 The one lexicon act the steward may take is the back-propagation cycle for a
 *derived* term whose recorded source file was regenerated on disk while its
@@ -33,6 +38,7 @@ hidden and never auto-suppressed.
 """
 from __future__ import annotations
 
+import datetime
 import hashlib
 import json
 import os
@@ -55,14 +61,55 @@ ACTIONS = [
     ("scm_sync", ["scm-sync", "--action", "sync"], 300),
     ("suite", ["suite", "--action", "run"], 1800),
     ("weave", ["weave", "--action", "run"], 900),
+    ("one_root", ["one-root", "--action", "run"], 600),
     ("trace_gap", ["trace-gap", "--action", "run"], 300),
     ("reattest_lexicon", ["__reattest__"], 120),
     ("self_challenge", ["self-challenge", "--action", "run"], 300),
-    ("decide_pending_pieces", ["run", "--max", "60"], 300),
+    ("decide_pending_pieces", ["run"], 300),
     ("consume", ["consume", "--action", "run"], 300),
+    ("godmode", ["__godmode__"], 600),
+    ("outward", ["__outward__"], 300),
+    ("hud", ["__hud__"], 120),
 ]
 _ARGV = {a: argv for a, argv, _ in ACTIONS}
 _TIMEOUT = {a: t for a, _, t in ACTIONS}
+# The outward orchestrator is a slow cycle driver; the HUD is its read-only projection.
+GODMODE_MAX_AGE_S = 1500
+OUTWARD_MAX_AGE_S = 3600
+HUD_MAX_AGE_S = 900
+
+
+def _iso_age_s(value) -> float | None:
+    """Age in seconds of an ISO-8601 UTC stamp, or None when absent/unparseable."""
+    try:
+        dt = datetime.datetime.fromisoformat(str(value))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return (datetime.datetime.now(datetime.timezone.utc) - dt).total_seconds()
+    except Exception:
+        return None
+
+
+def _round_age(age) -> int | None:
+    return None if age is None else int(round(age))
+
+
+def _last_jsonl(path: Path) -> dict | None:
+    """Last parseable JSON object in a JSONL file, or None."""
+    if not path.is_file():
+        return None
+    last = None
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            row = json.loads(line)
+        except Exception:
+            continue
+        if isinstance(row, dict):
+            last = row
+    return last
 
 
 def _now() -> str:
@@ -75,6 +122,15 @@ def _canon(obj) -> str:
 
 def _sha(obj) -> str:
     return hashlib.sha256(_canon(obj).encode("utf-8")).hexdigest()
+
+
+def _action_argv(action: str, repo: Path) -> list[str]:
+    argv = list(_ARGV[action])
+    if action == "decide_pending_pieces":
+        pending = _pending_pieces(repo)
+        count = int(pending.get("pending", 0)) if pending and "error" not in pending else 0
+        return [*argv, "--max", str(count)]
+    return argv
 
 
 def _state_dir(repo) -> Path:
@@ -160,6 +216,36 @@ def _probe(action: str, repo: Path):
         from . import weave as m
         st = m.status(repo)
         return (not (st.get("present") and st.get("fresh") and st.get("ok"))), {"present": st.get("present"), "fresh": st.get("fresh"), "ok": st.get("ok"), "checks": st.get("checks")}
+    if action == "one_root":
+        from . import one_root as m
+        st = m.status(repo)
+        return (not (st.get("present") and st.get("fresh") and st.get("ok"))), {"present": st.get("present"), "fresh": st.get("fresh"), "ok": st.get("ok"), "checks": st.get("checks")}
+    if action == "godmode":
+        cur = Path(repo) / "engine_state" / "god_mode_current.json"
+        if not cur.is_file():
+            return True, {"god_mode_current": "absent"}
+        try:
+            doc = json.loads(cur.read_text(encoding="utf-8"))
+        except Exception:
+            doc = {}
+        age = _iso_age_s(doc.get("utc"))
+        return (age is None or age > GODMODE_MAX_AGE_S), {"utc": doc.get("utc"), "fidelity": doc.get("fidelity"), "age_s": _round_age(age)}
+    if action == "outward":
+        last = _last_jsonl(Path(repo) / "engine_state" / "core_outward_ledger.jsonl")
+        if last is None:
+            return True, {"ledger": "absent_or_unreadable"}
+        age = _iso_age_s(last.get("utc"))
+        return (age is None or age > OUTWARD_MAX_AGE_S), {"ledger_utc": last.get("utc"), "age_s": _round_age(age)}
+    if action == "hud":
+        hud = Path(repo) / "engine_state" / "estate_operating_hud.json"
+        if not hud.is_file():
+            return True, {"hud": "absent"}
+        try:
+            doc = json.loads(hud.read_text(encoding="utf-8"))
+        except Exception:
+            doc = {}
+        age = _iso_age_s(doc.get("generated_at_utc"))
+        return (age is None or age > HUD_MAX_AGE_S), {"generated_at_utc": doc.get("generated_at_utc"), "age_s": _round_age(age)}
     raise KeyError(action)
 
 
@@ -299,8 +385,8 @@ def _needs(repo: Path):
 
 
 def _signature(needs, escalations) -> str:
-    return _sha({"needs": [n["action"] for n in needs],
-                 "escalations": [e.get("kind") for e in escalations]})
+    return _sha({"needs": [{"action": n["action"], "evidence": n.get("evidence", {})} for n in needs],
+                 "escalations": escalations})
 
 
 def _read_log(repo: Path):
@@ -325,6 +411,21 @@ def _append_log(repo: Path, row: dict) -> None:
         fh.write(_canon(row) + "\n")
 
 
+def _run_estate_script(script: str, extra: list[str], repo: Path, timeout: int) -> int:
+    """Run an engine_state script with the same env/timeout contract as the CLI actions."""
+    try:
+        env = dict(os.environ)
+        env["PYTHONUTF8"] = "1"
+        env["PYTHONIOENCODING"] = "utf-8"
+        r = subprocess.run([sys.executable, "-B", str(Path(repo) / "engine_state" / script), *extra],
+                           cwd=str(repo), capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", env=env, timeout=timeout,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        return int(r.returncode)
+    except subprocess.TimeoutExpired:
+        return 124
+
+
 def _default_exec(action: str, argv, repo: Path) -> int:
     if argv == ["__reattest__"]:
         try:
@@ -332,6 +433,12 @@ def _default_exec(action: str, argv, repo: Path) -> int:
             return 0
         except Exception:
             return 1
+    if argv == ["__godmode__"]:
+        return _run_estate_script("godmode.py", [], repo, _TIMEOUT.get(action, 600))
+    if argv == ["__outward__"]:
+        return _run_estate_script("core_outward_orchestrator.py", ["--once"], repo, _TIMEOUT.get(action, 300))
+    if argv == ["__hud__"]:
+        return _run_estate_script("estate_operating_hud.py", ["render"], repo, _TIMEOUT.get(action, 120))
     try:
         env = dict(os.environ)
         env["PYTHONUTF8"] = "1"
@@ -339,7 +446,8 @@ def _default_exec(action: str, argv, repo: Path) -> int:
         r = subprocess.run([sys.executable, "-B", "-m", "Core.recomposition", *argv],
                            cwd=str(repo), capture_output=True, text=True,
                            encoding="utf-8", errors="replace", env=env,
-                           timeout=_TIMEOUT.get(action, 300))
+                           timeout=_TIMEOUT.get(action, 300),
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         return int(r.returncode)
     except subprocess.TimeoutExpired:
         return 124
@@ -353,35 +461,54 @@ def step(repo=None, executor=None):
     if not needs:
         return {"engine": ENGINE, "acted": None, "needs": [], "escalations": escs}
     a = needs[0]["action"]
-    rc = executor(a, _ARGV[a], repo)
+    argv = _action_argv(a, repo)
+    rc = executor(a, argv, repo)
     rows = _read_log(repo)
     seq = len(rows) + 1
     rec = {"kind": "steward_action", "seq": seq, "engine": ENGINE, "action": a,
-           "argv": _ARGV[a], "rc": rc, "ok": rc == 0,
+           "argv": argv, "rc": rc, "ok": rc == 0,
            "before": needs[0]["evidence"], "ts": _now(), "authority_effect": "NONE"}
     _append_log(repo, rec)
     return {"engine": ENGINE, "acted": rec, "needs_before": [n["action"] for n in needs],
             "escalations": escs}
 
 
-def run(repo=None, max_steps: int = 12, executor=None):
-    """Drive to a converged state or the step budget, recording every action."""
+def run(repo=None, max_steps: int | None = None, executor=None):
+    """Drive until convergence or a real failure/no-progress boundary.
+
+    ``max_steps`` is an optional caller-selected stop, not a default work cap.
+    """
     repo = Path(repo) if repo else Path(__file__).resolve().parents[2]
     executor = executor or _default_exec
     done = []
-    for _ in range(max(0, int(max_steps))):
+    stop_reason = None
+    while max_steps is None or len(done) < max(0, int(max_steps)):
+        needs_before, escs_before = _needs(repo)
+        if not needs_before:
+            break
+        sig_before = _signature(needs_before, escs_before)
         res = step(repo, executor=executor)
         if res["acted"] is None:
             break
-        done.append({"action": res["acted"]["action"], "rc": res["acted"]["rc"], "ok": res["acted"]["ok"]})
+        acted = res["acted"]
+        done.append({"action": acted["action"], "rc": acted["rc"], "ok": acted["ok"]})
+        if acted["rc"] != 0:
+            stop_reason = "action_failed"
+            break
+        needs_after, escs_after = _needs(repo)
+        if _signature(needs_after, escs_after) == sig_before:
+            stop_reason = "no_progress"
+            break
     needs, escs = _needs(repo)
+    if needs and stop_reason is None and max_steps is not None and len(done) >= max(0, int(max_steps)):
+        stop_reason = "step_limit"
     sig = _signature(needs, escs)
     rows = _read_log(repo)
     acts = [r for r in rows if r.get("kind") == "steward_action"]
     summary = {"engine": ENGINE, "kind": "steward_run", "ts": _now(), "signature": sig,
                "converged": not needs, "actions": done,
                "needs_after": [n["action"] for n in needs],
-               "escalations": escs, "authority_effect": "NONE"}
+               "escalations": escs, "stop_reason": stop_reason, "authority_effect": "NONE"}
     _append_log(repo, summary)
     snap = {"engine": ENGINE, "kind": "steward", "ts": _now(), "signature": sig,
             "converged": not needs, "needs": needs, "escalations": escs,
@@ -392,8 +519,9 @@ def run(repo=None, max_steps: int = 12, executor=None):
     (_state_dir(repo) / SNAP_NAME).write_text(json.dumps(snap, indent=1, sort_keys=True), encoding="utf-8")
     return {"engine": ENGINE, "converged": not needs, "actions": done,
             "needs_after": [n["action"] for n in needs], "escalations": escs,
-            "actions_ok": snap["actions_ok"], "actions_failed": snap["actions_failed"],
-            "digest": snap["digest"], "authority_effect": "NONE"}
+            "stop_reason": stop_reason, "actions_ok": snap["actions_ok"],
+            "actions_failed": snap["actions_failed"], "digest": snap["digest"],
+            "authority_effect": "NONE"}
 
 
 def status(repo=None) -> dict:

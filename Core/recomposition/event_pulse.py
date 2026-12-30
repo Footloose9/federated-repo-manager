@@ -31,7 +31,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-REPO_DEFAULT = Path(r"C:/Users/iamhu/FabricaUltima")
+REPO_DEFAULT = Path(__file__).resolve().parents[2]
 LOG_DEFAULT = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/event_pulse.jsonl")
 PID_DEFAULT = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/event_pulse.pid")
 CYCLE_CHECK = "Core/recomposition/cycle_check.py"
@@ -46,6 +46,14 @@ IGNORED_SUFFIXES = {".pyc", ".log", ".jsonl", ".tmp", ".swp"}
 
 def _now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _resolve_root(root: str | Path) -> Path:
+    resolved = Path(root).resolve()
+    expected = REPO_DEFAULT.resolve()
+    if resolved != expected:
+        raise ValueError(f"--root must resolve to the installed repository: {expected}")
+    return resolved
 
 
 def _ignored(path: Path) -> bool:
@@ -149,6 +157,7 @@ def _run_cycle(root: Path) -> tuple[bool, str]:
     proc = subprocess.run(
         [sys.executable, "-B", str(root / CYCLE_CHECK), "--root", str(root)],
         cwd=str(root), capture_output=True, text=True, timeout=600,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     out = (proc.stdout or "") + (proc.stderr or "")
     try:
@@ -177,7 +186,10 @@ def main() -> int:
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
 
-    root = Path(args.root).resolve()
+    try:
+        root = _resolve_root(args.root)
+    except ValueError as exc:
+        ap.error(str(exc))
     log_path = Path(args.log)
     singleton = _Singleton(Path(args.pid_file))
     if not singleton.acquire():

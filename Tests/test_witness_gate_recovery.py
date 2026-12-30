@@ -1,10 +1,17 @@
 import datetime, json, sys
 sys.path.insert(0, r"C:\Users\iamhu\FabricaUltima\engine_state")
 sys.path.insert(0, r"C:\Users\iamhu\FabricaUltima")
+import pytest
 import protected_gate as gate
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives import serialization
 from Core.mutual_witness.canonical import canonical_bytes
+
+
+@pytest.fixture(autouse=True)
+def _isolated_gate_store(tmp_path, monkeypatch):
+    """Hermetic: the legacy-key probe must never read (or depend on) the live owner_gate store."""
+    monkeypatch.setattr(gate, "GATE_STORE", str(tmp_path / "owner_gate.json"))
 
 
 def _sign(payload, priv, pub_hex):
@@ -106,6 +113,7 @@ def test_restore_absent_baseline_removes_state_and_audits(tmp_path, monkeypatch)
     now = datetime.datetime(2026, 12, 26, 12, 0, tzinfo=datetime.timezone.utc)
     r, pub = _absent_receipt(now, nonce="d" * 32)
     monkeypatch.setattr(gate, "GATE_STATE", str(tmp_path / "gate_state.json"))
+    monkeypatch.setattr(gate, "GATE_KEY_PATH", str(tmp_path / "gate_state.key"))
     monkeypatch.setattr(gate, "AUDIT", str(tmp_path / "audit.jsonl"))
     (tmp_path / "gate_state.json").write_text('{"bad": true}', encoding="utf-8")
     out = gate.restore_recovery_receipt(r, pub_hex=pub, now=now)

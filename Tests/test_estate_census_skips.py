@@ -16,7 +16,7 @@ def test_count_dir_skips_generated_tool_dirs(tmp_path):
         directory.mkdir()
         (directory / child).write_text("x", encoding="utf-8")
 
-    stats = count_dir(tmp_path, budget=10.0, cap=1000)
+    stats = count_dir(tmp_path)
 
     assert stats["files"] == 1
     assert stats["bytes"] == 1

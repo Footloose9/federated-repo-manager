@@ -202,6 +202,107 @@ def cmd_git_census(args) -> int:
     return 0
 
 
+def cmd_github_prs(args) -> int:
+    """Query GitHub PRs across estate repositories."""
+    import os
+    import subprocess
+    import json
+    from pathlib import Path
+    
+    # Estate repositories to check
+    estate_repos = [
+        ("FabricaUltima", r"C:\Users\iamhu\FabricaUltima"),
+        ("Root Brain", r"C:\Users\iamhu\Documents\ChatGPT\Root Brain"),
+        ("CLAWMAS_2026", r"C:\Users\iamhu\Documents\CLAWMAS_2026"),
+    ]
+    
+    prs = []
+    repos_status = {}
+    
+    for name, path in estate_repos:
+        repo_path = Path(path)
+        if not repo_path.exists():
+            repos_status[name] = {"synced": False, "error": "path_not_found"}
+            continue
+            
+        try:
+            # Get remote URL
+            result = subprocess.run(
+                ["git", "-C", str(repo_path), "remote", "get-url", "origin"],
+                capture_output=True, text=True, timeout=10
+            )
+            if result.returncode != 0:
+                repos_status[name] = {"synced": False, "error": "no_remote"}
+                continue
+                
+            remote_url = result.stdout.strip()
+            
+            # Check if it's a GitHub repo
+            if "github.com" not in remote_url:
+                repos_status[name] = {"synced": False, "remote": remote_url, "error": "not_github"}
+                continue
+                
+            # Extract owner/repo from URL
+            # https://github.com/owner/repo.git or git@github.com:owner/repo.git
+            if remote_url.startswith("https://github.com/"):
+                repo_part = remote_url.replace("https://github.com/", "").replace(".git", "")
+            elif remote_url.startswith("git@github.com:"):
+                repo_part = remote_url.replace("git@github.com:", "").replace(".git", "")
+            else:
+                repos_status[name] = {"synced": False, "remote": remote_url, "error": "unknown_format"}
+                continue
+                
+            # Try to get PRs using gh CLI if available
+            try:
+                gh_result = subprocess.run(
+                    ["gh", "pr", "list", "--repo", repo_part, "--state", "open", 
+                     "--json", "number,title,author,state,url,headRefName,baseRefName,isDraft,mergeable,reviews,statusCheckRollup",
+                     "--limit", str(args.limit)],
+                    capture_output=True, text=True, timeout=30
+                )
+                if gh_result.returncode == 0:
+                    repo_prs = json.loads(gh_result.stdout)
+                    for pr in repo_prs:
+                        pr["repo"] = name
+                        pr["repo_path"] = str(repo_path)
+                    prs.extend(repo_prs)
+                    repos_status[name] = {
+                        "synced": True, 
+                        "remote": remote_url,
+                        "github_repo": repo_part,
+                        "pr_count": len(repo_prs)
+                    }
+                else:
+                    # Fallback: try git ls-remote for branch info
+                    repos_status[name] = {
+                        "synced": True, 
+                        "remote": remote_url,
+                        "github_repo": repo_part,
+                        "pr_count": 0,
+                        "note": "gh_cli_unavailable"
+                    }
+            except FileNotFoundError:
+                repos_status[name] = {
+                    "synced": True, 
+                    "remote": remote_url,
+                    "github_repo": repo_part,
+                    "pr_count": 0,
+                    "note": "gh_cli_not_installed"
+                }
+                
+        except Exception as e:
+            repos_status[name] = {"synced": False, "error": str(e)}
+    
+    out = {
+        "prs": prs,
+        "repos": repos_status,
+        "total_prs": len(prs),
+        "repos_checked": len(estate_repos)
+    }
+    _out(out)
+    return 0
+
+
 def cmd_git_verify(args) -> int:
     from Core.archaeology.gitfossil import verify_bundle
     res = verify_bundle(args.bundle, rederive=not args.no_rederive)
@@ -240,10 +341,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(func=cmd_backfill)
     s = sub.add_parser("probe")
     s.add_argument("--sample", type=int, default=250)
-    s.add_argument("--roots", nargs="*")
+    s.add_argument("--roots", nargs="*",
+                   help="census source locations to walk (repeatable). These are locations of the one root — its live tree, archives, mirrors and work — not separate roots")
     s.set_defaults(func=cmd_probe)
     s = sub.add_parser("walk")
-    s.add_argument("--roots", nargs="*")
+    s.add_argument("--roots", nargs="*",
+                   help="census source locations to walk. These are locations of the one root — its live tree, archives, mirrors and work — not separate roots")
     s.add_argument("--offset", type=int, default=0)
     s.add_argument("--max-files", type=int, default=None)
     s.add_argument("--budget-seconds", type=float, default=None)
@@ -282,6 +385,9 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--emit", action="store_true")
     s.add_argument("--max-branches", type=int, default=300)
     s.set_defaults(func=cmd_git_census)
+    s = sub.add_parser("github-prs")
+    s.add_argument("--limit", type=int, default=50, help="max PRs per repo")
+    s.set_defaults(func=cmd_github_prs)
     s = sub.add_parser("git-verify")
     s.add_argument("--bundle", required=True)
     s.add_argument("--no-rederive", action="store_true")

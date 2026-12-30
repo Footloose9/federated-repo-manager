@@ -27,6 +27,21 @@ class TestSuiteStamp(unittest.TestCase):
             doc["started_epoch"] = started
         (self.t / "engine_state" / "test_run.json").write_text(json.dumps(doc), encoding="utf-8")
 
+    def test_run_uses_pytest_for_the_full_tests_tree(self):
+        from unittest.mock import patch
+        proc = type("Completed", (), {
+            "returncode": 0,
+            "stdout": "1111 passed, 7 warnings, 41 subtests passed\n",
+            "stderr": "",
+        })()
+        with patch("Core.recomposition.suite.subprocess.run", return_value=proc) as run_proc:
+            result = suite.run(self.t)
+        command = run_proc.call_args.args[0]
+        self.assertEqual(command[2:4], ["-m", "pytest"])
+        self.assertIn("Tests", command)
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["tests"], 1111)
+
     def test_absent_stamp_is_unknown(self):
         st = suite.status(self.t)
         self.assertFalse(st["present"])

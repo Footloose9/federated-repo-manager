@@ -36,7 +36,7 @@ from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
 from Core.recomposition import (anchors, answer_check, authority, consume, estate_census, github_digest, github_estate, github_intake, godmode, lexicon,
-                                local_bridge, loop, math_bridge, physics_bridge, proof, reclaim, self_challenge, steward, trace_gap, scm_sync, suite, weave)
+                                local_bridge, loop, math_bridge, one_root, physics_bridge, proof, reclaim, self_challenge, steward, trace_gap, scm_sync, suite, weave)
 
 
 def _print(obj) -> None:
@@ -114,8 +114,6 @@ def main(argv=None) -> int:
     ec.add_argument("--action", choices=("status", "scan"), default="status")
     ec.add_argument("--root", action="append", dest="roots", default=None,
                     help="top-level parent to scan (repeatable; default F:/, R:/, home)")
-    ec.add_argument("--budget", type=float, default=90.0, help="total scan budget in seconds")
-    ec.add_argument("--per-dir-budget", type=float, default=6.0)
     ec.add_argument("--store", default=None)
     ec.add_argument("--out", default=None)
     ec.add_argument("--md", default=None)
@@ -142,7 +140,7 @@ def main(argv=None) -> int:
                          "own model listing and its identity is the provider digest")
     stw = sub.add_parser("steward")
     stw.add_argument("--action", choices=("status", "step", "run"), default="status")
-    stw.add_argument("--max-steps", type=int, default=12)
+    stw.add_argument("--max-steps", type=int, default=None)
     rc = sub.add_parser("reclaim")
     rc.add_argument("--action", choices=("status", "plan", "approve", "execute"), default="status")
     rc.add_argument("--root", default=None)
@@ -155,6 +153,8 @@ def main(argv=None) -> int:
     wv.add_argument("--no-scene", action="store_true", help="refresh weave data/live layers only; leave the .blend as is")
     wv.add_argument("--render", action="store_true", help="also re-render estate_weave_overview.png / estate_weave_top.png")
     wv.add_argument("--force", action="store_true", help="rebuild even when the canonical source digest is unchanged")
+    orr = sub.add_parser("one-root")
+    orr.add_argument("--action", choices=("status", "run", "verify"), default="status")
     args = ap.parse_args(argv)
 
     if args.cmd == "github-digest":
@@ -171,6 +171,14 @@ def main(argv=None) -> int:
             _print(weave.status())
             return 0
         _print(weave.refresh(scene=not args.no_scene, render=args.render, force=args.force))
+        return 0
+    if args.cmd == "one-root":
+        if args.action == "status":
+            _print(one_root.status())
+        elif args.action == "verify":
+            _print(one_root.verify())
+        else:
+            _print(one_root.run())
         return 0
     if args.cmd == "trace-gap":
         _print(trace_gap.status() if args.action == "status" else trace_gap.run())
@@ -250,11 +258,11 @@ def main(argv=None) -> int:
         rep = estate_census.scan(
             parents=args.roots, store_path=args.store or estate_census.DEFAULT_STORE,
             out_path=args.out or estate_census.DEFAULT_OUT,
-            md_path=args.md or estate_census.DEFAULT_MD,
-            total_budget=args.budget, per_dir_budget=args.per_dir_budget)
+            md_path=args.md or estate_census.DEFAULT_MD)
         _print({"kind": "estate_census_scan", "generated_utc": rep["generated_utc"],
+                "complete": rep["complete"], "incomplete_reasons": rep["incomplete_reasons"],
                 "totals": rep["totals"], "seconds": rep["seconds"]})
-        return 0
+        return 0 if rep["complete"] else 1
     if args.cmd == "github-intake":
         if args.action == "status":
             _print(github_intake.status())

@@ -77,9 +77,15 @@ class _HwWitness:
 def env(tmp_path, monkeypatch):
     monkeypatch.setattr(gate, 'GATE_STORE', str(tmp_path / 'owner_gate.json'))
     monkeypatch.setattr(gate, 'GATE_STATE', str(tmp_path / 'witness_gate_state.json'))
+    monkeypatch.setattr(gate, 'GATE_KEY_PATH', str(tmp_path / 'gate_state.key'))
     monkeypatch.setattr(gate, 'AUDIT', str(tmp_path / 'protected_action_audit.jsonl'))
     monkeypatch.setattr(gate, 'ATTESTATION', str(tmp_path / 'attestation.json'))
     monkeypatch.setattr(gate, 'ROOT_ANCHOR_PATH', str(tmp_path / 'root_anchor.json'))
+    monkeypatch.setenv('FU_PROMPT_INTEGRITY_STATE', str(tmp_path / 'prompt_state.json'))
+    monkeypatch.setenv('FU_PROMPT_TAINT_LEDGER', str(tmp_path / 'taint.jsonl'))
+    monkeypatch.setenv('FU_PROMPT_RATE_LEDGER', str(tmp_path / 'rate.jsonl'))
+    import prompt_integrity
+    prompt_integrity._atomic_write(str(tmp_path / 'prompt_state.json'), prompt_integrity._default_state())
     monkeypatch.setattr(engine, 'AUDIT', gate.AUDIT)
     # Owner presence: fixtures hold no Windows Hello grant; enforcement itself
     # is covered by Tests/test_owner_presence_enforcement.py.
@@ -406,6 +412,17 @@ def test_protected_universe_covers_recomposition_effects():
     assert set(authority.PROTECTED_EFFECTS) <= set(universe)
     assert engine.is_protected('publish.external') is True
     assert engine.is_protected('read.file') is False
+
+
+def test_gate_state_key_is_separate_and_missing_key_fails_closed(env):
+    state = gate._default_state()
+    gate._save_state(state)
+    assert os.path.isfile(gate.GATE_KEY_PATH)
+    store = json.load(open(gate.GATE_STORE, encoding='utf-8')) if os.path.isfile(gate.GATE_STORE) else {}
+    assert 'gate_state_key' not in store
+    os.remove(gate.GATE_KEY_PATH)
+    with pytest.raises(gate.GateStateError, match='gate_state_key_missing'):
+        gate._load_state()
 
 
 # ------------------------------------------------------------------ P1 tiers

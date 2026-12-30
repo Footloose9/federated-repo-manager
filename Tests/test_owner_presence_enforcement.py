@@ -20,6 +20,14 @@ for _p in (REPO, ENGINE):
 
 import protected_effect_engine as engine  # noqa: E402
 import presence_ceremony as ceremony  # noqa: E402
+import prompt_integrity as _prompt_integrity  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _clean_prompt_state(monkeypatch, tmp_path):
+    path = str(tmp_path / 'prompt_state.json')
+    monkeypatch.setenv('FU_PROMPT_INTEGRITY_STATE', path)
+    _prompt_integrity._atomic_write(path, _prompt_integrity._default_state())
 
 
 def _stub_presence(monkeypatch, rec):

@@ -35,7 +35,10 @@ WALK_OUTCOME = "walk"
 OBSERVER_CHUNK = 500
 DEFAULT_MAX_FILE_BYTES = 64 * 1024 * 1024
 
-# Declared estate roots (same set the cohort probe uses by default).
+# Declared census source locations (same set the cohort probe uses by default).
+# These are locations of the ONE root — its live tree, archives, mirrors and historical
+# work — never separate roots. The single root identity is declared by
+# Core/recomposition/one_root.py (engine_state/one_root.json).
 DECLARED_ROOTS = (
     "C:/Users/iamhu/FabricaUltima",
     "C:/Users/iamhu/Documents/ChatGPT/Root Brain",

@@ -58,11 +58,30 @@ MODEL_HINTS = ("localmodels", "ollama", "gguf", "huggingface")
 SENSITIVE_FILE = re.compile(
     r"(?i)(secret|password|passwd|credential|private[_-]?key|recovery[_-]?key|\.env$|\.pem$|\.key$)")
 
-MAX_FILES_PER_DIR = 60000
-
 
 def _norm(path: str) -> str:
-    return str(path).replace("\\", "/").rstrip("/").lower()
+    value = _display_path(os.fspath(path))
+    return value.replace("\\", "/").rstrip("/").lower()
+
+
+def _io_path(path: str | os.PathLike) -> str:
+    """Use Win32 extended paths internally so deep estate paths remain addressable."""
+    value = os.fspath(path)
+    if os.name != "nt" or value.startswith("\\\\?\\"):
+        return value
+    value = os.path.abspath(value)
+    if value.startswith("\\\\"):
+        return "\\\\?\\UNC\\" + value[2:]
+    return "\\\\?\\" + value
+
+
+def _display_path(path: str | os.PathLike) -> str:
+    value = os.fspath(path)
+    if value.startswith("\\\\?\\UNC\\"):
+        return "\\\\" + value[8:]
+    if value.startswith("\\\\?\\"):
+        return value[4:]
+    return value
 
 
 def load_store_paths(store_path=DEFAULT_STORE) -> list[str]:
@@ -96,27 +115,35 @@ def classify(name: str, assimilated: int, files: int) -> str:
     return "candidate"
 
 
-def count_dir(root: Path, budget: float = 6.0, cap: int = MAX_FILES_PER_DIR) -> dict:
-    """Count files/size/extensions under one folder, time- and count-bounded.
+def _reparse_kind(entry) -> str | None:
+    is_junction = getattr(entry, "is_junction", None)
+    if is_junction is not None and is_junction():
+        return "junction"
+    if entry.is_symlink():
+        return "symlink"
+    return None
 
-    scandir entries carry their stat from the directory listing (no per-file
-    stat call) and the budget is checked inside the file loop — a single folder
-    holding 100k+ entries (F:/FabricaUltima/canonical does) must not run the
-    clock past the budget.
-    """
-    t0 = time.time()
+
+def count_dir(root: Path) -> dict:
+    """Count regular files without crossing reparse boundaries or arbitrary cutoffs."""
     files = 0
     size = 0
     sensitive = 0
+    read_errors = []
+    reparse_point_details = []
     ext: dict[str, int] = {}
-    truncated = False
-    stack = [str(root)]
-    while stack and not truncated:
+    stack = [_io_path(root)]
+    while stack:
         d = stack.pop()
         try:
             with os.scandir(d) as it:
                 for entry in it:
                     try:
+                        kind = _reparse_kind(entry)
+                        if kind:
+                            reparse_point_details.append({"path": _display_path(entry.path),
+                                                          "kind": kind})
+                            continue
                         if entry.is_dir(follow_symlinks=False):
                             if entry.name not in SKIP_DIRS:
                                 stack.append(entry.path)
@@ -127,79 +154,92 @@ def count_dir(root: Path, budget: float = 6.0, cap: int = MAX_FILES_PER_DIR) -> 
                         ext[e] = ext.get(e, 0) + 1
                         if SENSITIVE_FILE.search(entry.name):
                             sensitive += 1
-                    except OSError:
-                        pass
-                    if files >= cap:
-                        truncated = True
-                        break
-                    if (files & 255) == 0 and (time.time() - t0) > budget:
-                        truncated = True
-                        break
-        except OSError:
-            continue
-        if (time.time() - t0) > budget:
-            truncated = True
+                    except OSError as exc:
+                        read_errors.append({"path": _display_path(entry.path),
+                                            "error": type(exc).__name__, "detail": str(exc)})
+        except OSError as exc:
+            read_errors.append({"path": _display_path(d), "error": type(exc).__name__,
+                                "detail": str(exc)})
     top = sorted(ext.items(), key=lambda kv: -kv[1])[:5]
-    return {"files": files, "bytes": size, "truncated": truncated,
+    return {"files": files, "bytes": size, "truncated": False,
+            "read_errors": len(read_errors), "read_error_details": read_errors,
+            "reparse_points": len(reparse_point_details),
+            "reparse_point_details": reparse_point_details,
             "sensitive_files": sensitive, "ext_top": [[k, v] for k, v in top]}
 
 
 def scan(parents=None, expand=None, store_path=DEFAULT_STORE, out_path=DEFAULT_OUT,
-         md_path=DEFAULT_MD, total_budget: float = 90.0, per_dir_budget: float = 6.0) -> dict:
+         md_path=DEFAULT_MD) -> dict:
     parents = [Path(p) for p in (parents or DEFAULT_PARENTS)]
     exp = {_norm(p) for p in (expand or DEFAULT_EXPAND)}
     store_paths = load_store_paths(store_path)
     started = time.time()
     items = []
     skipped = []
+    root_reparse_point_details = []
     scanned = 0
 
     for parent in parents:
-        if not parent.is_dir():
-            skipped.append({"path": str(parent), "reason": "not_a_directory"})
+        parent_io = _io_path(parent)
+        parent_display = _display_path(parent)
+        if not os.path.isdir(parent_io):
+            skipped.append({"path": parent_display, "reason": "not_a_directory"})
             continue
         try:
-            children = sorted(os.scandir(parent), key=lambda e: e.name.lower())
+            children = sorted(os.scandir(parent_io), key=lambda e: e.name.lower())
         except OSError as exc:
-            skipped.append({"path": str(parent), "reason": f"error:{exc}"})
+            skipped.append({"path": parent_display, "reason": f"error:{exc}"})
             continue
         candidates = []
         for ch in children:
+            ch_path = _display_path(ch.path)
+            kind = _reparse_kind(ch)
+            if kind:
+                root_reparse_point_details.append({"path": ch_path, "kind": kind})
+                continue
             if not ch.is_dir(follow_symlinks=False):
                 continue
             if ch.name in SKIP_DIRS:
-                skipped.append({"path": ch.path, "reason": "skip_dir"})
+                skipped.append({"path": ch_path, "reason": "skip_dir"})
                 continue
-            if _norm(ch.path) in exp:
+            if _norm(ch_path) in exp:
                 try:
-                    for sub in sorted(os.scandir(ch.path), key=lambda e: e.name.lower()):
+                    with os.scandir(_io_path(ch.path)) as sub_entries:
+                        subs = sorted(sub_entries, key=lambda e: e.name.lower())
+                    for sub in subs:
+                        sub_path = _display_path(sub.path)
+                        kind = _reparse_kind(sub)
+                        if kind:
+                            root_reparse_point_details.append({"path": sub_path, "kind": kind})
+                            continue
                         if sub.is_dir(follow_symlinks=False) and sub.name not in SKIP_DIRS:
-                            candidates.append(sub)
+                            candidates.append((sub, sub_path))
                         elif sub.is_dir(follow_symlinks=False):
-                            skipped.append({"path": sub.path, "reason": "skip_dir"})
+                            skipped.append({"path": sub_path, "reason": "skip_dir"})
                 except OSError as exc:
-                    skipped.append({"path": ch.path, "reason": f"error:{exc}"})
+                    skipped.append({"path": ch_path, "reason": f"error:{exc}"})
                 continue
-            candidates.append(ch)
+            candidates.append((ch, ch_path))
 
-        for ch in candidates:
-            if time.time() - started > total_budget:
-                skipped.append({"path": ch.path, "reason": "budget_exhausted"})
-                continue
-            c = count_dir(Path(ch.path), budget=per_dir_budget)
+        for ch, ch_path in candidates:
+            c = count_dir(Path(ch_path))
             n_assimilated = 0
-            prefix = _norm(ch.path) + "/"
+            prefix = _norm(ch_path) + "/"
             for sp in store_paths:
                 if sp.startswith(prefix):
                     n_assimilated += 1
             item = {
-                "path": ch.path,
+                "path": ch_path,
                 "name": ch.name,
-                "parent": str(parent),
+                "parent": parent_display,
                 "disposition": classify(ch.name, n_assimilated, c["files"]),
                 "files": c["files"],
                 "bytes": c["bytes"],
                 "truncated": c["truncated"],
+                "read_errors": c["read_errors"],
+                "read_error_details": c["read_error_details"],
+                "reparse_points": c.get("reparse_points", 0),
+                "reparse_point_details": c.get("reparse_point_details", []),
                 "assimilated_records": n_assimilated,
                 "gap_files": max(c["files"] - n_assimilated, 0),
                 "sensitive_files": c["sensitive_files"],
@@ -220,17 +260,34 @@ def scan(parents=None, expand=None, store_path=DEFAULT_STORE, out_path=DEFAULT_O
         d = i["disposition"]
         totals["by_disposition"][d] = totals["by_disposition"].get(d, 0) + 1
 
+    totals["read_errors"] = sum(i["read_errors"] for i in items)
+    totals["reparse_points"] = (len(root_reparse_point_details) +
+                                sum(i["reparse_points"] for i in items))
+    incomplete_skips = [s for s in skipped if s.get("reason") != "skip_dir"]
+    complete = (not incomplete_skips and not any(i["truncated"] for i in items)
+                and totals["read_errors"] == 0 and totals["reparse_points"] == 0)
+    incomplete_reasons = list(incomplete_skips)
+    if totals["read_errors"]:
+        incomplete_reasons.append({"reason": "read_errors", "count": totals["read_errors"]})
+    if totals["reparse_points"]:
+        incomplete_reasons.append({"reason": "reparse_points", "count": totals["reparse_points"]})
+
     report = {
         "schema": SCHEMA,
         "engine": ENGINE,
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "authority_effect": "NONE",
+        "complete": complete,
+        "incomplete_reasons": incomplete_reasons,
         "store": {"path": str(store_path), "records": len(store_paths)},
         "parents": [str(p) for p in parents],
         "seconds": round(time.time() - started, 1),
         "totals": totals,
         "items": items,
         "skipped": skipped,
+        "reparse_point_details": (root_reparse_point_details +
+                                  [detail for item in items
+                                   for detail in item.get("reparse_point_details", [])]),
     }
     outp = Path(out_path)
     outp.parent.mkdir(parents=True, exist_ok=True)
@@ -245,11 +302,13 @@ def scan(parents=None, expand=None, store_path=DEFAULT_STORE, out_path=DEFAULT_O
 
 def render_md(report: dict) -> str:
     lines = ["# Estate coverage census", "",
-             f"Generated {report['generated_utc']} · store {report['store']['records']} records · "
-             f"authority_effect NONE", "",
+             f"Generated {report['generated_utc']} · status {'COMPLETE' if report['complete'] else 'INCOMPLETE'} · "
+             f"store {report['store']['records']} records · authority_effect NONE", "",
              f"Scanned {report['totals']['items']} folders, {report['totals']['files']} files, "
              f"{report['totals']['bytes'] / 1e9:.1f} GB; assimilated records "
-             f"{report['totals']['assimilated_records']}; gap {report['totals']['gap_files']} files.", "",
+             f"{report['totals']['assimilated_records']}; gap {report['totals']['gap_files']} files; "
+             f"read errors {report['totals']['read_errors']}; reparse-point holds "
+             f"{report['totals'].get('reparse_points', 0)}.", "",
              "| disposition | folders |", "|---|---|"]
     for k, v in sorted(report["totals"]["by_disposition"].items()):
         lines.append(f"| {k} | {v} |")
@@ -273,5 +332,6 @@ def status(repo=None) -> dict:
     except Exception as exc:
         return {"present": False, "note": str(exc)[:200]}
     return {"present": True, "generated_utc": d.get("generated_utc"),
+            "complete": d.get("complete"), "incomplete_reasons": d.get("incomplete_reasons", []),
             "totals": d.get("totals"), "seconds": d.get("seconds"),
             "store": d.get("store")}
