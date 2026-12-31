@@ -36,6 +36,29 @@ def _depth(rows):
         d += 1; frontier = nxt
     return d
 
+def _ip_timeline(rows):
+    """Per client IP: first/last seen, sessions, requests, bytes, hosts, themes, auth tries, top paths."""
+    by = {}
+    for r in rows:
+        ip = r.get("ip") or "?"; e = by.setdefault(ip, {"ip": ip, "first_ts": r.get("ts") or 0, "last_ts": r.get("ts") or 0,
+                                                        "sessions": set(), "requests": 0, "bytes": 0, "hosts": set(),
+                                                        "themes": set(), "auth": 0, "ua_kinds": set(), "paths": collections.Counter()})
+        e["first_ts"] = min(e["first_ts"], r.get("ts") or 0); e["last_ts"] = max(e["last_ts"], r.get("ts") or 0)
+        e["sessions"].add(r.get("sid")); e["requests"] += 1; e["bytes"] += int(r.get("bytes") or 0)
+        e["hosts"].add(r.get("host")); e["ua_kinds"].add(_ua_kind(r.get("ua")))
+        if r.get("theme"): e["themes"].add(r["theme"])
+        if r.get("auth"): e["auth"] += 1
+        e["paths"][(r.get("method") or "GET") + " " + (r.get("path") or "").split("?")[0]] += 1
+    out = []
+    for e in by.values():
+        out.append({"ip": e["ip"], "first_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(e["first_ts"] / 1000.0)),
+                    "last_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(e["last_ts"] / 1000.0)),
+                    "sessions": len(e["sessions"]), "requests": e["requests"], "bytes": e["bytes"],
+                    "hosts": sorted(h for h in e["hosts"] if h), "themes": sorted(e["themes"]), "auth_attempts": e["auth"],
+                    "ua_kinds": sorted(e["ua_kinds"]), "top_paths": [p for p, _ in e["paths"].most_common(3)]})
+    out.sort(key=lambda x: (-x["requests"], x["ip"]))
+    return out[:20]
+
 def summarise(path):
     rows = []
     with open(path, encoding="utf-8") as f:
@@ -78,7 +101,7 @@ def summarise(path):
             "clue_edges": sum(len(r.get("reveals") or []) for r in rows),
             "leak_edges": sum(len(r.get("leaks") or []) for r in rows),
             "clue_depth_reachable": _depth(rows), "top_paths": dict(collections.Counter((r.get("method", "GET") + " " + (r.get("path") or "").split("?")[0]) for r in rows).most_common(12)),
-            "sessions_detail": sess}
+            "sessions_detail": sess, "ip_timeline": _ip_timeline(rows)}
 
 def _learned_summary(L):
     """Trapman's own learned report (techniques/tools/wanted/traces/flaws/puzzles/baits) -> compact."""
@@ -106,7 +129,14 @@ def main(argv=None):
         lp = base / ("learned_%s.json" % lname)
         if lp.is_file():
             try:
-                s["learned"] = _learned_summary(json.loads(lp.read_text(encoding="utf-8")).get("learned"))
+                lj = json.loads(lp.read_text(encoding="utf-8"))
+                s["learned"] = _learned_summary(lj.get("learned"))
+                ov = lj.get("overview") or {}
+                if isinstance(ov, dict):
+                    s["overview"] = {"totals": ov.get("totals"), "networks": ov.get("networks"), "adapt": ov.get("adapt"),
+                                     "capture": bool(ov.get("capture")), "runs": len(ov.get("runs") or []),
+                                     "operators": len(ov.get("operators") or []), "pauses": len(ov.get("pauses") or []),
+                                     "log_bytes": (ov.get("log") or {}).get("bytes")}
             except ValueError:
                 pass
     jp = Path(a.json) if a.json else base / "visitors.json"
@@ -131,6 +161,10 @@ def main(argv=None):
         print(k, "events", s["events"], "sessions", s["sessions"], "ips", list(s["ips"])[:4], "ua", s["ua_kinds"], "depth", s["clue_depth_reachable"], "themes", s["themes"])
         if s.get("learned"):
             lr = s["learned"]; print("   learned", "tools", [t.get("name") for t in lr["tools"]], "techniques", [t.get("name") for t in lr["techniques"]], "wanted", [t.get("name") for t in lr["wanted"]], "flaws_touched", len(lr["flaws_touched"]))
+        if s.get("overview"):
+            ov = s["overview"]; print("   overview", "totals", ov.get("totals"), "adapt", ov.get("adapt"), "capture", ov.get("capture"))
+        for it in s.get("ip_timeline", [])[:3]:
+            print("   ip", it["ip"], "req", it["requests"], "sessions", it["sessions"], it["first_utc"], "->", it["last_utc"], it["ua_kinds"], it["top_paths"][:2])
         for d in s["sessions_detail"][:4]:
             print("   ", d["sid"], d["ip"], d["ua_kind"], "req", d["requests"], "dur", d["duration_s"], "hosts", d["hosts"], "auth", d["auth_attempts"])
     print("wrote", jp)

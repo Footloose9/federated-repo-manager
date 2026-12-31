@@ -27,16 +27,21 @@ def fetch(name, data_dir, port):
         if not cookie: return {"ok": False, "error": "no cookie (status %s)" % r.status}
     except urllib.error.HTTPError as e:
         return {"ok": False, "error": "login HTTP %s" % e.code}
-    req = urllib.request.Request(origin + "/api/learned", headers={"Cookie": cookie, "Origin": origin})
-    try:
-        raw = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "replace")
-        data = json.loads(raw) if raw.strip() else None
-    except Exception as e:
-        return {"ok": False, "error": "learned %s" % type(e).__name__}
+    def get(path):
+        req = urllib.request.Request(origin + path, headers={"Cookie": cookie, "Origin": origin})
+        try:
+            raw = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "replace")
+            return json.loads(raw) if raw.strip() else None
+        except Exception:
+            return None
+    data = get("/api/learned")
+    if data is None and not (base / ("learned_%s.json" % name)).is_file():
+        return {"ok": False, "error": "learned fetch failed"}
+    ov = get("/api/overview")
     out = {"engine": "MAZE_LEARNED_R001", "maze": name, "fetched_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "learned": data}
+           "learned": data, "overview": ov}
     (base / ("learned_%s.json" % name)).write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
-    return {"ok": True, "maze": name, "learned": data}
+    return {"ok": True, "maze": name, "learned": data, "overview": ov}
 
 def main(argv=None):
     for name, (dd, port) in MAZES.items():
@@ -49,6 +54,10 @@ def main(argv=None):
             print(name, "learned keys:", {k: (n(v) if isinstance(v, (list, dict)) else str(v)[:40]) for k, v in L.items()})
         else:
             print(name, "learned:", str(L)[:200])
+        ov = r.get("overview") or {}
+        if isinstance(ov, dict):
+            print(name, "overview:", "totals", ov.get("totals"), "| adapt", ov.get("adapt"), "| capture", bool(ov.get("capture")),
+                  "| networks", [(x.get("kind"), x.get("clients"), x.get("requests")) for x in (ov.get("networks") or [])][:4])
     return 0
 if __name__ == "__main__":
     raise SystemExit(main())
