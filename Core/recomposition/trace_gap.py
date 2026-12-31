@@ -57,6 +57,8 @@ RULES = (
      "Core.coordination.driver_leases", "writers_lease_bound"),
     ("G15", "engine_state/worker_state.json", "engine_state/worker_state.json",
      "Core.coordination.lease_reconcile", "coordination_ledgers_reconciled"),
+    ("G16", "engine_state/estate_deception_events.jsonl", "engine_state/estate_deception.json",
+     "Core.recomposition.deception", "estate_deception_digested"),
 )
 
 
@@ -210,6 +212,25 @@ def detect(repo=None) -> list:
                              "fresh": est_d.get("fresh"), "age_s": est_d.get("age_s"),
                              "items": est_d.get("items"),
                              "predicted_effect": f"{crit} must be non-PASS: no current disposition map over the newest estate census exists"})
+            continue
+        if gid == "G16":
+            try:
+                from . import deception as dcm
+                dcg = dcm.status(base)
+            except Exception:
+                dcg = {"present": False, "ok": False}
+            if not (dcg.get("present") and dcg.get("ok")):
+                gaps.append({"id": gid,
+                             "kind": "estate_deception_missing" if not dcg.get("present") else "estate_deception_drift",
+                             "source": src, "snapshot": snap, "engine": engine,
+                             "predicted_criterion": crit,
+                             "present": dcg.get("present"), "current": dcg.get("current"),
+                             "events_current": dcg.get("events_current"),
+                             "config_current": dcg.get("config_current"),
+                             "invariants_ok": dcg.get("invariants_ok"),
+                             "failed_invariants": dcg.get("failed_invariants"),
+                             "requests": dcg.get("requests"), "digest": dcg.get("digest"),
+                             "predicted_effect": f"{crit} must be non-PASS: the deception digest is missing, stale against the events snapshot or pin, or an invariant failed"})
             continue
         if gid == "G15":
             try:

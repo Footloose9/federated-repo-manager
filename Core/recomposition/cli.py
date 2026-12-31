@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import (anchors, answer_check, authority, brains, consume, estate_census, estate_disposition, github_digest, github_estate, github_intake, godmode, lexicon,
+from Core.recomposition import (anchors, answer_check, authority, brains, consume, deception, estate_census, estate_disposition, github_digest, github_estate, github_intake, godmode, lexicon,
                                 local_bridge, loop, math_bridge, one_root, physics_bridge, proof, reclaim, scope_intents, self_challenge, steward, trace_gap, scm_sync, suite, weave, weave_views)
 
 
@@ -204,6 +204,8 @@ def main(argv=None) -> int:
     p_hv.add_argument("--dry-run", action="store_true")
     p_ed = sub.add_parser("estate-disposition", help="record one disposition for every estate census item (mirror/cache/restricted/knowledge/...)")
     p_ed.add_argument("--action", choices=("status", "run"), default="status")
+    p_dec = sub.add_parser("deception", help="digest the Pi 5 Trapman loopback pilot's events (clue graph, waste, invariants)")
+    p_dec.add_argument("--action", choices=("status", "run"), default="status")
     args = ap.parse_args(argv)
 
     if args.cmd == "github-digest":
@@ -238,6 +240,18 @@ def main(argv=None) -> int:
                 _print(doc)
             return 0 if doc.get("ok") else 1
         _print(estate_disposition.status())
+        return 0
+    if args.cmd == "deception":
+        if args.action == "run":
+            doc = deception.run()
+            if doc.get("ok"):
+                _print({k: doc.get(k) for k in ("engine", "schema", "ok", "generated_utc", "digest",
+                                                "engagement", "clue_graph", "waste", "invariants_passed",
+                                                "invariants_total")})
+            else:
+                _print(doc)
+            return 0 if doc.get("ok") else 1
+        _print(deception.status())
         return 0
     if args.cmd == "frontier":
         from Core.recomposition import frontier as fr
