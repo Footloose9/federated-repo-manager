@@ -47,6 +47,43 @@ class TestSuiteStamp(unittest.TestCase):
         self.assertFalse(st["present"])
         self.assertEqual(st["status"], "UNKNOWN")
 
+    def test_busy_suite_lock_skips_without_running_pytest(self):
+        from unittest.mock import patch
+        (self.t / "engine_state" / "suite_run.lock").write_text(str(os.getpid()), encoding="utf-8")
+        try:
+            with patch("Core.recomposition.suite.subprocess.run",
+                       side_effect=AssertionError("pytest ran")):
+                out = suite.run(self.t)
+            self.assertTrue(out.get("skipped"))
+            self.assertEqual(out.get("stage"), "lock_busy")
+            self.assertEqual(suite.running(self.t), os.getpid())
+        finally:
+            (self.t / "engine_state" / "suite_run.lock").unlink(missing_ok=True)
+
+    def test_lock_of_a_dead_pid_is_cleared(self):
+        lp = self.t / "engine_state" / "suite_run.lock"
+        lp.write_text("999999", encoding="utf-8")
+        self.assertIsNone(suite.running(self.t))
+        self.assertFalse(lp.exists())
+
+    def test_run_releases_its_lock(self):
+        from unittest.mock import patch
+        proc = type("Completed", (), {"returncode": 0, "stdout": "3 passed\n", "stderr": ""})()
+        with patch("Core.recomposition.suite.subprocess.run", return_value=proc):
+            suite.run(self.t)
+        self.assertIsNone(suite.running(self.t))
+        self.assertFalse((self.t / "engine_state" / "suite_run.lock").exists())
+
+    def test_steward_probe_does_not_need_suite_while_it_runs(self):
+        from Core.recomposition import steward
+        (self.t / "engine_state" / "suite_run.lock").write_text(str(os.getpid()), encoding="utf-8")
+        try:
+            need, ev = steward._probe("suite", self.t)
+        finally:
+            (self.t / "engine_state" / "suite_run.lock").unlink(missing_ok=True)
+        self.assertFalse(need)
+        self.assertEqual(ev.get("suite"), "running")
+
     def test_fresh_green_stamp_passes(self):
         self._stamp(time.time() + 1.0, ok=True)
         st = suite.status(self.t)

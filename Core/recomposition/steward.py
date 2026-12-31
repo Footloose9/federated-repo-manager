@@ -211,6 +211,10 @@ def _probe(action: str, repo: Path):
         return (st.get("pending", 0) > 0), {"pending": st.get("pending"), "consumed": st.get("consumed"), "live_modules": st.get("live_modules")}
     if action == "suite":
         from . import suite as m
+        busy = m.running(repo)
+        if busy:
+            # another driver is running the suite right now; its stamp will answer the need
+            return False, {"suite": "running", "pid": busy}
         st = m.status(repo)
         return (not (st.get("present") and st.get("ok") and st.get("fresh"))), {"present": st.get("present"), "ok": st.get("ok"), "fresh": st.get("fresh"), "status": st.get("status")}
     if action == "weave":

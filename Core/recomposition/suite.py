@@ -18,12 +18,83 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 STAMP_NAME = "test_run.json"
+LOCK_NAME = "suite_run.lock"
 WATCHED = ("Core", "Faculties", "Tests")
 
 
 def _stamp_path(repo=None):
     base = Path(repo) if repo else REPO
     return base / "engine_state" / STAMP_NAME
+
+
+def _lock_path(repo=None):
+    base = Path(repo) if repo else REPO
+    return base / "engine_state" / LOCK_NAME
+
+
+def _pid_alive(pid: int) -> bool:
+    if pid <= 0:
+        return False
+    try:
+        import psutil  # noqa: PLC0415
+        return psutil.pid_exists(pid)
+    except ImportError:
+        pass
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except OSError:
+        # Windows raises OSError for a live pid: assume alive rather than stealing the lock.
+        return True
+    return True
+
+
+def running(repo=None):
+    """Pid of the suite run that currently holds the single-flight lock, else None.
+
+    Two stewards (or a steward and a scheduled task) both see a stale stamp and both
+    launch `pytest Tests`; the concurrent runs then take far longer than one and keep the
+    stamp stale. The lock file holds the runner's pid; a dead holder is cleared.
+    """
+    lp = _lock_path(repo)
+    try:
+        pid = int(lp.read_text(encoding="utf-8").strip() or 0)
+    except (OSError, ValueError):
+        return None
+    if pid and _pid_alive(pid):
+        return pid
+    try:
+        lp.unlink()
+    except OSError:
+        pass
+    return None
+
+
+def _acquire_lock(repo, wait_s: float = 0.0) -> bool:
+    lp = _lock_path(repo)
+    deadline = time.time() + max(0.0, wait_s)
+    while True:
+        try:
+            fd = os.open(lp, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, f"{os.getpid()}\n".encode())
+            os.close(fd)
+            return True
+        except FileExistsError:
+            if running(repo) is None:
+                continue
+            if time.time() >= deadline:
+                return False
+            time.sleep(0.5)
+
+
+def _release_lock(repo) -> None:
+    lp = _lock_path(repo)
+    try:
+        if lp.is_file() and lp.read_text(encoding="utf-8").strip() == str(os.getpid()):
+            lp.unlink()
+    except OSError:
+        pass
 
 
 def _newest_source_mtime(repo: Path) -> float:
@@ -44,7 +115,24 @@ def _newest_source_mtime(repo: Path) -> float:
     return newest
 
 
-def run(repo=None, pattern: str = "test_*.py", timeout: int = 1200) -> dict:
+def run(repo=None, pattern: str = "test_*.py", timeout: int = 1200, wait_s: float = 0.0) -> dict:
+    """Run the suite under a single-flight lock; a busy lock skips instead of racing."""
+    repo = Path(repo) if repo else REPO
+    if not _acquire_lock(repo, wait_s=wait_s):
+        try:
+            prev = json.loads(_stamp_path(repo).read_text(encoding="utf-8"))
+        except Exception:
+            prev = {}
+        return {"kind": "test_run", "skipped": True, "stage": "lock_busy", "ok": True,
+                "tests": prev.get("tests"), "ts": prev.get("ts"),
+                "note": "another suite run is in progress; deferred to it"}
+    try:
+        return _run_body(repo, pattern=pattern, timeout=timeout)
+    finally:
+        _release_lock(repo)
+
+
+def _run_body(repo=None, pattern: str = "test_*.py", timeout: int = 1200) -> dict:
     repo = Path(repo) if repo else REPO
     started = time.time()
     # Several tests print unicode glyphs (e.g. the check mark in
