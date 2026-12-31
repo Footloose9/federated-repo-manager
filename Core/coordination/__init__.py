@@ -21,13 +21,21 @@ and future workers share one deterministic, non-colliding lease model:
 * ``batons`` (S3) — the baton ledger (``engine_state/baton_state.json``) and the
   checkpoint / release-for-handoff / resume / complete continuity transitions; records the
   ported fork/join over stored batons.
+* ``workers`` (S4) — worker presence ledger (``engine_state/worker_state.json``:
+  register/refresh, evaluate, mark stale + coordination event, registry) with capacity
+  via the ported ``worker_capacity``; plus verbatim prototype ports ``work_field``,
+  ``ready_dispatch``, ``worker_return_custody`` and ``worker_check_in``.
 
 authority_effect: NONE — coordination only; SPARTAN_300_AGENTS.md governs.
 """
 from __future__ import annotations
 
 from . import (baton_decomposition, batons, coordinator_leases,  # noqa: F401
-               dispatch_coordination, driver_leases, lease_liveness, scope_leases, task_claims)
+               dispatch_coordination, driver_leases, lease_liveness, ready_dispatch,
+               scope_leases, task_claims, work_field, worker_capacity, worker_check_in,
+               worker_return_custody, workers)
 
 __all__ = ["coordinator_leases", "lease_liveness", "task_claims", "driver_leases",
-           "scope_leases", "dispatch_coordination", "baton_decomposition", "batons"]
+           "scope_leases", "dispatch_coordination", "baton_decomposition", "batons",
+           "workers", "worker_capacity", "work_field", "ready_dispatch",
+           "worker_return_custody", "worker_check_in"]
