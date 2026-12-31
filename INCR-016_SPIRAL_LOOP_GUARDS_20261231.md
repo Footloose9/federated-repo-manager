@@ -110,3 +110,21 @@ action was re-taken on a stale read (R086).
   triggers could be added from the same constants if bursts recur.
 - Faculties (governor/scheduler/bestiary) remain protocol facades, not consumed by the
   repair drivers — leave unless the owner wants them wired.
+
+## 6. Follow-up (same day): the rest of the run actions are truthful too
+
+The §5 bullet "other run actions still exit 0" is now closed — every steward repair action
+reports its verdict through rc:
+
+- `physics-bridge --action run` → `0 iff valid` (all laws pass)
+- `math-bridge --action run` → `0 iff valid`
+- `proof-engine --action run` → `0 iff present and no INVALIDATED verdict`
+- `scm-sync --action sync` → `0 iff ok`
+- `self-challenge --action run` → `0 iff ok` (ValueError still exits 2)
+
+(`consume --action run` returns counts, not a verdict; an error raises and exits non-zero
+naturally — left as-is.)
+
+Test: `Tests/test_steward.py::test_cli_remaining_run_actions_exit_nonzero_on_failure`
+(picture: physics/math `valid` false→1 true→0; proof invalidated→1, attested→0; scm-sync
+ok false→1 true→0; self-challenge ok false→1 true→0). `Tests/test_steward.py` → 15 passed.

@@ -205,6 +205,31 @@ class StewardTests(unittest.TestCase):
             finally:
                 lock.release()
 
+    def test_cli_remaining_run_actions_exit_nonzero_on_failure(self):
+        from unittest.mock import patch
+        from Core.recomposition import (cli, math_bridge, physics_bridge, proof,
+                                        scm_sync, self_challenge)
+        with patch.object(physics_bridge, "run", return_value={"valid": False}):
+            self.assertEqual(cli.main(["physics-bridge", "--action", "run"]), 1)
+        with patch.object(physics_bridge, "run", return_value={"valid": True}):
+            self.assertEqual(cli.main(["physics-bridge", "--action", "run"]), 0)
+        with patch.object(math_bridge, "run", return_value={"valid": False}):
+            self.assertEqual(cli.main(["math-bridge", "--action", "run"]), 1)
+        with patch.object(math_bridge, "run", return_value={"valid": True}):
+            self.assertEqual(cli.main(["math-bridge", "--action", "run"]), 0)
+        with patch.object(proof, "run", return_value={"present": True, "counts": {"INVALIDATED": 1}}):
+            self.assertEqual(cli.main(["proof-engine", "--action", "run"]), 1)
+        with patch.object(proof, "run", return_value={"present": True, "counts": {"CORE_ATTESTED": 1}}):
+            self.assertEqual(cli.main(["proof-engine", "--action", "run"]), 0)
+        with patch.object(scm_sync, "sync", return_value={"ok": False}):
+            self.assertEqual(cli.main(["scm-sync", "--action", "sync"]), 1)
+        with patch.object(scm_sync, "sync", return_value={"ok": True}):
+            self.assertEqual(cli.main(["scm-sync", "--action", "sync"]), 0)
+        with patch.object(self_challenge, "run", return_value={"ok": False}):
+            self.assertEqual(cli.main(["self-challenge", "--action", "run"]), 1)
+        with patch.object(self_challenge, "run", return_value={"ok": True}):
+            self.assertEqual(cli.main(["self-challenge", "--action", "run"]), 0)
+
     def test_cli_run_actions_exit_nonzero_on_failure(self):
         from unittest.mock import patch
         from Core.recomposition import cli, one_root, brains, trace_gap, weave

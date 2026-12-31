@@ -246,16 +246,18 @@ def main(argv=None) -> int:
         try:
             if args.local_route:
                 endpoints = [self_challenge.parse_local_route(s) for s in args.local_route]
-                _print(self_challenge.run(local_models=[], local_endpoints=endpoints))
+                res = self_challenge.run(local_models=[], local_endpoints=endpoints)
             elif args.local or args.local_model:
-                _print(self_challenge.run(local_models=args.local_model if args.local_model else [],
-                                          url=args.local_url, local_provider=args.local_provider))
+                res = self_challenge.run(local_models=args.local_model if args.local_model else [],
+                                         url=args.local_url, local_provider=args.local_provider)
             else:
-                _print(self_challenge.run())
+                res = self_challenge.run()
         except ValueError as exc:
             _print({"kind": "self_challenge_error", "error": type(exc).__name__, "detail": str(exc)})
             return 2
-        return 0
+        _print(res)
+        # A failed challenge run must not look like success to the steward (rc is its ok).
+        return 0 if res.get("ok") else 1
     if args.cmd == "steward":
         _print(steward.status() if args.action == "status" else (steward.step() if args.action == "step" else steward.run(max_steps=args.max_steps)))
         return 0
@@ -268,7 +270,8 @@ def main(argv=None) -> int:
                 "laws_passed": s.get("laws_passed"), "concepts_bound": s.get("concepts_bound"),
                 "concepts_unmapped": s.get("concepts_unmapped"), "valid": s.get("valid"),
                 "lexicon_sha": s.get("lexicon_sha"), "digest": s.get("digest")})
-        return 0
+        # rc is the steward's ok: a run whose laws failed is a failure, not a quiet success.
+        return 0 if s.get("valid") else 1
     if args.cmd == "math-bridge":
         if args.action == "status":
             _print(math_bridge.status())
@@ -279,7 +282,7 @@ def main(argv=None) -> int:
                 "identity_laws": s.get("identity_laws"), "associativity": s.get("associativity"),
                 "triples_checked": s.get("triples_checked"), "composites": s.get("composites"),
                 "valid": s.get("valid"), "digest": s.get("digest")})
-        return 0
+        return 0 if s.get("valid") else 1
     if args.cmd == "proof-engine":
         if args.action == "status":
             _print(proof.status())
@@ -287,7 +290,9 @@ def main(argv=None) -> int:
         s = proof.run()
         _print({"kind": "proof_engine_run", "engine": s.get("engine"), "definitions": s.get("definitions"),
                 "edges": s.get("edges"), "counts": s.get("counts"), "digest": s.get("digest")})
-        return 0
+        # Present snapshot with no invalidated verdict is the proof run's notion of ok.
+        counts = s.get("counts") or {}
+        return 0 if s.get("present") and not counts.get("INVALIDATED") else 1
     if args.cmd == "suite":
         if args.action == "status":
             _print(suite.status())
@@ -357,7 +362,11 @@ def main(argv=None) -> int:
 
     if args.cmd == "scm-sync":
         repo = Path(loop.REPO)
-        _print(scm_sync.sync(repo) if args.action == "sync" else scm_sync.status(repo))
+        if args.action == "sync":
+            res = scm_sync.sync(repo)
+            _print(res)
+            return 0 if res.get("ok") else 1
+        _print(scm_sync.status(repo))
         return 0
     if args.cmd == "local-bridge":
         provider = args.provider
