@@ -16,7 +16,10 @@ ROOT = Path(os.environ.get("FU_ROOT") or r"C:\Users\iamhu\FabricaUltima")
 LIB = ROOT / "EstateLibrary"
 SKIP = {".git", "node_modules", "__pycache__", ".pytest_cache", "engine_state", "EstateLibrary"}
 BIN = {".png",".jpg",".jpeg",".gif",".webp",".ico",".mp4",".mov",".mp3",".wav",".zip",".tar",".gz",".7z",".rar",".pdf",".exe",".dll",".so",".bin",".onnx",".pt",".pth",".whl",".iso",".img",".db",".sqlite",".pyd",".pyc",".pdb",".lib",".a",".o",".class",".jar"}
-TEXT = {".md", ".txt", ".json", ".jsonl", ".py", ".ps1", ".cmd", ".sh", ".yml", ".yaml", ".csv", ".html", ".toml", ".ini"}
+TEXT = {".md", ".txt", ".json", ".jsonl", ".py", ".ps1", ".cmd", ".sh", ".yml", ".yaml", ".csv", ".html", ".htm", ".toml", ".ini",
+        ".log", ".xml", ".rst", ".bat", ".ts", ".tsx", ".js", ".jsx", ".css", ".scss", ".sql", ".c", ".h", ".cpp", ".hpp",
+        ".java", ".go", ".rs", ".rb", ".php", ".swift", ".kt", ".scala", ".lua", ".pl", ".tex", ".org", ".adoc", ".cfg", ".conf", ".env", ".gitignore", ".dockerignore"}
+MAX_DOC = 16 * 1024 * 1024  # docs/data only; never copy binaries/large data dumps into the library
 
 def slug(s, n=70):
     s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
@@ -86,9 +89,15 @@ def organise(roots, lib=LIB):
                 dn[:] = [d for d in dn if d not in SKIP]
                 for f in fn:
                     p = Path(dp) / f
-                    if p.suffix.lower() in BIN: st["skipped_bin_ext"] += 1; continue
+                    ext = p.suffix.lower()
                     try:
-                        h = sha_of(p); sz = p.stat().st_size
+                        sz0 = p.stat().st_size
+                    except (PermissionError, OSError, FileNotFoundError) as exc:
+                        st["skipped_unreadable"] += 1; sw.writerow([str(p), type(exc).__name__ + ":" + str(getattr(exc, "winerror", "") or "")]); continue
+                    if ext in BIN or sz0 > MAX_DOC or (ext not in TEXT and not (ext == "" and sz0 <= 512 * 1024)):
+                        st["skipped_bin_ext"] += 1; continue
+                    try:
+                        h = sha_of(p); sz = sz0
                     except (PermissionError, OSError, FileNotFoundError) as exc:
                         st["skipped_unreadable"] += 1; sw.writerow([str(p), type(exc).__name__ + ":" + str(getattr(exc, "winerror", "") or "")]); continue
                     if h in content:
