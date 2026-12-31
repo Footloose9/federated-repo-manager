@@ -71,6 +71,7 @@ ACTIONS = [
     ("godmode", ["__godmode__"], 600),
     ("outward", ["__outward__"], 300),
     ("hud", ["__hud__"], 120),
+    ("anchor", ["witness", "--action", "anchor"], 120),
 ]
 _ARGV = {a: argv for a, argv, _ in ACTIONS}
 _TIMEOUT = {a: t for a, _, t in ACTIONS}
@@ -141,6 +142,11 @@ def _action_argv(action: str, repo: Path) -> list[str]:
         pending = _pending_pieces(repo)
         count = int(pending.get("pending", 0)) if pending and "error" not in pending else 0
         return [*argv, "--max", str(count)]
+    if action == "anchor":
+        # The anchor signs with the owner's key, same signer cycle_check uses for its
+        # anchor-LAST step; an unsigned append is refused on a signed chain.
+        from .cycle_check import WITNESS_KEY  # noqa: PLC0415 (lazy: cycle_check imports steward)
+        return [*argv, "--key", WITNESS_KEY, "--note", "steward repair anchor"]
     return argv
 
 
@@ -265,6 +271,21 @@ def _probe(action: str, repo: Path):
             doc = {}
         age = _iso_age_s(doc.get("generated_at_utc"))
         return (age is None or age > HUD_MAX_AGE_S), {"generated_at_utc": doc.get("generated_at_utc"), "age_s": _round_age(age)}
+    if action == "anchor":
+        from . import witness
+        st = witness.anchor_status(repo_root=Path(repo))
+        anchored = st.get("anchored")
+        signer = st.get("signer") or {}
+        # DRIFTED/REGRESSED/NO_ANCHOR or a broken/untrusted chain all need the anchor action;
+        # the criterion (godmode._anchor_verdict) is the same bar.
+        need = bool(anchored != "CURRENT" or not st.get("chain_ok", True)
+                    or (st.get("signed_records") and signer.get("trusted") is False)
+                    or (st.get("receipts_invalid") or []))
+        return need, {"anchored": anchored, "last_seq": st.get("last_seq"),
+                      "pinned_changed": st.get("pinned_changed"),
+                      "regressed": st.get("regressed"),
+                      "signer_trusted": signer.get("trusted"),
+                      "receipts_verified": st.get("receipts_verified")}
     raise KeyError(action)
 
 

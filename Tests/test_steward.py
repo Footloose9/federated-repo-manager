@@ -205,6 +205,37 @@ class StewardTests(unittest.TestCase):
             finally:
                 lock.release()
 
+    def test_anchor_need_follows_anchor_status(self):
+        from unittest.mock import patch
+        from Core.recomposition import witness
+        with tempfile.TemporaryDirectory() as td:
+            t = Path(td)
+            (t / "engine_state").mkdir()
+            with patch.object(witness, "anchor_status", return_value={
+                    "anchored": "DRIFTED", "last_seq": 5, "chain_ok": True, "signed_records": 5,
+                    "signer": {"trusted": True}, "pinned_changed": ["scope.Core/recomposition/cli.py"],
+                    "receipts_invalid": []}):
+                need, ev = steward._probe("anchor", t)
+            self.assertTrue(need)
+            self.assertEqual(ev["anchored"], "DRIFTED")
+            with patch.object(witness, "anchor_status", return_value={
+                    "anchored": "CURRENT", "last_seq": 5, "chain_ok": True, "signed_records": 5,
+                    "signer": {"trusted": True}, "receipts_invalid": []}):
+                need, ev = steward._probe("anchor", t)
+            self.assertFalse(need)
+            argv = steward._action_argv("anchor", t)
+            self.assertEqual(argv[:3], ["witness", "--action", "anchor"])
+            self.assertIn("--key", argv)
+            self.assertIn("--note", argv)
+
+    def test_witness_anchor_cli_refusal_is_nonzero(self):
+        from unittest.mock import patch
+        from Core.recomposition import cli, witness
+        with patch.object(witness, "record_anchor", side_effect=RuntimeError("REGRESSION")):
+            self.assertEqual(cli.main(["witness", "--action", "anchor"]), 1)
+        with patch.object(witness, "record_anchor", return_value={"recorded": True, "seq": 7}):
+            self.assertEqual(cli.main(["witness", "--action", "anchor"]), 0)
+
     def test_cli_remaining_run_actions_exit_nonzero_on_failure(self):
         from unittest.mock import patch
         from Core.recomposition import (cli, math_bridge, physics_bridge, proof,

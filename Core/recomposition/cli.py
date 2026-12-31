@@ -446,9 +446,18 @@ def main(argv=None) -> int:
     if args.cmd == "witness":
         from Core.recomposition import witness
         if args.action == "anchor":
-            _print(witness.record_anchor(state_path=args.state, note=args.note,
-                                         key_path=args.key, rebaseline=args.rebaseline))
-        elif args.action == "export":
+            try:
+                rec = witness.record_anchor(state_path=args.state, note=args.note,
+                                            key_path=args.key, rebaseline=args.rebaseline)
+            except Exception as exc:
+                # Refusals (regression, unsigned-after-signed, key missing) are failures,
+                # not a quiet success for the steward that invoked the anchor.
+                _print({"kind": "witness_anchor_error", "error": type(exc).__name__,
+                        "detail": str(exc)[:300]})
+                return 1
+            _print(rec)
+            return 0
+        if args.action == "export":
             _print(witness.export_anchor(state_path=args.state, out_path=args.out))
         else:
             _print(witness.anchor_status(state_path=args.state))
