@@ -136,6 +136,89 @@ class StewardTests(unittest.TestCase):
                   "escalations", "signature", "actions_ok", "converged_runs"):
             self.assertIn(k, st)
 
+    # ---- spiral guards (2026-12-31): bounded repeats, failure backoff, one driver ----
+    def test_same_action_streak_stops_a_spiral_stall(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as td:
+            t = Path(td)
+            (t / "engine_state").mkdir()
+            counter = {"n": 0}
+            calls = []
+
+            def needs(repo):
+                counter["n"] += 1
+                # weave's own evidence never moves; an unrelated need's evidence drifts so
+                # the overall signature changes every probe (the loop that used to spin).
+                return ([{"action": "weave", "evidence": {"ok": False, "checks": {"digest_current": False}}},
+                         {"action": "godmode", "evidence": {"age_s": counter["n"]}}], [])
+
+            def fake_step(repo, executor=None):
+                calls.append(1)
+                return {"acted": {"action": "weave", "rc": 0, "ok": True}}
+
+            with patch.object(steward, "step", side_effect=fake_step), \
+                    patch.object(steward, "_needs", side_effect=needs):
+                res = steward.run(t, executor=lambda *a: 0)
+            self.assertEqual(len(calls), steward.MAX_ACTION_STREAK)
+            self.assertEqual(res["stop_reason"], "spiral_action_streak")
+            self.assertTrue(any(e.get("kind") == "repair_spiral_streak" for e in res["escalations"]))
+
+    def test_failed_action_backs_off_across_runs(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as td:
+            t = Path(td)
+            (t / "engine_state").mkdir()
+            calls = []
+            need = ([{"action": "weave", "evidence": {"fresh": False}}], [])
+            row = {"kind": "steward_action", "seq": 1, "engine": steward.ENGINE, "action": "weave",
+                   "argv": ["weave", "--action", "run"], "rc": 1, "ok": False,
+                   "before": {}, "ts": steward._now(), "authority_effect": "NONE"}
+            log = t / "engine_state" / "steward.jsonl"
+            log.write_text(json.dumps(row) + "\n", encoding="utf-8")
+            with patch.object(steward, "_needs", return_value=need):
+                res = steward.run(t, executor=lambda a, v, r: calls.append(a) or 0)
+            self.assertEqual(calls, [])
+            self.assertEqual(res["stop_reason"], "action_backoff")
+            self.assertTrue(any(e.get("kind") == "action_backoff" for e in res["escalations"]))
+            # an old failure is outside the window: the action is attempted again
+            import time as _time
+            old = dict(row, ts=_time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime(_time.time() - 3600)))
+            log.write_text(json.dumps(old) + "\n", encoding="utf-8")
+            with patch.object(steward, "_needs", return_value=need):
+                res2 = steward.run(t, executor=lambda a, v, r: calls.append(a) or 0)
+            self.assertEqual(calls, ["weave"])
+            self.assertNotEqual(res2["stop_reason"], "action_backoff")
+
+    def test_concurrent_run_is_skipped_by_driver_lock(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as td:
+            t = Path(td)
+            (t / "engine_state").mkdir()
+            lock = steward._driver_lock(t)
+            self.assertIsNotNone(lock)
+            try:
+                with patch.object(steward, "_needs", return_value=([{"action": "proof", "evidence": {}}], [])):
+                    res = steward.run(t, executor=lambda *a: 0)
+                self.assertTrue(res.get("skipped"))
+                self.assertEqual(res.get("stage"), "driver_busy")
+                self.assertEqual(res.get("stop_reason"), "driver_busy")
+            finally:
+                lock.release()
+
+    def test_cli_run_actions_exit_nonzero_on_failure(self):
+        from unittest.mock import patch
+        from Core.recomposition import cli, one_root, brains, trace_gap, weave
+        with patch.object(weave, "refresh", return_value={"ok": False, "stage": "blender_scene"}):
+            self.assertEqual(cli.main(["weave", "--action", "run"]), 1)
+        with patch.object(weave, "refresh", return_value={"ok": True, "changed": False}):
+            self.assertEqual(cli.main(["weave", "--action", "run"]), 0)
+        with patch.object(one_root, "run", return_value={"ok": False}):
+            self.assertEqual(cli.main(["one-root", "--action", "run"]), 1)
+        with patch.object(brains, "run", return_value={"ok": False}):
+            self.assertEqual(cli.main(["brains", "--action", "run"]), 1)
+        with patch.object(trace_gap, "run", return_value={"ok": False}):
+            self.assertEqual(cli.main(["trace-gap", "--action", "run"]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

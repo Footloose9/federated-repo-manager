@@ -184,9 +184,12 @@ def main(argv=None) -> int:
         if args.action == "status":
             _print(weave.status())
             return 0
-        _print(weave.refresh(scene=not args.no_scene, render=args.render, force=args.force,
-                             wait_s=60.0))
-        return 0
+        res = weave.refresh(scene=not args.no_scene, render=args.render, force=args.force,
+                            wait_s=60.0)
+        _print(res)
+        # A failed refresh (e.g. blender_scene error) must be a visible failure: callers
+        # (steward / cycle_check) treat rc as ok and would otherwise retry an invisible loop.
+        return 0 if res.get("ok") else 1
     if args.cmd == "scope":
         if args.action == "claim":
             _print(scope_intents.claim(args.actor, args.scope, purpose=args.purpose,
@@ -201,22 +204,30 @@ def main(argv=None) -> int:
     if args.cmd == "one-root":
         if args.action == "status":
             _print(one_root.status())
-        elif args.action == "verify":
+            return 0
+        if args.action == "verify":
             _print(one_root.verify())
-        else:
-            _print(one_root.run())
-        return 0
+            return 0
+        res = one_root.run()
+        _print(res)
+        return 0 if res.get("ok") else 1
     if args.cmd == "brains":
         if args.action == "status":
             _print(brains.status())
-        elif args.action == "verify":
+            return 0
+        if args.action == "verify":
             _print(brains.verify())
-        else:
-            _print(brains.run())
-        return 0
+            return 0
+        res = brains.run()
+        _print(res)
+        return 0 if res.get("ok") else 1
     if args.cmd == "trace-gap":
-        _print(trace_gap.status() if args.action == "status" else trace_gap.run())
-        return 0
+        if args.action == "status":
+            _print(trace_gap.status())
+            return 0
+        res = trace_gap.run()
+        _print(res)
+        return 0 if res.get("ok") else 1
     if args.cmd == "self-challenge":
         has_modifier = bool(args.local_url or args.local_provider or args.local_model or args.local_route)
         has_selector = bool(args.local or args.local_model or args.local_route)

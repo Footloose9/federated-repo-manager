@@ -79,6 +79,16 @@ GODMODE_MAX_AGE_S = 1500
 OUTWARD_MAX_AGE_S = 3600
 HUD_MAX_AGE_S = 900
 
+# Spiral guards (Knowledge EVOLUTIONARY_SPIRAL_R085, FEEDBACK_STABILITY_R086): a repair must
+# be a strictly-progressing step, not a loop — a strictly increasing potential excludes
+# cycles, and a re-action on a stale read is the feedback case that oscillates. So: the same
+# action may not repeat unboundedly in one run, a failed action backs off before retry, and
+# exactly one driver owns the repair chain at a time (the same pid-stamped lease weave uses).
+MAX_ACTION_STREAK = 3
+MAX_RUN_STEPS = 48
+FAIL_BACKOFF_S = 120.0
+DRIVER_LOCK_NAME = "steward_run.lock"
+
 
 def _iso_age_s(value) -> float | None:
     """Age in seconds of an ISO-8601 UTC stamp, or None when absent/unparseable."""
@@ -420,6 +430,51 @@ def _append_log(repo: Path, row: dict) -> None:
         fh.write(_canon(row) + "\n")
 
 
+def _ts_epoch(ts) -> float | None:
+    try:
+        dt = datetime.datetime.strptime(str(ts), "%Y-%m-%dT%H:%M:%SZ")
+        return dt.replace(tzinfo=datetime.timezone.utc).timestamp()
+    except Exception:
+        return None
+
+
+def _recent_failure(repo: Path, action: str, within_s: float = FAIL_BACKOFF_S) -> float | None:
+    """Seconds left before a failed action may be retried (None = free to act).
+
+    Reads the steward's own append-only log: if the most recent attempt of ``action`` failed
+    and is younger than the backoff window, the loop pauses instead of hammering a broken
+    action (the 2026-12-31 weave retry loop was an invisible failure being retried raw).
+    """
+    now = time.time()
+    for row in reversed(_read_log(repo)):
+        if row.get("kind") != "steward_action" or row.get("action") != action:
+            continue
+        if row.get("ok"):
+            return None
+        epoch = _ts_epoch(row.get("ts"))
+        if epoch is None:
+            return None
+        age = now - epoch
+        if 0 <= age < within_s:
+            return round(within_s - age, 1)
+        return None
+    return None
+
+
+def _driver_lock(repo: Path):
+    """Non-blocking single-driver lease (the pid-stamped lock weave/suite already use).
+
+    Two steward chains running at once (observed 2026-12-31) thrash the same needs; the
+    second caller now gets a skipped result instead of a parallel repair chain.
+    """
+    try:
+        from .weave import _RefreshLock
+    except Exception:
+        return None
+    lock = _RefreshLock(_state_dir(repo), wait_s=0.0, name=DRIVER_LOCK_NAME)
+    return lock if lock.acquire() else None
+
+
 def _run_estate_script(script: str, extra: list[str], repo: Path, timeout: int) -> int:
     """Run an engine_state script with the same env/timeout contract as the CLI actions."""
     try:
@@ -470,6 +525,10 @@ def step(repo=None, executor=None):
     if not needs:
         return {"engine": ENGINE, "acted": None, "needs": [], "escalations": escs}
     a = needs[0]["action"]
+    backoff_s = _recent_failure(repo, a)
+    if backoff_s is not None:
+        return {"engine": ENGINE, "acted": None, "action": a, "backoff_s": backoff_s,
+                "needs_before": [n["action"] for n in needs], "escalations": escs}
     argv = _action_argv(a, repo)
     rc = executor(a, argv, repo)
     rows = _read_log(repo)
@@ -485,37 +544,87 @@ def step(repo=None, executor=None):
 def run(repo=None, max_steps: int | None = None, executor=None):
     """Drive until convergence or a real failure/no-progress boundary.
 
-    ``max_steps`` is an optional caller-selected stop, not a default work cap.
+    ``max_steps`` is an optional caller-selected stop, not a default work cap.  Spiral
+    guards bound the unbounded cases: one driver at a time (pid lease), a failed action
+    backs off instead of being retried raw, and the same action may not repeat past
+    ``MAX_ACTION_STREAK`` without clearing its need.
     """
     repo = Path(repo) if repo else Path(__file__).resolve().parents[2]
     executor = executor or _default_exec
+    lock = _driver_lock(repo)
+    if lock is None and (_state_dir(repo) / DRIVER_LOCK_NAME).is_file():
+        needs_b, escs_b = _needs(repo)
+        return {"engine": ENGINE, "kind": "steward_run", "skipped": True, "stage": "driver_busy",
+                "converged": not needs_b, "actions": [],
+                "needs_after": [n["action"] for n in needs_b], "escalations": escs_b,
+                "stop_reason": "driver_busy", "authority_effect": "NONE"}
     done = []
     stop_reason = None
-    while max_steps is None or len(done) < max(0, int(max_steps)):
-        needs_before, escs_before = _needs(repo)
-        if not needs_before:
-            break
-        sig_before = _signature(needs_before, escs_before)
-        res = step(repo, executor=executor)
-        if res["acted"] is None:
-            break
-        acted = res["acted"]
-        done.append({"action": acted["action"], "rc": acted["rc"], "ok": acted["ok"]})
-        if acted["rc"] != 0:
-            stop_reason = "action_failed"
-            break
-        needs_after, escs_after = _needs(repo)
-        if _signature(needs_after, escs_after) == sig_before:
-            stop_reason = "no_progress"
-            break
+    guard_escalations = []
+    action_counts = {}
+    same_action_streak = 0
+    needs_before_count = None
+    try:
+        while max_steps is None or len(done) < max(0, int(max_steps)):
+            needs_before, escs_before = _needs(repo)
+            if needs_before_count is None:
+                needs_before_count = len(needs_before)
+            if not needs_before:
+                break
+            sig_before = _signature(needs_before, escs_before)
+            res = step(repo, executor=executor)
+            if res["acted"] is None:
+                if res.get("backoff_s") is not None:
+                    stop_reason = "action_backoff"
+                    guard_escalations.append({"kind": "action_backoff", "action": res.get("action"),
+                                              "retry_after_s": res.get("backoff_s")})
+                break
+            acted = res["acted"]
+            done.append({"action": acted["action"], "rc": acted["rc"], "ok": acted["ok"]})
+            action_counts[acted["action"]] = action_counts.get(acted["action"], 0) + 1
+            if acted["rc"] != 0:
+                stop_reason = "action_failed"
+                break
+            needs_after, escs_after = _needs(repo)
+            if _signature(needs_after, escs_after) == sig_before:
+                stop_reason = "no_progress"
+                break
+            ev_before = next((n.get("evidence") for n in needs_before
+                              if n.get("action") == acted["action"]), None)
+            still = next((n for n in needs_after if n.get("action") == acted["action"]), None)
+            if still is not None and _sha(still.get("evidence")) == _sha(ev_before):
+                # The same action is still needed with identical evidence: the repair did
+                # not move its own need. A few repeats are tolerated (a ripple may settle),
+                # past that this is a spiral stall, not progress.
+                same_action_streak += 1
+                if same_action_streak >= MAX_ACTION_STREAK:
+                    stop_reason = "spiral_action_streak"
+                    guard_escalations.append({"kind": "repair_spiral_streak",
+                                              "action": acted["action"], "attempts": same_action_streak,
+                                              "needs": [n["action"] for n in needs_after]})
+                    break
+            else:
+                same_action_streak = 0
+            if len(done) >= MAX_RUN_STEPS:
+                stop_reason = "spiral_step_ceiling"
+                guard_escalations.append({"kind": "repair_step_ceiling", "steps": len(done),
+                                          "attempts": action_counts})
+                break
+    finally:
+        if lock is not None:
+            lock.release()
     needs, escs = _needs(repo)
+    if guard_escalations:
+        escs = list(escs) + guard_escalations
     if needs and stop_reason is None and max_steps is not None and len(done) >= max(0, int(max_steps)):
         stop_reason = "step_limit"
     sig = _signature(needs, escs)
     rows = _read_log(repo)
     acts = [r for r in rows if r.get("kind") == "steward_action"]
     summary = {"engine": ENGINE, "kind": "steward_run", "ts": _now(), "signature": sig,
-               "converged": not needs, "actions": done,
+               "converged": not needs, "actions": done, "attempts": action_counts,
+               "potential": {"needs_before": needs_before_count if needs_before_count is not None else 0,
+                             "needs_after": len(needs)},
                "needs_after": [n["action"] for n in needs],
                "escalations": escs, "stop_reason": stop_reason, "authority_effect": "NONE"}
     _append_log(repo, summary)

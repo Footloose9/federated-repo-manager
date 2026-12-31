@@ -423,8 +423,8 @@ class _RefreshLock:
     reports digest_current=false. The lock file holds the holder's pid so a crashed
     driver cannot wedge the projection."""
 
-    def __init__(self, es: Path, wait_s: float = 2.0):
-        self.path = es / "weave_refresh.lock"
+    def __init__(self, es: Path, wait_s: float = 2.0, name: str = "weave_refresh.lock"):
+        self.path = es / name
         self.wait_s = wait_s
         self.held = False
 
