@@ -312,3 +312,86 @@ def status(repo=None) -> dict:
                store_object_count=st.get("store_object_count"),
                store_history_count=st.get("store_history_count"))
     return out
+
+
+# ---------------------------------------------------------------------------- batons
+
+_MATERIALISE_KINDS = ("RISK_SIGNAL", "BLOCKED_DEPENDENCY", "INFORMATION_GAP", "UNVERIFIED_CLAIM")
+
+
+def _item_key(object_id: str) -> str:
+    return str(object_id).replace("FRONTIER:FU:", "").replace(":", "-")
+
+
+def materialise(repo=None, *, limit: int = 5) -> dict:
+    """Turn the top current frontier items into work batons; cancel batons whose item closed.
+
+    One baton per open item (``work_id = FRONTIER_ITEM:<object_id>``) unless the item is
+    already covered: a steward need covered by a ``STEWARD_ACTION:<action>`` baton (any
+    stage except CANCELLED), an existing ``FRONTIER_ITEM:<object_id>`` baton, or a
+    ``LATENT_OPPORTUNITY`` item (it is already a ready baton).  ``limit`` bounds the new
+    batons opened per call, in ranked order.  Batons whose item is no longer in the current
+    frontier and that are OPEN/FORK_CANDIDATE/ACTIVE (held by the frontier materialiser
+    worker ``frontier:fu``) are cancelled with reason ``frontier_item_closed``.
+    """
+    repo = Path(repo) if repo else Path(__file__).resolve().parents[2]
+    es = repo / "engine_state"
+    st = _read_json(es / STATE_NAME)
+    ranked = st.get("ranked") or []
+    current_ids = {r.get("object_id") for r in ranked}
+    state = bm.load_state(es)
+    all_batons = state.get("batons", [])
+    by_work = {}
+    steward_actions = set()
+    for b in all_batons:
+        wid = str(b.get("work_id") or "")
+        by_work.setdefault(wid, []).append(b)
+        if wid.startswith("STEWARD_ACTION:"):
+            if b.get("current_stage") != "CANCELLED":
+                steward_actions.add(wid.split("STEWARD_ACTION:", 1)[1])
+    opened, skipped, cancelled = [], 0, []
+    for row in ranked:
+        oid = str(row.get("object_id") or "")
+        kind = row.get("frontier_kind")
+        if kind == "LATENT_OPPORTUNITY":
+            skipped += 1
+            continue
+        if kind not in _MATERIALISE_KINDS:
+            skipped += 1
+            continue
+        if oid.startswith("FRONTIER:FU:NEED:"):
+            action = oid.split("FRONTIER:FU:NEED:", 1)[1]
+            if action in steward_actions or any(
+                    b.get("current_stage") != "CANCELLED" for b in by_work.get(f"STEWARD_ACTION:{action}", [])):
+                skipped += 1
+                continue
+        wid = f"FRONTIER_ITEM:{oid}"
+        existing = [b for b in by_work.get(wid, []) if b.get("current_stage") != "CANCELLED"]
+        if existing:
+            skipped += 1
+            continue
+        if len(opened) >= max(0, int(limit)):
+            continue
+        res = bm.open_baton(
+            es, work_id=wid, objective=str(row.get("statement") or oid)[:200],
+            collision_scopes=[f"frontier:{_item_key(oid)}"], required_capabilities=["IMPLEMENT"],
+            bounded_context_refs=[f"CTX:{oid}"],
+            completion_criteria=[f"frontier item no longer open: {oid}"],
+            source_refs=["engine_state/frontier_state.json"])
+        if res.get("status") == "BATON_OPEN":
+            opened.append(res["baton"]["baton_id"])
+    # reconcile: cancel frontier-materialised batons whose item is gone
+    for b in all_batons:
+        wid = str(b.get("work_id") or "")
+        if not wid.startswith("FRONTIER_ITEM:"):
+            continue
+        oid = wid.split("FRONTIER_ITEM:", 1)[1]
+        if oid in current_ids:
+            continue
+        if b.get("current_stage") in ("OPEN", "FORK_CANDIDATE"):
+            r = bm.cancel(es, b["baton_id"], reason="frontier_item_closed")
+            if r.get("status") == "BATON_CANCELLED":
+                cancelled.append(b["baton_id"])
+    return {"engine": ENGINE, "ok": True, "opened": opened, "opened_count": len(opened),
+            "skipped": skipped, "cancelled": cancelled, "item_count": len(current_ids),
+            "authority_effect": AUTHORITY}

@@ -79,6 +79,35 @@ class FrontierTests(unittest.TestCase):
         self.assertEqual(second["store_history_count"], 5)
         self.assertNotEqual(second["projection_digest"], first["projection_digest"])
 
+    def test_materialise_opens_batons_for_items_and_reconciles_closed_ones(self):
+        fr.sync(self.repo)
+        out = fr.materialise(self.repo, limit=10)
+        self.assertTrue(out["ok"])
+        # 2 steward needs + 1 gap + 1 criterion; the LATENT_OPPORTUNITY item is an
+        # existing ready baton and is skipped
+        self.assertEqual(out["opened_count"], 4)
+        self.assertEqual(out["skipped"], 1)
+        st = bm.status(self.es)
+        work_ids = {b["work_id"] for b in st["batons"]}
+        self.assertIn("FRONTIER_ITEM:FRONTIER:FU:NEED:suite", work_ids)
+        self.assertIn("FRONTIER_ITEM:FRONTIER:FU:GAP:G05", work_ids)
+        # second call: everything is already covered
+        again = fr.materialise(self.repo, limit=10)
+        self.assertEqual(again["opened_count"], 0)
+        # a steward need covered by a STEWARD_ACTION baton is skipped too
+        bm.open_baton(self.es, work_id="STEWARD_ACTION:godmode", objective="steward need godmode",
+                      collision_scopes=["steward:godmode"], required_capabilities=["IMPLEMENT"],
+                      bounded_context_refs=["CTX:STEWARD:godmode"])
+        (self.es / "steward.json").write_text(json.dumps({"needs": []}), encoding="utf-8")
+        (self.es / "trace_gap.json").write_text(json.dumps(
+            {"ok": True, "gaps": [], "verification": {"suite_green": "PASS"}}), encoding="utf-8")
+        fr.sync(self.repo)
+        closed = fr.materialise(self.repo, limit=10)
+        self.assertEqual(closed["opened_count"], 0)
+        self.assertEqual(len(closed["cancelled"]), 4)
+        stages = {b["work_id"]: b["current_stage"] for b in bm.status(self.es)["batons"]}
+        self.assertEqual(stages["FRONTIER_ITEM:FRONTIER:FU:NEED:suite"], "CANCELLED")
+
     def test_empty_repo_syncs_goal_with_zero_items(self):
         with tempfile.TemporaryDirectory() as td:
             repo = Path(td)

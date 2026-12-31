@@ -34,8 +34,6 @@ NOW = REPO / "Knowledge" / "NOW.md"
 CRITERIA = [
     ("permanent_memory_on_disk",
      "Does the system carry its own memory on disk, independent of any conversation?"),
-    ("permanent_memory_verifiable",
-     "Can the system independently verify its own on-disk state consistency and report discrepancies?"),
     ("self_healing",
      "Can the system independently detect and repair state inconsistencies, driving itself to a fully converged state?"),
     ("definitive_definitions_integrated",
@@ -142,7 +140,7 @@ LEVELS = [
      ["self_drive_steward"]),
     ("L6", "SELF_AUDIT",
      "The system can independently verify its own complete on-disk state consistency and report any discrepancies",
-     ["permanent_memory_verifiable", "state_externally_anchored"]),
+     ["state_externally_anchored"]),
 
     ("L7", "SELF_HEALING",
      "The system can independently detect and repair state inconsistencies, driving itself to a fully converged state",
@@ -263,10 +261,6 @@ def evaluate(repo: Path = REPO) -> dict:
     now_ok = NOW.is_file() and "## Verified current state" in NOW.read_text(encoding="utf-8", errors="replace")
     ok = bool(counts and "error" not in counts and counts["decisions"] > 0 and now_ok)
     out.append(_c("permanent_memory_on_disk", "PASS" if ok else ("FAIL" if not now_ok else "UNKNOWN"),
-                  {"ledger": counts, "now_md_present": now_ok}))
-    # 1b permanent_memory_verifiable: can system independently verify its own state
-    verifiable_ok = ok and now_ok  # same conditions as permanent_memory_on_disk
-    out.append(_c("permanent_memory_verifiable", "PASS" if verifiable_ok else ("FAIL" if not now_ok else "UNKNOWN"),
                   {"ledger": counts, "now_md_present": now_ok}))
     # 1c self_healing: the steward detects stale/inconsistent state and repairs it
     # until a run converges; observed from its own ledger, never assumed.

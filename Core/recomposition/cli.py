@@ -183,7 +183,8 @@ def main(argv=None) -> int:
     p_bt.add_argument("--checkpoint-file", default="", help="JSON payload for --action checkpoint")
     p_bt.add_argument("--specs-file", default="", help="JSON child specs for --action decompose")
     p_fr = sub.add_parser("frontier", help="FU estate frontier on the ported PB frontier chain (S7): status|run")
-    p_fr.add_argument("--action", choices=("status", "run"), default="status")
+    p_fr.add_argument("--action", choices=("status", "run", "materialise"), default="status")
+    p_fr.add_argument("--limit", type=int, default=5)
     p_as = sub.add_parser("assimilation", help="prototype-brain assimilation ledger: reachable-vs-ported debt (INCR-030)")
     p_as.add_argument("--action", choices=("status", "run"), default="status")
     p_as.add_argument("--proto-root", default="", help="override the Project Brain checkout path")
@@ -240,7 +241,16 @@ def main(argv=None) -> int:
         return 0
     if args.cmd == "frontier":
         from Core.recomposition import frontier as fr
-        res = fr.sync(loop.REPO) if args.action == "run" else fr.status(loop.REPO)
+        if args.action == "run":
+            res = fr.sync(loop.REPO)
+        elif args.action == "materialise":
+            queued = fr.sync(loop.REPO)
+            made = fr.materialise(loop.REPO, limit=args.limit)
+            res = {"sync": {"ok": queued.get("ok"), "item_count": queued.get("item_count"),
+                            "top": queued.get("top"), "projection_digest": queued.get("projection_digest")},
+                   "materialise": made}
+        else:
+            res = fr.status(loop.REPO)
         _print(res)
         return 0 if res.get("ok", True) else 1
     if args.cmd == "assimilation":
