@@ -317,8 +317,15 @@ def _record_run(
     log_file,
     trend_path,
     measured_at: Optional[float] = None,
+    publish_status: bool = True,
 ) -> None:
-    """Append one structured invocation record and replace the status heartbeat."""
+    """Append one structured invocation record and, unless ``publish_status`` is False,
+    replace the status heartbeat.
+
+    A skipped invocation (another live driver holds the estate) measured nothing and does
+    not own the heartbeat: it appends its run record only, leaving self_drive_status.json to
+    the live watcher, so the HUD never reads a skip as the current watch-cycle measurement.
+    """
     finished_at = time.time()
     duration = max(0.0, finished_at - started_at)
     drivers = list(active_drivers or [])
@@ -346,6 +353,8 @@ def _record_run(
     status_path.parent.mkdir(parents=True, exist_ok=True)
     with runs_path.open("a", encoding="utf-8", newline="") as handle:
         handle.write(json.dumps(record, sort_keys=True) + "\n")
+    if not publish_status:
+        return
     _write_status(
         status_path,
         outcome=outcome,
@@ -429,8 +438,11 @@ def main(argv: Optional[list] = None) -> int:
                     print(f"[{_stamp()}] skipped: active live driver(s): {active}", flush=True)
                     outcome = "skipped"
                     active_drivers = list(active)
-                    # A skip measured nothing; carrying the prior measurement keeps the
-                    # heartbeat from reading as fidelity 0/None when another driver holds the estate.
+                    # The live driver owns self_drive_status.json. A skip measured nothing:
+                    # overwriting the watcher's "watching" heartbeat with a "skipped" record
+                    # made the persisted metric read as not current (HUD finding
+                    # SELF-DRIVE-STALE-METRIC). Keep the prior values in the audit record and
+                    # leave the heartbeat untouched.
                     prior = _read_status(status_path)
                     kept_fidelity = prior.get("measured_fidelity")
                     kept_at = prior.get("measured_at")
@@ -444,7 +456,7 @@ def main(argv: Optional[list] = None) -> int:
                         measured_fidelity=kept_fidelity,
                         proven_morphisms=prior.get("proven_morphisms"), error=None,
                         log_file=args.log_file, trend_path=args.trend,
-                        measured_at=kept_at,
+                        measured_at=kept_at, publish_status=False,
                     )
                     recorded = True
                     return 0

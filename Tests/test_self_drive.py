@@ -232,10 +232,8 @@ class ScheduledSelfDriveCliSpecs(unittest.TestCase):
         self.assertEqual(entries[0]["outcome"], "skipped")
         self.assertEqual(entries[0]["cycles_run"], 0)
         self.assertEqual(entries[0]["active_drivers"], ["4242 python.exe g6_invivo_driver.py"])
-        status = json.loads((self.root / "self_drive_status.json").read_text(encoding="utf-8"))
-        self.assertEqual(status["schema"], "self_drive_status_v1")
-        self.assertEqual(status["last_outcome"], "skipped")
-        self.assertIn("g6_invivo_driver.py", status["active_drivers"][0])
+        # a skipped invocation measured nothing and never owns the status heartbeat
+        self.assertFalse((self.root / "self_drive_status.json").exists())
 
     def test_cli_records_structured_success_run_and_status(self):
         stream = io.StringIO()

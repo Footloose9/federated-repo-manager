@@ -355,9 +355,10 @@ def _checks(base: Path, root: dict, composite: list, inner: dict, families: list
     homes = one_runtime.get("state_homes") or []
     home_ok = bool(homes == ["engine_state"]
                    and _norm_path(base / "engine_state") == one_runtime.get("state_home"))
-    # A scheduled invocation that finds the long-lived watcher alive records last_outcome
-    # "skipped" with that one driver in active_drivers — that is one driver, not two.
-    # Two or more distinct drivers listed at once is the plural-runtime condition.
+    # A scheduled invocation that finds the long-lived watcher alive appends a run record
+    # only and leaves the status heartbeat to the watcher (Core/self_drive.py skip path), so
+    # active_drivers carries at most the one live driver; two or more distinct drivers
+    # listed at once is the plural-runtime condition.
     live = {str(d).split("|")[0] for d in (one_runtime.get("active_drivers") or []) if str(d)}
     single_driver = bool(
         isinstance(one_runtime.get("driver_pid"), int) and len(live) <= 1

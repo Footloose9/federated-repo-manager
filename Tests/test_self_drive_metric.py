@@ -90,18 +90,19 @@ class WatchHeartbeat(unittest.TestCase):
 
 
 class SkipPreservesMeasurement(unittest.TestCase):
-    def test_skipped_invocation_carries_prior_measurement_instead_of_erasing_it(self):
+    def test_skipped_invocation_leaves_the_live_heartbeat_untouched_and_logs_the_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             estate = root / "estate"
             estate.mkdir()
             trend = root / "trend.jsonl"
             status_path = root / "self_drive_status.json"
-            status_path.write_text(json.dumps({
+            prior = {
                 "schema": self_drive.STATUS_SCHEMA,
                 "last_outcome": "watching", "measured_fidelity": 0.91,
                 "proven_morphisms": 12, "measured_at": 1700.0, "updated_at": 1700.0,
-            }), encoding="utf-8")
+            }
+            status_path.write_text(json.dumps(prior), encoding="utf-8")
             with mock.patch.object(self_drive, "_other_live_drivers", return_value=["1 python.exe x"]), \
                     mock.patch.object(ai, "AutonomousReconciliationEngine",
                                       side_effect=AssertionError("engine must not be built")), \
@@ -110,12 +111,17 @@ class SkipPreservesMeasurement(unittest.TestCase):
                     "--estate-root", str(estate), "--trend", str(trend), "--skip-if-other-driver",
                 ])
             self.assertEqual(rc, 0)
+            # the watcher's heartbeat is not replaced by the skip (a skipped status would read
+            # as "not a current watch-cycle measurement")
             status = json.loads(status_path.read_text(encoding="utf-8"))
-            self.assertEqual(status["last_outcome"], "skipped")
-            self.assertEqual(status["measured_fidelity"], 0.91)
-            self.assertEqual(status["proven_morphisms"], 12)
-            self.assertEqual(status["measured_at"], 1700.0)
-            self.assertGreater(status["updated_at"], 1700.0)
+            self.assertEqual(status, prior)
+            # the skip is still audited, with the carried measurement for context
+            rows = _read_jsonl(root / "self_drive_runs.jsonl")
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["outcome"], "skipped")
+            self.assertEqual(rows[0]["cycles_run"], 0)
+            self.assertEqual(rows[0]["measured_fidelity"], 0.91)
+            self.assertEqual(rows[0]["active_drivers"], ["1 python.exe x"])
 
 
 class DaemonObserverHook(unittest.TestCase):
