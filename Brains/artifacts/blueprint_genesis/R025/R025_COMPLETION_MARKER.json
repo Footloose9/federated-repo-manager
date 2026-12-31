@@ -1,0 +1,11 @@
+{
+  "canonical_store_mutation": false,
+  "owner_record_sha256": "0ad5a0dba3332e0d7dd12927b3d41d564494156c00883d1a9266e9343298965d",
+  "production_trust": false,
+  "receipt_sha256": "448c10d76608a9a28663d9a1b57f5cc051c2cedad764a0c80c89aff1b32f84e9",
+  "root_genesis": false,
+  "schema": "PB_R025_COMPLETION_MARKER_V1",
+  "status": "COMPLETE",
+  "transaction_id": "PB_INSTALL_TX:R025:158b81d7b4da496eac84d7ace112d0ed",
+  "transaction_sha256": "bbebd1160f109d2227d6c6e8fce68cf2d46b75b763983719cd37bc3f17a2e791"
+}

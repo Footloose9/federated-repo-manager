@@ -1,0 +1,13 @@
+{
+  "application_id": "PB_APPLICATION:BLUEPRINT_GENESIS_ROOT:R025",
+  "external_roots": [
+    "C:\\Users\\iamhu\\AppData\\Local\\BlueprintGenesisRootBrain",
+    "C:\\Users\\iamhu\\OpenClaw\\project-brain-local-services",
+    "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-11\\global-architecture-currentness-and-evolution-reconciliation\\BLUEPRINT_GENESIS_R024E5_VERIFIED_NATIVE_INSTALLATION_EVIDENCE"
+  ],
+  "portal_health_uri": "http://127.0.0.1:8765/healthz",
+  "project_brain_read_only": true,
+  "runtime_manifest_path": "C:\\Users\\iamhu\\OpenClaw\\project-brain-runtime\\fresh-genesis-v1\\PB_RUNTIME_EPOCH_CURRENT.json",
+  "schema": "PB_R025_APPLICATION_CONFIG_V1",
+  "version": "0.25.0"
+}

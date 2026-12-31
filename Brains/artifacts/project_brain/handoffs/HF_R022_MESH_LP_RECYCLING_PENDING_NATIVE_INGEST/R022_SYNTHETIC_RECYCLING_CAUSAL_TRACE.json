@@ -1,0 +1,201 @@
+{
+  "schema": "HF_R022_SYNTHETIC_LIQUIDITY_MINING_RECYCLING_TRACE_V1",
+  "execution": "SYNTHETIC_ONLY_NO_LEDGER_ENGINE_PARITY",
+  "synthetic_pool_count": 3,
+  "synthetic_action_count": 7,
+  "Core10_used": [
+    "ANON",
+    "TREASON",
+    "GALLOWS"
+  ],
+  "anchor_used": "RLUSD_ISSUED_ASSET_EXACT_ID_FROM_R015",
+  "single_sided_deposit_only_mints_LP": true,
+  "single_sided_withdraw_redeems_LP_for_requested_token": true,
+  "new_counterasset_from_deposit_without_withdrawal": false,
+  "LP_gross_claim_before_later_external_swap": {
+    "LP_fraction": "0.004678013337314621279984074848",
+    "underlying_before_single_sided_withdrawal_fees": {
+      "XRPL_MAINNET:ISSUED:414E4F4E00000000000000000000000000000000:rPqwWemVGUx92bnu8UxnqzU1ovgxtXMKJ5": "4.724793470687767492783915596",
+      "XRPL_MAINNET:ISSUED:54524541534F4E00000000000000000000000000:rwrsUT6ynqimffkxd6tAohFRDGHgGFmFjc": "4.678013337314621279984074848"
+    },
+    "assessed_current_cash_profit": false,
+    "LP_fees_are_part_of_pool_claim_not_a_direct_cash_payout": true
+  },
+  "LP_gross_claim_after_later_external_swap": {
+    "LP_fraction": "0.004678013337314621279984074848",
+    "underlying_before_single_sided_withdrawal_fees": {
+      "XRPL_MAINNET:ISSUED:414E4F4E00000000000000000000000000000000:rPqwWemVGUx92bnu8UxnqzU1ovgxtXMKJ5": "4.707952622673434856175972927",
+      "XRPL_MAINNET:ISSUED:54524541534F4E00000000000000000000000000:rwrsUT6ynqimffkxd6tAohFRDGHgGFmFjc": "4.696725390663879765104011147"
+    },
+    "assessed_current_cash_profit": false,
+    "LP_fees_are_part_of_pool_claim_not_a_direct_cash_payout": true
+  },
+  "price_ratio_after_initial_deposit": "0.9900990099009900990099009901",
+  "AMM_pool_2_unchanged_after_first_deposit": true,
+  "synthetic_event_trace": [
+    {
+      "sequence": 1,
+      "type": "AMMDeposit_single",
+      "source_class": "SYNTHETIC_RESEARCH_ONLY",
+      "directly_mutated_AMM_accounts": [
+        "SIM_POOL_ANON_TREASON"
+      ],
+      "wallet_asset_changes": {
+        "XRPL_MAINNET:ISSUED:414E4F4E00000000000000000000000000000000:rPqwWemVGUx92bnu8UxnqzU1ovgxtXMKJ5": "-10"
+      },
+      "wallet_LP_changes": {
+        "SIM_POOL_ANON_TREASON": "0.47"
+      },
+      "direct_effects": [
+        "DIRECT_POOL_SINGLE_ASSET_RESERVE_INCREASE",
+        "DIRECT_MINT_LP_TOKENS_TO_PROVIDER"
+      ],
+      "other_AMMs_automatically_rebalanced": false,
+      "subsequent_arbitrage_automatically_assumed": false,
+      "LP_token_mint_burn_matches_ledger_engine": "NOT_QUALIFIED",
+      "can_submit": false,
+      "net_profit_not_qualified": true
+    },
+    {
+      "sequence": 2,
+      "type": "EXTERNAL_AMM_swap",
+      "source_class": "SYNTHETIC_RESEARCH_ONLY",
+      "directly_mutated_AMM_accounts": [
+        "SIM_POOL_ANON_TREASON"
+      ],
+      "wallet_asset_changes": {},
+      "wallet_LP_changes": {},
+      "direct_effects": [
+        "DIRECT_AMM_SWAP_RESERVE_CHANGE",
+        "WALLET_NOT_COUNTERPARTY_OF_EXTERNAL_TRADE"
+      ],
+      "other_AMMs_automatically_rebalanced": false,
+      "subsequent_arbitrage_automatically_assumed": false,
+      "LP_token_mint_burn_matches_ledger_engine": "NOT_QUALIFIED",
+      "can_submit": false,
+      "net_profit_not_qualified": true
+    },
+    {
+      "sequence": 3,
+      "type": "AMMWithdraw_single",
+      "source_class": "SYNTHETIC_RESEARCH_ONLY",
+      "directly_mutated_AMM_accounts": [
+        "SIM_POOL_ANON_TREASON"
+      ],
+      "wallet_asset_changes": {
+        "XRPL_MAINNET:ISSUED:54524541534F4E00000000000000000000000000:rwrsUT6ynqimffkxd6tAohFRDGHgGFmFjc": "3"
+      },
+      "wallet_LP_changes": {
+        "SIM_POOL_ANON_TREASON": "-0.25"
+      },
+      "direct_effects": [
+        "DIRECT_POOL_SINGLE_RESERVE_DECREASE",
+        "DIRECT_REDEEM_LP_TOKENS_FOR_ONE_ASSET"
+      ],
+      "other_AMMs_automatically_rebalanced": false,
+      "subsequent_arbitrage_automatically_assumed": false,
+      "LP_token_mint_burn_matches_ledger_engine": "NOT_QUALIFIED",
+      "can_submit": false,
+      "net_profit_not_qualified": true
+    },
+    {
+      "sequence": 4,
+      "type": "DEX_non_crossing_offer_create",
+      "source_class": "SYNTHETIC_RESEARCH_ONLY",
+      "directly_mutated_AMM_accounts": [],
+      "wallet_asset_changes": {},
+      "wallet_LP_changes": {},
+      "direct_effects": [
+        "NON_CROSSING_SYNTHETIC_DEX_OFFER_RECORD"
+      ],
+      "other_AMMs_automatically_rebalanced": false,
+      "subsequent_arbitrage_automatically_assumed": false,
+      "LP_token_mint_burn_matches_ledger_engine": "NOT_QUALIFIED",
+      "can_submit": false,
+      "net_profit_not_qualified": true
+    },
+    {
+      "sequence": 5,
+      "type": "DEX_offer_fill",
+      "source_class": "SYNTHETIC_RESEARCH_ONLY",
+      "directly_mutated_AMM_accounts": [],
+      "wallet_asset_changes": {
+        "XRPL_MAINNET:ISSUED:54524541534F4E00000000000000000000000000:rwrsUT6ynqimffkxd6tAohFRDGHgGFmFjc": "-2",
+        "XRPL_MAINNET:ISSUED:524C555344000000000000000000000000000000:rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De": "2.1"
+      },
+      "wallet_LP_changes": {},
+      "direct_effects": [
+        "SYNTHETIC_DEX_FILL_INVENTORY_CHANGE"
+      ],
+      "other_AMMs_automatically_rebalanced": false,
+      "subsequent_arbitrage_automatically_assumed": false,
+      "LP_token_mint_burn_matches_ledger_engine": "NOT_QUALIFIED",
+      "can_submit": false,
+      "net_profit_not_qualified": true
+    },
+    {
+      "sequence": 6,
+      "type": "AMMDeposit_single",
+      "source_class": "SYNTHETIC_RESEARCH_ONLY",
+      "directly_mutated_AMM_accounts": [
+        "SIM_POOL_GALLOWS_RLUSD"
+      ],
+      "wallet_asset_changes": {
+        "XRPL_MAINNET:ISSUED:524C555344000000000000000000000000000000:rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De": "-2"
+      },
+      "wallet_LP_changes": {
+        "SIM_POOL_GALLOWS_RLUSD": "0.09"
+      },
+      "direct_effects": [
+        "DIRECT_POOL_SINGLE_ASSET_RESERVE_INCREASE",
+        "DIRECT_MINT_LP_TOKENS_TO_PROVIDER"
+      ],
+      "other_AMMs_automatically_rebalanced": false,
+      "subsequent_arbitrage_automatically_assumed": false,
+      "LP_token_mint_burn_matches_ledger_engine": "NOT_QUALIFIED",
+      "can_submit": false,
+      "net_profit_not_qualified": true
+    },
+    {
+      "sequence": 7,
+      "type": "AMMDeposit_single",
+      "source_class": "SYNTHETIC_RESEARCH_ONLY",
+      "directly_mutated_AMM_accounts": [
+        "SIM_POOL_TREASON_GALLOWS"
+      ],
+      "wallet_asset_changes": {
+        "XRPL_MAINNET:ISSUED:47414C4C4F575300000000000000000000000000:rNDVqqhSFj8d37kWibrvwcW29BesGjzXa": "-1"
+      },
+      "wallet_LP_changes": {
+        "SIM_POOL_TREASON_GALLOWS": "0.045"
+      },
+      "direct_effects": [
+        "DIRECT_POOL_SINGLE_ASSET_RESERVE_INCREASE",
+        "DIRECT_MINT_LP_TOKENS_TO_PROVIDER"
+      ],
+      "other_AMMs_automatically_rebalanced": false,
+      "subsequent_arbitrage_automatically_assumed": false,
+      "LP_token_mint_burn_matches_ledger_engine": "NOT_QUALIFIED",
+      "can_submit": false,
+      "net_profit_not_qualified": true
+    }
+  ],
+  "ending_wallet_assets_only_synthetic": {
+    "XRPL_MAINNET:ISSUED:414E4F4E00000000000000000000000000000000:rPqwWemVGUx92bnu8UxnqzU1ovgxtXMKJ5": "40",
+    "XRPL_MAINNET:ISSUED:54524541534F4E00000000000000000000000000:rwrsUT6ynqimffkxd6tAohFRDGHgGFmFjc": "51",
+    "XRPL_MAINNET:ISSUED:47414C4C4F575300000000000000000000000000:rNDVqqhSFj8d37kWibrvwcW29BesGjzXa": "49",
+    "XRPL_MAINNET:ISSUED:524C555344000000000000000000000000000000:rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De": "1000.1"
+  },
+  "ending_wallet_LP_only_synthetic": {
+    "SIM_POOL_ANON_TREASON": "0.22",
+    "SIM_POOL_TREASON_GALLOWS": "0.045",
+    "SIM_POOL_GALLOWS_RLUSD": "0.09"
+  },
+  "no_automatic_cross_pool_rebalance": true,
+  "non_synthetic_profit_proven": false,
+  "current_pool_reserves_queried": false,
+  "current_XMagnetic_UI_ratio_queried": false,
+  "no_wallet_connection": true,
+  "no_signing": true,
+  "no_root_mutation": true
+}

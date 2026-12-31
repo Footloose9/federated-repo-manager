@@ -1,0 +1,89 @@
+{
+ "brain": {
+  "artifacts_dir": "Brains/artifacts/blueprint_genesis",
+  "id": "blueprint_genesis",
+  "module": "Brains/blueprint_genesis.py",
+  "name": "Blueprint Genesis",
+  "parent": "FABRICA_ULTIMA_M001",
+  "role": "genesis lineage \u2014 composite brain inside the one root"
+ },
+ "custody_locations": [
+  {
+   "exists": true,
+   "path": "C:/Users/iamhu/BlueprintGenesisRootBrain-R025"
+  },
+  {
+   "exists": true,
+   "path": "R:/BlueprintGenesis"
+  },
+  {
+   "exists": true,
+   "path": "R:/Blueprint_Genesis_Root_Recovery"
+  },
+  {
+   "exists": true,
+   "path": "R:/ROOT_GENESIS_RECOVERY_STAGING_NONCANONICAL"
+  }
+ ],
+ "materialized": [
+  {
+   "bytes": 435,
+   "path": "Brains/artifacts/blueprint_genesis/R025/app.manifest",
+   "sha256": "abfd62048d2544daa73dc5bdfaf9b783063f1742cb66c53aac0dbdae23ad25f4",
+   "source": "C:/Users/iamhu/BlueprintGenesisRootBrain-R025/app.manifest"
+  },
+  {
+   "bytes": 694,
+   "path": "Brains/artifacts/blueprint_genesis/R025/R025_APPLICATION_CONFIG.json",
+   "sha256": "e5bd2b2ec5de16d95301726bdae814186b29b35bbfaee684f9e9c877d7ac6786",
+   "source": "C:/Users/iamhu/BlueprintGenesisRootBrain-R025/R025_APPLICATION_CONFIG.json"
+  },
+  {
+   "bytes": 510,
+   "path": "Brains/artifacts/blueprint_genesis/R025/R025_COMPLETION_MARKER.json",
+   "sha256": "4b384b848c0f37e9f7046d8b102b71bf1b12b88f9a0d6ddfeed69f15bd2cae1b",
+   "source": "C:/Users/iamhu/BlueprintGenesisRootBrain-R025/R025_COMPLETION_MARKER.json"
+  },
+  {
+   "bytes": 1609,
+   "path": "Brains/artifacts/blueprint_genesis/R025/R025_INSTALLATION_OWNER.json",
+   "sha256": "99932e05af0afa3c0e74c5b13259859a55ca415a3f4c934fb1da028f110f4678",
+   "source": "C:/Users/iamhu/BlueprintGenesisRootBrain-R025/R025_INSTALLATION_OWNER.json"
+  },
+  {
+   "bytes": 756,
+   "path": "Brains/artifacts/blueprint_genesis/R025/R025_INSTALLATION_RECEIPT.json",
+   "sha256": "448c10d76608a9a28663d9a1b57f5cc051c2cedad764a0c80c89aff1b32f84e9",
+   "source": "C:/Users/iamhu/BlueprintGenesisRootBrain-R025/R025_INSTALLATION_RECEIPT.json"
+  },
+  {
+   "bytes": 1158,
+   "path": "Brains/artifacts/blueprint_genesis/R025/R025_INSTALLATION_TRANSACTION.json",
+   "sha256": "bbebd1160f109d2227d6c6e8fce68cf2d46b75b763983719cd37bc3f17a2e791",
+   "source": "C:/Users/iamhu/BlueprintGenesisRootBrain-R025/R025_INSTALLATION_TRANSACTION.json"
+  },
+  {
+   "bytes": 1337,
+   "path": "Brains/artifacts/blueprint_genesis/R025/R025_RELEASE_MANIFEST.json",
+   "sha256": "a3a329c168f9fb83821966bd6f25934a29f1a7aa6be97b237466d077e9b76a64",
+   "source": "C:/Users/iamhu/BlueprintGenesisRootBrain-R025/R025_RELEASE_MANIFEST.json"
+  },
+  {
+   "bytes": 1077,
+   "path": "Brains/artifacts/blueprint_genesis/R025/R025_SOURCE_PROVENANCE.json",
+   "sha256": "23c67fac9f34466b4820f219b8cf104d532f2d2302c8f88676a04ff9d16eed98",
+   "source": "C:/Users/iamhu/BlueprintGenesisRootBrain-R025/R025_SOURCE_PROVENANCE.json"
+  },
+  {
+   "bytes": 735,
+   "path": "Brains/artifacts/blueprint_genesis/R025/state/R025_APP_STATE.json",
+   "sha256": "509505dc021cd34195e388144a010a5c7ba931503ac4ebea4e920d510229e287",
+   "source": "C:/Users/iamhu/BlueprintGenesisRootBrain-R025/state/R025_APP_STATE.json"
+  }
+ ],
+ "materialized_bytes": 8311,
+ "materialized_count": 9,
+ "schema": "fu_brain_catalog_v1",
+ "skipped": [],
+ "unlisted_copies": []
+}

@@ -1,0 +1,16 @@
+{
+  "branding_hashes_verified": true,
+  "branding_source": "C:\\Users\\iamhu\\OpenClaw\\Blueprint_Genesis_Root_Brain\\branding",
+  "compiler": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+  "compiler_sha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+  "git_repository": "UNAVAILABLE_AT_WORKSPACE_ROOT",
+  "release_manifest_sha256": "a3a329c168f9fb83821966bd6f25934a29f1a7aa6be97b237466d077e9b76a64",
+  "schema": "PB_R025_SOURCE_PROVENANCE_V1",
+  "source_digests": {
+    "RootApplication.cs": "3c11eba77515d295ba0c160a5cbb7f739198b236aea4ba237dd4ce716db4005a",
+    "app.manifest": "abfd62048d2544daa73dc5bdfaf9b783063f1742cb66c53aac0dbdae23ad25f4",
+    "build_r025.py": "388d55ce21ab96465ceb1c8f9367db24a4d8a4fe183d68432605e9863cbf78c7",
+    "r025_installer.py": "10dcd959765be99334f657f0460dc691b46ade25d38d4434136502e431728e7e"
+  },
+  "source_root": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-11\\global-architecture-currentness-and-evolution-reconciliation\\BLUEPRINT_GENESIS_R025_ROOT_APPLICATION_CANDIDATE"
+}

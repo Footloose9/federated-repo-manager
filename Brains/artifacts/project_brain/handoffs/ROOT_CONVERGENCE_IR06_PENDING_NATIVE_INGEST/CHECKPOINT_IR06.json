@@ -1,0 +1,67 @@
+{
+  "schema": "BLUEPRINT_GENESIS_ROOT_CONVERGENCE_IR06_HANDOFF_CHECKPOINT_V1",
+  "date_local": "2026-10-22",
+  "local_workspace": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-22\\ROOT_CONVERGENCE_IR06_REGISTRAR_BLOCKER_HANDOFF_ISOLATED",
+  "disposition": "LOCAL_DURABLE_HANDOFF_PREPARED_NATIVE_ROOT_INGEST_BLOCKED",
+  "local_reference_id": "ROOT_CONVERGENCE_IR06_REGISTRAR_BLOCKER_HANDOFF",
+  "local_reference_id_is_brain_issued": false,
+  "primary_sources": [
+    {
+      "kind": "SOURCE_R028_EVIDENCE",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-21\\HF_PB_CONVERGENCE_R028_DEEP_LEDGER_HISTORY_ISOLATED",
+      "status": "SEALED_LOCAL_PENDING_LOCAL_INGEST"
+    },
+    {
+      "kind": "S4_ISOLATED_STORAGE",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-22\\PB_WORKER_CONTINUITY_BRIDGE_R009S4_ASSOCIATION_RECOVERY_ISOLATED",
+      "status": "ISOLATED_FUNCTIONAL_RECOVERY_ONLY"
+    },
+    {
+      "kind": "IR04_INDEPENDENT_SECURITY_REVIEW",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-22\\PB_WORKER_CONTINUITY_BRIDGE_R009S2_IR04_INDEPENDENT_SECURITY_REVIEW_ISOLATED",
+      "status": "NO_GO_BOUNDED_OWNER_LOCAL_PILOT"
+    },
+    {
+      "kind": "IR05_ROOT_FIRST_AUTHORITY_CENSUS",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-22\\PB_WORKER_CONTINUITY_IR05_NATIVE_AUTHORITY_CENSUS_ISOLATED",
+      "status": "REFER_TO_FULL_RECORD"
+    },
+    {
+      "kind": "ORIGINAL_ROOT_STAGE_B_R002_CANDIDATE",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-16\\blueprint-genesis-root-operational-integration-r001\\P0_STAGE_B_R002_CANDIDATE",
+      "status": "EXACT_HUMAN_PREREQUISITE_REQUIRED"
+    }
+  ],
+  "project_brain_epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+  "project_brain_status": "CURRENT_STORE_MATCHED_READ_ONLY",
+  "original_root_stage_b_currentness": "NOT_ESTABLISHED",
+  "root_genesis_stage_b_prerequisite": "EXACT_HUMAN_PREREQUISITE_REQUIRED",
+  "IR04_disposition": "NO_GO_BOUNDED_OWNER_LOCAL_PILOT",
+  "R028_disposition": "SEALED_LOCAL_PENDING_LOCAL_INGEST",
+  "R028_files_verified": 2245,
+  "prohibited_effects": [
+    "Root Founder first admission",
+    "raw key reads",
+    "fabricated witness",
+    "canonical ProjectBrainStore write",
+    "native registrar admission",
+    "R029 RPC",
+    "paid provider calls"
+  ],
+  "next_worker": "EXISTING_ORIGINAL_ROOT_CONVERGENCE_INITIALIZATION_WORKER",
+  "next_step": "OWNER_LOCAL_STAGE_B_WITNESS_LOADED_CODE_CUSTODY_REAL_HUMAN_GATE",
+  "post_root_step": "SEPARATE_SCOPED_WARO_QUALIFICATION_THEN_R028_NATIVE_QUARANTINE_WORK_ID_RECEIPT_AND_INDEPENDENT_READBACK",
+  "must_report_blocker_if_no_native_interface": true,
+  "human_message_bus_required": false,
+  "brain_intake_receipt": null,
+  "brain_native_work_id": null,
+  "canonically_durable": false,
+  "file_bundle_members": [
+    "ROOT_INITIALIZATION_WORKER_HANDOFF.md",
+    "ROOT_WORKER_PASTE_PROMPT.txt",
+    "ROOT_NATIVE_DEPENDENCY_RECEIPT.json",
+    "CHECKPOINT_IR06.json",
+    "seal_ir06.mjs"
+  ],
+  "no_authority_granted": true
+}

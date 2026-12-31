@@ -1,0 +1,79 @@
+{
+    "schema":  "R121_GITHUB_ONLY_METADATA_SNAPSHOT_V1",
+    "captured_utc":  "2026-10-21T08:24:37.0007772Z",
+    "repo":  "Footloose9/soho-brain",
+    "source_kind":  "ONE_TIME_GITHUB_API_RESOURCE_NOT_ROOT_CONTROL",
+    "login_identity_verified_but_token_not_exposed":  true,
+    "repo_private_if_available":  true,
+    "repo_wiki_feature_if_available":  false,
+    "repo_discussions_feature_if_available":  false,
+    "repo_pages_feature_if_available":  false,
+    "release_asset_count":  0,
+    "release_asset_payloads_downloaded":  false,
+    "issue_pr_timeline_and_per_review_bodies_not_yet_individually_archived":  true,
+    "github_actions_artifact_payloads_downloaded":  false,
+    "github_wiki_git_contents_not_yet_archived":  true,
+    "endpoints":  [
+                      {
+                          "file":  "repository.json",
+                          "status":  "EXPORTED",
+                          "exit_code":  0,
+                          "sha256":  "6398070067365A9F27FE6C8D441CDC1BBBF9D5EBD6A6F030750241EFE8CDD7BB",
+                          "items":  1,
+                          "bytes":  5708
+                      },
+                      {
+                          "file":  "issues_all.json",
+                          "status":  "UNAVAILABLE_OR_API_ERROR",
+                          "exit_code":  1,
+                          "sha256":  "",
+                          "items":  null,
+                          "bytes":  0
+                      },
+                      {
+                          "file":  "pull_requests_all.json",
+                          "status":  "UNAVAILABLE_OR_API_ERROR",
+                          "exit_code":  1,
+                          "sha256":  "",
+                          "items":  null,
+                          "bytes":  0
+                      },
+                      {
+                          "file":  "issue_comments_all.json",
+                          "status":  "UNAVAILABLE_OR_API_ERROR",
+                          "exit_code":  1,
+                          "sha256":  "",
+                          "items":  null,
+                          "bytes":  0
+                      },
+                      {
+                          "file":  "pull_review_comments_all.json",
+                          "status":  "UNAVAILABLE_OR_API_ERROR",
+                          "exit_code":  1,
+                          "sha256":  "",
+                          "items":  null,
+                          "bytes":  0
+                      },
+                      {
+                          "file":  "releases_all.json",
+                          "status":  "UNAVAILABLE_OR_API_ERROR",
+                          "exit_code":  1,
+                          "sha256":  "",
+                          "items":  null,
+                          "bytes":  0
+                      },
+                      {
+                          "file":  "actions_artifacts_page1.json",
+                          "status":  "EXPORTED",
+                          "exit_code":  0,
+                          "sha256":  "244563F989470892C537C9A4622920AF0D228EE4528F7D00C64A06D6CD95856C",
+                          "items":  0,
+                          "bytes":  32
+                      }
+                  ],
+    "verified_offdevice_metadata_file_pairs":  7,
+    "token_or_password_data_exported":  false,
+    "external_account_data_used_as_runtime_authority":  false,
+    "project_brain_or_original_root_modified":  false,
+    "disposition":  "ONE_TIME_GITHUB_REPOSITORY_METADATA_AND_DISCUSSION_INDEX_SNAPSHOT"
+}

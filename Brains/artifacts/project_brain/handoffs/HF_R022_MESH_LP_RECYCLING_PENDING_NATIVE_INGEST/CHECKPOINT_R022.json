@@ -1,0 +1,114 @@
+{
+  "schema": "BLUEPRINT_GENESIS_HF_PERSONAL_XRPL_R022_FULL_MESH_LP_RECYCLING_CHECKPOINT_V1",
+  "date_local": "2026-10-23",
+  "workspace": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-23\\HF_PERSONAL_BOT_R022_MESH_LIQUIDITY_MINING_RECOVERY_ISOLATED",
+  "disposition": "HISTORICAL_CORE45_AND_SCOPED_236_POOL_SOURCE_INDEX_BUILT_SYNTHETIC_LP_HARVEST_MECHANICS_PASS_ROOT_NATIVE_INGEST_AND_LIVE_QUALIFICATION_PENDING",
+  "source_lineage": {
+    "R020_manifest_sha256": "D165D302527B23284508E002397DA64C4F0165100118C91AE7FD9990044516B0",
+    "R018_manifest_sha256": "A1F45E5BA71A58A6F04A40BB11C78B4DABAD2287D6F645729381C3D58A75F6B9",
+    "R028_manifest_sha256": "C603FC7F8CCF3BF404B313520E8B0969849157E204FDFDF997DDFA893663C5EC",
+    "legacy_file_manifest_library_id": "libfile_cffbcb3b60388191a0fbed3f4ed41560",
+    "DMT_closed_handoff_library_id": "libfile_0925a16e228081919ef4710d837a1a55",
+    "old_mesh_simulator_original_sha256": "A3201DD6BD2B477D90BB66DCBB16B165B17DAB5C3ABC22C824FA7858EE286DCD",
+    "old_formal_mesh_model_original_sha256": "77D65842BF0CA7E11257C903E6729A14DB58CD1177F300D335714F0AFD0E4323",
+    "legacy_original_bytes_qualified_here": false
+  },
+  "graph": {
+    "issued_asset_registry_hist_R015": 55,
+    "Core10_exact_identity_nodes": 10,
+    "K10_declared_unordered_edges": 45,
+    "R015_core_pairs_with_two_profile_association": 45,
+    "R015_core_pair_pool_object_state_verified_all": false,
+    "R015_bounded_AMM_accounts": 137,
+    "R015_AMM_two_profile_refs": 129,
+    "R015_AMM_one_profile_refs": 8,
+    "R010_historical_positive_LP_AMM_accounts": 155,
+    "R010_pair_identity_unresolved": 61,
+    "R017_historical_AMM_pools": 40,
+    "historical_union_distinct_pool_accounts": 236,
+    "explicit_exact_pool_pair_accounts_in_scoped_inputs": 113,
+    "accounts_needing_pair_proof": 123,
+    "historical_pins": [
+      107795993,
+      107803064
+    ],
+    "simultaneously_current_global_graph_qualified": false,
+    "current_execution_qualified": false,
+    "historical_Phase5_217_pool_claim_verified_here": false
+  },
+  "liquidity_mining_user_intent": {
+    "strategy_label": "MESH_LP_INVENTORY_RECYCLING",
+    "actions": [
+      "price_relative_selection",
+      "single_asset_AMMDeposit",
+      "LP_share_holding",
+      "later_external_AMM_DEX_effects",
+      "single_asset_AMMWithdraw",
+      "DEX_ladder_orders_and_fills",
+      "cross_asset_wallet_recycling",
+      "other_pool_single_deposit"
+    ],
+    "direct_counterasset_received_on_deposit": false,
+    "LP_token_issued_on_deposit": true,
+    "LP_withdrawal_needed_for_spendable_asset": true,
+    "other_AMM_automatically_changed": false,
+    "UI_XMagnetic_view_ratio_requires_ledger_corroboration": true,
+    "realized_token_gain_proven": false
+  },
+  "historical_event_sources": {
+    "R026_AMMDeposit_transactions": 11,
+    "R026_AMMWithdraw_transactions": 6,
+    "R026_AMMCreate_transactions": 1,
+    "R026_AMMVote_transactions": 1,
+    "R028_LP_precision_cases": 13,
+    "exact_LP_full_supply_reconciled": false,
+    "full_AMM_history_constructed": false
+  },
+  "executed_tests": {
+    "R022_local_tests": "25/25_PASS",
+    "R022_initiator_first_test_attempt": "24/25_TEST_FIXTURE_ONLY_ERROR_REPAIRED",
+    "R022_test_log_sha256": "844C28F55A1466625C9F317AF7D7D19C58339E8C215C2A6ED7A2697C3BA8B164",
+    "independent_source_algebra_review": "PASS_SCOPED_HISTORICAL_GRAPH_REPRODUCIBILITY",
+    "synthetic_recycling_events": 7,
+    "exact_real_XRPL_LP_mint_burn_parity": false,
+    "live_execution_authorized": false,
+    "independent_external_security_review": false,
+    "real_historical_backtest_profitability_claim": false
+  },
+  "source_files": [
+    "R022_HISTORICAL_MESH_GRAPH.json",
+    "R022_INDEPENDENT_READONLY_REVIEW.json",
+    "R022_SYNTHETIC_RECYCLING_CAUSAL_TRACE.json",
+    "R022_LEGACY_RESEARCH_RECOVERY_INDEX.json",
+    "R022_LOCAL_SOURCE_NAME_CENSUS.json",
+    "r022_graph.py",
+    "r022_liquidity_strategy_kernel.py",
+    "r022_demo.py",
+    "test_r022_mesh_actions.py",
+    "R022_FINAL_TEST_LOG.txt",
+    "R022_FINAL_TEST_RECEIPT.json",
+    "R022_CONVERGENCE_AND_STRATEGY_REPORT.md",
+    "R023_LEDGER_EVENT_REPLAY_AND_FULL_GRAPH_HANDOFF.md"
+  ],
+  "next_worker": "R023_HISTORICAL_LEDGER_EFFECT_REPLAY_AND_PRIOR_SIMULATOR_BYTE_RECOVERY",
+  "next_actions": [
+    "original_DMT_model_byte_recovery",
+    "R026_historical_deposit_withdraw_metadata_replay",
+    "exact_AMM_objects_for_45_K10_pairs",
+    "R010_R015_pool_identity_reconciliation",
+    "event_sourced_inventory_and_delta_I_attribution",
+    "fresh_scoped_Human_Gate_for_live_readonly_observation_if_required"
+  ],
+  "state_effects": {
+    "canonical_Root_Store_mutations": 0,
+    "public_RPC_requests": 0,
+    "wallet_or_key_access": 0,
+    "signed_transactions": 0,
+    "submitted_transactions": 0,
+    "paid_API_calls": 0,
+    "capital_moved": 0
+  },
+  "canonical_Brain_work_id": null,
+  "canonical_Brain_registration_receipt": null,
+  "status": "SEALED_LOCAL_PENDING_MANIFEST_VERIFY_NOT_ROOT_ADMITTED"
+}

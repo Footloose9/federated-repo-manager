@@ -7,7 +7,8 @@ repository-root modules under a ``root.`` prefix, and the historical work lives
 in other directories — but none of those is a second root:
 
   * Project Brain, Blueprint Genesis and the Root Brain work are composite
-    brains inside the one root;
+    brains inside the one root — declared in the ``Brains/`` package, which this
+    module reads so the declaration and the modules cannot disagree;
   * the subsystem weaves, faculties and their threads are its inner weaves
     (a weave within a weave);
   * the archive, mirror and work locations recorded by the census are custody
@@ -28,6 +29,8 @@ import sqlite3
 import time
 from pathlib import Path
 
+from Brains import BRAINS
+
 ENGINE = "SOVEREIGN_ONE_ROOT_R001"
 SCHEMA = "fu_one_root_v1"
 SNAP_NAME = "one_root.json"
@@ -47,52 +50,10 @@ ROOT_STATEMENT = (
     "separate roots. Fabrica Ultima brings it all together — a weave within a weave."
 )
 
-# The named composite brains inside the one root. Each entry's parent is the root; none is
-# sovereign. Locations are observed for existence only (never walked: some hold >500k files).
-COMPOSITE_BRAINS = (
-    {
-        "id": "project_brain",
-        "name": "Project Brain",
-        "role": "constituent project-brain lineage — composite brain inside the one root",
-        "locations": (
-            "C:/Users/iamhu/Documents/ChatGPT/Project Brain — Constituent Engineering",
-            "C:/Users/iamhu/Documents/ProjectBrain",
-            "C:/Users/iamhu/.project-brain",
-        ),
-        "repo_evidence": (
-            "engine_state/root_brain_catalog_batch1.json",
-            "Knowledge/R281_ESTATE_ASSIMILATION_SCOPE_DRAFT_20261228.md",
-        ),
-    },
-    {
-        "id": "blueprint_genesis",
-        "name": "Blueprint Genesis",
-        "role": "genesis lineage — composite brain inside the one root",
-        "locations": (
-            "C:/Users/iamhu/BlueprintGenesisRootBrain-R025",
-            "R:/BlueprintGenesis",
-            "R:/Blueprint_Genesis_Root_Recovery",
-            "R:/ROOT_GENESIS_RECOVERY_STAGING_NONCANONICAL",
-        ),
-        "repo_evidence": (
-            "engine_state/estate_assimilation_manifest_batch2_genesis_recovery.json",
-            "Knowledge/LIVING_BLUEPRINT_GENEALOGY_R150_20261218.md",
-        ),
-    },
-    {
-        "id": "root_brain_work",
-        "name": "Root Brain work",
-        "role": "owner-local Root Brain work lineage — composite brain inside the one root",
-        "locations": (
-            "C:/Users/iamhu/Documents/ChatGPT/Root Brain",
-            "C:/Users/iamhu/Documents/RootBrainLocalGit",
-        ),
-        "repo_evidence": (
-            "engine_state/estate_assimilation_manifest_batch1_root_brain.json",
-            "engine_state/root_brain_catalog_batch1.json",
-        ),
-    },
-)
+# The named composite brains come from the Brains/ package: each entry's parent is the
+# root; none is sovereign. Locations are observed for existence only (never walked:
+# some hold >500k files).
+
 
 # Location families for the census `root` labels: (family id, label, prefixes).
 # The census calls every walked path a "root"; these families classify those labels as
@@ -278,18 +239,20 @@ def _location_families(base: Path, labels):
 
 def _composite_entries(base: Path):
     entries = []
-    for spec in COMPOSITE_BRAINS:
+    for spec in BRAINS:
         locs = []
-        for raw in spec["locations"]:
+        for raw in spec.locations:
             try:
                 exists = os.path.exists(raw)
             except OSError:
                 exists = False
             locs.append({"path": _norm_path(raw), "exists": bool(exists)})
-        evidence = [{"path": rel, "exists": (base / rel).is_file()} for rel in spec["repo_evidence"]]
+        evidence = [{"path": rel, "exists": (base / rel).is_file()} for rel in spec.repo_evidence]
         entries.append({
-            "id": spec["id"], "name": spec["name"], "kind": "composite_brain",
-            "role": spec["role"], "parent": ROOT_ID, "sovereign": False, "within_root": True,
+            "id": spec.id, "name": spec.name, "kind": "composite_brain",
+            "role": spec.role, "parent": ROOT_ID, "sovereign": False, "within_root": True,
+            "module": spec.module_rel,
+            "module_present": (base / spec.module_rel).is_file(),
             "locations": locs, "repo_evidence": evidence,
             "basis_present": bool(any(l["exists"] for l in locs) or any(e["exists"] for e in evidence)),
         })
@@ -371,10 +334,11 @@ def _checks(base: Path, root: dict, composite: list, inner: dict, families: list
         and all(x.get("sovereign") is False for x in seeds[1:])
     )
     composite_ok = bool(
-        len(composite) == len(COMPOSITE_BRAINS)
+        len(composite) == len(BRAINS)
         and all(b.get("parent") == ROOT_ID and b.get("sovereign") is False for b in composite)
         and all(b.get("basis_present") for b in composite)
     )
+    modules_ok = bool(all(b.get("module_present") for b in composite))
     tiers_total = sum((inner.get("threads") or {}).get("by_tier", {}).values())
     inner_ok = bool(
         len(inner.get("subsystems") or []) > 0
@@ -403,6 +367,7 @@ def _checks(base: Path, root: dict, composite: list, inner: dict, families: list
     return {
         "one_sovereign_root": one_sovereign,
         "composite_brains_under_root": composite_ok,
+        "composite_brain_modules_in_tree": modules_ok,
         "inner_weaves_under_root": inner_ok,
         "location_families_of_one_root": families_ok,
         "one_state_home": home_ok,

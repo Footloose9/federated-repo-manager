@@ -44,3 +44,7 @@ def _ensure_temproot() -> None:
 
 
 _ensure_temproot()
+
+# Brains/artifacts/** are verbatim custody copies of historical lineage material (some of
+# them historical test scripts); they are evidence, not this repository's tests.
+collect_ignore_glob = ["Brains/artifacts/*"]

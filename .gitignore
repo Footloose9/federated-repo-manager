@@ -54,3 +54,7 @@ Scripts/Get-OpenRouterHermesCredential.ps1
 # Generated weave viewer copies (engine_state/bundle.py writes these at the repo root each refresh)
 bundle.json
 weave_viewer.html
+
+# Composite-brain materialised artifacts: verbatim custody copies, kept even when their
+# extension is otherwise ignored (*.log, *.jsonl, *.db).
+!Brains/artifacts/**

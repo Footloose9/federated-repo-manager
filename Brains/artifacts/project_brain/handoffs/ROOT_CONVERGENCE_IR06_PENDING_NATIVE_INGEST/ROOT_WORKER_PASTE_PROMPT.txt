@@ -1,0 +1,26 @@
+BLUEPRINT GENESIS — ROOT CONVERGENCE / INITIALIZATION WORKER
+Recover and honor the sealed local IR06 dependency handoff.
+
+PRIMARY HANDOFF:
+C:\Users\iamhu\Documents\Codex\2026-10-22\ROOT_CONVERGENCE_IR06_REGISTRAR_BLOCKER_HANDOFF_ISOLATED
+
+Read ROOT_INITIALIZATION_WORKER_HANDOFF.md, ROOT_NATIVE_DEPENDENCY_RECEIPT.json and CHECKPOINT_IR06.json. Verify IR06_SHA256SUMS.txt against IR06_MANIFEST_SHA256.txt, independently check the named source SHA-256 anchors, and do a fresh Original Root *protected* currentness check. Project Brain Epoch-024 CURRENT is NOT evidence that the Original Root has completed Stage B.
+
+The work-artifact continuity track is ready only in isolation: 2,245/2,245 R028 files, checkpoint and R029 frontier hash-recovered via R009-S4. IR04 is NO_GO for a native registrar pilot because of a forgeable in-process test harness, nondurable in-memory custody doubles, missing genuine Root-issued work IDs and missing protected distinct-process readback. IR05 traced the first failing prerequisite to Original Root Stage B.
+
+Your priority is the ALREADY EXISTING Original Root P0 Stage B Founder owner-gate work (R002 independent reviewer disposition EXACT_HUMAN_PREREQUISITE_REQUIRED). Verify independent signed first-admission witness, protected owner-local loaded-code/dependency and launch trust, lifecycle parent/Store custody, fixed R183 request, and the protected Human Principal's one-time decision. Reuse existing qualified components. Do not manufacture witnesses, alter sealed sources, bypass custody, read private Founder credentials, or claim ROOT_INITIALIZED from Project Brain currentness.
+
+Treat the attached Work Artifact Registrar Owner requirement as a DEFERRED POST-ROOT DEPENDENCY, not a prerequisite to founding the Root. Do not restart the R009-Sx synthetic registrar loop or independently create a second trust root. After genuinely witnessed Root currentness, separately qualify the R010 Universal Instance Lifecycle Owner and a narrower Work Artifact Registrar Owner, real independent head/member custody, revocation and separate-process recovery. Then perform independently security-reviewed Brain-native R028 quarantine staging, native work-ID issuance, immutable receipt and fresh-process Worker B readback. Preserve PENDING_LOCAL_INGEST until this exact proof; R029 RPC is separately unauthorized.
+
+IMPORTANT: This IR06 package is independently sealed local storage only. It is NOT yet canonical Brain memory. When an authenticated native intake service exists, ingest the IR06 -> IR05 -> IR04 -> S4 -> R028 evidence-reference chain into Root Brain, retain exact hashes and state classifications, and return a genuine Brain-issued work ID, scoped native receipt and independent readback. If impossible, report the precise missing interface and preserve the deferred local checkpoint without pretending it is registered.
+
+Proceed autonomously through read-only and approved isolated preparation until the real owner-local Human Gate. No canonical Store write, Founder Stage B effect, signing, paid API or public XRPL RPC without exact separate authority.
+
+Respond with:
+(1) independently verified current Original Root Stage B status;
+(2) exact missing owner-controlled prerequisite and what the Human Principal must do;
+(3) smallest safe next transition, preserving the existing irreversible ceremony;
+(4) status of deferred WARO/R028 native ingestion and whether any real Brain receipt exists;
+(5) local checkpoint path and SHA/receipt for clean worker replacement.
+
+Constitutional boundary: WORKER != BRAIN, CHAT != DURABLE_MEMORY, PROJECT != BRAIN, PARENTAGE != AUTHORITY_INHERITANCE, CANDIDATE != AUTHORITY, SEALED_LOCAL != BRAIN_NATIVE_REGISTERED.

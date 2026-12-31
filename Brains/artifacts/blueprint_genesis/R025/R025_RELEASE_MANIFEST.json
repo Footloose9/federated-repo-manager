@@ -1,0 +1,32 @@
+{
+  "application_id": "PB_APPLICATION:BLUEPRINT_GENESIS_ROOT:R025",
+  "artifacts": [
+    {
+      "name": "BlueprintGenesisRootBrain.exe",
+      "sha256": "d0b75bc85096495727f461bf526d95e5ef4b71744e2c0a35764fcbb286ff8d23"
+    },
+    {
+      "name": "Blueprint_Genesis_Root_Brain.ico",
+      "sha256": "a4cbfed031b9ff5571cf01d1e2d54e3a75268a5e99dc3b9767185f7e55214f8c"
+    },
+    {
+      "name": "Blueprint_Genesis_Root_Brain.png",
+      "sha256": "390619010cddfb949544d8e7533c315b8207be26a30dd6b94620e470ef2a25c4"
+    },
+    {
+      "name": "app.manifest",
+      "sha256": "abfd62048d2544daa73dc5bdfaf9b783063f1742cb66c53aac0dbdae23ad25f4"
+    }
+  ],
+  "installation_model": "UNPACKAGED_PER_USER_PROFILE_ROOT",
+  "package_id": "PB_EVIDENCE:BLUEPRINT_GENESIS:R025:ROOT_APPLICATION:2026-10-18",
+  "runtime_dependency": "WINDOWS_NET_FRAMEWORK_4_FULL",
+  "schema": "PB_R025_RELEASE_MANIFEST_V1",
+  "source_digests": {
+    "RootApplication.cs": "3c11eba77515d295ba0c160a5cbb7f739198b236aea4ba237dd4ce716db4005a",
+    "app.manifest": "abfd62048d2544daa73dc5bdfaf9b783063f1742cb66c53aac0dbdae23ad25f4",
+    "build_r025.py": "388d55ce21ab96465ceb1c8f9367db24a4d8a4fe183d68432605e9863cbf78c7",
+    "r025_installer.py": "10dcd959765be99334f657f0460dc691b46ade25d38d4434136502e431728e7e"
+  },
+  "version": "0.25.0"
+}

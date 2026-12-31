@@ -1,0 +1,9 @@
+BLUEPRINT GENESIS IR06 - NONCANONICAL LOCAL HANDOFF
+
+This folder is a sealed local continuity package, not the sovereign Root Brain Store, not a native work item, not a registered artifact, not a Human Gate, and not an owner authority grant.
+
+The Root initialization worker must verify IR06_SHA256SUMS.txt and IR06_MANIFEST_SHA256.txt, inspect ROOT_INITIALIZATION_WORKER_HANDOFF.md, and perform a new independently authenticated Original Root Stage B currentness check.
+
+The local handoff mirror at C:\Users\iamhu\Documents\ProjectBrain\handoffs\ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST is only a secondary filesystem copy, not native Brain state. The original IR06 package and mirror remain PENDING_LOCAL_INGEST until a trusted Root service issues an immutable receipt, native ID and fresh-process readback.
+
+No private keys, passphrases, Founder witness, production credential or protected Store contents are in this package. No protected effects are authorized.

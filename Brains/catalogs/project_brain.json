@@ -1,0 +1,277 @@
+{
+ "brain": {
+  "artifacts_dir": "Brains/artifacts/project_brain",
+  "id": "project_brain",
+  "module": "Brains/project_brain.py",
+  "name": "Project Brain",
+  "parent": "FABRICA_ULTIMA_M001",
+  "role": "constituent project-brain lineage \u2014 composite brain inside the one root"
+ },
+ "custody_locations": [
+  {
+   "exists": true,
+   "path": "C:/Users/iamhu/Documents/ChatGPT/Project Brain \u2014 Constituent Engineering"
+  },
+  {
+   "exists": true,
+   "path": "C:/Users/iamhu/Documents/ProjectBrain"
+  },
+  {
+   "exists": true,
+   "path": "C:/Users/iamhu/.project-brain"
+  }
+ ],
+ "materialized": [
+  {
+   "bytes": 2872,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_PERSONAL_BOT_R029_WATCH_ONLY_OBSERVER_PENDING_NATIVE_INGEST.md",
+   "sha256": "72e2a50f31c4ff8c77ec614be015fa899638e1e68f6e7107edb9f88767604cac",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_PERSONAL_BOT_R029_WATCH_ONLY_OBSERVER_PENDING_NATIVE_INGEST.md"
+  },
+  {
+   "bytes": 4980,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/CHECKPOINT_R022.json",
+   "sha256": "abcb288003e92a097eafb37da2cd2178155958ca679378c7f59ff702271d22ff",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/CHECKPOINT_R022.json"
+  },
+  {
+   "bytes": 13643,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_CONVERGENCE_AND_STRATEGY_REPORT.md",
+   "sha256": "753cf42c80120ff0b00a8fa20ac5ba86f6ce79359f39e8d2ad29296588521a6d",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_CONVERGENCE_AND_STRATEGY_REPORT.md"
+  },
+  {
+   "bytes": 1053,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_coprofile_probe.py",
+   "sha256": "7c727444835d05799dfeb773aca797b2cd603621aa45211bd96665f55bceaa57",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_coprofile_probe.py"
+  },
+  {
+   "bytes": 5453,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_demo.py",
+   "sha256": "e3b45ce3e916c3daef7ffd337af09200581f9499d2a14eff69215ad54537aad6",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_demo.py"
+  },
+  {
+   "bytes": 1439,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_evidence_probe.py",
+   "sha256": "a6d4c504bdade23158efc14dcd30bb5367beb3d6c384a3be35009abb94794db6",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_evidence_probe.py"
+  },
+  {
+   "bytes": 3189,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_FINAL_TEST_LOG.txt",
+   "sha256": "844c28f55a1466625c9f317af7d7d19c58339e8c215c2a6ed7a2697c3ba8b164",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_FINAL_TEST_LOG.txt"
+  },
+  {
+   "bytes": 629,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_FINAL_TEST_RECEIPT.json",
+   "sha256": "f102505848c6867cf7066f6932c0fff83765a3dd2d36b3e6f79f0c9885762fdd",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_FINAL_TEST_RECEIPT.json"
+  },
+  {
+   "bytes": 11298,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_graph.py",
+   "sha256": "50518d0c0a25b341aad1418326ed991d042916d867c61747bba74b12f612640f",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_graph.py"
+  },
+  {
+   "bytes": 414717,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_HISTORICAL_MESH_GRAPH.json",
+   "sha256": "621ff1af2c72a022838156aaeb49e2f93798805ca785488253c06a52ffcbec23",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_HISTORICAL_MESH_GRAPH.json"
+  },
+  {
+   "bytes": 5485,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_independent_audit.py",
+   "sha256": "e087aa990943c83d3838bf7b9dc76e00ad4a694186215b56b7ff8101a53df935",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_independent_audit.py"
+  },
+  {
+   "bytes": 1386,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_INDEPENDENT_READONLY_REVIEW.json",
+   "sha256": "ecc7a3b1485134a6c326d8fbfb3d224e46cd5ea065be2c8ed4312258262ff12a",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_INDEPENDENT_READONLY_REVIEW.json"
+  },
+  {
+   "bytes": 3407,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_inventory.py",
+   "sha256": "7d57fa750c238a13c0f6e4f0f32bab27915564ac2e3ecff3ba6511847e92bcae",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_inventory.py"
+  },
+  {
+   "bytes": 3866,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_LEGACY_RESEARCH_RECOVERY_INDEX.json",
+   "sha256": "9634319bc32fae349fc611233bc76a6e3ebfdf87ecbae16e980228e3f5bae2a3",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_LEGACY_RESEARCH_RECOVERY_INDEX.json"
+  },
+  {
+   "bytes": 10141,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_liquidity_strategy_kernel.py",
+   "sha256": "9a936f5bf2497e78dbcb59a47b3b2c7d058c8112a61e0b712dbac0138499b0f8",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_liquidity_strategy_kernel.py"
+  },
+  {
+   "bytes": 125598,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_LOCAL_SOURCE_NAME_CENSUS.json",
+   "sha256": "5c1605898387641b9bdb5eecf4a0f9d98dcc3ca672435ccab136bf4d68063397",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_LOCAL_SOURCE_NAME_CENSUS.json"
+  },
+  {
+   "bytes": 86,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_MANIFEST_SHA256.txt",
+   "sha256": "a60c5374d09851fe6e60ad2e047d37b9c927295b05dfa5d4937db6788e5d76b1",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_MANIFEST_SHA256.txt"
+  },
+  {
+   "bytes": 2074,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_pair_probe.py",
+   "sha256": "0f58f64d91b91de7ce680354627fb8034b989ed6fd01592e3f140b1f66b0b619",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_pair_probe.py"
+  },
+  {
+   "bytes": 1972,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_SHA256SUMS.txt",
+   "sha256": "ada023198741b116fdcdfefc1690c4dd8276dc500972f37442b1d436dc98a4eb",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_SHA256SUMS.txt"
+  },
+  {
+   "bytes": 7879,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_SYNTHETIC_RECYCLING_CAUSAL_TRACE.json",
+   "sha256": "f2169d3043eec3c6fb6cd2af81fce78ecfa8d0104e407ed7f3dd8221f86dfae0",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R022_SYNTHETIC_RECYCLING_CAUSAL_TRACE.json"
+  },
+  {
+   "bytes": 1413,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_test_receipt.py",
+   "sha256": "968e031b57b50d3d16fbf8a73595fbc2fdb8d9ede43ab6b9988653236ca419f9",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/r022_test_receipt.py"
+  },
+  {
+   "bytes": 6452,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R023_LEDGER_EVENT_REPLAY_AND_FULL_GRAPH_HANDOFF.md",
+   "sha256": "c2aadc121bf298b5ca1e2611e19d854e66c40b677fb9b2c67a3afdebc40d5cd6",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/R023_LEDGER_EVENT_REPLAY_AND_FULL_GRAPH_HANDOFF.md"
+  },
+  {
+   "bytes": 2647,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/seal_r022.mjs",
+   "sha256": "59816ff5d54c015dd74d7570ab000194a364863f4615000915fcf69e5d834570",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/seal_r022.mjs"
+  },
+  {
+   "bytes": 8740,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/test_r022_mesh_actions.py",
+   "sha256": "9a91d0be5991eaddd238c234be36e9756bab8ba36c96e2bbe360e38e3d442a3a",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R022_MESH_LP_RECYCLING_PENDING_NATIVE_INGEST/test_r022_mesh_actions.py"
+  },
+  {
+   "bytes": 1766,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R023A_WALLET_FORENSICS_PEND_NATIVE_INGEST.md",
+   "sha256": "eb21725540b6738e7d1ca7e3d44061e14e336d3e2d089db72798d5721c17835f",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R023A_WALLET_FORENSICS_PEND_NATIVE_INGEST.md"
+  },
+  {
+   "bytes": 1463,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R024_ORIGIN_TIMELINE_PENDING_NATIVE_INGEST.md",
+   "sha256": "be26259c93cae6ae3c8d345684191f7c8a16853943c8ab5104fe42a0cd39d43e",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R024_ORIGIN_TIMELINE_PENDING_NATIVE_INGEST.md"
+  },
+  {
+   "bytes": 1780,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R024_XRP_WALLET_CONTROL_PENDING_NATIVE_INGEST.md",
+   "sha256": "addda38fc0398b61baac53edf7f3a81e75439012144f782bc13355bc3885c33b",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R024_XRP_WALLET_CONTROL_PENDING_NATIVE_INGEST.md"
+  },
+  {
+   "bytes": 2361,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R026_SOURCE_VERIFIED_WALLET_CAUSAL_REPLAY_PENDING_NATIVE_INGEST.md",
+   "sha256": "bc70697bfea1cc0a38649f4115b6ced444db19ccf3ef27f458ee892aad1a15f2",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R026_SOURCE_VERIFIED_WALLET_CAUSAL_REPLAY_PENDING_NATIVE_INGEST.md"
+  },
+  {
+   "bytes": 2536,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R027_DISCORD_DESIGN_INTENT_LEDGER_XMAGNETIC_PENDING_NATIVE_INGEST.md",
+   "sha256": "bb051dfcf9309bd18d9906f0b9d8b82df43376ed1b484763f22f1f4a1a87e7c2",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R027_DISCORD_DESIGN_INTENT_LEDGER_XMAGNETIC_PENDING_NATIVE_INGEST.md"
+  },
+  {
+   "bytes": 1969,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R028_PERSONAL_BOT_XRP_PORTFOLIO_SHADOW_PENDING_NATIVE_INGEST.md",
+   "sha256": "d5cd69500982e06eb397bf86d6a196f062e92dfee210fa355073d969f060bf94",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R028_PERSONAL_BOT_XRP_PORTFOLIO_SHADOW_PENDING_NATIVE_INGEST.md"
+  },
+  {
+   "bytes": 2803,
+   "path": "Brains/artifacts/project_brain/handoffs/HF_R030_WALLET_MESH_OBSERVER_CHAT_BOUNDARY_PENDING_NATIVE_INGEST.md",
+   "sha256": "d51afa41e3791c77307746649da0f29cb0aa5a8df047502caf84e78834109632",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/HF_R030_WALLET_MESH_OBSERVER_CHAT_BOUNDARY_PENDING_NATIVE_INGEST.md"
+  },
+  {
+   "bytes": 3013,
+   "path": "Brains/artifacts/project_brain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/CHECKPOINT_IR06.json",
+   "sha256": "c0e6389e219ceb9ba78ffc56d1bcec6684d33fbf1b8c7d042b26fdbb9cd23eff",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/CHECKPOINT_IR06.json"
+  },
+  {
+   "bytes": 86,
+   "path": "Brains/artifacts/project_brain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/IR06_MANIFEST_SHA256.txt",
+   "sha256": "7b0e0b8603377e32568a51b6880a22388447057752ed66ea3621bbcbdff61cdb",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/IR06_MANIFEST_SHA256.txt"
+  },
+  {
+   "bytes": 569,
+   "path": "Brains/artifacts/project_brain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/IR06_SHA256SUMS.txt",
+   "sha256": "3d17c8a6f296ae9873990e094db159831bc66d8723e63e15929641b48d27d331",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/IR06_SHA256SUMS.txt"
+  },
+  {
+   "bytes": 968,
+   "path": "Brains/artifacts/project_brain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/LOCAL_STAGING_NOT_BRAIN_NATIVE.txt",
+   "sha256": "596d2090fbbef9ad49bffb65fe08729d8e78e70c95886f52247b3c30b43ee053",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/LOCAL_STAGING_NOT_BRAIN_NATIVE.txt"
+  },
+  {
+   "bytes": 11667,
+   "path": "Brains/artifacts/project_brain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/ROOT_INITIALIZATION_WORKER_HANDOFF.md",
+   "sha256": "c0318899726c27560df5e98453f214679fdfea2e558ed42c8d8e53c16316104e",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/ROOT_INITIALIZATION_WORKER_HANDOFF.md"
+  },
+  {
+   "bytes": 6107,
+   "path": "Brains/artifacts/project_brain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/ROOT_NATIVE_DEPENDENCY_RECEIPT.json",
+   "sha256": "c4e3561f918982a5ac2852e6aa48332175502898d646cfd1c5a9bcecad7f25dd",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/ROOT_NATIVE_DEPENDENCY_RECEIPT.json"
+  },
+  {
+   "bytes": 3704,
+   "path": "Brains/artifacts/project_brain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/ROOT_WORKER_PASTE_PROMPT.txt",
+   "sha256": "9aca773d7f7a5094986f42c5a66ab222c0f458778708fe8a0017aa8394386df5",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/ROOT_WORKER_PASTE_PROMPT.txt"
+  },
+  {
+   "bytes": 2455,
+   "path": "Brains/artifacts/project_brain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/seal_ir06.mjs",
+   "sha256": "d9dc079da80580be044f2d7eb9fe057bfc948e360e1dca7b5a3ed789279abdd1",
+   "source": "C:/Users/iamhu/Documents/ProjectBrain/handoffs/ROOT_CONVERGENCE_IR06_PENDING_NATIVE_INGEST/seal_ir06.mjs"
+  },
+  {
+   "bytes": 1720,
+   "path": "Brains/artifacts/project_brain/state/PB_LOCAL_ALPHA_PRODUCT_STATE.json",
+   "sha256": "3dfd051055f2f80481151bfc40754136fc119c9bde9a8118cbd1f8d3bb0adb15",
+   "source": "C:/Users/iamhu/.project-brain/PB_LOCAL_ALPHA_PRODUCT_STATE.json"
+  },
+  {
+   "bytes": 429,
+   "path": "Brains/artifacts/project_brain/state/PB_LOCAL_ALPHA_SHELL_HEARTBEAT.json",
+   "sha256": "6d5a9c381d8a154f1dbf4063439c211ba08544b30d2a91dc228e6ab4be89f80a",
+   "source": "C:/Users/iamhu/.project-brain/PB_LOCAL_ALPHA_SHELL_HEARTBEAT.json"
+  }
+ ],
+ "materialized_bytes": 685815,
+ "materialized_count": 41,
+ "schema": "fu_brain_catalog_v1",
+ "skipped": [],
+ "unlisted_copies": []
+}

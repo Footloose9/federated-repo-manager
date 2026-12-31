@@ -1,0 +1,16 @@
+{
+  "schema": "HF_R022_FINAL_LOCAL_TEST_RECEIPT_V1",
+  "status": "PASS",
+  "cases": 25,
+  "passed": 25,
+  "exit_code": 0,
+  "log_sha256": "844C28F55A1466625C9F317AF7D7D19C58339E8C215C2A6ED7A2697C3BA8B164",
+  "first_attempt": "24/25 due to fixture asserting reserve bound without first acquiring LP; test-only fixture corrected to deposit before over-withdrawing. Source state and engine unchanged.",
+  "separate_source_graph_audit": "PASS",
+  "external_security_signoff": false,
+  "actual_protocol_LP_mint_burn_parity": false,
+  "no_new_rpc": true,
+  "wallet_key_read": false,
+  "signed_transactions": 0,
+  "Root_mutations": 0
+}

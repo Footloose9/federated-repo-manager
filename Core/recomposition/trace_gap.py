@@ -40,6 +40,8 @@ RULES = (
      "Core.recomposition.weave", "weave_projection_current"),
     ("G07", "engine_state/weave_runtime.json", "engine_state/one_root.json",
      "Core.recomposition.one_root", "one_root_one_runtime"),
+    ("G08", "engine_state/one_root.json", "engine_state/composite_brains.json",
+     "Core.recomposition.brains", "composite_brains_consolidated"),
 )
 
 
@@ -104,6 +106,21 @@ def detect(repo=None) -> list:
                              "snapshot_digest": ost.get("digest"),
                              "checks": ost.get("checks"),
                              "predicted_effect": f"{crit} must be non-PASS: the one-root declaration is not fresh/ok against the live weave runtime and census"})
+            continue
+        if gid == "G08":
+            try:
+                from . import brains as brm
+                bst = brm.status(base)
+            except Exception:
+                bst = {"present": False}
+            if not (bst.get("present") and bst.get("fresh") and bst.get("ok")):
+                gaps.append({"id": gid,
+                             "kind": "brains_drift" if not bst.get("fresh") else "brains_health_drift",
+                             "source": src, "snapshot": snap, "engine": engine,
+                             "predicted_criterion": crit,
+                             "snapshot_digest": bst.get("digest"),
+                             "checks": bst.get("checks"),
+                             "predicted_effect": f"{crit} must be non-PASS: the composite-brain materialisation is not fresh/ok against the live one-root declaration and catalogs"})
             continue
         try:
             snap_lex = json.loads(sp.read_text(encoding="utf-8")).get("lexicon_sha")

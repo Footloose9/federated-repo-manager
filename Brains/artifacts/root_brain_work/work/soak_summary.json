@@ -1,0 +1,93 @@
+{
+  "soak_started": "2026-12-27T23:29:21Z",
+  "soak_ended": "2026-12-28T01:29:27Z",
+  "samples": 24,
+  "daemon_killed_at": "2026-12-28T00:29:23Z",
+  "daemon_restored_at": "2026-12-28T00:34:24Z",
+  "daemon_down_s": 300.2,
+  "tick_entries": 87,
+  "tick_hits": {
+    "lock_busy": 0,
+    "not_ok": 0,
+    "repairs": 54,
+    "paths_gt0": 0,
+    "paths_zero": 0,
+    "ok_true": 0
+  },
+  "pulse_entries": 46,
+  "pulse_hits": {
+    "lock_busy": 6,
+    "not_ok": 6,
+    "repairs": 0,
+    "paths_gt0": 14,
+    "paths_zero": 24,
+    "ok_true": 32
+  },
+  "walk_ms_min": 166.3,
+  "walk_ms_max": 468.4,
+  "daemon_rss_mb_min": 13.6,
+  "daemon_rss_mb_max": 27.3,
+  "last_tick": {
+    "anchor": {
+      "anchored": "CURRENT",
+      "pinned_changed": [],
+      "records": 59
+    },
+    "busy": false,
+    "output": "cycle 2026-12-28T01:23:56Z: RED after repairs \u2014 estate_every_piece_decided=FAIL, self_drive_steward=PARTIAL, self_healing=PARTIAL (open_gaps=0)",
+    "pending": {
+      "after": 1,
+      "after_final": 1,
+      "before": 1
+    },
+    "repairs": [
+      "run --max 30 rc=0",
+      "consume rc=0",
+      "no direct CLI for need decide_pending_pieces",
+      "weave rc=0",
+      "trace_gap rc=0",
+      "no direct CLI for need decide_pending_pieces"
+    ],
+    "steward": {
+      "converged": false,
+      "fresh": false,
+      "needs": [
+        "suite",
+        "decide_pending_pieces"
+      ],
+      "ok": false
+    },
+    "suite": {
+      "nag": false,
+      "quiet_s": 53.3,
+      "stale": true
+    },
+    "trace_gap": {
+      "criteria": 29,
+      "nonpass": {
+        "estate_every_piece_decided": "FAIL",
+        "self_drive_steward": "PARTIAL",
+        "self_healing": "PARTIAL",
+        "suite_green": "UNKNOWN"
+      },
+      "open_gaps": 0,
+      "parse_error": null,
+      "pass": 25,
+      "predictions_unverified": 0,
+      "predictions_verified": 0,
+      "rc": 0
+    },
+    "ts": "2026-12-28T01:23:56Z"
+  },
+  "last_pulse": {
+    "ok": true,
+    "output": "cycle 2026-12-28T01:23:56Z: RED after repairs \u2014 estate_every_piece_decided=FAIL, self_drive_steward=PARTIAL, self_healing=PARTIAL (open_gaps=0)",
+    "paths": 1,
+    "sample": [
+      "Core\\recomposition\\unversioned.py"
+    ],
+    "seconds": 97.0,
+    "trigger": "pulse",
+    "ts": "2026-12-28T01:25:33Z"
+  }
+}

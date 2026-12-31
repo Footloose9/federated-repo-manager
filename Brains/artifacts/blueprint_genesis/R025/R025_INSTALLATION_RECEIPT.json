@@ -1,0 +1,18 @@
+{
+  "authority_effect": "NONE",
+  "control_plane_effect": "NONE — per-user application installation only",
+  "observed_target": {
+    "attributes": 16,
+    "file_index": "0008000000282b42",
+    "logical_path": "C:\\Users\\iamhu\\BlueprintGenesisRootBrain-R025",
+    "number_of_links": 1,
+    "physical_path": "C:\\Users\\iamhu\\BlueprintGenesisRootBrain-R025",
+    "reparse_point": false,
+    "volume_serial": "9e939161"
+  },
+  "owner_record_sha256": "0ad5a0dba3332e0d7dd12927b3d41d564494156c00883d1a9266e9343298965d",
+  "schema": "PB_R025_INSTALLATION_RECEIPT_V1",
+  "status": "PASS",
+  "transaction_id": "PB_INSTALL_TX:R025:158b81d7b4da496eac84d7ace112d0ed",
+  "transaction_sha256": "bbebd1160f109d2227d6c6e8fce68cf2d46b75b763983719cd37bc3f17a2e791"
+}

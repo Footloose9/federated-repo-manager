@@ -1,0 +1,47 @@
+{
+  "authority_effect": "NONE",
+  "capability_profile_id": "PB_CAPABILITY_PROFILE:LOCAL_ALPHA_STANDARD:001",
+  "control_plane_effect": "PRODUCT_SHELL_ONLY",
+  "deployment_topology": "LOCAL_FIRST",
+  "diagnostic_depth": "STANDARD",
+  "edition_id": "PB_EDITION:LOCAL_ALPHA_STANDARD:001",
+  "edition_status": "SPECIFICATION_TARGET",
+  "experience_profile_id": "PB_EXPERIENCE_PROFILE:LOCAL_ALPHA_STANDARD:001",
+  "instance_id": "PB_INSTANCE:LOCAL_ALPHA:5301003f108c49cb9bfd55755d012335",
+  "lifecycle": {
+    "pid": 21228,
+    "service_nonce": "53dc52b86db64c68a0acddc00d13c6bf",
+    "started_at_utc": "2026-09-25T01:00:07.982994Z",
+    "state": "RUNNING",
+    "stopped_at_utc": null
+  },
+  "onboarding": {
+    "initialized_at_utc": "2026-09-24T02:13:01.352208Z",
+    "permissions_granted_by_onboarding": [],
+    "profile_grants_authority": false,
+    "resolved_instance_id": "PB_INSTANCE:LOCAL_ALPHA:5301003f108c49cb9bfd55755d012335",
+    "selected_edition_id": "PB_EDITION:LOCAL_ALPHA_STANDARD:001",
+    "status": "COMPLETE"
+  },
+  "paths": {
+    "db": "C:\\Users\\iamhu\\.project-brain\\brain.sqlite",
+    "heartbeat": "C:\\Users\\iamhu\\.project-brain\\PB_LOCAL_ALPHA_SHELL_HEARTBEAT.json",
+    "log": "C:\\Users\\iamhu\\.project-brain\\PB_LOCAL_ALPHA_SHELL.log"
+  },
+  "product_state_ref": "PB_LOCAL_ALPHA_PRODUCT_STATE:206b27e188f38bf5a0ba7995d15524dc5b8a7befb0c976b8e30a583ea33e0256",
+  "raw_identifiers_default": false,
+  "schema": "PB_LOCAL_ALPHA_PRODUCT_STATE_V1",
+  "target_user_class": "TECHNICALLY_CAPABLE_SINGLE_USER",
+  "ui_mode": "NORMAL",
+  "version": 1,
+  "visible_surfaces": [
+    "HOME",
+    "PROJECTS",
+    "WORK",
+    "MEMORY",
+    "MODULES",
+    "HEALTH",
+    "PERMISSIONS",
+    "EXPORT_BACKUP"
+  ]
+}

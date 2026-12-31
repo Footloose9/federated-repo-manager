@@ -48,6 +48,10 @@ def _write_repo(base: Path) -> None:
         p = base / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("{}", encoding="utf-8")
+    for brain_id in ("project_brain", "blueprint_genesis", "root_brain_work"):
+        p = base / "Brains" / f"{brain_id}.py"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("", encoding="utf-8")
     db = es / "archaeology_ledger.db"
     conn = sqlite3.connect(db)
     conn.execute("CREATE TABLE occurrence (id INTEGER PRIMARY KEY AUTOINCREMENT, "

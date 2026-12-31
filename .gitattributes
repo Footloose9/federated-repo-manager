@@ -1,0 +1,3 @@
+# Composite-brain materialised artifacts are verbatim custody copies: never normalise
+# their line endings, the catalog sha256 is taken over the exact source bytes.
+Brains/artifacts/** -text

@@ -1,0 +1,12 @@
+{
+  "authority_effect": "NONE",
+  "control_plane_effect": "PRODUCT_SHELL_ONLY",
+  "edition_id": "PB_EDITION:LOCAL_ALPHA_STANDARD:001",
+  "instance_id": "PB_INSTANCE:LOCAL_ALPHA:5301003f108c49cb9bfd55755d012335",
+  "observed_at_utc": "2026-09-27T03:24:29.180854Z",
+  "pid": 21228,
+  "schema": "PB_LOCAL_ALPHA_SHELL_HEARTBEAT_V1",
+  "sequence": 86992,
+  "service_nonce": "53dc52b86db64c68a0acddc00d13c6bf",
+  "status": "RUNNING"
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "BLUEPRINT_GENESIS_IR06_ROOT_CONVERGENCE_DEPENDENCY_HANDOFF_V1",
+  "observed_date_local": "2026-10-22",
+  "audience": "EXISTING_ORIGINAL_ROOT_STAGE_B_CONVERGENCE_INITIALIZATION_WORKER",
+  "status": "SEALED_LOCAL_CANDIDATE_PENDING_BRAIN_NATIVE_INGEST",
+  "not_canonical": true,
+  "deferred_work_proposal_id": "PB_ROOT_DEFERRED_WARO_R028_ARTIFACT_ADMISSION_IR06",
+  "deferred_work_proposal_id_is_brain_issued": false,
+  "primary_blocker": "FIRST_PROTECTED_ORIGINAL_ROOT_STAGE_B_ADMISSION_AND_NATIVE_AUTHENTICATED_CUSTODY_NOT_QUALIFIED",
+  "why_wait_now": "IR04_NO_GO_BOUNDED_OWNER_LOCAL_PILOT_AND_MISSING_NATIVE_ROOT_ISSUER",
+  "native_currentness": {
+    "project_brain": {
+      "status": "CURRENT",
+      "epoch": "PB_RUNTIME_EPOCH:BLUEPRINT_GENESIS:024",
+      "canonical_main": "main@e7fdfc3f89b94a340553f0ea3df4ef97d45aa0a6",
+      "store_match": true,
+      "store_hash_prefix": "a85375fcb35b",
+      "portal": "ROOT_DEVELOPER_READ_ONLY",
+      "ready_work_count": 0,
+      "human_gate_count": 0,
+      "authority_granted": false,
+      "live_lease_count": 0,
+      "open_frontier_count": 2,
+      "nonterminal_task_count": 4,
+      "repository_observation": "UNAVAILABLE"
+    },
+    "original_root": {
+      "status": "UNINITIALIZED_BY_AVAILABLE_PROTECTED_STAGE_B_EVIDENCE",
+      "protected_lifecycle_parent_present": false,
+      "protected_stage_b_store_present": false,
+      "independent_witness_public_key_configured": false,
+      "independent_witness_sha_configured": false,
+      "owner_stage_b_effect_verified": false,
+      "root_currentness_receipt": null
+    }
+  },
+  "evidence": [
+    {
+      "kind": "SOURCE_R028_EVIDENCE",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-21\\HF_PB_CONVERGENCE_R028_DEEP_LEDGER_HISTORY_ISOLATED",
+      "manifest_sha256": "C603FC7F8CCF3BF404B313520E8B0969849157E204FDFDF997DDFA893663C5EC",
+      "checkpoint_sha256": "89182556C9CC2E5B7EAC063B1FA9E24DAE7EFB36B7D26B72CCBAFBD38F1125C3",
+      "frontier_r029_sha256": "B5F0418AF596E65840E2729E169F4E24594410CD2CB150007E09A372AD2FDC39",
+      "file_count": 2245,
+      "source_bytes_audited": 49897775,
+      "work_id": "HF_PB_CONVERGENCE_HISTORICAL_LEDGER_RECONSTRUCTION",
+      "work_id_native": false,
+      "status": "SEALED_LOCAL_PENDING_LOCAL_INGEST"
+    },
+    {
+      "kind": "S4_ISOLATED_STORAGE",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-22\\PB_WORKER_CONTINUITY_BRIDGE_R009S4_ASSOCIATION_RECOVERY_ISOLATED",
+      "implementation_sha256": "0E119BCB68E992E493A9F985CBD649D7BED001EA315C1113E6CBA83513C3BC24",
+      "portable_seal_sha256": "46676B8CDCCF150C50131A8D9A373ABA16C8A3832D60065A97CF7BD6B99183F6",
+      "files_recovered": 2245,
+      "production_security_qualification": false,
+      "status": "ISOLATED_FUNCTIONAL_RECOVERY_ONLY"
+    },
+    {
+      "kind": "IR04_INDEPENDENT_SECURITY_REVIEW",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-22\\PB_WORKER_CONTINUITY_BRIDGE_R009S2_IR04_INDEPENDENT_SECURITY_REVIEW_ISOLATED",
+      "manifest_file_sha256": "6900DFDF22E2DF264EEF2E1BD9AB34DC8E560C79BDAA6744A5CD5FEBFF97CDC6",
+      "checkpoint_file_sha256": "410BD28DBFDF0A1DD144D8783BCDE80CE65408E65033E59459ECAAA37D9E07F6",
+      "manifest_entries_verified": 15,
+      "disposition": "NO_GO_BOUNDED_OWNER_LOCAL_PILOT"
+    },
+    {
+      "kind": "IR05_ROOT_FIRST_AUTHORITY_CENSUS",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-22\\PB_WORKER_CONTINUITY_IR05_NATIVE_AUTHORITY_CENSUS_ISOLATED",
+      "seal_sha256": "DC9DD253FB78D10589D107B4D4FF153B796CF0A550E2C453529B3B08936BC4A9",
+      "verified": true
+    },
+    {
+      "kind": "ORIGINAL_ROOT_STAGE_B_R002_CANDIDATE",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-16\\blueprint-genesis-root-operational-integration-r001\\P0_STAGE_B_R002_CANDIDATE",
+      "manifest_sha256": "08400C5034C554CAFDDC2EE0F79354BDBBACB3A6CE21623AB911CB21898A6371",
+      "owner_source_sha256": "B9612AFC135C748B1974E06AA3647F121B5EFCB4B531B91C8C85B60B6DC29C19",
+      "security_source_sha256": "22075159A1033D8C4C29E26D433E8E3E1CA7F9D11B90FC3C946E8DB427B6FA25",
+      "r183_request_semantic_sha256": "8A0FDE40191F686BAF1E98FCFD8B6CE0F7969208FE61FD20A8AB4B2FFB5DEB48",
+      "r183_request_file_sha256": "31A0DD42C5C56DA4BBDE416D0C9B9331801202455776FB46C511E4AF65D5269F",
+      "stage_a_sha256": "A12FCB96AF4062EA00ADCF5DD3B5509412E03F7FEE00D94FF9B1A8C1B79E1AB9",
+      "independent_review_disposition": "EXACT_HUMAN_PREREQUISITE_REQUIRED"
+    }
+  ],
+  "blocking_requirements": [
+    "independently_signed_first_admission_witness_held_by_nontransaction_writer",
+    "fixed_owner_principal_and_original_root_independently_authenticated",
+    "loaded_code_dependency_and_protected_launcher_trust",
+    "owner_local_protected_lifecycle_parent_store_acl_and_backup",
+    "human_principal_one_time_R183_approval",
+    "authenticated_effect_receipt_external_monotonic_head_and_new_process_readback"
+  ],
+  "native_acceptance_contract": [
+    "authenticated_root_genesis_currentness",
+    "separate_UILO_instance_identity_lineage_owner_delegation",
+    "separate_narrow_WARO_artifact_registrar_owner_authorization",
+    "IR04_security_closure_and_genuine_durable_custody",
+    "brain_owned_quarantine_R028_exact_2245_member_hash_check",
+    "persistent_Brain_issued_work_id_and_immutable_receipt",
+    "fresh_distinct_process_worker_retrieves_by_Brain_ID_under_real_credentials",
+    "all_2245_R028_hashes_checkpoint_r029_frontier_verified_and_backup_restore",
+    "revocation_and_wrong_principal_scope_denied"
+  ],
+  "resume_event": "EXACT_AUTHENTICATED_ORIGINAL_ROOT_STAGE_B_INITIALIZATION_WITH_RECOVERABLE_OWNER_RECEIPT_AND_NATIVE_CUSTODY_AVAILABLE",
+  "waiting_state": "WAITING_ON_ROOT_INITIALIZATION_NONCANONICAL_LOCAL",
+  "no_new_genesis_effects": true,
+  "no_credential_access": true,
+  "no_native_ingest_attempt": true,
+  "no_R029_RPC": true,
+  "no_root_store_mutation": true,
+  "no_project_brain_mutation": true,
+  "no_paid_API": true,
+  "canonical_admission": false,
+  "persistent_native_work_id": null,
+  "registration_receipt": null,
+  "fresh_process_native_readback": false
+}

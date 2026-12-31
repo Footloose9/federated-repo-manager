@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import (anchors, answer_check, authority, consume, estate_census, github_digest, github_estate, github_intake, godmode, lexicon,
+from Core.recomposition import (anchors, answer_check, authority, brains, consume, estate_census, github_digest, github_estate, github_intake, godmode, lexicon,
                                 local_bridge, loop, math_bridge, one_root, physics_bridge, proof, reclaim, self_challenge, steward, trace_gap, scm_sync, suite, weave)
 
 
@@ -155,6 +155,8 @@ def main(argv=None) -> int:
     wv.add_argument("--force", action="store_true", help="rebuild even when the canonical source digest is unchanged")
     orr = sub.add_parser("one-root")
     orr.add_argument("--action", choices=("status", "run", "verify"), default="status")
+    brp = sub.add_parser("brains")
+    brp.add_argument("--action", choices=("status", "run", "verify"), default="status")
     args = ap.parse_args(argv)
 
     if args.cmd == "github-digest":
@@ -179,6 +181,14 @@ def main(argv=None) -> int:
             _print(one_root.verify())
         else:
             _print(one_root.run())
+        return 0
+    if args.cmd == "brains":
+        if args.action == "status":
+            _print(brains.status())
+        elif args.action == "verify":
+            _print(brains.verify())
+        else:
+            _print(brains.run())
         return 0
     if args.cmd == "trace-gap":
         _print(trace_gap.status() if args.action == "status" else trace_gap.run())

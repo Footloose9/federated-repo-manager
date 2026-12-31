@@ -1,0 +1,3176 @@
+{
+  "schema": "HF_R022_READONLY_FILENAME_DISCOVERY_V1",
+  "searched_roots": [
+    "C:\\Users\\iamhu\\Documents\\Codex",
+    "C:\\Users\\iamhu\\Documents\\ProjectBrain",
+    "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit"
+  ],
+  "excluded_key_or_secret_like_names": true,
+  "matched_file_count": 2858,
+  "category_counts": {
+    "mesh": 571,
+    "record": 222,
+    "backtest": 46,
+    "liquidity": 238,
+    "C:\\Users\\iamhu\\Documents\\Codex_visited_files": 90001,
+    "C:\\Users\\iamhu\\Documents\\ProjectBrain_visited_files": 8,
+    "dex": 1,
+    "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit_visited_files": 2781
+  },
+  "selected_evidence_paths": [
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit",
+      "path": "C:\\Users\\iamhu\\Documents\\RootBrainLocalGit\\workspaces\\Footloose9\\hyperfabric-exchange\\workstreams\\OPERATIONS\\evidence-receipts\\OPENCLAW_CLI_HELP_PREFLIGHT_R008_RECEIPT_20260920_R001.json",
+      "name": "OPENCLAW_CLI_HELP_PREFLIGHT_R008_RECEIPT_20260920_R001.json",
+      "bytes": 1861,
+      "tags": [
+        "liquidity",
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-27\\referenced-chatgpt-conversation-this-is-an\\work\\brain-supervisor\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-27\\referenced-chatgpt-conversation-this-is-an\\work\\brain-supervisor\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-27\\referenced-chatgpt-conversation-this-is-an\\work\\brain-supervisor\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-27\\referenced-chatgpt-conversation-this-is-an\\work\\brain-supervisor\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-27\\referenced-chatgpt-conversation-this-is-an\\work\\brain-supervisor\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-27\\referenced-chatgpt-conversation-this-is-an\\work\\brain-supervisor\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-27\\referenced-chatgpt-conversation-this-is-an\\work\\brain-supervisor\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-27\\referenced-chatgpt-conversation-this-is-an\\work\\brain-supervisor\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-27\\referenced-chatgpt-conversation-this-is-an\\work\\brain-supervisor\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-27\\referenced-chatgpt-conversation-this-is-an\\work\\brain-supervisor\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-27\\referenced-chatgpt-conversation-this-is-an\\work\\brain-supervisor\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-27\\referenced-chatgpt-conversation-this-is-an\\work\\brain-supervisor\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-09-29\\execute-project-brain-trace-gap-expertise\\candidate\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-03\\project-brain-codex-quarterback-thread-bootstrap\\_tmp_foreman_e7\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h-implementation-implement\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-05\\project-brain-r001-h1-hardening\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\authorize-project-brain-isolated-effect-fabric\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-g0-freeze-capture-ef\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-defensive-software-validation\\r001_snapshot_20261006\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef-2\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-implementation-ef\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-2\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef-3\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-ef\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-2\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0-3\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.json",
+      "bytes": 11479,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\coordination\\PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_WORK_INTENT_R001.json",
+      "bytes": 1848,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_MANIFEST_R001.json",
+      "bytes": 42634,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\coordination\\PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_WORK_INTENT_R001.json",
+      "bytes": 2592,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R001.json",
+      "bytes": 5910,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\coordination\\PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "name": "PB_HYPERFABRIC_PROJECT_STATE_RESYNC_R002.json",
+      "bytes": 12125,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\coordination\\PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "name": "PB_SOVEREIGN_FABRIC_CAPABILITY_MATRIX_R001.json",
+      "bytes": 6435,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\docs\\architecture\\PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "name": "PB_ARCHITECTURAL_GAP_HARVEST_R001.md",
+      "bytes": 1764,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\docs\\architecture\\PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "name": "PB_ROOT_CAUSE_EFFECT_PROJECTION_V1.md",
+      "bytes": 1359,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\docs\\architecture\\PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "name": "PB_VALIDATION_COST_RISK_ROUTING_MATRIX_V1.md",
+      "bytes": 1556,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\docs\\security\\PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "name": "PB_DELETION_CLOSURE_SIMULATOR_V1.md",
+      "bytes": 1780,
+      "tags": [
+        "backtest"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\evidence\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_STATIC_EVIDENCE_R001.json",
+      "bytes": 4086,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\evidence\\PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_STATIC_EVIDENCE_R001.json",
+      "bytes": 1461,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\src\\core\\architectural_gap_harvest.py",
+      "name": "architectural_gap_harvest.py",
+      "bytes": 5134,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\src\\core\\architectural_harvest.py",
+      "name": "architectural_harvest.py",
+      "bytes": 2412,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\src\\core\\root_cause_effect_projection.py",
+      "name": "root_cause_effect_projection.py",
+      "bytes": 4329,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\src\\core\\semantics_coherence_matrix.py",
+      "name": "semantics_coherence_matrix.py",
+      "bytes": 10492,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\tests\\core\\test_architectural_gap_harvest.py",
+      "name": "test_architectural_gap_harvest.py",
+      "bytes": 2282,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\tests\\core\\test_architectural_harvest_dogfood.py",
+      "name": "test_architectural_harvest_dogfood.py",
+      "bytes": 2364,
+      "tags": [
+        "liquidity"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\tests\\core\\test_root_cause_effect_projection.py",
+      "name": "test_root_cause_effect_projection.py",
+      "bytes": 1999,
+      "tags": [
+        "record"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-local-software-repair-g0\\tests\\core\\test_semantics_coherence_matrix.py",
+      "name": "test_semantics_coherence_matrix.py",
+      "bytes": 3585,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-product-distribution-beta-portability\\checkpoints\\PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "name": "PB_HF10_PHASE5_STATIC_PREFLIGHT_CONTRACT_R001.md",
+      "bytes": 9791,
+      "tags": [
+        "mesh"
+      ]
+    },
+    {
+      "root": "C:\\Users\\iamhu\\Documents\\Codex",
+      "path": "C:\\Users\\iamhu\\Documents\\Codex\\2026-10-06\\project-brain-product-distribution-beta-portability\\checkpoints\\PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "name": "PB_HF9_PHASE5_INPUT_RECOVERY_DISCOVERY_R001.md",
+      "bytes": 10910,
+      "tags": [
+        "mesh"
+      ]
+    }
+  ],
+  "all_matches_scoped_to_source": "FILENAME_ONLY_NOT_CANONICAL_RESEARCH",
+  "root_native_admission": false,
+  "network_requests": 0
+}

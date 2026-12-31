@@ -1,0 +1,135 @@
+{
+ "brain": {
+  "artifacts_dir": "Brains/artifacts/root_brain_work",
+  "id": "root_brain_work",
+  "module": "Brains/root_brain_work.py",
+  "name": "Root Brain work",
+  "parent": "FABRICA_ULTIMA_M001",
+  "role": "owner-local Root Brain work lineage \u2014 composite brain inside the one root"
+ },
+ "custody_locations": [
+  {
+   "exists": true,
+   "path": "C:/Users/iamhu/Documents/ChatGPT/Root Brain"
+  },
+  {
+   "exists": true,
+   "path": "C:/Users/iamhu/Documents/RootBrainLocalGit"
+  }
+ ],
+ "materialized": [
+  {
+   "bytes": 9770,
+   "path": "Brains/artifacts/root_brain_work/README_LOCAL_FIRST.md",
+   "sha256": "eaf13d7ce2e0ebcf695101215ad0cdb1b5eb40b1d6540cb3944f562813a91016",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/README_LOCAL_FIRST.md"
+  },
+  {
+   "bytes": 32,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/actions_artifacts_page1.json",
+   "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/actions_artifacts_page1.json"
+  },
+  {
+   "bytes": 0,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/actions_artifacts_page1.json.stderr.local.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/actions_artifacts_page1.json.stderr.local.log"
+  },
+  {
+   "bytes": 0,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/issue_comments_all.json",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/issue_comments_all.json"
+  },
+  {
+   "bytes": 1578,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/issue_comments_all.json.stderr.local.log",
+   "sha256": "7bdf927ad941f23f9ddd4b3c6102ad2f6f50faa93c4341fd7e589c219a7c6b13",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/issue_comments_all.json.stderr.local.log"
+  },
+  {
+   "bytes": 0,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/issues_all.json",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/issues_all.json"
+  },
+  {
+   "bytes": 1578,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/issues_all.json.stderr.local.log",
+   "sha256": "7bdf927ad941f23f9ddd4b3c6102ad2f6f50faa93c4341fd7e589c219a7c6b13",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/issues_all.json.stderr.local.log"
+  },
+  {
+   "bytes": 0,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/pull_requests_all.json",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/pull_requests_all.json"
+  },
+  {
+   "bytes": 1578,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/pull_requests_all.json.stderr.local.log",
+   "sha256": "7bdf927ad941f23f9ddd4b3c6102ad2f6f50faa93c4341fd7e589c219a7c6b13",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/pull_requests_all.json.stderr.local.log"
+  },
+  {
+   "bytes": 0,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/pull_review_comments_all.json",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/pull_review_comments_all.json"
+  },
+  {
+   "bytes": 1578,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/pull_review_comments_all.json.stderr.local.log",
+   "sha256": "7bdf927ad941f23f9ddd4b3c6102ad2f6f50faa93c4341fd7e589c219a7c6b13",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/pull_review_comments_all.json.stderr.local.log"
+  },
+  {
+   "bytes": 3627,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/R121_METADATA_EXPORT_RECEIPT.json",
+   "sha256": "9a012251c93ae44b4fce6c9efc13d1fbc246542074755d1e1f126865666b59f5",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/R121_METADATA_EXPORT_RECEIPT.json"
+  },
+  {
+   "bytes": 0,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/releases_all.json",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/releases_all.json"
+  },
+  {
+   "bytes": 1578,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/releases_all.json.stderr.local.log",
+   "sha256": "7bdf927ad941f23f9ddd4b3c6102ad2f6f50faa93c4341fd7e589c219a7c6b13",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/releases_all.json.stderr.local.log"
+  },
+  {
+   "bytes": 5708,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/repository.json",
+   "sha256": "6398070067365a9f27fe6c8d441cdc1bbbf9d5ebd6a6f030750241efe8cdd7bb",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/repository.json"
+  },
+  {
+   "bytes": 0,
+   "path": "Brains/artifacts/root_brain_work/github_metadata_export/Footloose9/soho-brain/repository.json.stderr.local.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source": "C:/Users/iamhu/Documents/RootBrainLocalGit/github_metadata_export/Footloose9/soho-brain/repository.json.stderr.local.log"
+  },
+  {
+   "bytes": 2383,
+   "path": "Brains/artifacts/root_brain_work/work/soak_summary.json",
+   "sha256": "93065ab9bfe6f36669e8cd882e868394b0b06cc14fe4b649f7e4714c8372c711",
+   "source": "C:/Users/iamhu/Documents/ChatGPT/Root Brain/work/soak_summary.json"
+  },
+  {
+   "bytes": 30080,
+   "path": "Brains/artifacts/root_brain_work/work/soak_pulse.jsonl",
+   "sha256": "331f6367060fbd63dbfda72c3124045ce0d601a0dad0948a407badee2715fd50",
+   "source": "C:/Users/iamhu/Documents/ChatGPT/Root Brain/work/soak_pulse.jsonl"
+  }
+ ],
+ "materialized_bytes": 59490,
+ "materialized_count": 18,
+ "schema": "fu_brain_catalog_v1",
+ "skipped": [],
+ "unlisted_copies": []
+}

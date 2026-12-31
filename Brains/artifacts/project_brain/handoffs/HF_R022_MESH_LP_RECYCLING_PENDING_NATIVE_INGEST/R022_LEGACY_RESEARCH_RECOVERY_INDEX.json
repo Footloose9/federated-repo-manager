@@ -1,0 +1,66 @@
+{
+  "schema": "HF_R022_PRIOR_RESEARCH_LINEAGE_AND_RECOVERY_INDEX_V1",
+  "date": "2026-10-23",
+  "evidence_classes": {
+    "DMT_closed_2026_09_10": "HISTORICAL_CONVERSATIONAL_STRATEGY_AND_DECLARED_TOPOLOGY",
+    "historical_original_recovery_manifest": "ARCHIVAL_BYTES_NOT_YET_INDEPENDENTLY_REOPENED_THIS_WORKER",
+    "R015_scoped_ledger_directory": "RECORDED_HISTORICAL_R015_SOURCE",
+    "R010_wallet_lp": "HISTORICAL_WALLET_LP_CUSTODY_INDEX_NOT_CURRENT_VALUE",
+    "R017_strategy": "PINNED_HISTORICAL_AMM_SUBSET",
+    "R018_strategy": "SINGLE_LEDGER_ILLUSTRATIVE_AMM_MODEL_NO_PROVEN_PROFIT",
+    "R022_mechanics": "SYNTHETIC_CAUSAL_STATE_INTERPRETER_NOT_XRPL_ENGINE_PARITY"
+  },
+  "original_recovered_file_manifest_reference": {
+    "title": "FILE_MANIFEST.csv",
+    "library_file_id": "libfile_cffbcb3b60388191a0fbed3f4ed41560",
+    "archived_filename_sha256_map": {
+      "General Trading Matrix.docx": "4F080F80F78432A577D527D979F330D667608BFC9FD59AFF1D333B14EB551A2D",
+      "Holy Trinity of the XRPL.docx": "5DCDB8222A4FDD83EF2E9282DE657812DC70389215F3D933EA94F87FC22E138E",
+      "FORMAL_MESH_MODEL.md": "77D65842BF0CA7E11257C903E6729A14DB58CD1177F300D335714F0AFD0E4323",
+      "CAUSE_EFFECT_ACTION_MAP.md": "2F19F3504612EB11DF216733B1D096490AAAE26FE4C33E11AB9959B04536D6D6",
+      "CHRONOLOGICAL_FINDINGS.md": "8ADF4B5CAB7B7828DCA4EA7B9DF555B2FD3D3E9EEDA2439459C76370FA693DE",
+      "OBSERVATIONS_AND_TRANSACTION_FINDINGS.md": "B54E4E497F39D8724A033862FC8F4A9C1E285593450095994625614E716CC602",
+      "KNOWN_CORRECTIONS_AND_DO_NOT_REPEAT.md": "3FC5B75E395C506F2656A78FC472940929FA973CB04D04512A40751C22ADD0E8",
+      "mesh_simulator_core.py": "A3201DD6BD2B477D90BB66DCBB16B165B17DAB5C3ABC22C824FA7858EE286DCD",
+      "mesh_interactive_simulator.ipynb": "75C1C0E9EFA8F38D1D66B51D39ECBC1C2C1B9ECA477A94483D63E2C4547E2A",
+      "ghost_pool_simulation_log.csv": "1C6ADDA2166AA157A7CF0AA6601EE1DA2B63A506D635A0FCC1C6F5B2A741270A"
+    },
+    "byte_contents_recovered_in_R022": false,
+    "note": "The archive manifest indexes preserved original work, but R022 has not retrieved or executed the archival files. Recover original bytes before asserting old backtest results, numerical accuracy, or adoption."
+  },
+  "DMT_closed_handoff_reference": {
+    "library_file_id": "libfile_0925a16e228081919ef4710d837a1a55",
+    "title": "HANDOFF(2).md, 2026-09-10",
+    "historical_K7_internal_complete_pairs": 21,
+    "MASK_only_connected_to_GALLOWS_at_that_historical_date": true,
+    "later_core10_topology_supercedes_earlier_non_connection": true,
+    "historical_sample_chain": [
+      "ANON->ANON/TREASON",
+      "TREASON->TREASON/GALLOWS",
+      "GALLOWS->GALLOWS/MATCHSTICK",
+      "MXRP->MXRP/GALLOWS",
+      "XRP->XRP/MASK",
+      "MXRP->MXRP/MASK",
+      "XRP->XRP/GALLOWS"
+    ],
+    "historical_fee_schedule": "PRIOR_CONVERSATION_TIMEPOINT_ONLY_NOT_CURRENT",
+    "previous_alpha": "NOT_VERIFIED",
+    "known_warning": "Do not infer other pool changes or guaranteed target token capture directly from one single-sided deposit."
+  },
+  "prior_discussion_research_topics": [
+    "General Trading Matrix Fibonacci accumulation/distribution",
+    "Holy Trinity of the XRPL XRP SOLO CORE strategies",
+    "iCube/Intercube declared pool geometry",
+    "DMT/CRUCIBLE-OMEGA mechanics parity",
+    "MASK DEX ladder and mXRP buyback half-move observation",
+    "Evernode/XAH and XRPL/Xahau Teleport path candidate",
+    "ANON/GunpowderPlot reserve-gradient mesh simulator",
+    "P05 DepthDemand, Sentinel, Atlas and treasury risk projections",
+    "XMagnetic Asset View UI reserve ratio (require ledger revalidation)",
+    "LP holder/sink account and lock/permanence hypotheses",
+    "R018 static 2460 exact-route scenarios",
+    "R020 ten-timeframe temporal backtest synthetic seed"
+  ],
+  "source_currentness": "HISTORICAL_NOT_CANONICAL",
+  "no_secret_material": true
+}

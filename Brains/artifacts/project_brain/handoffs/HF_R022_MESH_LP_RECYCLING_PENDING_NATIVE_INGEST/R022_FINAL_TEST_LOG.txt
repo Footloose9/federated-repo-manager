@@ -1,0 +1,30 @@
+test_01_complete_core_design_K10_45 (__main__.R022Tests.test_01_complete_core_design_K10_45) ... ok
+test_02_R015_all_45_core_coassociated (__main__.R022Tests.test_02_R015_all_45_core_coassociated) ... ok
+test_03_coassociation_not_ledger_object_proof (__main__.R022Tests.test_03_coassociation_not_ledger_object_proof) ... ok
+test_04_full_historical_236_no_live_promotion (__main__.R022Tests.test_04_full_historical_236_no_live_promotion) ... ok
+test_05_155_R010_137_R015_40_R017_not_concurrent (__main__.R022Tests.test_05_155_R010_137_R015_40_R017_not_concurrent) ... ok
+test_06_no_silent_resolution_123_unknown_accounts (__main__.R022Tests.test_06_no_silent_resolution_123_unknown_accounts) ... ok
+test_07_synthetic_state_valid (__main__.R022Tests.test_07_synthetic_state_valid) ... ok
+test_08_single_deposit_increases_only_one_reserve_and_mints_LP (__main__.R022Tests.test_08_single_deposit_increases_only_one_reserve_and_mints_LP) ... ok
+test_09_no_other_pool_mutation_from_deposit (__main__.R022Tests.test_09_no_other_pool_mutation_from_deposit) ... ok
+test_10_ratio_changes_with_liquidity_deposit (__main__.R022Tests.test_10_ratio_changes_with_liquidity_deposit) ... ok
+test_11_LP_claim_changes_after_external_later_swap (__main__.R022Tests.test_11_LP_claim_changes_after_external_later_swap) ... ok
+test_12_harvest_requires_explicit_withdrawal (__main__.R022Tests.test_12_harvest_requires_explicit_withdrawal) ... ok
+test_13_withdrawal_cannot_spend_more_LP_than_held (__main__.R022Tests.test_13_withdrawal_cannot_spend_more_LP_than_held) ... ok
+test_14_single_deposit_refuses_zero_mint (__main__.R022Tests.test_14_single_deposit_refuses_zero_mint) ... ok
+test_15_swap_changes_only_touched_pool_and_wallet (__main__.R022Tests.test_15_swap_changes_only_touched_pool_and_wallet) ... ok
+test_16_external_AMM_action_does_not_change_simulated_wallet (__main__.R022Tests.test_16_external_AMM_action_does_not_change_simulated_wallet) ... ok
+test_17_non_crossing_offer_does_not_fill (__main__.R022Tests.test_17_non_crossing_offer_does_not_fill) ... ok
+test_18_unqualified_offer_crossing_claim_rejected (__main__.R022Tests.test_18_unqualified_offer_crossing_claim_rejected) ... ok
+test_19_later_synthetic_DEX_fill_recycles_inventory (__main__.R022Tests.test_19_later_synthetic_DEX_fill_recycles_inventory) ... ok
+test_20_real_or_forged_ledger_token_refused (__main__.R022Tests.test_20_real_or_forged_ledger_token_refused) ... ok
+test_21_negative_reserve_prevented (__main__.R022Tests.test_21_negative_reserve_prevented) ... ok
+test_22_bad_trading_fee_rejected (__main__.R022Tests.test_22_bad_trading_fee_rejected) ... ok
+test_23_proportional_withdraw_obeys_share_and_no_single_fee_assumption (__main__.R022Tests.test_23_proportional_withdraw_obeys_share_and_no_single_fee_assumption) ... ok
+test_24_full_recycling_demo_has_seven_non_executable_steps (__main__.R022Tests.test_24_full_recycling_demo_has_seven_non_executable_steps) ... ok
+test_25_LP_fee_benefit_is_not_instant_cash_profit (__main__.R022Tests.test_25_LP_fee_benefit_is_not_instant_cash_profit) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.065s
+
+OK

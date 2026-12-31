@@ -90,6 +90,8 @@ CRITERIA = [
      "Does the Blender weave scene follow the live estate deterministically — refreshed from the canonical estate digest and consumed by the runtime rather than left as a static snapshot?"),
     ("one_root_one_runtime",
      "Does the runtime hold one root — one sovereign root brain, with Project Brain, Blueprint Genesis and the Root Brain work as composite brains inside it and one runtime home — rather than plural roots?"),
+    ("composite_brains_consolidated",
+     "Are the composite brains inside the one root physical members of the one tree — declared in Brains/ and their authoritative artifacts materialised and hash-verified in-tree — rather than pointers to custody alone?"),
 ]
 
 # Adaptive criteria: the owner's core list stays fixed above; the system may
@@ -107,7 +109,7 @@ LEVELS = [
      ["permanent_memory_on_disk", "owner_truth_anchors_verified", "human_authority_final",
       "self_revision_observed", "lexicon_definitions_verified", "machine_human_translator",
       "human_machine_translator", "small_concept_model_synced", "local_language_model_bridge",
-      "one_root_one_runtime"]),
+      "one_root_one_runtime", "composite_brains_consolidated"]),
     ("L2", "FUNCTIONING",
      "The system constantly consumes, distills and connects its own capabilities and knowledge as one loop.",
      ["own_capabilities_consumed", "back_propagation_fabric", "spartan_proof_engine_synergy",
@@ -156,7 +158,8 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
          "own_capabilities_consumed", "github_estate_mirrored", "github_intake_consumed",
          "github_intake_digested", "self_challenge_loop", "self_drive_steward",
-         "state_externally_anchored", "weave_projection_current", "one_root_one_runtime"}
+         "state_externally_anchored", "weave_projection_current", "one_root_one_runtime",
+         "composite_brains_consolidated"}
 
 
 def _c(cid, status, evidence):
@@ -647,6 +650,24 @@ def evaluate(repo: Path = REPO) -> dict:
                       "PASS" if ok_o else ("PARTIAL" if ost.get("present") else "FAIL"), ev_o))
     except Exception as exc:
         out.append(_c("one_root_one_runtime", "FAIL", {"error": str(exc)[:160]}))
+
+    # composite brains consolidated: the Brains/ package declares them and the declared
+    # artifact sets are materialised in-tree, hash-verified against their catalogs
+    # (Core/recomposition/brains.py).
+    try:
+        from . import brains as brm
+        bst = brm.status(Path(repo))
+        ok_b = bool(bst.get("present") and bst.get("fresh") and bst.get("ok"))
+        ev_b = {"engine": bst.get("engine"), "digest": bst.get("digest"),
+                "fresh": bst.get("fresh"), "checks": bst.get("checks"),
+                "counts": bst.get("counts"), "brains": bst.get("brains"),
+                "generated_utc": bst.get("generated_utc")}
+        if not ok_b:
+            ev_b["note"] = bst.get("note") or "run `python -B -m Core.recomposition brains --action run`"
+        out.append(_c("composite_brains_consolidated",
+                      "PASS" if ok_b else ("PARTIAL" if bst.get("present") else "FAIL"), ev_b))
+    except Exception as exc:
+        out.append(_c("composite_brains_consolidated", "FAIL", {"error": str(exc)[:160]}))
 
     # adaptive criteria registered by the system itself
     # criteria (their ids were added to CRITERIA at import time).

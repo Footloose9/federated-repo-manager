@@ -12,7 +12,7 @@ command to put the estate back in agreement with itself.
 Fixed core-outward order (never random, never adaptive):
 
     proof -> math_bridge -> physics_bridge -> scm_sync -> suite
-    -> weave -> one_root -> trace_gap -> reattest_lexicon -> self_challenge
+    -> weave -> one_root -> brains -> trace_gap -> reattest_lexicon -> self_challenge
     -> decide_pending_pieces -> consume -> godmode -> outward -> hud
 
 The last three keep the cycle closed: ``godmode`` re-run the 12-check benchmark
@@ -62,6 +62,7 @@ ACTIONS = [
     ("suite", ["suite", "--action", "run"], 1800),
     ("weave", ["weave", "--action", "run"], 900),
     ("one_root", ["one-root", "--action", "run"], 600),
+    ("brains", ["brains", "--action", "run"], 600),
     ("trace_gap", ["trace-gap", "--action", "run"], 300),
     ("reattest_lexicon", ["__reattest__"], 120),
     ("self_challenge", ["self-challenge", "--action", "run"], 300),
@@ -218,6 +219,10 @@ def _probe(action: str, repo: Path):
         return (not (st.get("present") and st.get("fresh") and st.get("ok"))), {"present": st.get("present"), "fresh": st.get("fresh"), "ok": st.get("ok"), "checks": st.get("checks")}
     if action == "one_root":
         from . import one_root as m
+        st = m.status(repo)
+        return (not (st.get("present") and st.get("fresh") and st.get("ok"))), {"present": st.get("present"), "fresh": st.get("fresh"), "ok": st.get("ok"), "checks": st.get("checks")}
+    if action == "brains":
+        from . import brains as m
         st = m.status(repo)
         return (not (st.get("present") and st.get("fresh") and st.get("ok"))), {"present": st.get("present"), "fresh": st.get("fresh"), "ok": st.get("ok"), "checks": st.get("checks")}
     if action == "godmode":
