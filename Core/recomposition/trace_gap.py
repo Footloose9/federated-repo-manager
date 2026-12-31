@@ -50,6 +50,8 @@ RULES = (
      "Core.recomposition.scope_intents", "scope_intents_adopted"),
     ("G12", "engine_state/knowledge_intake.json", "engine_state/estate_operating_hud.json",
      "Core.recomposition.vault_intake", "vault_content_consumed"),
+    ("G13", "engine_state/estate_census_refresh_20261231.json", "engine_state/estate_disposition.json",
+     "Core.recomposition.estate_disposition", "estate_disposition_mapped"),
 )
 
 
@@ -185,6 +187,22 @@ def detect(repo=None) -> list:
                              "present": vst.get("present"), "consumed": vst.get("consumed"),
                              "current": vst.get("current"), "fresh": vst.get("fresh"), "age_s": vst.get("age_s"),
                              "predicted_effect": f"{crit} must be non-PASS: no fresh, current vault intake record with selected note evidence exists"})
+            continue
+        if gid == "G13":
+            try:
+                from . import estate_disposition as edm
+                est_d = edm.status(base)
+            except Exception:
+                est_d = {"present": False, "ok": False}
+            if not (est_d.get("present") and est_d.get("ok")):
+                gaps.append({"id": gid,
+                             "kind": "estate_disposition_missing" if not est_d.get("present") else "estate_disposition_drift",
+                             "source": src, "snapshot": snap, "engine": engine,
+                             "predicted_criterion": crit,
+                             "present": est_d.get("present"), "current": est_d.get("current"),
+                             "fresh": est_d.get("fresh"), "age_s": est_d.get("age_s"),
+                             "items": est_d.get("items"),
+                             "predicted_effect": f"{crit} must be non-PASS: no current disposition map over the newest estate census exists"})
             continue
         try:
             snap_lex = json.loads(sp.read_text(encoding="utf-8")).get("lexicon_sha")

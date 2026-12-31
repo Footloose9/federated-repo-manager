@@ -100,6 +100,8 @@ CRITERIA = [
      "Can concurrent workers see each other's file scope — an advisory scope-intent ledger (claim before edit, release after, expiring, fail-closed on overlap) that the operating HUD reads, with the Hermes turn lease kept as turn-level evidence only?"),
     ("vault_content_consumed",
      "Does the core cycle read Obsidian note content as an input — a per-cycle vault intake that digests the indexed markdown notes, reports the notes that changed, selects note text as inert task evidence for the cycle, and stays current with the librarian index (HUD finding OBSIDIAN-INDEXED-NOT-CONSUMED)?"),
+    ("estate_disposition_mapped",
+     "Does every item of the newest estate census carry a recorded disposition (live_estate, custody_mirror, archive_backup, cache_model, knowledge, restricted, other) with the knowledge-only assimilation subset and its coverage named, so the estate can be organised and assimilated without brute-forcing mirrors, caches and key custody (HUD finding ESTATE-UNDISPOSITIONED)?"),
 ]
 
 # Adaptive criteria: the owner's core list stays fixed above; the system may
@@ -126,7 +128,7 @@ LEVELS = [
     ("L3", "ESTATE_CONSUMED",
      "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
      ["estate_every_piece_decided", "github_estate_mirrored", "github_intake_consumed",
-      "github_intake_digested"]),
+      "github_intake_digested", "estate_disposition_mapped"]),
     ("L4", "SELF_PERFECTION",
      "The system consumes and perfects itself against itself: it poses challenges to its own definitions and claims, records corrections and re-tests them.",
      ["self_challenge_loop"]),
@@ -168,7 +170,7 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "github_intake_digested", "self_challenge_loop", "self_drive_steward",
          "state_externally_anchored", "weave_projection_current", "one_root_one_runtime",
          "composite_brains_consolidated", "composite_brains_in_weave", "weave_views_current",
-         "scope_intents_adopted", "vault_content_consumed"}
+         "scope_intents_adopted", "vault_content_consumed", "estate_disposition_mapped"}
 
 
 def _c(cid, status, evidence):
@@ -695,6 +697,22 @@ def evaluate(repo: Path = REPO) -> dict:
         out.append(_c("vault_content_consumed", "PASS" if vst.get("ok") else ("PARTIAL" if vst.get("present") else "FAIL"), ev_v))
     except Exception as exc:
         out.append(_c("vault_content_consumed", "FAIL", {"error": str(exc)[:160]}))
+
+    # estate disposition: every census item carries a recorded disposition (mirror / cache /
+    # backup / live / knowledge / restricted / other) and the knowledge-only assimilation
+    # subset is named (Core/recomposition/estate_disposition.py).
+    try:
+        from . import estate_disposition as edm
+        est_d = edm.status(Path(repo))
+        ev_d = {k: est_d.get(k) for k in ("present", "ok", "current", "fresh", "age_s", "items",
+                                           "files", "bytes", "dispositions_ok", "assimilable_items",
+                                           "assimilable_files", "assimilable_bytes", "mirrors", "caches",
+                                           "counts", "coverage", "digest", "generated_utc", "census")}
+        if not est_d.get("present"):
+            ev_d["note"] = est_d.get("note")
+        out.append(_c("estate_disposition_mapped", "PASS" if est_d.get("ok") else ("PARTIAL" if est_d.get("present") else "FAIL"), ev_d))
+    except Exception as exc:
+        out.append(_c("estate_disposition_mapped", "FAIL", {"error": str(exc)[:160]}))
 
     # one root: the runtime declares one sovereign root brain, every other named brain a
     # composite inside it, and one runtime home (Core/recomposition/one_root.py).

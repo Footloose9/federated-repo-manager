@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import (anchors, answer_check, authority, brains, consume, estate_census, github_digest, github_estate, github_intake, godmode, lexicon,
+from Core.recomposition import (anchors, answer_check, authority, brains, consume, estate_census, estate_disposition, github_digest, github_estate, github_intake, godmode, lexicon,
                                 local_bridge, loop, math_bridge, one_root, physics_bridge, proof, reclaim, scope_intents, self_challenge, steward, trace_gap, scm_sync, suite, weave, weave_views)
 
 
@@ -166,6 +166,8 @@ def main(argv=None) -> int:
     p_sc.add_argument("--ttl-minutes", type=int, default=60)
     p_sc.add_argument("--id", dest="intent_id", default="", help="intent id for --action release")
     p_sc.add_argument("--token", default="", help="release token returned by --action claim")
+    p_ed = sub.add_parser("estate-disposition", help="record one disposition for every estate census item (mirror/cache/restricted/knowledge/...)")
+    p_ed.add_argument("--action", choices=("status", "run"), default="status")
     args = ap.parse_args(argv)
 
     if args.cmd == "github-digest":
@@ -190,6 +192,17 @@ def main(argv=None) -> int:
         # A failed refresh (e.g. blender_scene error) must be a visible failure: callers
         # (steward / cycle_check) treat rc as ok and would otherwise retry an invisible loop.
         return 0 if res.get("ok") else 1
+    if args.cmd == "estate-disposition":
+        if args.action == "run":
+            doc = estate_disposition.run()
+            if doc.get("ok"):
+                _print({k: doc.get(k) for k in ("engine", "schema", "ok", "generated_utc",
+                                                "totals", "counts", "coverage", "digest")})
+            else:
+                _print(doc)
+            return 0 if doc.get("ok") else 1
+        _print(estate_disposition.status())
+        return 0
     if args.cmd == "scope":
         if args.action == "claim":
             _print(scope_intents.claim(args.actor, args.scope, purpose=args.purpose,
