@@ -182,6 +182,9 @@ def main(argv=None) -> int:
     p_bt.add_argument("--result-ref", default="")
     p_bt.add_argument("--checkpoint-file", default="", help="JSON payload for --action checkpoint")
     p_bt.add_argument("--specs-file", default="", help="JSON child specs for --action decompose")
+    p_as = sub.add_parser("assimilation", help="prototype-brain assimilation ledger: reachable-vs-ported debt (INCR-030)")
+    p_as.add_argument("--action", choices=("status", "run"), default="status")
+    p_as.add_argument("--proto-root", default="", help="override the Project Brain checkout path")
     p_hv = sub.add_parser("hive", help="local hive (S5/S6): worker slots from presence; plan from JSON or from the live estate")
     p_hv.add_argument("--action", choices=("slots", "plan", "plan-estate", "run-cycle"), default="slots")
     p_hv.add_argument("--input", default="", help="JSON file with plan_local_hive keyword arguments")
@@ -232,6 +235,14 @@ def main(argv=None) -> int:
                 _print(doc)
             return 0 if doc.get("ok") else 1
         _print(estate_disposition.status())
+        return 0
+    if args.cmd == "assimilation":
+        from Core.recomposition import assimilation_ledger as al
+        if args.action == "run":
+            res = al.run(loop.REPO, proto_root=(args.proto_root or None))
+        else:
+            res = al.status(loop.REPO)
+        _print(res)
         return 0
     if args.cmd == "hive":
         from Core.coordination import hive, local_hive_supervisor as lhs
