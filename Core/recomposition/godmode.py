@@ -35,7 +35,7 @@ CRITERIA = [
     ("permanent_memory_on_disk",
      "Does the system carry its own memory on disk, independent of any conversation?"),
     ("self_healing",
-     "Can the system independently detect and repair state inconsistencies, driving itself to a fully converged state?"),
+     "Can the system itself detect stale estate state, drive the repair chain to a converged state without being told what to run, and report any state inconsistency it repairs?"),
     ("definitive_definitions_integrated",
      "The system integrates definitive definitions into its deterministic and probabilistic layers, connected via the Spartan Handshake and local reasoning inference surfaces into graphs and DAGs?"),
     ("adaptive_criteria",
@@ -44,8 +44,6 @@ CRITERIA = [
      "Are the owner's truth anchors present and verified by hash/phrase, with authority reserved to the human and protected effects gated behind an owner grant?"),
     ("self_revision_observed",
      "Has the system revised its own rules by appending superseding records, never rewriting history?"),
-    ("estate_every_piece_decided",
-     "Does every distinct piece in the estate ledger carry a disposition?"),
     ("lexicon_definitions_verified",
      "Does a core-attested lexicon of fingerprinted definitions exist and verify clean?"),
     ("back_propagation_fabric",
@@ -74,8 +72,6 @@ CRITERIA = [
      "Has every file in the mirrored GitHub repositories been read, hashed and recorded against the estate ledger, and every recorded file decided (known / cross-repo duplicate / raw material) and routed against the core lexicon terms?"),
     ("self_challenge_loop",
      "Does the system pose challenges against its own definitions and claims, record the corrections, and re-check them?"),
-    ("self_drive_steward",
-     "Does the system itself detect stale estate state and drive the repair chain to a converged state without being told what to run?"),
     ("state_externally_anchored",
      "Has the control plane's own state been anchored outside the repository, so that a restore, row deletion or scope rewrite inside the checkout is visible as regression?"),
     ("weave_projection_current",
@@ -97,7 +93,9 @@ CRITERIA = [
     ("vault_content_consumed",
      "Does the core cycle read Obsidian note content as an input — a per-cycle vault intake that digests the indexed markdown notes, reports the notes that changed, selects note text as inert task evidence for the cycle, and stays current with the librarian index (HUD finding OBSIDIAN-INDEXED-NOT-CONSUMED)?"),
     ("estate_disposition_mapped",
-     "Does every item of the newest estate census carry a recorded disposition (live_estate, custody_mirror, archive_backup, cache_model, knowledge, restricted, other) with the knowledge-only assimilation subset and its coverage named, so the estate can be organised and assimilated without brute-forcing mirrors, caches and key custody (HUD finding ESTATE-UNDISPOSITIONED)?"),
+     "Does every distinct piece in the estate decision ledger carry a decision, and does every item of the newest estate census carry a recorded disposition (live_estate, custody_mirror, archive_backup, cache_model, knowledge, restricted, other) with the knowledge-only assimilation subset and its coverage named, so the estate can be organised and assimilated without brute-forcing mirrors, caches and key custody?"),
+    ("estate_deception_digested",
+     "Does the deception estate digest the Pi 5 Trapman loopback pilot's pulled events with Fabrica Ultima's own reading — a typed clue graph (closure from the root, visitor depth, frontier), a deterministic waste accounting, and nine falsifiable invariants — current with the events snapshot and the config pin (trace-gap G16, HUD finding ESTATE-DECEPTION-UNDIGESTED)?"),
 ]
 
 # Adaptive criteria: the owner's core list stays fixed above; the system may
@@ -124,27 +122,21 @@ LEVELS = [
       "coordination_ledgers_reconciled", "scope_intents_adopted", "vault_content_consumed"]),
     ("L3", "ESTATE_CONSUMED",
      "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
-     ["estate_every_piece_decided", "github_estate_mirrored", "github_intake_consumed",
-      "estate_disposition_mapped"]),
+     ["github_estate_mirrored", "github_intake_consumed",
+      "estate_disposition_mapped", "estate_deception_digested"]),
     ("L4", "SELF_PERFECTION",
      "The system consumes and perfects itself against itself: it poses challenges to its own definitions and claims, records corrections and re-tests them.",
      ["self_challenge_loop"]),
-    ("L5", "SELF_DIRECTED",
-     "Software drives the next session: the system computes its own next safe work from live on-disk state and drives itself to a converged state without being told what to run.",
-     ["self_drive_steward"]),
-    ("L6", "SELF_AUDIT",
+    ("L5", "SELF_AUDIT",
      "The system can independently verify its own complete on-disk state consistency and report any discrepancies",
-     ["state_externally_anchored"]),
-
-    ("L7", "SELF_HEALING",
-     "The system can independently detect and repair state inconsistencies, driving itself to a fully converged state",
+     ["state_externally_anchored", "witness_chain_anchored"]),
+    ("L6", "SELF_HEALING",
+     "Software drives the next session and heals itself: it computes its own next safe work from live on-disk state, detects and repairs state inconsistencies, and drives itself to a converged state without being told what to run.",
      ["self_healing"]),
-
-    ("L8", "DEFINITIVE_DEFINITIONS_INTEGRATION",
+    ("L7", "DEFINITIVE_DEFINITIONS_INTEGRATION",
      "The system integrates definitive definitions into its deterministic and probabilistic layers, connected via the Spartan Handshake and local reasoning inference surfaces into graphs and DAGs",
      ["definitive_definitions_integrated"]),
-
-    ("L9", "ADAPTIVE_CRITERIA",
+    ("L8", "ADAPTIVE_CRITERIA",
      "The system can dynamically create, evaluate, and integrate new godmode criteria, adapting its deterministic and probabilistic layers via the Spartan Handshake and local reasoning inference surfaces",
      ["adaptive_criteria"]),
 
@@ -159,16 +151,17 @@ LEVELS = [(lid, name, desc,
           for lid, name, desc, members in LEVELS]
 
 GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified",
-         "self_revision_observed", "estate_every_piece_decided", "lexicon_definitions_verified",
+         "self_revision_observed", "lexicon_definitions_verified",
          "back_propagation_fabric", "machine_human_translator",
          "local_language_model_bridge", "spartan_proof_engine_synergy", "small_concept_model_synced",
          "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
          "own_capabilities_consumed", "github_estate_mirrored", "github_intake_consumed",
-         "self_challenge_loop", "self_drive_steward",
+         "self_challenge_loop",
          "state_externally_anchored", "weave_projection_current", "one_root_one_runtime",
          "composite_brains_consolidated", "composite_brains_in_weave", "weave_views_current",
          "writers_lease_bound", "coordination_ledgers_reconciled",
-         "scope_intents_adopted", "vault_content_consumed", "estate_disposition_mapped"}
+         "scope_intents_adopted", "vault_content_consumed", "estate_disposition_mapped",
+         "estate_deception_digested"}
 
 
 def _c(cid, status, evidence):
@@ -345,15 +338,6 @@ def evaluate(repo: Path = REPO) -> dict:
     sup = (counts or {}).get("superseded", 0)
     out.append(_c("self_revision_observed", "PASS" if sup > 0 else "FAIL",
                   {"superseding_decisions": sup}))
-    # 5 estate decided: pending = distinct piece hashes with no decision row yet
-    if counts and "error" not in counts:
-        pending = counts.get("pending_pieces")
-        out.append(_c("estate_every_piece_decided", "PASS" if pending == 0 else "FAIL",
-                      {"decided_subjects": counts["decided_subjects"],
-                       "distinct_hashes": counts["distinct_hashes"], "pending_pieces": pending,
-                       "note": "pending computed exactly: piece hashes with no sha256:-prefixed decision subject"}))
-    else:
-        out.append(_c("estate_every_piece_decided", "FAIL", counts))
     # 6 lexicon
     if LEXICON.is_file():
         try:
@@ -608,20 +592,6 @@ def evaluate(repo: Path = REPO) -> dict:
     except Exception as exc:
         out.append(_c("self_challenge_loop", "FAIL", {"error": str(exc)[:160]}))
 
-    try:
-        stw = steward.status(Path(repo))
-        ok = bool(stw.get("present") and stw.get("fresh") and stw.get("ok")
-                  and stw.get("converged") and stw.get("actions_ok", 0) >= 1
-                  and stw.get("converged_runs", 0) >= 1)
-        out.append(_c("self_drive_steward", "PASS" if ok else ("PARTIAL" if stw.get("present") else "FAIL"),
-                      {"digest": stw.get("digest"), "fresh": stw.get("fresh"),
-                       "converged": stw.get("converged"),
-                       "needs": [n["action"] for n in stw.get("needs") or []],
-                       "escalations": stw.get("escalations"),
-                       "actions_ok": stw.get("actions_ok"), "actions_failed": stw.get("actions_failed"),
-                       "converged_runs": stw.get("converged_runs"), "log_rows": stw.get("log_rows")}))
-    except Exception as exc:
-        out.append(_c("self_drive_steward", "FAIL", {"error": str(exc)[:160]}))
 
     try:
         wst = witness.anchor_status(repo_root=Path(repo))
@@ -781,9 +751,39 @@ def evaluate(repo: Path = REPO) -> dict:
                                            "counts", "coverage", "digest", "generated_utc", "census")}
         if not est_d.get("present"):
             ev_d["note"] = est_d.get("note")
-        out.append(_c("estate_disposition_mapped", "PASS" if est_d.get("ok") else ("PARTIAL" if est_d.get("present") else "FAIL"), ev_d))
+        ledger_known = bool(counts and "error" not in counts)
+        ledger_ok = bool(ledger_known and counts.get("pending_pieces") == 0)
+        ev_d["ledger"] = counts if ledger_known else {"error": (counts or {}).get("error")}
+        ev_d["ledger_ok"] = ledger_ok
+        ev_d["census_ok"] = bool(est_d.get("ok"))
+        if not ledger_known or (ledger_known and not ledger_ok):
+            est_status = "FAIL"
+        elif ev_d["census_ok"]:
+            est_status = "PASS"
+        else:
+            est_status = "PARTIAL" if est_d.get("present") else "FAIL"
+        if not est_d.get("present") and est_status == "PARTIAL":
+            est_status = "FAIL"
+        out.append(_c("estate_disposition_mapped", est_status, ev_d))
     except Exception as exc:
         out.append(_c("estate_disposition_mapped", "FAIL", {"error": str(exc)[:160]}))
+
+    # 34 estate deception digested: the Pi 5 Trapman loopback pilot's events read by Fabrica
+    # Ultima's own invariants and clue graph (Core/recomposition/deception.py). Record only.
+    try:
+        from . import deception as dcm
+        dec_s = dcm.status(Path(repo))
+        ev_dec = {k: dec_s.get(k) for k in ("present", "ok", "current", "digest_recomputed",
+                                            "events_current", "config_current", "invariants_ok",
+                                            "invariants_passed", "invariants_total", "failed_invariants",
+                                            "requests", "sessions", "observed_hosts", "hosts_in_closure",
+                                            "max_depth", "frontier_hosts", "est_tokens_read", "est_cost_usd",
+                                            "digest", "generated_utc", "source", "age_s")}
+        if not dec_s.get("present"):
+            ev_dec["note"] = dec_s.get("note")
+        out.append(_c("estate_deception_digested", "PASS" if dec_s.get("ok") else ("PARTIAL" if dec_s.get("present") else "FAIL"), ev_dec))
+    except Exception as exc:
+        out.append(_c("estate_deception_digested", "FAIL", {"error": str(exc)[:160]}))
 
     # one root: the runtime declares one sovereign root brain, every other named brain a
     # composite inside it, and one runtime home (Core/recomposition/one_root.py).

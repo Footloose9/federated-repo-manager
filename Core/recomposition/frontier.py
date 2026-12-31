@@ -481,13 +481,22 @@ def materialise(repo=None, *, limit: int = 5, main_ref: str = "fu-estate@local")
         if not wid.startswith("FRONTIER_ITEM:"):
             continue
         oid = wid.split("FRONTIER_ITEM:", 1)[1]
-        if oid in current_ids:
+        if b.get("current_stage") not in ("OPEN", "FORK_CANDIDATE"):
             continue
-        if b.get("current_stage") in ("OPEN", "FORK_CANDIDATE"):
-            r = bm.cancel(es, b["baton_id"], reason="frontier_item_closed")
-            if r.get("status") == "BATON_CANCELLED":
-                cancelled.append(b["baton_id"])
-                closed_events.append((wid, b["baton_id"]))
+        if oid in current_ids:
+            # item still open: only a duplicate covered by the steward's own action baton closes
+            if oid.startswith("FRONTIER:FU:NEED:"):
+                action = oid.split("FRONTIER:FU:NEED:", 1)[1]
+                if action in steward_actions:
+                    r = bm.cancel(es, b["baton_id"], reason="covered_by_steward_action")
+                    if r.get("status") == "BATON_CANCELLED":
+                        cancelled.append(b["baton_id"])
+            continue
+        # item left the frontier snapshot → closed; record the closure event
+        r = bm.cancel(es, b["baton_id"], reason="frontier_item_closed")
+        if r.get("status") == "BATON_CANCELLED":
+            cancelled.append(b["baton_id"])
+            closed_events.append((wid, b["baton_id"]))
     terminal, result_recon, events_written = None, None, 0
     if closed_events:
         try:

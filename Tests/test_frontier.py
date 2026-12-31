@@ -136,6 +136,23 @@ class FrontierTests(unittest.TestCase):
         self.assertEqual(objs["FRONTIER:FU:NEED:suite"]["frontier_status"], "RESOLVED")
         self.assertEqual(objs["FRONTIER:FU:GAP:G05"]["frontier_status"], "RESOLVED")
 
+    def test_materialise_cancels_duplicate_need_baton_when_steward_action_exists(self):
+        fr.sync(self.repo)
+        first = fr.materialise(self.repo, limit=10)
+        self.assertEqual(first["opened_count"], 4)
+        bm.open_baton(self.es, work_id="STEWARD_ACTION:suite", objective="steward suite",
+                      collision_scopes=["steward:suite"], required_capabilities=["IMPLEMENT"],
+                      bounded_context_refs=["CTX:STEWARD:suite"])
+        second = fr.materialise(self.repo, limit=10)
+        by_id = {b["baton_id"]: b for b in bm.status(self.es)["batons"]}
+        cancelled_wids = [by_id[c]["work_id"] for c in second["cancelled"]]
+        self.assertEqual(cancelled_wids, ["FRONTIER_ITEM:FRONTIER:FU:NEED:suite"])
+        # the item itself is not claimed resolved (it is still in the frontier snapshot)
+        self.assertEqual(second["events_written"], 0)
+        stages = {b["work_id"]: b["current_stage"] for b in by_id.values()}
+        self.assertEqual(stages["FRONTIER_ITEM:FRONTIER:FU:NEED:suite"], "CANCELLED")
+        self.assertEqual(stages["FRONTIER_ITEM:FRONTIER:FU:NEED:godmode"], "OPEN")
+
     def test_empty_repo_syncs_goal_with_zero_items(self):
         with tempfile.TemporaryDirectory() as td:
             repo = Path(td)
