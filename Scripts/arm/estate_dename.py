@@ -16,7 +16,8 @@ STORE = ROOT / "engine_state" / "estate_store" / "objects"
 INDEX = ROOT / "engine_state" / "estate_index.jsonl"
 SKIP = {".git", "node_modules", "__pycache__", ".pytest_cache", "engine_state", ".mypy_cache", ".venv", "venv"}
 TEXT_EXT = {".md", ".txt", ".json", ".jsonl", ".py", ".ps1", ".cmd", ".sh", ".yml", ".yaml", ".csv", ".html", ".toml", ".ini"}
-MAX_BYTES = 8 * 1024 * 1024
+MAX_BYTES = 2 * 1024 * 1024
+BINARY_SKIP = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".mp4", ".mov", ".mp3", ".wav", ".zip", ".tar", ".gz", ".7z", ".rar", ".pdf", ".db", ".sqlite", ".sqlite3", ".exe", ".dll", ".so", ".dylib", ".bin", ".onnx", ".pt", ".pth", ".safetensors", ".whl", ".tgz", ".iso", ".img"}
 
 def sha256_file(p, chunk=1 << 20):
     h = hashlib.sha256()
@@ -56,9 +57,10 @@ def _title_preview(p):
     preview = re.sub(r"\s+", " ", t)[:400]
     return (title, preview, "text")
 
-def index_roots(roots, rows=None, max_bytes=MAX_BYTES):
+def index_roots(roots, rows=None, max_bytes=MAX_BYTES, checkpoint_every=200):
     rows = rows if rows is not None else _load_index()
-    st = {"walked": 0, "new_objects": 0, "dupes": 0, "skipped_big": 0, "bytes_new": 0, "roots": []}
+    st = {"walked": 0, "new_objects": 0, "dupes": 0, "skipped_big": 0, "skipped_binary": 0, "bytes_new": 0, "roots": []}
+    since_ck = 0
     for root in roots:
         rp = Path(root).resolve()
         if not rp.is_dir(): continue
@@ -69,6 +71,7 @@ def index_roots(roots, rows=None, max_bytes=MAX_BYTES):
                 p = Path(dp) / f
                 try: sz = p.stat().st_size
                 except OSError: continue
+                if p.suffix.lower() in BINARY_SKIP: st["skipped_binary"] += 1; continue
                 if sz > max_bytes: st["skipped_big"] += 1; continue
                 try: h = sha256_file(p)
                 except OSError: continue
@@ -84,7 +87,9 @@ def index_roots(roots, rows=None, max_bytes=MAX_BYTES):
                 title, preview, kind = _title_preview(p)
                 rows[h] = {"sha256": h, "size": sz, "kind": kind, "title": title, "preview": preview, "paths": [key],
                            "first_seen": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-                st["new_objects"] += 1; st["bytes_new"] += sz
+                st["new_objects"] += 1; st["bytes_new"] += sz; since_ck += 1
+                if since_ck >= checkpoint_every:
+                    _save_index(rows); since_ck = 0
     _save_index(rows)
     st["index_rows"] = len(rows)
     return st
