@@ -57,7 +57,16 @@ class H(FileSystemEventHandler):
         p = str(Path(event.src_path).resolve())
         if p in WATCH_FILES: _bump(p)
 
+def _beat():
+    while True:
+        try:
+            (ES / "witness_hook.alive").write_text(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), encoding="utf-8")
+        except OSError:
+            pass
+        time.sleep(20)
+
 def main():
+    threading.Thread(target=_beat, daemon=True).start()
     obs = Observer()
     # watch each file's parent; filter in handler
     for d in sorted({str(Path(p).parent) for p in WATCH_FILES}):
