@@ -16,13 +16,18 @@ and future workers share one deterministic, non-colliding lease model:
 * ``dispatch_coordination`` (S2, prototype port) — cross-session collision constraints:
   denied collision scopes derived from a coordination projection (built by
   ``Core/recomposition/scope_intents.constraints``).
+* ``baton_decomposition`` (S3, prototype port) — deterministic fork/join plan:
+  ``PB_WORK_BATON_V1`` → child batons + ``PB_BATON_JOIN_BARRIER_V1``, ``evaluate_baton_join``.
+* ``batons`` (S3) — the baton ledger (``engine_state/baton_state.json``) and the
+  checkpoint / release-for-handoff / resume / complete continuity transitions; records the
+  ported fork/join over stored batons.
 
 authority_effect: NONE — coordination only; SPARTAN_300_AGENTS.md governs.
 """
 from __future__ import annotations
 
-from . import (coordinator_leases, dispatch_coordination, driver_leases,  # noqa: F401
-               lease_liveness, scope_leases, task_claims)
+from . import (baton_decomposition, batons, coordinator_leases,  # noqa: F401
+               dispatch_coordination, driver_leases, lease_liveness, scope_leases, task_claims)
 
 __all__ = ["coordinator_leases", "lease_liveness", "task_claims", "driver_leases",
-           "scope_leases", "dispatch_coordination"]
+           "scope_leases", "dispatch_coordination", "baton_decomposition", "batons"]

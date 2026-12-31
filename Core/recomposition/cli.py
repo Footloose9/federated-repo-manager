@@ -166,6 +166,22 @@ def main(argv=None) -> int:
     p_sc.add_argument("--ttl-minutes", type=int, default=60)
     p_sc.add_argument("--id", dest="intent_id", default="", help="intent id for --action release")
     p_sc.add_argument("--token", default="", help="release token returned by --action claim")
+    p_bt = sub.add_parser("baton", help="work batons (S3): open/activate/checkpoint/release/resume/complete/decompose/join")
+    p_bt.add_argument("--action", choices=("status", "show", "open", "activate", "checkpoint",
+                                           "release", "resume", "complete", "cancel", "decompose", "join"),
+                      default="status")
+    p_bt.add_argument("--baton-id", default="")
+    p_bt.add_argument("--worker", default="")
+    p_bt.add_argument("--work-id", default="")
+    p_bt.add_argument("--objective", default="")
+    p_bt.add_argument("--scope", action="append", default=None, help="collision scope; repeatable")
+    p_bt.add_argument("--capability", action="append", default=None)
+    p_bt.add_argument("--criteria", action="append", default=None)
+    p_bt.add_argument("--context", action="append", default=None)
+    p_bt.add_argument("--note", default="")
+    p_bt.add_argument("--result-ref", default="")
+    p_bt.add_argument("--checkpoint-file", default="", help="JSON payload for --action checkpoint")
+    p_bt.add_argument("--specs-file", default="", help="JSON child specs for --action decompose")
     p_ed = sub.add_parser("estate-disposition", help="record one disposition for every estate census item (mirror/cache/restricted/knowledge/...)")
     p_ed.add_argument("--action", choices=("status", "run"), default="status")
     args = ap.parse_args(argv)
@@ -203,6 +219,44 @@ def main(argv=None) -> int:
             return 0 if doc.get("ok") else 1
         _print(estate_disposition.status())
         return 0
+    if args.cmd == "baton":
+        from Core.coordination import batons as bm
+        es = Path(loop.REPO) / "engine_state"
+        act = args.action
+        res: dict = {}
+        if act == "status":
+            res = bm.status(es)
+        elif act == "show":
+            res = bm.get(es, args.baton_id)
+        elif act == "open":
+            res = bm.open_baton(es, work_id=args.work_id, objective=args.objective,
+                                collision_scopes=args.scope or [],
+                                required_capabilities=args.capability or [],
+                                bounded_context_refs=args.context or ["CTX:ESTATE"],
+                                completion_criteria=args.criteria or ["increment verified"])
+        elif act == "activate":
+            res = bm.activate(es, args.baton_id, worker=args.worker)
+        elif act == "checkpoint":
+            payload = {"note": args.note}
+            if args.checkpoint_file:
+                payload = json.loads(Path(args.checkpoint_file).read_text(encoding="utf-8"))
+            res = bm.checkpoint(es, args.baton_id, worker=args.worker, checkpoint_data=payload,
+                                note=args.note)
+        elif act == "release":
+            res = bm.release_for_handoff(es, args.baton_id, worker=args.worker, note=args.note)
+        elif act == "resume":
+            res = bm.resume(es, args.baton_id, worker=args.worker, note=args.note)
+        elif act == "complete":
+            res = bm.complete(es, args.baton_id, worker=args.worker, result_ref=args.result_ref)
+        elif act == "cancel":
+            res = bm.cancel(es, args.baton_id, worker=args.worker or None, reason=args.note)
+        elif act == "decompose":
+            specs = json.loads(Path(args.specs_file).read_text(encoding="utf-8")) if args.specs_file else []
+            res = bm.decompose(es, args.baton_id, specs)
+        else:  # join
+            res = bm.join(es, args.baton_id)
+        _print(res)
+        return 1 if res.get("status") == "FAIL_CLOSED" else 0
     if args.cmd == "scope":
         if args.action == "claim":
             _print(scope_intents.claim(args.actor, args.scope, purpose=args.purpose,
