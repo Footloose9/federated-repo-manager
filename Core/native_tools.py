@@ -78,7 +78,10 @@ NATIVE_TOOLS = {"read_file": _t_read_file, "write_file": _t_write_file, "search_
 
 def call(tool, args=None, session="default"):
     args = dict(args or {})
-    dec = tool_gate.authorize(GATE_ALIAS.get(tool, tool), args, session=session)
+    gate_args = args
+    if tool == "terminal" and isinstance(args.get("argv"), list):
+        gate_args = dict(args, command=" ".join(str(x) for x in args["argv"]))
+    dec = tool_gate.authorize(GATE_ALIAS.get(tool, tool), gate_args, session=session)
     if not dec.get("allow"):
         return {"ok": False, "allow": False, "reason": dec.get("reason"), "tool": tool}
     fn = NATIVE_TOOLS.get(tool)
