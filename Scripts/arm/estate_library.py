@@ -1,22 +1,21 @@
-"""R324 — Estate Library: the simple filing system. No hashing, no index, no store.
+"""R324 v2 — Estate Library with de-duplication. ONE canonical copy per unique content; old names
+are only rows in CSV files (no copy for duplicates).
 
-One rule: copy every document into ONE readable tree named by WHEN (date) and WHAT (the document's
-own title/first line), never by the old folder chain.
+  EstateLibrary/<YYYY>/<YYYY-MM>/<title-slug>.<ext>   one file per unique content (copied once)
+  EstateLibrary/_content.csv      sha256, canonical_path, size, title
+  EstateLibrary/_provenance.csv   sha256, old_path, old_name    (one row per old location, no copy)
+  EstateLibrary/_skipped.csv      old_path, error             (unreadable/locked files, never fatal)
 
-  EstateLibrary/<YYYY>/<YYYY-MM>/<title-slug>[-N].<ext>
-  EstateLibrary/_mapping.csv   old path -> new path (provenance only)
-
-Deterministic: date = filename YYYYMMDD / YYYY-MM-DD if present, else the file's mtime; title = first
-markdown heading or first real line, else the filename stem; slug = lowercase ascii words.  Same input
--> same tree.  Old roots are never modified (copy only).
-CLI: python -B Scripts/arm/estate_library.py --root <dir> [--root ...] [--dry]
+Rules: copy never move; never delete; same content -> provenance only; same name different content ->
+"-2", "-3"; binary/build extensions skipped; every per-file action guarded. Deterministic.
+CLI: python -B Scripts/arm/estate_library.py --root <dir> [--root ...] [--lib <dir>]
 """
-import argparse, csv, datetime, os, re, shutil, unicodedata
+import argparse, csv, datetime, hashlib, json, os, re, shutil, unicodedata
 from pathlib import Path
 ROOT = Path(os.environ.get("FU_ROOT") or r"C:\Users\iamhu\FabricaUltima")
 LIB = ROOT / "EstateLibrary"
 SKIP = {".git", "node_modules", "__pycache__", ".pytest_cache", "engine_state", "EstateLibrary"}
-BIN = {".png",".jpg",".jpeg",".gif",".webp",".ico",".mp4",".mov",".mp3",".wav",".zip",".tar",".gz",".7z",".rar",".pdf",".exe",".dll",".so",".bin",".onnx",".pt",".pth",".whl",".iso",".img",".db",".sqlite",".pyd",".pyc",".pdb",".lib",".a",".o"}
+BIN = {".png",".jpg",".jpeg",".gif",".webp",".ico",".mp4",".mov",".mp3",".wav",".zip",".tar",".gz",".7z",".rar",".pdf",".exe",".dll",".so",".bin",".onnx",".pt",".pth",".whl",".iso",".img",".db",".sqlite",".pyd",".pyc",".pdb",".lib",".a",".o",".class",".jar"}
 TEXT = {".md", ".txt", ".json", ".jsonl", ".py", ".ps1", ".cmd", ".sh", ".yml", ".yaml", ".csv", ".html", ".toml", ".ini"}
 
 def slug(s, n=70):
@@ -41,12 +40,45 @@ def date_of(p):
     except ValueError: pass
     return datetime.date.fromtimestamp(p.stat().st_mtime)
 
-def organise(roots, dry=False, lib=LIB):
-    lib.mkdir(parents=True, exist_ok=True); mp = lib / "_mapping.csv"
-    new_map = not mp.exists(); n = 0; rows = []; skipped = []
-    with mp.open("a", encoding="utf-8", newline="") as fh:
-        w = csv.writer(fh)
-        if new_map: w.writerow(["old_path", "new_path"])
+def sha_of(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as fh:
+        for b in iter(lambda: fh.read(1 << 20), b""): h.update(b)
+    return h.hexdigest()
+
+def _rows(path):
+    if not path.is_file(): return []
+    with path.open(encoding="utf-8", newline="") as fh: return list(csv.reader(fh))
+
+def _seed(lib, content):
+    """Adopt files already in the library (e.g. the earlier Knowledge copy) as canonical objects."""
+    if content: return
+    for dp, dn, fn in os.walk(lib, onerror=lambda e: None):
+        for f in fn:
+            if f.startswith("_"): continue
+            p = Path(dp) / f
+            try: h = sha_of(p)
+            except OSError: continue
+            content[h] = {"path": str(p), "size": p.stat().st_size, "title": title_of(p)}
+
+def organise(roots, lib=LIB):
+    lib = Path(lib); lib.mkdir(parents=True, exist_ok=True)
+    cp, pv, sk = lib / "_content.csv", lib / "_provenance.csv", lib / "_skipped.csv"
+    content = {}
+    crows = _rows(cp)
+    for r in crows[1:] if crows else []:
+        if len(r) >= 4: content[r[0]] = {"path": r[1], "size": int(r[2] or 0), "title": r[3]}
+    if not cp.is_file():
+        _seed(lib, content)
+    st = {"copied": 0, "dupes_provenance_only": 0, "skipped_unreadable": 0, "skipped_bin_ext": 0}
+    cnew = not cp.exists() or cp.stat().st_size == 0; pnew = not pv.exists() or pv.stat().st_size == 0
+    with cp.open("a", encoding="utf-8", newline="") as cf, pv.open("a", encoding="utf-8", newline="") as pf, sk.open("a", encoding="utf-8", newline="") as sf:
+        cw, pw, sw = csv.writer(cf), csv.writer(pf), csv.writer(sf)
+        if cnew: cw.writerow(["sha256", "canonical_path", "size", "title"])
+        if pnew: pw.writerow(["sha256", "old_path", "old_name"])
+        if sk.stat().st_size == 0: sw.writerow(["old_path", "error"])
+        if not cp.is_file() or cnew:
+            for h, v in content.items(): cw.writerow([h, v["path"], v["size"], v["title"]])
         for root in roots:
             rp = Path(root).resolve()
             if not rp.is_dir(): continue
@@ -54,24 +86,30 @@ def organise(roots, dry=False, lib=LIB):
                 dn[:] = [d for d in dn if d not in SKIP]
                 for f in fn:
                     p = Path(dp) / f
-                    if p.suffix.lower() in BIN: continue
+                    if p.suffix.lower() in BIN: st["skipped_bin_ext"] += 1; continue
+                    try:
+                        h = sha_of(p); sz = p.stat().st_size
+                    except (PermissionError, OSError, FileNotFoundError) as exc:
+                        st["skipped_unreadable"] += 1; sw.writerow([str(p), type(exc).__name__ + ":" + str(getattr(exc, "winerror", "") or "")]); continue
+                    if h in content:
+                        st["dupes_provenance_only"] += 1; pw.writerow([h, str(p), p.name]); continue
                     try:
                         d = date_of(p); folder = lib / f"{d.year:04d}" / f"{d.year:04d}-{d.month:02d}"
-                        base = slug(title_of(p)); ext = p.suffix.lower()
-                        dst = folder / (base + ext); i2 = 2
+                        base = slug(title_of(p)); ext = p.suffix.lower(); dst = folder / (base + ext); i = 2
                         while dst.exists():
-                            try: same = (dst.stat().st_size == p.stat().st_size and dst.read_bytes()[:64] == p.read_bytes()[:64])
+                            try: same = (dst.stat().st_size == sz and sha_of(dst) == h)
                             except OSError: same = False
                             if same: break
-                            dst = folder / f"{base}-{i2}{ext}"; i2 += 1
-                        if dry: rows.append((str(p), str(dst))); n += 1; continue
+                            dst = folder / f"{base}-{i}{ext}"; i += 1
                         folder.mkdir(parents=True, exist_ok=True)
                         if not dst.exists(): shutil.copy2(p, dst)
-                    except (PermissionError, OSError, FileNotFoundError):
-                        skipped.append(str(p)); continue
-                    w.writerow([str(p), str(dst)]); n += 1
-    return {"copied": n, "skipped_unreadable": len(skipped), "library": str(lib), "years": sorted(d.name for d in lib.iterdir() if d.is_dir())[:10] if lib.is_dir() else []}
+                    except (PermissionError, OSError, FileNotFoundError) as exc:
+                        st["skipped_unreadable"] += 1; sw.writerow([str(p), type(exc).__name__]); continue
+                    content[h] = {"path": str(dst), "size": sz, "title": title_of(p)}
+                    cw.writerow([h, str(dst), sz, content[h]["title"]]); pw.writerow([h, str(p), p.name]); st["copied"] += 1
+    st.update({"content_rows": len(content), "library": str(lib)})
+    return st
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--root", action="append", required=True); ap.add_argument("--dry", action="store_true")
-    a = ap.parse_args(); import json; print(json.dumps(organise(a.root, dry=a.dry)))
+    ap = argparse.ArgumentParser(); ap.add_argument("--root", action="append", required=True); ap.add_argument("--lib", default=str(LIB))
+    a = ap.parse_args(); print(json.dumps(organise(a.root, lib=a.lib)))
