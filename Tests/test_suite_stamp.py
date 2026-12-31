@@ -100,6 +100,23 @@ class TestSuiteStamp(unittest.TestCase):
         self._stamp(time.time() + 1.0, ok=False)
         self.assertEqual(suite.status(self.t)["status"], "FAIL")
 
+    def test_cli_suite_run_tolerates_a_busy_lock_skip(self):
+        import contextlib
+        import io
+        from unittest.mock import patch
+        from Core.recomposition import cli
+        skipped = {"kind": "test_run", "skipped": True, "stage": "lock_busy", "ok": True,
+                   "tests": 7, "ts": "2026-01-01T00:00:00Z"}
+        buf = io.StringIO()
+        with patch("Core.recomposition.suite.run", return_value=skipped):
+            with contextlib.redirect_stdout(buf):
+                rc = cli.main(["suite", "--action", "run"])
+        self.assertEqual(rc, 0)
+        out = json.loads(buf.getvalue())
+        self.assertTrue(out.get("skipped"))
+        self.assertEqual(out.get("stage"), "lock_busy")
+        self.assertEqual(out.get("tests"), 7)
+
     def test_source_touched_while_run_in_flight_is_stale(self):
         now = time.time()
         src = self.t / "Tests" / "test_x.py"

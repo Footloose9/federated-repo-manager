@@ -46,6 +46,8 @@ RULES = (
      "Core.recomposition.weave", "composite_brains_in_weave"),
     ("G10", "engine_state/weave_runtime.json", "engine_state/weave_views.json",
      "Core.recomposition.weave", "weave_views_current"),
+    ("G11", "engine_state/estate_operating_hud_intents.json", "engine_state/estate_operating_hud.json",
+     "Core.recomposition.scope_intents", "scope_intents_adopted"),
 )
 
 
@@ -154,6 +156,18 @@ def detect(repo=None) -> list:
                              "runtime_digest": wst.get("runtime_digest"),
                              "current_digest": wst.get("digest"),
                              "predicted_effect": f"{crit} must be non-PASS: the canonical view registry does not carry the weave runtime's source digest"})
+            continue
+        if gid == "G11":
+            try:
+                from . import scope_intents as sim
+                sst = sim.status(base)
+            except Exception:
+                sst = {"present": False, "ok": False}
+            if sst.get("present") and not sst.get("ok"):
+                gaps.append({"id": gid, "kind": "scope_intents_invalid",
+                             "source": src, "snapshot": snap, "engine": engine,
+                             "predicted_criterion": crit, "counts": sst.get("counts"),
+                             "predicted_effect": f"{crit} must be non-PASS: the advisory scope-intent ledger has live entries without actor, scope or expiry"})
             continue
         try:
             snap_lex = json.loads(sp.read_text(encoding="utf-8")).get("lexicon_sha")

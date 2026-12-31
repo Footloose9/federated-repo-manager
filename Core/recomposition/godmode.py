@@ -96,6 +96,8 @@ CRITERIA = [
      "Does the one operating system's own weave — the projection of the one root — carry the composite brains as inner brain threads bound to their current catalogs (layer L1B, brain.* threads), rather than leaving them outside the weave?"),
     ("weave_views_current",
      "Do the weave's own views — the human view scenes with their zoom ladders and the machine wall — describe the same live estate state as the weave runtime (one view registry, one source digest), so no view can show a stale estate?"),
+    ("scope_intents_adopted",
+     "Can concurrent workers see each other's file scope — an advisory scope-intent ledger (claim before edit, release after, expiring, fail-closed on overlap) that the operating HUD reads, with the Hermes turn lease kept as turn-level evidence only?"),
 ]
 
 # Adaptive criteria: the owner's core list stays fixed above; the system may
@@ -118,7 +120,7 @@ LEVELS = [
      "The system constantly consumes, distills and connects its own capabilities and knowledge as one loop.",
      ["own_capabilities_consumed", "back_propagation_fabric", "spartan_proof_engine_synergy",
       "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
-      "weave_projection_current", "weave_views_current"]),
+      "weave_projection_current", "weave_views_current", "scope_intents_adopted"]),
     ("L3", "ESTATE_CONSUMED",
      "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
      ["estate_every_piece_decided", "github_estate_mirrored", "github_intake_consumed",
@@ -163,7 +165,8 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "own_capabilities_consumed", "github_estate_mirrored", "github_intake_consumed",
          "github_intake_digested", "self_challenge_loop", "self_drive_steward",
          "state_externally_anchored", "weave_projection_current", "one_root_one_runtime",
-         "composite_brains_consolidated", "composite_brains_in_weave", "weave_views_current"}
+         "composite_brains_consolidated", "composite_brains_in_weave", "weave_views_current",
+         "scope_intents_adopted"}
 
 
 def _c(cid, status, evidence):
@@ -651,6 +654,26 @@ def evaluate(repo: Path = REPO) -> dict:
                       "PASS" if ok_v else ("PARTIAL" if vst.get("present") else "FAIL"), ev_v))
     except Exception as exc:
         out.append(_c("weave_views_current", "FAIL", {"error": str(exc)[:160]}))
+
+    # scope intents: the advisory file-level scope ledger concurrent workers claim before
+    # editing and release after (Core/recomposition/scope_intents.py; the operating HUD reads
+    # the same file under workers.scope_intents). Adopted = ledger live and used at least once.
+    try:
+        from . import scope_intents as sim
+        sst = sim.status(Path(repo))
+        ok_s = bool(sst.get("present") and sst.get("ok"))
+        ev_s = {"engine": sst.get("engine"), "present": sst.get("present"),
+                "adopted": sst.get("adopted"), "counts": sst.get("counts"),
+                "active": [{k: a.get(k) for k in ("id", "actor", "scope", "expires_at")}
+                           for a in (sst.get("active") or [])],
+                "overlaps": sst.get("overlaps"), "updated_at": sst.get("updated_at")}
+        if not ok_s:
+            ev_s["note"] = sst.get("note") or (
+                "claim with `python -B -m Core.recomposition scope --action claim --actor <who> --scope <path>`")
+        out.append(_c("scope_intents_adopted",
+                      "PASS" if ok_s else ("PARTIAL" if sst.get("present") else "FAIL"), ev_s))
+    except Exception as exc:
+        out.append(_c("scope_intents_adopted", "FAIL", {"error": str(exc)[:160]}))
 
     # one root: the runtime declares one sovereign root brain, every other named brain a
     # composite inside it, and one runtime home (Core/recomposition/one_root.py).

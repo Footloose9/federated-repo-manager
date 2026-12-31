@@ -36,7 +36,7 @@ from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
 from Core.recomposition import (anchors, answer_check, authority, brains, consume, estate_census, github_digest, github_estate, github_intake, godmode, lexicon,
-                                local_bridge, loop, math_bridge, one_root, physics_bridge, proof, reclaim, self_challenge, steward, trace_gap, scm_sync, suite, weave, weave_views)
+                                local_bridge, loop, math_bridge, one_root, physics_bridge, proof, reclaim, scope_intents, self_challenge, steward, trace_gap, scm_sync, suite, weave, weave_views)
 
 
 def _print(obj) -> None:
@@ -158,6 +158,14 @@ def main(argv=None) -> int:
     orr.add_argument("--action", choices=("status", "run", "verify"), default="status")
     brp = sub.add_parser("brains")
     brp.add_argument("--action", choices=("status", "run", "verify"), default="status")
+    p_sc = sub.add_parser("scope", help="advisory scope intents: claim a path scope before editing, release after")
+    p_sc.add_argument("--action", choices=("status", "claim", "release", "check"), default="status")
+    p_sc.add_argument("--actor", default="", help="who claims the scope (e.g. hermes:<session>, codex:<worker>)")
+    p_sc.add_argument("--scope", action="append", default=None, help="repo-relative path or folder prefix; repeatable or comma separated")
+    p_sc.add_argument("--purpose", default="", help="short reason recorded with the intent")
+    p_sc.add_argument("--ttl-minutes", type=int, default=60)
+    p_sc.add_argument("--id", dest="intent_id", default="", help="intent id for --action release")
+    p_sc.add_argument("--token", default="", help="release token returned by --action claim")
     args = ap.parse_args(argv)
 
     if args.cmd == "github-digest":
@@ -178,6 +186,17 @@ def main(argv=None) -> int:
             return 0
         _print(weave.refresh(scene=not args.no_scene, render=args.render, force=args.force,
                              wait_s=60.0))
+        return 0
+    if args.cmd == "scope":
+        if args.action == "claim":
+            _print(scope_intents.claim(args.actor, args.scope, purpose=args.purpose,
+                                       ttl_minutes=args.ttl_minutes))
+        elif args.action == "release":
+            _print(scope_intents.release(args.intent_id, args.token))
+        elif args.action == "check":
+            _print(scope_intents.check(args.scope, actor=args.actor))
+        else:
+            _print(scope_intents.status())
         return 0
     if args.cmd == "one-root":
         if args.action == "status":
@@ -263,9 +282,15 @@ def main(argv=None) -> int:
             _print(suite.status())
             return 0
         st = suite.run(pattern=args.pattern)
-        _print({"kind": "suite_run", "ok": st["ok"], "tests": st["tests"],
-                "returncode": st["returncode"], "ts": st["ts"]})
-        return 0 if st["ok"] else 1
+        out = {"kind": "suite_run", "ok": st.get("ok"), "tests": st.get("tests"),
+               "returncode": st.get("returncode"), "ts": st.get("ts")}
+        if st.get("skipped"):
+            # busy single-flight lock: another run holds it and will write the stamp
+            out.update({"skipped": True, "stage": st.get("stage")})
+            _print(out)
+            return 0
+        _print(out)
+        return 0 if st.get("ok") else 1
     if args.cmd == "estate-census":
         if args.action == "status":
             _print(estate_census.status())
