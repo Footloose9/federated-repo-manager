@@ -55,6 +55,17 @@ def _t_search_files(pattern="", path=".", limit=50):
             except Exception: continue
     return {"ok": True, "hits": hits, "truncated": False}
 
+def _t_patch(path=None, old_string="", new_string="", replace_all=False, **_):
+    p = Path(path)
+    if not _within(p): return {"ok": False, "error": "outside_root"}
+    t = p.read_text(encoding="utf-8")
+    n = t.count(old_string) if old_string else 0
+    if not old_string or n == 0: return {"ok": False, "error": "old_string_not_found"}
+    if n > 1 and not replace_all: return {"ok": False, "error": "old_string_not_unique", "count": n}
+    t2 = t.replace(old_string, new_string) if replace_all else t.replace(old_string, new_string, 1)
+    tmp = p.with_suffix(p.suffix + ".tmp_native"); tmp.write_text(t2, encoding="utf-8", newline="\n"); os.replace(tmp, p)
+    return {"ok": True, "replaced": n if replace_all else 1, "bytes": len(t2)}
+
 def _t_terminal(argv=None, cwd=None, timeout=120):
     if not argv or not isinstance(argv, list): return {"ok": False, "error": "argv_list_required_no_shell"}
     c = cwd or str(ROOT)
@@ -73,7 +84,7 @@ def _t_self_status(**_):
 
 GATE_ALIAS = {"self_status": "read_file", "http_get": "web_extract"}
 
-NATIVE_TOOLS = {"read_file": _t_read_file, "write_file": _t_write_file, "search_files": _t_search_files,
+NATIVE_TOOLS = {"patch": _t_patch, "read_file": _t_read_file, "write_file": _t_write_file, "search_files": _t_search_files,
                 "terminal": _t_terminal, "http_get": _t_http_get, "self_status": _t_self_status}
 
 def call(tool, args=None, session="default"):

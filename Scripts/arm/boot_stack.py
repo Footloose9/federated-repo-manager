@@ -29,10 +29,14 @@ def hook_alive():
     f = ROOT / "engine_state" / "witness_hook.alive"
     return f.is_file() and (time.time() - f.stat().st_mtime) < 90
 
+ERRORS = []
 def _popen(argv, env=None, log=None, cwd=None, flags=0):
     lf = open(log, "ab") if log else subprocess.DEVNULL
-    return subprocess.Popen(argv, env=env, cwd=cwd, stdout=lf, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                            creationflags=flags | getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
+    try:
+        return subprocess.Popen(argv, env=env, cwd=cwd, stdout=lf, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                creationflags=flags | getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
+    except Exception as exc:
+        ERRORS.append("%s: %s" % (type(exc).__name__, " ".join(str(a) for a in argv)[:120])); return None
 
 def pulse_pid():
     pf = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/event_pulse.pid")
@@ -87,7 +91,7 @@ def status_now(started=None):
     st = {"ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
           "mazes": {str(p): port_up(p) for p in (18188, 18189, 18190)},
           "cloaks": {str(p): port_up(p) for p in (18090, 18091, 18092, 18093)}, "tls_front": port_up(443), "gate_adapter": port_up(18095),
-          "wsl_nebula_peer": wsl_nebula_up(), "witness_hook": hook_alive(), "event_pulse": pulse_up(), "started": started or []}
+          "wsl_nebula_peer": wsl_nebula_up(), "witness_hook": hook_alive(), "event_pulse": pulse_up(), "started": started or [], "errors": ERRORS}
     st["all_up"] = all(st["mazes"].values()) and all(st["cloaks"].values()) and st["tls_front"] and st["gate_adapter"] and st["wsl_nebula_peer"] and st["witness_hook"] and st["event_pulse"]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(st, indent=1), encoding="utf-8")
