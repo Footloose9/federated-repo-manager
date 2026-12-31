@@ -315,12 +315,63 @@ class DriverLeaseTests(unittest.TestCase):
         st = dl.status(self.es, now=cl.now_utc())
         self.assertEqual([x["scope_id"] for x in st["active"]], ["weave_refresh.lock"])
         self.assertIsNotNone(lock.lease_id)
+        # the shared writers report sees the live lock holder lease-bound
+        rep = dl.writers_report(self.es)
+        self.assertTrue(rep["ok"])
+        self.assertEqual(rep["live_locks"], {"weave_refresh.lock": os.getpid()})
+        self.assertEqual(rep["unbonded"], [])
         # a second lock on the same scope cannot be taken while the first is held
         lock2 = weave._RefreshLock(self.es, wait_s=0.0)
         self.assertFalse(lock2.acquire())
         lock.release()
         st2 = dl.status(self.es, now=cl.now_utc())
         self.assertEqual(st2["active"], [])
+
+    def test_writers_report_flags_unbonded_lock_and_stale_lease(self):
+        # ledger must exist first: a lease that was acquired and released
+        r0 = dl.acquire(self.es, scope_id="other", holder_role="other", ttl_s=60)
+        dl.release(self.es, lease_id=r0["lease_id"], holder_instance_id=f"pid:{os.getpid()}")
+        (self.es / "weave_refresh.lock").write_text(f"{os.getpid()}\n", encoding="utf-8")
+        rep = dl.writers_report(self.es)
+        self.assertTrue(rep["present"])
+        self.assertFalse(rep["ok"])
+        self.assertEqual(rep["unbonded"], [{"scope": "weave_refresh.lock", "pid": os.getpid()}])
+        # bind the live lock holder to its lease scope → ok
+        dl.acquire(self.es, scope_id="weave_refresh.lock", holder_role="weave_refresh", ttl_s=600)
+        rep2 = dl.writers_report(self.es)
+        self.assertTrue(rep2["ok"])
+        self.assertEqual(rep2["unbonded"], [])
+        # an expired lease left on the ledger is a stale gap (never silently free)
+        dl.acquire(self.es, scope_id="stale_scope", holder_role="x",
+                   holder_instance_id="pid:99999999", ttl_s=5, now=T0)
+        rep3 = dl.writers_report(self.es, now=_at(100))
+        self.assertFalse(rep3["ok"])
+        self.assertTrue(rep3["stale_ids"])
+
+    def test_heartbeat_thread_renews_lease(self):
+        res = dl.acquire(self.es, scope_id="hb", holder_role="r", ttl_s=2)
+        self.assertEqual(res["status"], "ACTIVE")
+        hb = dl.start_heartbeat(self.es, res["lease_id"], f"pid:{os.getpid()}", ttl_s=60,
+                                interval_s=0.05)
+        try:
+            deadline = time.time() + 3
+            while time.time() < deadline and hb.renewals < 1:
+                time.sleep(0.05)
+            self.assertGreaterEqual(hb.renewals, 1)
+            st = dl.status(self.es, now=cl.now_utc())
+            self.assertEqual([x["lease_id"] for x in st["active"]], [res["lease_id"]])
+        finally:
+            hb.stop()
+            dl.release(self.es, lease_id=res["lease_id"], holder_instance_id=f"pid:{os.getpid()}")
+
+    def test_writers_lease_bound_criterion_and_rule_registered(self):
+        from Core.recomposition import godmode, trace_gap
+        self.assertIn("writers_lease_bound", dict(godmode.CRITERIA))
+        l2 = next(level for level in godmode.LEVELS if level[0] == "L2")
+        self.assertIn("writers_lease_bound", l2[3])
+        self.assertIn("writers_lease_bound", godmode.GROUP)
+        self.assertTrue(any(r[0] == "G14" and r[4] == "writers_lease_bound"
+                            for r in trace_gap.RULES))
 
     def test_suite_lock_is_lease_bound(self):
         from Core.recomposition import suite

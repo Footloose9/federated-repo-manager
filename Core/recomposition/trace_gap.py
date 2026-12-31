@@ -52,6 +52,9 @@ RULES = (
      "Core.recomposition.vault_intake", "vault_content_consumed"),
     ("G13", "engine_state/estate_census_refresh_20261231.json", "engine_state/estate_disposition.json",
      "Core.recomposition.estate_disposition", "estate_disposition_mapped"),
+    ("G14", "engine_state/coordination_lease_state.json",
+     "engine_state/coordination_lease_state.json",
+     "Core.coordination.driver_leases", "writers_lease_bound"),
 )
 
 
@@ -203,6 +206,22 @@ def detect(repo=None) -> list:
                              "fresh": est_d.get("fresh"), "age_s": est_d.get("age_s"),
                              "items": est_d.get("items"),
                              "predicted_effect": f"{crit} must be non-PASS: no current disposition map over the newest estate census exists"})
+            continue
+        if gid == "G14":
+            try:
+                from Core.coordination import driver_leases as dlm
+                wr = dlm.writers_report(base / "engine_state")
+            except Exception:
+                wr = {"present": False, "ok": False}
+            if not wr.get("ok"):
+                kind = ("writer_lease_unbound" if wr.get("unbonded")
+                        else "lease_stale_unreconciled" if wr.get("stale_ids")
+                        else "writer_lease_ledger_invalid")
+                gaps.append({"id": gid, "kind": kind, "source": src, "snapshot": snap,
+                             "engine": engine, "predicted_criterion": crit,
+                             "stale_ids": wr.get("stale_ids"), "live_locks": wr.get("live_locks"),
+                             "unbonded": wr.get("unbonded"),
+                             "predicted_effect": f"{crit} must be non-PASS: a live writer holds no lease or a stale lease is unreconciled"})
             continue
         try:
             snap_lex = json.loads(sp.read_text(encoding="utf-8")).get("lexicon_sha")

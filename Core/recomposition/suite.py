@@ -71,6 +71,9 @@ def running(repo=None):
     return None
 
 
+_HEARTBEATS: dict = {}
+
+
 def _take_lease(lp: Path) -> bool:
     """Lease the suite scope in the coordination ledger (S1).  True = leased or ledger
     unavailable (degrade to pid gate); False = live lease holder exists."""
@@ -80,7 +83,15 @@ def _take_lease(lp: Path) -> bool:
                                     ttl_s=1800.0)
     except Exception:
         return True
-    return res.get("status") not in ("CONFLICT", "READ_RECONCILE_ONLY")
+    if res.get("status") in ("CONFLICT", "READ_RECONCILE_ONLY"):
+        return False
+    if res.get("status") == "ACTIVE" and res.get("lease_id"):
+        try:
+            _HEARTBEATS[str(lp)] = driver_leases.start_heartbeat(
+                lp.parent, res["lease_id"], f"pid:{os.getpid()}", ttl_s=1800.0)
+        except Exception:
+            pass
+    return True
 
 
 def _acquire_lock(repo, wait_s: float = 0.0) -> bool:
@@ -110,6 +121,12 @@ def _acquire_lock(repo, wait_s: float = 0.0) -> bool:
 
 def _release_lock(repo) -> None:
     lp = _lock_path(repo)
+    hb = _HEARTBEATS.pop(str(lp), None)
+    if hb is not None:
+        try:
+            hb.stop()
+        except Exception:
+            pass
     try:
         from Core.coordination import driver_leases
         driver_leases.release_by_scope(lp.parent, scope_id=lp.name, holder_role="suite_run")

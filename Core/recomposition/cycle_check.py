@@ -280,6 +280,7 @@ class _CycleLock:
         self.es = es
         self.fh = None
         self.lease_id = None
+        self._heartbeat = None
 
     def _take_lease(self) -> bool:
         """Lease the protocol-cycle scope in the coordination ledger (S1)."""
@@ -293,10 +294,21 @@ class _CycleLock:
             return True
         if res.get("status") == "ACTIVE":
             self.lease_id = res.get("lease_id")
+            try:
+                self._heartbeat = driver_leases.start_heartbeat(
+                    self.es, self.lease_id, f"pid:{os.getpid()}", ttl_s=3600.0)
+            except Exception:
+                self._heartbeat = None
             return True
         return res.get("status") not in ("CONFLICT", "READ_RECONCILE_ONLY")
 
     def _release_lease(self) -> None:
+        if self._heartbeat is not None:
+            try:
+                self._heartbeat.stop()
+            except Exception:
+                pass
+            self._heartbeat = None
         if self.lease_id:
             try:
                 from Core.coordination import driver_leases

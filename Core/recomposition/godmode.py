@@ -96,6 +96,8 @@ CRITERIA = [
      "Does the one operating system's own weave — the projection of the one root — carry the composite brains as inner brain threads bound to their current catalogs (layer L1B, brain.* threads), rather than leaving them outside the weave?"),
     ("weave_views_current",
      "Do the weave's own views — the human view scenes with their zoom ladders and the machine wall — describe the same live estate state as the weave runtime (one view registry, one source digest), so no view can show a stale estate?"),
+    ("writers_lease_bound",
+     "Does every live runtime writer (weave refresh, suite, steward, protocol cycle) hold a coordination lease on the scope of its pid lock, with no stale lease left unreconciled — the S1 lease kernel (Core.coordination) that keeps concurrent workers from colliding?"),
     ("scope_intents_adopted",
      "Can concurrent workers see each other's file scope — an advisory scope-intent ledger (claim before edit, release after, expiring, fail-closed on overlap) that the operating HUD reads, with the Hermes turn lease kept as turn-level evidence only?"),
     ("vault_content_consumed",
@@ -124,7 +126,8 @@ LEVELS = [
      "The system constantly consumes, distills and connects its own capabilities and knowledge as one loop.",
      ["own_capabilities_consumed", "back_propagation_fabric", "spartan_proof_engine_synergy",
       "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
-      "weave_projection_current", "weave_views_current", "scope_intents_adopted", "vault_content_consumed"]),
+      "weave_projection_current", "weave_views_current", "writers_lease_bound",
+      "scope_intents_adopted", "vault_content_consumed"]),
     ("L3", "ESTATE_CONSUMED",
      "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
      ["estate_every_piece_decided", "github_estate_mirrored", "github_intake_consumed",
@@ -170,6 +173,7 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "github_intake_digested", "self_challenge_loop", "self_drive_steward",
          "state_externally_anchored", "weave_projection_current", "one_root_one_runtime",
          "composite_brains_consolidated", "composite_brains_in_weave", "weave_views_current",
+         "writers_lease_bound",
          "scope_intents_adopted", "vault_content_consumed", "estate_disposition_mapped"}
 
 
@@ -658,6 +662,24 @@ def evaluate(repo: Path = REPO) -> dict:
                       "PASS" if ok_v else ("PARTIAL" if vst.get("present") else "FAIL"), ev_v))
     except Exception as exc:
         out.append(_c("weave_views_current", "FAIL", {"error": str(exc)[:160]}))
+
+    # writer leases (S1): a live holder of a driver pid lock (weave refresh, suite, steward)
+    # must own a WORK_ITEM lease on that lock scope in the coordination ledger, and no stale
+    # lease may remain unreconciled (Core/coordination/driver_leases.py; INCR-019/020).
+    try:
+        from Core.coordination import driver_leases as dlm
+        wl = dlm.writers_report(Path(repo) / "engine_state")
+        ev_wl = {"engine": wl.get("engine"), "present": wl.get("present"),
+                 "state_version": wl.get("state_version"), "active": wl.get("active"),
+                 "stale_ids": wl.get("stale_ids"), "live_locks": wl.get("live_locks"),
+                 "unbonded": wl.get("unbonded")}
+        if not wl.get("present"):
+            ev_wl["note"] = wl.get("note") or "no coordination lease ledger yet"
+        out.append(_c("writers_lease_bound",
+                      "PASS" if wl.get("ok") else ("PARTIAL" if wl.get("present") else "FAIL"),
+                      ev_wl))
+    except Exception as exc:
+        out.append(_c("writers_lease_bound", "FAIL", {"error": str(exc)[:160]}))
 
     # scope intents: the advisory file-level scope ledger concurrent workers claim before
     # editing and release after (Core/recomposition/scope_intents.py; the operating HUD reads

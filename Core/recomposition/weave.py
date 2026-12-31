@@ -435,6 +435,7 @@ class _RefreshLock:
         self.held = False
         self.lease_ttl_s = lease_ttl_s
         self.lease_id = None
+        self._heartbeat = None
 
     def _take_pidfile(self) -> bool:
         try:
@@ -464,6 +465,12 @@ class _RefreshLock:
         status = res.get("status")
         if status == "ACTIVE":
             self.lease_id = res.get("lease_id")
+            try:
+                from ..coordination.driver_leases import start_heartbeat
+                self._heartbeat = start_heartbeat(self.path.parent, self.lease_id,
+                                                  f"pid:{os.getpid()}", ttl_s=self.lease_ttl_s)
+            except Exception:
+                self._heartbeat = None
             return True
         if status in ("CONFLICT", "READ_RECONCILE_ONLY"):
             return False
@@ -497,6 +504,12 @@ class _RefreshLock:
     def release(self) -> None:
         if self.held:
             self.held = False
+            if self._heartbeat is not None:
+                try:
+                    self._heartbeat.stop()
+                except Exception:
+                    pass
+                self._heartbeat = None
             if self.lease_id:
                 try:
                     from ..coordination import driver_leases

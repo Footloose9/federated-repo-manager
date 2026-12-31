@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 from pathlib import Path
 
@@ -36,6 +37,8 @@ STATE_NAME = "coordination_lease_state.json"
 LOCK_NAME = "coordination_lease_state.lock"
 HEAD = "FU_ESTATE"
 DEFAULT_TTL_S = 900.0
+# pid lock files of the runtime writers whose scopes must be lease-bound
+LOCK_SCOPES = ("weave_refresh.lock", "suite_run.lock", "steward_run.lock")
 
 
 def _state_dir(es_or_repo) -> Path:
@@ -65,6 +68,10 @@ def _pid_alive(pid: int) -> bool:
     except OSError:
         return True
     return True
+
+
+def pid_alive(pid: int) -> bool:
+    return _pid_alive(pid)
 
 
 def _holder_pid(lease: dict) -> int:
@@ -309,3 +316,98 @@ def release_for_lock(es_or_repo, *, scope_id: str, holder_role: str) -> None:
         release_by_scope(es_or_repo, scope_id=scope_id, holder_role=holder_role)
     except Exception:
         pass
+
+
+def writers_report(es_or_repo, now: str | None = None) -> dict:
+    """One shared report: is every live runtime writer lease-bound, any stale lease?
+
+    Used by the HUD projection, the godmode criterion ``writers_lease_bound`` and the
+    trace-gap rule G14, so the three cannot disagree.  A live holder of one of the
+    driver pid lock files (``LOCK_SCOPES``) must own an ACTIVE lease on that scope with
+    ``holder_instance_id == "pid:<pid>"``; any lease whose liveness is
+    STALE_RECOVERY_CANDIDATE is an unreconciled gap (never silently free).
+    """
+    es = _state_dir(es_or_repo)
+    path = es / STATE_NAME
+    out = {"engine": ENGINE, "ledger": str(path.name), "present": path.is_file(),
+           "state_version": None, "active": [], "stale_ids": [], "live_locks": {},
+           "unbonded": [], "ok": False, "authority_effect": "NONE"}
+    if not out["present"]:
+        out["note"] = "no coordination lease ledger yet; run a driver (weave/suite/cycle)"
+        return out
+    try:
+        state = load_state(es)
+    except Exception as exc:
+        out["error"] = str(exc)[:160]
+        return out
+    now_text = now or cl.now_utc()
+    evals = ll.evaluate_state(state, now_text)
+    out["state_version"] = state["state_version"]
+    out["active"] = [
+        {"lease_id": e.get("lease_id"), "scope_id": e.get("scope_id"),
+         "holder_role": e.get("holder_role"), "holder_instance_id": e.get("holder_instance_id"),
+         "expires_at_utc": e.get("expires_at_utc")}
+        for e in evals if e.get("status") == "HEALTHY"]
+    out["stale_ids"] = [e.get("lease_id") for e in evals
+                        if e.get("status") == "STALE_RECOVERY_CANDIDATE"]
+    active_by_scope = {}
+    for lease in state["leases"]:
+        if lease.get("state") == cl.ACTIVE:
+            active_by_scope.setdefault(lease.get("scope_id"), set()).add(
+                lease.get("holder_instance_id"))
+    live = {}
+    for lock_name in LOCK_SCOPES:
+        lp = es / lock_name
+        if not lp.is_file():
+            continue
+        try:
+            pid = int((lp.read_text(encoding="utf-8").strip().splitlines() or ["0"])[0] or 0)
+        except Exception:
+            pid = 0
+        if pid and _pid_alive(pid):
+            live[lock_name] = pid
+            if f"pid:{pid}" not in active_by_scope.get(lock_name, set()):
+                out["unbonded"].append({"scope": lock_name, "pid": pid})
+    out["live_locks"] = live
+    out["ok"] = bool(out["present"] and not out["stale_ids"] and not out["unbonded"])
+    return out
+
+
+class Heartbeat(threading.Thread):
+    """Daemon renewal for a held driver lease (TTL stays short; the lease stays live).
+
+    ``stop()`` is called on release; the next wait returns immediately without a final
+    write, so a released lease is never re-extended.
+    """
+
+    def __init__(self, es_or_repo, lease_id: str, holder_instance_id: str,
+                 ttl_s: float = DEFAULT_TTL_S, interval_s: float | None = None):
+        super().__init__(daemon=True, name=f"lease-heartbeat:{lease_id}")
+        self.es = _state_dir(es_or_repo)
+        self.lease_id = lease_id
+        self.holder_instance_id = holder_instance_id
+        self.ttl_s = float(ttl_s)
+        self.interval_s = float(interval_s if interval_s is not None else max(5.0, self.ttl_s / 3.0))
+        self._stop_event = threading.Event()
+        self.renewals = 0
+        self.last_result = None
+
+    def run(self) -> None:
+        while not self._stop_event.wait(self.interval_s):
+            res = heartbeat(self.es, lease_id=self.lease_id,
+                            holder_instance_id=self.holder_instance_id, ttl_s=self.ttl_s)
+            self.last_result = res
+            if res.get("status") == "ACTIVE":
+                self.renewals += 1
+            elif res.get("status") == "FAIL_CLOSED":
+                break  # lease gone/expired: stop renewing, owner releases
+
+    def stop(self) -> None:
+        self._stop_event.set()
+
+
+def start_heartbeat(es_or_repo, lease_id: str, holder_instance_id: str,
+                    ttl_s: float = DEFAULT_TTL_S, interval_s: float | None = None) -> Heartbeat:
+    hb = Heartbeat(es_or_repo, lease_id, holder_instance_id, ttl_s=ttl_s, interval_s=interval_s)
+    hb.start()
+    return hb
