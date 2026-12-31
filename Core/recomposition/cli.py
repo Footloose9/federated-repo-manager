@@ -172,7 +172,8 @@ def main(argv=None) -> int:
         if args.action == "status":
             _print(weave.status())
             return 0
-        _print(weave.refresh(scene=not args.no_scene, render=args.render, force=args.force))
+        _print(weave.refresh(scene=not args.no_scene, render=args.render, force=args.force,
+                             wait_s=60.0))
         return 0
     if args.cmd == "one-root":
         if args.action == "status":

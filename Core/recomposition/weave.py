@@ -155,12 +155,35 @@ def _py_env():
     return env
 
 
+def _weave_views_module():
+    """The view registry module (Core.recomposition.weave_views), also when this file is
+    executed as a plain script with no package context."""
+    try:
+        from . import weave_views as m
+        return m
+    except ImportError:
+        import importlib.util
+        path = Path(__file__).with_name("weave_views.py")
+        spec = importlib.util.spec_from_file_location("weave_views", str(path))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        return m
+
+
 # --------------------------------------------------------------------------- digest
-def source_digest(base=None) -> str:
-    """Canonical sha256 of the projection's semantic inputs (timestamp-free, order-stable)."""
-    base = Path(base) if base else REPO
+# The builder's own outputs: they are digest inputs because the published projection is
+# part of the estate state, but they say nothing about whether a rebuild is needed.
+BUILDER_OUTPUTS = (
+    "engine_state/fabrica_ultima_weave.json",
+    "engine_state/priority_scores.json",
+    "engine_state/conservation_ledger.json",
+)
+SOURCE_INPUTS = tuple(f for f in INPUT_FILES if f not in BUILDER_OUTPUTS)
+
+
+def _digest_over(base: Path, files) -> str:
     h = hashlib.sha256()
-    for rel in INPUT_FILES:
+    for rel in files:
         p = base / rel
         if not p.is_file():
             h.update(rel.encode("utf-8") + b"\0MISSING\0")
@@ -172,6 +195,40 @@ def source_digest(base=None) -> str:
             canon = p.read_text(encoding="utf-8", errors="replace")
         h.update(rel.encode("utf-8") + b"\0" + canon.encode("utf-8") + b"\0")
     return h.hexdigest()
+
+
+def source_digest(base=None) -> str:
+    """Canonical sha256 of the projection's semantic inputs (timestamp-free, order-stable)."""
+    base = Path(base) if base else REPO
+    return _digest_over(base, INPUT_FILES)
+
+
+def inputs_digest(base=None) -> str:
+    """Digest of everything a weave_build pass reads (the builder outputs excluded).
+
+    A refresh whose inputs_digest, published digest and artifacts all match the last
+    published runtime needs no weave_build pass at all; that turns an idle refresh from a
+    full rebuild into a read-only check.
+    """
+    base = Path(base) if base else REPO
+    return _digest_over(base, SOURCE_INPUTS)
+
+
+def _inputs_stamp(base: Path):
+    """Cheap stat fingerprint of the weave inputs: [[rel, mtime_ns, size], ...].
+
+    The engine hook calls refresh() every cycle; re-reading and parsing ~60 MB of JSON just
+    to learn nothing changed costs seconds per cycle. Identical stat stamps (same size and
+    nanosecond mtime) let an idle refresh answer from the stat data alone.
+    """
+    out = []
+    for rel in INPUT_FILES:
+        try:
+            st = (base / rel).stat()
+            out.append([rel, st.st_mtime_ns, st.st_size])
+        except OSError:
+            out.append([rel, None, None])
+    return out
 
 
 # --------------------------------------------------------------------------- builder tools
@@ -353,7 +410,7 @@ class _RefreshLock:
     reports digest_current=false. The lock file holds the holder's pid so a crashed
     driver cannot wedge the projection."""
 
-    def __init__(self, es: Path, wait_s: float = 900.0):
+    def __init__(self, es: Path, wait_s: float = 2.0):
         self.path = es / "weave_refresh.lock"
         self.wait_s = wait_s
         self.held = False
@@ -395,13 +452,20 @@ class _RefreshLock:
 
 
 def refresh(base=None, *, render: bool = False, scene: bool = True, force: bool = False,
-            cycle=None) -> dict:
-    """Single-flight wrapper around _refresh_body(); a busy lock waits, never races."""
+            cycle=None, wait_s: float = 2.0) -> dict:
+    """Single-flight wrapper around _refresh_body(); a busy lock waits, never races.
+
+    The engine's own cycle hook (Core.autonomous_integration) runs this on every cycle and
+    must not block for the minutes a full rebuild takes, so a busy lock yields a benign
+    skipped result: the holder publishes the same projection. The CLI (steward) waits
+    longer because it has no cycle to hold up.
+    """
     b = Path(base) if base else REPO
-    lock = _RefreshLock(b / "engine_state")
+    lock = _RefreshLock(b / "engine_state", wait_s=wait_s)
     if not lock.acquire():
-        return {"ok": False, "changed": False, "stage": "lock_busy",
-                "error": "another weave refresh is still running"}
+        return {"ok": True, "changed": False, "skipped": True, "stage": "lock_busy",
+                "digest": source_digest(b),
+                "note": "another weave refresh holds the lock; deferred to it"}
     try:
         return _refresh_body(base, render=render, scene=scene, force=force, cycle=cycle)
     finally:
@@ -435,35 +499,81 @@ def _refresh_body(base=None, *, render: bool = False, scene: bool = True, force:
     if not builder.is_file() or not live_py.is_file():
         return _fail("missing_inputs", error="weave_build.py or weave_live.py missing")
 
+    stage_s = {}
+    prev = _load(es / "weave_runtime.json")
+    manifest = _load(es / "estate_weave_manifest.json")
+    live = _load(es / "weave_live_status.json")
+    live_health = bool((live.get("health") or {}).get("ok")) if isinstance(live.get("health"), dict) else bool(live.get("health"))
+    views_doc = _load(es / "weave_views.json")
+    cur_stamp = _inputs_stamp(base)
+    if (not force and prev.get("inputs_stamp") == cur_stamp
+            and prev.get("digest") and prev.get("inputs_digest")):
+        # stat says every input is byte-for-byte the file the published runtime was built
+        # from: answer from the published values without parsing the big JSON inputs.
+        cur_inputs = prev.get("inputs_digest")
+        digest = prev.get("digest")
+        stat_agrees = True
+    else:
+        cur_inputs = inputs_digest(base)
+        digest = source_digest(base)
+        stat_agrees = False
+
+    # 0. fast no-op: the builder inputs, the published digest, manifest, scene and live
+    # layer all agree with the last published runtime, so no builder pass is needed.
+    # weave_build reads the largest estate files (capabilities/components), so skipping it
+    # keeps an idle refresh a read-only check of a second or two. A views registry that
+    # lags the published digest is restamped here without rebuilding the projection.
+    base_agrees = (
+        not force
+        and prev.get("inputs_digest") == cur_inputs
+        and prev.get("digest") == digest
+        and bool(prev.get("health_ok"))
+        and manifest.get("source_digest") == digest
+        and _scene_matches_manifest(manifest, es)
+        and live_health
+        and int(live.get("cycle", -1)) == int(prev.get("cycle", -2))
+        and ((not scene) or bool(prev.get("scene")))
+    )
+    if base_agrees:
+        out = {"ok": True, "changed": False, "digest": digest, "cycle": prev.get("cycle"),
+               "scene": prev.get("scene") or {}, "counts": prev.get("counts") or {},
+               "prev_digest": prev.get("digest"), "skipped_build": True,
+               "stat_fast_path": stat_agrees}
+        if prev.get("inputs_digest") != cur_inputs or prev.get("inputs_stamp") != cur_stamp:
+            try:
+                prev["inputs_digest"] = cur_inputs
+                prev["inputs_stamp"] = cur_stamp
+                _atomic_write_json(es / "weave_runtime.json", prev)
+            except OSError:
+                pass
+        if (not views_doc) or views_doc.get("source_digest") != digest:
+            try:
+                _weave_views_module().write_registry(base, digest)
+            except OSError:
+                pass
+            out["views_registry_restamped"] = True
+        return out
+
     # 1. rebuild the weave from estate state (never touches estate stores)
+    tb = time.time()
     r = _run([sys.executable, *PY_FLAGS, str(builder)], cwd=es, timeout=600, env=_py_env())
     if r.returncode != 0:
         return _fail("weave_build", rc=r.returncode, error=(r.stderr or r.stdout or "")[-400:])
-
+    builds = 1
     digest = source_digest(base)
-    prev = _load(es / "weave_runtime.json")
-    # 1b. fixed point: when the estate state moved (or there is no published digest yet),
-    # re-derive until the canonical digest is stable across a rebuild (the conservation
-    # ledger records deltas, so a moved state may need one more pass to converge).
+    # 1b. one fixed-point pass when the state moved while the builder ran. Bounded to a
+    # single extra pass: the engine's live churn (morphisms grow and prune each cycle) can
+    # move the digest faster than a pass reads it, and a longer loop cannot converge — the
+    # next refresh catches residual drift.
     if prev.get("digest") != digest:
-        for _ in range(3):
-            r = _run([sys.executable, *PY_FLAGS, str(builder)], cwd=es, timeout=600, env=_py_env())
-            if r.returncode != 0:
-                return _fail("weave_build", rc=r.returncode, error=(r.stderr or r.stdout or "")[-400:])
-            again = source_digest(base)
-            if again == digest:
-                break
-            digest = again
-    # Stamp the canonical view registry with the same digest so every view (human scenes,
-    # machine wall, downstream readers) describes exactly this estate state.
-    try:
-        from . import weave_views as _weave_views
-    except ImportError:
-        import weave_views as _weave_views
-    try:
-        _weave_views.write_registry(base, digest)
-    except OSError:
-        pass
+        r = _run([sys.executable, *PY_FLAGS, str(builder)], cwd=es, timeout=600, env=_py_env())
+        if r.returncode != 0:
+            return _fail("weave_build", rc=r.returncode, error=(r.stderr or r.stdout or "")[-400:])
+        builds += 1
+        digest = source_digest(base)
+    stage_s["build"] = round(time.time() - tb, 2)
+    stage_s["builds"] = builds
+
     manifest = _load(es / "estate_weave_manifest.json")
     live = _load(es / "weave_live_status.json")
     live_health = bool((live.get("health") or {}).get("ok")) if isinstance(live.get("health"), dict) else bool(live.get("health"))
@@ -479,11 +589,26 @@ def _refresh_body(base=None, *, render: bool = False, scene: bool = True, force:
         and ((not scene) or bool(prev.get("scene")))
     )
     if unchanged:
+        # The projection is current; still record the builder-input digest (so the next
+        # idle refresh takes the fast path) and restamp a lagging views registry.
+        if prev.get("inputs_digest") != cur_inputs or prev.get("inputs_stamp") != cur_stamp:
+            try:
+                prev["inputs_digest"] = cur_inputs
+                prev["inputs_stamp"] = cur_stamp
+                _atomic_write_json(es / "weave_runtime.json", prev)
+            except OSError:
+                pass
+        if (not views_doc) or views_doc.get("source_digest") != digest:
+            try:
+                _weave_views_module().write_registry(base, digest)
+            except OSError:
+                pass
         return {"ok": True, "changed": False, "digest": digest, "cycle": prev.get("cycle"),
                 "scene": prev.get("scene") or {}, "counts": prev.get("counts") or {},
                 "prev_digest": prev.get("digest")}
 
     # 2. live layer (delta/cycle/status). FU_SKIP_BUNDLE keeps the bundle step ordered here.
+    tl = time.time()
     r = _run([sys.executable, *PY_FLAGS, str(live_py)], cwd=es, timeout=600, env=_py_env())
     if r.returncode != 0:
         return _fail("weave_live", rc=r.returncode, error=(r.stderr or r.stdout or "")[-400:])
@@ -491,20 +616,25 @@ def _refresh_body(base=None, *, render: bool = False, scene: bool = True, force:
     health = live.get("health") or {}
     if isinstance(health, dict) and not health.get("ok"):
         return _fail("weave_live_health", health=health, cycle=live.get("cycle"))
+    stage_s["live"] = round(time.time() - tl, 2)
 
     # 3. viewer bundle
+    tbl = time.time()
     if bundle_py.is_file():
         r = _run([sys.executable, *PY_FLAGS, str(bundle_py)], cwd=es, timeout=600, env=_py_env())
         if r.returncode != 0:
             return _fail("bundle", rc=r.returncode, error=(r.stderr or r.stdout or "")[-400:])
+    stage_s["bundle"] = round(time.time() - tbl, 2)
 
     # 4. Blender scene (atomic replace)
+    tsn = time.time()
     scene_counts = prev.get("scene") or {}
     if scene:
         built = build_scene(base, render=render, digest=digest)
         if not built.get("ok"):
             return _fail("blender_scene", **{k: v for k, v in built.items() if k not in ("ok", "stage")})
         scene_counts = {k: v for k, v in built.items() if k not in ("ok", "stage", "rc", "error")}
+    stage_s["scene"] = round(time.time() - tsn, 2)
 
     # 5. manifest + runtime state + log
     ts = _now()
@@ -528,6 +658,8 @@ def _refresh_body(base=None, *, render: bool = False, scene: bool = True, force:
         "schema": RUNTIME_SCHEMA,
         "engine": ENGINE,
         "digest": digest,
+        "inputs_digest": cur_inputs,
+        "inputs_stamp": cur_stamp,
         "cycle": live.get("cycle"),
         "generated_utc": ts,
         "health_ok": True,
@@ -540,6 +672,12 @@ def _refresh_body(base=None, *, render: bool = False, scene: bool = True, force:
         "governing_entrypoint": GOVERNING,
         "authority_effect": AUTHORITY,
     }
+    # Stamp the canonical view registry immediately before the runtime publish, so no
+    # reader observes a registry digest ahead of the runtime digest it describes.
+    try:
+        _weave_views_module().write_registry(base, digest)
+    except OSError:
+        pass
     _atomic_write_json(es / "weave_runtime.json", rt)
 
     row = {
@@ -555,13 +693,14 @@ def _refresh_body(base=None, *, render: bool = False, scene: bool = True, force:
         "scene": scene_counts,
         "counts": live_counts,
         "manifest_sha256": manifest_sha,
+        "stage_seconds": stage_s,
         "elapsed_seconds": round(time.time() - t0, 2),
         "caller_cycle": cycle,
     }
     _append_jsonl(log, row)
     return {"ok": True, "changed": True, "digest": digest, "cycle": live.get("cycle"),
             "scene": scene_counts, "counts": live_counts, "manifest_sha256": manifest_sha,
-            "elapsed_seconds": row["elapsed_seconds"]}
+            "stage_seconds": stage_s, "elapsed_seconds": row["elapsed_seconds"]}
 
 
 def _cli_print(payload: dict):
