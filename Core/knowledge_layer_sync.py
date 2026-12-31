@@ -16,6 +16,7 @@ import json
 import os
 import re
 import tempfile
+import time
 from pathlib import Path
 from typing import List, Optional
 
@@ -104,7 +105,8 @@ def _rag_vault_chunks(vault: str) -> List[dict]:
         try:
             if not p.lower().endswith(TEXT_SUFFIXES) or os.path.getsize(p) >= MAX_FILE_BYTES:
                 continue
-            s = open(p, encoding="utf-8", errors="replace").read()
+            with open(p, encoding="utf-8", errors="replace") as fh:
+                s = fh.read()
         except Exception:
             continue
         for i in range(0, len(s), CHUNK_CHARS):
@@ -141,7 +143,17 @@ def _atomic_write(path: str, text: str) -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-        os.replace(tmp, path)
+        # Windows: os.replace can fail transiently when a reader or scanner holds the
+        # destination open (sharing violation / access denied). Retry briefly, then give up.
+        last = None
+        for i in range(10):
+            try:
+                os.replace(tmp, path)
+                return
+            except OSError as exc:
+                last = exc
+                time.sleep(0.05 * (i + 1))
+        raise last
     except Exception:
         try:
             os.unlink(tmp)
@@ -191,7 +203,8 @@ def sync_vault(engine_dir: Optional[str] = None, vault_dir: Optional[str] = None
         summary = {}
         if os.path.isfile(sum_path):
             try:
-                summary = json.load(open(sum_path, encoding="utf-8"))
+                with open(sum_path, encoding="utf-8") as fh:
+                    summary = json.load(fh)
             except Exception:
                 summary = {}
         summary.update({
