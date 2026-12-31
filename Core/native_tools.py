@@ -84,7 +84,69 @@ def _t_self_status(**_):
 
 GATE_ALIAS = {"self_status": "read_file", "http_get": "web_extract"}
 
-NATIVE_TOOLS = {"patch": _t_patch, "read_file": _t_read_file, "write_file": _t_write_file, "search_files": _t_search_files,
+
+# ---- R322.6 batch: execute_code, skills_list/skill_view, memory, todo_list, session_search ----
+import subprocess as _sp
+def _t_execute_code(code="", timeout=30):
+    try:
+        r = _sp.run([sys.executable, "-B", "-c", str(code)], cwd=str(ROOT), capture_output=True, text=True, timeout=min(int(timeout), 120))
+        return {"ok": r.returncode == 0, "returncode": r.returncode, "stdout": (r.stdout or "")[-4000:], "stderr": (r.stderr or "")[-1500:]}
+    except Exception as exc: return {"ok": False, "error": type(exc).__name__ + ": " + str(exc)[:120]}
+
+_SK = [Path(os.path.expandvars(r"%APPDATA%\hermes\skills")), Path(os.path.expandvars(r"%APPDATA%\hermes\profiles\default\skills")), ROOT / "Skills"]
+def _skill_files():
+    out = []
+    for b in _SK:
+        if b.is_dir():
+            for dp, dn, fn in os.walk(b):
+                for f in fn:
+                    if f.lower() == "skill.md": out.append(Path(dp) / f)
+    return sorted(out)
+def _t_skills_list(**_):
+    return {"ok": True, "skills": [f.parent.name for f in _skill_files()][:300]}
+def _t_skill_view(name="", **_):
+    for f in _skill_files():
+        if f.parent.name == name: return {"ok": True, "name": name, "text": f.read_text(encoding="utf-8", errors="replace")[:6000]}
+    return {"ok": False, "error": "skill_not_found"}
+_MEM = ROOT / "engine_state" / "native_memory.json"
+def _t_memory(action="list", content="", query="", **_):
+    try: d = json.loads(_MEM.read_text(encoding="utf-8"))
+    except Exception: d = {"entries": []}
+    if action == "add" and content:
+        d["entries"].append({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "content": str(content)[:800]})
+        _MEM.parent.mkdir(parents=True, exist_ok=True); _MEM.write_text(json.dumps(d, indent=1), encoding="utf-8")
+    if action in ("list", "search"):
+        q = str(query or content or "").lower(); es = d["entries"]
+        if q: es = [e for e in es if q in e.get("content", "").lower()]
+        return {"ok": True, "entries": es[-40:]}
+    return {"ok": True, "count": len(d["entries"])}
+_TODO = ROOT / "engine_state" / "native_todos.json"
+def _t_todo_list(action="list", item="", **_):
+    try: d = json.loads(_TODO.read_text(encoding="utf-8"))
+    except Exception: d = {"items": []}
+    if action == "add" and item:
+        d["items"].append({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "item": str(item)[:300], "done": False})
+        _TODO.parent.mkdir(parents=True, exist_ok=True); _TODO.write_text(json.dumps(d, indent=1), encoding="utf-8")
+    return {"ok": True, "items": d["items"][-60:]}
+def _t_session_search(query="", limit=20, **_):
+    rx = re.compile(str(query), re.I) if query else None
+    hits = []
+    if rx:
+        for b in (ROOT / "engine_state", ROOT / "Knowledge"):
+            for dp, dn, fn in os.walk(b):
+                dn[:] = [d for d in dn if d not in ("logs", "decoy_maze", "mutual_witness")]
+                for f in fn:
+                    if not f.endswith((".md", ".jsonl", ".json")): continue
+                    fp = os.path.join(dp, f)
+                    try:
+                        for i, l in enumerate(open(fp, encoding="utf-8", errors="replace"), 1):
+                            if rx.search(l):
+                                hits.append({"path": fp, "line": i, "text": l.strip()[:200]})
+                                if len(hits) >= int(limit): return {"ok": True, "hits": hits, "truncated": True}
+                    except Exception: continue
+    return {"ok": True, "hits": hits, "truncated": False}
+
+NATIVE_TOOLS = {"execute_code": _t_execute_code, "skills_list": _t_skills_list, "skill_view": _t_skill_view, "memory": _t_memory, "todo_list": _t_todo_list, "session_search": _t_session_search, "patch": _t_patch, "read_file": _t_read_file, "write_file": _t_write_file, "search_files": _t_search_files,
                 "terminal": _t_terminal, "http_get": _t_http_get, "self_status": _t_self_status}
 
 def call(tool, args=None, session="default"):

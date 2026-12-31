@@ -12,13 +12,13 @@ NATIVE = {
     "browser_exec": ("required", None), "browser_vault": ("required", None),
     "clarify": ("required", None), "cronjob_manage": ("required", None),
     "delegate_task": ("required", None), "desktop_preview": ("required", None),
-    "execute_code": ("required", None), "kanban_comment": ("required", None),
+    "execute_code": ("native", "execute_code"), "kanban_comment": ("required", None),
     "kanban_complete": ("required", None), "kanban_create": ("required", None),
     "kanban_list": ("required", None), "kanban_show": ("required", None),
-    "manage_connections": ("required", None), "memory": ("required", None),
-    "process_manage": ("required", None), "session_search": ("required", None),
-    "skill_manage": ("required", None), "skill_view": ("required", None),
-    "skills_list": ("required", None), "todo_list": ("required", None),
+    "manage_connections": ("required", None), "memory": ("native", "memory"),
+    "process_manage": ("required", None), "session_search": ("native", "session_search"),
+    "skill_manage": ("required", None), "skill_view": ("native", "skill_view"),
+    "skills_list": ("native", "skills_list"), "todo_list": ("native", "todo_list"),
     "vision_analyze": ("required", None), "web_search": ("required", None),
 }
 
