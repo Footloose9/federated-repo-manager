@@ -384,3 +384,14 @@ def constraints(actor: str, base=None) -> dict:
     out = dc.derive_dispatch_collision_constraints(proj, session_id=str(actor or ""))
     out["authority"] = AUTHORITY
     return out
+
+
+def projection(base=None) -> dict:
+    """The live intent ledger as PB_SESSION_CLERICAL_PROJECTION_V1 (dispatch / hive input)."""
+    root = Path(base) if base else REPO
+    path, lock = _paths(root)
+    now = time.time()
+    with _lock(lock):
+        data = _load_raw(path)
+        _purge(data, now)
+        return _projection(data)

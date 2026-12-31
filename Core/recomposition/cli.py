@@ -182,6 +182,9 @@ def main(argv=None) -> int:
     p_bt.add_argument("--result-ref", default="")
     p_bt.add_argument("--checkpoint-file", default="", help="JSON payload for --action checkpoint")
     p_bt.add_argument("--specs-file", default="", help="JSON child specs for --action decompose")
+    p_hv = sub.add_parser("hive", help="local hive (S5): worker slots from presence; plan from a JSON input")
+    p_hv.add_argument("--action", choices=("slots", "plan"), default="slots")
+    p_hv.add_argument("--input", default="", help="JSON file with plan_local_hive keyword arguments")
     p_ed = sub.add_parser("estate-disposition", help="record one disposition for every estate census item (mirror/cache/restricted/knowledge/...)")
     p_ed.add_argument("--action", choices=("status", "run"), default="status")
     args = ap.parse_args(argv)
@@ -219,6 +222,21 @@ def main(argv=None) -> int:
             return 0 if doc.get("ok") else 1
         _print(estate_disposition.status())
         return 0
+    if args.cmd == "hive":
+        from Core.coordination import hive, local_hive_supervisor as lhs
+        es = Path(loop.REPO) / "engine_state"
+        if args.action == "slots":
+            slots = hive.slots_from_state(es)
+            _print({"engine": "HIVE_R001", "slots": slots, "count": len(slots),
+                    "authority_effect": "NONE"})
+            return 0
+        if not args.input:
+            _print({"status": "FAIL_CLOSED", "reason": "INPUT_FILE_REQUIRED"})
+            return 1
+        kw = json.loads(Path(args.input).read_text(encoding="utf-8"))
+        res = lhs.plan_local_hive(**kw)
+        _print(res)
+        return 1 if res.get("status") == "FAIL_CLOSED" else 0
     if args.cmd == "baton":
         from Core.coordination import batons as bm
         es = Path(loop.REPO) / "engine_state"
