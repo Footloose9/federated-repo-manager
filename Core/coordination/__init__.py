@@ -11,11 +11,18 @@ and future workers share one deterministic, non-colliding lease model:
 * ``driver_leases`` — the runtime binding: one engine_state ledger behind the existing
   pid locks (weave refresh, suite, steward, cycle) with TTL, holder lease and recorded
   dead-holder recovery (replaces ad-hoc "is that pid alive" reasoning with a lease).
+* ``scope_leases`` (S2) — path-scope claims as WORK_ITEM leases on their own ledger
+  (``scope_lease_state.json``), prefix-overlap conflicts, explicit recovery, release.
+* ``dispatch_coordination`` (S2, prototype port) — cross-session collision constraints:
+  denied collision scopes derived from a coordination projection (built by
+  ``Core/recomposition/scope_intents.constraints``).
 
 authority_effect: NONE — coordination only; SPARTAN_300_AGENTS.md governs.
 """
 from __future__ import annotations
 
-from . import coordinator_leases, driver_leases, lease_liveness, task_claims  # noqa: F401
+from . import (coordinator_leases, dispatch_coordination, driver_leases,  # noqa: F401
+               lease_liveness, scope_leases, task_claims)
 
-__all__ = ["coordinator_leases", "lease_liveness", "task_claims", "driver_leases"]
+__all__ = ["coordinator_leases", "lease_liveness", "task_claims", "driver_leases",
+           "scope_leases", "dispatch_coordination"]

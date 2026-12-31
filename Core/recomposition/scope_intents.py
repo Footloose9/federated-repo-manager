@@ -160,6 +160,78 @@ def _split(scopes) -> list:
     return out
 
 
+def _scope_leases():
+    """S2 lease kernel for path scopes (best effort: advisory ledger works without it)."""
+    try:
+        from Core.coordination import scope_leases
+        return scope_leases
+    except Exception:
+        return None
+
+
+def _bind_leases(root: Path, actor: str, parts, ttl_s: float) -> dict:
+    """Mirror each claimed path as a WORK_ITEM scope lease on the S1 lease kernel."""
+    sl = _scope_leases()
+    out = {"ledger": "engine_state/scope_lease_state.json", "granted": [], "conflicted": [],
+           "lease_backed": False, "status": "UNAVAILABLE"}
+    if sl is None:
+        return out
+    es = root / "engine_state"
+    try:
+        for part in parts:
+            norm = norm_scope(part, root)
+            if not norm:
+                continue
+            res = sl.acquire(es, actor=actor, path=norm, ttl_s=ttl_s)
+            if res.get("status") == "ACTIVE":
+                out["granted"].append({"path": norm, "lease_id": res.get("lease_id"),
+                                       "recovered_from": res.get("recovered_from")})
+            elif res.get("status") == "CONFLICT":
+                out["conflicted"].append({"path": norm,
+                                          "conflicting_lease_ids": res.get("conflicting_lease_ids") or []})
+            else:
+                out["conflicted"].append({"path": norm, "status": res.get("status"),
+                                          "reason": res.get("reason")})
+    except Exception as exc:
+        out["status"] = f"error:{type(exc).__name__}"
+    out["lease_backed"] = bool(out["granted"])
+    out["status"] = "OK" if not out["conflicted"] else ("PARTIAL" if out["granted"] else "CONFLICT")
+    return out
+
+
+def _release_leases(root: Path, item: dict) -> None:
+    sl = _scope_leases()
+    if sl is None:
+        return
+    es = root / "engine_state"
+    for g in (item.get("lease") or {}).get("granted") or []:
+        try:
+            sl.release(es, actor=str(item.get("actor")), path=g.get("path"),
+                       lease_id=g.get("lease_id"))
+        except Exception:
+            pass
+
+
+def _projection(data: dict) -> dict:
+    """PB_SESSION_CLERICAL_PROJECTION_V1 view of the live intent ledger."""
+    from Core.coordination import dispatch_coordination as dc
+    active, terminal = [], []
+    for item in data.get("intents", []):
+        state = item.get("state")
+        scopes = [s.strip() for s in str(item.get("scope_norm") or item.get("scope") or "").split(",")
+                  if s.strip()]
+        if state == "active":
+            active.append({"session_id": str(item.get("actor") or ""),
+                           "work_id": str(item.get("id") or ""),
+                           "event_id": item.get("created_at"),
+                           "collision_scopes": scopes})
+        elif state in ("released", "expired"):
+            terminal.append({"work_id": str(item.get("id") or ""), "state": state})
+    return {"schema": dc.PROJECTION_SCHEMA, "status": "PASS",
+            "feed_revision": data.get("updated_at"), "active_work_intents": active,
+            "terminal_work": terminal, "collision_warnings": []}
+
+
 def claim(actor: str, scopes, purpose: str = "", ttl_minutes: int = 60, base=None) -> dict:
     """Record an advisory scope intent; return it with any overlap against live intents."""
     root = Path(base) if base else REPO
@@ -190,12 +262,15 @@ def claim(actor: str, scopes, purpose: str = "", ttl_minutes: int = 60, base=Non
             "expires_epoch": now + ttl * 60,
             "release_token": token,
         }
+        # S2: lease-backed claim — each path becomes a WORK_ITEM scope lease on the S1 kernel
+        item["lease"] = _bind_leases(root, actor, parts, ttl * 60.0)
         data["intents"].append(item)
         data["updated_at"] = _now_iso(now)
         _write(path, data)
     return {"ok": True, "created": True, "intent": {k: item[k] for k in
             ("id", "actor", "scope", "purpose", "state", "authority", "created_at", "expires_at")},
             "release_token": token, "overlap": bool(conflicts), "conflicts": conflicts,
+            "lease": item["lease"], "lease_backed": bool(item["lease"].get("lease_backed")),
             "authority": AUTHORITY}
 
 
@@ -212,6 +287,7 @@ def release(intent_id: str, token: str, base=None) -> dict:
                     and item.get("state") == "active"):
                 item["state"] = "released"
                 item["released_at"] = _now_iso(now)
+                _release_leases(root, item)
                 data["updated_at"] = _now_iso(now)
                 _write(path, data)
                 return {"ok": True, "status": "released", "id": intent_id, "scope": item.get("scope"),
@@ -271,10 +347,40 @@ def status(base=None) -> dict:
     # Adopted means used at least once: a ledger with history (claims recorded) and every
     # live intent carrying an actor, a scope and an expiry.
     ok = bool(intents) and well_formed
+    lease_ledger = {"present": False}
+    sl = _scope_leases()
+    if sl is not None:
+        try:
+            lst = sl.status(root / "engine_state")
+            lease_ledger = {"present": lst.get("present"), "state_version": lst.get("state_version"),
+                            "active": len(lst.get("active") or []), "stale": len(lst.get("stale") or [])}
+        except Exception as exc:
+            lease_ledger = {"present": False, "error": str(exc)[:120]}
     return {"engine": ENGINE, "schema": SCHEMA, "present": True, "ok": ok,
             "adopted": bool(intents), "counts": counts,
             "active": [{k: i.get(k) for k in ("id", "actor", "scope", "purpose", "created_at", "expires_at")}
                        for i in active],
             "overlaps": overlaps, "updated_at": data.get("updated_at"),
-            "authority": AUTHORITY,
+            "lease_ledger": lease_ledger, "authority": AUTHORITY,
             "note": "" if ok else "no scope intent has been recorded yet"}
+
+
+def constraints(actor: str, base=None) -> dict:
+    """S2: dispatch collision constraints for ``actor`` derived from other actors' live claims.
+
+    Builds the PB_SESSION_CLERICAL_PROJECTION_V1 view of this ledger and runs the ported
+    ``dispatch_coordination.derive_dispatch_collision_constraints`` — the returned
+    ``denied_collision_scopes`` are the paths another worker must not touch while these
+    claims are live.  Read-only; never grants authority, never creates a claim or lease.
+    """
+    root = Path(base) if base else REPO
+    path, lock = _paths(root)
+    now = time.time()
+    with _lock(lock):
+        data = _load_raw(path)
+        _purge(data, now)
+        proj = _projection(data)
+    from Core.coordination import dispatch_coordination as dc
+    out = dc.derive_dispatch_collision_constraints(proj, session_id=str(actor or ""))
+    out["authority"] = AUTHORITY
+    return out

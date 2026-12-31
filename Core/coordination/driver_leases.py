@@ -92,8 +92,8 @@ def _holder_dead(lease: dict) -> bool:
 class _LedgerLock:
     """Pid-stamped mutation lock (same recipe as weave._RefreshLock, held for microseconds)."""
 
-    def __init__(self, es: Path, wait_s: float = 5.0):
-        self.path = es / LOCK_NAME
+    def __init__(self, es: Path, wait_s: float = 5.0, name: str = LOCK_NAME):
+        self.path = es / name
         self.wait_s = wait_s
         self.held = False
 

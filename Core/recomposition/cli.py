@@ -159,7 +159,7 @@ def main(argv=None) -> int:
     brp = sub.add_parser("brains")
     brp.add_argument("--action", choices=("status", "run", "verify"), default="status")
     p_sc = sub.add_parser("scope", help="advisory scope intents: claim a path scope before editing, release after")
-    p_sc.add_argument("--action", choices=("status", "claim", "release", "check"), default="status")
+    p_sc.add_argument("--action", choices=("status", "claim", "release", "check", "constraints"), default="status")
     p_sc.add_argument("--actor", default="", help="who claims the scope (e.g. hermes:<session>, codex:<worker>)")
     p_sc.add_argument("--scope", action="append", default=None, help="repo-relative path or folder prefix; repeatable or comma separated")
     p_sc.add_argument("--purpose", default="", help="short reason recorded with the intent")
@@ -211,6 +211,8 @@ def main(argv=None) -> int:
             _print(scope_intents.release(args.intent_id, args.token))
         elif args.action == "check":
             _print(scope_intents.check(args.scope, actor=args.actor))
+        elif args.action == "constraints":
+            _print(scope_intents.constraints(args.actor))
         else:
             _print(scope_intents.status())
         return 0
