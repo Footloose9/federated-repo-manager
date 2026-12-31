@@ -157,10 +157,15 @@ def _py_env():
 
 def _weave_views_module():
     """The view registry module (Core.recomposition.weave_views), also when this file is
-    executed as a plain script with no package context."""
+    executed as a plain script with no package context.
+
+    A long-lived cycle process can keep an older imported copy across a code update; when the
+    cached copy lacks the current registry features (``build_focus``), reload it so the
+    registry never regresses to the focus-less shape.
+    """
+    import importlib
     try:
         from . import weave_views as m
-        return m
     except ImportError:
         import importlib.util
         path = Path(__file__).with_name("weave_views.py")
@@ -168,6 +173,12 @@ def _weave_views_module():
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
         return m
+    if not hasattr(m, "build_focus"):
+        try:
+            m = importlib.reload(m)
+        except Exception:
+            pass
+    return m
 
 
 # --------------------------------------------------------------------------- digest

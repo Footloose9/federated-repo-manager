@@ -102,3 +102,55 @@ grid spilling past their 16:9 panes (core_weave 60→92, components 66→96, est
 - Control panel + HUD projection of the registry (same view ids and markers).
 - Deeper recursive views (focus view per subsystem / component neighbourhood) generated
   from the same registry; 5-band ladder if wanted.
+
+## 6. Follow-up 2: recursive focus ladders + registry-driven human surface
+
+### 6.1 Deep zoom ladder and generated focus views
+- `BANDS` is now five ordered bands: `micro` 0.25 · `close` 0.5 · `meso` 1.0 · `wide` 1.8 ·
+  `macro` 3.0. Each human view scene gets five timeline markers (frames 1–5) and opens on
+  frame 3 (MESO); the saved `scene.camera` is the meso camera.
+- `weave_views.build_focus(base)` generates recursive focus views from live estate data on
+  the same ring geometry the blend uses:
+  - level 1 — 30 subsystems (r=9.5 ring, frame 5.0) and 17 location families (estate
+    atlas grid, frame 12.0);
+  - level 2 — priority components (P0 tier + top priority-ranked ids, 10 today on the
+    r=13.5/16/18.5 rings) carrying up to 12 stitched neighbours from `component_weave`.
+  - each focus: id (`focus.subsystem.<SID>` / `focus.family.<FID>` /
+    `focus.component.<CID>`), title, question, anchor, parent, target, frame_width,
+    elevation and the 5 band cameras `<camera_prefix>_<BAND>`.
+  - `_unique_prefix()` appends a hash suffix when truncated slugs collide (the live data
+    had a `FABRICAULTIMA_ARCHIVE_` pair) so Blender names stay unique and ≤ 63 bytes.
+  - `registry()` now carries `focus_views` and `recursion` (levels 0/1/2 → 6 / 47 / 10
+    views; parent edges; root `overview`); the registry file is ~101 KB.
+- Blender: 285 focus cameras (57 views × 5 bands) with `fu_focus_id / fu_focus_level /
+  fu_focus_parent / fu_anchor_kind / fu_anchor_id`; `FU_VIEWS_JSON` embeds focus views
+  compactly (75 KB) to respect the ~15 KB/s text datablock cost.
+- Add-on panel: 5 band buttons per human view + a "Recursive focus ladders" group per level
+  (title = meso camera, `in` = micro, `out` = macro); installed copy refreshed.
+- Regression guard: a long-lived self_drive process had an older imported `weave_views`
+  and re-stamped the registry without focus views after the upgrade — `_weave_views_module()`
+  now reloads a cached module missing `build_focus`, and self_drive was restarted.
+
+### 6.2 Human surface from the same registry
+- HUD (`engine_state/estate_operating_hud.py`): `_weave_views_view()` → `model["views"]`
+  (registry, present/current, source + runtime digest, the six views with ids/titles/
+  questions/scenes/bands, machine-wall camera/scene/tiles + png, focus_count/levels,
+  marker_legend); markdown adds a `## Weave views` table.
+- Control panel: `/api/views` (full registry describe), compact `weave_views` in
+  `/api/state` and `views` in `/api/estate-live`; `/estate/views/machine_wall` serves
+  `estate_weave_views_wall.png`.
+- Estate-live page: preview tabs are built from `views.views` (the six registry titles) plus
+  a Machine wall tab; static buttons remain the fallback.
+
+### Verification
+- `pytest Tests/test_weave_views.py -q` → 14 passed; focused set (hud_presence,
+  estate_operating_hud, weave_views, weave_runtime) → 37 passed.
+- `weave --action run --force` → blend 2,187,440 b rebuilt, registry 101,129 b with digest
+  match, wall png 2,010,579 b updated.
+- Headless inspect: 8 scenes, 1,879 objects, 285 focus cameras over 57 focus ids, no
+  duplicate names; `FU_VIEW_COMPONENTS` camera `FU_CAM_COMPONENTS_MESO` at frame 3 with
+  markers MICRO/CLOSE/MESO/WIDE/MACRO (frames 1–5).
+- HUD render: `views.present/current = true`, focus 57, levels [1, 2], 6 wall tiles;
+  `EXCELSIOR/OPERATING_HUD.md` has the `## Weave views` table.
+- Panel `/health` 200; `/api/views` focus_count 57, current true; estate page shows 6
+  registry-driven tabs; clicking Machine wall loads `/estate/views/machine_wall`.
