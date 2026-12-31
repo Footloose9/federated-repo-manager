@@ -36,7 +36,7 @@ from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
 from Core.recomposition import (anchors, answer_check, authority, brains, consume, estate_census, github_digest, github_estate, github_intake, godmode, lexicon,
-                                local_bridge, loop, math_bridge, one_root, physics_bridge, proof, reclaim, self_challenge, steward, trace_gap, scm_sync, suite, weave)
+                                local_bridge, loop, math_bridge, one_root, physics_bridge, proof, reclaim, self_challenge, steward, trace_gap, scm_sync, suite, weave, weave_views)
 
 
 def _print(obj) -> None:
@@ -153,6 +153,7 @@ def main(argv=None) -> int:
     wv.add_argument("--no-scene", action="store_true", help="refresh weave data/live layers only; leave the .blend as is")
     wv.add_argument("--render", action="store_true", help="also re-render estate_weave_overview.png / estate_weave_top.png")
     wv.add_argument("--force", action="store_true", help="rebuild even when the canonical source digest is unchanged")
+    wv.add_argument("--views", action="store_true", help="print the canonical view registry (human views, zoom ladder, machine wall tiles) and its freshness against the weave runtime")
     orr = sub.add_parser("one-root")
     orr.add_argument("--action", choices=("status", "run", "verify"), default="status")
     brp = sub.add_parser("brains")
@@ -169,6 +170,9 @@ def main(argv=None) -> int:
                 "digest": s["digest"]})
         return 0
     if args.cmd == "weave":
+        if getattr(args, "views", False):
+            _print(weave_views.describe())
+            return 0
         if args.action == "status":
             _print(weave.status())
             return 0

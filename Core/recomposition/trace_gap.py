@@ -44,6 +44,8 @@ RULES = (
      "Core.recomposition.brains", "composite_brains_consolidated"),
     ("G09", "engine_state/composite_brains.json", "engine_state/fabrica_ultima_weave.json",
      "Core.recomposition.weave", "composite_brains_in_weave"),
+    ("G10", "engine_state/weave_runtime.json", "engine_state/weave_views.json",
+     "Core.recomposition.weave", "weave_views_current"),
 )
 
 
@@ -138,6 +140,20 @@ def detect(repo=None) -> list:
                              "checks": wv.get("checks"),
                              "woven_ids": wv.get("woven_ids"), "expected_ids": wv.get("expected_ids"),
                              "predicted_effect": f"{crit} must be non-PASS: the one-OS weave does not carry the composite brains with their current catalogs"})
+            continue
+        if gid == "G10":
+            try:
+                from . import weave as wvm
+                wst = wvm.status(base)
+            except Exception:
+                wst = {}
+            if not (wst.get("checks") or {}).get("views_registry_current"):
+                gaps.append({"id": gid, "kind": "weave_views_drift",
+                             "source": src, "snapshot": snap, "engine": engine,
+                             "predicted_criterion": crit,
+                             "runtime_digest": wst.get("runtime_digest"),
+                             "current_digest": wst.get("digest"),
+                             "predicted_effect": f"{crit} must be non-PASS: the canonical view registry does not carry the weave runtime's source digest"})
             continue
         try:
             snap_lex = json.loads(sp.read_text(encoding="utf-8")).get("lexicon_sha")

@@ -66,10 +66,39 @@ grid spilling past their 16:9 panes (core_weave 60→92, components 66→96, est
 - Rendered the machine wall camera (`FU_VIEW_MACHINE_WALL`): 6 labelled tiles on one plane,
   no geometry outside its pane (second render after the frame-width fix).
 
-## 4. Open / next
+## 4. Follow-up (same day): views wired into godmode / trace-gap + machine consumption
 
-- Views freshness check (`weave_views.json.source_digest == weave_runtime.json.digest`) in
-  weave status / godmode / trace-gap.
+1. **Godmode criterion `weave_views_current`** (29th → now 33 criteria with adaptive):
+   registered in `CRITERIA`, `LEVELS` L2, `GROUP`; evaluated from
+   `weave_views.describe(repo)` — PASS only when the registry is present and its
+   `source_digest` equals the weave runtime digest (evidence: digests, view ids, wall tile
+   count, generated_utc, note).
+2. **Trace-gap rule G10**: source `engine_state/weave_runtime.json` → snapshot
+   `engine_state/weave_views.json` → criterion `weave_views_current`; a stale registry is
+   `weave_views_drift` and predicts `weave_views_current` non-PASS.
+3. **`weave_views.describe()` + `weave --views`**: machine view index on stdout (engine,
+   schema, present, current, source_digest, runtime_digest, view_ids, views, machine_wall
+   tiles, marker_legend, note). `weave_views.load()` reads the file.
+4. **Wall snapshot always published**: `blender_weave_scene.py` renders
+   `FU_VIEW_MACHINE_WALL` to `estate_weave_views_wall.png` on every build (even with
+   `--no-render`; default path beside `--blend`); `weave._manifest_artifacts` now lists
+   `preview_views_wall` and `views_registry`.
+5. **Tests**: `Tests/test_weave_views.py` grew to 10 tests (describe freshness, criterion
+   + G10 registration, stale-registry gap detection, CLI `--views`).
+
+### Verification
+- `pytest Tests/test_weave_views.py -q` → 10 passed; full suite `test_run.json` →
+  ok true, **1180 passed** (07:03:05Z).
+- `python -B -m Core.recomposition weave --views` → present true, current true.
+- `weave --action run` rebuilt the blend; manifest/runtime artifacts include
+  `preview_views_wall` (2,012,371 bytes — `estate_weave_views_wall.png`) and
+  `views_registry` (9,981 bytes — `weave_views.json`).
+- `engine_state/godmode.py` + `trace-gap --action run`: godmode fidelity 1.0;
+  trace-gap `ok true`, 0 open gaps, 10 rules, self-test ok (G10 fired on the drifted copy);
+  verification map: `weave_views_current PASS`, `weave_projection_current PASS`.
+
+## 5. Still open / next
+
 - Control panel + HUD projection of the registry (same view ids and markers).
 - Deeper recursive views (focus view per subsystem / component neighbourhood) generated
-  from the same registry.
+  from the same registry; 5-band ladder if wanted.

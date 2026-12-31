@@ -94,6 +94,8 @@ CRITERIA = [
      "Are the composite brains inside the one root physical members of the one tree — declared in Brains/ and their authoritative artifacts materialised and hash-verified in-tree — rather than pointers to custody alone?"),
     ("composite_brains_in_weave",
      "Does the one operating system's own weave — the projection of the one root — carry the composite brains as inner brain threads bound to their current catalogs (layer L1B, brain.* threads), rather than leaving them outside the weave?"),
+    ("weave_views_current",
+     "Do the weave's own views — the human view scenes with their zoom ladders and the machine wall — describe the same live estate state as the weave runtime (one view registry, one source digest), so no view can show a stale estate?"),
 ]
 
 # Adaptive criteria: the owner's core list stays fixed above; the system may
@@ -116,7 +118,7 @@ LEVELS = [
      "The system constantly consumes, distills and connects its own capabilities and knowledge as one loop.",
      ["own_capabilities_consumed", "back_propagation_fabric", "spartan_proof_engine_synergy",
       "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
-      "weave_projection_current"]),
+      "weave_projection_current", "weave_views_current"]),
     ("L3", "ESTATE_CONSUMED",
      "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
      ["estate_every_piece_decided", "github_estate_mirrored", "github_intake_consumed",
@@ -161,7 +163,7 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "own_capabilities_consumed", "github_estate_mirrored", "github_intake_consumed",
          "github_intake_digested", "self_challenge_loop", "self_drive_steward",
          "state_externally_anchored", "weave_projection_current", "one_root_one_runtime",
-         "composite_brains_consolidated", "composite_brains_in_weave"}
+         "composite_brains_consolidated", "composite_brains_in_weave", "weave_views_current"}
 
 
 def _c(cid, status, evidence):
@@ -631,6 +633,24 @@ def evaluate(repo: Path = REPO) -> dict:
                       "PASS" if ok_w else ("PARTIAL" if wst.get("present") else "FAIL"), ev_w))
     except Exception as exc:
         out.append(_c("weave_projection_current", "FAIL", {"error": str(exc)[:160]}))
+
+    # weave views: the canonical view registry (human scenes + zoom ladder + machine wall)
+    # must carry the same source digest as the weave runtime, so no view shows a stale estate.
+    try:
+        from . import weave_views as wvm_views
+        vst = wvm_views.describe(Path(repo))
+        ok_v = bool(vst.get("present") and vst.get("current"))
+        ev_v = {"engine": vst.get("engine"), "source_digest": vst.get("source_digest"),
+                "runtime_digest": vst.get("runtime_digest"), "current": vst.get("current"),
+                "views": vst.get("view_ids"),
+                "machine_wall_tiles": len(((vst.get("machine_wall") or {}).get("tiles") or [])),
+                "generated_utc": vst.get("generated_utc")}
+        if not ok_v:
+            ev_v["note"] = vst.get("note") or "run `python -B -m Core.recomposition weave --action run`"
+        out.append(_c("weave_views_current",
+                      "PASS" if ok_v else ("PARTIAL" if vst.get("present") else "FAIL"), ev_v))
+    except Exception as exc:
+        out.append(_c("weave_views_current", "FAIL", {"error": str(exc)[:160]}))
 
     # one root: the runtime declares one sovereign root brain, every other named brain a
     # composite inside it, and one runtime home (Core/recomposition/one_root.py).

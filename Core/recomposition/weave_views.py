@@ -237,6 +237,51 @@ def registry(digest: str = "", generated_utc: str = None) -> dict:
     }
 
 
+def load(base=None):
+    """Read engine_state/weave_views.json (None when absent or unreadable)."""
+    base = Path(base) if base else Path(__file__).resolve().parents[2]
+    try:
+        return json.loads((base / "engine_state" / "weave_views.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def describe(base=None) -> dict:
+    """Machine view index: the registry plus a freshness verdict against the weave runtime.
+
+    ``current`` is true only when the registry's source digest equals the weave runtime's
+    digest, so a machine reader can tell whether the views describe the live estate state.
+    """
+    base = Path(base) if base else Path(__file__).resolve().parents[2]
+    es = base / "engine_state"
+    reg = load(base)
+    try:
+        rt = json.loads((es / "weave_runtime.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        rt = {}
+    present = isinstance(reg, dict)
+    src = (reg or {}).get("source_digest") or ""
+    wall = (reg or {}).get("machine_wall") or {}
+    views = (reg or {}).get("views") or []
+    current = bool(present and rt.get("digest") and src == rt.get("digest"))
+    return {
+        "engine": ENGINE,
+        "schema": SCHEMA,
+        "present": present,
+        "current": current,
+        "source_digest": src,
+        "runtime_digest": rt.get("digest"),
+        "generated_utc": (reg or {}).get("generated_utc"),
+        "view_ids": [v.get("id") for v in views],
+        "views": views,
+        "machine_wall": wall,
+        "marker_legend": (reg or {}).get("marker_legend") or [],
+        "authority_effect": AUTHORITY,
+        "note": "" if current else (
+            "view registry is missing or stale: run `python -B -m Core.recomposition weave --action run`"),
+    }
+
+
 def write_registry(base=None, digest: str = "") -> str:
     """Write engine_state/weave_views.json when its content (ignoring generated_utc) changed.
 

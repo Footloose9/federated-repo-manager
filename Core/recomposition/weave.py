@@ -310,6 +310,8 @@ def _manifest_artifacts(es: Path):
     _add("preview_components", "estate_weave_components.png", view="components")
     _add("preview_estate", "estate_weave_estate.png", view="estate")
     _add("preview_frontier", "estate_weave_frontier.png", view="frontier")
+    _add("preview_views_wall", "estate_weave_views_wall.png", view="machine_wall")
+    _add("views_registry", "weave_views.json")
     _add("bundle", "weave_bundle.json")
     _add("live_status", "weave_live_status.json")
     return arts

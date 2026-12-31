@@ -90,6 +90,81 @@ class WeaveViewsRegistryTests(unittest.TestCase):
             self.assertEqual(tile["width"], wall["tile_width"])
             self.assertEqual(tile["height"], wall["tile_height"])
 
+    def test_describe_reports_freshness_against_the_runtime_digest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            es = base / "engine_state"
+            es.mkdir()
+            (es / "weave_runtime.json").write_text(json.dumps({"digest": "d1"}), encoding="utf-8")
+            (es / "weave_views.json").write_text(json.dumps(wv.registry(digest="d0")), encoding="utf-8")
+            st = wv.describe(base)
+            self.assertTrue(st["present"])
+            self.assertFalse(st["current"])
+            self.assertEqual(st["source_digest"], "d0")
+            self.assertEqual(st["runtime_digest"], "d1")
+            self.assertTrue(st["note"])
+            (es / "weave_views.json").write_text(json.dumps(wv.registry(digest="d1")), encoding="utf-8")
+            st = wv.describe(base)
+            self.assertTrue(st["current"])
+            self.assertEqual(st["view_ids"], [v["id"] for v in wv.views()])
+            self.assertEqual(len(st["machine_wall"]["tiles"]), len(wv.views()))
+
+    def test_godmode_criterion_and_trace_gap_rule_are_registered(self):
+        from Core.recomposition import godmode, trace_gap
+        self.assertIn("weave_views_current", dict(godmode.CRITERIA))
+        self.assertIn("weave_views_current", godmode.GROUP)
+        l2 = [m for lid, _n, _q, m in godmode.LEVELS if lid == "L2"][0]
+        self.assertIn("weave_views_current", l2)
+        rules = {r[0]: r for r in trace_gap.RULES}
+        self.assertIn("G10", rules)
+        self.assertEqual(rules["G10"][1], "engine_state/weave_runtime.json")
+        self.assertEqual(rules["G10"][2], "engine_state/weave_views.json")
+        self.assertEqual(rules["G10"][4], "weave_views_current")
+
+    def test_trace_gap_detects_a_stale_view_registry(self):
+        import hashlib
+        from Core.recomposition import trace_gap, weave
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            es = base / "engine_state"
+            es.mkdir()
+            (es / "estate_weave.blend").write_bytes(b"BLENDDATA")
+            cur = weave.source_digest(base)
+            blend_sha = hashlib.sha256(b"BLENDDATA").hexdigest()
+            (es / "estate_weave_manifest.json").write_text(json.dumps({
+                "source_digest": cur,
+                "artifacts": {"blender_scene": {"sha256": blend_sha, "bytes": 9}},
+            }), encoding="utf-8")
+            (es / "weave_runtime.json").write_text(json.dumps({
+                "digest": cur, "cycle": 1, "health_ok": True, "scene": {"objects": 1},
+            }), encoding="utf-8")
+            (es / "weave_live_status.json").write_text(json.dumps({
+                "cycle": 1, "health": {"ok": True},
+            }), encoding="utf-8")
+            (es / "weave_views.json").write_text(json.dumps({"source_digest": "stale"}), encoding="utf-8")
+            gaps = trace_gap.detect(base)
+            self.assertIn("G10", [g["id"] for g in gaps])
+            g10 = [g for g in gaps if g["id"] == "G10"][0]
+            self.assertEqual(g10["kind"], "weave_views_drift")
+            self.assertEqual(g10["predicted_criterion"], "weave_views_current")
+            (es / "weave_views.json").write_text(json.dumps({"source_digest": cur}), encoding="utf-8")
+            gaps = trace_gap.detect(base)
+            self.assertNotIn("G10", [g["id"] for g in gaps])
+
+    def test_cli_weave_views_prints_the_machine_view_index(self):
+        import contextlib
+        import io
+        from Core.recomposition import cli
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli.main(["weave", "--views"])
+        self.assertEqual(rc, 0)
+        doc = json.loads(buf.getvalue())
+        self.assertEqual(doc["engine"], wv.ENGINE)
+        self.assertEqual(doc["view_ids"], [v["id"] for v in wv.views()])
+        self.assertIn("machine_wall", doc)
+        self.assertIn("current", doc)
+
     def test_write_registry_is_stable_and_digest_stamped(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
