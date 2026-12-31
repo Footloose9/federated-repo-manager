@@ -55,13 +55,16 @@ def organise(roots, dry=False, lib=LIB):
                 for f in fn:
                     p = Path(dp) / f
                     if p.suffix.lower() in BIN: continue
-                    d = date_of(p); folder = lib / f"{d.year:04d}" / f"{d.year:04d}-{d.month:02d}"
-                    base = slug(title_of(p)); ext = p.suffix.lower()
-                    dst = folder / (base + ext); i = 2
-                    while dst.exists() and (dst.stat().st_size != p.stat().st_size or dst.read_bytes()[:64] != p.read_bytes()[:64]):
-                        dst = folder / f"{base}-{i}{ext}"; i += 1
-                    if dry: rows.append((str(p), str(dst))); n += 1; continue
                     try:
+                        d = date_of(p); folder = lib / f"{d.year:04d}" / f"{d.year:04d}-{d.month:02d}"
+                        base = slug(title_of(p)); ext = p.suffix.lower()
+                        dst = folder / (base + ext); i2 = 2
+                        while dst.exists():
+                            try: same = (dst.stat().st_size == p.stat().st_size and dst.read_bytes()[:64] == p.read_bytes()[:64])
+                            except OSError: same = False
+                            if same: break
+                            dst = folder / f"{base}-{i2}{ext}"; i2 += 1
+                        if dry: rows.append((str(p), str(dst))); n += 1; continue
                         folder.mkdir(parents=True, exist_ok=True)
                         if not dst.exists(): shutil.copy2(p, dst)
                     except (PermissionError, OSError, FileNotFoundError):
