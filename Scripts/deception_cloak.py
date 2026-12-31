@@ -48,16 +48,15 @@ def _forward(host, port, method, path, headers, body, timeout=20):
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
-    protocol_version = "HTTP/1.0"
+    protocol_version = "HTTP/1.1"  # a normal modern edge; Content-Length is always set below
 
     def log_message(self, fmt, *args):  # quiet: the cloak ledger is the record
         return
 
     def send_response(self, code, message=None):
-        # never add BaseHTTP's own "Server: BaseHTTP/0.6 Python/..." line: pass the maze's
-        # upstream headers through untouched so no edge fingerprint leaks to a visitor.
+        # never add BaseHTTP's own "Server: BaseHTTP/0.6 Python/..." or a second Date line:
+        # the maze's upstream headers are passed through untouched (Server: nginx, Date, ...).
         self.send_response_only(code, message)
-        self.send_header("Date", self.date_time_string())
 
     def _handle(self):
         cfg = self.server.cfg
@@ -108,6 +107,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.wfile.write(data)
 
     do_GET = do_POST = do_PUT = do_DELETE = do_PATCH = do_HEAD = do_OPTIONS = _handle
+    # unknown methods (PROPFIND, TRACE, CONNECT, WebDAV, ...) must not fall into BaseHTTP's own
+    # "501 Unsupported method" page: everything goes through the same adjudication and the maze.
+    do_TRACE = do_CONNECT = do_PROPFIND = do_PROPPATCH = do_MKCOL = do_COPY = do_MOVE = _handle
+    do_LOCK = do_UNLOCK = do_REPORT = do_MERGE = do_SEARCH = do_PURGE = do_LINK = do_UNLINK = _handle
 
 
 class CloakServer(http.server.ThreadingHTTPServer):

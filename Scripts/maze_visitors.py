@@ -111,6 +111,22 @@ def main(argv=None):
                 pass
     jp = Path(a.json) if a.json else base / "visitors.json"
     jp.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    # native history (estate-independent record; the chat delivery is only a convenience copy)
+    tot_ev = sum(int(m.get("events") or 0) for m in out["mazes"].values())
+    tot_se = sum(int(m.get("sessions") or 0) for m in out["mazes"].values())
+    ips = set(); tools = set(); tech = set(); uk = collections.Counter()
+    for m in out["mazes"].values():
+        ips.update((m.get("ips") or {}).keys()); uk.update(m.get("ua_kinds") or {})
+        lr = m.get("learned") or {}
+        tools.update(t.get("name") for t in (lr.get("tools") or []) if t.get("name"))
+        tech.update(t.get("name") for t in (lr.get("techniques") or []) if t.get("name"))
+    try:
+        with (base / "visitor_history.jsonl").open("a", encoding="utf-8", newline="\n") as h:
+            h.write(json.dumps({"ts_utc": out["generated_utc"], "engine": "MAZE_VISITORS_R001", "mazes": len(out["mazes"]),
+                                "events": tot_ev, "sessions": tot_se, "distinct_ips": len(ips), "ua_kinds": dict(uk),
+                                "learned_tools": sorted(tools), "learned_techniques": sorted(tech)}, sort_keys=True) + "\n")
+    except OSError:
+        pass
     for k, s in out["mazes"].items():
         print(k, "events", s["events"], "sessions", s["sessions"], "ips", list(s["ips"])[:4], "ua", s["ua_kinds"], "depth", s["clue_depth_reachable"], "themes", s["themes"])
         if s.get("learned"):
