@@ -1,0 +1,31 @@
+[Unit]
+Description=Fabrica Ultima deception-first ingress cloak (R296/R297)
+After=network-online.target trapman.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust paths: /opt/fu-cloak = checkout of Fabrica Ultima (Core/ + Scripts/), or copy of the two modules.
+User=cloak
+Group=cloak
+WorkingDirectory=/opt/fu-cloak
+ExecStart=/usr/bin/python3 -B /opt/fu-cloak/Scripts/deception_cloak.py \
+  --listen 127.0.0.1:18090 \
+  --maze 127.0.0.1:8088 --maze-domain decoy.example.com \
+  --backend 127.0.0.1:18080 --ingress ingress:owner \
+  --repo /opt/fu-cloak
+Restart=always
+RestartSec=3
+# fences
+MemoryHigh=128M
+MemoryMax=192M
+CPUQuota=100%
+TasksMax=64
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/fu-cloak/engine_state
+
+[Install]
+WantedBy=multi-user.target
