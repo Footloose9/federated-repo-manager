@@ -109,13 +109,26 @@ def stats():
     return {"objects": len(rows), "duplicate_copies_merged": dup, "paths_total": sum(len(r.get("paths", [])) for r in rows.values()),
             "bytes_dedup": sum(r.get("size", 0) for r in rows.values()), "store": str(STORE)}
 
+def _acquire_lock():
+    lk = INDEX.with_suffix(".lock")
+    try:
+        fd = os.open(str(lk), os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(fd, str(os.getpid()).encode()); os.close(fd); return lk
+    except FileExistsError:
+        return None
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd")
     a = sub.add_parser("index"); a.add_argument("--root", action="append", required=True); a.add_argument("--max-bytes", type=int, default=MAX_BYTES)
     b = sub.add_parser("search"); b.add_argument("--query", required=True); b.add_argument("--limit", type=int, default=20)
     sub.add_parser("stats")
     n = ap.parse_args(argv)
-    if n.cmd == "index": print(json.dumps(index_roots(n.root, max_bytes=n.max_bytes), ensure_ascii=False)); return 0
+    if n.cmd == "index":
+        lk = _acquire_lock()
+        if lk is None: print(json.dumps({"busy": True, "reason": "index_lock_held"})); return 3
+        try: print(json.dumps(index_roots(n.root, max_bytes=n.max_bytes), ensure_ascii=False)); return 0
+        finally:
+            try: lk.unlink()
+            except OSError: pass
     if n.cmd == "search": print(json.dumps(search(n.query, n.limit), ensure_ascii=False)); return 0
     print(json.dumps(stats(), ensure_ascii=False)); return 0
 
