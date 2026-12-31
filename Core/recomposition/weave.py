@@ -250,6 +250,9 @@ def _manifest_artifacts(es: Path):
     _add("blender_scene", "estate_weave.blend")
     _add("preview_overview", "estate_weave_overview.png")
     _add("preview_top", "estate_weave_top.png")
+    _add("preview_components", "estate_weave_components.png", view="components")
+    _add("preview_estate", "estate_weave_estate.png", view="estate")
+    _add("preview_frontier", "estate_weave_frontier.png", view="frontier")
     _add("bundle", "weave_bundle.json")
     _add("live_status", "weave_live_status.json")
     return arts
@@ -290,16 +293,22 @@ def status(base=None) -> dict:
                 "digest": source_digest(base),
                 "note": "no weave_runtime.json yet; run `python -B -m Core.recomposition weave --action run`"}
     cur = source_digest(base)
+    views = _load(es / "weave_views.json")
+    # When a view registry exists it must describe the same digest as the runtime, so no
+    # scene / machine wall / consumer can show a stale view of the estate.
+    views_current = (not views) or (views.get("source_digest") == rt.get("digest"))
     live_health = bool((live.get("health") or {}).get("ok")) if isinstance(live.get("health"), dict) else bool(live.get("health"))
     checks = {
         "digest_current": cur == rt.get("digest"),
         "manifest_digest": manifest.get("source_digest") == rt.get("digest"),
         "scene_matches_manifest": _scene_matches_manifest(manifest, es),
+        "views_registry_current": views_current,
         "live_health_ok": live_health,
         "live_cycle_match": int(live.get("cycle", -1)) == int(rt.get("cycle", -2)),
         "runtime_health_ok": bool(rt.get("health_ok")),
     }
-    fresh = checks["digest_current"] and checks["manifest_digest"] and checks["scene_matches_manifest"]
+    fresh = (checks["digest_current"] and checks["manifest_digest"]
+             and checks["scene_matches_manifest"] and checks["views_registry_current"])
     ok = fresh and checks["live_health_ok"] and checks["live_cycle_match"] and checks["runtime_health_ok"]
     return {
         "engine": ENGINE,
@@ -319,8 +328,88 @@ def status(base=None) -> dict:
 
 
 # --------------------------------------------------------------------------- refresh
+def _pid_alive(pid: int) -> bool:
+    if pid <= 0:
+        return False
+    try:
+        import psutil  # noqa: PLC0415
+        return psutil.pid_exists(pid)
+    except ImportError:
+        pass
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except OSError:
+        # Windows raises OSError for a live pid, so it cannot separate "gone" from
+        # "unsupported": assume the holder is alive rather than stealing its lock.
+        return True
+    return True
+
+
+class _RefreshLock:
+    """Single-flight guard: several drivers (steward, self-drive, scheduled tasks) call
+    refresh() and overlap; concurrent rebuilds race each other's digest, so the loser
+    reports digest_current=false. The lock file holds the holder's pid so a crashed
+    driver cannot wedge the projection."""
+
+    def __init__(self, es: Path, wait_s: float = 900.0):
+        self.path = es / "weave_refresh.lock"
+        self.wait_s = wait_s
+        self.held = False
+
+    def acquire(self) -> bool:
+        deadline = time.time() + self.wait_s
+        while True:
+            try:
+                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(fd, f"{os.getpid()}\n".encode())
+                os.close(fd)
+                self.held = True
+                return True
+            except FileExistsError:
+                if not self._holder_alive():
+                    try:
+                        self.path.unlink()
+                    except OSError:
+                        pass
+                    continue
+                if time.time() >= deadline:
+                    return False
+                time.sleep(0.5)
+
+    def _holder_alive(self) -> bool:
+        try:
+            pid = int(self.path.read_text(encoding="utf-8").strip() or 0)
+        except (OSError, ValueError):
+            return False
+        return _pid_alive(pid)
+
+    def release(self) -> None:
+        if self.held:
+            self.held = False
+            try:
+                self.path.unlink()
+            except OSError:
+                pass
+
+
 def refresh(base=None, *, render: bool = False, scene: bool = True, force: bool = False,
             cycle=None) -> dict:
+    """Single-flight wrapper around _refresh_body(); a busy lock waits, never races."""
+    b = Path(base) if base else REPO
+    lock = _RefreshLock(b / "engine_state")
+    if not lock.acquire():
+        return {"ok": False, "changed": False, "stage": "lock_busy",
+                "error": "another weave refresh is still running"}
+    try:
+        return _refresh_body(base, render=render, scene=scene, force=force, cycle=cycle)
+    finally:
+        lock.release()
+
+
+def _refresh_body(base=None, *, render: bool = False, scene: bool = True, force: bool = False,
+                  cycle=None) -> dict:
     """Deterministically bring the weave projection up to the estate state.
 
     Idempotent: when the canonical source digest is unchanged (and the artifacts are intact)
@@ -365,6 +454,16 @@ def refresh(base=None, *, render: bool = False, scene: bool = True, force: bool 
             if again == digest:
                 break
             digest = again
+    # Stamp the canonical view registry with the same digest so every view (human scenes,
+    # machine wall, downstream readers) describes exactly this estate state.
+    try:
+        from . import weave_views as _weave_views
+    except ImportError:
+        import weave_views as _weave_views
+    try:
+        _weave_views.write_registry(base, digest)
+    except OSError:
+        pass
     manifest = _load(es / "estate_weave_manifest.json")
     live = _load(es / "weave_live_status.json")
     live_health = bool((live.get("health") or {}).get("ok")) if isinstance(live.get("health"), dict) else bool(live.get("health"))
@@ -404,7 +503,7 @@ def refresh(base=None, *, render: bool = False, scene: bool = True, force: bool 
     if scene:
         built = build_scene(base, render=render, digest=digest)
         if not built.get("ok"):
-            return _fail("blender_scene", **{k: v for k, v in built.items() if k != "ok"})
+            return _fail("blender_scene", **{k: v for k, v in built.items() if k not in ("ok", "stage")})
         scene_counts = {k: v for k, v in built.items() if k not in ("ok", "stage", "rc", "error")}
 
     # 5. manifest + runtime state + log
