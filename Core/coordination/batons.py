@@ -283,8 +283,9 @@ def resume(es_or_repo, baton_id: str, *, worker: str, note: str = "") -> dict:
     return _owned(es_or_repo, _op)
 
 
-def complete(es_or_repo, baton_id: str, *, worker: str, result_ref: str) -> dict:
-    """ACTIVE (own worker only) → COMPLETE with a result reference."""
+def complete(es_or_repo, baton_id: str, *, worker: str, result_ref: str,
+             return_record: dict | None = None) -> dict:
+    """ACTIVE (own worker only) → COMPLETE with a result reference (optional return record)."""
     def _op(state):
         baton = _find(state, baton_id)
         if baton is None:
@@ -300,6 +301,8 @@ def complete(es_or_repo, baton_id: str, *, worker: str, result_ref: str) -> dict
         baton["occupation_state"] = "RELEASED"
         baton["result_ref"] = result_ref
         baton["completed_at_utc"] = at
+        if return_record is not None:
+            baton.setdefault("returns", []).append(deepcopy(return_record))
         state["state_version"] += 1
         state["updated_at_utc"] = at
         return {"schema": CONTINUITY_SCHEMA, "status": "BATON_COMPLETE", "baton_id": baton_id,

@@ -25,17 +25,23 @@ and future workers share one deterministic, non-colliding lease model:
   register/refresh, evaluate, mark stale + coordination event, registry) with capacity
   via the ported ``worker_capacity``; plus verbatim prototype ports ``work_field``,
   ``ready_dispatch``, ``worker_return_custody`` and ``worker_check_in``.
+* ``portfolio_dispatch_broker`` (S4, prototype port) — portfolio-level generic-worker
+  dispatch offer composing Ready Work + check-in + coordination constraints.
+* ``worker_returns`` (S4) — typed worker return flow bound to the baton ledger and the
+  presence ledger (optional custody view runs the ported exact custody evaluator).
 
 authority_effect: NONE — coordination only; SPARTAN_300_AGENTS.md governs.
 """
 from __future__ import annotations
 
 from . import (baton_decomposition, batons, coordinator_leases,  # noqa: F401
-               dispatch_coordination, driver_leases, lease_liveness, ready_dispatch,
-               scope_leases, task_claims, work_field, worker_capacity, worker_check_in,
-               worker_return_custody, workers)
+               dispatch_coordination, driver_leases, lease_liveness,
+               portfolio_dispatch_broker, ready_dispatch, scope_leases, task_claims,
+               work_field, worker_capacity, worker_check_in, worker_return_custody,
+               worker_returns, workers)
 
 __all__ = ["coordinator_leases", "lease_liveness", "task_claims", "driver_leases",
            "scope_leases", "dispatch_coordination", "baton_decomposition", "batons",
            "workers", "worker_capacity", "work_field", "ready_dispatch",
-           "worker_return_custody", "worker_check_in"]
+           "worker_return_custody", "worker_check_in", "portfolio_dispatch_broker",
+           "worker_returns"]
