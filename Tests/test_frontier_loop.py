@@ -7,6 +7,7 @@ from pathlib import Path
 
 from Core.coordination import batons as bm
 from Core.coordination import coordinator_leases as cl
+from Core.recomposition import frontier as fr
 from Core.recomposition import frontier_loop as fl
 
 
@@ -70,6 +71,21 @@ class FrontierLoopTests(unittest.TestCase):
         full = bm.get(self.es, baton["baton_id"])
         self.assertEqual(full["current_stage"], "COMPLETE")
         self.assertEqual(len(full.get("returns") or []), 1)
+        # the returned FRONTIER_ITEM capsule fed the reconciliation chain: events written,
+        # terminal frontier reconciliation resolved the FRONTIER_ITEM in the frontier store
+        rec = out["reconciliation"]
+        self.assertEqual(rec["events_written"], 2)
+        self.assertEqual(rec["terminal"]["status"], "RECONCILED")
+        self.assertEqual(rec["terminal"]["frontiers_resolved"], 1)
+        self.assertIn(rec["result_reconciliation"]["status"], ("PASS", "NO_ACTION"))
+        self.assertTrue((self.es / "frontier_events.jsonl").is_file())
+        self.assertTrue(any((self.es / "frontier_results").glob("*.json")))
+        from Core.coordination.sqlite_store import ProjectBrainStore
+        store = ProjectBrainStore(self.es / fr.STORE_NAME)
+        store.initialize()
+        items = store.list_objects(object_types=["FRONTIER_ITEM"])
+        ref = next(i for i in items if i["object_id"] == "FRONTIER:FU:NEED:one_root")
+        self.assertEqual(ref["frontier_status"], "RESOLVED")
 
 
 if __name__ == "__main__":

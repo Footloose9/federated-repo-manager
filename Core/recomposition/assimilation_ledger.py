@@ -95,6 +95,8 @@ REFERENCE_MODULES = {
     "domain_module": "PB specialist registry contract; no FU specialist registry consumer",
     "projection": "PB security projection helper pinned by control; no FU estate consumer",
     "frontier_specialist_bridge": "PB bootstrap specialist bridge pinned by event processor",
+    "frontier_event_processor": "PB exchange-promotion event pipeline; the FU estate produces "
+                                "no exchange promotion events (retired as reference, INCR-035)",
 }
 
 

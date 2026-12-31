@@ -60,6 +60,15 @@ class FrontierTests(unittest.TestCase):
         self.assertEqual(out["scheduler"]["status"], "PASS")
         verdicts = dict(out["scheduler"]["items"])
         self.assertEqual(verdicts.get("FRONTIER:FU:NEED:suite"), "BLOCKED")
+        saved = json.loads((self.es / fr.STATE_NAME).read_text(encoding="utf-8"))
+        first = saved["scheduler"]["items"][0]
+        # FU grant producer: reversible self-maintenance is self-grantable (ALLOW);
+        # without a compatible worker presence the item is BLOCKED at worker discovery
+        self.assertEqual(first["authority_decision"], "ALLOW")
+        self.assertEqual(first["effect"], "repo.test")
+        self.assertTrue(first["grant_id"])
+        self.assertEqual(first["stages"], ["GOAL_RELEVANCE_REEVALUATION", "DEPENDENCY_PROPAGATION",
+                                           "READINESS", "AUTHORITY_AND_PRIORITY", "WORKER_DISCOVERY"])
         self.assertTrue((self.es / fr.STATE_NAME).is_file())
         st = fr.status(self.repo)
         self.assertTrue(st["present"])

@@ -89,6 +89,45 @@ def _value_vector(kind: str) -> dict:
     return v
 
 
+_EFFECT_BY_KIND = {
+    "RISK_SIGNAL": "repo.test",
+    "UNVERIFIED_CLAIM": "repo.test",
+    "INFORMATION_GAP": "repo.read",
+    "BLOCKED_DEPENDENCY": "repo.write_reversible",
+    "LATENT_OPPORTUNITY": "repo.write_reversible",
+}
+
+
+def fu_authority_decision(row: dict) -> dict:
+    """The FU grant producer for frontier scheduling (Core/recomposition/authority.py).
+
+    A frontier item is an item of the estate's own reversible self-maintenance, so the
+    recorded-form self-grant for the mapped effect is the decision: ALLOW when
+    ``authority.self_grant(effect, item)`` succeeds under the owner's standing authorization
+    (``ledger.append_*``, ``repo.read``, ``repo.write_reversible``, ``repo.test`` …),
+    REVIEW_REQUIRED when the mapped effect is protected (never self-granted), DENY when no
+    mapping exists or the grant raises anything else.  No authority is created: the grant is
+    a deterministic, revocable record of already-standing owner authorization.
+    """
+    kind = str(row.get("frontier_kind") or "")
+    oid = str(row.get("object_id") or "")
+    effect = _EFFECT_BY_KIND.get(kind)
+    if effect is None:
+        return {"decision": "DENY", "effect": None, "item": oid,
+                "reason": "NO_SELF_GRANTABLE_EFFECT_MAPPING"}
+    try:
+        from Core.recomposition import authority as fu_auth
+        grant = fu_auth.self_grant(effect, oid)
+    except Exception as exc:
+        # OwnerGrantRequired (protected effect) → the human gate decides; anything else denies.
+        name = type(exc).__name__
+        decision = "REVIEW_REQUIRED" if name == "OwnerGrantRequired" else "DENY"
+        return {"decision": decision, "effect": effect, "item": oid, "reason": name}
+    return {"decision": "ALLOW", "effect": effect, "item": oid,
+            "grant_id": grant.get("grant_id"), "base": grant.get("base"),
+            "kind": "delegated_self_grant", "widens_scope": False}
+
+
 def _priority_key(item: dict) -> tuple:
     """Same ordering as knowledge_frontier.scheduler_frontier_candidate's priority tuple."""
     vv = item.get("value_vector") or {}
@@ -165,6 +204,7 @@ def build_items(inputs: dict) -> list:
             privacy_class="PROJECT_PRIVATE", epistemic_class="OBSERVATION",
             value_vector=_value_vector(kind), goal_refs=[GOAL_ID])
         if obj.get("status") == "PASS":
+            obj["object"]["work_quantum"] = f"FRONTIER_ITEM:{obj['object']['object_id']}"
             items.append(obj["object"])
     for gap in trace.get("gaps") or []:
         gid = str(gap.get("id") or "")
@@ -180,6 +220,7 @@ def build_items(inputs: dict) -> list:
             privacy_class="PROJECT_PRIVATE", epistemic_class="OBSERVATION",
             value_vector=_value_vector(kind), goal_refs=[GOAL_ID])
         if obj.get("status") == "PASS":
+            obj["object"]["work_quantum"] = f"FRONTIER_ITEM:{obj['object']['object_id']}"
             items.append(obj["object"])
     for name, status in sorted((trace.get("verification") or {}).items()):
         if status == "PASS":
@@ -193,6 +234,7 @@ def build_items(inputs: dict) -> list:
             privacy_class="PROJECT_PRIVATE", epistemic_class="OBSERVATION",
             value_vector=_value_vector(kind), goal_refs=[GOAL_ID])
         if obj.get("status") == "PASS":
+            obj["object"]["work_quantum"] = f"FRONTIER_ITEM:{obj['object']['object_id']}"
             items.append(obj["object"])
     for baton in (inputs.get("batons") or {}).get("batons") or []:
         if baton.get("current_stage") not in ("OPEN", "FORK_CANDIDATE"):
@@ -209,6 +251,7 @@ def build_items(inputs: dict) -> list:
             privacy_class="PROJECT_PRIVATE", epistemic_class="OBSERVATION",
             value_vector=_value_vector(kind), goal_refs=[GOAL_ID])
         if obj.get("status") == "PASS":
+            obj["object"]["work_quantum"] = f"FRONTIER_ITEM:{obj['object']['object_id']}"
             items.append(obj["object"])
     return items
 
@@ -284,21 +327,25 @@ def sync(repo=None) -> dict:
             item = by_id.get(row["object_id"])
             if item is None:
                 continue
+            dec = fu_authority_decision(item)
             res = fs.propagate_new_knowledge(
                 item=item, goal_state=goal_state, dependencies=[], satisfied_refs=[],
-                authority_refs=[], authority_decision="DENY", workers=workers_list,
+                authority_refs=[], authority_decision=dec["decision"], workers=workers_list,
                 required_capability=None)
             sched_items.append({
                 "object_id": item["object_id"], "status": res.get("status"),
                 "reason": res.get("reason"),
+                "authority_decision": dec["decision"], "effect": dec.get("effect"),
+                "grant_id": dec.get("grant_id"),
                 "value_band": (res.get("candidate") or {}).get("value_band"),
                 "eligible_worker_ids": res.get("eligible_worker_ids") or [],
                 "stages": [t.get("stage") for t in res.get("causal_trace") or []],
             })
-        scheduler = {"status": "PASS", "authority_decision": "DENY",
+        scheduler = {"status": "PASS",
+                     "authority_source": "Core.recomposition.authority.self_grant",
                      "worker_count": len(workers_list), "items": sched_items,
-                     "note": "no frontier authority grants exist in the FU estate; items are "
-                             "scheduled as NOT_AUTHORIZED until a grant producer is wired"}
+                     "note": "decision comes from the FU authority self-grant for the mapped "
+                             "reversible effect; protected effects stay REVIEW_REQUIRED"}
     except Exception as exc:
         scheduler = {"status": "ERROR", "error": f"{type(exc).__name__}: {exc}"[:120],
                      "items": []}
