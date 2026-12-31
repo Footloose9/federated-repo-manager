@@ -34,6 +34,17 @@ def _popen(argv, env=None, log=None, cwd=None, flags=0):
     return subprocess.Popen(argv, env=env, cwd=cwd, stdout=lf, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                             creationflags=flags | getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
 
+def pulse_pid():
+    pf = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/event_pulse.pid")
+    try: return int(pf.read_text().strip())
+    except Exception: return None
+
+def pulse_up():
+    pid = pulse_pid()
+    if not pid: return False
+    r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True, timeout=15)
+    return str(pid) in (r.stdout or "")
+
 def ensure():
     started = []; sec = SECRET.read_text().strip() if SECRET.is_file() else ""
     base = dict(os.environ, TRAP_COMPACT="1", TRAP_TRUST_PROXY="1", TRAP_PROFILE="payments",
@@ -61,6 +72,8 @@ def ensure():
                log=str(LOGS / "nebula_wsl.log")); started.append("nebula:peer")
     if not hook_alive():
         _popen([PYW, "-B", str(ROOT / "Scripts" / "witness_event_hook.py")], log=str(LOGS / "witness_hook.log"), cwd=str(ROOT)); started.append("witness_hook")
+    if not pulse_up():
+        _popen([PYW, "-B", "-m", "Core.recomposition.event_pulse"], log=str(LOGS / "event_pulse.log"), cwd=str(ROOT)); started.append("event_pulse")
     time.sleep(2.5)
     return status_now(started)
 
@@ -68,8 +81,8 @@ def status_now(started=None):
     st = {"ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
           "mazes": {str(p): port_up(p) for p in (18188, 18189, 18190)},
           "cloaks": {str(p): port_up(p) for p in (18090, 18091, 18092)},
-          "wsl_nebula_peer": wsl_nebula_up(), "witness_hook": hook_alive(), "started": started or []}
-    st["all_up"] = all(st["mazes"].values()) and all(st["cloaks"].values()) and st["wsl_nebula_peer"] and st["witness_hook"]
+          "wsl_nebula_peer": wsl_nebula_up(), "witness_hook": hook_alive(), "event_pulse": pulse_up(), "started": started or []}
+    st["all_up"] = all(st["mazes"].values()) and all(st["cloaks"].values()) and st["wsl_nebula_peer"] and st["witness_hook"] and st["event_pulse"]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(st, indent=1), encoding="utf-8")
     return st
