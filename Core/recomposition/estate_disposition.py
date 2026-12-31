@@ -27,6 +27,7 @@ import hashlib
 import json
 import os
 import tempfile
+import time
 from pathlib import Path
 
 ENGINE = "ESTATE_DISPOSITION_R001"
@@ -71,6 +72,19 @@ def _norm(p) -> str:
     return str(p or "").replace("\\", "/").lower()
 
 
+def _read_json(path, attempts: int = 4, delay: float = 0.05):
+    """Read a JSON file, retrying briefly on a transient error (Windows sharing violations
+    seen when a large census file is scanned or rewritten while it is being read)."""
+    last = None
+    for i in range(attempts):
+        try:
+            return json.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            last = exc
+            time.sleep(delay * (i + 1))
+    raise last
+
+
 def _sha_file(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -92,7 +106,7 @@ def newest_census(base=None):
         return None
     for p in sorted(cands, key=lambda q: (q.stat().st_mtime, q.name), reverse=True):
         try:
-            doc = json.loads(p.read_text(encoding="utf-8"))
+            doc = _read_json(p)
         except (OSError, ValueError):
             continue
         if isinstance(doc, dict) and isinstance(doc.get("items"), list) and doc.get("items"):
@@ -159,7 +173,7 @@ def run(base=None, census=None, write: bool = True) -> dict:
     if cpath is None or not cpath.is_file():
         return {"engine": ENGINE, "schema": SCHEMA, "ok": False, "stage": "census",
                 "error": "no estate_census*.json in engine_state"}
-    census_doc = json.loads(cpath.read_text(encoding="utf-8"))
+    census_doc = _read_json(cpath)
     items = census_doc.get("items") or []
     records = []
     for item in items:
@@ -236,7 +250,7 @@ def status(base=None) -> dict:
     es = _state(base)
     path = es / OUT_NAME
     try:
-        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc = _read_json(path)
     except (OSError, ValueError):
         return {"engine": ENGINE, "schema": SCHEMA, "present": False, "ok": False,
                 "note": "no disposition map yet; run `python -B -m Core.recomposition estate-disposition --action run`"}
