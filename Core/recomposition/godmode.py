@@ -41,9 +41,7 @@ CRITERIA = [
     ("adaptive_criteria",
      "The system can dynamically create, evaluate, and integrate new godmode criteria, adapting its deterministic and probabilistic layers via the Spartan Handshake and local reasoning inference surfaces?"),
     ("owner_truth_anchors_verified",
-     "Are the owner's truth and authority anchors present and verified by hash/phrase?"),
-    ("human_authority_final",
-     "Is authority reserved to the human, with protected effects gated behind an owner grant?"),
+     "Are the owner's truth anchors present and verified by hash/phrase, with authority reserved to the human and protected effects gated behind an owner grant?"),
     ("self_revision_observed",
      "Has the system revised its own rules by appending superseding records, never rewriting history?"),
     ("estate_every_piece_decided",
@@ -114,7 +112,7 @@ CRITERIA = list(CRITERIA) + [(r["id"], r["question"]) for r in _ADAPTIVE_AT_IMPO
 LEVELS = [
     ("L1", "FOUNDATION",
      "The system carries its own memory, owner truth anchors, authority boundary, vocabulary and bridges on disk.",
-     ["permanent_memory_on_disk", "owner_truth_anchors_verified", "human_authority_final",
+     ["permanent_memory_on_disk", "owner_truth_anchors_verified",
       "self_revision_observed", "lexicon_definitions_verified", "machine_human_translator",
       "small_concept_model_synced", "local_language_model_bridge",
       "one_root_one_runtime", "composite_brains_consolidated", "composite_brains_in_weave"]),
@@ -160,7 +158,7 @@ LEVELS = [(lid, name, desc,
            list(members) + (_ADAPTIVE_IDS_AT_IMPORT if lid == "L9" else []))
           for lid, name, desc, members in LEVELS]
 
-GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_authority_final",
+GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified",
          "self_revision_observed", "estate_every_piece_decided", "lexicon_definitions_verified",
          "back_propagation_fabric", "machine_human_translator",
          "local_language_model_bridge", "spartan_proof_engine_synergy", "small_concept_model_synced",
@@ -333,14 +331,15 @@ def evaluate(repo: Path = REPO) -> dict:
                        "in_benchmark": a_ids == [cid for cid, _ in CRITERIA if cid in a_ids]}))
     except Exception as exc:
         out.append(_c("adaptive_criteria", "FAIL", {"error": str(exc)[:160]}))
-    # 2 anchors
+    # 2/3 owner sovereignty: truth anchors verified AND authority reserved to the human
+    # (protected effects declared + standing authorization) — one criterion (INCR-034).
     rep = anchors.verify(repo)
-    out.append(_c("owner_truth_anchors_verified", "PASS" if rep and all(a.get("ok") for a in rep) else "FAIL",
-                  {"anchors": len(rep), "failed": [a.get("role") for a in rep if not a.get("ok")]}))
-    # 3 authority
-    out.append(_c("human_authority_final",
-                  "PASS" if authority.PROTECTED_EFFECTS and authority.STANDING_AUTHORIZATION else "FAIL",
-                  {"protected_effects": sorted(authority.PROTECTED_EFFECTS),
+    anchors_ok = bool(rep and all(a.get("ok") for a in rep))
+    authority_ok = bool(authority.PROTECTED_EFFECTS and authority.STANDING_AUTHORIZATION)
+    out.append(_c("owner_truth_anchors_verified", "PASS" if (anchors_ok and authority_ok) else "FAIL",
+                  {"anchors": len(rep), "failed": [a.get("role") for a in rep if not a.get("ok")],
+                   "anchors_ok": anchors_ok, "authority_reserved": authority_ok,
+                   "protected_effects": sorted(authority.PROTECTED_EFFECTS),
                    "standing_authorization": authority.STANDING_AUTHORIZATION}))
     # 4 self revision
     sup = (counts or {}).get("superseded", 0)

@@ -55,6 +55,11 @@ class FrontierTests(unittest.TestCase):
         types = sorted(o["object_type"] for o in proj["objects"])
         self.assertEqual(types, ["FRONTIER_ITEM"] * 5 + ["GOAL"])
         self.assertEqual(out["store_object_count"], 6)
+        # S7 scheduler pass: top items evaluated by the ported frontier_scheduler with the
+        # honest DENY authority (no frontier grants exist in the estate)
+        self.assertEqual(out["scheduler"]["status"], "PASS")
+        verdicts = dict(out["scheduler"]["items"])
+        self.assertEqual(verdicts.get("FRONTIER:FU:NEED:suite"), "BLOCKED")
         self.assertTrue((self.es / fr.STATE_NAME).is_file())
         st = fr.status(self.repo)
         self.assertTrue(st["present"])
@@ -62,6 +67,8 @@ class FrontierTests(unittest.TestCase):
         self.assertEqual(st["item_count"], 5)
         self.assertEqual(st["goal_id"], fr.GOAL_ID)
         self.assertEqual(st["store_object_count"], 6)
+        self.assertEqual(st["scheduler_status"], "PASS")
+        self.assertEqual(st["scheduler_verdicts"].get("FRONTIER:FU:NEED:suite"), "BLOCKED")
         # re-sync with unchanged inputs → identical projection digest, no new store objects
         again = fr.sync(self.repo)
         self.assertEqual(again["projection_digest"], out["projection_digest"])

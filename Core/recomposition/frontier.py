@@ -264,6 +264,44 @@ def sync(repo=None) -> dict:
     for it in ranked:
         k = it.get("frontier_kind") or "UNKNOWN"
         counts[k] = counts.get(k, 0) + 1
+    # S7 scheduler pass over the top items through the ported frontier_scheduler: goal
+    # relevance re-evaluation, dependency propagation, readiness, authority/value band and
+    # worker discovery (FU presence registry).  authority_decision is DENY because the estate
+    # has no frontier authority grants yet — an honest NOT_AUTHORIZED / HIGH_VALUE_BUT_NOT_
+    # AUTHORIZED verdict, never an invented ALLOW.
+    scheduler: dict = {"status": "SKIPPED", "items": []}
+    try:
+        from Core.coordination import frontier_scheduler as fs
+        from Core.coordination import workers as wkm
+        goal_state = {"objects": {goal["object_id"]: goal}}
+        try:
+            reg = wkm.registry(es, now_utc=_utc())
+            workers_list = reg.get("workers") or []
+        except Exception:
+            workers_list = []
+        sched_items = []
+        for row in ranked[:5]:
+            item = by_id.get(row["object_id"])
+            if item is None:
+                continue
+            res = fs.propagate_new_knowledge(
+                item=item, goal_state=goal_state, dependencies=[], satisfied_refs=[],
+                authority_refs=[], authority_decision="DENY", workers=workers_list,
+                required_capability=None)
+            sched_items.append({
+                "object_id": item["object_id"], "status": res.get("status"),
+                "reason": res.get("reason"),
+                "value_band": (res.get("candidate") or {}).get("value_band"),
+                "eligible_worker_ids": res.get("eligible_worker_ids") or [],
+                "stages": [t.get("stage") for t in res.get("causal_trace") or []],
+            })
+        scheduler = {"status": "PASS", "authority_decision": "DENY",
+                     "worker_count": len(workers_list), "items": sched_items,
+                     "note": "no frontier authority grants exist in the FU estate; items are "
+                             "scheduled as NOT_AUTHORIZED until a grant producer is wired"}
+    except Exception as exc:
+        scheduler = {"status": "ERROR", "error": f"{type(exc).__name__}: {exc}"[:120],
+                     "items": []}
     state = {
         "schema": SCHEMA, "engine": ENGINE, "measured_at_utc": _utc(), "measured_epoch": time.time(),
         "goal": {"object_id": goal["object_id"], "objective": goal["objective"],
@@ -277,6 +315,7 @@ def sync(repo=None) -> dict:
             "goal": GOAL_ID,
             "items": [(r["object_id"], r["frontier_kind"], r["statement"]) for r in ranked_view]}),
         "durable_projection": durable,
+        "scheduler": scheduler,
         "authority_effect": AUTHORITY,
     }
     path = es / STATE_NAME
@@ -286,6 +325,8 @@ def sync(repo=None) -> dict:
     return {"schema": SCHEMA, "engine": ENGINE, "ok": True, "state_path": str(path),
             "measured_at_utc": state["measured_at_utc"], "goal_id": GOAL_ID,
             "item_count": len(ranked), "counts": counts, "top": ranked_view[:5],
+            "scheduler": {"status": scheduler.get("status"),
+                          "items": [(i["object_id"], i.get("status")) for i in scheduler.get("items") or []]},
             "store_object_count": len(persisted),
             "store_history_count": state["store_history_count"],
             "missing_in_store": missing, "projection_digest": state["projection_digest"],
@@ -310,7 +351,10 @@ def status(repo=None) -> dict:
                item_count=st.get("item_count"), counts=st.get("counts"),
                top=st.get("top"), projection_digest=st.get("projection_digest"),
                store_object_count=st.get("store_object_count"),
-               store_history_count=st.get("store_history_count"))
+               store_history_count=st.get("store_history_count"),
+               scheduler_status=(st.get("scheduler") or {}).get("status"),
+               scheduler_verdicts={i.get("object_id"): i.get("status")
+                                   for i in (st.get("scheduler") or {}).get("items") or []})
     return out
 
 
