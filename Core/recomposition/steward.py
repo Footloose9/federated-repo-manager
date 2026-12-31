@@ -523,6 +523,17 @@ def _baton_reconcile(repo, needs):
         return {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:120], "changes": []}
 
 
+def _frontier_loop(repo):
+    """One automatic frontier -> baton -> hive plan/execute step (best effort, plan-only
+    without a provider registry; never blocks the steward's own repair chain)."""
+    try:
+        from . import frontier_loop
+        return frontier_loop.run_once(repo)
+    except Exception as exc:
+        return {"ok": False, "status": "ERROR",
+                "error": f"{type(exc).__name__}: {exc}"[:120]}
+
+
 def _run_estate_script(script: str, extra: list[str], repo: Path, timeout: int) -> int:
     """Run an engine_state script with the same env/timeout contract as the CLI actions."""
     try:
@@ -621,6 +632,7 @@ def run(repo=None, max_steps: int | None = None, executor=None):
     same_action_streak = 0
     needs_before_count = None
     try:
+        _fl = _frontier_loop(repo)
         _baton_reconcile(repo, _needs(repo)[0])
         while max_steps is None or len(done) < max(0, int(max_steps)):
             needs_before, escs_before = _needs(repo)
@@ -672,6 +684,13 @@ def run(repo=None, max_steps: int | None = None, executor=None):
             lock.release()
     needs, escs = _needs(repo)
     baton_reconcile = _baton_reconcile(repo, needs)
+    try:
+        _fl_view = {k: (_fl.get(k) or {}).get(v) if isinstance(_fl.get(k), dict) else _fl.get(k)
+                    for k, v in (("materialise", "opened"), ("cycle", "status"),
+                                 ("cycle", "capsule_count"), ("cycle", "returned"))}
+        _fl_summary = {"status": _fl.get("status"), **_fl_view}
+    except Exception:
+        _fl_summary = {"status": "ERROR"}
     if guard_escalations:
         escs = list(escs) + guard_escalations
     if needs and stop_reason is None and max_steps is not None and len(done) >= max(0, int(max_steps)):
@@ -686,6 +705,7 @@ def run(repo=None, max_steps: int | None = None, executor=None):
                "needs_after": [n["action"] for n in needs],
                "escalations": escs, "stop_reason": stop_reason,
                "baton_changes": len(baton_reconcile.get("changes") or []),
+               "frontier_loop": _fl_summary,
                "authority_effect": "NONE"}
     _append_log(repo, summary)
     snap = {"engine": ENGINE, "kind": "steward", "ts": _now(), "signature": sig,
@@ -700,6 +720,7 @@ def run(repo=None, max_steps: int | None = None, executor=None):
             "stop_reason": stop_reason, "actions_ok": snap["actions_ok"],
             "actions_failed": snap["actions_failed"], "digest": snap["digest"],
             "baton_changes": len(baton_reconcile.get("changes") or []),
+            "frontier_loop": _fl_summary,
             "authority_effect": "NONE"}
 
 

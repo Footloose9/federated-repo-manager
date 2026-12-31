@@ -53,9 +53,7 @@ CRITERIA = [
     ("back_propagation_fabric",
      "Does a source change invalidate dependent definitions/edges and propagate to UNRESOLVED?"),
     ("machine_human_translator",
-     "Can the system emit machine-readable form and human-readable text for the same term?"),
-    ("human_machine_translator",
-     "Can a human sentence be turned into candidate machine reads without claiming semantic equivalence?"),
+     "Can the system emit machine-readable form and human-readable text for the same term, and turn a human sentence into candidate machine reads without claiming semantic equivalence?"),
     ("local_language_model_bridge",
      "Can the system exchange the machine form with a local language model?"),
     ("spartan_proof_engine_synergy",
@@ -75,9 +73,7 @@ CRITERIA = [
     ("github_estate_mirrored",
      "Has every GitHub repository owned by the human (private and public) been inventoried and mirrored locally?"),
     ("github_intake_consumed",
-     "Has every file in the mirrored GitHub repositories been read, hashed and recorded against the estate ledger?"),
-    ("github_intake_digested",
-     "Has every recorded GitHub mirror file been decided (known / cross-repo duplicate / raw material) and routed against the core lexicon terms?"),
+     "Has every file in the mirrored GitHub repositories been read, hashed and recorded against the estate ledger, and every recorded file decided (known / cross-repo duplicate / raw material) and routed against the core lexicon terms?"),
     ("self_challenge_loop",
      "Does the system pose challenges against its own definitions and claims, record the corrections, and re-check them?"),
     ("self_drive_steward",
@@ -120,7 +116,7 @@ LEVELS = [
      "The system carries its own memory, owner truth anchors, authority boundary, vocabulary and bridges on disk.",
      ["permanent_memory_on_disk", "owner_truth_anchors_verified", "human_authority_final",
       "self_revision_observed", "lexicon_definitions_verified", "machine_human_translator",
-      "human_machine_translator", "small_concept_model_synced", "local_language_model_bridge",
+      "small_concept_model_synced", "local_language_model_bridge",
       "one_root_one_runtime", "composite_brains_consolidated", "composite_brains_in_weave"]),
     ("L2", "FUNCTIONING",
      "The system constantly consumes, distills and connects its own capabilities and knowledge as one loop.",
@@ -131,7 +127,7 @@ LEVELS = [
     ("L3", "ESTATE_CONSUMED",
      "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
      ["estate_every_piece_decided", "github_estate_mirrored", "github_intake_consumed",
-      "github_intake_digested", "estate_disposition_mapped"]),
+      "estate_disposition_mapped"]),
     ("L4", "SELF_PERFECTION",
      "The system consumes and perfects itself against itself: it poses challenges to its own definitions and claims, records corrections and re-tests them.",
      ["self_challenge_loop"]),
@@ -166,11 +162,11 @@ LEVELS = [(lid, name, desc,
 
 GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_authority_final",
          "self_revision_observed", "estate_every_piece_decided", "lexicon_definitions_verified",
-         "back_propagation_fabric", "machine_human_translator", "human_machine_translator",
+         "back_propagation_fabric", "machine_human_translator",
          "local_language_model_bridge", "spartan_proof_engine_synergy", "small_concept_model_synced",
          "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
          "own_capabilities_consumed", "github_estate_mirrored", "github_intake_consumed",
-         "github_intake_digested", "self_challenge_loop", "self_drive_steward",
+         "self_challenge_loop", "self_drive_steward",
          "state_externally_anchored", "weave_projection_current", "one_root_one_runtime",
          "composite_brains_consolidated", "composite_brains_in_weave", "weave_views_current",
          "writers_lease_bound", "coordination_ledgers_reconciled",
@@ -396,10 +392,11 @@ def evaluate(repo: Path = REPO) -> dict:
     # 8/9 translator
     has_tr = all(callable(getattr(lexicon, n, None)) for n in ("to_machine", "to_human", "from_human"))
     out.append(_c("machine_human_translator", "PASS" if has_tr and LEXICON.is_file() else "FAIL",
-                  {"functions": ["to_machine", "to_human"], "contract": "UD-R010/closed-1"}))
-    out.append(_c("human_machine_translator", "PASS" if has_tr else "FAIL",
-                  {"function": "from_human", "semantic_equivalence": "NOT_INFERRED",
-                   "status": "CANDIDATE_INTERPRETATION"}))
+                  {"functions": ["to_machine", "to_human", "from_human"],
+                   "contract": "UD-R010/closed-1",
+                   "human_to_machine": {"function": "from_human",
+                                        "semantic_equivalence": "NOT_INFERRED",
+                                        "status": "CANDIDATE_INTERPRETATION"}}))
     # 10 local LM bridge
     hits = sorted({h for h in _live_text_has(repo, "ollama") + _live_text_has(repo, "11434")})
     bridged = [h for h in hits if any(k in h.lower() for k in ("lexicon", "semantic", "translat", "concept_model"))]
@@ -535,39 +532,49 @@ def evaluate(repo: Path = REPO) -> dict:
         out.append(_c("github_estate_mirrored", "PASS" if gst.get("ok") else "FAIL", gst))
     except Exception as exc:
         out.append(_c("github_estate_mirrored", "FAIL", {"error": str(exc)[:160]}))
-    # 20 github intake: every mirrored file read, hashed and recorded
+    # 20/21 github intake + digest: every mirrored file read, hashed and recorded (intake)
+    # and then decided (known / cross-repo duplicate / raw material) and routed against the
+    # core lexicon terms (digest) — one criterion, two stages (INCR-033 convergence).
     try:
         from . import github_intake as gix
         ist = gix.status(repo=repo)
         tot = ist.get("totals") or {}
         if not ist.get("present") or not tot.get("files"):
-            out.append(_c("github_intake_consumed", "FAIL",
-                          {"note": "run `python -B -m Core.recomposition github-intake --action run`"}))
+            intake_stage = "FAIL"
         elif ist.get("file_rows", 0) < tot.get("files", 0):
-            out.append(_c("github_intake_consumed", "PARTIAL", ist))
+            intake_stage = "PARTIAL"
         else:
+            intake_stage = "PASS"
+        try:
+            from . import github_digest as gdg
+            dst = gdg.status(repo=repo)
+            if not dst.get("present"):
+                digest_stage = "FAIL"
+            elif dst.get("intake_total") and dst.get("files", 0) < dst["intake_total"]:
+                digest_stage = "PARTIAL"
+            else:
+                digest_stage = "PASS"
+        except Exception as exc:
+            dst, digest_stage = {"error": str(exc)[:160]}, "FAIL"
+        if intake_stage == "FAIL":
+            out.append(_c("github_intake_consumed", "FAIL",
+                          {"note": "run `python -B -m Core.recomposition github-intake --action run`",
+                           "intake_stage": intake_stage, "digest_stage": digest_stage,
+                           "intake": ist, "digest": dst}))
+        elif intake_stage == "PASS" and digest_stage == "PASS":
             out.append(_c("github_intake_consumed", "PASS",
                           {"files": tot.get("files"), "bytes": tot.get("bytes"),
                            "repositories": tot.get("repositories"),
-                           "new_files": tot.get("new_files")}))
+                           "new_files": tot.get("new_files"),
+                           "digest_files": dst.get("files"),
+                           "dispositions": dst.get("dispositions"),
+                           "files_with_any_term": dst.get("files_with_any_term")}))
+        else:
+            out.append(_c("github_intake_consumed", "PARTIAL",
+                          {"intake_stage": intake_stage, "digest_stage": digest_stage,
+                           "intake": ist, "digest": dst}))
     except Exception as exc:
         out.append(_c("github_intake_consumed", "FAIL", {"error": str(exc)[:160]}))
-    # 21 github digest: every intake file carries a disposition and lexicon routing
-    try:
-        from . import github_digest as gdg
-        dst = gdg.status(repo=repo)
-        if not dst.get("present"):
-            out.append(_c("github_intake_digested", "FAIL",
-                          {"note": "run `python -B -m Core.recomposition github-digest --action run`"}))
-        elif dst.get("intake_total") and dst.get("files", 0) < dst["intake_total"]:
-            out.append(_c("github_intake_digested", "PARTIAL",
-                          {"files": dst.get("files"), "intake_total": dst.get("intake_total")}))
-        else:
-            out.append(_c("github_intake_digested", "PASS",
-                          {"files": dst.get("files"), "dispositions": dst.get("dispositions"),
-                           "files_with_any_term": dst.get("files_with_any_term")}))
-    except Exception as exc:
-        out.append(_c("github_intake_digested", "FAIL", {"error": str(exc)[:160]}))
     # 19 self-challenge loop: the system challenging its own definitions (L4)
     try:
         st = self_challenge.status(Path(repo))

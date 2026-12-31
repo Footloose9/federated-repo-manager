@@ -86,6 +86,18 @@ CLUSTERS = [
 ]
 
 
+# INCR-033: modules ported only to close a dependency (bootstrap / specialist / product
+# glue) are declared reference — ported, tested, but not an active FU integration debt.
+REFERENCE_MODULES = {
+    "bounded": "export bounding helper pinned by S7 closure; no FU estate consumer",
+    "bounded_context": "retrieval bounded context pinned by S7 closure; no FU estate consumer",
+    "control": "Project Brain bootstrap/specialist control; FU uses its own control plane",
+    "domain_module": "PB specialist registry contract; no FU specialist registry consumer",
+    "projection": "PB security projection helper pinned by control; no FU estate consumer",
+    "frontier_specialist_bridge": "PB bootstrap specialist bridge pinned by event processor",
+}
+
+
 def _utc(ts: float | None = None) -> str:
     return datetime.fromtimestamp(ts if ts is not None else time.time(),
                                   timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -253,10 +265,16 @@ def build(repo=None, proto_root=None) -> dict:
     reachable_names = set(coord["reachable"])
     for rec in proto.get("modules", {}).values():
         rec["reachable_from_fu"] = bool(rec.get("fu_module") and rec["fu_module"] in reachable_names)
+    unreachable_ref = sorted(m for m in coord["unreachable"] if m in REFERENCE_MODULES)
+    unreachable_active = sorted(m for m in coord["unreachable"] if m not in REFERENCE_MODULES)
     debt = {
         "coordination_modules": coord["module_count"],
         "coordination_reachable": coord["reachable_count"],
         "coordination_unreachable": coord["unreachable_count"],
+        "coordination_unreachable_reference": len(unreachable_ref),
+        "coordination_unreachable_active": len(unreachable_active),
+        "coordination_unreachable_active_modules": unreachable_active,
+        "coordination_reference_modules": {m: REFERENCE_MODULES[m] for m in unreachable_ref},
         "reachable_ratio": round(coord["reachable_count"] / coord["module_count"], 4)
         if coord["module_count"] else 0.0,
         "prototype_present": proto.get("present", False),
