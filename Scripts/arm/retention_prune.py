@@ -3,7 +3,7 @@ engine_state/cloak_ledger.jsonl and engine_state/decoy_maze/data*/events.jsonl. 
 pruned; writes engine_state/arm/retention.json.  Run weekly (cron, no_agent)."""
 import glob, json, os, re, sys, time
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(os.environ.get("FU_ROOT") or r"C:\Users\iamhu\FabricaUltima")
 DAYS = int(os.environ.get("FU_RETENTION_DAYS", "90"))
 CUT = time.time() - DAYS * 86400
 def _iso(s):

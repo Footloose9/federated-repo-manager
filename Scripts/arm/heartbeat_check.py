@@ -2,7 +2,7 @@
 Reads engine_state/attestation.json mtime; silent when fresh (< 15 min); alert when stale or missing."""
 import json, os, time
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(os.environ.get("FU_ROOT") or r"C:\Users\iamhu\FabricaUltima")
 A = ROOT / "engine_state" / "attestation.json"
 AL = ROOT / "engine_state" / "witness_heartbeat_alerts.jsonl"
 MAX_AGE = 900
