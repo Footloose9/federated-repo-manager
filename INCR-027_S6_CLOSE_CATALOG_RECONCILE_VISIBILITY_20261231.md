@@ -83,16 +83,45 @@ reported unreconciled; store lease objects counted).
   concurrent worker activity (G05/G07 weave digest drift, G14 vanished on re-read when the
   cycle lease completed) — G15 had no gap.
 
-## Remaining: item 5 — steward loop wiring (next)
+## 5. Steward loop wiring — `Core/coordination/hive_cycle.run_cycle` (first working chain)
 
-Chain to wire: steward need → baton (`batons.open_baton` with the need's objective/scopes)
-→ presence slot (`workers.register_or_refresh` or existing session presence) →
-`hive.plan_from_estate` → capsule execution (`hive_capsule_executor.execute_hive_capsule`
-over a real provider) → `worker_returns.record_worker_return` (or store-backed
-`worker_return.record_worker_return`) → baton COMPLETE → steward need cleared. Needs the
-hive worker identity question resolved (capsule check-in worker_id
-`PB_WORKER:HIVE:<hive>:<slot>` vs presence ledger worker_id `worker:<actor>`) — plan:
-register a hive slot presence derived from the slot's source presence for the cycle, or
-make `slots_from_state` emit check-ins consistent with the presence worker_id. Then a
-`Core/coordination/hive_cycle.py` `run_cycle()` + CLI `hive --action run-cycle` and
-steward integration.
+`run_cycle(es, hive_id, cycle_id, current_main_ref, provider, subject_id, domain_id,
+granted_capabilities, priorities, projection, max_active_slots, dry_run, presence_ttl_s,
+context_materializer, max_executions, now_utc)` wires the whole chain on the FU estate:
+
+1. `hive.plan_from_estate` — baton-ledger catalog (OPEN/FORK_CANDIDATE batons) + ACTIVE
+   presence slots + scope-intent projection → ported `plan_local_hive` capsules;
+2. for each capsule: registers a derived hive-slot presence (`PB_WORKER:HIVE:<hive>:<slot>`,
+   deterministic check-in from the capsule: domain, capabilities, providers, TTL), activates
+   the source baton for that worker (`OPEN`/`FORK_CANDIDATE` → `ACTIVE`), executes the
+   capsule with the ported `execute_hive_capsule` over the supplied provider (default
+   context materializer = capsule context refs as PROJECT_PRIVATE items, content = the ref
+   string — never invents file content; a real `context_materializer` may be passed), then
+   records the FU typed return (`worker_returns.record_worker_return`, `result_ref =
+   capsule:<execution_result_id>`, evidence = execution id + answer SHA-256) which completes
+   the baton and attaches the return.
+3. Result `FABRICA_HIVE_CYCLE_RESULT_V1`: PASS when every planned capsule executed and its
+   return recorded; PARTIAL when some row failed (row status names the step:
+   `NO_SOURCE_BATON`, `PRESENCE_REFUSED`, `ACTIVATION_REFUSED`, `BATON_NOT_AVAILABLE`,
+   `EXECUTION_REFUSED`, `EXECUTION_EXCEPTION`, `RETURN_REFUSED`); `FAIL_CLOSED` on plan
+   failure or missing provider; `PLAN_ONLY` on dry_run.
+4. CLI: `python -B -m Core.recomposition hive --action run-cycle --main-ref <ref>
+   --provider echo [--dry-run --hive-id --cycle-id --domain --grant --max-slots]`. Only the
+   deterministic `EchoProvider` is wired to the CLI; any other provider fails closed
+   `PROVIDER_UNSUPPORTED` until the configured provider registry is wired to `run_cycle`.
+
+Tests `Tests/test_hive_cycle.py` **3 passed**: dry run plans without mutation; missing
+provider fails closed; full cycle with `EchoProvider` → PASS, 2 executed, 2 returned,
+batons COMPLETE with `result_ref capsule:…`, `worker_returns.status` count 2, registry
+shows 4 presences (2 base + 2 derived hive-slot workers). Live CLI dry run on the estate:
+`plan_status PASS`, 0 open batons / 0 live slots → `PLAN_ONLY`.
+
+## Still open after this slice
+
+- Steward integration: have `Core/recomposition/steward.py` materialise one baton per
+  increment from its needs and drive `hive_cycle.run_cycle` (provider choice, concurrency
+  across slots, per-cycle result folded into steward_run).
+- Real providers behind `run_cycle` (port `configured_hive_provider` wiring to the CLI or a
+  Hermes/model provider adapter) — the ported provider modules exist; the CLI exposes echo
+  only.
+- HUD/godmode for hive cycles (capsules executed / returns recorded) if wanted.

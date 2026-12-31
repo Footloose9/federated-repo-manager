@@ -72,6 +72,7 @@ __all__ = [
     "hive",
     "hive_capsule_executor",
     "hive_catalog_source_guard",
+    "hive_cycle",
     "json_stdio_provider",
     "knowledge_frontier",
     "lease_liveness",
