@@ -86,7 +86,18 @@ action was re-taken on a stale read (R086).
 - Focused set `test_steward, test_cycle_check_root, test_suite_stamp, test_scope_intents,
   test_weave_runtime, test_weave_refresh_efficiency` → **65 passed** (25 s).
 - Live CLI: `weave --action run` (idle) → rc 0; `steward --action status` readable.
-- (Full suite + steward convergence recorded below once the cycle completes.)
+- **Live cycle with the guards active** (2026-12-31 09:03–09:33Z): the suite returned a
+  stale failure at 09:03:54 (rc 1 from an in-flight test edit) → steward stopped with
+  `stop_reason: action_failed`; the next run hit the guard and returned
+  `stop_reason: action_backoff` + `action_backoff` escalation (`retry_after_s: 77.0`) with
+  `potential {needs_before: 6, needs_after: 6}` instead of re-running the suite; the fresh
+  suite then passed and the same driver ran `suite → one_root → brains → trace_gap →
+  decide_pending_pieces → godmode → outward → hud` and converged at 09:32:58Z with
+  `potential {needs_before: 6, needs_after: 0}`.
+- Full suite after the change: `test_run.json` ok **1203 passed** (09:23:41Z).
+  (One earlier full-run failure — `test_knowledge_layer_sync` — passed 10/10 standalone
+  and was green in the next full run: an intermittent/order-sensitive test to watch, not
+  touched here.)
 
 ## 5. Still open from the audit (next)
 
