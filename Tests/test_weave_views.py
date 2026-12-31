@@ -165,6 +165,113 @@ class WeaveViewsRegistryTests(unittest.TestCase):
         self.assertIn("machine_wall", doc)
         self.assertIn("current", doc)
 
+    def test_focus_views_are_generated_with_parents_and_bands(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            es = base / "engine_state"
+            es.mkdir()
+            (es / "fabrica_ultima_weave.json").write_text(json.dumps({
+                "subsystems": {"ALPHA": {"id": "ALPHA", "name": "Alpha", "threads": ["t1", "t2"], "thread_count": 2},
+                               "BETA": {"id": "BETA", "name": "Beta", "threads": ["t3"], "thread_count": 1}},
+                "component_weave": {"relations": [
+                    {"source": "COMP_A", "target": "COMP_B", "kind": "incoming_from"}]},
+            }), encoding="utf-8")
+            (es / "one_root.json").write_text(json.dumps({"location_families": [
+                {"id": "FAM1", "label": "Live subtree", "census_labels": 10},
+                {"id": "FAM2", "label": "Archive", "census_labels": 4},
+                {"id": "FAM3", "label": "Quarantine", "census_labels": 2}]}), encoding="utf-8")
+            (es / "priority_scores.json").write_text(json.dumps({"scores": {
+                "COMP_A": {"priority_tier": "P0_IMMEDIATE", "priority_rank": 1, "priority_score": 50.0,
+                           "stitch_type": "gold_primary"},
+                "COMP_B": {"priority_tier": "P1_HIGH", "priority_rank": 2, "priority_score": 20.0,
+                           "stitch_type": "silver_secondary"},
+                "COMP_C": {"priority_tier": "P2_ROUTINE", "priority_rank": 3, "priority_score": 5.0,
+                           "stitch_type": "copper_tier4"}}}), encoding="utf-8")
+            focus = wv.build_focus(base)
+            ids = [f["id"] for f in focus]
+            self.assertEqual(ids.count("focus.subsystem.ALPHA"), 1)
+            self.assertIn("focus.family.FAM1", ids)
+            self.assertIn("focus.component.COMP_A", ids)
+            for f in focus:
+                self.assertEqual(sorted(f["bands"]), sorted(b for b, _ in wv.BANDS))
+                for band, spec in f["bands"].items():
+                    self.assertEqual(spec["camera"], "%s_%s" % (f["camera_prefix"], band.upper()))
+                    self.assertLessEqual(len(spec["camera"]), 63)
+                self.assertTrue(f["parent"])
+                self.assertTrue(1 <= int(f["level"]) <= 2)
+            comp_a = [f for f in focus if f["id"] == "focus.component.COMP_A"][0]
+            self.assertEqual(comp_a["parent"], "core_weave")
+            self.assertIn("COMP_B", comp_a["neighbors"])
+            tree = wv.recursion_tree(focus)
+            self.assertEqual(tree["root"], "overview")
+            self.assertIn("0", tree["levels"])
+            self.assertIn("1", tree["levels"])
+            self.assertIn("2", tree["levels"])
+            self.assertIn({"from": "core_weave", "to": "focus.subsystem.ALPHA"}, tree["edges"])
+
+    def test_write_registry_includes_focus_views_and_recursion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            es = base / "engine_state"
+            es.mkdir()
+            (es / "fabrica_ultima_weave.json").write_text(json.dumps({
+                "subsystems": {"ONLY": {"id": "ONLY", "name": "Only", "threads": []}}}), encoding="utf-8")
+            (es / "one_root.json").write_text(json.dumps({"location_families": []}), encoding="utf-8")
+            (es / "priority_scores.json").write_text(json.dumps({"scores": {}}), encoding="utf-8")
+            doc = json.loads(Path(wv.write_registry(base, digest="dg")).read_text(encoding="utf-8"))
+            self.assertEqual(len(doc["focus_views"]), 1)
+            self.assertEqual(doc["focus_views"][0]["id"], "focus.subsystem.ONLY")
+            self.assertIn("1", doc["recursion"]["levels"])
+            self.assertEqual(doc["bands"], [b for b, _ in wv.BANDS])
+            self.assertEqual(len(doc["bands"]), 5)
+
+    def test_hud_views_view_projects_the_registry(self):
+        import importlib.util
+        root = Path(__file__).resolve().parents[1]
+        spec = importlib.util.spec_from_file_location(
+            "estate_operating_hud_views_test", root / "engine_state" / "estate_operating_hud.py")
+        hud = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(hud)
+        with tempfile.TemporaryDirectory() as tmp:
+            es = Path(tmp) / "engine_state"
+            es.mkdir()
+            (es / "weave_runtime.json").write_text(json.dumps({"digest": "d1"}), encoding="utf-8")
+            focus = [{"id": "focus.subsystem.X", "title": "Subsystem — X", "level": 1,
+                      "parent": "core_weave", "bands": {"meso": {"camera": "C"}}}]
+            (es / "weave_views.json").write_text(json.dumps(wv.registry(digest="d1", focus_views=focus)),
+                                                 encoding="utf-8")
+            old = hud.ENGINE
+            hud.ENGINE = es
+            try:
+                v = hud._weave_views_view()
+            finally:
+                hud.ENGINE = old
+            self.assertTrue(v["current"])
+            self.assertFalse(v["error"] if "error" in v else False)
+            self.assertEqual([x["id"] for x in v["views"]], [x["id"] for x in wv.views()])
+            self.assertEqual(v["focus_count"], 1)
+            self.assertEqual(v["focus_levels"], [1])
+            self.assertEqual(v["machine_wall"]["tiles"], wv.MACHINE_WALL["order"])
+            self.assertEqual(len(v["marker_legend"]), len(wv.MARKER_LEGEND))
+
+    def test_focus_camera_names_are_unique_when_slugs_collide(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            es = base / "engine_state"
+            es.mkdir()
+            (es / "fabrica_ultima_weave.json").write_text(json.dumps({"subsystems": {}}), encoding="utf-8")
+            (es / "one_root.json").write_text(json.dumps({"location_families": [
+                {"id": "fabricaultima_archive_r", "label": "Archive R"},
+                {"id": "fabricaultima_archive_f", "label": "Archive F"}]}), encoding="utf-8")
+            (es / "priority_scores.json").write_text(json.dumps({"scores": {}}), encoding="utf-8")
+            focus = wv.build_focus(base)
+            self.assertEqual(len(focus), 2)
+            names = [spec["camera"] for f in focus for spec in f["bands"].values()]
+            self.assertEqual(len(names), len(set(names)))
+            for f in focus:
+                for spec in f["bands"].values():
+                    self.assertLessEqual(len(spec["camera"]), 63)
+
     def test_write_registry_is_stable_and_digest_stamped(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

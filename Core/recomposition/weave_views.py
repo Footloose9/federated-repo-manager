@@ -20,7 +20,9 @@ from __future__ import annotations
 
 import copy
 import datetime
+import hashlib
 import json
+import math
 import os
 from pathlib import Path
 
@@ -60,12 +62,16 @@ CORE_WEAVE_COLLECTIONS = (
 )
 
 # Zoom bands, as multiples of the view's base frame width.  MICRO is the deepest detail,
-# MACRO pulls back to the surrounding context.
+# MACRO pulls back to the surrounding context; the ladder is ordered so a scrub (or a
+# sorted band list) reads micro → close → meso → wide → macro.
 BANDS = (
-    ("micro", 0.4),
+    ("micro", 0.25),
+    ("close", 0.5),
     ("meso", 1.0),
-    ("macro", 2.4),
+    ("wide", 1.8),
+    ("macro", 3.0),
 )
+MESO_BAND = "meso"
 
 # Markers shared by every view (priority tier colours in priority_scores / blender_weave_scene
 # and blender_weave_context, live-vs-archive in the estate atlas, the frontier panel colour).
@@ -214,10 +220,182 @@ def machine_wall_tiles() -> list:
     return tiles
 
 
-def registry(digest: str = "", generated_utc: str = None) -> dict:
-    """The complete, deterministic view registry (human views + machine wall + markers)."""
+# ------------------------------------------------------------------ recursive focus views
+# The ring geometry below mirrors engine_state/blender_weave_scene.py (same RING_R, phase and
+# ordering), so a focus camera lands on exactly the node the scene draws.
+RING_R = {"core": 4.0, "fac": 6.5, "sub": 9.5, "gold": 13.5, "silver": 16.0, "copper": 18.5, "morph": 24.0}
+STITCH_RING = (("gold_primary", "gold"), ("silver_secondary", "silver"), ("copper_tier4", "copper"))
+FAMILY_COLUMNS = 4
+FAMILY_X0, FAMILY_XS, FAMILY_Y0, FAMILY_YS = 158.0, 12.5, 23.0, 8.2
+MAX_FOCUS_COMPONENTS = 16
+
+
+def _ring_xy(radius: float, i: int, n: int, phase: float = 0.0):
+    a = math.tau * i / max(1, n) + phase
+    return (radius * math.cos(a), radius * math.sin(a))
+
+
+def _slug(text, maxlen: int = 22) -> str:
+    s = "".join(ch if ch.isalnum() else "_" for ch in str(text)).strip("_").upper()
+    return (s or "X")[:maxlen]
+
+
+def _read_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _focus_bands(prefix: str, frame_width: float) -> dict:
+    return {band: {"camera": "%s_%s" % (prefix, band.upper()), "scale": round(frame_width * mult, 3)}
+            for band, mult in BANDS}
+
+
+def _unique_prefix(prefix: str, ident: str, used: set) -> str:
+    """Blender camera names are capped at 63 bytes and must be unique; two slugs truncated to
+    the same 22 chars (e.g. fabricaultima_archive_r / _f) would collide, so a hash suffix
+    disambiguates deterministically."""
+    if prefix not in used:
+        used.add(prefix)
+        return prefix
+    suffix = hashlib.sha1(ident.encode("utf-8")).hexdigest()[:4].upper()
+    base = prefix[: (57 - len(suffix) - 1)]
+    candidate = "%s_%s" % (base, suffix)
+    while candidate in used:
+        suffix = hashlib.sha1((ident + suffix).encode("utf-8")).hexdigest()[:4].upper()
+        candidate = "%s_%s" % (base[: (57 - len(suffix) - 1)], suffix)
+    used.add(candidate)
+    return candidate
+
+
+def build_focus(base=None, *, max_components: int = MAX_FOCUS_COMPONENTS) -> list:
+    """Generated recursive focus views derived from live estate data.
+
+    level 1 = one focus per subsystem (the weave's r=9.5 ring) and per classified location
+    family (the estate atlas grid); level 2 = one focus per priority component (P0 tier plus
+    the top priority-ranked ids, on the r=13.5/16/18.5 component rings) carrying its stitched
+    neighbours so a reader can keep descending by id.  Each focus has the same 5-band zoom
+    ladder as the core views (cameras ``<camera_prefix>_<BAND>``) and a ``parent`` view,
+    forming the recursion tree exported as ``recursion`` in the registry.
+    """
+    base = Path(base) if base else Path(__file__).resolve().parents[2]
+    es = base / "engine_state"
+    weave_doc = _read_json(es / "fabrica_ultima_weave.json") or {}
+    prio_doc = _read_json(es / "priority_scores.json") or {}
+    root_doc = _read_json(es / "one_root.json") or {}
+    out = []
+
+    subs = weave_doc.get("subsystems") or {}
+    sub_ids = sorted(subs)
+    for i, sid in enumerate(sub_ids):
+        x, y = _ring_xy(RING_R["sub"], i, len(sub_ids), 0.1)
+        info = subs.get(sid) or {}
+        out.append({
+            "id": "focus.subsystem.%s" % sid,
+            "title": "Subsystem — %s" % (info.get("name") or sid),
+            "kind": "focus", "level": 1,
+            "anchor": {"kind": "subsystem", "id": sid},
+            "parent": "core_weave",
+            "question": "What lives inside subsystem %s and which %s threads belong to it?" % (
+                sid, info.get("thread_count", len(info.get("threads") or []))),
+            "target": [round(x, 3), round(y, 3), 0.5],
+            "frame_width": 5.0, "elevation": 24.0,
+            "collections": list(CORE_WEAVE_COLLECTIONS),
+            "camera_prefix": "FU_FOCUS_SUB_%s" % _slug(sid),
+            "threads": len(info.get("threads") or []),
+        })
+
+    families = root_doc.get("location_families") or []
+    for idx, fam in enumerate(families):
+        row, col = divmod(idx, FAMILY_COLUMNS)
+        x = FAMILY_X0 + col * FAMILY_XS
+        y = FAMILY_Y0 - row * FAMILY_YS
+        fid = str((fam or {}).get("id") or "F%02d" % (idx + 1))
+        out.append({
+            "id": "focus.family.%s" % fid,
+            "title": "Location — %s" % (fam.get("label") or fid),
+            "kind": "focus", "level": 1,
+            "anchor": {"kind": "location_family", "id": fid},
+            "parent": "estate_atlas",
+            "question": "What does location family %s cover and how much measured census state does it hold?" % fid,
+            "target": [round(x, 3), round(y, 3), 0.3],
+            "frame_width": 12.0, "elevation": 40.0,
+            "collections": ["FU_L7_ESTATE_ATLAS"],
+            "camera_prefix": "FU_FOCUS_FAM_%s" % _slug(fid),
+            "census_labels": fam.get("census_labels"),
+        })
+
+    scores = {c: m for c, m in (prio_doc.get("scores") or {}).items() if isinstance(m, dict)}
+    by_type = {}
+    for cid, meta in scores.items():
+        by_type.setdefault(str(meta.get("stitch_type") or "copper_tier4"), []).append(cid)
+    pos = {}
+    for stype, ring_key in STITCH_RING:
+        group = sorted(by_type.get(stype, []),
+                       key=lambda c: (-(scores[c].get("priority_score") or 0), c))
+        for i, cid in enumerate(group):
+            x, y = _ring_xy(RING_R[ring_key], i, len(group), 0.02)
+            z = ((scores[cid].get("priority_score") or 0.0) / 100.0) * 6.0 - 2.2
+            pos[cid] = (x, y, z)
+
+    p0 = [c for c, m in scores.items() if str(m.get("priority_tier")) == "P0_IMMEDIATE"]
+    ranked = sorted(scores, key=lambda c: (scores[c].get("priority_rank") or 999999, c))
+    chosen = sorted(p0, key=lambda c: (scores[c].get("priority_rank") or 999999, c))
+    for cid in ranked[:10]:
+        if cid not in chosen:
+            chosen.append(cid)
+    chosen = chosen[:max_components]
+
+    neighbors = {}
+    for rel in ((weave_doc.get("component_weave") or {}).get("relations") or []):
+        src, tgt = rel.get("source"), rel.get("target")
+        if src and tgt:
+            neighbors.setdefault(src, []).append(tgt)
+            neighbors.setdefault(tgt, []).append(src)
+
+    for n, cid in enumerate(chosen):
+        if cid not in pos:
+            continue
+        x, y, z = pos[cid]
+        meta = scores[cid]
+        out.append({
+            "id": "focus.component.%s" % cid,
+            "title": "Component — %s" % cid[:44],
+            "kind": "focus", "level": 2,
+            "anchor": {"kind": "component", "id": cid,
+                       "priority_tier": meta.get("priority_tier"),
+                       "priority_rank": meta.get("priority_rank")},
+            "parent": "core_weave",
+            "question": "What is component %s and what is stitched to it?" % cid[:60],
+            "target": [round(x, 3), round(y, 3), round(z, 3)],
+            "frame_width": 4.0, "elevation": 14.0,
+            "collections": list(CORE_WEAVE_COLLECTIONS),
+            "camera_prefix": "FU_FOCUS_COMP_%02d" % (n + 1),
+            "neighbors": sorted(set(neighbors.get(cid, [])))[:12],
+        })
+
+    used_prefixes = set()
+    for view in out:
+        view["camera_prefix"] = _unique_prefix(view["camera_prefix"], view["id"], used_prefixes)
+        view["bands"] = _focus_bands(view["camera_prefix"], view["frame_width"])
+    return out
+
+
+def recursion_tree(focus_views: list) -> dict:
+    """Levels and parent/child edges of the generated focus views (rooted at the core views)."""
+    levels = {"0": [v["id"] for v in views()]}
+    for lvl in sorted({int(f.get("level") or 1) for f in focus_views}):
+        levels[str(lvl)] = [f["id"] for f in focus_views if int(f.get("level") or 1) == lvl]
+    edges = [{"from": f.get("parent") or "core_weave", "to": f["id"]} for f in focus_views]
+    return {"root": "overview", "levels": levels, "edges": edges}
+
+
+def registry(digest: str = "", generated_utc: str = None, focus_views: list = None) -> dict:
+    """The complete, deterministic view registry (human views + focus + machine wall + markers)."""
     if generated_utc is None:
         generated_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    focus = list(focus_views or [])
     return {
         "schema": SCHEMA,
         "engine": ENGINE,
@@ -233,6 +411,8 @@ def registry(digest: str = "", generated_utc: str = None) -> dict:
         "bands": [b for b, _ in BANDS],
         "marker_legend": [copy.deepcopy(m) for m in MARKER_LEGEND],
         "views": views(),
+        "focus_views": focus,
+        "recursion": recursion_tree(focus),
         "machine_wall": dict(copy.deepcopy(MACHINE_WALL), tiles=machine_wall_tiles()),
     }
 
@@ -263,6 +443,7 @@ def describe(base=None) -> dict:
     src = (reg or {}).get("source_digest") or ""
     wall = (reg or {}).get("machine_wall") or {}
     views = (reg or {}).get("views") or []
+    focus = (reg or {}).get("focus_views") or []
     current = bool(present and rt.get("digest") and src == rt.get("digest"))
     return {
         "engine": ENGINE,
@@ -274,6 +455,9 @@ def describe(base=None) -> dict:
         "generated_utc": (reg or {}).get("generated_utc"),
         "view_ids": [v.get("id") for v in views],
         "views": views,
+        "focus_count": len(focus),
+        "focus_views": focus,
+        "recursion": (reg or {}).get("recursion") or {},
         "machine_wall": wall,
         "marker_legend": (reg or {}).get("marker_legend") or [],
         "authority_effect": AUTHORITY,
@@ -290,7 +474,7 @@ def write_registry(base=None, digest: str = "") -> str:
     """
     base = Path(base) if base else Path(__file__).resolve().parents[2]
     path = base / "engine_state" / "weave_views.json"
-    doc = registry(digest=digest)
+    doc = registry(digest=digest, focus_views=build_focus(base))
     prev = None
     try:
         prev = json.loads(path.read_text(encoding="utf-8"))
