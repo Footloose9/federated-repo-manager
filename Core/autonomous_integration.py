@@ -890,6 +890,18 @@ class AutonomousReconciliationEngine:
         if not ev:
             ev = task_evidence_from_estate_roots(
                 getattr(self, "estate_roots", None), limit=5)
+        ev = list(ev or [])
+        # R289: vault note content is a cycle input too — up to two inert-text task tasks
+        # selected from the Obsidian notes join the store/estate evidence.
+        try:
+            from Core.recomposition import vault_intake
+            vault_ev = vault_intake.task_evidence_from_vault(limit=2)
+        except Exception:
+            vault_ev = []
+        seen = {str(t.get("task_id")) for t in ev if isinstance(t, dict)}
+        for item in vault_ev:
+            if str(item.get("task_id")) not in seen:
+                ev.append(item)
         if ev:
             self._acceptance_task_evidence_cache = ev
         return ev
@@ -1062,6 +1074,24 @@ class AutonomousReconciliationEngine:
         except Exception as exc:
             self._knowledge_sync_last_status = {'cycle': cycle, 'error': f'{type(exc).__name__}: {exc}'}
             print(f"[KNOWLEDGE] vault sync warning: {exc}", flush=True)
+        # R289: the index is no longer write-only — each synced cycle reads vault note
+        # content back as an input (digest, changed notes, inert-text task evidence).
+        try:
+            from Core.recomposition import vault_intake
+            rep = vault_intake.intake(cycle=cycle)
+            self._vault_intake_last_status = {
+                'cycle': cycle, 'ok': rep.get('ok'), 'consumed': rep.get('consumed'),
+                'notes_markdown': rep.get('notes_markdown'),
+                'selected_count': rep.get('selected_count'),
+                'changed_count': rep.get('changed_count')}
+            if rep.get('ok'):
+                print(f"[VAULT] intake cycle={cycle} notes={rep.get('notes_markdown')} "
+                      f"selected={rep.get('selected_count')} changed={rep.get('changed_count')}", flush=True)
+            else:
+                print(f"[VAULT] intake warning: {rep.get('stage')} {str(rep.get('error'))[:160]}", flush=True)
+        except Exception as exc:
+            self._vault_intake_last_status = {'cycle': cycle, 'error': f'{type(exc).__name__}: {exc}'}
+            print(f"[VAULT] intake warning: {exc}", flush=True)
         self._knowledge_sync_last_cycle = cycle
 
     def _project_vault_after_cycle(self, result) -> None:

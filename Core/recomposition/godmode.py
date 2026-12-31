@@ -98,6 +98,8 @@ CRITERIA = [
      "Do the weave's own views — the human view scenes with their zoom ladders and the machine wall — describe the same live estate state as the weave runtime (one view registry, one source digest), so no view can show a stale estate?"),
     ("scope_intents_adopted",
      "Can concurrent workers see each other's file scope — an advisory scope-intent ledger (claim before edit, release after, expiring, fail-closed on overlap) that the operating HUD reads, with the Hermes turn lease kept as turn-level evidence only?"),
+    ("vault_content_consumed",
+     "Does the core cycle read Obsidian note content as an input — a per-cycle vault intake that digests the indexed markdown notes, reports the notes that changed, selects note text as inert task evidence for the cycle, and stays current with the librarian index (HUD finding OBSIDIAN-INDEXED-NOT-CONSUMED)?"),
 ]
 
 # Adaptive criteria: the owner's core list stays fixed above; the system may
@@ -120,7 +122,7 @@ LEVELS = [
      "The system constantly consumes, distills and connects its own capabilities and knowledge as one loop.",
      ["own_capabilities_consumed", "back_propagation_fabric", "spartan_proof_engine_synergy",
       "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
-      "weave_projection_current", "weave_views_current", "scope_intents_adopted"]),
+      "weave_projection_current", "weave_views_current", "scope_intents_adopted", "vault_content_consumed"]),
     ("L3", "ESTATE_CONSUMED",
      "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
      ["estate_every_piece_decided", "github_estate_mirrored", "github_intake_consumed",
@@ -166,7 +168,7 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "github_intake_digested", "self_challenge_loop", "self_drive_steward",
          "state_externally_anchored", "weave_projection_current", "one_root_one_runtime",
          "composite_brains_consolidated", "composite_brains_in_weave", "weave_views_current",
-         "scope_intents_adopted"}
+         "scope_intents_adopted", "vault_content_consumed"}
 
 
 def _c(cid, status, evidence):
@@ -674,6 +676,25 @@ def evaluate(repo: Path = REPO) -> dict:
                       "PASS" if ok_s else ("PARTIAL" if sst.get("present") else "FAIL"), ev_s))
     except Exception as exc:
         out.append(_c("scope_intents_adopted", "FAIL", {"error": str(exc)[:160]}))
+
+    # vault intake: the core cycle reads Obsidian note content back from the indexed vault
+    # (Core/recomposition/vault_intake.py -> engine_state/knowledge_intake.json). PASS when
+    # the last intake is a current (digest == librarian vault marks), fresh, consumed measure.
+    try:
+        from . import vault_intake as vim
+        vst = vim.status(Path(repo))
+        ev_v = {"present": vst.get("present"), "ok": vst.get("ok"), "consumed": vst.get("consumed"),
+                "current": vst.get("current"), "fresh": vst.get("fresh"), "age_s": vst.get("age_s"),
+                "notes_markdown": vst.get("notes_markdown"), "selected_count": vst.get("selected_count"),
+                "changed_count": vst.get("changed_count"), "cycle": vst.get("cycle"),
+                "measured_utc": vst.get("measured_utc"),
+                "digest": (vst.get("digest") or "")[:16] or None,
+                "selected": vst.get("selected")}
+        if not vst.get("present"):
+            ev_v["note"] = vst.get("note")
+        out.append(_c("vault_content_consumed", "PASS" if vst.get("ok") else ("PARTIAL" if vst.get("present") else "FAIL"), ev_v))
+    except Exception as exc:
+        out.append(_c("vault_content_consumed", "FAIL", {"error": str(exc)[:160]}))
 
     # one root: the runtime declares one sovereign root brain, every other named brain a
     # composite inside it, and one runtime home (Core/recomposition/one_root.py).

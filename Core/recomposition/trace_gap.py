@@ -48,6 +48,8 @@ RULES = (
      "Core.recomposition.weave", "weave_views_current"),
     ("G11", "engine_state/estate_operating_hud_intents.json", "engine_state/estate_operating_hud.json",
      "Core.recomposition.scope_intents", "scope_intents_adopted"),
+    ("G12", "engine_state/knowledge_intake.json", "engine_state/estate_operating_hud.json",
+     "Core.recomposition.vault_intake", "vault_content_consumed"),
 )
 
 
@@ -168,6 +170,21 @@ def detect(repo=None) -> list:
                              "source": src, "snapshot": snap, "engine": engine,
                              "predicted_criterion": crit, "counts": sst.get("counts"),
                              "predicted_effect": f"{crit} must be non-PASS: the advisory scope-intent ledger has live entries without actor, scope or expiry"})
+            continue
+        if gid == "G12":
+            try:
+                from . import vault_intake as vim
+                vst = vim.status(base)
+            except Exception:
+                vst = {"present": False, "ok": False}
+            if not (vst.get("present") and vst.get("ok")):
+                gaps.append({"id": gid,
+                             "kind": "vault_intake_missing" if not vst.get("present") else "vault_intake_drift",
+                             "source": src, "snapshot": snap, "engine": engine,
+                             "predicted_criterion": crit,
+                             "present": vst.get("present"), "consumed": vst.get("consumed"),
+                             "current": vst.get("current"), "fresh": vst.get("fresh"), "age_s": vst.get("age_s"),
+                             "predicted_effect": f"{crit} must be non-PASS: no fresh, current vault intake record with selected note evidence exists"})
             continue
         try:
             snap_lex = json.loads(sp.read_text(encoding="utf-8")).get("lexicon_sha")
