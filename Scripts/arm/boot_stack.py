@@ -76,6 +76,8 @@ def ensure():
         _popen([PYW, "-B", str(ROOT / "Scripts" / "witness_event_hook.py")], log=str(LOGS / "witness_hook.log"), cwd=str(ROOT)); started.append("witness_hook")
     if not port_up(443):
         _popen([PYW, "-B", str(ROOT / "Scripts" / "arm" / "tls_front.py")], log=str(LOGS / "tls_front.log"), cwd=str(ROOT)); started.append("tls_front:443")
+    if not port_up(18095):
+        _popen([PYW, "-B", str(ROOT / "Core" / "external_adapter.py"), "serve", "--port", "18095"], log=str(LOGS / "external_adapter.log"), cwd=str(ROOT)); started.append("gate_adapter:18095")
     if not pulse_up():
         _popen([PYW, "-B", "-m", "Core.recomposition.event_pulse"], log=str(LOGS / "event_pulse.log"), cwd=str(ROOT)); started.append("event_pulse")
     time.sleep(2.5)
@@ -84,9 +86,9 @@ def ensure():
 def status_now(started=None):
     st = {"ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
           "mazes": {str(p): port_up(p) for p in (18188, 18189, 18190)},
-          "cloaks": {str(p): port_up(p) for p in (18090, 18091, 18092, 18093)}, "tls_front": port_up(443),
+          "cloaks": {str(p): port_up(p) for p in (18090, 18091, 18092, 18093)}, "tls_front": port_up(443), "gate_adapter": port_up(18095),
           "wsl_nebula_peer": wsl_nebula_up(), "witness_hook": hook_alive(), "event_pulse": pulse_up(), "started": started or []}
-    st["all_up"] = all(st["mazes"].values()) and all(st["cloaks"].values()) and st["tls_front"] and st["wsl_nebula_peer"] and st["witness_hook"] and st["event_pulse"]
+    st["all_up"] = all(st["mazes"].values()) and all(st["cloaks"].values()) and st["tls_front"] and st["gate_adapter"] and st["wsl_nebula_peer"] and st["witness_hook"] and st["event_pulse"]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(st, indent=1), encoding="utf-8")
     return st
