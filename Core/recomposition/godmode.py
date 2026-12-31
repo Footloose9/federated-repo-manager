@@ -98,6 +98,8 @@ CRITERIA = [
      "Does the deception estate digest the Pi 5 Trapman loopback pilot's pulled events with Fabrica Ultima's own reading — a typed clue graph (closure from the root, visitor depth, frontier), a deterministic waste accounting, and nine falsifiable invariants — current with the events snapshot and the config pin (trace-gap G16, HUD finding ESTATE-DECEPTION-UNDIGESTED)?"),
     ("tessera_clue_category_proven",
      "Does the Tessera clue-category layer read the deception digest's reveals/leaks as a typed category (hosts as objects, clue edges as morphisms over the closed predicate vocabulary, provenance) and prove its six obligations — reveal-before-visit, leak-is-also-revealed, single-facet-per-host, target grammar, root-first, revealed-by-observed — current with the deception digest, with per-facet profiles and an append-only reversible adaptation ledger (trace-gap G17, HUD finding TESSERA-UNPROVEN)?"),
+    ("ingress_cloak_default_deceive",
+     "Does every ingress edge carry the deception-first cloak — a deterministic admission adjudicator that lets through only a live, in-scope admission token and forwards everything else to the Trapman maze rather than refusing it (default decision deceive), with an append-only decision ledger that never stores the credential, and a passing in-process selftest (HUD finding INGRESS-CLOAK-UNARMED)?"),
 ]
 
 # Adaptive criteria: the owner's core list stays fixed above; the system may
@@ -125,7 +127,8 @@ LEVELS = [
     ("L3", "ESTATE_CONSUMED",
      "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
      ["github_estate_mirrored", "github_intake_consumed",
-      "estate_disposition_mapped", "estate_deception_digested", "tessera_clue_category_proven"]),
+      "estate_disposition_mapped", "estate_deception_digested", "tessera_clue_category_proven",
+      "ingress_cloak_default_deceive"]),
     ("L4", "SELF_PERFECTION",
      "The system consumes and perfects itself against itself: it poses challenges to its own definitions and claims, records corrections and re-tests them.",
      ["self_challenge_loop"]),
@@ -163,7 +166,8 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified",
          "composite_brains_consolidated", "composite_brains_in_weave", "weave_views_current",
          "writers_lease_bound", "coordination_ledgers_reconciled",
          "scope_intents_adopted", "vault_content_consumed", "estate_disposition_mapped",
-         "estate_deception_digested", "tessera_clue_category_proven"}
+         "estate_deception_digested", "tessera_clue_category_proven",
+         "ingress_cloak_default_deceive"}
 
 
 def _c(cid, status, evidence):
@@ -803,6 +807,16 @@ def evaluate(repo: Path = REPO) -> dict:
         out.append(_c("tessera_clue_category_proven", "PASS" if tes_s.get("ok") else ("PARTIAL" if tes_s.get("present") else "FAIL"), ev_t))
     except Exception as exc:
         out.append(_c("tessera_clue_category_proven", "FAIL", {"error": str(exc)[:160]}))
+
+    # 36 ingress cloak: default-to-maze admission adjudicator (Core/recomposition/cloak.py).
+    try:
+        from . import cloak as clm
+        cl_s = clm.status(Path(repo))
+        ev_cl = {k: cl_s.get(k) for k in ("present", "ok", "store_valid", "store_present", "admissions",
+                                          "ledger", "selftest", "default_decision")}
+        out.append(_c("ingress_cloak_default_deceive", "PASS" if cl_s.get("ok") else ("PARTIAL" if cl_s.get("present") else "FAIL"), ev_cl))
+    except Exception as exc:
+        out.append(_c("ingress_cloak_default_deceive", "FAIL", {"error": str(exc)[:160]}))
 
     # one root: the runtime declares one sovereign root brain, every other named brain a
     # composite inside it, and one runtime home (Core/recomposition/one_root.py).

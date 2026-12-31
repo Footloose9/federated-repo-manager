@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import (anchors, answer_check, authority, brains, consume, deception, estate_census, estate_disposition, github_digest, github_estate, github_intake, godmode, lexicon,
+from Core.recomposition import (anchors, answer_check, authority, brains, cloak, consume, deception, estate_census, estate_disposition, github_digest, github_estate, github_intake, godmode, lexicon,
                                 local_bridge, loop, math_bridge, one_root, physics_bridge, proof, reclaim, scope_intents, self_challenge, steward, trace_gap, scm_sync, suite, tessera, weave, weave_views)
 
 
@@ -208,6 +208,12 @@ def main(argv=None) -> int:
     p_dec.add_argument("--action", choices=("status", "run"), default="status")
     p_ts = sub.add_parser("tessera", help="Tessera clue-category obligations, facet profile and reversible adaptation ledger")
     p_ts.add_argument("--action", choices=("status", "run", "adapt"), default="status")
+    p_ck = sub.add_parser("cloak", help="deception-first ingress adjudicator: default-deceive admissions")
+    p_ck.add_argument("--action", choices=("status", "selftest", "list", "issue", "revoke"), default="status")
+    p_ck.add_argument("--label", default="owner")
+    p_ck.add_argument("--scope", default="ingress:local")
+    p_ck.add_argument("--ttl-seconds", type=float, default=86400)
+    p_ck.add_argument("--id", default="")
     args = ap.parse_args(argv)
 
     if args.cmd == "github-digest":
@@ -268,6 +274,25 @@ def main(argv=None) -> int:
             _print(tessera.adaptation())
             return 0
         _print(tessera.status())
+        return 0
+    if args.cmd == "cloak":
+        if args.action == "selftest":
+            d = cloak.selftest()
+            _print({k: d.get(k) for k in ("engine", "ok", "checks", "passed", "digest", "generated_utc")})
+            return 0 if d.get("ok") else 1
+        if args.action == "issue":
+            _print(cloak.issue(label=args.label, scope=args.scope, ttl_s=args.ttl_seconds))
+            return 0
+        if args.action == "revoke":
+            _print(cloak.revoke(admission_id=args.id))
+            return 0
+        if args.action == "list":
+            st = cloak.load_admissions() or {"admissions": []}
+            _print({"admissions": [{k: a.get(k) for k in ("id", "label", "scope", "created_utc", "expires_utc",
+                                                          "revoked", "revoked_utc", "approved_by")}
+                                    for a in st.get("admissions", [])]})
+            return 0
+        _print(cloak.status())
         return 0
     if args.cmd == "frontier":
         from Core.recomposition import frontier as fr
