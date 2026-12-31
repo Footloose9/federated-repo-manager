@@ -44,7 +44,7 @@ class FrontierLoopTests(unittest.TestCase):
         self.assertEqual(again["materialise"]["opened"], 0)
         self.assertEqual(again["cycle"]["capsule_count"], 1)
 
-    def test_registry_provider_executes_and_completes_the_frontier_baton(self):
+    def _adapter_registry(self):
         adapter = self.repo / "adapter.py"
         adapter.write_text(
             "import json,sys\n"
@@ -61,31 +61,35 @@ class FrontierLoopTests(unittest.TestCase):
                                           endpoint_ref=f'"{sys.executable}" "{adapter.as_posix()}"',
                                           secret_ref=None, budget_policy={}, enabled=True)
         self.assertEqual(upsert_provider(reg, entry=entry)["status"], "PASS")
-        out = fl.run_once(self.repo, provider_registry=reg, now=self.now)
+        return reg
+
+    def test_registry_provider_executes_a_generic_work_baton(self):
+        reg = self._adapter_registry()
+        bm.open_baton(self.es, work_id="WORK:X", objective="generic work X",
+                      collision_scopes=["scope:x"], required_capabilities=["IMPLEMENT"],
+                      bounded_context_refs=["CTX:X"])
+        # limit=0: no FRONTIER_ITEM repair batons materialised; only the generic baton runs
+        out = fl.run_once(self.repo, limit=0, provider_registry=reg, now=self.now)
         self.assertEqual(out["status"], "PASS", out)
         self.assertEqual(out["provider"]["kind"], "registry")
         self.assertEqual(out["cycle"]["executed"], 1)
         self.assertEqual(out["cycle"]["returned"], 1)
-        baton = next(b for b in bm.status(self.es)["batons"]
-                     if b["work_id"] == "FRONTIER_ITEM:FRONTIER:FU:NEED:one_root")
-        full = bm.get(self.es, baton["baton_id"])
+        full = bm.get(self.es, next(b["baton_id"] for b in bm.status(self.es)["batons"]
+                                    if b["work_id"] == "WORK:X"))
         self.assertEqual(full["current_stage"], "COMPLETE")
         self.assertEqual(len(full.get("returns") or []), 1)
-        # the returned FRONTIER_ITEM capsule fed the reconciliation chain: events written,
-        # terminal frontier reconciliation resolved the FRONTIER_ITEM in the frontier store
-        rec = out["reconciliation"]
-        self.assertEqual(rec["events_written"], 2)
-        self.assertEqual(rec["terminal"]["status"], "RECONCILED")
-        self.assertEqual(rec["terminal"]["frontiers_resolved"], 1)
-        self.assertIn(rec["result_reconciliation"]["status"], ("PASS", "NO_ACTION"))
-        self.assertTrue((self.es / "frontier_events.jsonl").is_file())
-        self.assertTrue(any((self.es / "frontier_results").glob("*.json")))
-        from Core.coordination.sqlite_store import ProjectBrainStore
-        store = ProjectBrainStore(self.es / fr.STORE_NAME)
-        store.initialize()
-        items = store.list_objects(object_types=["FRONTIER_ITEM"])
-        ref = next(i for i in items if i["object_id"] == "FRONTIER:FU:NEED:one_root")
-        self.assertEqual(ref["frontier_status"], "RESOLVED")
+
+    def test_provider_is_deferred_for_repair_frontier_batons(self):
+        reg = self._adapter_registry()
+        out = fl.run_once(self.repo, limit=1, provider_registry=reg, now=self.now)
+        self.assertEqual(out["status"], "PLAN_ONLY")
+        self.assertEqual(out["reason"], "REPAIR_FRONTIER_ITEMS_NEED_STEWARD_EXECUTOR")
+        self.assertEqual(out["provider"]["kind"], "registry_deferred")
+        self.assertEqual(out["materialise"]["opened"], 1)
+        self.assertEqual(out["cycle"]["executed"], 0)
+        self.assertEqual(out["cycle"]["returned"], 0)
+        stages = {b["work_id"]: b["current_stage"] for b in bm.status(self.es)["batons"]}
+        self.assertEqual(stages["FRONTIER_ITEM:FRONTIER:FU:NEED:one_root"], "OPEN")
 
 
 if __name__ == "__main__":

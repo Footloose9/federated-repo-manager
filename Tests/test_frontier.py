@@ -123,6 +123,18 @@ class FrontierTests(unittest.TestCase):
         self.assertEqual(len(closed["cancelled"]), 4)
         stages = {b["work_id"]: b["current_stage"] for b in bm.status(self.es)["batons"]}
         self.assertEqual(stages["FRONTIER_ITEM:FRONTIER:FU:NEED:suite"], "CANCELLED")
+        # closure is recorded as frontier events and the terminal reconciliation resolves
+        # the FRONTIER_ITEM objects in the frontier store
+        self.assertEqual(closed["events_written"], 8)          # 4 closures x 2 events
+        self.assertEqual(closed["terminal"]["status"], "RECONCILED")
+        self.assertEqual(closed["terminal"]["frontiers_resolved"], 4)
+        self.assertIn(closed["result_reconciliation"]["status"], ("PASS", "NO_ACTION"))
+        from Core.coordination.sqlite_store import ProjectBrainStore
+        store = ProjectBrainStore(self.es / fr.STORE_NAME)
+        store.initialize()
+        objs = {o["object_id"]: o for o in store.list_objects(object_types=["FRONTIER_ITEM"])}
+        self.assertEqual(objs["FRONTIER:FU:NEED:suite"]["frontier_status"], "RESOLVED")
+        self.assertEqual(objs["FRONTIER:FU:GAP:G05"]["frontier_status"], "RESOLVED")
 
     def test_empty_repo_syncs_goal_with_zero_items(self):
         with tempfile.TemporaryDirectory() as td:

@@ -15,17 +15,22 @@ join:
          build the provider with ``hive_cycle.provider_from_registry`` and run
          ``hive_cycle.run_cycle`` (capsules execute, typed returns complete the batons);
        * no provider → ``run_cycle(dry_run=True)``: plan only (``PLAN_ONLY``) so no baton
-         is ever "completed" by a fake echo answer.
+         is ever "completed" by a fake echo answer;
+       * provider present **and** OPEN ``FRONTIER_ITEM:*`` repair batons exist → the loop
+         refuses to execute them with an answer provider (``REGISTRY_DEFERRED``,
+         reason ``REPAIR_FRONTIER_ITEMS_NEED_STEWARD_EXECUTOR``): a repair need is closed by
+         the steward action actually clearing it, never by an LLM text answer.  Generic
+         (non-repair) batons still execute normally.
 
 No claim, lease or authority is created beyond the baton ledger the queue already owns;
 authority_effect: NONE.
 """
 from __future__ import annotations
 
-import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from Core.coordination import batons as bm
 from Core.coordination import coordinator_leases as cl
 from Core.coordination import hive_cycle as hc
 from Core.coordination import workers as wk
@@ -92,14 +97,21 @@ def run_once(repo=None, *, limit: int = 5, provider_registry=None, provider_id: 
     reg = Path(provider_registry) if provider_registry else (repo / DEFAULT_PROVIDER_REGISTRY)
     provider = None
     provider_info = {"kind": "none", "note": "plan-only: no provider registry configured"}
+    repair_open = [b.get("work_id") for b in (bm.status(es).get("batons") or [])
+                   if b.get("current_stage") == "OPEN"
+                   and str(b.get("work_id") or "").startswith("FRONTIER_ITEM:")]
     if Path(reg).is_file():
         built = hc.provider_from_registry(reg, provider_id=provider_id)
-        if built.get("status") == "PASS":
+        if built.get("status") != "PASS":
+            provider_info = {"kind": "registry_refused", "reason": built.get("reason")}
+        elif repair_open:
+            provider_info = {"kind": "registry_deferred", "provider_id": built.get("provider_id"),
+                             "reason": "REPAIR_FRONTIER_ITEMS_NEED_STEWARD_EXECUTOR",
+                             "repair_batons_open": len(repair_open)}
+        else:
             provider = built["provider"]
             provider_info = {"kind": "registry", "provider_id": built.get("provider_id"),
                              "provider_kind": built.get("provider_kind")}
-        else:
-            provider_info = {"kind": "registry_refused", "reason": built.get("reason")}
     from Core.recomposition import scope_intents
     try:
         projection = scope_intents.projection(base=repo)
@@ -118,71 +130,15 @@ def run_once(repo=None, *, limit: int = 5, provider_registry=None, provider_id: 
                       "plan_status": cycle.get("plan_status"),
                       "plan_reason": cycle.get("plan_reason"),
                       "catalog_id": cycle.get("catalog_id")})
-    # Frontier events + results from executed capsules feed the ported reconciliation chain:
-    # a returned FRONTIER_ITEM capsule writes a WORK_COMPLETE event, a no-follow-on
-    # EVIDENCE_PUBLISHED evaluation and a frontier_results/<work>.json record, then
-    # frontier_terminal_reconciliation resolves the FRONTIER_ITEM in the frontier store and
-    # frontier_result_reconciliation runs over the (empty) awaiting list.
-    recon = {"events_written": 0, "results_dir": "frontier_results", "terminal": None,
-             "result_reconciliation": None}
-    try:
-        from Core.coordination import frontier_result_reconciliation as frr
-        from Core.coordination import frontier_terminal_reconciliation as ftr
-        from Core.coordination.sqlite_store import ProjectBrainStore
-        res_dir = es / "frontier_results"
-        res_dir.mkdir(parents=True, exist_ok=True)
-        events_path = es / "frontier_events.jsonl"
-        events = []
-        if events_path.is_file():
-            events = [json.loads(x) for x in events_path.read_text(encoding="utf-8").splitlines()
-                      if x.strip()]
-        new_events = []
-        for row in cycle.get("results") or []:
-            wid = str(row.get("work_id") or "")
-            if not wid.startswith("FRONTIER_ITEM:") or row.get("status") != "RETURNED":
-                continue
-            new_events.append({
-                "schema": "FU_FRONTIER_EVENT_V1",
-                "event_id": cl.stable_id("FU_FRONTIER_EVENT", {"work_id": wid,
-                                                               "return_id": row.get("return_id"),
-                                                               "main": main_ref}),
-                "event_type": "WORK_COMPLETE", "work_id": wid, "observed_main_ref": main_ref,
-                "authority_effect": "NONE", "return_id": row.get("return_id"),
-                "result_ref": row.get("result_ref"), "ts": now})
-            new_events.append({
-                "schema": "FU_FRONTIER_EVENT_V1",
-                "event_id": cl.stable_id("FU_FRONTIER_EVAL", {"work_id": wid,
-                                                              "return_id": row.get("return_id")}),
-                "event_type": "EVIDENCE_PUBLISHED", "observed_main_ref": main_ref,
-                "authority_effect": "NONE", "frontier_evaluation_complete": True,
-                "follow_on_candidates": [], "related_refs": [wid], "ts": now})
-            safe = wid.replace(":", "_").replace("/", "_")
-            (res_dir / f"{safe}.json").write_text(json.dumps({
-                "schema": "FU_FRONTIER_RESULT_V1", "work_id": wid,
-                "return_id": row.get("return_id"), "result_ref": row.get("result_ref"),
-                "current_main_ref": main_ref, "recorded_at_utc": now}, indent=1), encoding="utf-8")
-        if new_events:
-            with events_path.open("a", encoding="utf-8") as fh:
-                for ev in new_events:
-                    fh.write(json.dumps(ev) + "\n")
-            events.extend(new_events)
-        recon["events_written"] = len(new_events)
-        store = ProjectBrainStore(es / fr.STORE_NAME)
-        term = ftr.reconcile_terminal_frontiers(store, events=events,
-                                                current_main_ref=main_ref)
-        recon["terminal"] = {"status": term.get("status"),
-                             "frontiers_resolved": term.get("frontiers_resolved"),
-                             "skipped": len(term.get("skipped") or [])}
-        rr = frr.reconcile_missing_frontier_results(
-            replenishment_state={"schema": "PB_COMPLETION_REPLENISHMENT_DRIVER_V1",
-                                 "awaiting_frontier_results": []},
-            events=events, current_main_ref=main_ref, frontier_result_dir=res_dir)
-        recon["result_reconciliation"] = {"status": rr.get("status"),
-                                          "written": len(rr.get("written") or [])}
-    except Exception as exc:
-        recon["error"] = f"{type(exc).__name__}: {exc}"[:120]
-    out["reconciliation"] = recon
+    # closure-driven frontier reconciliation happens in frontier.materialise (an item is
+    # resolved when it no longer exists in the frontier snapshot, never on an answer alone)
+    out["reconciliation"] = {"events_written": made.get("events_written", 0),
+                             "terminal": made.get("terminal"),
+                             "result_reconciliation": made.get("result_reconciliation")}
     out["status"] = ("PLAN_ONLY" if provider is None else cycle.get("status"))
     if cycle.get("status") == "FAIL_CLOSED":
         out["reason"] = cycle.get("reason")
+    if provider_info.get("kind") == "registry_deferred":
+        out["status"] = "PLAN_ONLY"
+        out["reason"] = provider_info["reason"]
     return out

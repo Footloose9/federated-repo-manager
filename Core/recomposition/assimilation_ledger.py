@@ -97,6 +97,33 @@ REFERENCE_MODULES = {
     "frontier_specialist_bridge": "PB bootstrap specialist bridge pinned by event processor",
     "frontier_event_processor": "PB exchange-promotion event pipeline; the FU estate produces "
                                 "no exchange promotion events (retired as reference, INCR-035)",
+    # INCR-036: the ProjectBrainStore-backed world is declared reference — its capabilities are
+    # served on the FU estate by the ledger-native modules; these stay ported and tested here
+    # (runnable when a store-backed flow is ever adopted) but are not active FU integration debt.
+    "local_hive_service": "store-backed durable hive service; FU estate loop is frontier_loop + hive_cycle + hive",
+    "local_hive_execution_loop": "store-backed capsule loop with presence sidecar; superseded by hive_cycle",
+    "persistent_hive_execution": "store-backed persistent hive execution; superseded by hive_cycle + frontier_loop",
+    "local_coordination_bridge": "store-backed coordination bridge (SQLite); FU coordinates through JSON-ledger Core.coordination",
+    "worker_presence_sidecar": "SQLite presence sidecar; FU presence ledger is Core.coordination.workers",
+    "worker_presence_enforcement": "store-backed presence enforcement; FU presence is evaluated by workers.evaluate/registry",
+    "universal_worker_presence": "store-backed universal presence projection; superseded by workers.py + hive slots",
+    "worker_presence": "prototype store worker presence; FU canon is Core.coordination.workers",
+    "session_clerical_projection": "store-backed session projection; FU projection is scope_intents.projection",
+    "runtime_epoch_attachment_projection": "PB runtime-epoch manifest attachment; FU has its own continuation/witness anchoring",
+    "windows_host_resources": "PB host resource observation; no FU estate consumer (hive_cycle uses no host budget)",
+    "work_intent_presence_binding": "store-backed intent->presence binding; FU binds batons/claims through batons.py + scope_leases",
+    "task_claims": "store-backed task claims; FU work claims are scope_leases (WORK_ITEM leases)",
+    "task_lease_frontier": "store-backed task lease frontier; FU lease surfaces are driver_leases + scope_leases + lease_reconcile",
+    "worker_return": "store-backed typed return custody (TASK/LEASE store); FU canon is worker_returns on the baton ledger",
+    "frontier_authority": "PB store authority helper (scoped capability strings); FU authority is Core.recomposition.authority.self_grant",
+    "frontier_evaluation_result": "PB frontier evaluation answer parser for store events; no FU event source",
+    "hive_catalog_source_guard": "store-bundle source-currentness guard; FU frontier/catalog are derived from live estate snapshots",
+    "current_source_state_bundle": "PB current-source SQLite bundle; no FU store-bundle consumer",
+    "ready_work_source": "PB store Ready-Work materialisation; FU ready work is estate_catalog from the baton ledger",
+    "work_replenishment": "store-backed completion replenishment; superseded by frontier_loop re-sync + materialise",
+    "completion_replenishment_driver": "store-backed replenishment driver; superseded by frontier_loop",
+    "portfolio_intent_liveness": "store-backed portfolio intent liveness; FU intent liveness is scope_intents + lease_reconcile",
+    "work_field": "PB honeycomb work-field projection; no FU estate consumer",
 }
 
 

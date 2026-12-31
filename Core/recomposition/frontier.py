@@ -414,7 +414,7 @@ def _item_key(object_id: str) -> str:
     return str(object_id).replace("FRONTIER:FU:", "").replace(":", "-")
 
 
-def materialise(repo=None, *, limit: int = 5) -> dict:
+def materialise(repo=None, *, limit: int = 5, main_ref: str = "fu-estate@local") -> dict:
     """Turn the top current frontier items into work batons; cancel batons whose item closed.
 
     One baton per open item (``work_id = FRONTIER_ITEM:<object_id>``) unless the item is
@@ -471,7 +471,11 @@ def materialise(repo=None, *, limit: int = 5) -> dict:
             source_refs=["engine_state/frontier_state.json"])
         if res.get("status") == "BATON_OPEN":
             opened.append(res["baton"]["baton_id"])
-    # reconcile: cancel frontier-materialised batons whose item is gone
+    # reconcile: cancel frontier-materialised batons whose item is gone, and record the
+    # closure as a frontier event so the ported terminal result reconciliation resolves the
+    # FRONTIER_ITEM in the frontier store (closure is the proof; an LLM answer is not).
+    closed_events = []
+    ts = _utc()
     for b in all_batons:
         wid = str(b.get("work_id") or "")
         if not wid.startswith("FRONTIER_ITEM:"):
@@ -483,6 +487,55 @@ def materialise(repo=None, *, limit: int = 5) -> dict:
             r = bm.cancel(es, b["baton_id"], reason="frontier_item_closed")
             if r.get("status") == "BATON_CANCELLED":
                 cancelled.append(b["baton_id"])
+                closed_events.append((wid, b["baton_id"]))
+    terminal, result_recon, events_written = None, None, 0
+    if closed_events:
+        try:
+            from Core.coordination import frontier_result_reconciliation as frr
+            from Core.coordination import frontier_terminal_reconciliation as ftr
+            from Core.coordination.sqlite_store import ProjectBrainStore
+            events_path = es / "frontier_events.jsonl"
+            events = []
+            if events_path.is_file():
+                events = [json.loads(x) for x in events_path.read_text(encoding="utf-8").splitlines()
+                          if x.strip()]
+            new_events = []
+            for wid, bid in closed_events:
+                new_events.append({
+                    "schema": "FU_FRONTIER_EVENT_V1",
+                    "event_id": cl.stable_id("FU_FRONTIER_EVENT", {"work_id": wid, "baton": bid}),
+                    "event_type": "WORK_COMPLETE", "work_id": wid,
+                    "observed_main_ref": main_ref, "authority_effect": "NONE",
+                    "baton_id": bid, "ts": ts})
+                new_events.append({
+                    "schema": "FU_FRONTIER_EVENT_V1",
+                    "event_id": cl.stable_id("FU_FRONTIER_EVAL", {"work_id": wid, "baton": bid}),
+                    "event_type": "EVIDENCE_PUBLISHED", "observed_main_ref": main_ref,
+                    "authority_effect": "NONE", "frontier_evaluation_complete": True,
+                    "follow_on_candidates": [], "related_refs": [wid], "ts": ts})
+            with events_path.open("a", encoding="utf-8") as fh:
+                for ev in new_events:
+                    fh.write(json.dumps(ev) + "\n")
+            events.extend(new_events)
+            events_written = len(new_events)
+            store = ProjectBrainStore(es / STORE_NAME)
+            store.initialize()
+            term = ftr.reconcile_terminal_frontiers(store, events=events,
+                                                    current_main_ref=main_ref)
+            terminal = {"status": term.get("status"),
+                        "frontiers_resolved": term.get("frontiers_resolved"),
+                        "skipped": len(term.get("skipped") or [])}
+            res_dir = es / "frontier_results"
+            res_dir.mkdir(parents=True, exist_ok=True)
+            rr = frr.reconcile_missing_frontier_results(
+                replenishment_state={"schema": "PB_COMPLETION_REPLENISHMENT_DRIVER_V1",
+                                     "awaiting_frontier_results": []},
+                events=events, current_main_ref=main_ref, frontier_result_dir=res_dir)
+            result_recon = {"status": rr.get("status"), "written": len(rr.get("written") or [])}
+        except Exception as exc:
+            terminal = {"status": "ERROR", "error": f"{type(exc).__name__}: {exc}"[:160]}
     return {"engine": ENGINE, "ok": True, "opened": opened, "opened_count": len(opened),
             "skipped": skipped, "cancelled": cancelled, "item_count": len(current_ids),
+            "events_written": events_written, "terminal": terminal,
+            "result_reconciliation": result_recon,
             "authority_effect": AUTHORITY}
