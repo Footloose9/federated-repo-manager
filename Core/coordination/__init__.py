@@ -36,19 +36,73 @@ and future workers share one deterministic, non-colliding lease model:
   intent ledger.
 
 authority_effect: NONE — coordination only; SPARTAN_300_AGENTS.md governs.
+* S6 (INCR-026) — the frontier/source-currentness chain and durable hive execution layer
+  ported from Project Brain: ``sqlite_store``, ``dependencies``, ``frontier_authority``,
+  ``ready_work_source``, ``current_source_state_bundle``, ``hive_catalog_source_guard``,
+  ``runtime_epoch_attachment_projection``, ``session_clerical_projection``,
+  ``local_coordination_bridge``, ``worker_presence_sidecar``, ``provider_connection_manager``,
+  ``json_stdio_provider``, ``configured_hive_provider``, ``work_intent_presence_binding``,
+  ``worker_presence_enforcement``, ``frontier_evaluation_result``, ``local_hive_service``,
+  ``local_hive_execution_loop``, ``persistent_hive_execution``, ``worker_return``,
+  ``worker_presence`` (prototype store version), ``task_lease_frontier``,
+  ``work_replenishment``, ``knowledge_frontier``, ``authorization``,
+  ``completion_replenishment_driver``, ``portfolio_intent_liveness``,
+  ``universal_worker_presence``, ``windows_host_resources``.
 """
 from __future__ import annotations
 
-from . import (baton_decomposition, batons, coordinator_leases,  # noqa: F401
-               dispatch_coordination, driver_leases, hive, hive_capsule_executor,
-               lease_liveness, local_hive_supervisor, portfolio_dispatch_broker,
-               ready_dispatch, scope_leases, task_claims, work_field, worker_capacity,
-               worker_check_in, worker_interface, worker_return_custody, worker_returns,
-               workers)
+from . import (  # noqa: F401
+    authorization,     baton_decomposition,     batons,     completion_replenishment_driver,     configured_hive_provider,     coordinator_leases,     current_source_state_bundle,     dependencies,     dispatch_coordination,     driver_leases,     frontier_authority,     frontier_evaluation_result,     hive,     hive_capsule_executor,     hive_catalog_source_guard,     json_stdio_provider,     knowledge_frontier,     lease_liveness,     local_coordination_bridge,     local_hive_execution_loop,     local_hive_service,     local_hive_supervisor,     persistent_hive_execution,     portfolio_dispatch_broker,     portfolio_intent_liveness,     provider_connection_manager,     ready_dispatch,     ready_work_source,     runtime_epoch_attachment_projection,     scope_leases,     session_clerical_projection,     sqlite_store,     task_claims,     task_lease_frontier,     universal_worker_presence,     windows_host_resources,     work_field,     work_intent_presence_binding,     work_replenishment,     worker_capacity,     worker_check_in,     worker_interface,     worker_presence,     worker_presence_enforcement,     worker_presence_sidecar,     worker_return,     worker_return_custody,     worker_returns,     workers, 
+)
 
-__all__ = ["coordinator_leases", "lease_liveness", "task_claims", "driver_leases",
-           "scope_leases", "dispatch_coordination", "baton_decomposition", "batons",
-           "workers", "worker_capacity", "work_field", "ready_dispatch",
-           "worker_return_custody", "worker_check_in", "portfolio_dispatch_broker",
-           "worker_returns", "local_hive_supervisor", "hive_capsule_executor",
-           "worker_interface", "hive"]
+__all__ = [
+    "authorization",
+    "baton_decomposition",
+    "batons",
+    "completion_replenishment_driver",
+    "configured_hive_provider",
+    "coordinator_leases",
+    "current_source_state_bundle",
+    "dependencies",
+    "dispatch_coordination",
+    "driver_leases",
+    "frontier_authority",
+    "frontier_evaluation_result",
+    "hive",
+    "hive_capsule_executor",
+    "hive_catalog_source_guard",
+    "json_stdio_provider",
+    "knowledge_frontier",
+    "lease_liveness",
+    "local_coordination_bridge",
+    "local_hive_execution_loop",
+    "local_hive_service",
+    "local_hive_supervisor",
+    "persistent_hive_execution",
+    "portfolio_dispatch_broker",
+    "portfolio_intent_liveness",
+    "provider_connection_manager",
+    "ready_dispatch",
+    "ready_work_source",
+    "runtime_epoch_attachment_projection",
+    "scope_leases",
+    "session_clerical_projection",
+    "sqlite_store",
+    "task_claims",
+    "task_lease_frontier",
+    "universal_worker_presence",
+    "windows_host_resources",
+    "work_field",
+    "work_intent_presence_binding",
+    "work_replenishment",
+    "worker_capacity",
+    "worker_check_in",
+    "worker_interface",
+    "worker_presence",
+    "worker_presence_enforcement",
+    "worker_presence_sidecar",
+    "worker_return",
+    "worker_return_custody",
+    "worker_returns",
+    "workers",
+]
