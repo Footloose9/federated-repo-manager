@@ -59,6 +59,8 @@ RULES = (
      "Core.coordination.lease_reconcile", "coordination_ledgers_reconciled"),
     ("G16", "engine_state/estate_deception_events.jsonl", "engine_state/estate_deception.json",
      "Core.recomposition.deception", "estate_deception_digested"),
+    ("G17", "engine_state/estate_deception.json", "engine_state/tessera.json",
+     "Core.recomposition.tessera", "tessera_clue_category_proven"),
 )
 
 
@@ -231,6 +233,25 @@ def detect(repo=None) -> list:
                              "failed_invariants": dcg.get("failed_invariants"),
                              "requests": dcg.get("requests"), "digest": dcg.get("digest"),
                              "predicted_effect": f"{crit} must be non-PASS: the deception digest is missing, stale against the events snapshot or pin, or an invariant failed"})
+            continue
+        if gid == "G17":
+            try:
+                from . import tessera as tsm
+                tsg = tsm.status(base)
+            except Exception:
+                tsg = {"present": False, "ok": False}
+            if not (tsg.get("present") and tsg.get("ok")):
+                gaps.append({"id": gid,
+                             "kind": "tessera_missing" if not tsg.get("present") else "tessera_drift",
+                             "source": src, "snapshot": snap, "engine": engine,
+                             "predicted_criterion": crit,
+                             "present": tsg.get("present"), "current": tsg.get("current"),
+                             "events_current": tsg.get("events_current"),
+                             "deception_current": tsg.get("deception_current"),
+                             "obligations_ok": tsg.get("obligations_ok"),
+                             "failed_obligations": tsg.get("failed_obligations"),
+                             "morphisms": tsg.get("morphisms"), "digest": tsg.get("digest"),
+                             "predicted_effect": f"{crit} must be non-PASS: the Tessera clue-category record is missing, stale against the deception digest or events, or an obligation failed"})
             continue
         if gid == "G15":
             try:

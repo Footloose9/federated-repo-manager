@@ -36,7 +36,7 @@ from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
 from Core.recomposition import (anchors, answer_check, authority, brains, consume, deception, estate_census, estate_disposition, github_digest, github_estate, github_intake, godmode, lexicon,
-                                local_bridge, loop, math_bridge, one_root, physics_bridge, proof, reclaim, scope_intents, self_challenge, steward, trace_gap, scm_sync, suite, weave, weave_views)
+                                local_bridge, loop, math_bridge, one_root, physics_bridge, proof, reclaim, scope_intents, self_challenge, steward, trace_gap, scm_sync, suite, tessera, weave, weave_views)
 
 
 def _print(obj) -> None:
@@ -206,6 +206,8 @@ def main(argv=None) -> int:
     p_ed.add_argument("--action", choices=("status", "run"), default="status")
     p_dec = sub.add_parser("deception", help="digest the Pi 5 Trapman loopback pilot's events (clue graph, waste, invariants)")
     p_dec.add_argument("--action", choices=("status", "run"), default="status")
+    p_ts = sub.add_parser("tessera", help="Tessera clue-category obligations, facet profile and reversible adaptation ledger")
+    p_ts.add_argument("--action", choices=("status", "run", "adapt"), default="status")
     args = ap.parse_args(argv)
 
     if args.cmd == "github-digest":
@@ -252,6 +254,20 @@ def main(argv=None) -> int:
                 _print(doc)
             return 0 if doc.get("ok") else 1
         _print(deception.status())
+        return 0
+    if args.cmd == "tessera":
+        if args.action == "run":
+            td = tessera.run()
+            if td.get("ok"):
+                _print({k: td.get(k) for k in ("engine", "schema", "ok", "generated_utc", "digest",
+                                                "clue_category", "obligations_passed", "obligations_total")})
+            else:
+                _print(td)
+            return 0 if td.get("ok") else 1
+        if args.action == "adapt":
+            _print(tessera.adaptation())
+            return 0
+        _print(tessera.status())
         return 0
     if args.cmd == "frontier":
         from Core.recomposition import frontier as fr

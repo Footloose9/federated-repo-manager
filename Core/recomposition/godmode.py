@@ -96,6 +96,8 @@ CRITERIA = [
      "Does every distinct piece in the estate decision ledger carry a decision, and does every item of the newest estate census carry a recorded disposition (live_estate, custody_mirror, archive_backup, cache_model, knowledge, restricted, other) with the knowledge-only assimilation subset and its coverage named, so the estate can be organised and assimilated without brute-forcing mirrors, caches and key custody?"),
     ("estate_deception_digested",
      "Does the deception estate digest the Pi 5 Trapman loopback pilot's pulled events with Fabrica Ultima's own reading — a typed clue graph (closure from the root, visitor depth, frontier), a deterministic waste accounting, and nine falsifiable invariants — current with the events snapshot and the config pin (trace-gap G16, HUD finding ESTATE-DECEPTION-UNDIGESTED)?"),
+    ("tessera_clue_category_proven",
+     "Does the Tessera clue-category layer read the deception digest's reveals/leaks as a typed category (hosts as objects, clue edges as morphisms over the closed predicate vocabulary, provenance) and prove its six obligations — reveal-before-visit, leak-is-also-revealed, single-facet-per-host, target grammar, root-first, revealed-by-observed — current with the deception digest, with per-facet profiles and an append-only reversible adaptation ledger (trace-gap G17, HUD finding TESSERA-UNPROVEN)?"),
 ]
 
 # Adaptive criteria: the owner's core list stays fixed above; the system may
@@ -123,7 +125,7 @@ LEVELS = [
     ("L3", "ESTATE_CONSUMED",
      "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
      ["github_estate_mirrored", "github_intake_consumed",
-      "estate_disposition_mapped", "estate_deception_digested"]),
+      "estate_disposition_mapped", "estate_deception_digested", "tessera_clue_category_proven"]),
     ("L4", "SELF_PERFECTION",
      "The system consumes and perfects itself against itself: it poses challenges to its own definitions and claims, records corrections and re-tests them.",
      ["self_challenge_loop"]),
@@ -161,7 +163,7 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified",
          "composite_brains_consolidated", "composite_brains_in_weave", "weave_views_current",
          "writers_lease_bound", "coordination_ledgers_reconciled",
          "scope_intents_adopted", "vault_content_consumed", "estate_disposition_mapped",
-         "estate_deception_digested"}
+         "estate_deception_digested", "tessera_clue_category_proven"}
 
 
 def _c(cid, status, evidence):
@@ -784,6 +786,23 @@ def evaluate(repo: Path = REPO) -> dict:
         out.append(_c("estate_deception_digested", "PASS" if dec_s.get("ok") else ("PARTIAL" if dec_s.get("present") else "FAIL"), ev_dec))
     except Exception as exc:
         out.append(_c("estate_deception_digested", "FAIL", {"error": str(exc)[:160]}))
+
+    # 35 tessera clue category: the deception digest's clue graph read as a typed category with
+    # six obligations, per-facet profiles and the reversible adaptation ledger (Core/recomposition/tessera.py).
+    try:
+        from . import tessera as tsm
+        tes_s = tsm.status(Path(repo))
+        ev_t = {k: tes_s.get(k) for k in ("present", "ok", "current", "digest_recomputed",
+                                          "events_current", "deception_current", "obligations_ok",
+                                          "obligations_passed", "obligations_total", "failed_obligations",
+                                          "objects_observed", "objects_in_closure", "morphisms",
+                                          "self_loops", "facets", "adaptation", "digest",
+                                          "generated_utc", "deception_digest", "age_s")}
+        if not tes_s.get("present"):
+            ev_t["note"] = tes_s.get("note")
+        out.append(_c("tessera_clue_category_proven", "PASS" if tes_s.get("ok") else ("PARTIAL" if tes_s.get("present") else "FAIL"), ev_t))
+    except Exception as exc:
+        out.append(_c("tessera_clue_category_proven", "FAIL", {"error": str(exc)[:160]}))
 
     # one root: the runtime declares one sovereign root brain, every other named brain a
     # composite inside it, and one runtime home (Core/recomposition/one_root.py).
