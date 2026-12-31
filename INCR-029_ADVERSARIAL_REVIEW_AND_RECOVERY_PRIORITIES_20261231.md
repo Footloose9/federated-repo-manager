@@ -15,19 +15,25 @@ ported / reachable / prototype-test flag).  No code changed by this review.
 - Prototype inventory: **243 modules** under `src/`; **41 ported by name** (incl. aliases
   `check_in → worker_check_in`, `interface → worker_interface`), **202 unported**, of which
   **144 have every `src.*` dependency already ported** (mechanically portable today).
-- Live steward run (background, pid 22072): opened **`STEWARD_ACTION:suite`** baton (ACTIVE,
-  holder `steward:fu`), presence `steward:fu` ACTIVE, `suite_run.lock` held by pytest pid
-  22988.  This is the first live pass through the INCR-028 bridge; it settles on suite exit
-  (typed return on rc 0, checkpoint on rc 1).
-- Last completed full suite (`test_run.json` 11:54:53Z): **1234 tests, 1233 passed, 1
-  failed** — `Tests/test_custodian.py::TestRelocate::test_source_gone_destination_present_
-  still_needs_junction` (junction-relocation race; the documented flake class under estate
-  load — isolation verdict pending).
+- Live steward run through the INCR-028 bridge completed one step and **verified the
+  failure path live**: the steward (pid 22072) claimed/opened baton `STEWARD_ACTION:suite`
+  (`PB_WORK_BATON:024f4645…`, holder `steward:fu`, presence ACTIVE), ran the suite, and on
+  `rc 1` wrote the `steward_action` row with `baton.claim.ok` + `baton.settle.checkpoint
+  PB_BATON_CHECKPOINT:a346…`, appended checkpoint #1 (`rc 1, "steward action failed rc 1"`)
+  and left the baton ACTIVE; `steward_run` row `action_failed`.  The success path (rc 0 →
+  typed return + COMPLETE) is still awaiting a green action.
+- Full suite at 13:09:35Z (`test_run.json`, started 12:58:29Z, newest watched `.py`
+  12:55:36Z → **fresh**): **1555 tests, 1 failed** —
+  `Tests/test_r278_idempotent_synthesis.py::IdempotentSynthesis::test_synthesis_converges_to_zero_after_pairs_are_covered`
+  (`synthesis never converged: [17, 5, 5, 4, 4, 1, 1, 1, 1, 1, 1, 1]`); reproduced in
+  isolation (not a flake, not an overlapping-writer artefact).  The 11:54:53Z run (1234
+  tests) failed only `test_custodian.py::TestRelocate::test_source_gone_destination_present_
+  still_needs_junction`, which now passes in isolation (documented junction flake under
+  load).  The test-count jump 1234 → 1555 is this session's ported test files.
 - `trace_gap.json`: `ok true`, gaps `G05 source_newer_than_stamp`, `G07 one_root_drift`;
-  verification non-PASS: `suite_green UNKNOWN` (suite in flight), `github_estate_mirrored
-  FAIL`, `one_root_one_runtime PARTIAL`, `self_drive_steward PARTIAL`, `self_healing
-  PARTIAL` — a non-converged window while the suite and a parallel cycle are running, not a
-  code verdict.
+  verification non-PASS: `github_estate_mirrored FAIL`, `one_root_one_runtime PARTIAL`,
+  `self_drive_steward PARTIAL`, `self_healing PARTIAL`, `suite_green` (was UNKNOWN during
+  the in-flight suite) — a non-converged window, not a code verdict.
 
 ### Prototype clusters (243 modules)
 
@@ -110,10 +116,17 @@ baton lifecycle (`batons.py` ledger vs `baton_decomposition` + unported `baton_c
 Docstrings name the flow each serves, but nothing enforces a canon.  A declared canon
 table with a machine check is the zero-drift remedy.
 
-**F8 [LOW] Custodian junction flake.**
-One failure in 1234 under load (`test_source_gone_destination_present_still_needs_
-junction`), consistent with the documented timing/filesystem flake class; isolation verdict
-pending.
+**F8 [HIGH] Suite is red on a real failure: synthesis non-convergence (R278).**
+`Tests/test_r278_idempotent_synthesis.py::test_synthesis_converges_to_zero_after_pairs_
+are_covered` fails in isolation at 13:12Z: synthesis counts `[17, 5, 5, 4, 4, 1, 1, 1, 1,
+1, 1, 1]` never reach 0.  It passed in the 11:54:53Z run (before this session's ~50 new
+`Core/coordination/` modules existed) and the engine scans `ROOT/Core` as its estate, so a
+likely cause is that the new Core files introduce synthesis pairs whose idempotence guard
+does not hold (the very growth R278 was written to stop).  A quick control run with
+`Core/coordination` removed from a copied Core was inconclusive (the copy yielded 0
+capabilities), so causation is **unverified**.  Until diagnosed, the suite is red and the
+steward will keep failing `suite` after each backoff.  The earlier custodian junction
+failure is confirmed flake (passes isolated).
 
 **F9 [INFO] Snapshot churn.**
 `G05`/`G07` and the PARTIAL/UNKNOWN verification entries are freshness verdicts during an
@@ -182,12 +195,14 @@ the ledger with `ported: false` so the omission is visible rather than silent.
 
 ## 4. Next increment (recommended)
 
-**INCR-030 = A1 + S7**: assimilation-debt metric (reachable/ported, ledger written to
-`engine_state/pb_assimilation_ledger.json`, HUD `coordination_layer.assimilation` +
-trace-gap evidence) **and** the S7 frontier chain ported with one FU entry point
-(`frontier --action status|run` or similar) that reads a real FU goal/frontier ledger and
-surfaces in HUD/godmode — immediately followed by **S8 with the grant producer** before any
-live hive dispatch is allowed to claim ALLOW.
+**INCR-030 = R278 diagnosis first (suite red), then A1 + S7**: (0) diagnose the R278
+synthesis non-convergence and either fix the synthesis/pair growth or bound it with a
+truthful test that does not hide growth; (1) assimilation-debt metric (reachable/ported,
+ledger written to `engine_state/pb_assimilation_ledger.json`, HUD
+`coordination_layer.assimilation` + trace-gap evidence); (2) the S7 frontier chain ported
+with one FU entry point (`frontier --action status|run` or similar) that reads a real FU
+goal/frontier ledger and surfaces in HUD/godmode — immediately followed by **S8 with the
+grant producer** before any live hive dispatch is allowed to claim ALLOW.
 
 ## 5. This review changed nothing
 
