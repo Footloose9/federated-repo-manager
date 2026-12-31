@@ -421,32 +421,71 @@ class _RefreshLock:
     """Single-flight guard: several drivers (steward, self-drive, scheduled tasks) call
     refresh() and overlap; concurrent rebuilds race each other's digest, so the loser
     reports digest_current=false. The lock file holds the holder's pid so a crashed
-    driver cannot wedge the projection."""
+    driver cannot wedge the projection.
 
-    def __init__(self, es: Path, wait_s: float = 2.0, name: str = "weave_refresh.lock"):
+    S1 lease binding: the pid file stays the immediate gate and the same scope is leased
+    in the coordination ledger (Core.coordination.driver_leases) — the lease records the
+    holder, its TTL, a real conflict answer and the dead-holder/expired recovery path.
+    """
+
+    def __init__(self, es: Path, wait_s: float = 2.0, name: str = "weave_refresh.lock",
+                 lease_ttl_s: float = 900.0):
         self.path = es / name
         self.wait_s = wait_s
         self.held = False
+        self.lease_ttl_s = lease_ttl_s
+        self.lease_id = None
+
+    def _take_pidfile(self) -> bool:
+        try:
+            fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            if not self._holder_alive():
+                try:
+                    self.path.unlink()
+                except OSError:
+                    pass
+            return False
+        try:
+            os.write(fd, f"{os.getpid()}\n".encode())
+        finally:
+            os.close(fd)
+        return True
+
+    def _take_lease(self) -> bool:
+        """True = lease held (or ledger unavailable → pid file alone gates);
+        False = a live lease holder owns this scope."""
+        try:
+            from ..coordination import driver_leases
+            res = driver_leases.acquire(self.path.parent, scope_id=self.path.name,
+                                        holder_role=self.path.stem, ttl_s=self.lease_ttl_s)
+        except Exception:
+            return True
+        status = res.get("status")
+        if status == "ACTIVE":
+            self.lease_id = res.get("lease_id")
+            return True
+        if status in ("CONFLICT", "READ_RECONCILE_ONLY"):
+            return False
+        return True  # FAIL_CLOSED → degrade to the pid gate
+
+    def _drop_pidfile(self) -> None:
+        try:
+            self.path.unlink()
+        except OSError:
+            pass
 
     def acquire(self) -> bool:
         deadline = time.time() + self.wait_s
         while True:
-            try:
-                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-                os.write(fd, f"{os.getpid()}\n".encode())
-                os.close(fd)
-                self.held = True
-                return True
-            except FileExistsError:
-                if not self._holder_alive():
-                    try:
-                        self.path.unlink()
-                    except OSError:
-                        pass
-                    continue
-                if time.time() >= deadline:
-                    return False
-                time.sleep(0.5)
+            if self._take_pidfile():
+                if self._take_lease():
+                    self.held = True
+                    return True
+                self._drop_pidfile()
+            if time.time() >= deadline:
+                return False
+            time.sleep(0.5)
 
     def _holder_alive(self) -> bool:
         try:
@@ -458,10 +497,15 @@ class _RefreshLock:
     def release(self) -> None:
         if self.held:
             self.held = False
-            try:
-                self.path.unlink()
-            except OSError:
-                pass
+            if self.lease_id:
+                try:
+                    from ..coordination import driver_leases
+                    driver_leases.release(self.path.parent, lease_id=self.lease_id,
+                                          holder_instance_id=f"pid:{os.getpid()}")
+                except Exception:
+                    pass
+                self.lease_id = None
+            self._drop_pidfile()
 
 
 def refresh(base=None, *, render: bool = False, scene: bool = True, force: bool = False,

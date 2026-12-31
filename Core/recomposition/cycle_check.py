@@ -275,9 +275,36 @@ class _CycleLock:
     holder (which would wedge every cycle until that PID exited).
     """
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, es: Path | None = None):
         self.path = path
+        self.es = es
         self.fh = None
+        self.lease_id = None
+
+    def _take_lease(self) -> bool:
+        """Lease the protocol-cycle scope in the coordination ledger (S1)."""
+        if self.es is None:
+            return True
+        try:
+            from Core.coordination import driver_leases
+            res = driver_leases.acquire(self.es, scope_id=self.path.name, holder_role="cycle",
+                                        ttl_s=3600.0)
+        except Exception:
+            return True
+        if res.get("status") == "ACTIVE":
+            self.lease_id = res.get("lease_id")
+            return True
+        return res.get("status") not in ("CONFLICT", "READ_RECONCILE_ONLY")
+
+    def _release_lease(self) -> None:
+        if self.lease_id:
+            try:
+                from Core.coordination import driver_leases
+                driver_leases.release(self.es, lease_id=self.lease_id,
+                                      holder_instance_id=f"pid:{os.getpid()}")
+            except Exception:
+                pass
+            self.lease_id = None
 
     @staticmethod
     def _create_time(pid: int) -> float:
@@ -313,7 +340,11 @@ class _CycleLock:
             try:
                 self.fh = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
                 os.write(self.fh, f"{os.getpid()}\n{self._create_time(os.getpid())}\n".encode())
-                return True
+                if self._take_lease():
+                    return True
+                self._drop_lock()
+                time.sleep(delay)
+                continue
             except FileExistsError:
                 try:
                     raw = self.path.read_text(encoding="utf-8").splitlines()
@@ -330,7 +361,7 @@ class _CycleLock:
                     pass
         return False
 
-    def release(self) -> None:
+    def _drop_lock(self) -> None:
         if self.fh is not None:
             try:
                 os.close(self.fh)
@@ -341,6 +372,10 @@ class _CycleLock:
             self.path.unlink()
         except OSError:
             pass
+
+    def release(self) -> None:
+        self._release_lease()
+        self._drop_lock()
 
 
 def main() -> int:
@@ -365,7 +400,7 @@ def main() -> int:
         sys.path.insert(0, str(root))
     log_path = Path(args.log)
     started = _now()
-    lock = None if args.dry_run else _CycleLock(Path(args.lock))
+    lock = None if args.dry_run else _CycleLock(Path(args.lock), es=root / "engine_state")
     if lock is not None and not lock.acquire():
         # Another cycle (tick or pulse) owns the writer; the next one covers it
         _log({"ts": started, "busy": True, "repairs": [], "pending": {},

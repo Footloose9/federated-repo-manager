@@ -71,6 +71,18 @@ def running(repo=None):
     return None
 
 
+def _take_lease(lp: Path) -> bool:
+    """Lease the suite scope in the coordination ledger (S1).  True = leased or ledger
+    unavailable (degrade to pid gate); False = live lease holder exists."""
+    try:
+        from Core.coordination import driver_leases
+        res = driver_leases.acquire(lp.parent, scope_id=lp.name, holder_role="suite_run",
+                                    ttl_s=1800.0)
+    except Exception:
+        return True
+    return res.get("status") not in ("CONFLICT", "READ_RECONCILE_ONLY")
+
+
 def _acquire_lock(repo, wait_s: float = 0.0) -> bool:
     lp = _lock_path(repo)
     deadline = time.time() + max(0.0, wait_s)
@@ -79,7 +91,15 @@ def _acquire_lock(repo, wait_s: float = 0.0) -> bool:
             fd = os.open(lp, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             os.write(fd, f"{os.getpid()}\n".encode())
             os.close(fd)
-            return True
+            if _take_lease(lp):
+                return True
+            try:
+                lp.unlink()  # lease holder owns the scope: give the pid file back
+            except OSError:
+                pass
+            if time.time() >= deadline:
+                return False
+            time.sleep(0.5)
         except FileExistsError:
             if running(repo) is None:
                 continue
@@ -90,6 +110,11 @@ def _acquire_lock(repo, wait_s: float = 0.0) -> bool:
 
 def _release_lock(repo) -> None:
     lp = _lock_path(repo)
+    try:
+        from Core.coordination import driver_leases
+        driver_leases.release_by_scope(lp.parent, scope_id=lp.name, holder_role="suite_run")
+    except Exception:
+        pass
     try:
         if lp.is_file() and lp.read_text(encoding="utf-8").strip() == str(os.getpid()):
             lp.unlink()
