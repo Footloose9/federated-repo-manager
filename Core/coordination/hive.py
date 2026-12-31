@@ -75,3 +75,22 @@ def project_from_scope_intents(base=None) -> dict:
 def plan(**kwargs) -> dict:
     """Pass-through to the ported planner ``local_hive_supervisor.plan_local_hive``."""
     return lhs.plan_local_hive(**kwargs)
+
+
+def plan_from_estate(es_or_repo, *, hive_id: str, cycle_id: str, current_main_ref: str,
+                     worker_slots=None, domain_id: str = "FABRICA_ULTIMA",
+                     granted_capabilities=(), priorities: dict | None = None,
+                     projection: dict | None = None, max_active_slots: int | None = None) -> dict:
+    """One local-hive plan from the live estate: baton-ledger catalog + presence slots +
+    scope-intent projection, run through the ported ``plan_local_hive``."""
+    from . import estate_catalog as ec
+    slots = list(worker_slots) if worker_slots is not None else slots_from_state(es_or_repo)
+    catalog = ec.build_catalog(es_or_repo, current_main_ref=current_main_ref, domain_id=domain_id,
+                               priorities=priorities, granted_capabilities=granted_capabilities)
+    proj = projection if projection is not None else project_from_scope_intents()
+    out = lhs.plan_local_hive(hive_id=hive_id, cycle_id=cycle_id, catalog=catalog,
+                              current_main_ref=current_main_ref, worker_slots=slots,
+                              coordination_projection=proj, max_active_slots=max_active_slots)
+    if isinstance(out, dict):
+        out.setdefault("catalog_id", catalog["catalog_id"])
+    return out

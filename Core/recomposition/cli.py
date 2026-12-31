@@ -182,9 +182,15 @@ def main(argv=None) -> int:
     p_bt.add_argument("--result-ref", default="")
     p_bt.add_argument("--checkpoint-file", default="", help="JSON payload for --action checkpoint")
     p_bt.add_argument("--specs-file", default="", help="JSON child specs for --action decompose")
-    p_hv = sub.add_parser("hive", help="local hive (S5): worker slots from presence; plan from a JSON input")
-    p_hv.add_argument("--action", choices=("slots", "plan"), default="slots")
+    p_hv = sub.add_parser("hive", help="local hive (S5/S6): worker slots from presence; plan from JSON or from the live estate")
+    p_hv.add_argument("--action", choices=("slots", "plan", "plan-estate"), default="slots")
     p_hv.add_argument("--input", default="", help="JSON file with plan_local_hive keyword arguments")
+    p_hv.add_argument("--main-ref", default="", help="current_main_ref for plan-estate (catalog observed main)")
+    p_hv.add_argument("--hive-id", default="FU_LOCAL_HIVE")
+    p_hv.add_argument("--cycle-id", default="")
+    p_hv.add_argument("--domain", default="FABRICA_ULTIMA")
+    p_hv.add_argument("--grant", action="append", default=None, help="granted authority prerequisite; repeatable")
+    p_hv.add_argument("--max-slots", type=int, default=None)
     p_ed = sub.add_parser("estate-disposition", help="record one disposition for every estate census item (mirror/cache/restricted/knowledge/...)")
     p_ed.add_argument("--action", choices=("status", "run"), default="status")
     args = ap.parse_args(argv)
@@ -230,6 +236,18 @@ def main(argv=None) -> int:
             _print({"engine": "HIVE_R001", "slots": slots, "count": len(slots),
                     "authority_effect": "NONE"})
             return 0
+        if args.action == "plan-estate":
+            if not args.main_ref:
+                _print({"status": "FAIL_CLOSED", "reason": "MAIN_REF_REQUIRED"})
+                return 1
+            import time as _time
+            res = hive.plan_from_estate(
+                es, hive_id=args.hive_id,
+                cycle_id=args.cycle_id or _time.strftime("cycle-%Y%m%dT%H%M%SZ", _time.gmtime()),
+                current_main_ref=args.main_ref, domain_id=args.domain,
+                granted_capabilities=args.grant or [], max_active_slots=args.max_slots)
+            _print(res)
+            return 1 if res.get("status") == "FAIL_CLOSED" else 0
         if not args.input:
             _print({"status": "FAIL_CLOSED", "reason": "INPUT_FILE_REQUIRED"})
             return 1

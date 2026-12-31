@@ -55,6 +55,8 @@ RULES = (
     ("G14", "engine_state/coordination_lease_state.json",
      "engine_state/coordination_lease_state.json",
      "Core.coordination.driver_leases", "writers_lease_bound"),
+    ("G15", "engine_state/worker_state.json", "engine_state/worker_state.json",
+     "Core.coordination.lease_reconcile", "coordination_ledgers_reconciled"),
 )
 
 
@@ -206,6 +208,26 @@ def detect(repo=None) -> list:
                              "fresh": est_d.get("fresh"), "age_s": est_d.get("age_s"),
                              "items": est_d.get("items"),
                              "predicted_effect": f"{crit} must be non-PASS: no current disposition map over the newest estate census exists"})
+            continue
+        if gid == "G15":
+            try:
+                from Core.coordination import coordinator_leases as clm
+                from Core.coordination import lease_reconcile as lr
+                from Core.coordination import workers as wkm
+                now_c = clm.now_utc()
+                est_c = base / "engine_state"
+                rep = lr.status(est_c, now=now_c)
+                wreg = wkm.registry(est_c, now_utc=now_c)
+                bad = (not rep.get("ok")) or bool(wreg.get("stale_recovery_candidates")) \
+                    or wreg.get("status") != "PASS"
+            except Exception:
+                rep, wreg, bad = {}, {}, True
+            if bad:
+                gaps.append({"id": gid, "kind": "coordination_ledger_unreconciled",
+                             "source": src, "snapshot": snap, "engine": engine,
+                             "predicted_criterion": crit, "unreconciled": rep.get("unreconciled"),
+                             "stale_candidates": wreg.get("stale_recovery_candidates"),
+                             "predicted_effect": f"{crit} must be non-PASS: a coordination ledger entry awaits explicit reconciliation"})
             continue
         if gid == "G14":
             try:

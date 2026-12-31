@@ -98,6 +98,8 @@ CRITERIA = [
      "Do the weave's own views — the human view scenes with their zoom ladders and the machine wall — describe the same live estate state as the weave runtime (one view registry, one source digest), so no view can show a stale estate?"),
     ("writers_lease_bound",
      "Does every live runtime writer (weave refresh, suite, steward, protocol cycle) hold a coordination lease on the scope of its pid lock, with no stale lease left unreconciled — the S1 lease kernel (Core.coordination) that keeps concurrent workers from colliding?"),
+    ("coordination_ledgers_reconciled",
+     "Are the coordination ledgers (worker presence registry, baton ledger, scope-lease ledger, unified lease reconcile) readable and reconciled — no stale presence candidate or stale lease left awaiting explicit recovery — so concurrent workers coordinate on one truthful picture?"),
     ("scope_intents_adopted",
      "Can concurrent workers see each other's file scope — an advisory scope-intent ledger (claim before edit, release after, expiring, fail-closed on overlap) that the operating HUD reads, with the Hermes turn lease kept as turn-level evidence only?"),
     ("vault_content_consumed",
@@ -127,7 +129,7 @@ LEVELS = [
      ["own_capabilities_consumed", "back_propagation_fabric", "spartan_proof_engine_synergy",
       "mathematics_connected", "physics_connected", "trace_gap_causal_predictive", "suite_green",
       "weave_projection_current", "weave_views_current", "writers_lease_bound",
-      "scope_intents_adopted", "vault_content_consumed"]),
+      "coordination_ledgers_reconciled", "scope_intents_adopted", "vault_content_consumed"]),
     ("L3", "ESTATE_CONSUMED",
      "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
      ["estate_every_piece_decided", "github_estate_mirrored", "github_intake_consumed",
@@ -173,7 +175,7 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified", "human_auth
          "github_intake_digested", "self_challenge_loop", "self_drive_steward",
          "state_externally_anchored", "weave_projection_current", "one_root_one_runtime",
          "composite_brains_consolidated", "composite_brains_in_weave", "weave_views_current",
-         "writers_lease_bound",
+         "writers_lease_bound", "coordination_ledgers_reconciled",
          "scope_intents_adopted", "vault_content_consumed", "estate_disposition_mapped"}
 
 
@@ -680,6 +682,42 @@ def evaluate(repo: Path = REPO) -> dict:
                       ev_wl))
     except Exception as exc:
         out.append(_c("writers_lease_bound", "FAIL", {"error": str(exc)[:160]}))
+
+    # coordination ledgers (S5/S6): worker presence registry, baton ledger, scope-lease ledger
+    # and the unified lease reconcile must be readable and reconciled; a stale presence
+    # candidate or stale lease awaiting explicit recovery makes it PARTIAL (never PASS).
+    try:
+        from Core.coordination import coordinator_leases as clm
+        from Core.coordination import batons as bm, lease_reconcile as lr
+        from Core.coordination import scope_leases as slm, workers as wkm
+        now_c = clm.now_utc()
+        est_c = Path(repo) / "engine_state"
+        wreg = wkm.registry(est_c, now_utc=now_c)
+        bstat = bm.status(est_c)
+        sstat = slm.status(est_c, now=now_c)
+        lrec = lr.status(est_c, now=now_c)
+        ev_cl = {"workers": {"status": wreg.get("status"), "count": wreg.get("worker_count"),
+                             "stale_candidates": wreg.get("stale_recovery_candidates")},
+                 "batons": {"present": bstat.get("present"), "counts": bstat.get("counts")},
+                 "scope_leases": {"present": sstat.get("present"),
+                                  "active": [x.get("scope_id") for x in sstat.get("active") or []],
+                                  "stale": [x.get("lease_id") for x in sstat.get("stale") or []]},
+                 "lease_reconcile_ok": lrec.get("ok"), "unreconciled": lrec.get("unreconciled")}
+        errors = []
+        if wreg.get("status") != "PASS":
+            errors.append("worker_registry")
+        if not bstat.get("present") or bstat.get("engine") != "BATONS_R001":
+            errors.append("baton_ledger")
+        if not sstat.get("present") or sstat.get("engine") != "SCOPE_LEASES_R001":
+            errors.append("scope_lease_ledger")
+        if lrec.get("engine") != "LEASE_RECONCILE_R001":
+            errors.append("lease_reconcile")
+        pending = bool(wreg.get("stale_recovery_candidates")) or bool(lrec.get("unreconciled"))
+        ev_cl["errors"] = errors
+        status_cl = "PASS" if (not errors and not pending) else ("PARTIAL" if not errors else "FAIL")
+        out.append(_c("coordination_ledgers_reconciled", status_cl, ev_cl))
+    except Exception as exc:
+        out.append(_c("coordination_ledgers_reconciled", "FAIL", {"error": str(exc)[:160]}))
 
     # scope intents: the advisory file-level scope ledger concurrent workers claim before
     # editing and release after (Core/recomposition/scope_intents.py; the operating HUD reads
