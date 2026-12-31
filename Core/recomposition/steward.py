@@ -685,10 +685,13 @@ def run(repo=None, max_steps: int | None = None, executor=None):
     needs, escs = _needs(repo)
     baton_reconcile = _baton_reconcile(repo, needs)
     try:
-        _fl_view = {k: (_fl.get(k) or {}).get(v) if isinstance(_fl.get(k), dict) else _fl.get(k)
-                    for k, v in (("materialise", "opened"), ("cycle", "status"),
-                                 ("cycle", "capsule_count"), ("cycle", "returned"))}
-        _fl_summary = {"status": _fl.get("status"), **_fl_view}
+        _fl_summary = {"status": _fl.get("status"),
+                       "opened": (_fl.get("materialise") or {}).get("opened"),
+                       "cancelled": (_fl.get("materialise") or {}).get("cancelled"),
+                       "cycle_status": (_fl.get("cycle") or {}).get("status"),
+                       "capsules": (_fl.get("cycle") or {}).get("capsule_count"),
+                       "returned": (_fl.get("cycle") or {}).get("returned"),
+                       "reason": _fl.get("reason")}
     except Exception:
         _fl_summary = {"status": "ERROR"}
     if guard_escalations:
