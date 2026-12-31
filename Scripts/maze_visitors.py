@@ -1,0 +1,99 @@
+"""Visitor telemetry summary for the public decoy mazes (R301): what each visitor did.
+
+Reads every engine_state/decoy_maze/data*/events.jsonl and summarises per maze: traffic, client IPs,
+user-agent kinds, methods/paths/statuses, clue depth (longest reveal chain from the root), themes,
+auth attempts, sessions (ip, ua, request count, span, rate, hosts visited, first/last). Writes
+engine_state/decoy_maze/visitors.json and prints a compact view. Stdlib only.
+Usage: python -B Scripts/maze_visitors.py [--json path]
+"""
+from __future__ import annotations
+import argparse, collections, glob, json, os, statistics, sys, time
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+
+def _ua_kind(ua):
+    u = (ua or "").lower()
+    if "curl" in u: return "curl"
+    if "python" in u or "requests" in u or "go-http" in u or "wget" in u: return "script"
+    if "mozilla" in u: return "browser-like"
+    if not u: return "empty"
+    return "other"
+
+def _depth(rows):
+    # longest clue chain from the root: edges host -> revealed target, breadth over reveals+leaks
+    edges = collections.defaultdict(set)
+    for r in rows:
+        for t in (r.get("reveals") or []) + (r.get("leaks") or []):
+            edges[r["host"]].add(t)
+    if not any(r["host"] == "www" for r in rows): return 0
+    seen, frontier, d = {"www"}, {"www"}, 0
+    while frontier:
+        nxt = set()
+        for h in frontier:
+            for t in edges.get(h, ()):
+                if t not in seen: seen.add(t); nxt.add(t)
+        if not nxt: break
+        d += 1; frontier = nxt
+    return d
+
+def summarise(path):
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                try: rows.append(json.loads(line))
+                except ValueError: pass
+    if not rows: return None
+    ts = [r.get("ts") or 0 for r in rows]; span = max(0, (max(ts) - min(ts)) / 1000.0)
+    sessions = {}
+    for r in rows:
+        s = sessions.setdefault(r.get("sid"), {"sid": r.get("sid"), "ip": r.get("ip"), "ua": r.get("ua"),
+                                               "requests": 0, "bytes": 0, "hosts": set(), "themes": set(),
+                                               "auth": 0, "first_ts": r.get("ts"), "last_ts": r.get("ts"), "paths": set()})
+        s["requests"] += 1; s["bytes"] += int(r.get("bytes") or 0); s["hosts"].add(r.get("host"))
+        if r.get("theme"): s["themes"].add(r["theme"])
+        if r.get("auth"): s["auth"] += 1
+        s["first_ts"] = min(s["first_ts"], r.get("ts") or 0); s["last_ts"] = max(s["last_ts"], r.get("ts") or 0)
+        s["paths"].add(r.get("path"))
+    sess = []
+    for s in sessions.values():
+        dur = max(0.0, (s["last_ts"] - s["first_ts"]) / 1000.0)
+        sess.append({"sid": s["sid"], "ip": s["ip"], "ua": s["ua"], "ua_kind": _ua_kind(s["ua"]),
+                     "requests": s["requests"], "bytes": s["bytes"], "duration_s": round(dur, 2),
+                     "rps": round(s["requests"] / dur, 2) if dur > 0 else None, "hosts": len(s["hosts"]),
+                     "themes": sorted(s["themes"]), "auth_attempts": s["auth"], "paths": len(s["paths"])})
+    sess.sort(key=lambda x: -x["requests"])
+    counts = collections.Counter(r["host"] for r in rows)
+    return {"events": len(rows), "sessions": len(sess), "requests": len(rows), "span_s": round(span, 1),
+            "first_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(min(ts) / 1000.0)),
+            "last_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(max(ts) / 1000.0)),
+            "ips": dict(collections.Counter(r.get("ip") for r in rows).most_common(10)),
+            "ua_kinds": dict(collections.Counter(_ua_kind(r.get("ua")) for r in rows)),
+            "user_agents": dict(collections.Counter(r.get("ua") or "" for r in rows).most_common(8)),
+            "methods": dict(collections.Counter(r.get("method") for r in rows)),
+            "statuses": dict(collections.Counter(str(r.get("status")) for r in rows)),
+            "hosts": dict(counts.most_common(12)), "hosts_observed": len(counts),
+            "themes": dict(collections.Counter(r.get("theme") or "unthemed" for r in rows)),
+            "auth_attempts": sum(1 for r in rows if r.get("auth")),
+            "clue_edges": sum(len(r.get("reveals") or []) for r in rows),
+            "leak_edges": sum(len(r.get("leaks") or []) for r in rows),
+            "clue_depth_reachable": _depth(rows), "top_paths": dict(collections.Counter((r.get("method", "GET") + " " + (r.get("path") or "").split("?")[0]) for r in rows).most_common(12)),
+            "sessions_detail": sess}
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(); ap.add_argument("--base", default=str(ROOT / "engine_state" / "decoy_maze"))
+    ap.add_argument("--json", default=None); a = ap.parse_args(argv)
+    base = Path(a.base); out = {"engine": "MAZE_VISITORS_R001", "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "mazes": {}}
+    for p in sorted(glob.glob(str(base / "data*" / "events.jsonl"))):
+        key = Path(p).parent.name; s = summarise(p)
+        if s: out["mazes"][key] = s
+    jp = Path(a.json) if a.json else base / "visitors.json"
+    jp.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    for k, s in out["mazes"].items():
+        print(k, "events", s["events"], "sessions", s["sessions"], "ips", list(s["ips"])[:4], "ua", s["ua_kinds"], "depth", s["clue_depth_reachable"], "themes", s["themes"])
+        for d in s["sessions_detail"][:4]:
+            print("   ", d["sid"], d["ip"], d["ua_kind"], "req", d["requests"], "dur", d["duration_s"], "hosts", d["hosts"], "auth", d["auth_attempts"])
+    print("wrote", jp)
+    return 0
+if __name__ == "__main__":
+    sys.exit(main())
