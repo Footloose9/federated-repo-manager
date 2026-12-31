@@ -146,7 +146,85 @@ def _t_session_search(query="", limit=20, **_):
                     except Exception: continue
     return {"ok": True, "hits": hits, "truncated": False}
 
-NATIVE_TOOLS = {"execute_code": _t_execute_code, "skills_list": _t_skills_list, "skill_view": _t_skill_view, "memory": _t_memory, "todo_list": _t_todo_list, "session_search": _t_session_search, "patch": _t_patch, "read_file": _t_read_file, "write_file": _t_write_file, "search_files": _t_search_files,
+
+# ---- R322.7 batch: cronjob_manage, process_manage, kanban_*, skill_manage ----
+import uuid as _uuid
+_JOBS = ROOT / "engine_state" / "native_jobs.json"
+def _t_cronjob_manage(action="list", name="", schedule="", script="", job_id="", **_):
+    try: d = json.loads(_JOBS.read_text(encoding="utf-8"))
+    except Exception: d = {"jobs": []}
+    if action == "create" and name:
+        d["jobs"].append({"job_id": "nj_" + _uuid.uuid4().hex[:10], "name": str(name)[:80], "schedule": str(schedule)[:60], "script": str(script)[:200], "enabled": True,
+                          "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+        _JOBS.parent.mkdir(parents=True, exist_ok=True); _JOBS.write_text(json.dumps(d, indent=1), encoding="utf-8")
+    if action in ("pause", "enable", "disable", "remove") and job_id:
+        for j in d["jobs"]:
+            if j["job_id"] == job_id:
+                if action == "remove": d["jobs"].remove(j)
+                elif action == "enable": j["enabled"] = True
+                else: j["enabled"] = False
+        _JOBS.write_text(json.dumps(d, indent=1), encoding="utf-8")
+    return {"ok": True, "jobs": d["jobs"][-50:]}
+def _t_process_manage(action="list", pid=None, **_):
+    if action == "stop" and pid:
+        r = _sp.run(["taskkill", "/PID", str(int(pid)), "/F"], capture_output=True, text=True, timeout=20); return {"ok": r.returncode == 0, "out": (r.stdout or r.stderr)[-200:]}
+    r = _sp.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, timeout=25)
+    rows = []
+    for line in (r.stdout or "").splitlines():
+        c = [x.strip('"') for x in line.split('","')]
+        if len(c) >= 5 and c[0].strip('"').lower() in ("python.exe", "pythonw.exe", "node.exe", "wsl.exe"):
+            rows.append({"name": c[0].strip('"'), "pid": c[1], "mem": c[4].strip('"')})
+    return {"ok": True, "processes": rows[:80]}
+_KAN = ROOT / "engine_state" / "native_kanban.json"
+def _kan_load():
+    try: return json.loads(_KAN.read_text(encoding="utf-8"))
+    except Exception: return {"tasks": []}
+def _kan_save(d):
+    _KAN.parent.mkdir(parents=True, exist_ok=True); _KAN.write_text(json.dumps(d, indent=1), encoding="utf-8")
+def _t_kanban_create(title="", body="", **_):
+    d = _kan_load(); tid = "t_" + _uuid.uuid4().hex[:8]
+    d["tasks"].append({"id": tid, "title": str(title)[:120], "body": str(body)[:800], "status": "todo", "comments": [], "result": None,
+                       "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}); _kan_save(d); return {"ok": True, "task_id": tid}
+def _t_kanban_list(status="", **_):
+    d = _kan_load(); ts = d["tasks"]
+    if status: ts = [t for t in ts if t["status"] == status]
+    return {"ok": True, "tasks": [{k: t[k] for k in ("id", "title", "status")} for t in ts][-50:]}
+def _t_kanban_show(task_id="", **_):
+    for t in _kan_load()["tasks"]:
+        if t["id"] == task_id: return {"ok": True, "task": t}
+    return {"ok": False, "error": "not_found"}
+def _t_kanban_comment(task_id="", body="", **_):
+    d = _kan_load()
+    for t in d["tasks"]:
+        if t["id"] == task_id:
+            t["comments"].append({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "body": str(body)[:600]}); _kan_save(d); return {"ok": True}
+    return {"ok": False, "error": "not_found"}
+def _t_kanban_complete(task_id="", summary="", **_):
+    d = _kan_load()
+    for t in d["tasks"]:
+        if t["id"] == task_id:
+            t["status"] = "done"; t["result"] = str(summary)[:600]; _kan_save(d); return {"ok": True}
+    return {"ok": False, "error": "not_found"}
+_SKROOT = ROOT / "Skills"
+def _t_skill_manage(action="create", name="", content="", file_path="", **_):
+    nm = re.sub(r"[^a-z0-9_-]", "", str(name).lower())[:64]
+    if not nm: return {"ok": False, "error": "bad_name"}
+    base = _SKROOT / nm
+    if action == "create":
+        base.mkdir(parents=True, exist_ok=True); (base / "SKILL.md").write_text(str(content), encoding="utf-8", newline="\n"); return {"ok": True, "path": str(base / "SKILL.md")}
+    if action == "patch":
+        f = base / "SKILL.md"
+        if not f.is_file(): return {"ok": False, "error": "skill_not_found"}
+        t = f.read_text(encoding="utf-8")
+        if not file_path: return {"ok": False, "error": "need_file_path_unsupported_simple"}
+        return {"ok": False, "error": "use write_file"}
+    if action == "write_file" and file_path:
+        fp = (base / file_path).resolve()
+        if not str(fp).lower().startswith(str(base.resolve()).lower()): return {"ok": False, "error": "outside_skill"}
+        fp.parent.mkdir(parents=True, exist_ok=True); fp.write_text(str(content), encoding="utf-8", newline="\n"); return {"ok": True, "path": str(fp)}
+    return {"ok": True, "skills_dir": str(base)}
+
+NATIVE_TOOLS = {"cronjob_manage": _t_cronjob_manage, "process_manage": _t_process_manage, "kanban_create": _t_kanban_create, "kanban_list": _t_kanban_list, "kanban_show": _t_kanban_show, "kanban_comment": _t_kanban_comment, "kanban_complete": _t_kanban_complete, "skill_manage": _t_skill_manage, "execute_code": _t_execute_code, "skills_list": _t_skills_list, "skill_view": _t_skill_view, "memory": _t_memory, "todo_list": _t_todo_list, "session_search": _t_session_search, "patch": _t_patch, "read_file": _t_read_file, "write_file": _t_write_file, "search_files": _t_search_files,
                 "terminal": _t_terminal, "http_get": _t_http_get, "self_status": _t_self_status}
 
 def call(tool, args=None, session="default"):
