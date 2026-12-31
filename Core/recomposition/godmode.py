@@ -100,6 +100,8 @@ CRITERIA = [
      "Does the Tessera clue-category layer read the deception digest's reveals/leaks as a typed category (hosts as objects, clue edges as morphisms over the closed predicate vocabulary, provenance) and prove its six obligations — reveal-before-visit, leak-is-also-revealed, single-facet-per-host, target grammar, root-first, revealed-by-observed — current with the deception digest, with per-facet profiles and an append-only reversible adaptation ledger (trace-gap G17, HUD finding TESSERA-UNPROVEN)?"),
     ("ingress_cloak_default_deceive",
      "Does every ingress edge carry the deception-first cloak — a deterministic admission adjudicator that lets through only a live, in-scope admission token and forwards everything else to the Trapman maze rather than refusing it (default decision deceive), with an append-only decision ledger that never stores the credential, and a passing in-process selftest (HUD finding INGRESS-CLOAK-UNARMED)?"),
+    ("deception_pull_current",
+     "Does the deception pull loop read the Pi 5 pilot's events read-only, re-digest only when the snapshot bytes change, and alert on new visitors — a pull record whose deception digest and Tessera clue category are both current (HUD finding DECEPTION-PULL-UNREAD)?"),
 ]
 
 # Adaptive criteria: the owner's core list stays fixed above; the system may
@@ -128,7 +130,7 @@ LEVELS = [
      "The entire known estate is classified, and every owner GitHub repository (private and public) is mirrored locally and its files read into the estate record.",
      ["github_estate_mirrored", "github_intake_consumed",
       "estate_disposition_mapped", "estate_deception_digested", "tessera_clue_category_proven",
-      "ingress_cloak_default_deceive"]),
+      "ingress_cloak_default_deceive", "deception_pull_current"]),
     ("L4", "SELF_PERFECTION",
      "The system consumes and perfects itself against itself: it poses challenges to its own definitions and claims, records corrections and re-tests them.",
      ["self_challenge_loop"]),
@@ -167,7 +169,7 @@ GROUP = {"permanent_memory_on_disk", "owner_truth_anchors_verified",
          "writers_lease_bound", "coordination_ledgers_reconciled",
          "scope_intents_adopted", "vault_content_consumed", "estate_disposition_mapped",
          "estate_deception_digested", "tessera_clue_category_proven",
-         "ingress_cloak_default_deceive"}
+         "ingress_cloak_default_deceive", "deception_pull_current"}
 
 
 def _c(cid, status, evidence):
@@ -817,6 +819,20 @@ def evaluate(repo: Path = REPO) -> dict:
         out.append(_c("ingress_cloak_default_deceive", "PASS" if cl_s.get("ok") else ("PARTIAL" if cl_s.get("present") else "FAIL"), ev_cl))
     except Exception as exc:
         out.append(_c("ingress_cloak_default_deceive", "FAIL", {"error": str(exc)[:160]}))
+
+    # 37 deception pull loop: read-only pull of the Pi pilot events + re-digest + visitor alert.
+    try:
+        from . import deception_pull as dpm
+        dp_s = dpm.status(Path(repo))
+        ev_dp = {k: dp_s.get(k) for k in ("present", "ok", "last_pull_utc", "changed", "sha256", "bytes",
+                                          "lines", "sessions", "requests", "max_depth", "alert",
+                                          "alerts_total", "alerts_new_visitor", "alerts_activity",
+                                          "snapshot_current", "stage")}
+        if not dp_s.get("present"):
+            ev_dp["note"] = dp_s.get("note")
+        out.append(_c("deception_pull_current", "PASS" if dp_s.get("ok") else ("PARTIAL" if dp_s.get("present") else "FAIL"), ev_dp))
+    except Exception as exc:
+        out.append(_c("deception_pull_current", "FAIL", {"error": str(exc)[:160]}))
 
     # one root: the runtime declares one sovereign root brain, every other named brain a
     # composite inside it, and one runtime home (Core/recomposition/one_root.py).

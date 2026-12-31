@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 from Core.archaeology.ledger import Ledger
-from Core.recomposition import (anchors, answer_check, authority, brains, cloak, consume, deception, estate_census, estate_disposition, github_digest, github_estate, github_intake, godmode, lexicon,
+from Core.recomposition import (anchors, answer_check, authority, brains, cloak, consume, deception, deception_pull, estate_census, estate_disposition, github_digest, github_estate, github_intake, godmode, lexicon,
                                 local_bridge, loop, math_bridge, one_root, physics_bridge, proof, reclaim, scope_intents, self_challenge, steward, trace_gap, scm_sync, suite, tessera, weave, weave_views)
 
 
@@ -214,6 +214,8 @@ def main(argv=None) -> int:
     p_ck.add_argument("--scope", default="ingress:local")
     p_ck.add_argument("--ttl-seconds", type=float, default=86400)
     p_ck.add_argument("--id", default="")
+    p_dp = sub.add_parser("deception-pull", help="read-only pull of the Pi pilot events: re-digest + visitor alert")
+    p_dp.add_argument("--action", choices=("status", "run", "alerts"), default="status")
     args = ap.parse_args(argv)
 
     if args.cmd == "github-digest":
@@ -293,6 +295,17 @@ def main(argv=None) -> int:
                                     for a in st.get("admissions", [])]})
             return 0
         _print(cloak.status())
+        return 0
+    if args.cmd == "deception-pull":
+        if args.action == "run":
+            d = deception_pull.pull()
+            _print({k: d.get(k) for k in ("engine", "ok", "stage", "ts_utc", "changed", "sha256_after",
+                                           "bytes", "lines", "before", "after", "alert", "deception", "tessera")})
+            return 0 if d.get("ok") else 1
+        if args.action == "alerts":
+            _print({"alerts": deception_pull.alerts()})
+            return 0
+        _print(deception_pull.status())
         return 0
     if args.cmd == "frontier":
         from Core.recomposition import frontier as fr
