@@ -89,6 +89,36 @@ class HiveCycleTests(unittest.TestCase):
         self.assertEqual(reg["status"], "PASS")
         self.assertEqual(reg["worker_count"], 4)
 
+    def test_registry_provider_runs_cycle_end_to_end(self):
+        import sys as _sys
+        adapter = Path(self.tmp.name) / "adapter.py"
+        adapter.write_text(
+            "import json,sys\n"
+            "req=json.loads(sys.stdin.buffer.read().decode('utf-8'))\n"
+            "refs=sorted({s for item in req.get('context',{}).get('items',[]) for s in item.get('source_ids',[])})\n"
+            "out={'schema':'PB_JSON_STDIO_PROVIDER_RESPONSE_V1','status':'PASS','answer':'configured-provider-ok',"
+            "'provenance_refs':refs,'model_metadata':{'adapter':'test'}}\n"
+            "sys.stdout.write(json.dumps(out))\n", encoding="utf-8")
+        from Core.coordination.provider_connection_manager import (
+            build_provider_connection, upsert_provider)
+        reg = Path(self.tmp.name) / "providers.json"
+        ref = f'"{_sys.executable}" "{adapter.as_posix()}"'
+        entry = build_provider_connection(provider_id="provider:test", kind="STDIO_ADAPTER",
+                                          display_name="Test Provider", endpoint_ref=ref,
+                                          secret_ref=None, budget_policy={}, enabled=True)
+        self.assertEqual(upsert_provider(reg, entry=entry)["status"], "PASS")
+        built = hc.provider_from_registry(reg)
+        self.assertEqual(built["status"], "PASS", built)
+        out = hc.run_cycle(self.es, hive_id="H1", cycle_id="C1", current_main_ref="main@t1",
+                           domain_id="alpha", projection=_projection(),
+                           provider=built["provider"], now_utc=self.now)
+        self.assertEqual(out["status"], "PASS", out.get("results"))
+        self.assertEqual(out["returned"], 2)
+        self.assertEqual(bm.get(self.es, self.a)["current_stage"], "COMPLETE")
+        missing = hc.provider_from_registry(Path(self.tmp.name) / "nope.json")
+        self.assertIn(missing["reason"], ("PROVIDER_REGISTRY_UNREADABLE",
+                                          "NO_ENABLED_CONFIGURED_PROVIDER"))
+
 
 if __name__ == "__main__":
     unittest.main()

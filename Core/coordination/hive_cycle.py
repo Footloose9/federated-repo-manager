@@ -22,7 +22,9 @@ authority_effect: NONE — execution results only, no authority granted.
 """
 from __future__ import annotations
 
+import shlex
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from . import batons as bm
 from . import coordinator_leases as cl
@@ -189,3 +191,34 @@ def run_cycle(es_or_repo, *, hive_id: str, cycle_id: str, current_main_ref: str,
         out["results"].append(row)
     out["status"] = "PASS" if (failed == 0 and len(out["results"]) == len(capsules)) else "PARTIAL"
     return out
+
+
+def provider_from_registry(registry_path, *, provider_id: str | None = None,
+                           command_resolver=None, secret_resolver=None,
+                           policy=None) -> dict:
+    """Build a JsonStdioProvider from the ported provider connection registry (S6).
+
+    Uses the verbatim ``_select_provider_entry`` / ``_build_stdio_provider`` from the
+    ported ``configured_hive_provider``.  Default ``command_resolver`` splits the entry's
+    ``endpoint_ref`` with shlex (so endpoint_ref is the adapter command line).  Secrets are
+    resolved only inside the adapter boundary (never returned here).
+    """
+    from . import configured_hive_provider as chp
+    from . import provider_connection_manager as pcm
+    try:
+        registry = pcm.load_registry(Path(registry_path))
+    except Exception as exc:
+        return {"status": "FAIL_CLOSED", "reason": "PROVIDER_REGISTRY_UNREADABLE",
+                "error": type(exc).__name__}
+    sel = chp._select_provider_entry(registry, provider_id=provider_id)
+    if sel.get("status") != "PASS":
+        return sel
+    pol = policy or chp.ProviderExecutionPolicy()
+    resolver = command_resolver or (lambda ref: shlex.split(ref))
+    built = chp._build_stdio_provider(sel["entry"], policy=pol, command_resolver=resolver,
+                                      secret_resolver=secret_resolver)
+    if built.get("status") != "PASS":
+        return built
+    return {"status": "PASS", "provider": built["provider"],
+            "provider_id": built.get("provider_id"), "provider_kind": built.get("provider_kind"),
+            "authority_effect": "NONE"}

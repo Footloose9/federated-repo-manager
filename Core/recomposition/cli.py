@@ -191,7 +191,10 @@ def main(argv=None) -> int:
     p_hv.add_argument("--domain", default="FABRICA_ULTIMA")
     p_hv.add_argument("--grant", action="append", default=None, help="granted authority prerequisite; repeatable")
     p_hv.add_argument("--max-slots", type=int, default=None)
-    p_hv.add_argument("--provider", default="echo", help="run-cycle provider (only 'echo' is wired so far)")
+    p_hv.add_argument("--provider", default="echo", choices=("echo", "registry"),
+                      help="run-cycle provider: echo (deterministic) or registry (provider connection registry)")
+    p_hv.add_argument("--registry", default="", help="registry JSON path for --provider registry")
+    p_hv.add_argument("--provider-id", default="", help="registry provider_id (default: the single enabled one)")
     p_hv.add_argument("--dry-run", action="store_true")
     p_ed = sub.add_parser("estate-disposition", help="record one disposition for every estate census item (mirror/cache/restricted/knowledge/...)")
     p_ed.add_argument("--action", choices=("status", "run"), default="status")
@@ -242,19 +245,26 @@ def main(argv=None) -> int:
             if not args.main_ref:
                 _print({"status": "FAIL_CLOSED", "reason": "MAIN_REF_REQUIRED"})
                 return 1
-            if args.provider != "echo":
-                _print({"status": "FAIL_CLOSED", "reason": "PROVIDER_UNSUPPORTED",
-                        "detail": "only the deterministic echo provider is wired to the CLI so far"})
-                return 1
             from Core.coordination import hive_cycle
             from Core.coordination.worker_interface import EchoProvider
             import time as _time
+            provider = EchoProvider()
+            if args.provider == "registry":
+                if not args.registry:
+                    _print({"status": "FAIL_CLOSED", "reason": "REGISTRY_PATH_REQUIRED"})
+                    return 1
+                built = hive_cycle.provider_from_registry(
+                    args.registry, provider_id=args.provider_id or None)
+                if built.get("status") != "PASS":
+                    _print(built)
+                    return 1
+                provider = built["provider"]
             res = hive_cycle.run_cycle(
                 es, hive_id=args.hive_id,
                 cycle_id=args.cycle_id or _time.strftime("cycle-%Y%m%dT%H%M%SZ", _time.gmtime()),
                 current_main_ref=args.main_ref, domain_id=args.domain,
                 granted_capabilities=args.grant or [], max_active_slots=args.max_slots,
-                provider=EchoProvider(), dry_run=args.dry_run)
+                provider=provider, dry_run=args.dry_run)
             _print(res)
             return 1 if res.get("status") == "FAIL_CLOSED" else 0
         if args.action == "plan-estate":

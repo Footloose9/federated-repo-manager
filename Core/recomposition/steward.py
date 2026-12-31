@@ -496,6 +496,33 @@ def _driver_lock(repo: Path):
     return lock if lock.acquire() else None
 
 
+def _batons():
+    from . import steward_batons
+    return steward_batons
+
+
+def _baton_claim(repo, action: str, evidence: dict):
+    """Materialise the need as a work baton (best effort; the pid gate stays authoritative)."""
+    try:
+        return _batons().claim(repo, action, evidence)
+    except Exception as exc:
+        return {"ok": False, "reason": f"baton_error:{type(exc).__name__}"}
+
+
+def _baton_settle(repo, action: str, rc: int, evidence: dict, seq: int):
+    try:
+        return _batons().settle(repo, action, rc, evidence, seq=seq)
+    except Exception as exc:
+        return {"ok": False, "reason": f"baton_error:{type(exc).__name__}"}
+
+
+def _baton_reconcile(repo, needs):
+    try:
+        return _batons().reconcile(repo, needs)
+    except Exception as exc:
+        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:120], "changes": []}
+
+
 def _run_estate_script(script: str, extra: list[str], repo: Path, timeout: int) -> int:
     """Run an engine_state script with the same env/timeout contract as the CLI actions."""
     try:
@@ -550,13 +577,21 @@ def step(repo=None, executor=None):
     if backoff_s is not None:
         return {"engine": ENGINE, "acted": None, "action": a, "backoff_s": backoff_s,
                 "needs_before": [n["action"] for n in needs], "escalations": escs}
+    ev0 = needs[0].get("evidence") or {}
+    b_claim = _baton_claim(repo, a, ev0)
     argv = _action_argv(a, repo)
     rc = executor(a, argv, repo)
     rows = _read_log(repo)
     seq = len(rows) + 1
+    b_settle = _baton_settle(repo, a, rc, ev0, seq)
     rec = {"kind": "steward_action", "seq": seq, "engine": ENGINE, "action": a,
            "argv": argv, "rc": rc, "ok": rc == 0,
-           "before": needs[0]["evidence"], "ts": _now(), "authority_effect": "NONE"}
+           "before": needs[0]["evidence"], "ts": _now(), "authority_effect": "NONE",
+           "baton": {"claim": {k: b_claim.get(k) for k in ("ok", "baton_id", "reused", "activated",
+                                                          "opened", "reason") if b_claim.get(k) is not None},
+                     "settle": {k: b_settle.get(k) for k in ("ok", "baton_id", "return",
+                                                            "checkpoint", "reason")
+                                if b_settle.get(k) is not None}}}
     _append_log(repo, rec)
     return {"engine": ENGINE, "acted": rec, "needs_before": [n["action"] for n in needs],
             "escalations": escs}
@@ -586,6 +621,7 @@ def run(repo=None, max_steps: int | None = None, executor=None):
     same_action_streak = 0
     needs_before_count = None
     try:
+        _baton_reconcile(repo, _needs(repo)[0])
         while max_steps is None or len(done) < max(0, int(max_steps)):
             needs_before, escs_before = _needs(repo)
             if needs_before_count is None:
@@ -635,6 +671,7 @@ def run(repo=None, max_steps: int | None = None, executor=None):
         if lock is not None:
             lock.release()
     needs, escs = _needs(repo)
+    baton_reconcile = _baton_reconcile(repo, needs)
     if guard_escalations:
         escs = list(escs) + guard_escalations
     if needs and stop_reason is None and max_steps is not None and len(done) >= max(0, int(max_steps)):
@@ -647,7 +684,9 @@ def run(repo=None, max_steps: int | None = None, executor=None):
                "potential": {"needs_before": needs_before_count if needs_before_count is not None else 0,
                              "needs_after": len(needs)},
                "needs_after": [n["action"] for n in needs],
-               "escalations": escs, "stop_reason": stop_reason, "authority_effect": "NONE"}
+               "escalations": escs, "stop_reason": stop_reason,
+               "baton_changes": len(baton_reconcile.get("changes") or []),
+               "authority_effect": "NONE"}
     _append_log(repo, summary)
     snap = {"engine": ENGINE, "kind": "steward", "ts": _now(), "signature": sig,
             "converged": not needs, "needs": needs, "escalations": escs,
@@ -660,6 +699,7 @@ def run(repo=None, max_steps: int | None = None, executor=None):
             "needs_after": [n["action"] for n in needs], "escalations": escs,
             "stop_reason": stop_reason, "actions_ok": snap["actions_ok"],
             "actions_failed": snap["actions_failed"], "digest": snap["digest"],
+            "baton_changes": len(baton_reconcile.get("changes") or []),
             "authority_effect": "NONE"}
 
 
