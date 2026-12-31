@@ -21,7 +21,7 @@ def _discover(router):
     return None
 
 def renew(ext_port=8080, int_ip="192.168.40.113", int_port=18091, lease=604800,
-          desc="fu-cloat-nipio", router="192.168.40.1", timeout=6):
+          desc="fu-cloat-nipio", router="192.168.40.1", timeout=6, proto="TCP"):
     loc = _discover(router)
     if not loc: return {"ok": False, "stage": "ssdp", "error": "no SSDP answer"}
     desc_doc = urllib.request.urlopen(loc, timeout=timeout).read().decode("utf-8", "replace")
@@ -41,11 +41,11 @@ def renew(ext_port=8080, int_ip="192.168.40.113", int_port=18091, lease=604800,
         req = urllib.request.Request(ctl, data=env.encode(), headers={"Content-Type": 'text/xml; charset="utf-8"', "SOAPAction": '"%s#%s"' % (st, action)})
         return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
     ext = re.search(r"<NewExternalIPAddress>([^<]*)", soap("GetExternalIPAddress"))
-    add = soap("AddPortMapping", "<NewRemoteHost></NewRemoteHost><NewExternalPort>%d</NewExternalPort><NewProtocol>TCP</NewProtocol>"
+    add = soap("AddPortMapping", "<NewRemoteHost></NewRemoteHost><NewExternalPort>%d</NewExternalPort><NewProtocol>%s</NewProtocol>"
                "<NewInternalPort>%d</NewInternalPort><NewInternalClient>%s</NewInternalClient><NewEnabled>1</NewEnabled>"
                "<NewPortMappingDescription>%s</NewPortMappingDescription><NewLeaseDuration>%d</NewLeaseDuration>"
-               % (ext_port, int_port, int_ip, desc, lease))
-    spec = soap("GetSpecificPortMappingEntry", "<NewRemoteHost></NewRemoteHost><NewExternalPort>%d</NewExternalPort><NewProtocol>TCP</NewProtocol>" % ext_port)
+               % (ext_port, proto, int_port, int_ip, desc, lease))
+    spec = soap("GetSpecificPortMappingEntry", "<NewRemoteHost></NewRemoteHost><NewExternalPort>%d</NewExternalPort><NewProtocol>%s</NewProtocol>" % (ext_port, proto))
     entry = {k: v for k, v in re.findall(r"<New(\w+)>([^<]*)</New\1>", spec)}
     ok = ("AddPortMappingResponse" in add or not add.strip()) and entry.get("InternalPort") == str(int_port)
     return {"ok": bool(ok), "external_ip": ext.group(1) if ext else None, "external_port": ext_port,
@@ -58,5 +58,10 @@ if __name__ == "__main__":
     ap.add_argument("--int-ip", default="192.168.40.113"); ap.add_argument("--int-port", type=int, default=18091)
     ap.add_argument("--lease", type=int, default=604800); ap.add_argument("--desc", default="fu-cloat-nipio")
     ap.add_argument("--router", default="192.168.40.1"); a = ap.parse_args()
-    r = renew(a.ext_port, a.int_ip, a.int_port, a.lease, a.desc, a.router)
-    print(json.dumps(r)); sys.exit(0 if r.get("ok") else 1)
+    r1 = renew(a.ext_port, a.int_ip, a.int_port, a.lease, a.desc, a.router, proto="TCP")
+    try:
+        r2 = renew(4242, "192.168.40.41", 4242, a.lease, "fu-nebula-lighthouse", a.router, proto="UDP")
+    except Exception as exc:  # this gateway answers 718 ConflictInMappingEntry for UDP mappings
+        r2 = {"ok": False, "stage": "udp_unsupported_by_gateway", "error": "%s: %s" % (type(exc).__name__, str(exc)[:80])}
+    print(json.dumps({"web_cloak": r1, "nebula_lighthouse_udp": r2}))
+    sys.exit(0 if r1.get("ok") else 1)
