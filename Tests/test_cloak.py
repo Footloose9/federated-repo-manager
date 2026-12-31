@@ -190,7 +190,7 @@ class _Recorder(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(out)
 
-    do_GET = do_POST = do_PUT = do_HEAD = _h
+    do_GET = do_POST = do_PUT = do_HEAD = do_DELETE = do_PROPFIND = do_TRACE = do_PATCH = _h
 
 
 class Proxy(unittest.TestCase):
@@ -299,6 +299,31 @@ class Proxy(unittest.TestCase):
         raw = (self.root / "engine_state" / ck.LEDGER_NAME).read_text(encoding="utf-8")
         self.assertNotIn(self.good["token"], raw)
         self.assertNotIn("secret", raw)
+
+
+    def test_unknown_method_forwarded_not_501(self):
+        st, data = self.call("PROPFIND", "/dav", "evil.example.com")
+        self.assertEqual(st, 200)
+        self.assertIn("Tarnwick maze", data)
+        self.assertEqual(self.maze.seen[0]["method"], "PROPFIND")
+
+    def test_edge_headers_http11_no_python_fingerprint(self):
+        import socket
+        s = socket.create_connection(("127.0.0.1", self.port), timeout=10)
+        s.sendall(b"GET / HTTP/1.1\r\nHost: evil.example.com\r\nConnection: close\r\n\r\n")
+        buf = b""
+        while True:
+            ch = s.recv(4096)
+            if not ch:
+                break
+            buf += ch
+        s.close()
+        head = buf.split(b"\r\n\r\n", 1)[0]
+        self.assertTrue(head.startswith(b"HTTP/1.1 200"), head[:40])
+        # the fake maze (a BaseHTTP test server) contributes one Server/Date; the cloak must add none
+        self.assertEqual(head.lower().count(b"\r\nserver:"), 1)
+        self.assertEqual(head.lower().count(b"\r\ndate:"), 1)
+        self.assertEqual(head.count(b"Server: BaseHTTP"), 1)
 
 
 class Wiring(unittest.TestCase):
