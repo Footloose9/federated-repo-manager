@@ -60,8 +60,12 @@ if __name__ == "__main__":
     ap.add_argument("--router", default="192.168.40.1"); a = ap.parse_args()
     r1 = renew(a.ext_port, a.int_ip, a.int_port, a.lease, a.desc, a.router, proto="TCP")
     try:
+        r1b = renew(443, a.int_ip, 443, a.lease, "fu-https-cloak", a.router, proto="TCP")
+    except Exception as exc:
+        r1b = {"ok": False, "error": "%s: %s" % (type(exc).__name__, str(exc)[:80])}
+    try:
         r2 = renew(4242, "192.168.40.41", 4242, a.lease, "fu-nebula-lighthouse", a.router, proto="UDP")
     except Exception as exc:  # this gateway answers 718 ConflictInMappingEntry for UDP mappings
         r2 = {"ok": False, "stage": "udp_unsupported_by_gateway", "error": "%s: %s" % (type(exc).__name__, str(exc)[:80])}
-    print(json.dumps({"web_cloak": r1, "nebula_lighthouse_udp": r2}))
-    sys.exit(0 if r1.get("ok") else 1)
+    print(json.dumps({"web_cloak": r1, "https_cloak_443": r1b, "nebula_lighthouse_udp": r2}))
+    sys.exit(0 if (r1.get("ok") and r1b.get("ok")) else 1)

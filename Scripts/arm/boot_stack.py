@@ -53,6 +53,7 @@ def ensure():
         (18188, {"TRAP_PORT": "18188", "TRAP_DOMAIN": "the-launchpad.tail0e10a8.ts.net", "TRAP_SCHEME": "https", "TRAP_PUBLIC_PORT": "8443", "DASH_PORT": "19092", "TRAP_DATA_DIR": str(M / "data_funnel_v2")}),
         (18189, {"TRAP_PORT": "18189", "TRAP_DOMAIN": "70.105.227.18.nip.io", "TRAP_SCHEME": "http", "TRAP_PUBLIC_PORT": "8080", "DASH_PORT": "19091", "TRAP_DATA_DIR": str(M / "data_nipio_v2")}),
         (18190, {"TRAP_PORT": "18190", "TRAP_DOMAIN": "decoy.lan", "TRAP_SCHEME": "http", "TRAP_PUBLIC_PORT": "18092", "DASH_PORT": "0", "TRAP_DATA_DIR": str(M / "data_lan_v2")}),
+        (18191, {"TRAP_PORT": "18191", "TRAP_DOMAIN": "ubiquityforge.duckdns.org", "TRAP_SCHEME": "https", "TRAP_PUBLIC_PORT": "443", "DASH_PORT": "0", "TRAP_DATA_DIR": str(M / "data_duckdns_v2")}),
     ]
     for port, extra in mazes:
         if not port_up(port):
@@ -62,6 +63,7 @@ def ensure():
         (18090, ["--maze", "127.0.0.1:18188", "--maze-domain", "the-launchpad.tail0e10a8.ts.net", "--ingress", "ingress:funnel", "--listen", "127.0.0.1:18090"]),
         (18091, ["--maze", "127.0.0.1:18189", "--maze-domain", "70.105.227.18.nip.io", "--ingress", "ingress:nipio", "--listen", "0.0.0.0:18091"]),
         (18092, ["--maze", "127.0.0.1:18190", "--maze-domain", "decoy.lan", "--ingress", "ingress:lan", "--listen", "0.0.0.0:18092"]),
+        (18093, ["--maze", "127.0.0.1:18191", "--maze-domain", "ubiquityforge.duckdns.org", "--ingress", "ingress:duckdns", "--listen", "127.0.0.1:18093"]),
     ]
     for port, args in cloaks:
         if not port_up(port):
@@ -72,6 +74,8 @@ def ensure():
                log=str(LOGS / "nebula_wsl.log")); started.append("nebula:peer")
     if not hook_alive():
         _popen([PYW, "-B", str(ROOT / "Scripts" / "witness_event_hook.py")], log=str(LOGS / "witness_hook.log"), cwd=str(ROOT)); started.append("witness_hook")
+    if not port_up(443):
+        _popen([PYW, "-B", str(ROOT / "Scripts" / "arm" / "tls_front.py")], log=str(LOGS / "tls_front.log"), cwd=str(ROOT)); started.append("tls_front:443")
     if not pulse_up():
         _popen([PYW, "-B", "-m", "Core.recomposition.event_pulse"], log=str(LOGS / "event_pulse.log"), cwd=str(ROOT)); started.append("event_pulse")
     time.sleep(2.5)
@@ -80,9 +84,9 @@ def ensure():
 def status_now(started=None):
     st = {"ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
           "mazes": {str(p): port_up(p) for p in (18188, 18189, 18190)},
-          "cloaks": {str(p): port_up(p) for p in (18090, 18091, 18092)},
+          "cloaks": {str(p): port_up(p) for p in (18090, 18091, 18092, 18093)}, "tls_front": port_up(443),
           "wsl_nebula_peer": wsl_nebula_up(), "witness_hook": hook_alive(), "event_pulse": pulse_up(), "started": started or []}
-    st["all_up"] = all(st["mazes"].values()) and all(st["cloaks"].values()) and st["wsl_nebula_peer"] and st["witness_hook"] and st["event_pulse"]
+    st["all_up"] = all(st["mazes"].values()) and all(st["cloaks"].values()) and st["tls_front"] and st["wsl_nebula_peer"] and st["witness_hook"] and st["event_pulse"]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(st, indent=1), encoding="utf-8")
     return st
