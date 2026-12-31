@@ -80,6 +80,20 @@ def summarise(path):
             "clue_depth_reachable": _depth(rows), "top_paths": dict(collections.Counter((r.get("method", "GET") + " " + (r.get("path") or "").split("?")[0]) for r in rows).most_common(12)),
             "sessions_detail": sess}
 
+def _learned_summary(L):
+    """Trapman's own learned report (techniques/tools/wanted/traces/flaws/puzzles/baits) -> compact."""
+    if not isinstance(L, dict): return None
+    def top(lst, n=8):
+        lst = lst if isinstance(lst, list) else []
+        return [{k: e.get(k) for k in ("name", "count", "sessions") if k in e} for e in lst[:n]]
+    return {"techniques": top(L.get("techniques")), "tools": top(L.get("tools")), "wanted": top(L.get("wanted")),
+            "traces": top(L.get("traces")), "baits": top(L.get("baits")),
+            "flaws_touched": [e.get("name") for e in (L.get("flaws") or []) if (e.get("count") or 0) > 0][:20],
+            "puzzles_touched": [e.get("name") for e in (L.get("puzzles") or []) if (e.get("try") or 0) + (e.get("open") or 0) + (e.get("solved") or 0) > 0][:20],
+            "counts": {"techniques": len(L.get("techniques") or []), "tools": len(L.get("tools") or []),
+                       "wanted": len(L.get("wanted") or []), "traces": len(L.get("traces") or []),
+                       "baits": len(L.get("baits") or []), "flaws": len(L.get("flaws") or []), "puzzles": len(L.get("puzzles") or [])}}
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--base", default=str(ROOT / "engine_state" / "decoy_maze"))
     ap.add_argument("--json", default=None); a = ap.parse_args(argv)
@@ -87,10 +101,20 @@ def main(argv=None):
     for p in sorted(glob.glob(str(base / "data*" / "events.jsonl"))):
         key = Path(p).parent.name; s = summarise(p)
         if s: out["mazes"][key] = s
+    for k, s in out["mazes"].items():
+        lname = k[5:].replace("_v2", "") if k.startswith("data_") else k
+        lp = base / ("learned_%s.json" % lname)
+        if lp.is_file():
+            try:
+                s["learned"] = _learned_summary(json.loads(lp.read_text(encoding="utf-8")).get("learned"))
+            except ValueError:
+                pass
     jp = Path(a.json) if a.json else base / "visitors.json"
     jp.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     for k, s in out["mazes"].items():
         print(k, "events", s["events"], "sessions", s["sessions"], "ips", list(s["ips"])[:4], "ua", s["ua_kinds"], "depth", s["clue_depth_reachable"], "themes", s["themes"])
+        if s.get("learned"):
+            lr = s["learned"]; print("   learned", "tools", [t.get("name") for t in lr["tools"]], "techniques", [t.get("name") for t in lr["techniques"]], "wanted", [t.get("name") for t in lr["wanted"]], "flaws_touched", len(lr["flaws_touched"]))
         for d in s["sessions_detail"][:4]:
             print("   ", d["sid"], d["ip"], d["ua_kind"], "req", d["requests"], "dur", d["duration_s"], "hosts", d["hosts"], "auth", d["auth_attempts"])
     print("wrote", jp)
