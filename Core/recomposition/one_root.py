@@ -364,10 +364,16 @@ def _checks(base: Path, root: dict, composite: list, inner: dict, families: list
     )
     artifacts_ok = bool(all((one_runtime.get("artifacts") or {}).values()))
     weave_ok = bool(wst.get("present") and wst.get("fresh") and wst.get("ok"))
+    try:
+        from . import brains as brm
+        woven_ok = bool(brm.woven(base).get("ok"))
+    except Exception:
+        woven_ok = False
     return {
         "one_sovereign_root": one_sovereign,
         "composite_brains_under_root": composite_ok,
         "composite_brain_modules_in_tree": modules_ok,
+        "composite_brains_in_weave": woven_ok,
         "inner_weaves_under_root": inner_ok,
         "location_families_of_one_root": families_ok,
         "one_state_home": home_ok,

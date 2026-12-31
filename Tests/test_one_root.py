@@ -4,6 +4,7 @@ Pure unit tests over a synthetic repo root: no live estate, no network. They pin
 single-root contract — one sovereign root, composite brains inside it, census labels
 classified as locations of the one root — and its wiring into godmode / trace-gap / steward.
 """
+import hashlib
 import json
 import sqlite3
 import tempfile
@@ -35,7 +36,6 @@ WEAVE_DOC = {
 def _write_repo(base: Path) -> None:
     es = base / "engine_state"
     es.mkdir(parents=True)
-    (es / "fabrica_ultima_weave.json").write_text(json.dumps(WEAVE_DOC), encoding="utf-8")
     (es / "weave_runtime.json").write_text(
         json.dumps({"digest": "d" * 64, "cycle": 7}), encoding="utf-8")
     (es / "self_drive_status.json").write_text(json.dumps({
@@ -48,10 +48,26 @@ def _write_repo(base: Path) -> None:
         p = base / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("{}", encoding="utf-8")
+    # Brains + catalogs + the woven projection: the one-root checks require the
+    # composite brains to be declared in-tree and woven into the one-OS weave (L1B).
+    weave_doc = json.loads(json.dumps(WEAVE_DOC))
+    weave_doc["one_operating_system"] = {"layers": []}
+    woven_brains = []
     for brain_id in ("project_brain", "blueprint_genesis", "root_brain_work"):
         p = base / "Brains" / f"{brain_id}.py"
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("", encoding="utf-8")
+        cat = base / "Brains" / "catalogs" / f"{brain_id}.json"
+        cat.parent.mkdir(parents=True, exist_ok=True)
+        cat.write_text(json.dumps({"brain": {"id": brain_id}, "materialized_count": 1}),
+                       encoding="utf-8")
+        weave_doc["threads"][f"brain.{brain_id}"] = {"id": f"brain.{brain_id}", "kind": "brain"}
+        woven_brains.append({"id": brain_id,
+                             "catalog_sha256": hashlib.sha256(cat.read_bytes()).hexdigest()})
+    weave_doc["composite_brains"] = {"count": len(woven_brains), "brains": woven_brains}
+    weave_doc["one_operating_system"]["layers"].append(
+        {"id": "L1B", "thread_count": len(woven_brains)})
+    (es / "fabrica_ultima_weave.json").write_text(json.dumps(weave_doc), encoding="utf-8")
     db = es / "archaeology_ledger.db"
     conn = sqlite3.connect(db)
     conn.execute("CREATE TABLE occurrence (id INTEGER PRIMARY KEY AUTOINCREMENT, "

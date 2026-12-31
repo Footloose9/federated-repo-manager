@@ -19,8 +19,10 @@ RootBrainLocalGit — is not copied, only the declared artifact sets.
 catalogs, the derived snapshot ``engine_state/composite_brains.json`` and the append-only
 ``engine_state/composite_brains_log.jsonl``. ``status`` re-reads the sources, re-hashes
 the copies and re-binds to the one_root digest; the benchmark criterion
-``composite_brains_consolidated`` reads it. authority_effect: NONE — nothing outside the
-repo is written; SPARTAN_300_AGENTS.md governs.
+``composite_brains_consolidated`` reads it. ``woven`` checks the one-OS weave projection
+(``engine_state/fabrica_ultima_weave.json``, layer L1B, ``brain.*`` threads) against the
+same registry and catalogs; the benchmark criterion ``composite_brains_in_weave`` reads it.
+authority_effect: NONE — nothing outside the repo is written; SPARTAN_300_AGENTS.md governs.
 """
 from __future__ import annotations
 
@@ -35,6 +37,8 @@ from Brains import BRAINS
 from Brains._model import ROOT_ID, enumerate_set, norm
 
 ENGINE = "COMPOSITE_BRAINS_CONSOLIDATION_R001"
+# The weave-side projection of the same registry (the one-OS view of the brains).
+WOVEN_ENGINE = "COMPOSITE_BRAINS_IN_WEAVE_R001"
 SCHEMA = "fu_composite_brains_v1"
 CATALOG_SCHEMA = "fu_brain_catalog_v1"
 SNAP_NAME = "composite_brains.json"
@@ -283,4 +287,52 @@ def verify(base=None, specs=None) -> dict:
                                                            and snap.get("one_root_digest") == ev["one_root_digest"]),
         "ok": ev["ok"], "checks": ev["checks"], "digest": ev["digest"],
         "recorded_digest": snap.get("digest"), "counts": ev["counts"],
+    }
+
+
+def woven(base=None, specs=None) -> dict:
+    """Is the composite-brain registry woven into the one-OS weave projection?
+
+    Reads the weave document (built by ``engine_state/weave_build.py`` from the Brains/
+    catalogs) and compares it with the registry and the catalog bytes on disk: every
+    brain present with its current catalog sha, its module a ``brain.*`` thread, and the
+    L1B composite-brains layer present. Read-only.
+    """
+    base = Path(base) if base else REPO
+    specs = tuple(specs) if specs is not None else BRAINS
+    wj = _load(base / "engine_state" / "fabrica_ultima_weave.json")
+    cb = wj.get("composite_brains") or {}
+    rows = {b.get("id"): b for b in cb.get("brains") or [] if isinstance(b, dict)}
+    threads = wj.get("threads") or {}
+    layers = {l.get("id"): l for l in
+              ((wj.get("one_operating_system") or {}).get("layers") or []) if isinstance(l, dict)}
+    checks = {"weave_present": bool(wj)}
+    out = []
+    for spec in specs:
+        row = rows.get(spec.id) or {}
+        cat_path = base / spec.catalog_rel
+        cat_sha = _sha_file(cat_path) if cat_path.is_file() else None
+        tid = "brain." + Path(spec.module_rel).stem
+        out.append({
+            "id": spec.id, "woven": bool(row),
+            "catalog_sha256": cat_sha,
+            "catalog_sha_matches": bool(row.get("catalog_sha256") and cat_sha
+                                        and row.get("catalog_sha256") == cat_sha),
+            "thread": tid, "thread_present": tid in threads,
+        })
+    checks["each_brain_woven"] = bool(out) and all(r["woven"] for r in out)
+    checks["catalog_sha_matches"] = bool(out) and all(r["catalog_sha_matches"] for r in out)
+    checks["brain_threads_present"] = bool(out) and all(r["thread_present"] for r in out)
+    checks["count_matches"] = cb.get("count") == len(specs)
+    checks["layer_present"] = bool(layers.get("L1B")
+                                   and layers["L1B"].get("thread_count") == len(specs))
+    return {
+        "engine": WOVEN_ENGINE, "present": bool(cb), "ok": all(checks.values()),
+        "checks": checks, "brains": out,
+        "woven_ids": sorted(k for k in rows if k),
+        "expected_ids": [s.id for s in specs],
+        "count": cb.get("count"),
+        "materialized_count": cb.get("materialized_count"),
+        "materialized_bytes": cb.get("materialized_bytes"),
+        "thread_ids": sorted(t for t in threads if str(t).startswith("brain.")),
     }

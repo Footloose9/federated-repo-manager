@@ -21,7 +21,23 @@ lineage, and the small authoritative artifact set materialised here.
 Custody stays where the estate keeps it (C:, F:, R:). The bulk — the ~533k-file Root Brain
 work tree, the 1.6 GB Blueprint Genesis custody on R:, RootBrainLocalGit — is not copied.
 
+## Woven into the one operating system
+
+`engine_state/weave_build.py` reads `catalogs/<id>.json` (and only the catalogs: no Core
+import, no live probing) and writes the brains into the one-OS weave
+(`engine_state/fabrica_ultima_weave.json`):
+
+- layer **L1B** "Composite brains inside the one root" (`thread_count` = 3);
+- the block `composite_brains` — parent root `FABRICA_ULTIMA_M001`, per brain: id, name,
+  role, module, catalog sha256, materialized count/bytes, custody locations;
+- one `brain.*` thread per package module (`brain.project_brain`, …), `kind: "brain"`.
+
+The catalogs are weave inputs (`Core.recomposition.weave.INPUT_FILES`), so a changed catalog
+moves the weave digest and the projection refreshes. `Core.recomposition.brains.woven()`
+compares the weave document with this registry and the catalog bytes on disk.
+
 Consumers: `Core.recomposition.one_root` reads `BRAINS` so the one-root snapshot and these
-modules cannot disagree; `Core.recomposition.brains` materialises and verifies the artifacts;
-benchmark criterion `composite_brains_consolidated`, trace-gap rule G08 and the steward
-action `brains` (after `one_root`) grade it.
+modules cannot disagree (check `composite_brains_in_weave`); `Core.recomposition.brains`
+materialises and verifies the artifacts and reports `woven()`; benchmark criteria
+`composite_brains_consolidated` and `composite_brains_in_weave`, trace-gap rules G08 and G09,
+and the steward actions `brains` (after `one_root`) and `weave` (first) grade it.

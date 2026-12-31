@@ -51,6 +51,11 @@ INPUT_FILES = (
     "engine_state/fabrica_ultima_weave.json",
     "engine_state/priority_scores.json",
     "engine_state/conservation_ledger.json",
+    # The composite brains' deterministic catalogs are weave inputs: the weave embeds
+    # them (layer L1B, brain.* threads), so a changed catalog must move the weave digest.
+    "Brains/catalogs/project_brain.json",
+    "Brains/catalogs/blueprint_genesis.json",
+    "Brains/catalogs/root_brain_work.json",
 )
 
 # Build stamps that change on every regeneration without any semantic change.
