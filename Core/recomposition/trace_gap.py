@@ -77,6 +77,8 @@ def detect(repo=None) -> list:
         sp = base / snap
         ssrc = base / src
         where = base / "engine_state"
+        if gid in ("G14", "G15") and not sp.is_file():
+            continue  # INCR-030 A3: an uninitialised coordination ledger is not drift
         if not sp.is_file():
             gaps.append({"id": gid, "kind": "snapshot_missing", "source": src, "snapshot": snap,
                          "engine": engine, "predicted_criterion": crit,

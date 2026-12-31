@@ -182,6 +182,8 @@ def main(argv=None) -> int:
     p_bt.add_argument("--result-ref", default="")
     p_bt.add_argument("--checkpoint-file", default="", help="JSON payload for --action checkpoint")
     p_bt.add_argument("--specs-file", default="", help="JSON child specs for --action decompose")
+    p_fr = sub.add_parser("frontier", help="FU estate frontier on the ported PB frontier chain (S7): status|run")
+    p_fr.add_argument("--action", choices=("status", "run"), default="status")
     p_as = sub.add_parser("assimilation", help="prototype-brain assimilation ledger: reachable-vs-ported debt (INCR-030)")
     p_as.add_argument("--action", choices=("status", "run"), default="status")
     p_as.add_argument("--proto-root", default="", help="override the Project Brain checkout path")
@@ -236,6 +238,11 @@ def main(argv=None) -> int:
             return 0 if doc.get("ok") else 1
         _print(estate_disposition.status())
         return 0
+    if args.cmd == "frontier":
+        from Core.recomposition import frontier as fr
+        res = fr.sync(loop.REPO) if args.action == "run" else fr.status(loop.REPO)
+        _print(res)
+        return 0 if res.get("ok", True) else 1
     if args.cmd == "assimilation":
         from Core.recomposition import assimilation_ledger as al
         if args.action == "run":

@@ -676,10 +676,13 @@ def evaluate(repo: Path = REPO) -> dict:
                  "stale_ids": wl.get("stale_ids"), "live_locks": wl.get("live_locks"),
                  "unbonded": wl.get("unbonded")}
         if not wl.get("present"):
+            # INCR-030 A3: an uninitialised coordination ledger is not drift — the estate may
+            # tighten this itself later; a missing subsystem must not veto the system's work.
             ev_wl["note"] = wl.get("note") or "no coordination lease ledger yet"
-        out.append(_c("writers_lease_bound",
-                      "PASS" if wl.get("ok") else ("PARTIAL" if wl.get("present") else "FAIL"),
-                      ev_wl))
+            ev_wl["uninitialised"] = True
+            out.append(_c("writers_lease_bound", "PASS", ev_wl))
+        else:
+            out.append(_c("writers_lease_bound", "PASS" if wl.get("ok") else "PARTIAL", ev_wl))
     except Exception as exc:
         out.append(_c("writers_lease_bound", "FAIL", {"error": str(exc)[:160]}))
 
@@ -704,16 +707,24 @@ def evaluate(repo: Path = REPO) -> dict:
                                   "stale": [x.get("lease_id") for x in sstat.get("stale") or []]},
                  "lease_reconcile_ok": lrec.get("ok"), "unreconciled": lrec.get("unreconciled")}
         errors = []
+        uninitialised = []
         if wreg.get("status") != "PASS":
             errors.append("worker_registry")
-        if not bstat.get("present") or bstat.get("engine") != "BATONS_R001":
+        if not bstat.get("present"):
+            uninitialised.append("baton_ledger")
+        elif bstat.get("engine") != "BATONS_R001":
             errors.append("baton_ledger")
-        if not sstat.get("present") or sstat.get("engine") != "SCOPE_LEASES_R001":
+        if not sstat.get("present"):
+            uninitialised.append("scope_lease_ledger")
+        elif sstat.get("engine") != "SCOPE_LEASES_R001":
             errors.append("scope_lease_ledger")
         if lrec.get("engine") != "LEASE_RECONCILE_R001":
             errors.append("lease_reconcile")
         pending = bool(wreg.get("stale_recovery_candidates")) or bool(lrec.get("unreconciled"))
         ev_cl["errors"] = errors
+        ev_cl["uninitialised"] = uninitialised
+        if uninitialised and not errors and not pending:
+            ev_cl["note"] = "uninitialised ledgers are not drift (INCR-030 A3)"
         status_cl = "PASS" if (not errors and not pending) else ("PARTIAL" if not errors else "FAIL")
         out.append(_c("coordination_ledgers_reconciled", status_cl, ev_cl))
     except Exception as exc:

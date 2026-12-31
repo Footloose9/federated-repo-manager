@@ -1,0 +1,99 @@
+"""Tests for S7/INCR-030 — FU estate frontier on the ported PB frontier chain (Core.recomposition.frontier)."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from Core.coordination import batons as bm
+from Core.coordination import frontier_persistence as fp
+from Core.coordination.sqlite_store import ProjectBrainStore
+from Core.recomposition import frontier as fr
+
+
+class FrontierTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = Path(self.tmp.name)
+        self.es = self.repo / "engine_state"
+        self.es.mkdir()
+        (self.es / "steward.json").write_text(json.dumps({
+            "kind": "steward", "converged": False,
+            "needs": [
+                {"action": "suite", "evidence": {"tests_failing": {"tests": 1555, "returncode": 1}}},
+                {"action": "godmode", "evidence": {"fidelity": 0.98}},
+            ]}), encoding="utf-8")
+        (self.es / "trace_gap.json").write_text(json.dumps({
+            "ok": False,
+            "gaps": [{"id": "G05", "kind": "source_newer_than_stamp",
+                      "predicted_criterion": "weave_projection_current"}],
+            "verification": {"suite_green": "FAIL", "weave_views_current": "PASS"},
+        }), encoding="utf-8")
+        opened = bm.open_baton(self.es, work_id="WORK:X", objective="ready work X",
+                               collision_scopes=["scope:x"], required_capabilities=["IMPLEMENT"],
+                               bounded_context_refs=["CTX:X"])
+        self.assertEqual(opened["status"], "BATON_OPEN")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_sync_builds_goal_and_items_persists_and_ranks(self):
+        out = fr.sync(self.repo)
+        self.assertTrue(out["ok"])
+        self.assertEqual(out["goal_id"], fr.GOAL_ID)
+        self.assertEqual(out["item_count"], 5)
+        self.assertEqual(out["counts"], {"RISK_SIGNAL": 1, "BLOCKED_DEPENDENCY": 1,
+                                         "INFORMATION_GAP": 1, "UNVERIFIED_CLAIM": 1,
+                                         "LATENT_OPPORTUNITY": 1})
+        top = [t["object_id"] for t in out["top"]]
+        # HIGH band (RISK_SIGNAL ts=.8, BLOCKED_DEPENDENCY ts=.6) ranks above MEDIUM items
+        self.assertEqual(top[:2], ["FRONTIER:FU:NEED:suite", "FRONTIER:FU:NEED:godmode"])
+        self.assertEqual(out["top"][0]["value_band"], "HIGH")
+        self.assertEqual(out["missing_in_store"], [])
+        # durable store: 1 GOAL + 5 FRONTIER_ITEM persisted and projected back
+        store = ProjectBrainStore(self.es / fr.STORE_NAME)
+        proj = fp.load_frontier_projection(store, subject_id=fr.SUBJECT_ID, domain_id=fr.DOMAIN_ID)
+        types = sorted(o["object_type"] for o in proj["objects"])
+        self.assertEqual(types, ["FRONTIER_ITEM"] * 5 + ["GOAL"])
+        self.assertEqual(out["store_object_count"], 6)
+        self.assertTrue((self.es / fr.STATE_NAME).is_file())
+        st = fr.status(self.repo)
+        self.assertTrue(st["present"])
+        self.assertTrue(st["fresh"])
+        self.assertEqual(st["item_count"], 5)
+        self.assertEqual(st["goal_id"], fr.GOAL_ID)
+        self.assertEqual(st["store_object_count"], 6)
+        # re-sync with unchanged inputs → identical projection digest, no new store objects
+        again = fr.sync(self.repo)
+        self.assertEqual(again["projection_digest"], out["projection_digest"])
+        self.assertEqual(again["store_object_count"], 6)
+
+    def test_resolved_inputs_leave_history_and_shrink_current_frontier(self):
+        first = fr.sync(self.repo)
+        (self.es / "steward.json").write_text(json.dumps({"needs": []}), encoding="utf-8")
+        (self.es / "trace_gap.json").write_text(json.dumps(
+            {"ok": True, "gaps": [], "verification": {"suite_green": "PASS"}}), encoding="utf-8")
+        second = fr.sync(self.repo)
+        self.assertEqual(second["item_count"], 1)  # only the ready baton remains
+        self.assertEqual(second["counts"], {"LATENT_OPPORTUNITY": 1})
+        self.assertEqual(second["store_object_count"], 6)   # store keeps superseded items
+        self.assertEqual(second["store_history_count"], 5)
+        self.assertNotEqual(second["projection_digest"], first["projection_digest"])
+
+    def test_empty_repo_syncs_goal_with_zero_items(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td)
+            (repo / "engine_state").mkdir()
+            out = fr.sync(repo)
+            self.assertTrue(out["ok"])
+            self.assertEqual(out["item_count"], 0)
+            self.assertEqual(out["counts"], {})
+            self.assertEqual(out["top"], [])
+            self.assertEqual(fr.status(repo)["item_count"], 0)
+            # status on a bare engine_state without a state file is present=False
+            with tempfile.TemporaryDirectory() as td2:
+                (Path(td2) / "engine_state").mkdir()
+                self.assertFalse(fr.status(Path(td2))["present"])
+
+
+if __name__ == "__main__":
+    unittest.main()
