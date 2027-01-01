@@ -2,10 +2,21 @@ name: "Federated Admit — Onboard Candidate (Windows)"
 on:
   repository_dispatch:
     types: [admit-windows]
+  workflow_dispatch:
+    inputs:
+      owner:
+        description: "Repository owner"
+        required: true
+      repo:
+        description: "Repository name"
+        required: true
+      action:
+        description: "Admission action (fork, clone, merge)"
+        required: true
+        default: "clone"
 
 permissions:
   contents: read
-  metadata: read
   administration: write
 
 jobs:
@@ -15,7 +26,7 @@ jobs:
     timeout-minutes: 20
     defaults:
       run:
-        shell: pwsh
+        shell: powershell
     steps:
       - name: "Hardened runner"
         uses: actions/checkout@v4
@@ -26,11 +37,17 @@ jobs:
       - name: "Extract candidate from payload"
         id: input
         run: |
+          # Handle both repository_dispatch (client_payload) and workflow_dispatch (inputs)
           $OWNER = "${{ github.event.client_payload.owner }}"
           $REPO = "${{ github.event.client_payload.repo }}"
           $ACTION = "${{ github.event.client_payload.action }}"
           if (-not $OWNER -or -not $REPO) {
-            Write-Error "Missing owner or repo in client_payload"
+            $OWNER = "${{ github.event.inputs.owner }}"
+            $REPO = "${{ github.event.inputs.repo }}"
+            $ACTION = "${{ github.event.inputs.action }}"
+          }
+          if (-not $OWNER -or -not $REPO) {
+            Write-Error "Missing owner or repo in client_payload or inputs"
             exit 1
           }
           "owner=$OWNER" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
@@ -44,9 +61,10 @@ jobs:
             Write-Error "Candidate pool not found"
             exit 1
           }
-          $STATUS = jq -r --arg o "${{ steps.input.outputs.owner }}" --arg r "${{ steps.input.outputs.repo }}" '.[] | select(.owner==$o and .repo==$r) | .status' $POOL
-          if ($STATUS -ne "admitted") {
-            Write-Error "Candidate not in admitted state: $STATUS"
+          $POOL_CONTENT = Get-Content $POOL -Raw | ConvertFrom-Json
+          $CANDIDATE = $POOL_CONTENT | Where-Object { $_.owner -eq "${{ steps.input.outputs.owner }}" -and $_.repo -eq "${{ steps.input.outputs.repo }}" }
+          if (-not $CANDIDATE -or $CANDIDATE.status -ne "admitted") {
+            Write-Error "Candidate not in admitted state: $($CANDIDATE.status // 'not found')"
             exit 1
           }
 
@@ -65,14 +83,15 @@ jobs:
             "clone" {
               Write-Host "Cloning $OWNER/$REPO as partial mirror..."
               New-Item -ItemType Directory -Force -Path "F:/GitHub_Estate"
-              git clone --mirror --filter=blob:none "https://github.com/$OWNER/$REPO.git" "F:/GitHub_Estate/$REPO.git"
+              git clone --mirror "https://github.com/$OWNER/$REPO.git" "F:/GitHub_Estate/$REPO.git"
               $OUR_REPO = "local-mirror"
             }
             "merge" {
               Write-Host "Merge action - create integration branch in our fork"
               gh repo fork "$OWNER/$REPO" --clone=true
-              Set-Location "$REPO"
+              Push-Location "$REPO"
               git checkout -b "integration/$(Get-Date -Format 'yyyyMMddHHmmss')"
+              Pop-Location
               $OUR_REPO = "Footloose9/$REPO"
             }
             default {
@@ -86,13 +105,17 @@ jobs:
       - name: "Update candidate pool with admission details"
         run: |
           $POOL = "engine_state/federation_candidates.json"
-          jq --arg o "${{ steps.input.outputs.owner }}" `
-             --arg r "${{ steps.input.outputs.repo }}" `
-             --arg action "${{ steps.input.outputs.action }}" `
-             --arg our_repo "${{ steps.admit_action.outputs.our_repo }}" `
-             --arg admitted_at "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')" `
-             '.[] |= if .owner==$o and .repo==$r then . + {admission_action: $action, our_repo: $our_repo, admitted_at: $admitted_at} else . end' `
-             $POOL > "$POOL.tmp" && Move-Item -Force "$POOL.tmp" $POOL
+          $POOL_CONTENT = Get-Content $POOL -Raw | ConvertFrom-Json
+          $ADMITTED_AT = Get-Date -Format "yyyy-MM-ddTHH:mm:ssZ"
+          $POOL_CONTENT = $POOL_CONTENT | ForEach-Object {
+            if ($_.owner -eq "${{ steps.input.outputs.owner }}" -and $_.repo -eq "${{ steps.input.outputs.repo }}") {
+              $_ | Add-Member -MemberType NoteProperty -Name admission_action -Value "${{ steps.input.outputs.action }}" -Force
+              $_ | Add-Member -MemberType NoteProperty -Name our_repo -Value "${{ steps.admit_action.outputs.our_repo }}" -Force
+              $_ | Add-Member -MemberType NoteProperty -Name admitted_at -Value $ADMITTED_AT -Force
+            }
+            $_
+          }
+          $POOL_CONTENT | ConvertTo-Json -Depth 5 | Out-File -FilePath $POOL -Encoding utf8
 
       - name: "Register in github-estate mirror inventory"
         run: |

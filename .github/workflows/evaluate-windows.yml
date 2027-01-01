@@ -2,10 +2,21 @@ name: "Federated Evaluate — Candidate Assessment (Windows)"
 on:
   repository_dispatch:
     types: [evaluate-windows]
+  workflow_dispatch:
+    inputs:
+      owner:
+        description: "Repository owner"
+        required: true
+      repo:
+        description: "Repository name"
+        required: true
+      intent:
+        description: "Evaluation intent"
+        required: false
+        default: "manual_test"
 
 permissions:
   contents: read
-  metadata: read
 
 jobs:
   evaluate:
@@ -14,7 +25,7 @@ jobs:
     timeout-minutes: 30
     defaults:
       run:
-        shell: pwsh
+        shell: powershell
     steps:
       - name: "Hardened runner"
         uses: actions/checkout@v4
@@ -25,11 +36,17 @@ jobs:
       - name: "Extract candidate from payload"
         id: input
         run: |
+          # Handle both repository_dispatch (client_payload) and workflow_dispatch (inputs)
           $OWNER = "${{ github.event.client_payload.owner }}"
           $REPO = "${{ github.event.client_payload.repo }}"
           $INTENT = "${{ github.event.client_payload.intent }}"
           if (-not $OWNER -or -not $REPO) {
-            Write-Error "Missing owner or repo in client_payload"
+            $OWNER = "${{ github.event.inputs.owner }}"
+            $REPO = "${{ github.event.inputs.repo }}"
+            $INTENT = "${{ github.event.inputs.intent }}"
+          }
+          if (-not $OWNER -or -not $REPO) {
+            Write-Error "Missing owner or repo in client_payload or inputs"
             exit 1
           }
           "owner=$OWNER" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
