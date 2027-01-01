@@ -1,0 +1,70 @@
+name: "Federated Star Event — Discovery Trigger (Windows)"
+on:
+  star:
+    types: [created, deleted]
+
+permissions:
+  contents: read
+  metadata: read
+
+jobs:
+  star_event:
+    name: "Process star event → discovery or release"
+    runs-on: [self-hosted, fabrica]
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: "Hardened runner"
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "Extract star event data"
+        id: input
+        run: |
+          $EVENT = "${{ toJson(github.event) }}" | ConvertFrom-Json
+          $ACTION = $EVENT.action
+          $STARRED_AT = $EVENT.starred_at
+          $SENDER = $EVENT.sender.login
+          $REPO = $EVENT.repository.full_name
+          $REPO_URL = $EVENT.repository.html_url
+          if ($SENDER -ne "Footloose9") {
+            Write-Host "Star from $SENDER, not Footloose9 — skipping"
+            "skip=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            exit 0
+          }
+          "action=$ACTION" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "starred_at=$STARRED_AT" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "repo=$REPO" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "repo_url=$REPO_URL" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "skip=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: "Handle star created → discover"
+        if: steps.input.outputs.action == 'created' && steps.input.outputs.skip == 'false'
+        run: |
+          gh api -X POST -H "Accept: application/vnd.github+json" `
+            /repos/${{ github.repository }}/dispatches `
+            -f event_type=discover `
+            -f client_payload[repo_url]="${{ steps.input.outputs.repo_url }}" `
+            -f client_payload[intent]=star_discovery `
+            -f client_payload[starred_at]="${{ steps.input.outputs.starred_at }}"
+          Write-Host "Star discovery dispatched for ${{ steps.input.outputs.repo }}"
+
+      - name: "Handle star deleted → release"
+        if: steps.input.outputs.action == 'deleted' && steps.input.outputs.skip == 'false'
+        run: |
+          $REPO = "${{ steps.input.outputs.repo }}"
+          $OWNER, $REPO_NAME = $REPO.Split("/")
+          $POOL = "engine_state/federation_candidates.json"
+          if (Test-Path $POOL) {
+            jq --arg o "$OWNER" --arg r "$REPO_NAME" `
+              '.[] |= if .owner==$o and .repo==$r then . + {status: "released", unstarred_at: (now | todateiso8601)} else . end' `
+              $POOL > "$POOL.tmp" && Move-Item -Force "$POOL.tmp" $POOL
+          }
+          python3 .github/scripts/star_release.py
+        env:
+          REPO: ${{ steps.input.outputs.repo }}
+          STARRED_AT: ${{ steps.input.outputs.starred_at }}

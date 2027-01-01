@@ -1,0 +1,79 @@
+name: "Federated Star Re-evaluate — Watched Repo Monitoring (Windows)"
+on:
+  schedule:
+    - cron: "0 0 * * 0"
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "Specific repo to re-evaluate (owner/repo)"
+        required: false
+
+permissions:
+  contents: read
+  metadata: read
+
+jobs:
+  reevaluate:
+    name: "Check watched repos for new releases, CVEs, capability drift"
+    runs-on: [self-hosted, fabrica]
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: "Hardened runner"
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "Load watched candidates"
+        id: watched
+        run: |
+          $POOL = "engine_state/federation_candidates.json"
+          if (-not (Test-Path $POOL)) {
+            "candidates=[]" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            exit 0
+          }
+          $WATCHED = jq -c '[.[] | select(.status=="watched")]' $POOL
+          $COUNT = ($WATCHED | ConvertFrom-Json).Count
+          "candidates=$WATCHED" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "count=$COUNT" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: "Re-evaluate each watched repo"
+        if: steps.watched.outputs.count != '0'
+        run: |
+          $CANDIDATES = '${{ steps.watched.outputs.candidates }}'
+          $CANDIDATES | ConvertFrom-Json | ForEach-Object {
+            $OWNER = $_.owner
+            $REPO = $_.repo
+            Write-Host "Re-evaluating $OWNER/$REPO..."
+            $RELEASES = gh api -H "Accept: application/vnd.github+json" `
+              "/repos/$OWNER/$REPO/releases" --jq '.[0] | {tag: .tag_name, published: .published_at, prerelease: .prerelease}' 2>$null | ConvertFrom-Json
+            if ($null -ne $RELEASES -and $RELEASES.tag) {
+              $TAG = $RELEASES.tag
+              $PUBLISHED = $RELEASES.published
+              Write-Host "New release: $TAG published $PUBLISHED"
+              jq --arg o "$OWNER" --arg r "$REPO" `
+                '.[] |= if .owner==$o and .repo==$r and .status=="watched" then . + {status: "evaluating", reevaluation_trigger: "new_release", trigger_tag: $tag, trigger_at: (now | todateiso8601)} else . end' `
+                "engine_state/federation_candidates.json" > "engine_state/federation_candidates.json.tmp" && Move-Item -Force "engine_state/federation_candidates.json.tmp" "engine_state/federation_candidates.json"
+              gh api -X POST -H "Accept: application/vnd.github+json" `
+                /repos/${{ github.repository }}/dispatches `
+                -f event_type=evaluate `
+                -f client_payload[owner]="$OWNER" `
+                -f client_payload[repo]="$REPO" `
+                -f client_payload[intent]=star_reevaluation
+            }
+            $ADVISORIES = gh api -H "Accept: application/vnd.github+json" `
+              "/repos/$OWNER/$REPO/security-advisories" --jq 'length' 2>$null | ConvertTo-Int32
+            if ($ADVISORIES -gt 0) {
+              Write-Host "Security advisories found: $ADVISORIES"
+            }
+          }
+
+      - name: "Upload reevaluation artifacts"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "star-reevaluation-${{ github.run_id }}"
+          path: engine_state/federation_candidates.json
+          retention-days: 30
