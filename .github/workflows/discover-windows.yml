@@ -140,9 +140,13 @@ jobs:
           }
           if ($SHA) { $BODY.sha = $SHA }
           
+          $BODY_JSON = $BODY | ConvertTo-Json -Depth 5
+          $BODY_PATH = "$env:RUNNER_TEMP/pool_update.json"
+          $BODY_JSON | Out-File -FilePath $BODY_PATH -Encoding utf8
+          
           gh api -X PUT -H "Accept: application/vnd.github+json" `
             "/repos/Footloose9/federated-repo-manager/contents/engine_state/federation_candidates.json" `
-            --input - <<< ($BODY | ConvertTo-Json -Depth 5)
+            --input $BODY_PATH
           Write-Host "Candidate pool updated via GitHub API"
 
       - name: "Upload discovery artifacts"
