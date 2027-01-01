@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Federated evaluation script - called by evaluate.yml"""
-import json, hashlib, time, os, subprocess
+import json, hashlib, time, os, subprocess, sys
 from pathlib import Path
 
 def main():
