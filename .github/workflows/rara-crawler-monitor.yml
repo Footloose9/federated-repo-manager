@@ -47,21 +47,21 @@ jobs:
 
       - name: "Run RaRa crawler - Evaluate"
         run: |
-          python -B -m Core.archaeology github-crawler evaluate \
-            --input engine_state/rara_crawler/candidates_latest.jsonl \
+          python -B -m Core.archaeology github-crawler evaluate `
+            --input engine_state/rara_crawler/candidates_latest.jsonl `
             --output engine_state/rara_crawler/candidates_latest.jsonl
 
       - name: "Run RaRa crawler - Monitor watched"
         run: |
-          python -B -m Core.archaeology github-crawler monitor \
-            --input engine_state/rara_crawler/candidates_latest.jsonl \
+          python -B -m Core.archaeology github-crawler monitor `
+            --input engine_state/rara_crawler/candidates_latest.jsonl `
             --output engine_state/rara_crawler/candidates_latest.jsonl
 
       - name: "Run RaRa crawler - Admit"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python -B -m Core.archaeology github-crawler admit \
+          python -B -m Core.archaeology github-crawler admit `
             --input engine_state/rara_crawler/candidates_latest.jsonl
 
       - name: "Upload crawler state"

@@ -53,8 +53,8 @@ jobs:
 
       - name: "Run RaRa crawler - Evaluate (Stress Test)"
         run: |
-          python -B -m Core.archaeology github-crawler evaluate \
-            --input engine_state/rara_crawler/candidates_stress_${{ github.run_id }}.jsonl \
+          python -B -m Core.archaeology github-crawler evaluate `
+            --input engine_state/rara_crawler/candidates_stress_${{ github.run_id }}.jsonl `
             --output engine_state/rara_crawler/candidates_stress_${{ github.run_id }}.jsonl
 
       - name: "Generate Stress Test Report"
