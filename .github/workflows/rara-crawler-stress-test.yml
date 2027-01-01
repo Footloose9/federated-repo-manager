@@ -30,11 +30,13 @@ jobs:
             git clone --depth=1 --branch=main https://github.com/Footloose9/federated-repo-manager.git $REPO_DIR
           } else {
             Set-Location $REPO_DIR
+            git config core.longpaths true
             git fetch origin main --depth=1
             git reset --hard origin/main
             git clean -fd
           }
           git config --global --add safe.directory "C:/Users/iamhu/GitHubRunner/_work/federated-repo-manager/federated-repo-manager"
+          git config --global core.longpaths true
 
       - name: "Run RaRa crawler - Discover (Stress Test)"
         env:
@@ -44,9 +46,9 @@ jobs:
           if (-not $TOPICS) {
             $TOPICS = "rust,formal-verification,python,compiler,distributed-systems,cryptography,zero-knowledge,distributed-computing,consensus,actor-model,functional-programming,linear-types,dependent-types,proof-assistant,coq,lean,agda,fstar,dafny,why3,frama-c,cbmc,k-framework,time-series,forecasting,machine-learning,data-science,cli,sql,database,algorithms,decision-trees,distributed-computing"
           }
-          python -B -m Core.archaeology github-crawler discover \
-            --topics "$TOPICS" \
-            --max-results ${{ github.event.inputs.max_results }} \
+          python -B -m Core.archaeology github-crawler discover `
+            --topics "$TOPICS" `
+            --max-results ${{ github.event.inputs.max_results }} `
             --out engine_state/rara_crawler/candidates_stress_${{ github.run_id }}.jsonl
 
       - name: "Run RaRa crawler - Evaluate (Stress Test)"
