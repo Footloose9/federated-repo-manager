@@ -103,15 +103,19 @@ jobs:
           $POOL = "engine_state/federation_candidates.json"
           New-Item -ItemType Directory -Force -Path (Split-Path $POOL)
           if (-not (Test-Path $POOL)) { '[]' | Out-File -FilePath $POOL -Encoding utf8 }
+          $DISCOVERED_AT = Get-Date -Format "yyyy-MM-ddTHH:mm:ssZ"
           $ENTRY = jq -n `
             --arg url "${{ steps.input.outputs.url }}" `
             --arg owner "${{ steps.input.outputs.owner }}" `
             --arg repo "${{ steps.input.outputs.repo }}" `
             --arg intent "${{ steps.input.outputs.intent }}" `
             --arg sha256 "${{ steps.receipt.outputs.receipt_sha256 }}" `
+            --arg discovered_at "$DISCOVERED_AT" `
             --arg status "pool" `
-            '{repo_url: $url, owner: $owner, repo: $repo, intent: $intent, discovered_at: now | todateiso8601, metadata_sha256: $sha256, status: $status, evaluation_notes: ""}'
-          jq --argjson entry "$ENTRY" '. + [$entry]' $POOL > "$POOL.tmp" && Move-Item -Force "$POOL.tmp" $POOL
+            '{repo_url: $url, owner: $owner, repo: $repo, intent: $intent, discovered_at: $discovered_at, metadata_sha256: $sha256, status: $status, evaluation_notes: ""}'
+          $UPDATED = jq --argjson entry "$ENTRY" '. + [$entry]' $POOL
+          $UPDATED | Out-File -FilePath "$POOL.tmp" -Encoding utf8
+          Move-Item -Force "$POOL.tmp" $POOL
 
       - name: "Upload discovery artifacts"
         uses: actions/upload-artifact@v4
