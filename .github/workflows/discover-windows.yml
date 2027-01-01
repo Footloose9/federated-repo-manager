@@ -118,17 +118,32 @@ jobs:
           $POOL_CONTENT += $ENTRY
           $POOL_CONTENT | ConvertTo-Json -Depth 5 | Out-File -FilePath $POOL -Encoding utf8
 
-      - name: "Commit and push candidate pool to repo"
+      - name: "Update candidate pool via GitHub API"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add engine_state/federation_candidates.json
-          if (-not (git diff --cached --quiet)) {
-            git commit -m "chore: update candidate pool [skip ci]"
-            git push "https://x-access-token:$env:GITHUB_TOKEN@github.com/Footloose9/federated-repo-manager.git" HEAD:main
+          $POOL = "engine_state/federation_candidates.json"
+          $CONTENT = Get-Content $POOL -Raw
+          $ENCODED = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($CONTENT))
+          
+          # Get current file SHA if exists
+          $SHA = ""
+          try {
+            $FILE = gh api -H "Accept: application/vnd.github+json" "/repos/Footloose9/federated-repo-manager/contents/engine_state/federation_candidates.json" --jq '.sha'
+            $SHA = $FILE.Trim()
+          } catch { }
+          
+          $BODY = @{
+            message = "chore: update candidate pool [skip ci]"
+            content = $ENCODED
+            branch = "main"
           }
+          if ($SHA) { $BODY.sha = $SHA }
+          
+          gh api -X PUT -H "Accept: application/vnd.github+json" `
+            "/repos/Footloose9/federated-repo-manager/contents/engine_state/federation_candidates.json" `
+            --input - <<< ($BODY | ConvertTo-Json -Depth 5)
+          Write-Host "Candidate pool updated via GitHub API"
 
       - name: "Upload discovery artifacts"
         uses: actions/upload-artifact@v4
