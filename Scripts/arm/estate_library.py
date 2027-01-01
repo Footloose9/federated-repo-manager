@@ -9,10 +9,11 @@
 
 Rules: copy never move; unique originals are never deleted; duplicate (byte-identical) copies are
 deleted and logged; same name different content -> "-2", "-3"; docs/text only (no binaries/large
-data dumps); every per-file action guarded. Deterministic.
+data dumps); every per-file action guarded. Hashing runs in parallel across threads (Library is
+thread-safe: only the content check/copy/CSV critical section is locked).
 CLI: python -B Scripts/arm/estate_library.py --root <dir> [--root ...] [--lib <dir>]
 """
-import argparse, csv, datetime, hashlib, json, os, re, shutil, time, unicodedata
+import argparse, csv, datetime, hashlib, json, os, re, shutil, threading, time, unicodedata
 from pathlib import Path
 ROOT = Path(os.environ.get("FU_ROOT") or r"C:\Users\iamhu\FabricaUltima")
 LIB = ROOT / "EstateLibrary"
@@ -68,59 +69,87 @@ def _seed(lib, content):
             except OSError: continue
             content[h] = {"path": str(p), "size": p.stat().st_size, "title": title_of(p)}
 
-def organise(roots, lib=LIB):
-    lib = Path(lib); lib.mkdir(parents=True, exist_ok=True)
-    cp, pv, sk = lib / "_content.csv", lib / "_provenance.csv", lib / "_skipped.csv"
-    content = {}
-    crows = _rows(cp)
-    for r in crows[1:] if crows else []:
-        if len(r) >= 4: content[r[0]] = {"path": r[1], "size": int(r[2] or 0), "title": r[3]}
-    if not cp.is_file():
-        _seed(lib, content)
-    dl = lib / "_deleted.csv"
-    st = {"copied": 0, "deleted_dupes": 0, "freed_bytes": 0, "skipped_unreadable": 0, "skipped_bin_ext": 0}
-    cnew = not cp.exists() or cp.stat().st_size == 0; pnew = not pv.exists() or pv.stat().st_size == 0
-    with cp.open("a", encoding="utf-8", newline="") as cf, pv.open("a", encoding="utf-8", newline="") as pf, sk.open("a", encoding="utf-8", newline="") as sf, dl.open("a", encoding="utf-8", newline="") as df:
-        cw, pw, sw, dw = csv.writer(cf), csv.writer(pf), csv.writer(sf), csv.writer(df)
-        if cnew: cw.writerow(["sha256", "canonical_path", "size", "title"])
-        if pnew: pw.writerow(["sha256", "old_path", "old_name"])
-        if sk.stat().st_size == 0: sw.writerow(["old_path", "error"])
-        if dl.stat().st_size == 0: dw.writerow(["sha256", "deleted_path", "kept_path", "bytes", "ts"])
-        if not cp.is_file() or cnew:
-            for h, v in content.items(): cw.writerow([h, v["path"], v["size"], v["title"]])
-        for root in roots:
-            rp = Path(root).resolve()
-            if not rp.is_dir(): continue
-            for dp, dn, fn in os.walk(rp, onerror=lambda e: None):
-                dn[:] = [d for d in dn if d not in SKIP]
-                for f in fn:
-                    p = Path(dp) / f
-                    ext = p.suffix.lower()
-                    try:
-                        sz0 = p.stat().st_size
-                    except (PermissionError, OSError, FileNotFoundError) as exc:
-                        st["skipped_unreadable"] += 1; sw.writerow([str(p), type(exc).__name__ + ":" + str(getattr(exc, "winerror", "") or "")]); continue
-                    if ext in BIN or sz0 > MAX_DOC or (ext not in TEXT and not (ext == "" and f.lower() in NOEXT_OK)):
-                        st["skipped_bin_ext"] += 1; continue
-                    try:
-                        h = sha_of(p); sz = sz0
-                    except (PermissionError, OSError, FileNotFoundError) as exc:
-                        st["skipped_unreadable"] += 1; sw.writerow([str(p), type(exc).__name__ + ":" + str(getattr(exc, "winerror", "") or "")]); continue
-                    if h in content:
-                        kept = content[h]["path"]
-                        pw.writerow([h, str(p), p.name])
-                        try:
-                            if os.path.abspath(kept) != os.path.abspath(str(p)) and os.path.exists(kept):
-                                # duplicate of the kept copy: delete it (owner-authorized), keep the log row
+
+class Library:
+    """Thread-safe library handle: parallel hashing, locked check/copy/log."""
+    def __init__(self, lib=LIB):
+        self.lib = Path(lib); self.lib.mkdir(parents=True, exist_ok=True)
+        self.cp, self.pv, self.sk, self.dl = (self.lib / "_content.csv", self.lib / "_provenance.csv",
+                                               self.lib / "_skipped.csv", self.lib / "_deleted.csv")
+        self.lock = threading.Lock()
+        self.content = {}
+        crows = _rows(self.cp)
+        for r in crows[1:] if crows else []:
+            if len(r) >= 4: self.content[r[0]] = {"path": r[1], "size": int(r[2] or 0), "title": r[3]}
+        if not self.cp.is_file():
+            _seed(self.lib, self.content)
+        self.cf = self.cp.open("a", encoding="utf-8", newline="")
+        self.pf = self.pv.open("a", encoding="utf-8", newline="")
+        self.sf = self.sk.open("a", encoding="utf-8", newline="")
+        self.df = self.dl.open("a", encoding="utf-8", newline="")
+        self.cw, self.pw, self.sw, self.dw = csv.writer(self.cf), csv.writer(self.pf), csv.writer(self.sf), csv.writer(self.df)
+        if self.cp.stat().st_size == 0:
+            self.cw.writerow(["sha256", "canonical_path", "size", "title"])
+            for h, v in self.content.items(): self.cw.writerow([h, v["path"], v["size"], v["title"]])
+        if self.pv.stat().st_size == 0: self.pw.writerow(["sha256", "old_path", "old_name"])
+        if self.sk.stat().st_size == 0: self.sw.writerow(["old_path", "error"])
+        if self.dl.stat().st_size == 0: self.dw.writerow(["sha256", "deleted_path", "kept_path", "bytes", "ts"])
+        self._flush()
+
+    def _flush(self):
+        for fh in (self.cf, self.pf, self.sf, self.df):
+            try: fh.flush()
+            except Exception: pass
+
+    def close(self):
+        with self.lock:
+            self._flush()
+            for fh in (self.cf, self.pf, self.sf, self.df):
+                try: fh.close()
+                except Exception: pass
+
+    def process_root(self, root):
+        st = {"copied": 0, "deleted_dupes": 0, "freed_bytes": 0, "skipped_unreadable": 0, "skipped_bin_ext": 0}
+        rp = Path(root).resolve()
+        if not rp.is_dir(): return st
+        for dp, dn, fn in os.walk(rp, onerror=lambda e: None):
+            dn[:] = [d for d in dn if d not in SKIP]
+            for f in fn:
+                p = Path(dp) / f
+                ext = p.suffix.lower()
+                try:
+                    sz = p.stat().st_size
+                except (PermissionError, OSError, FileNotFoundError) as exc:
+                    st["skipped_unreadable"] += 1
+                    with self.lock: self.sw.writerow([str(p), type(exc).__name__ + ":" + str(getattr(exc, "winerror", "") or "")])
+                    continue
+                if ext in BIN or sz > MAX_DOC or (ext not in TEXT and not (ext == "" and f.lower() in NOEXT_OK)):
+                    st["skipped_bin_ext"] += 1; continue
+                try:
+                    h = sha_of(p)
+                except (PermissionError, OSError, FileNotFoundError) as exc:
+                    st["skipped_unreadable"] += 1
+                    with self.lock: self.sw.writerow([str(p), type(exc).__name__ + ":" + str(getattr(exc, "winerror", "") or "")])
+                    continue
+                kept = None
+                with self.lock:
+                    if h in self.content:
+                        kp = self.content[h]["path"]
+                        self.pw.writerow([h, str(p), p.name])
+                        if os.path.abspath(kp) != os.path.abspath(str(p)) and os.path.exists(kp):
+                            try:
                                 p.unlink()
                                 st["deleted_dupes"] += 1; st["freed_bytes"] += sz
-                                dw.writerow([h, str(p), kept, sz, int(time.time())])
-                        except (PermissionError, OSError) as exc:
-                            st["skipped_unreadable"] += 1; sw.writerow([str(p), "del:" + type(exc).__name__])
-                        continue
+                                self.dw.writerow([h, str(p), kp, sz, int(time.time())])
+                            except (PermissionError, OSError) as exc:
+                                st["skipped_unreadable"] += 1; self.sw.writerow([str(p), "del:" + type(exc).__name__])
+                            continue
+                        elif os.path.abspath(kp) == os.path.abspath(str(p)):
+                            continue
+                    # new content (or kept copy missing): copy into the library
                     try:
-                        d = date_of(p); folder = lib / f"{d.year:04d}" / f"{d.year:04d}-{d.month:02d}"
-                        base = slug(title_of(p)); ext = p.suffix.lower(); dst = folder / (base + ext); i = 2
+                        d = date_of(p); folder = self.lib / f"{d.year:04d}" / f"{d.year:04d}-{d.month:02d}"
+                        base = slug(title_of(p)); dst = folder / (base + ext); i = 2
                         while dst.exists():
                             try: same = (dst.stat().st_size == sz and sha_of(dst) == h)
                             except OSError: same = False
@@ -129,11 +158,26 @@ def organise(roots, lib=LIB):
                         folder.mkdir(parents=True, exist_ok=True)
                         if not dst.exists(): shutil.copy2(p, dst)
                     except (PermissionError, OSError, FileNotFoundError) as exc:
-                        st["skipped_unreadable"] += 1; sw.writerow([str(p), type(exc).__name__]); continue
-                    content[h] = {"path": str(dst), "size": sz, "title": title_of(p)}
-                    cw.writerow([h, str(dst), sz, content[h]["title"]]); pw.writerow([h, str(p), p.name]); st["copied"] += 1
-    st.update({"content_rows": len(content), "library": str(lib)})
-    return st
+                        st["skipped_unreadable"] += 1; self.sw.writerow([str(p), type(exc).__name__]); continue
+                    self.content[h] = {"path": str(dst), "size": sz, "title": title_of(p)}
+                    self.cw.writerow([h, str(dst), sz, self.content[h]["title"]]); self.pw.writerow([h, str(p), p.name])
+                    st["copied"] += 1
+        with self.lock:
+            self._flush()
+        return st
+
+
+def organise(roots, lib=LIB):
+    L = Library(lib)
+    total = {"copied": 0, "deleted_dupes": 0, "freed_bytes": 0, "skipped_unreadable": 0, "skipped_bin_ext": 0}
+    try:
+        for root in roots:
+            st = L.process_root(root)
+            for k in total: total[k] += st[k]
+    finally:
+        L.close()
+    total.update({"content_rows": len(L.content), "library": str(lib)})
+    return total
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--root", action="append", required=True); ap.add_argument("--lib", default=str(LIB))

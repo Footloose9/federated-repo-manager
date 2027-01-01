@@ -224,6 +224,7 @@ class State:
                     except Exception:
                         pass
         self.done = done
+        self.libl = el.Library(str(LIB)) if mode in ("docs", "both") else None
 
     def next_item(self):
         while True:
@@ -253,16 +254,15 @@ def process_item(item, state, reg, mode="docs"):
         res["error"] = "not_a_dir"
     else:
         if mode in ("docs", "both"):
-            with state.doc_lock:
-                try:
-                    d = el.organise([item], lib=str(LIB))
-                    res["copied"] = d.get("copied", 0)
-                    res["dupes"] = d.get("deleted_dupes", 0)
-                    res["freed_bytes"] += d.get("freed_bytes", 0)
-                    res["skipped"] += d.get("skipped_unreadable", 0)
-                    res["bin_ext"] = d.get("skipped_bin_ext", 0)
-                except Exception as exc:  # never fatal
-                    res["error"] = type(exc).__name__ + ":" + str(exc)[:200]
+            try:
+                d = state.libl.process_root(item)
+                res["copied"] = d.get("copied", 0)
+                res["dupes"] = d.get("deleted_dupes", 0)
+                res["freed_bytes"] += d.get("freed_bytes", 0)
+                res["skipped"] += d.get("skipped_unreadable", 0)
+                res["bin_ext"] = d.get("skipped_bin_ext", 0)
+            except Exception as exc:  # never fatal
+                res["error"] = type(exc).__name__ + ":" + str(exc)[:200]
         if mode in ("media", "both"):
             media_pass(item, reg, res)
     res["sec"] = round(time.time() - t0, 1)
@@ -277,7 +277,9 @@ def run(workers=3, only=None, mode="docs"):
     st = State(workers, mode)
     if only:
         claim(only, st.prefix)
-        return process_item(only, st, reg, mode)
+        out = process_item(only, st, reg, mode)
+        if st.libl: st.libl.close()
+        return out
     errs = []
     def loop():
         while True:
@@ -295,6 +297,7 @@ def run(workers=3, only=None, mode="docs"):
         t.start()
     for t in threads:
         t.join()
+    if st.libl: st.libl.close()
     print("DONE", json.dumps({"errors": errs}), flush=True)
 
 
