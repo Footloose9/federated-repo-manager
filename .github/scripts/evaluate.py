@@ -56,7 +56,10 @@ def main():
     print(json.dumps(results, indent=2))
 
 def check_license(metadata):
-    license_id = metadata.get("license", "").upper()
+    license_id = metadata.get("license")
+    if license_id is None:
+        return {"passed": False, "note": "No license declared"}
+    license_id = license_id.upper()
     green = {"MIT", "APACHE-2.0", "BSD-3-CLAUSE", "BSD-2-CLAUSE", "ISC", "UNLICENSE"}
     review = {"GPL-3.0", "GPL-2.0", "LGPL-3.0", "AGPL-3.0"}
     if license_id in green:
@@ -64,7 +67,7 @@ def check_license(metadata):
     elif license_id in review:
         return {"passed": False, "note": f"License {license_id} requires legal review"}
     else:
-        return {"passed": False, "note": f"License {license_id or 'unknown'} not in approved list"}
+        return {"passed": False, "note": f"License {license_id} not in approved list"}
 
 def run_secret_scan(owner, repo):
     # Placeholder - would run gitleaks/trufflehog
