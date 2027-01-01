@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 15
     defaults:
       run:
-        shell: pwsh
+        shell: powershell
     steps:
       - name: "Hardened runner"
         uses: actions/checkout@v4
