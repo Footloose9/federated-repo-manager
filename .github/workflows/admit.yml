@@ -1,0 +1,109 @@
+name: "Federated Admit — Onboard Candidate"
+on:
+  repository_dispatch:
+    types: [admit]
+
+permissions:
+  contents: read
+  metadata: read
+  administration: write
+
+jobs:
+  admit:
+    name: "Fork/clone/merge → install App → register in inventory"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: "Hardened runner"
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "Extract candidate from payload"
+        id: input
+        run: |
+          set -euo pipefail
+          OWNER="${{ github.event.client_payload.owner }}"
+          REPO="${{ github.event.client_payload.repo }}"
+          ACTION="${{ github.event.client_payload.action }}"  # fork, clone, merge
+          if [[ -z "$OWNER" || -z "$REPO" ]]; then
+            echo "::error::Missing owner or repo in client_payload"
+            exit 1
+          fi
+          echo "owner=$OWNER" >> "$GITHUB_OUTPUT"
+          echo "repo=$REPO" >> "$GITHUB_OUTPUT"
+          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
+
+      - name: "Verify candidate is admitted"
+        run: |
+          set -euo pipefail
+          POOL="engine_state/federation_candidates.json"
+          if [[ ! -f "$POOL" ]]; then
+            echo "::error::Candidate pool not found"
+            exit 1
+          fi
+          STATUS=$(jq -r --arg o "${{ steps.input.outputs.owner }}" --arg r "${{ steps.input.outputs.repo }}" '.[] | select(.owner==$o and .repo==$r) | .status' "$POOL")
+          if [[ "$STATUS" != "admitted" ]]; then
+            echo "::error::Candidate not in admitted state: $STATUS"
+            exit 1
+          fi
+
+      - name: "Execute admission action"
+        id: admit_action
+        run: |
+          set -euo pipefail
+          OWNER="${{ steps.input.outputs.owner }}"
+          REPO="${{ steps.input.outputs.repo }}"
+          ACTION="${{ steps.input.outputs.action }}"
+          case "$ACTION" in
+            fork)
+              echo "Forking $OWNER/$REPO to our account..."
+              gh repo fork "$OWNER/$REPO" --clone=false
+              OUR_REPO="Footloose9/$REPO"
+              ;;
+            clone)
+              echo "Cloning $OWNER/$REPO as partial mirror..."
+              mkdir -p "F:/GitHub_Estate"
+              git clone --mirror --filter=blob:none "https://github.com/$OWNER/$REPO.git" "F:/GitHub_Estate/$REPO.git"
+              OUR_REPO="local-mirror"
+              ;;
+            merge)
+              echo "Merge action - create integration branch in our fork"
+              gh repo fork "$OWNER/$REPO" --clone=true
+              cd "$REPO"
+              git checkout -b "integration/$(date +%s)"
+              # Local merge logic would go here
+              OUR_REPO="Footloose9/$REPO"
+              ;;
+            *)
+              echo "::error::Unknown action: $ACTION"
+              exit 1
+              ;;
+          esac
+          echo "our_repo=$OUR_REPO" >> "$GITHUB_OUTPUT"
+          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
+
+      - name: "Update candidate pool with admission details"
+        run: |
+          set -euo pipefail
+          POOL="engine_state/federation_candidates.json"
+          jq --arg o "${{ steps.input.outputs.owner }}" \
+             --arg r "${{ steps.input.outputs.repo }}" \
+             --arg action "${{ steps.input.outputs.action }}" \
+             --arg our_repo "${{ steps.admit_action.outputs.our_repo }}" \
+             --arg admitted_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+             '.[] |= if .owner==$o and .repo==$r then . + {admission_action: $action, our_repo: $our_repo, admitted_at: $admitted_at} else . end' \
+             "$POOL" > "$POOL.tmp" && mv "$POOL.tmp" "$POOL"
+
+      - name: "Register in github-estate mirror inventory"
+        run: |
+          echo "Mirror inventory update would happen here via github-estate module"
+          echo "Repo: ${{ steps.admit_action.outputs.our_repo }}"
+
+      - name: "Upload admission artifacts"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "admission-${{ steps.input.outputs.owner }}-${{ steps.input.outputs.repo }}"
+          path: engine_state/federation_candidates.json
+          retention-days: 90

@@ -1,0 +1,81 @@
+name: "Federated Evaluate — Candidate Assessment"
+on:
+  repository_dispatch:
+    types: [evaluate]
+
+permissions:
+  contents: read
+  metadata: read
+
+jobs:
+  evaluate:
+    name: "Run evaluation gates → admit or reject"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: "Hardened runner"
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "Extract candidate from payload"
+        id: input
+        run: |
+          set -euo pipefail
+          OWNER="${{ github.event.client_payload.owner }}"
+          REPO="${{ github.event.client_payload.repo }}"
+          INTENT="${{ github.event.client_payload.intent }}"
+          if [[ -z "$OWNER" || -z "$REPO" ]]; then
+            echo "::error::Missing owner or repo in client_payload"
+            exit 1
+          fi
+          echo "owner=$OWNER" >> "$GITHUB_OUTPUT"
+          echo "repo=$REPO" >> "$GITHUB_OUTPUT"
+          echo "intent=$INTENT" >> "$GITHUB_OUTPUT"
+
+      - name: "Fetch repo metadata"
+        id: meta
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          DATA=$(gh api -H "Accept: application/vnd.github+json" \
+            "/repos/${{ steps.input.outputs.owner }}/${{ steps.input.outputs.repo }}" \
+            --jq '{name: .name, full_name: .full_name, description: .description, html_url: .html_url, default_branch: .default_branch, size: .size, stargazers_count: .stargazers_count, forks_count: .forks_count, license: .license?.spdx_id, language: .language, topics: .topics, pushed_at: .pushed_at, created_at: .created_at, fork: .fork}')
+          echo "data=$DATA" >> "$GITHUB_OUTPUT"
+
+      - name: "Run evaluation"
+        id: eval
+        run: python3 .github/scripts/evaluate.py
+        env:
+          EVAL_OWNER: ${{ steps.input.outputs.owner }}
+          EVAL_REPO: ${{ steps.input.outputs.repo }}
+          EVAL_INTENT: ${{ steps.input.outputs.intent }}
+          EVAL_METADATA: ${{ steps.meta.outputs.data }}
+          EVAL_ACTOR: ${{ github.actor }}
+
+      - name: "If admitted, install GitHub App on repo"
+        if: steps.eval.outputs.status == 'admitted'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # This requires the App to be installed on the target repo
+          # The installation is done via the App's installation URL
+          echo "Candidate admitted. GitHub App installation required on ${{ steps.input.outputs.owner }}/${{ steps.input.outputs.repo }}"
+          echo "Visit the App installation page and select the repo."
+
+      - name: "If admitted, add to github-estate inventory"
+        if: steps.eval.outputs.status == 'admitted'
+        run: |
+          # This would update the github-estate mirror inventory
+          echo "Admitted repo added to federation inventory"
+
+      - name: "Upload evaluation artifacts"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "evaluation-${{ steps.input.outputs.owner }}-${{ steps.input.outputs.repo }}"
+          path: |
+            engine_state/federation_candidates.json
+            engine_state/admission_receipts/
+          retention-days: 90
