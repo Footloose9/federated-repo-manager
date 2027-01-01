@@ -2,6 +2,15 @@ name: "Federated Discover — Repo Intake (Windows)"
 on:
   repository_dispatch:
     types: [discover-windows]
+  workflow_dispatch:
+    inputs:
+      repo_url:
+        description: "Repository URL (e.g., https://github.com/owner/repo)"
+        required: true
+      intent:
+        description: "Discovery intent"
+        required: false
+        default: "manual_test"
 
 permissions:
   contents: read
