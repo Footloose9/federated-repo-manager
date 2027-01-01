@@ -8,7 +8,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
+import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -421,6 +424,33 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--no-record-missing", action="store_true")
     s.set_defaults(func=cmd_move_reconcile)
+    s = sub.add_parser("github-crawler", help="GitHub repository crawler and assimilator")
+    s.add_argument("--state-dir", default=str(CRAWLER_STATE), help="crawler state directory")
+    sub2 = s.add_subparsers(dest="crawler_cmd", required=True)
+    
+    s2 = sub2.add_parser("discover", help="Discover repositories on GitHub")
+    s2.add_argument("--topics", default=None, help="comma-separated topics")
+    s2.add_argument("--max-results", type=int, default=500)
+    s2.add_argument("--out", default=None)
+    s2.set_defaults(func=cmd_github_crawler_discover)
+    
+    s2 = sub2.add_parser("evaluate", help="Evaluate discovered candidates")
+    s2.add_argument("--input", required=True, help="input JSONL file")
+    s2.add_argument("--output", default=None)
+    s2.set_defaults(func=cmd_github_crawler_evaluate)
+    
+    s2 = sub2.add_parser("admit", help="Admit evaluated candidates via Federated Repo Manager")
+    s2.add_argument("--input", required=True, help="input JSONL file")
+    s2.set_defaults(func=cmd_github_crawler_admit)
+    
+    s2 = sub2.add_parser("monitor", help="Monitor watched repositories")
+    s2.add_argument("--input", required=True, help="input JSONL file")
+    s2.add_argument("--output", default=None)
+    s2.set_defaults(func=cmd_github_crawler_monitor)
+    
+    s2 = sub2.add_parser("status", help="Show crawler status")
+    s2.set_defaults(func=cmd_github_crawler_status)
+    
     return p
 
 
@@ -434,6 +464,188 @@ def cmd_move_reconcile(args) -> int:
     out = reconcile_moves(roots=args.root, db_path=args.db, dry_run=args.dry_run,
                           record_missing=not args.no_record_missing, progress=_progress)
     print(json.dumps(out, indent=2))
+    return 0
+
+
+from Core.archaeology.github_crawler import (
+    CRAWLER_STATE, search_and_evaluate, evaluate_candidate, save_candidates,
+    load_candidates, _now_iso
+)
+
+
+def cmd_github_crawler_discover(args) -> int:
+    topics = args.topics.split(",") if args.topics else None
+    max_results = args.max_results
+    
+    print(f"Discovering repos for topics: {args.topics or 'default'}", file=sys.stderr)
+    candidates = search_and_evaluate(args.topics, max_results)
+    
+    out_path = Path(args.out) if args.out else CRAWLER_STATE / f"candidates_{datetime.now().strftime('%Y%m%d_%H%M%S')}.jsonl"
+    save_candidates(candidates, out_path)
+    
+    status_counts = {}
+    for c in candidates:
+        status_counts[c.status] = status_counts.get(c.status, 0) + 1
+    
+    _out({
+        "discovered": len(candidates),
+        "status_counts": status_counts,
+        "saved_to": str(out_path)
+    })
+    return 0
+
+
+def cmd_github_crawler_evaluate(args) -> int:
+    in_path = Path(args.input)
+    candidates = load_candidates(in_path)
+    
+    for c in candidates:
+        if c.status in ("evaluating", "admitted"):
+            continue
+        evaluated = evaluate_candidate({
+            "owner": {"login": c.owner},
+            "name": c.repo,
+            "full_name": c.full_name,
+            "html_url": c.html_url,
+            "clone_url": c.clone_url,
+            "description": c.description,
+            "language": c.language,
+            "topics": c.topics,
+            "stargazers_count": c.stargazers_count,
+            "forks_count": c.forks_count,
+            "watchers_count": c.watchers_count,
+            "size": c.size_kb,
+            "license": {"spdx_id": c.license_spdx} if c.license_spdx != "None" else None,
+            "pushed_at": c.pushed_at,
+            "created_at": c.created_at,
+            "fork": c.fork,
+            "archived": c.archived,
+            "disabled": c.disabled,
+            "open_issues_count": c.open_issues_count,
+            "default_branch": c.default_branch,
+        })
+        c.__dict__.update(evaluated.__dict__)
+        c.evaluated_at = _now_iso()
+    
+    save_candidates(candidates, Path(args.output) if args.output else in_path)
+    
+    status_counts = {}
+    for c in candidates:
+        status_counts[c.status] = status_counts.get(c.status, 0) + 1
+    
+    _out({"evaluated": len(candidates), "status_counts": status_counts})
+    return 0
+
+
+def cmd_github_crawler_admit(args) -> int:
+    in_path = Path(args.input)
+    candidates = load_candidates(in_path)
+    
+    admitted = []
+    for c in candidates:
+        if c.status != "admitted":
+            continue
+        
+        try:
+            corr = f"rara-{c.owner}-{c.repo}-{int(time.time())}"
+            subprocess.run([
+                "gh", "api", "-X", "POST",
+                "/repos/Footloose9/federated-repo-manager/dispatches",
+                "-f", f"event_type=discover",
+                "-f", f"client_payload[repo_url]={c.html_url}",
+                "-f", f"client_payload[intent]=rara_crawler",
+                "-f", f"client_payload[correlation_id]=rara-{c.owner}-{c.repo}"
+            ], check=True, timeout=30)
+            
+            subprocess.run([
+                "gh", "api", "-X", "POST",
+                "/repos/Footloose9/federated-repo-manager/dispatches",
+                "-f", f"event_type=evaluate",
+                "-f", f"client_payload[owner]={c.owner}",
+                "-f", f"client_payload[repo]={c.repo}",
+                "-f", f"client_payload[intent]=rara_crawler",
+                "-f", f"client_payload[correlation_id]=rara-{c.owner}-{c.repo}"
+            ], check=True, timeout=30)
+            
+            subprocess.run([
+                "gh", "api", "-X", "POST",
+                "/repos/Footloose9/federated-repo-manager/dispatches",
+                "-f", f"event_type=admit",
+                "-f", f"client_payload[owner]={c.owner}",
+                "-f", f"client_payload[repo]={c.repo}",
+                "-f", f"client_payload[action]=clone",
+                "-f", f"client_payload[correlation_id]=rara-{c.owner}-{c.repo}"
+            ], check=True, timeout=30)
+            
+            c.status = "admitted"
+            c.admitted_at = _now_iso()
+            admitted.append(c.full_name)
+            
+        except subprocess.CalledProcessError as e:
+            print(f"Failed to admit {c.full_name}: {e}", file=sys.stderr)
+    
+    _out({"admitted": len(admitted), "repos": admitted})
+    return 0
+
+
+def cmd_github_crawler_monitor(args) -> int:
+    in_path = Path(args.input)
+    candidates = load_candidates(in_path)
+    
+    watched = [c for c in candidates if c.status == "watched"]
+    updated = 0
+    
+    for c in watched:
+        try:
+            result = subprocess.run(
+                ["gh", "api", f"/repos/{c.owner}/{c.repo}"],
+                capture_output=True, text=True, timeout=30
+            )
+            if result.returncode == 0:
+                repo = json.loads(result.stdout)
+                releases_result = subprocess.run(
+                    ["gh", "api", f"/repos/{c.owner}/{c.repo}/releases"],
+                    capture_output=True, text=True, timeout=30
+                )
+                if releases_result.returncode == 0:
+                    releases = json.loads(releases_result.stdout)
+                    if releases:
+                        latest = releases[0]
+                        if latest.get("published_at", "") > c.pushed_at:
+                            c.status = "evaluating"
+                            c.evaluation_notes.append(f"New release: {latest['tag_name']}")
+                            updated += 1
+        except Exception as e:
+            print(f"Failed to monitor {c.full_name}: {e}", file=sys.stderr)
+    
+    if updated:
+        save_candidates(candidates, Path(args.output) if args.output else Path(args.input))
+    
+    _out({"monitored": len(watched), "escalated": updated})
+    return 0
+
+
+def cmd_github_crawler_status(args) -> int:
+    state_dir = Path(args.state_dir) if args.state_dir else CRAWLER_STATE
+    state_files = list(state_dir.glob("*.jsonl"))
+    total = 0
+    by_status = {}
+    
+    for f in state_files:
+        try:
+            cands = load_candidates(f)
+            total += len(cands)
+            for c in cands:
+                by_status[c.status] = by_status.get(c.status, 0) + 1
+        except Exception:
+            pass
+    
+    _out({
+        "state_files": len(state_files),
+        "total_candidates": total,
+        "by_status": by_status,
+        "state_dir": str(state_dir)
+    })
     return 0
 
 

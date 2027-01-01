@@ -1,0 +1,280 @@
+{
+  "schema": "fu_capability_mapping_v1",
+  "generated_at": "2027-01-01T00:00:00Z",
+  "description": "Maps Fabrica Ultima capabilities to GitHub topics/keywords for morphism fit scoring in RaRa crawler",
+  "capabilities": {
+    "capability_accounting": {
+      "description": "Accounting and financial capability tracking",
+      "github_topics": ["accounting", "finance", "ledger", "bookkeeping", "audit"],
+      "keywords": ["accounting", "ledger", "financial", "bookkeeping", "audit", "balance-sheet"],
+      "weight": 1.0
+    },
+    "capability_classifier": {
+      "description": "Capability classification and taxonomy",
+      "github_topics": ["classification", "taxonomy", "categorization", "ml-classification", "tagging"],
+      "keywords": ["classifier", "taxonomy", "categorize", "tagging", "ontology"],
+      "weight": 1.0
+    },
+    "capability_convergence": {
+      "description": "Capability convergence and synthesis",
+      "github_topics": ["synthesis", "convergence", "integration", "fusion", "ensemble"],
+      "keywords": ["convergence", "synthesis", "fusion", "ensemble", "merge"],
+      "weight": 1.0
+    },
+    "assimilation": {
+      "description": "Repository assimilation and integration",
+      "github_topics": ["assimilation", "integration", "merger", "acquisition", "onboarding"],
+      "keywords": ["assimilate", "integrate", "onboard", "merge", "absorb"],
+      "weight": 1.0
+    },
+    "custody": {
+      "description": "Custody and provenance tracking",
+      "github_topics": ["provenance", "custody", "chain-of-custody", "audit-trail", "lineage"],
+      "keywords": ["custody", "provenance", "lineage", "audit-trail", "chain-of-custody"],
+      "weight": 1.0
+    },
+    "custodian": {
+      "description": "Custodian/guardian role for assets",
+      "github_topics": ["guardian", "custodian", "stewardship", "trustee", "fiduciary"],
+      "keywords": ["custodian", "guardian", "steward", "trustee", "fiduciary"],
+      "weight": 0.8
+    },
+    "attestation_refresher": {
+      "description": "Attestation and verification refresh cycles",
+      "github_topics": ["attestation", "verification", "refresh", "renewal", "revalidation"],
+      "keywords": ["attestation", "verify", "revalidate", "refresh", "renew"],
+      "weight": 1.0
+    },
+    "justified_transfer": {
+      "description": "Justified asset/capability transfer",
+      "github_topics": ["transfer", "migration", "delegation", "handoff", "assignment"],
+      "keywords": ["transfer", "migrate", "delegate", "handoff", "assign"],
+      "weight": 1.0
+    },
+    "knowledge_layer_sync": {
+      "description": "Knowledge layer synchronization",
+      "github_topics": ["sync", "synchronization", "replication", "consistency", "distributed-systems"],
+      "keywords": ["sync", "synchronize", "replicate", "consistency", "distributed"],
+      "weight": 1.0
+    },
+    "github_estate": {
+      "description": "GitHub estate management and federation",
+      "github_topics": ["github", "github-actions", "github-apps", "federation", "estate-management"],
+      "keywords": ["github", "github-actions", "github-apps", "federation", "estate"],
+      "weight": 1.0
+    },
+    "external_adapter": {
+      "description": "External system adapters",
+      "github_topics": ["adapter", "integration", "connector", "bridge", "gateway"],
+      "keywords": ["adapter", "connector", "bridge", "gateway", "integration"],
+      "weight": 1.0
+    },
+    "event_daemon": {
+      "description": "Event-driven daemon processing",
+      "github_topics": ["event-driven", "daemon", "worker", "queue", "message-queue"],
+      "keywords": ["event", "daemon", "worker", "queue", "message"],
+      "weight": 0.8
+    },
+    "effect_guard": {
+      "description": "Effect guarding and mutation control",
+      "github_topics": ["effect-system", "mutation", "guards", "transactional", "safety"],
+      "keywords": ["effect", "guard", "mutation", "transactional", "safety"],
+      "weight": 1.0
+    },
+    "determinism": {
+      "description": "Deterministic execution and verification",
+      "github_topics": ["deterministic", "verification", "reproducible", "formal-verification", "proof"],
+      "keywords": ["deterministic", "reproducible", "verify", "formal-verification", "proof"],
+      "weight": 1.0
+    },
+    "cycle_check": {
+      "description": "Cycle detection and checking",
+      "github_topics": ["cycle-detection", "graph", "dag", "topological-sort", "dependency-graph"],
+      "keywords": ["cycle", "dag", "topological", "dependency-graph", "graph"],
+      "weight": 0.8
+    },
+    "checkpoint": {
+      "description": "Checkpoint and state persistence",
+      "github_topics": ["checkpoint", "persistence", "state", "snapshot", "recovery"],
+      "keywords": ["checkpoint", "snapshot", "persist", "recovery", "state"],
+      "weight": 0.8
+    },
+    "deep_cross_transfer": {
+      "description": "Deep cross-domain capability transfer",
+      "github_topics": ["transfer-learning", "domain-adaptation", "cross-domain", "meta-learning"],
+      "keywords": ["transfer-learning", "domain-adaptation", "cross-domain", "meta-learning"],
+      "weight": 1.0
+    },
+    "learning_framework": {
+      "description": "Learning and adaptation framework",
+      "github_topics": ["machine-learning", "reinforcement-learning", "adaptive", "online-learning"],
+      "keywords": ["learning", "adaptive", "reinforcement", "online-learning", "ml"],
+      "weight": 0.8
+    },
+    "lexicon": {
+      "description": "Lexicon and terminology management",
+      "github_topics": ["lexicon", "terminology", "glossary", "dictionary", "nlp"],
+      "keywords": ["lexicon", "terminology", "glossary", "dictionary", "nlp"],
+      "weight": 0.8
+    },
+    "category_theory": {
+      "description": "Category theory and abstract algebra",
+      "github_topics": ["category-theory", "abstract-algebra", "haskell", "monads", "functors"],
+      "keywords": ["category-theory", "monad", "functor", "haskell", "abstract-algebra"],
+      "weight": 0.6
+    },
+    "blueprint_control_center": {
+      "description": "Blueprint and control center orchestration",
+      "github_topics": ["orchestration", "control-plane", "blueprint", "deployment", "infrastructure"],
+      "keywords": ["orchestration", "control-plane", "blueprint", "deployment", "infrastructure"],
+      "weight": 1.0
+    },
+    "gadfly_gate": {
+      "description": "Gadfly gate - adversarial testing",
+      "github_topics": ["adversarial", "testing", "fuzzing", "property-testing", "chaos-engineering"],
+      "keywords": ["adversarial", "fuzzing", "property-test", "chaos", "mutation-testing"],
+      "weight": 1.0
+    },
+    "crypto": {
+      "description": "Cryptographic operations and security",
+      "github_topics": ["cryptography", "crypto", "encryption", "signatures", "zero-knowledge"],
+      "keywords": ["crypto", "encrypt", "sign", "zero-knowledge", "zkp", "cryptography"],
+      "weight": 1.0
+    },
+    "authority": {
+      "description": "Authority and authorization",
+      "github_topics": ["authorization", "rbac", "abac", "permissions", "access-control"],
+      "keywords": ["authorize", "rbac", "abac", "permission", "access-control"],
+      "weight": 0.8
+    },
+    "autonomous_integration": {
+      "description": "Autonomous system integration",
+      "github_topics": ["autonomous", "self-healing", "auto-remediation", "observability", "sre"],
+      "keywords": ["autonomous", "self-healing", "auto-remediation", "observability", "sre"],
+      "weight": 1.0
+    },
+    "backfill": {
+      "description": "Historical data backfill and migration",
+      "github_topics": ["backfill", "migration", "etl", "data-pipeline", "historical-data"],
+      "keywords": ["backfill", "migrate", "etl", "data-pipeline", "historical"],
+      "weight": 0.8
+    },
+    "answer_check": {
+      "description": "Answer verification and checking",
+      "github_topics": ["verification", "testing", "assertion", "property-test", "contract-test"],
+      "keywords": ["verify", "assert", "test", "property-test", "contract-test"],
+      "weight": 0.8
+    },
+    "anchors": {
+      "description": "Anchor points for cross-referencing",
+      "github_topics": ["anchors", "references", "cross-reference", "linking", "citations"],
+      "keywords": ["anchor", "reference", "cross-ref", "cite", "link"],
+      "weight": 0.6
+    },
+    "adaptive": {
+      "description": "Adaptive systems and algorithms",
+      "github_topics": ["adaptive", "adaptive-algorithms", "dynamic", "responsive", "feedback-loop"],
+      "keywords": ["adaptive", "dynamic", "responsive", "feedback", "self-tuning"],
+      "weight": 0.8
+    },
+    "c2sp": {
+      "description": "C2SP protocol/communication",
+      "github_topics": ["protocol", "communication", "messaging", "rpc", "grpc"],
+      "keywords": ["protocol", "rpc", "grpc", "messaging", "communication"],
+      "weight": 0.6
+    },
+    "canonical": {
+      "description": "Canonical forms and normalization",
+      "github_topics": ["normalization", "canonical", "standardization", "deduplication"],
+      "keywords": ["canonical", "normalize", "standardize", "deduplicate", "normal-form"],
+      "weight": 0.8
+    },
+    "consume": {
+      "description": "Resource consumption and usage",
+      "github_topics": ["resource-management", "consumption", "usage", "quota", "metering"],
+      "keywords": ["consume", "usage", "quota", "metering", "resource"],
+      "weight": 0.6
+    },
+    "continuation": {
+      "description": "Continuation and coroutine support",
+      "github_topics": ["coroutines", "async", "continuation", "generator", "async-await"],
+      "keywords": ["coroutine", "async", "continuation", "generator", "await"],
+      "weight": 0.6
+    },
+    "content_store": {
+      "description": "Content storage and retrieval",
+      "github_topics": ["storage", "database", "content-addressable", "ipfs", "blob-storage"],
+      "keywords": ["storage", "database", "content-addressable", "ipfs", "blob"],
+      "weight": 0.8
+    },
+    "cloud_glory_augmenter": {
+      "description": "Cloud resource augmentation",
+      "github_topics": ["cloud", "augmentation", "scaling", "auto-scaling", "kubernetes"],
+      "keywords": ["cloud", "scale", "kubernetes", "auto-scaling", "augment"],
+      "weight": 0.6
+    },
+    "cohort": {
+      "description": "Cohort analysis and grouping",
+      "github_topics": ["cohort", "analytics", "grouping", "segmentation", "population"],
+      "keywords": ["cohort", "segment", "group", "population", "analytics"],
+      "weight": 0.6
+    },
+    "concept_model": {
+      "description": "Concept modeling and ontology",
+      "github_topics": ["ontology", "knowledge-graph", "concept", "semantic-web", "rdf"],
+      "keywords": ["ontology", "knowledge-graph", "concept", "semantic", "rdf"],
+      "weight": 0.8
+    },
+    "machine_learning": {
+      "description": "Machine learning algorithms and frameworks",
+      "github_topics": ["machine-learning", "deep-learning", "neural-networks", "tensorflow", "pytorch", "scikit-learn", "gradient-boosting", "gbm", "gbrt", "xgboost", "lightgbm"],
+      "keywords": ["machine-learning", "deep-learning", "neural-network", "tensorflow", "pytorch", "scikit-learn", "gradient-boosting", "gbm", "gbrt", "xgboost", "lightgbm", "ml"],
+      "weight": 1.0
+    },
+    "time_series_forecasting": {
+      "description": "Time series analysis and forecasting",
+      "github_topics": ["time-series", "forecasting", "forecast", "prophet", "arima", "seasonal", "trend", "anomaly-detection"],
+      "keywords": ["time-series", "forecasting", "forecast", "prophet", "arima", "seasonal", "trend", "anomaly-detection", "time-series-analysis"],
+      "weight": 1.0
+    },
+    "data_science": {
+      "description": "Data science and statistical analysis",
+      "github_topics": ["data-science", "statistics", "data-analysis", "pandas", "numpy", "r", "rstats", "visualization", "plotting"],
+      "keywords": ["data-science", "statistics", "data-analysis", "pandas", "numpy", "r", "visualization", "plotting", "eda"],
+      "weight": 1.0
+    },
+    "cli_tools": {
+      "description": "Command-line interface tools and terminals",
+      "github_topics": ["cli", "command-line", "terminal", "console", "repl", "shell", "tui", "argparse", "click"],
+      "keywords": ["cli", "terminal", "console", "repl", "shell", "command-line", "tui", "argparse", "click"],
+      "weight": 0.9
+    },
+    "sql_database": {
+      "description": "SQL database tools and management",
+      "github_topics": ["sql", "database", "postgresql", "mysql", "sqlite", "t-sql", "sql-server", "orm", "migrations"],
+      "keywords": ["sql", "database", "postgresql", "mysql", "sqlite", "t-sql", "orm", "migrations", "query"],
+      "weight": 0.9
+    },
+    "algorithms": {
+      "description": "Algorithm implementations and data structures",
+      "github_topics": ["algorithms", "data-structures", "algorithm", "sorting", "search", "graph-algorithms", "dynamic-programming", "leetcode"],
+      "keywords": ["algorithm", "data-structure", "sorting", "search", "graph", "dynamic-programming", "leetcode", "competitive-programming"],
+      "weight": 0.9
+    },
+    "distributed_computing": {
+      "description": "Distributed and parallel computing",
+      "github_topics": ["distributed", "parallel", "mpi", "spark", "hadoop", "ray", "dask", "cluster", "grid-computing"],
+      "keywords": ["distributed", "parallel", "mpi", "spark", "ray", "dask", "cluster", "grid"],
+      "weight": 0.9
+    },
+    "decision_trees": {
+      "description": "Decision tree and ensemble methods",
+      "github_topics": ["decision-trees", "random-forest", "ensemble", "boosting", "bagging", "xgboost", "lightgbm", "catboost", "gbm", "gbrt"],
+      "keywords": ["decision-tree", "random-forest", "ensemble", "boosting", "bagging", "xgboost", "lightgbm", "catboost", "gbm", "gbrt"],
+      "weight": 1.0
+    }
+  },
+  "default_weight": 0.5,
+  "topic_weight": 1.0,
+  "keyword_weight": 0.7
+}
