@@ -257,7 +257,8 @@ def process_item(item, state, reg, mode="docs"):
                 try:
                     d = el.organise([item], lib=str(LIB))
                     res["copied"] = d.get("copied", 0)
-                    res["dupes"] = d.get("dupes_provenance_only", 0)
+                    res["dupes"] = d.get("deleted_dupes", 0)
+                    res["freed_bytes"] += d.get("freed_bytes", 0)
                     res["skipped"] += d.get("skipped_unreadable", 0)
                     res["bin_ext"] = d.get("skipped_bin_ext", 0)
                 except Exception as exc:  # never fatal

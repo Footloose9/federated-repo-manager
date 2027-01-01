@@ -1,16 +1,18 @@
-"""R324 v2 — Estate Library with de-duplication. ONE canonical copy per unique content; old names
-are only rows in CSV files (no copy for duplicates).
+"""R325 v3 — Estate Library with de-duplication. ONE canonical copy per unique content; duplicates
+(same sha256) are DELETED at the source (owner-authorized) and logged, freeing space.
 
   EstateLibrary/<YYYY>/<YYYY-MM>/<title-slug>.<ext>   one file per unique content (copied once)
   EstateLibrary/_content.csv      sha256, canonical_path, size, title
-  EstateLibrary/_provenance.csv   sha256, old_path, old_name    (one row per old location, no copy)
+  EstateLibrary/_provenance.csv   sha256, old_path, old_name    (one row per old location)
+  EstateLibrary/_deleted.csv      sha256, deleted_path, kept_path, bytes, ts  (every duplicate deletion)
   EstateLibrary/_skipped.csv      old_path, error             (unreadable/locked files, never fatal)
 
-Rules: copy never move; never delete; same content -> provenance only; same name different content ->
-"-2", "-3"; binary/build extensions skipped; every per-file action guarded. Deterministic.
+Rules: copy never move; unique originals are never deleted; duplicate (byte-identical) copies are
+deleted and logged; same name different content -> "-2", "-3"; docs/text only (no binaries/large
+data dumps); every per-file action guarded. Deterministic.
 CLI: python -B Scripts/arm/estate_library.py --root <dir> [--root ...] [--lib <dir>]
 """
-import argparse, csv, datetime, hashlib, json, os, re, shutil, unicodedata
+import argparse, csv, datetime, hashlib, json, os, re, shutil, time, unicodedata
 from pathlib import Path
 ROOT = Path(os.environ.get("FU_ROOT") or r"C:\Users\iamhu\FabricaUltima")
 LIB = ROOT / "EstateLibrary"
@@ -75,13 +77,15 @@ def organise(roots, lib=LIB):
         if len(r) >= 4: content[r[0]] = {"path": r[1], "size": int(r[2] or 0), "title": r[3]}
     if not cp.is_file():
         _seed(lib, content)
-    st = {"copied": 0, "dupes_provenance_only": 0, "skipped_unreadable": 0, "skipped_bin_ext": 0}
+    dl = lib / "_deleted.csv"
+    st = {"copied": 0, "deleted_dupes": 0, "freed_bytes": 0, "skipped_unreadable": 0, "skipped_bin_ext": 0}
     cnew = not cp.exists() or cp.stat().st_size == 0; pnew = not pv.exists() or pv.stat().st_size == 0
-    with cp.open("a", encoding="utf-8", newline="") as cf, pv.open("a", encoding="utf-8", newline="") as pf, sk.open("a", encoding="utf-8", newline="") as sf:
-        cw, pw, sw = csv.writer(cf), csv.writer(pf), csv.writer(sf)
+    with cp.open("a", encoding="utf-8", newline="") as cf, pv.open("a", encoding="utf-8", newline="") as pf, sk.open("a", encoding="utf-8", newline="") as sf, dl.open("a", encoding="utf-8", newline="") as df:
+        cw, pw, sw, dw = csv.writer(cf), csv.writer(pf), csv.writer(sf), csv.writer(df)
         if cnew: cw.writerow(["sha256", "canonical_path", "size", "title"])
         if pnew: pw.writerow(["sha256", "old_path", "old_name"])
         if sk.stat().st_size == 0: sw.writerow(["old_path", "error"])
+        if dl.stat().st_size == 0: dw.writerow(["sha256", "deleted_path", "kept_path", "bytes", "ts"])
         if not cp.is_file() or cnew:
             for h, v in content.items(): cw.writerow([h, v["path"], v["size"], v["title"]])
         for root in roots:
@@ -103,7 +107,17 @@ def organise(roots, lib=LIB):
                     except (PermissionError, OSError, FileNotFoundError) as exc:
                         st["skipped_unreadable"] += 1; sw.writerow([str(p), type(exc).__name__ + ":" + str(getattr(exc, "winerror", "") or "")]); continue
                     if h in content:
-                        st["dupes_provenance_only"] += 1; pw.writerow([h, str(p), p.name]); continue
+                        kept = content[h]["path"]
+                        pw.writerow([h, str(p), p.name])
+                        try:
+                            if os.path.abspath(kept) != os.path.abspath(str(p)) and os.path.exists(kept):
+                                # duplicate of the kept copy: delete it (owner-authorized), keep the log row
+                                p.unlink()
+                                st["deleted_dupes"] += 1; st["freed_bytes"] += sz
+                                dw.writerow([h, str(p), kept, sz, int(time.time())])
+                        except (PermissionError, OSError) as exc:
+                            st["skipped_unreadable"] += 1; sw.writerow([str(p), "del:" + type(exc).__name__])
+                        continue
                     try:
                         d = date_of(p); folder = lib / f"{d.year:04d}" / f"{d.year:04d}-{d.month:02d}"
                         base = slug(title_of(p)); ext = p.suffix.lower(); dst = folder / (base + ext); i = 2
