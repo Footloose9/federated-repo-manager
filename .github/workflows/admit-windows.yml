@@ -63,7 +63,8 @@ jobs:
           $POOL_CONTENT = Get-Content $POOL -Raw | ConvertFrom-Json
           $CANDIDATE = $POOL_CONTENT | Where-Object { $_.owner -eq "${{ steps.input.outputs.owner }}" -and $_.repo -eq "${{ steps.input.outputs.repo }}" }
           if (-not $CANDIDATE -or $CANDIDATE.status -ne "admitted") {
-            Write-Error "Candidate not in admitted state: $($CANDIDATE.status // 'not found')"
+            $STATUS = if ($CANDIDATE) { $CANDIDATE.status } else { "not found" }
+            Write-Error "Candidate not in admitted state: $STATUS"
             exit 1
           }
 
