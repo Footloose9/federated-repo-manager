@@ -14,7 +14,6 @@ on:
 
 permissions:
   contents: read
-  metadata: read
 
 jobs:
   discover:
@@ -70,7 +69,7 @@ jobs:
           "size_kb=$SIZE" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
       - name: "Shallow clone (partial, blobless) for metadata verification"
-        if: ${{ steps.meta.outputs.size_kb | tonumber < 500000 }}
+        if: ${{ steps.meta.outputs.size_kb < 500000 }}
         run: |
           $OWNER = "${{ steps.input.outputs.owner }}"
           $REPO = "${{ steps.input.outputs.repo }}"
@@ -91,7 +90,7 @@ jobs:
           DISCOVER_URL: ${{ steps.input.outputs.url }}
           DISCOVER_INTENT: ${{ steps.input.outputs.intent }}
           DISCOVER_METADATA: ${{ steps.meta.outputs.data }}
-          DISCOVER_CLONE_VERIFIED: ${{ steps.meta.outputs.size_kb | tonumber < 500000 }}
+          DISCOVER_CLONE_VERIFIED: ${{ steps.meta.outputs.size_kb < 500000 }}
           DISCOVER_ACTOR: ${{ github.actor }}
 
       - name: "Add to Candidate Pool"
