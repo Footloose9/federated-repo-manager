@@ -67,6 +67,9 @@ def main(argv=None) -> int:
     parser.add_argument("--decide-per-slice", type=int, default=0)
     parser.add_argument("--max-total-files", type=int, default=0)
     parser.add_argument("--max-seconds", type=float, default=0.0)
+    parser.add_argument("--restart", action="store_true",
+                        help="ignore the saved cursor and enumerate the batch from the start "
+                             "(idempotent: content hashes already in the store are skipped)")
     parser.add_argument("--max-decisions", type=int, default=0)
     args = parser.parse_args(argv)
 
@@ -115,7 +118,7 @@ def main(argv=None) -> int:
             f"store={len(engine._assimilation_store)}")
 
         start_cursor = ""
-        if os.path.exists(progress):
+        if not args.restart and os.path.exists(progress):
             try:
                 with open(progress, encoding="utf-8") as fh:
                     previous = json.load(fh)
@@ -127,7 +130,7 @@ def main(argv=None) -> int:
 
         started = time.time()
         previous = _read_progress(progress)
-        base_registered = int(previous.get("registered_total") or 0)
+        base_registered = 0 if args.restart else int(previous.get("registered_total") or 0)
         manifest = run_batch(engine, batch, progress_path=progress, log=log,
                              save_every=args.save_every, start_cursor=start_cursor,
                              max_total_files=args.max_total_files,

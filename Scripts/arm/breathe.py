@@ -39,9 +39,12 @@ def _batch_manifest():
 
 
 def _ingest(files: int, seconds: float, log):
+    restart = bool(_batch_manifest().get("completed"))
     cmd = [sys.executable, "-B", "-u", "-m", "Scripts.run_estate_batch",
            "--batch", "batch3_estate_library", "--max-files", "2000", "--max-bytes", "150000000",
            "--save-every", "4000", "--max-total-files", str(files), "--max-seconds", str(seconds)]
+    if restart:
+        cmd.append("--restart")  # completed sweep: re-enumerate so newly filed docs are seen (hash-deduped)
     proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, timeout=seconds + 300)
     tail = [l for l in proc.stdout.splitlines() if l.startswith("[DONE]") or l.startswith("[batch3")]
     for l in tail[-2:]:
@@ -94,6 +97,8 @@ def main(argv=None) -> int:
     ap.add_argument("--ingest-files", type=int, default=2500)
     ap.add_argument("--ingest-seconds", type=float, default=300.0)
     ap.add_argument("--decide-seconds", type=float, default=300.0)
+    ap.add_argument("--rest-seconds", type=float, default=120.0,
+                    help="how long an UNCHANGED breath rests before observing again")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
 
@@ -131,8 +136,13 @@ def main(argv=None) -> int:
             fh.write(json.dumps(row) + "\n")
         log(json.dumps(row))
         if not needed:
-            log(f"[breath {cycle}] material unchanged and decision queue empty; resting")
-            break
+            log(f"[breath {cycle}] material unchanged and decision queue empty; resting {a.rest_seconds:.0f}s")
+            if a.cycles and cycle >= a.cycles:
+                break
+            if time.time() - started >= a.total_seconds:
+                break
+            time.sleep(a.rest_seconds)
+            continue
         done = ing["completed"] and dec["pending_after"] == 0 and dec["decided"] == 0 and ing["registered"] == 0
         if done and pending_state == 0:
             # one more breath will confirm UNCHANGED (Pneuma) before resting
