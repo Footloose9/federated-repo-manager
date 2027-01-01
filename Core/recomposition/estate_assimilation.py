@@ -30,6 +30,7 @@ from Core.assimilation import (
 
 BATCH1 = "batch1_root_brain"
 BATCH2 = "batch2_genesis_recovery"
+BATCH3 = "batch3_estate_library"
 
 #: Roots the owner excluded from every batch. A batch rooted inside one of
 #: these refuses to run: the exclusion is enforced in code, not only in prose.
@@ -91,6 +92,9 @@ BATCHES = {
             r"C:\Users\iamhu\FabricaUltima\Faculties",
         ),
     ),
+    # R325: the deduped EstateLibrary is the canonical unique-document corpus (one copy per
+    # content hash); assimilating it covers the estate's text without re-walking the drives.
+    BATCH3: Batch(BATCH3, (r"C:\Users\iamhu\FabricaUltima\EstateLibrary",)),
 }
 
 
