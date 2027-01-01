@@ -119,8 +119,15 @@ def main() -> int:
             except Exception as exc:
                 rc = -2
             breaths += 1
+            spill_freed = 0
+            try:
+                import git_spill_guard
+                spill_freed = int(git_spill_guard.sweep(min_age_s=1800).get("freed_bytes", 0))
+            except Exception:
+                spill_freed = 0
             row = {"ts": _stamp(), "pid": os.getpid(), "breath": breaths, "breath_rc": rc,
                    "docs_remaining": len(docs_rem), "media_remaining": len(media_rem),
+                   "spill_freed_bytes": spill_freed,
                    "docs_worker": (docs_proc.poll() if docs_proc else None),
                    "media_worker": (media_proc.poll() if media_proc else None)}
             with LOG.open("a", encoding="utf-8") as fh:

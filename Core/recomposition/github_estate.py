@@ -22,6 +22,7 @@ import glob
 import json
 import os
 import shutil
+import stat
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -158,6 +159,30 @@ def inventory(repo=None):
             "total_size_kb": sum(r["size_kb"] for r in recs), "path": str(path)}
 
 
+def _clean_tmp_packs(target: Path) -> int:
+    """Remove orphaned tmp_pack*/tmp_idx* in a mirror's objects/pack; return bytes freed."""
+    pack = Path(target) / "objects" / "pack"
+    freed = 0
+    if not pack.is_dir():
+        return 0
+    for p in pack.iterdir():
+        if p.name.startswith(("tmp_pack", "tmp_idx")):
+            try:
+                sz = p.stat().st_size
+                os.chmod(p, stat.S_IWRITE | stat.S_IREAD)
+                p.unlink()
+                freed += sz
+            except OSError:
+                pass
+    return freed
+
+
+def _need_bytes(r):
+    """Headroom a mirror op needs: 2.5x the repo's remote size, floor 1 GiB."""
+    size_kb = int(r.get("size_kb") or 0)
+    return max(1024 ** 3, int(size_kb * 1024 * 2.5))
+
+
 def mirror(repo=None, dest=None, only=None):
     """Create or update a bare mirror of every inventoried repository."""
     repo = Path(repo) if repo else REPO
@@ -177,6 +202,14 @@ def mirror(repo=None, dest=None, only=None):
         if keep and name not in keep:
             continue
         target = root / f"{name}.git"
+        need = _need_bytes(r)
+        try:
+            free = shutil.disk_usage(str(root)).free
+        except OSError:
+            free = 0
+        if free < need:
+            failed.append({"name": name, "error": f"insufficient_space: free={free} need={need}"})
+            continue
         try:
             genv = _git_auth_env()
             if target.is_dir():
@@ -194,6 +227,8 @@ def mirror(repo=None, dest=None, only=None):
                               "private": r["private"], "fetched_at": _now()}
         except Exception as exc:
             failed.append({"name": name, "error": str(exc)[:200]})
+        finally:
+            _clean_tmp_packs(target)
     _write(mpath, {"account": inv.get("account", ACCOUNT), "mirror_root": str(root).replace("\\", "/"),
                    "mirrors": manifest})
     return {"ok": not failed, "mirrored": len(manifest), "failed": failed,
