@@ -20,6 +20,8 @@ TEXT = {".md", ".txt", ".json", ".jsonl", ".py", ".ps1", ".cmd", ".sh", ".yml", 
         ".log", ".xml", ".rst", ".bat", ".ts", ".tsx", ".js", ".jsx", ".css", ".scss", ".sql", ".c", ".h", ".cpp", ".hpp",
         ".java", ".go", ".rs", ".rb", ".php", ".swift", ".kt", ".scala", ".lua", ".pl", ".tex", ".org", ".adoc", ".cfg", ".conf", ".env", ".gitignore", ".dockerignore"}
 MAX_DOC = 16 * 1024 * 1024  # docs/data only; never copy binaries/large data dumps into the library
+NOEXT_OK = {"readme", "license", "licence", "notice", "makefile", "dockerfile", "changelog", "authors",
+            "copying", "contributing", "requirements", "pipfile", "gemfile", "rakefile", "cmakelists"}
 
 def slug(s, n=70):
     s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
@@ -94,7 +96,7 @@ def organise(roots, lib=LIB):
                         sz0 = p.stat().st_size
                     except (PermissionError, OSError, FileNotFoundError) as exc:
                         st["skipped_unreadable"] += 1; sw.writerow([str(p), type(exc).__name__ + ":" + str(getattr(exc, "winerror", "") or "")]); continue
-                    if ext in BIN or sz0 > MAX_DOC or (ext not in TEXT and not (ext == "" and sz0 <= 512 * 1024)):
+                    if ext in BIN or sz0 > MAX_DOC or (ext not in TEXT and not (ext == "" and f.lower() in NOEXT_OK)):
                         st["skipped_bin_ext"] += 1; continue
                     try:
                         h = sha_of(p); sz = sz0

@@ -1,18 +1,23 @@
 """R325 chunk_worker — queue of top-level folders; N parallel workers claim the next item
-atomically, run doc dedupe (estate_library.organise) + media dedupe (sha256; keep first,
-delete byte-identical extras, log every deletion), append one result line per item.
+atomically and process it. Three modes:
+  --mode docs   (default) doc dedupe via estate_library.organise -> EstateLibrary/_chunks.jsonl
+  --mode media  media dedupe only (sha256, keep first, delete byte-identical extras, logged in
+                EstateLibrary/_media_dedup.csv) -> EstateLibrary/_media_chunks.jsonl
+  --mode both   docs + media in one pass
 
 Files under EstateLibrary/:
-  _queue.txt          one item path per line (built from F:/ R:/ C:/Users/iamhu top-level dirs)
-  _locks/<hash>.lock  atomic claim (O_CREAT|O_EXCL); stale lock (dead pid) is reclaimed
-  _chunks.jsonl       {item, copied, dupes, media_deleted, freed_bytes, skipped, ...}
-  _media_dedup.csv    sha256, deleted_path, kept_path, bytes, ts
-  _media_kept.jsonl   {sha, path, size}  (registry of surviving media across items/runs)
+  _queue.txt            one item path per line (built from F:/ R:/ C:/Users/iamhu top-level dirs;
+                        caches/model stores/big media archives parked at the end)
+  _locks/<hash>.lock    atomic claim (O_CREAT|O_EXCL); stale lock (dead pid) is reclaimed
+  _chunks.jsonl         {item, copied, dupes, media_deleted, freed_bytes, skipped, ...}
+  _media_chunks.jsonl   {item, media_deleted, freed_bytes, skipped, ...}
+  _media_dedup.csv      sha256, deleted_path, kept_path, bytes, ts
+  _media_kept.jsonl     {sha, path, size}  (registry of surviving media across items/runs)
 
 CLI:
   python -B Scripts/arm/chunk_worker.py --build-queue
-  python -B Scripts/arm/chunk_worker.py --item <path>      # run one item only (test)
-  python -B Scripts/arm/chunk_worker.py --workers 3        # drain the queue
+  python -B Scripts/arm/chunk_worker.py --item <path> [--mode docs|media|both]
+  python -B Scripts/arm/chunk_worker.py --workers 3 [--mode docs]
 """
 import argparse, csv, hashlib, json, os, sys, threading, time
 from pathlib import Path
@@ -36,13 +41,13 @@ SYS_SKIP = {"$recycle.bin", "system volume information", "appdata", "application
             "templates", "anaconda3", "android", "node_modules", "intelgraphicsprofiles",
             "laptop-recovery-keys", "root_genesis_private_founder_key_custody_stage_a"}
 
-
-def _home_lower(name):
-    return name.lower()
+# parked: caches, model stores, big media archives — processed last (videos/media last)
+PARK = {"caches", "localmodels", "ollama", "pny_media_archive_r073", "videos", "pictures", "music",
+        "downloads"}
 
 
 def build_queue():
-    items = []
+    first, parked = [], []
     for root in (Path("F:/"), Path("R:/"), Path("C:/Users/iamhu")):
         try:
             entries = sorted(root.iterdir(), key=lambda p: p.name.lower())
@@ -58,14 +63,15 @@ def build_queue():
             if root == Path("C:/Users/iamhu"):
                 if p.name.startswith("."):
                     continue
-                if p.name.lower() in {"fabricaultima", "fabrica_ultima"}:
+                if nm in {"fabricaultima", "fabrica_ultima"}:
                     continue
             if nm in SYS_SKIP:
                 continue
-            items.append(str(p).replace("\\", "/"))
+            (parked if nm in PARK else first).append(str(p).replace("\\", "/"))
+    items = first + parked
     q = LIB / "_queue.txt"
     q.write_text("\n".join(items) + "\n", encoding="utf-8")
-    print(f"queue: {len(items)} items -> {q}")
+    print(f"queue: {len(items)} items ({len(first)} core + {len(parked)} parked last) -> {q}")
     return items
 
 
@@ -87,14 +93,14 @@ def _pid_alive(pid):
         return False
 
 
-def _lock_path(item):
+def _lock_path(item, prefix=""):
     d = LIB / "_locks"
     d.mkdir(parents=True, exist_ok=True)
-    return d / (hashlib.sha1(item.encode("utf-8")).hexdigest()[:16] + ".lock")
+    return d / (prefix + hashlib.sha1(item.encode("utf-8")).hexdigest()[:16] + ".lock")
 
 
-def claim(item):
-    lp = _lock_path(item)
+def claim(item, prefix=""):
+    lp = _lock_path(item, prefix)
     for attempt in (0, 1):
         try:
             fd = os.open(str(lp), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
@@ -120,8 +126,6 @@ class Registry:
         self.lock = threading.Lock()
         self.sha = {}
         self.log_lock = threading.Lock()
-        self.kept_fh = None
-        self.dedup_fh = None
         kept_p = LIB / "_media_kept.jsonl"
         dedup_p = LIB / "_media_dedup.csv"
         if kept_p.is_file():
@@ -199,22 +203,26 @@ def media_pass(item, reg, res):
 
 # ---------------- worker ----------------
 class State:
-    def __init__(self, workers):
+    def __init__(self, workers, mode="docs"):
         self.workers = workers
+        self.mode = mode
         self.idx = 0
         self.lock = threading.Lock()
         self.doc_lock = threading.Lock()
-        self.chunks_lock = threading.Lock()
+        self.out_lock = threading.Lock()
+        self.prefix = "m_" if mode == "media" else ""
+        self.out_file = LIB / ("_media_chunks.jsonl" if mode == "media" else "_chunks.jsonl")
         self.queue = [l.strip() for l in (LIB / "_queue.txt").read_text(encoding="utf-8").splitlines()
                       if l.strip()] if (LIB / "_queue.txt").is_file() else []
         done = set()
-        ch = LIB / "_chunks.jsonl"
-        if ch.is_file():
-            for line in ch.read_text(encoding="utf-8", errors="replace").splitlines():
-                try:
-                    done.add(json.loads(line)["item"])
-                except Exception:
-                    pass
+        if mode != "media":
+            ch = LIB / "_chunks.jsonl"
+            if ch.is_file():
+                for line in ch.read_text(encoding="utf-8", errors="replace").splitlines():
+                    try:
+                        done.add(json.loads(line)["item"])
+                    except Exception:
+                        pass
         self.done = done
 
     def next_item(self):
@@ -226,17 +234,17 @@ class State:
                 self.idx += 1
             if it in self.done:
                 continue
-            if claim(it):
+            if claim(it, self.prefix):
                 return it
 
     def record(self, res):
-        with self.chunks_lock:
-            with (LIB / "_chunks.jsonl").open("a", encoding="utf-8") as fh:
+        with self.out_lock:
+            with self.out_file.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(res) + "\n")
                 fh.flush()
 
 
-def process_item(item, state, reg, single=False):
+def process_item(item, state, reg, mode="docs"):
     t0 = time.time()
     res = {"item": item, "copied": 0, "dupes": 0, "media_deleted": 0, "freed_bytes": 0,
            "skipped": 0, "bin_ext": 0, "sec": 0, "ts": int(t0)}
@@ -244,34 +252,31 @@ def process_item(item, state, reg, single=False):
         res["skipped"] = 1
         res["error"] = "not_a_dir"
     else:
-        media_pass(item, reg, res)
-        with state.doc_lock:
-            try:
-                d = el.organise([item], lib=str(LIB))
-                res["copied"] = d.get("copied", 0)
-                res["dupes"] = d.get("dupes_provenance_only", 0)
-                res["skipped"] += d.get("skipped_unreadable", 0)
-                res["bin_ext"] = d.get("skipped_bin_ext", 0)
-            except Exception as exc:  # never fatal
-                res["error"] = type(exc).__name__ + ":" + str(exc)[:200]
+        if mode in ("docs", "both"):
+            with state.doc_lock:
+                try:
+                    d = el.organise([item], lib=str(LIB))
+                    res["copied"] = d.get("copied", 0)
+                    res["dupes"] = d.get("dupes_provenance_only", 0)
+                    res["skipped"] += d.get("skipped_unreadable", 0)
+                    res["bin_ext"] = d.get("skipped_bin_ext", 0)
+                except Exception as exc:  # never fatal
+                    res["error"] = type(exc).__name__ + ":" + str(exc)[:200]
+        if mode in ("media", "both"):
+            media_pass(item, reg, res)
     res["sec"] = round(time.time() - t0, 1)
-    if not single:
-        state.record(res)
+    state.record(res)
     print(json.dumps(res), flush=True)
     return res
 
 
-def run(workers=3, only=None):
+def run(workers=3, only=None, mode="docs"):
     LIB.mkdir(parents=True, exist_ok=True)
+    reg = Registry() if mode in ("media", "both") else None
+    st = State(workers, mode)
     if only:
-        reg = Registry()
-        st = State(workers)
-        claim(only)
-        out = process_item(only, st, reg, single=True)
-        st.record(out)
-        return out
-    st = State(workers)
-    reg = Registry()
+        claim(only, st.prefix)
+        return process_item(only, st, reg, mode)
     errs = []
     def loop():
         while True:
@@ -279,7 +284,7 @@ def run(workers=3, only=None):
             if item is None:
                 return
             try:
-                process_item(item, st, reg)
+                process_item(item, st, reg, mode)
             except Exception as exc:
                 errs.append((item, repr(exc)))
                 st.record({"item": item, "copied": 0, "dupes": 0, "media_deleted": 0,
@@ -297,10 +302,11 @@ if __name__ == "__main__":
     ap.add_argument("--build-queue", action="store_true")
     ap.add_argument("--item")
     ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--mode", choices=["docs", "media", "both"], default="docs")
     a = ap.parse_args()
     if a.build_queue:
         build_queue()
     elif a.item:
-        run(only=a.item)
+        run(only=a.item, mode=a.mode)
     else:
-        run(workers=a.workers)
+        run(workers=a.workers, mode=a.mode)
