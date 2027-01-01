@@ -1,0 +1,108 @@
+{
+  "account": "Footloose9",
+  "mirror_root": "F:/GitHub_Estate",
+  "mirrors": {
+    "acpx": {
+      "fetched_at": "2027-01-01T05:56:54Z",
+      "head": "6ebc4f213391e174a310c3c9e6dff32b1dd789c1",
+      "path": "F:/GitHub_Estate/acpx.git",
+      "private": false
+    },
+    "agent-conformance-lab": {
+      "fetched_at": "2027-01-01T05:57:03Z",
+      "head": "80cae552a87c2dea3b823ed0151daf59e7c1c2e2",
+      "path": "F:/GitHub_Estate/agent-conformance-lab.git",
+      "private": false
+    },
+    "clawmas-repository-archaeologist": {
+      "fetched_at": "2027-01-01T05:57:04Z",
+      "head": "213535406a8f8feeb7fd5ba2bbb31bf06d386ad9",
+      "path": "F:/GitHub_Estate/clawmas-repository-archaeologist.git",
+      "private": false
+    },
+    "clawmas-repository-archaeologist-demo": {
+      "fetched_at": "2027-01-01T05:57:06Z",
+      "head": "23058ff8431adbedfb4b9443063d97cbe6f39631",
+      "path": "F:/GitHub_Estate/clawmas-repository-archaeologist-demo.git",
+      "private": false
+    },
+    "federated-repo-manager": {
+      "fetched_at": "2027-01-01T05:57:07Z",
+      "head": "68f9c0e66b166cac82cd0d0910fddceca1bbf690",
+      "path": "F:/GitHub_Estate/federated-repo-manager.git",
+      "private": false
+    },
+    "ghost-of-guy-fawkes": {
+      "fetched_at": "2027-01-01T05:57:08Z",
+      "head": "298d51abe20df43588dd56a7b3cb1eff5d1eb60c",
+      "path": "F:/GitHub_Estate/ghost-of-guy-fawkes.git",
+      "private": true
+    },
+    "hermes-agent": {
+      "fetched_at": "2027-01-01T05:57:14Z",
+      "head": "340eef0ae1d674dd6607f25c910ce6b34ee83d49",
+      "path": "F:/GitHub_Estate/hermes-agent.git",
+      "private": false
+    },
+    "hermes-agent-self-evolution": {
+      "fetched_at": "2027-01-01T05:57:18Z",
+      "head": "cb425f3f722bcbab1b30607c2d03b1a3d3c94815",
+      "path": "F:/GitHub_Estate/hermes-agent-self-evolution.git",
+      "private": false
+    },
+    "hermes-paperclip-adapter": {
+      "fetched_at": "2027-01-01T05:57:19Z",
+      "head": "c1ad10b47f1c6f062bac6d88620466da8c664b73",
+      "path": "F:/GitHub_Estate/hermes-paperclip-adapter.git",
+      "private": false
+    },
+    "hyperfabric-evolution": {
+      "fetched_at": "2027-01-01T05:57:21Z",
+      "head": "6392c1742d5146944f62f4d3c60b41d2116f0d4c",
+      "path": "F:/GitHub_Estate/hyperfabric-evolution.git",
+      "private": false
+    },
+    "hyperfabric-exchange": {
+      "fetched_at": "2027-01-01T05:57:22Z",
+      "head": "106352a07804278b78c0d6a7d3d7a1160d6c01d9",
+      "path": "F:/GitHub_Estate/hyperfabric-exchange.git",
+      "private": true
+    },
+    "openclaw-conformance-lab-prepublic-archive": {
+      "fetched_at": "2027-01-01T06:57:56Z",
+      "head": "3cd3e224178500c37cc0deebee0b9cede0fe3907",
+      "path": "F:/GitHub_Estate/openclaw-conformance-lab-prepublic-archive.git",
+      "private": true
+    },
+    "pro-se-legal-assistant": {
+      "fetched_at": "2027-01-01T06:58:06Z",
+      "head": "192f0027381434e00ed3d454820082472cec6a88",
+      "path": "F:/GitHub_Estate/pro-se-legal-assistant.git",
+      "private": false
+    },
+    "project-brain-control-plane": {
+      "fetched_at": "2027-01-01T06:58:15Z",
+      "head": "2767a07e4a62bcf8535b10a4586ab0054d89770e",
+      "path": "F:/GitHub_Estate/project-brain-control-plane.git",
+      "private": true
+    },
+    "scientia-universalis": {
+      "fetched_at": "2027-01-01T06:58:25Z",
+      "head": "9933c18ab762f58229a09ca368a8dff7fce848b2",
+      "path": "F:/GitHub_Estate/scientia-universalis.git",
+      "private": false
+    },
+    "soho-brain": {
+      "fetched_at": "2027-01-01T06:58:26Z",
+      "head": "389c4e6c0d520af7d2a014f7c06bcfafd97a7aee",
+      "path": "F:/GitHub_Estate/soho-brain.git",
+      "private": true
+    },
+    "openclaw": {
+      "fetched_at": "2027-01-01T10:35:00Z",
+      "head": "d7930a4912520947ccf3a46728731d9bbeaedbbb",
+      "path": "F:/GitHub_Estate/openclaw.git",
+      "private": false
+    }
+  }
+}
