@@ -87,7 +87,18 @@ jobs:
           $REPORT = Get-Content "engine_state/rara_crawler/stress_report_${{ github.run_id }}.json" -Raw | ConvertFrom-Json
           $BODY = "## RaRa Crawler Stress Test Report`n`n**Run:** ${{ github.run_id }}`n**Max Results:** ${{ github.event.inputs.max_results }}`n**Timestamp:** $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')`n`n**Results:**`n```json`n$($REPORT.status | ConvertTo-Json -Depth 3)`n````n`n**Artifacts:** Download from Actions artifacts."
           # Create labels if they don't exist
-          gh label create "rara-crawler" --color "0E8A16" --description "RaRa crawler related" --repo ${{ github.repository }} 2>$null || Write-Host "Label rara-crawler already exists"
-          gh label create "stress-test" --color "FBCA04" --description "Stress test runs" --repo ${{ github.repository }} 2>$null || Write-Host "Label stress-test already exists"
-          gh label create "clawmas" --color "5319E7" --description "CLAWMAS competition" --repo ${{ github.repository }} 2>$null || Write-Host "Label clawmas already exists"
+          $LABELS = @("rara-crawler", "stress-test", "clawmas")
+          $COLORS = @("0E8A16", "FBCA04", "5319E7")
+          $DESCRIPTIONS = @("RaRa crawler related", "Stress test runs", "CLAWMAS competition")
+          for ($i = 0; $i -lt $LABELS.Count; $i++) {
+            $LABEL = $LABELS[$i]
+            $COLOR = $COLORS[$i]
+            $DESC = $DESCRIPTIONS[$i]
+            try {
+              gh label create "$LABEL" --color "$COLOR" --description "$DESC" --repo ${{ github.repository }}
+              Write-Host "Created label: $LABEL"
+            } catch {
+              Write-Host "Label $LABEL already exists or failed to create"
+            }
+          }
           gh issue create --repo ${{ github.repository }} --title "[Stress Test] RaRa Crawler - ${{ github.run_id }}" --body "$BODY" --label "rara-crawler,stress-test,clawmas"
