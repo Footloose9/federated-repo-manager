@@ -77,6 +77,14 @@ def _spawn(cmd, log_path):
 
 def main() -> int:
     STATE.mkdir(parents=True, exist_ok=True)
+    # guard: the live library must be the junction to R:\EstateLibrary; never write a local copy
+    try:
+        ok = os.path.isjunction(LIB) and str(LIB.resolve()).lower().startswith(r"r:\estatelibrary")
+    except Exception:
+        ok = False
+    if not ok:
+        print(f"REFUSING: {LIB} is not the junction to R:\\EstateLibrary", flush=True)
+        return 1
     if LOCK.exists():
         try:
             other = int(LOCK.read_text().strip())
