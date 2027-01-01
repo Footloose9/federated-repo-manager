@@ -1,0 +1,12 @@
+[
+ {
+  "repo_url": "https://github.com/Footloose9/federated-repo-manager",
+  "owner": "Footloose9",
+  "repo": "federated-repo-manager",
+  "intent": "full_loop_test",
+  "discovered_at": "2027-01-01T08:44:37.991566Z",
+  "metadata_sha256": "test123",
+  "status": "admitted",
+  "evaluation_notes": ""
+ }
+]
