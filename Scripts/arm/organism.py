@@ -96,15 +96,17 @@ def main() -> int:
             media_rem = _remaining(queue, _done(LIB / "_media_chunks.jsonl"))
             if docs_rem and (docs_proc is None or docs_proc.poll() is not None):
                 docs_proc = _spawn([sys.executable, "-B", "-u", "Scripts/arm/chunk_worker.py",
-                                    "--workers", "3", "--mode", "docs"], LIB / "_chunks.log")
+                                    "--workers", "6", "--mode", "docs"], LIB / "_chunks.log")
             if media_rem and (media_proc is None or media_proc.poll() is not None):
                 media_proc = _spawn([sys.executable, "-B", "-u", "Scripts/arm/chunk_worker.py",
                                      "--workers", "3", "--mode", "media"], LIB / "_media.log")
             rc = -1
             try:
                 proc = subprocess.run([sys.executable, "-B", "Scripts/arm/breathe.py",
-                                       "--cycles", "1", "--total-seconds", "900", "--quiet"],
-                                      cwd=str(ROOT), capture_output=True, text=True, timeout=1800)
+                                       "--cycles", "1", "--total-seconds", "1800", "--quiet",
+                                       "--ingest-files", "6000", "--ingest-seconds", "600",
+                                       "--decide-seconds", "600"],
+                                      cwd=str(ROOT), capture_output=True, text=True, timeout=2400)
                 rc = proc.returncode
             except Exception as exc:
                 rc = -2
