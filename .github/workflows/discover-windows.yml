@@ -80,11 +80,11 @@ jobs:
           $REPO = "${{ steps.input.outputs.repo }}"
           $CLONE_DIR = ".federated/discover/${OWNER}_${REPO}"
           New-Item -ItemType Directory -Force -Path $CLONE_DIR
-          git clone --depth=1 --sparse "https://github.com/${OWNER}/${REPO}.git" $CLONE_DIR
-          Set-Location $CLONE_DIR
+          Push-Location $CLONE_DIR
+          git clone --depth=1 --sparse "https://github.com/${OWNER}/${REPO}.git" .
           git sparse-checkout set --no-cone
           git log -1 --oneline | Select-Object -First 1
-          Set-Location -Path $OLDPWD
+          Pop-Location
 
       - name: "Generate Discovery Receipt"
         id: receipt
