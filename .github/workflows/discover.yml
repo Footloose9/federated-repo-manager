@@ -10,8 +10,11 @@ permissions:
 jobs:
   discover:
     name: "Shallow clone → extract metadata → Discovery Receipt"
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, fabrica]
     timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
     steps:
       - name: "Hardened runner"
         uses: actions/checkout@v4
