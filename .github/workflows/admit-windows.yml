@@ -83,7 +83,11 @@ jobs:
             "clone" {
               Write-Host "Cloning $OWNER/$REPO as partial mirror..."
               New-Item -ItemType Directory -Force -Path "F:/GitHub_Estate"
-              git clone --mirror "https://github.com/$OWNER/$REPO.git" "F:/GitHub_Estate/$REPO.git"
+              $TARGET = "F:/GitHub_Estate/$REPO.git"
+              if (Test-Path $TARGET) {
+                Remove-Item -Recurse -Force $TARGET
+              }
+              git clone --mirror "https://github.com/$OWNER/$REPO.git" $TARGET
               $OUR_REPO = "local-mirror"
             }
             "merge" {
