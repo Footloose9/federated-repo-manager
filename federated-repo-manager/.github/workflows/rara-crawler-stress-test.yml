@@ -28,6 +28,11 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
+          clean: false
+
+      - name: "Git safe directory"
+        run: |
+          git config --global --add safe.directory "C:/Users/iamhu/GitHubRunner/_work/federated-repo-manager/federated-repo-manager"
 
       - name: "Run RaRa crawler - Discover (Stress Test)"
         env:
