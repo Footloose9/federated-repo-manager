@@ -30,7 +30,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 INVENTORY = REPO / "engine_state" / "github_inventory.json"
 MIRRORS = REPO / "engine_state" / "github_mirrors.json"
-MIRROR_ROOT = Path("F:/GitHub_Estate")
+MIRROR_ROOT = Path("R:/GitHub_Estate")
 ACCOUNT = "Footloose9"
 
 

@@ -27,7 +27,11 @@ Owner question: why was F: at 100%, and how do we stop it happening again — in
    `max(1 GiB, 2.5 × remote size_kb)`; insufficient → repo recorded in `failed` as
    `insufficient_space` and skipped (openclaw on F: needs 54 GB → skipped at 31 GB free;
    small repos pass). After every attempt (success or failure) `_clean_tmp_packs(target)` removes
-   any tmp pack it left behind.
+   any tmp pack it left behind. **Owner decision 2027-01-01: mirror root moved to
+   `R:/GitHub_Estate`** (126 GB free; manifest rewritten for the 3 good repos already there —
+   agent-conformance-lab, hermes-agent, openclaw; verified by cloning `acpx.git` into R:
+   `ok: true, mirrored: 4`). The 14 remaining small repos clone on the next full mirror run;
+   `F:/GitHub_Estate` is left as historical copy only.
 3. **Kill the hung process** before sweeping so the guard is not blocked.
 
 ## 3. Spiral / nested-reuse audit (what exists; nothing re-invented)
