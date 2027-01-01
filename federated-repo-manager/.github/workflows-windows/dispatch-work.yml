@@ -1,0 +1,129 @@
+name: "Federated Dispatch — Work Order (Windows)"
+on:
+  repository_dispatch:
+    types: [work_order]
+
+permissions:
+  contents: read
+  dispatch: write
+
+jobs:
+  validate-and-dispatch:
+    name: "Validate admission token → dispatch downstream"
+    runs-on: [self-hosted, fabrica]
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: "Hardened runner"
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "Verify admission token"
+        id: verify
+        env:
+          ADMISSION_SECRET: ${{ secrets.FEDERATION_ADMISSION_SECRET }}
+        run: |
+          $TOKEN = "${{ github.event.client_payload.admission_token }}"
+          if (-not $TOKEN) {
+            Write-Error "Missing admission_token in client_payload"
+            exit 1
+          }
+          
+          # Verify HS256 signature, TTL, claims
+          Add-Type -AssemblyName System.Security.Cryptography
+          $secret = [System.Text.Encoding]::UTF8.GetBytes($env:ADMISSION_SECRET)
+          
+          try {
+            $parts = $TOKEN.Split(".")
+            $header_b64 = $parts[0]
+            $payload_b64 = $parts[1]
+            $sig_b64 = $parts[2]
+            
+            $header = $header_b64 | ForEach-Object { [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($_ + "==")) } | ConvertFrom-Json
+            $payload = $payload_b64 | ForEach-Object { [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($_ + "==")) } | ConvertFrom-Json
+            
+            $signing_input = [System.Text.Encoding]::UTF8.GetBytes("$header_b64.$payload_b64")
+            $hmac = New-Object System.Security.Cryptography.HMACSHA256($secret)
+            $expected = $hmac.ComputeHash($signing_input) | ForEach-Object { [System.Convert]::ToBase64String($_) } -join "" | % { $_ -replace '\+','-' -replace '/','_' -replace '=','' }
+            
+            if (-not [System.Security.Cryptography.CryptographicOperations]::FixedTimeEquals([System.Text.Encoding]::UTF8.GetBytes($expected), [System.Text.Encoding]::UTF8.GetBytes($sig_b64))) {
+              Write-Error "INVALID_SIGNATURE"; exit 1
+            }
+            if ($payload.iss -ne "federated-repo-manager") { Write-Error "INVALID_ISSUER"; exit 1 }
+            if ($payload.aud -ne "${{ github.repository }}") { Write-Error "INVALID_AUDIENCE"; exit 1 }
+            if ($payload.exp -lt [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()) { Write-Error "EXPIRED"; exit 1 }
+            
+            $required = @("sub", "repo", "intent", "correlation_id")
+            foreach ($req in $required) {
+              if (-not $payload.$req) { Write-Error "MISSING_CLAIM: $req"; exit 1 }
+            }
+            
+            Write-Host "VALID sub=$($payload.sub) repo=$($payload.repo) intent=$($payload.intent) corr=$($payload.correlation_id)"
+            
+            # Export for next steps
+            "correlation_id=$($payload.correlation_id)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            "intent=$($payload.intent)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            "target_repo=$($payload.repo)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            "payload_json=$($payload | ConvertTo-Json -Compress)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          } catch {
+            Write-Error "PARSE_ERROR: $_"
+            exit 1
+          }
+        shell: pwsh
+
+      - name: "Write work order artifact"
+        if: steps.verify.outcome == 'success'
+        run: |
+          $workDir = ".federated/work_orders"
+          New-Item -ItemType Directory -Force -Path $workDir
+          $order = @{
+            schema = "fu_federated_work_order_v1"
+            correlation_id = "${{ steps.verify.outputs.correlation_id }}"
+            intent = "${{ steps.verify.outputs.intent }}"
+            source_repo = "${{ github.repository }}"
+            target_repo = "${{ steps.verify.outputs.target_repo }}"
+            admission_payload = ${{ steps.verify.outputs.payload_json }}
+            dispatched_at = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+            dispatched_by = "${{ github.actor }}"
+            status = "dispatched"
+          }
+          $order | ConvertTo-Json -Depth 5 | Out-File -FilePath "$workDir/${{ steps.verify.outputs.correlation_id }}.json" -Encoding utf8
+        shell: pwsh
+
+      - name: "Dispatch to target repository"
+        if: steps.verify.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST `
+            -H "Accept: application/vnd.github+json" `
+            "/repos/${{ steps.verify.outputs.target_repo }}/dispatches" `
+            -f event_type=federated_work `
+            -f client_payload[correlation_id]="${{ steps.verify.outputs.correlation_id }}" `
+            -f client_payload[intent]="${{ steps.verify.outputs.intent }}" `
+            -f client_payload[source_repo]="${{ github.repository }}" `
+            -f client_payload[work_order_ref]="${{ steps.verify.outputs.correlation_id }}"
+        shell: pwsh
+
+      - name: "Upload work order artifact"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "work-order-${{ steps.verify.outputs.correlation_id }}"
+          path: .federated/work_orders/
+          retention-days: 30
+
+      - name: "Comment on originating issue/PR (if any)"
+        if: steps.verify.outcome == 'success' && github.event.client_payload.issue_number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST `
+            -H "Accept: application/vnd.github+json" `
+            "/repos/${{ github.repository }}/issues/${{ github.event.client_payload.issue_number }}/comments" `
+            -f body="✅ Work order dispatched. Correlation: ${{ steps.verify.outputs.correlation_id }}, Target: ${{ steps.verify.outputs.target_repo }}"
+        shell: pwsh

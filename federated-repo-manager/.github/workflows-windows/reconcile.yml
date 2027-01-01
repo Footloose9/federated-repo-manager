@@ -1,0 +1,66 @@
+name: "Federated Reconcile — Drift Detection (Windows)"
+on:
+  schedule:
+    - cron: "0 * * * *"
+  push:
+    branches: [federated-evidence/**]
+  workflow_dispatch:
+    inputs:
+      correlation_id:
+        description: "Specific correlation ID to reconcile"
+        required: false
+
+permissions:
+  contents: read
+  pull_requests: write
+  issues: write
+  checks: write
+
+jobs:
+  reconcile:
+    name: "Compare expected vs actual → mark OPEN/RESOLVED/UNRESOLVED"
+    runs-on: [self-hosted, fabrica]
+    timeout-minutes: 20
+    steps:
+      - name: "Hardened runner"
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "List evidence receipts"
+        id: list
+        run: |
+          mkdir -p .federated/reconcile
+          git fetch origin 'refs/heads/federated-evidence/*' 2>/dev/null || true
+          RECEIPTS=$(git ls-tree -r --name-only origin -- 'federated-evidence/**/*.json' 2>/dev/null | head -100)
+          echo "$RECEIPTS" > .federated/reconcile/receipt_list.txt
+          COUNT=$(echo "$RECEIPTS" | grep -c '.' || echo 0)
+          echo "count=$COUNT" >> $GITHUB_OUTPUT
+
+      - name: "Reconcile each receipt"
+        if: steps.list.outputs.count != '0'
+        id: reconcile
+        run: python3 .github/scripts/reconcile.py
+        env:
+          FEDERATION_EVIDENCE_SECRET: ${{ secrets.FEDERATION_EVIDENCE_SECRET }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: "Create reconciliation issues for UNRESOLVED"
+        if: steps.reconcile.outputs.unresolved_count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/reconcile_issues.py --mode create --report "${{ steps.reconcile.outputs.report_path }}"
+
+      - name: "Close issues for RESOLVED"
+        if: steps.reconcile.outputs.resolved_count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/reconcile_issues.py --mode close --report "${{ steps.reconcile.outputs.report_path }}"
+
+      - name: "Upload reconciliation report"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "reconciliation-report-${{ github.run_id }}"
+          path: .federated/reconcile/
+          retention-days: 30
