@@ -27,7 +27,7 @@ jobs:
       - name: "Hardened runner"
         uses: actions/checkout@v4
         with:
-          persist-credentials: true
+          persist-credentials: false
           fetch-depth: 1
 
       - name: "Extract repo URL from payload"
@@ -117,37 +117,6 @@ jobs:
           $POOL_CONTENT = Get-Content $POOL -Raw | ConvertFrom-Json
           $POOL_CONTENT += $ENTRY
           $POOL_CONTENT | ConvertTo-Json -Depth 5 | Out-File -FilePath $POOL -Encoding utf8
-
-      - name: "Update candidate pool via GitHub API"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          $POOL = "engine_state/federation_candidates.json"
-          $CONTENT = Get-Content $POOL -Raw
-          $ENCODED = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($CONTENT))
-          
-          # Get current file SHA if exists
-          $SHA = ""
-          try {
-            $FILE = gh api -H "Accept: application/vnd.github+json" "/repos/Footloose9/federated-repo-manager/contents/engine_state/federation_candidates.json" --jq '.sha'
-            $SHA = $FILE.Trim()
-          } catch { }
-          
-          $BODY = @{
-            message = "chore: update candidate pool [skip ci]"
-            content = $ENCODED
-            branch = "main"
-          }
-          if ($SHA) { $BODY.sha = $SHA }
-          
-          $BODY_JSON = $BODY | ConvertTo-Json -Depth 5
-          $BODY_PATH = "$env:RUNNER_TEMP/pool_update.json"
-          $BODY_JSON | Out-File -FilePath $BODY_PATH -Encoding utf8
-          
-          gh api -X PUT -H "Accept: application/vnd.github+json" `
-            "/repos/Footloose9/federated-repo-manager/contents/engine_state/federation_candidates.json" `
-            --input $BODY_PATH
-          Write-Host "Candidate pool updated via GitHub API"
 
       - name: "Upload discovery artifacts"
         uses: actions/upload-artifact@v4
