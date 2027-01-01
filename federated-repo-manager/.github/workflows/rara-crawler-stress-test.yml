@@ -23,15 +23,17 @@ jobs:
       run:
         shell: powershell
     steps:
-      - name: "Hardened runner"
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          clean: false
-
-      - name: "Git safe directory"
+      - name: "Manual checkout"
         run: |
+          $REPO_DIR = "C:/Users/iamhu/GitHubRunner/_work/federated-repo-manager/federated-repo-manager"
+          if (-not (Test-Path $REPO_DIR)) {
+            git clone --depth=1 --branch=main https://github.com/Footloose9/federated-repo-manager.git $REPO_DIR
+          } else {
+            Set-Location $REPO_DIR
+            git fetch origin main --depth=1
+            git reset --hard origin/main
+            git clean -fd
+          }
           git config --global --add safe.directory "C:/Users/iamhu/GitHubRunner/_work/federated-repo-manager/federated-repo-manager"
 
       - name: "Run RaRa crawler - Discover (Stress Test)"
