@@ -29,6 +29,29 @@ workflows:
     '.github/workflows/star-search.yml':
         - 'actions/checkout@v4'
         - 'actions/upload-artifact@v4'
+    '.github/workflows/admit-windows.yml':
+        - 'actions/checkout@v4'
+        - 'actions/upload-artifact@v4'
+    '.github/workflows/discover-windows.yml':
+        - 'actions/checkout@v4'
+        - 'actions/upload-artifact@v4'
+    '.github/workflows/dispatch-work-windows.yml':
+        - 'actions/checkout@v4'
+        - 'actions/upload-artifact@v4'
+    '.github/workflows/evaluate-windows.yml':
+        - 'actions/checkout@v4'
+        - 'actions/upload-artifact@v4'
+    '.github/workflows/reconcile-windows.yml':
+        - 'actions/checkout@v4'
+        - 'actions/upload-artifact@v4'
+    '.github/workflows/star-event-windows.yml':
+        - 'actions/checkout@v4'
+    '.github/workflows/star-reevaluate-windows.yml':
+        - 'actions/checkout@v4'
+        - 'actions/upload-artifact@v4'
+    '.github/workflows/star-search-windows.yml':
+        - 'actions/checkout@v4'
+        - 'actions/upload-artifact@v4'
 dependencies:
     'actions/checkout@v4':
         ref: 'v4'
