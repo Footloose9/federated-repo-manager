@@ -1,0 +1,83 @@
+name: "RaRa Crawler — Competition Stress Test"
+on:
+  workflow_dispatch:
+    inputs:
+      max_results:
+        description: "Max repos to discover (500+ for stress test)"
+        required: false
+        default: "600"
+      topics:
+        description: "Comma-separated topics (empty for all 30+)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  stress_test:
+    name: "Stress test: Discover 500+ repos across 30+ topics"
+    runs-on: [self-hosted, fabrica]
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - name: "Hardened runner"
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "Run RaRa crawler - Discover (Stress Test)"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $TOPICS = "${{ github.event.inputs.topics }}"
+          if (-not $TOPICS) {
+            $TOPICS = "rust,formal-verification,python,compiler,distributed-systems,cryptography,zero-knowledge,distributed-computing,consensus,actor-model,functional-programming,linear-types,dependent-types,proof-assistant,coq,lean,agda,fstar,dafny,why3,frama-c,cbmc,k-framework,time-series,forecasting,machine-learning,data-science,cli,sql,database,algorithms,decision-trees,distributed-computing"
+          }
+          python -B -m Core.archaeology github-crawler discover \
+            --topics "$TOPICS" \
+            --max-results ${{ github.event.inputs.max_results }} \
+            --out engine_state/rara_crawler/candidates_stress_${{ github.run_id }}.jsonl
+
+      - name: "Run RaRa crawler - Evaluate (Stress Test)"
+        run: |
+          python -B -m Core.archaeology github-crawler evaluate \
+            --input engine_state/rara_crawler/candidates_stress_${{ github.run_id }}.jsonl \
+            --output engine_state/rara_crawler/candidates_stress_${{ github.run_id }}.jsonl
+
+      - name: "Generate Stress Test Report"
+        run: |
+          $REPORT = @{
+            schema = "fu_rara_stress_test_v1"
+            run_id = ${{ github.run_id }}
+            timestamp = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+            max_results = ${{ github.event.inputs.max_results }}
+            topics = "${{ github.event.inputs.topics }}"
+          }
+          $STATUS = python -B -m Core.archaeology github-crawler status --state-dir engine_state/rara_crawler 2>&1 | Select-Object -Last 1
+          $REPORT.status = $STATUS | ConvertFrom-Json
+          $REPORT | ConvertTo-Json -Depth 5 | Out-File -FilePath "engine_state/rara_crawler/stress_report_${{ github.run_id }}.json" -Encoding utf8
+
+      - name: "Upload Stress Test Results"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "rara-stress-test-${{ github.run_id }}"
+          path: |
+            engine_state/rara_crawler/candidates_stress_${{ github.run_id }}.jsonl
+            engine_state/rara_crawler/stress_report_${{ github.run_id }}.json
+          retention-days: 90
+
+      - name: "Create Stress Test Summary Issue"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $REPORT = Get-Content "engine_state/rara_crawler/stress_report_${{ github.run_id }}.json" -Raw | ConvertFrom-Json
+          $BODY = "## RaRa Crawler Stress Test Report\n\n**Run:** ${{ github.run_id }}\n**Max Results:** ${{ github.event.inputs.max_results }}\n**Timestamp:** $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')\n\n**Results:**\n```json\n$($REPORT.status | ConvertTo-Json -Depth 3)\n```\n\n**Artifacts:** Download from Actions artifacts."
+          gh api -X POST -H "Accept: application/vnd.github+json" \
+            /repos/${{ github.repository }}/issues \
+            -f title="[Stress Test] RaRa Crawler - ${{ github.run_id }}" \
+            -f body="$BODY" \
+            -f labels='["rara-crawler","stress-test","clawmas"]'
