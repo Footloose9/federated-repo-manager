@@ -30,8 +30,9 @@ Owner question: why was F: at 100%, and how do we stop it happening again — in
    any tmp pack it left behind. **Owner decision 2027-01-01: mirror root moved to
    `R:/GitHub_Estate`** (126 GB free; manifest rewritten for the 3 good repos already there —
    agent-conformance-lab, hermes-agent, openclaw; verified by cloning `acpx.git` into R:
-   `ok: true, mirrored: 4`). The 14 remaining small repos clone on the next full mirror run;
-   `F:/GitHub_Estate` is left as historical copy only.
+   `ok: true, mirrored: 4`). The 14 remaining small repos clone on the next full mirror run
+   (done 2027-01-01 14:09–14:14Z: 17/17 ok, failed [], 0 tmp packs left). `F:/GitHub_Estate`
+   removed by owner decision 2027-01-01: 1,127 files / 3.47 GB freed (`engine_state/mirror_f_cleanup.jsonl`).
 3. **Kill the hung process** before sweeping so the guard is not blocked.
 
 ## 3. Spiral / nested-reuse audit (what exists; nothing re-invented)
