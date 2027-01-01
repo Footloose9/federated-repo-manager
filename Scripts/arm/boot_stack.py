@@ -52,7 +52,8 @@ def pulse_up():
 def ensure():
     started = []
     PAUSED = (ROOT / "engine_state" / "arm" / "PAUSED_DECEPTION").exists()
-    if PAUSED: return status_now(["deception_paused"]) sec = SECRET.read_text().strip() if SECRET.is_file() else ""
+    if PAUSED: return status_now(["deception_paused"])
+    sec = SECRET.read_text().strip() if SECRET.is_file() else ""
     base = dict(os.environ, TRAP_COMPACT="1", TRAP_TRUST_PROXY="1", TRAP_PROFILE="payments",
                 TRAP_COMPANY="Linden Cross Clearing", TRAP_TOKEN_PREFIX="lcc", TRAP_SECRET=sec)
     mazes = [
