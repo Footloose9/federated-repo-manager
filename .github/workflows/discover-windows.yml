@@ -33,10 +33,15 @@ jobs:
       - name: "Extract repo URL from payload"
         id: input
         run: |
+          # Handle both repository_dispatch (client_payload) and workflow_dispatch (inputs)
           $URL = "${{ github.event.client_payload.repo_url }}"
           $INTENT = "${{ github.event.client_payload.intent }}"
           if (-not $URL) {
-            Write-Error "Missing repo_url in client_payload"
+            $URL = "${{ github.event.inputs.repo_url }}"
+            $INTENT = "${{ github.event.inputs.intent }}"
+          }
+          if (-not $URL) {
+            Write-Error "Missing repo_url in client_payload or inputs"
             exit 1
           }
           if ($URL -match '^https://github\.com/([^/]+)/([^/]+)/?$') {
