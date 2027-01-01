@@ -90,4 +90,4 @@ jobs:
             "/repos/${{ github.repository }}/issues" `
             -f title="[Stress Test] RaRa Crawler - ${{ github.run_id }}" `
             -f body="$BODY" `
-            -f labels='["rara-crawler","stress-test","clawmas"]'
+            -F 'labels=["rara-crawler","stress-test","clawmas"]'
