@@ -13,7 +13,7 @@ data dumps); every per-file action guarded. Hashing runs in parallel across thre
 thread-safe: only the content check/copy/CSV critical section is locked).
 CLI: python -B Scripts/arm/estate_library.py --root <dir> [--root ...] [--lib <dir>]
 """
-import argparse, csv, datetime, hashlib, json, os, re, shutil, threading, time, unicodedata
+import argparse, csv, datetime, hashlib, json, os, re, shutil, stat, threading, time, unicodedata
 from pathlib import Path
 ROOT = Path(os.environ.get("FU_ROOT") or r"C:\Users\iamhu\FabricaUltima")
 LIB = ROOT / "EstateLibrary"
@@ -141,6 +141,15 @@ class Library:
                                 p.unlink()
                                 st["deleted_dupes"] += 1; st["freed_bytes"] += sz
                                 self.dw.writerow([h, str(p), kp, sz, int(time.time())])
+                            except PermissionError:
+                                # Windows refuses to delete a ReadOnly file: clear the attribute, retry once
+                                try:
+                                    os.chmod(p, stat.S_IWRITE | stat.S_IREAD)
+                                    p.unlink()
+                                    st["deleted_dupes"] += 1; st["freed_bytes"] += sz
+                                    self.dw.writerow([h, str(p), kp, sz, int(time.time())])
+                                except (PermissionError, OSError) as exc:
+                                    st["skipped_unreadable"] += 1; self.sw.writerow([str(p), "del:" + type(exc).__name__])
                             except (PermissionError, OSError) as exc:
                                 st["skipped_unreadable"] += 1; self.sw.writerow([str(p), "del:" + type(exc).__name__])
                             continue
