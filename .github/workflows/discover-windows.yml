@@ -1,7 +1,7 @@
 name: "Federated Discover — Repo Intake (Windows)"
 on:
   repository_dispatch:
-    types: [discover]
+    types: [discover-windows]
 
 permissions:
   contents: read

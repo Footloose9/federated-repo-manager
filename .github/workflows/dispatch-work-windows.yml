@@ -1,7 +1,7 @@
 name: "Federated Dispatch — Work Order (Windows)"
 on:
   repository_dispatch:
-    types: [work_order]
+    types: [work_order-windows]
 
 permissions:
   contents: read

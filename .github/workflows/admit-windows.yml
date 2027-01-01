@@ -1,7 +1,7 @@
 name: "Federated Admit — Onboard Candidate (Windows)"
 on:
   repository_dispatch:
-    types: [admit]
+    types: [admit-windows]
 
 permissions:
   contents: read

@@ -1,7 +1,7 @@
 name: "Federated Evaluate — Candidate Assessment (Windows)"
 on:
   repository_dispatch:
-    types: [evaluate]
+    types: [evaluate-windows]
 
 permissions:
   contents: read
