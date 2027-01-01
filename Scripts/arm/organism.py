@@ -115,6 +115,14 @@ def main() -> int:
                    "media_worker": (media_proc.poll() if media_proc else None)}
             with LOG.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(row) + "\n")
+            # closure once the queue is drained (dedupe complete): merge partials, Pi mirror, suite, NOW
+            fin_marker = STATE / ".finalized_r325"
+            if not docs_rem and not media_rem and not fin_marker.exists():
+                try:
+                    subprocess.run([sys.executable, "-B", "Scripts/arm/finalize.py"],
+                                   cwd=str(ROOT), capture_output=True, text=True, timeout=9000)
+                except Exception:
+                    pass
             time.sleep(2)
     except KeyboardInterrupt:
         return 0
