@@ -224,7 +224,10 @@ def _other_live_drivers(own_pid: Optional[int] = None) -> list:
         "($_.Name -eq 'python.exe' -or $_.Name -eq 'pythonw.exe') -and "
         f"$_.ProcessId -ne {own_pid} -and $_.CommandLine -and ("
         "$_.CommandLine -match 'g6_invivo_driver\\.py' -or "
-        "$_.CommandLine -match 'Core\\.self_drive') } | "
+        "$_.CommandLine -match 'Core\\.self_drive' -or "
+        "$_.CommandLine -match 'breathe\\.py' -or "
+        "$_.CommandLine -match 'run_estate_batch' -or "
+        "$_.CommandLine -match 'organism\\.py') } | "
         "ForEach-Object { \"$($_.ProcessId)|$($_.Name)|$($_.CommandLine)\" }"
     )
     creationflags = 0x08000000 if os.name == "nt" else 0

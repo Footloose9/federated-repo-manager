@@ -584,8 +584,14 @@ class PersistenceManager:
 
             assim_store = getattr(engine, '_assimilation_store', None)
             if assim_store:
-                with open(self.assimilation_path, 'w', encoding='utf-8') as f:
+                # atomic write: temp file + os.replace, so a reader or a racing writer never
+                # sees a half-written store (two writers used to interleave and corrupt JSON)
+                tmp = f"{self.assimilation_path}.{os.getpid()}.tmp"
+                with open(tmp, 'w', encoding='utf-8') as f:
                     json.dump(assim_store, f, ensure_ascii=False)
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.replace(tmp, self.assimilation_path)
                 print(f"[PERSIST] Saved assimilation store: {len(assim_store)} records")
             self._save_assimilation_cursor(engine)
             self._save_assimilation_enum(engine)
