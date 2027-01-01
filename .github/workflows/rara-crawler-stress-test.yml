@@ -86,8 +86,13 @@ jobs:
         run: |
           $REPORT = Get-Content "engine_state/rara_crawler/stress_report_${{ github.run_id }}.json" -Raw | ConvertFrom-Json
           $BODY = "## RaRa Crawler Stress Test Report`n`n**Run:** ${{ github.run_id }}`n**Max Results:** ${{ github.event.inputs.max_results }}`n**Timestamp:** $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')`n`n**Results:**`n```json`n$($REPORT.status | ConvertTo-Json -Depth 3)`n````n`n**Artifacts:** Download from Actions artifacts."
+          $ISSUE_PAYLOAD = @{
+            title = "[Stress Test] RaRa Crawler - ${{ github.run_id }}"
+            body = $BODY
+            labels = @("rara-crawler", "stress-test", "clawmas")
+          } | ConvertTo-Json -Depth 5 -Compress
+          $PAYLOAD_PATH = "$env:RUNNER_TEMP/issue_payload.json"
+          $ISSUE_PAYLOAD | Out-File -FilePath $PAYLOAD_PATH -Encoding utf8
           gh api -X POST -H "Accept: application/vnd.github+json" `
             "/repos/${{ github.repository }}/issues" `
-            -f title="[Stress Test] RaRa Crawler - ${{ github.run_id }}" `
-            -f body="$BODY" `
-            -F 'labels=["rara-crawler","stress-test","clawmas"]'
+            --input $PAYLOAD_PATH
