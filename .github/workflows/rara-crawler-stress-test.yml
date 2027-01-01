@@ -66,8 +66,8 @@ jobs:
             max_results = ${{ github.event.inputs.max_results }}
             topics = "${{ github.event.inputs.topics }}"
           }
-          $STATUS = python -B -m Core.archaeology github-crawler --state-dir engine_state/rara_crawler status 2>&1 | Select-Object -Last 1
-          $REPORT.status = $STATUS | ConvertFrom-Json
+          $STATUS_JSON = python -B -m Core.archaeology github-crawler --state-dir engine_state/rara_crawler status
+          $REPORT.status = $STATUS_JSON | ConvertFrom-Json
           $REPORT | ConvertTo-Json -Depth 5 | Out-File -FilePath "engine_state/rara_crawler/stress_report_${{ github.run_id }}.json" -Encoding utf8
 
       - name: "Upload Stress Test Results"
