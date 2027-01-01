@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Federated reconciliation script - called by reconcile.yml"""
+"""Federated reconciliation script - called by reconcile.yml (Windows)"""
 import json, subprocess, os, sys, hashlib, hmac, base64, time
 from pathlib import Path
 
