@@ -1,0 +1,57 @@
+name: "Federated Repo Manager"
+description: "Deterministic coordination for a federated GitHub repository network. Routes events, validates admissions, collects evidence, reconciles drift — without rotating credentials, bypassing branch protection, or auto-merging."
+author: "Footloose9"
+url: "https://github.com/Footloose9/federated-repo-manager"
+
+# Webhook endpoint — must be a publicly reachable HTTPS URL that accepts POST.
+# The App receives events here; Actions execute in the repo where they are installed.
+webhook_url: "https://ubiquityforge.duckdns.org/github-webhook"
+webhook_secret: "${WEBHOOK_SECRET}"
+
+# Permissions — minimal scopes for coordination only.
+# contents:read      - read repo metadata, clone for discovery/evaluation
+# metadata:read      - repo topics, languages, license, default branch
+# pull_requests:write - comment on PRs with reconciliation results
+# checks:write       - create check runs for evaluation gates
+# actions:read       - read workflow run logs/artifacts for evidence collection
+# dispatch:write     - trigger repository_dispatch in downstream repos
+# issues:write       - open/close evaluation tracking issues
+# administration:read - read repo settings (for install target validation)
+permissions:
+  contents: read
+  metadata: read
+  pull_requests: write
+  checks: write
+  actions: read
+  dispatch: write
+  issues: write
+  administration: read
+
+# Events the App subscribes to.
+events:
+  - push
+  - pull_request
+  - workflow_run
+  - workflow_job
+  - repository_dispatch
+  - star
+  - issues
+
+# Default installation settings — install on all repos in the account by default.
+# Individual repos can be added/removed via the installation UI.
+default_events:
+  - push
+  - pull_request
+  - workflow_run
+  - workflow_job
+  - repository_dispatch
+  - star
+  - issues
+
+# No redirect URL — this is a backend coordination App, not a user-facing OAuth flow.
+# No setup URL — installation is complete after the App is installed.
+
+# App is not a GitHub Marketplace listing.
+# No external services, no user tokens, no credential rotation by the App.
+# Admission tokens are issued by the owner locally (HS256, 15 min TTL).
+# The App verifies signatures; it never generates or distributes keys.

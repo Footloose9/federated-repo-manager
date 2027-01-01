@@ -1,0 +1,113 @@
+name: "Federated Discover — Repo Intake"
+on:
+  repository_dispatch:
+    types: [discover]
+
+permissions:
+  contents: read
+  metadata: read
+
+jobs:
+  discover:
+    name: "Shallow clone → extract metadata → Discovery Receipt"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: "Hardened runner"
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "Extract repo URL from payload"
+        id: input
+        run: |
+          set -euo pipefail
+          URL="${{ github.event.client_payload.repo_url }}"
+          INTENT="${{ github.event.client_payload.intent }}"
+          if [[ -z "$URL" ]]; then
+            echo "::error::Missing repo_url in client_payload"
+            exit 1
+          fi
+          if [[ "$URL" =~ ^https://github\.com/([^/]+)/([^/]+)/?$ ]]; then
+            OWNER="${BASH_REMATCH[1]}"
+            REPO="${BASH_REMATCH[2]}"
+          elif [[ "$URL" =~ ^git@github\.com:([^/]+)/([^/]+)\.git$ ]]; then
+            OWNER="${BASH_REMATCH[1]}"
+            REPO="${BASH_REMATCH[2]}"
+          else
+            echo "::error::Unrecognized repo URL format: $URL"
+            exit 1
+          fi
+          echo "owner=$OWNER" >> "$GITHUB_OUTPUT"
+          echo "repo=$REPO" >> "$GITHUB_OUTPUT"
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "intent=$INTENT" >> "$GITHUB_OUTPUT"
+
+      - name: "Fetch repo metadata via GitHub API"
+        id: meta
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          OWNER="${{ steps.input.outputs.owner }}"
+          REPO="${{ steps.input.outputs.repo }}"
+          DATA=$(gh api -H "Accept: application/vnd.github+json" \
+            "/repos/${OWNER}/${REPO}" \
+            --jq '{name: .name, full_name: .full_name, description: .description, html_url: .html_url, clone_url: .clone_url, ssh_url: .ssh_url, default_branch: .default_branch, size: .size, stargazers_count: .stargazers_count, forks_count: .forks_count, watchers_count: .watchers_count, open_issues_count: .open_issues_count, license: .license?.spdx_id, language: .language, topics: .topics, pushed_at: .pushed_at, created_at: .created_at, updated_at: .updated_at, archived: .archived, disabled: .disabled, fork: .fork, parent: .parent?.full_name, source: .source?.full_name}')
+          echo "data=$DATA" >> "$GITHUB_OUTPUT"
+          SIZE=$(echo "$DATA" | jq -r .size)
+          echo "size_kb=$SIZE" >> "$GITHUB_OUTPUT"
+
+      - name: "Shallow clone (partial, blobless) for metadata verification"
+        if: steps.meta.outputs.size_kb | tonumber < 500000
+        run: |
+          set -euo pipefail
+          OWNER="${{ steps.input.outputs.owner }}"
+          REPO="${{ steps.input.outputs.repo }}"
+          CLONE_DIR=".federated/discover/${OWNER}_${REPO}"
+          mkdir -p "$CLONE_DIR"
+          git clone --depth=1 --filter=blob:none --sparse "https://github.com/${OWNER}/${REPO}.git" "$CLONE_DIR" 2>/dev/null || true
+          cd "$CLONE_DIR"
+          git sparse-checkout set --no-cone 2>/dev/null || true
+          git log -1 --oneline 2>/dev/null | head -1
+          cd - >/dev/null
+
+      - name: "Generate Discovery Receipt"
+        id: receipt
+        run: python3 .github/scripts/discover.py
+        env:
+          DISCOVER_OWNER: ${{ steps.input.outputs.owner }}
+          DISCOVER_REPO: ${{ steps.input.outputs.repo }}
+          DISCOVER_URL: ${{ steps.input.outputs.url }}
+          DISCOVER_INTENT: ${{ steps.input.outputs.intent }}
+          DISCOVER_METADATA: ${{ steps.meta.outputs.data }}
+          DISCOVER_CLONE_VERIFIED: ${{ steps.meta.outputs.size_kb | tonumber < 500000 }}
+          DISCOVER_ACTOR: ${{ github.actor }}
+
+      - name: "Add to Candidate Pool"
+        run: |
+          set -euo pipefail
+          POOL="engine_state/federation_candidates.json"
+          mkdir -p "$(dirname "$POOL")"
+          if [[ ! -f "$POOL" ]]; then
+            echo '[]' > "$POOL"
+          fi
+          ENTRY=$(jq -n \
+            --arg url "${{ steps.input.outputs.url }}" \
+            --arg owner "${{ steps.input.outputs.owner }}" \
+            --arg repo "${{ steps.input.outputs.repo }}" \
+            --arg intent "${{ steps.input.outputs.intent }}" \
+            --arg sha256 "${{ steps.receipt.outputs.receipt_sha256 }}" \
+            --arg status "pool" \
+            '{repo_url: $url, owner: $owner, repo: $repo, intent: $intent, discovered_at: now | todateiso8601, metadata_sha256: $sha256, status: $status, evaluation_notes: ""}')
+          jq --argjson entry "$ENTRY" '. + [$entry]' "$POOL" > "$POOL.tmp" && mv "$POOL.tmp" "$POOL"
+
+      - name: "Upload discovery artifacts"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "discovery-${{ steps.input.outputs.owner }}-${{ steps.input.outputs.repo }}"
+          path: |
+            engine_state/discovered_repos/
+            engine_state/federation_candidates.json
+          retention-days: 90

@@ -1,0 +1,118 @@
+name: "Federated Dispatch — Work Order"
+on:
+  repository_dispatch:
+    types: [work_order]
+
+permissions:
+  contents: read
+  dispatch: write
+
+jobs:
+  validate-and-dispatch:
+    name: "Validate admission token → dispatch downstream"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Hardened runner"
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "Verify admission token"
+        id: verify
+        env:
+          ADMISSION_SECRET: ${{ secrets.FEDERATION_ADMISSION_SECRET }}
+        run: |
+          set -euo pipefail
+          TOKEN="${{ github.event.client_payload.admission_token }}"
+          if [[ -z "$TOKEN" ]]; then
+            echo "::error::Missing admission_token in client_payload"
+            exit 1
+          fi
+          # Verify HS256 signature, TTL, claims
+          python3 - <<'PY'
+          import json, hmac, hashlib, time, os, sys
+          token = os.environ.get("TOKEN", "")
+          secret = os.environ.get("ADMISSION_SECRET", "").encode()
+          try:
+            header_b64, payload_b64, sig_b64 = token.split(".")
+            import base64
+            header = json.loads(base64.urlsafe_b64decode(header_b64 + "=="))
+            payload = json.loads(base64.urlsafe_b64decode(payload_b64 + "=="))
+            signing_input = f"{header_b64}.{payload_b64}".encode()
+            expected = base64.urlsafe_b64encode(hmac.new(secret, signing_input, hashlib.sha256).digest()).decode().rstrip("=")
+            if not hmac.compare_digest(expected, sig_b64):
+              print("INVALID_SIGNATURE", file=sys.stderr); sys.exit(1)
+            if payload.get("iss") != "federated-repo-manager":
+              print("INVALID_ISSUER", file=sys.stderr); sys.exit(1)
+            if payload.get("aud") != "${{ github.repository }}":
+              print("INVALID_AUDIENCE", file=sys.stderr); sys.exit(1)
+            if payload.get("exp", 0) < int(time.time()):
+              print("EXPIRED", file=sys.stderr); sys.exit(1)
+            required = {"sub", "repo", "intent", "correlation_id"}
+            if not required.issubset(payload.keys()):
+              print("MISSING_CLAIMS", file=sys.stderr); sys.exit(1)
+            print(f"VALID sub={payload['sub']} repo={payload['repo']} intent={payload['intent']} corr={payload['correlation_id']}")
+            # Export for next steps
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"correlation_id={payload['correlation_id']}\n")
+              f.write(f"intent={payload['intent']}\n")
+              f.write(f"target_repo={payload['repo']}\n")
+              f.write(f"payload_json={json.dumps(payload)}\n")
+          except Exception as e:
+            print(f"PARSE_ERROR: {e}", file=sys.stderr)
+            sys.exit(1)
+          PY
+
+      - name: "Write work order artifact"
+        if: steps.verify.outcome == 'success'
+        run: |
+          set -euo pipefail
+          mkdir -p .federated/work_orders
+          cat > ".federated/work_orders/${{ steps.verify.outputs.correlation_id }}.json" <<EOF
+          {
+            "schema": "fu_federated_work_order_v1",
+            "correlation_id": "${{ steps.verify.outputs.correlation_id }}",
+            "intent": "${{ steps.verify.outputs.intent }}",
+            "source_repo": "${{ github.repository }}",
+            "target_repo": "${{ steps.verify.outputs.target_repo }}",
+            "admission_payload": ${{ steps.verify.outputs.payload_json }},
+            "dispatched_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+            "dispatched_by": "${{ github.actor }}",
+            "status": "dispatched"
+          }
+          EOF
+
+      - name: "Dispatch to target repository"
+        if: steps.verify.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api -X POST \
+            -H "Accept: application/vnd.github+json" \
+            /repos/${{ steps.verify.outputs.target_repo }}/dispatches \
+            -f event_type=federated_work \
+            -f client_payload[correlation_id]="${{ steps.verify.outputs.correlation_id }}" \
+            -f client_payload[intent]="${{ steps.verify.outputs.intent }}" \
+            -f client_payload[source_repo]="${{ github.repository }}" \
+            -f client_payload[work_order_ref]="${{ steps.verify.outputs.correlation_id }}"
+
+      - name: "Upload work order artifact"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "work-order-${{ steps.verify.outputs.correlation_id }}"
+          path: .federated/work_orders/
+          retention-days: 30
+
+      - name: "Comment on originating issue/PR (if any)"
+        if: steps.verify.outcome == 'success' && github.event.client_payload.issue_number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST \
+            -H "Accept: application/vnd.github+json" \
+            /repos/${{ github.repository }}/issues/${{ github.event.client_payload.issue_number }}/comments \
+            -f body="✅ Work order dispatched. Correlation: ${{ steps.verify.outputs.correlation_id }}, Target: ${{ steps.verify.outputs.target_repo }}"

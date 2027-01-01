@@ -1,0 +1,91 @@
+name: "Federated Star Search — Telescope"
+on:
+  repository_dispatch:
+    types: [star_search]
+  workflow_dispatch:
+    inputs:
+      query:
+        description: "GitHub search query (e.g., 'topic:rust capability:formal-verification stars:>100')"
+        required: true
+
+permissions:
+  contents: read
+  metadata: read
+
+jobs:
+  search:
+    name: "Search GitHub → return top candidates for starring"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Hardened runner"
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "Extract search query"
+        id: input
+        run: |
+          set -euo pipefail
+          QUERY="${{ github.event.client_payload.query }}"
+          if [[ -z "$QUERY" ]]; then
+            QUERY="${{ github.event.inputs.query }}"
+          fi
+          if [[ -z "$QUERY" ]]; then
+            echo "::error::Missing query in client_payload or inputs"
+            exit 1
+          fi
+          echo "query=$QUERY" >> "$GITHUB_OUTPUT"
+
+      - name: "Execute GitHub search"
+        id: search
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          QUERY="${{ steps.input.outputs.query }}"
+          # GitHub search API: /search/repositories
+          RESULTS=$(gh api -H "Accept: application/vnd.github+json" \
+            "/search/repositories" \
+            -f q="$QUERY" \
+            -f sort=stars \
+            -f order=desc \
+            -f per_page=20 \
+            --jq '.items[] | {full_name: .full_name, html_url: .html_url, description: .description, stargazers_count: .stargazers_count, forks_count: .forks_count, language: .language, license: .license?.spdx_id, topics: .topics, pushed_at: .pushed_at, size: .size, open_issues_count: .open_issues_count, default_branch: .default_branch}')
+          echo "results=$RESULTS" >> "$GITHUB_OUTPUT"
+          COUNT=$(echo "$RESULTS" | jq -s 'length')
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: "Format and output results"
+        if: steps.search.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          RESULTS='${{ steps.search.outputs.results }}'
+          echo "=== Star Search Results for: ${{ steps.input.outputs.query }} ==="
+          echo "$RESULTS" | jq -s '.[] | "\(.full_name) | ⭐ \(.stargazers_count) | 🍴 \(.forks_count) | \(.language // "N/A") | \(.license // "N/A") | \(.pushed_at) | \(.description // "")"' -r
+          echo ""
+          echo "To star a repo and trigger discovery:"
+          echo "  gh api -X PUT -H \"Accept: application/vnd.github+json\" /user/starred/:owner/:repo"
+          echo "Or visit the repo page and click Star."
+
+      - name: "Save search results for Copilot context"
+        run: |
+          set -euo pipefail
+          mkdir -p engine_state/star_searches
+          cat > "engine_state/star_searches/search_${{ github.run_id }}.json" <<EOF
+          {
+            "schema": "fu_federated_star_search_v1",
+            "query": "${{ steps.input.outputs.query }}",
+            "searched_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+            "results_count": ${{ steps.search.outputs.count }},
+            "results": ${{ steps.search.outputs.results }}
+          }
+          EOF
+
+      - name: "Upload search artifacts"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "star-search-${{ github.run_id }}"
+          path: engine_state/star_searches/
+          retention-days: 30

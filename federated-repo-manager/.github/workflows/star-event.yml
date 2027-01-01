@@ -1,0 +1,71 @@
+name: "Federated Star Event — Discovery Trigger"
+on:
+  star:
+    types: [created, deleted]
+
+permissions:
+  contents: read
+  metadata: read
+
+jobs:
+  star_event:
+    name: "Process star event → discovery or release"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Hardened runner"
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "Extract star event data"
+        id: input
+        run: |
+          set -euo pipefail
+          EVENT="${{ toJson(github.event) }}"
+          ACTION=$(echo "$EVENT" | jq -r .action)
+          STARRED_AT=$(echo "$EVENT" | jq -r .starred_at)
+          SENDER=$(echo "$EVENT" | jq -r .sender.login)
+          REPO=$(echo "$EVENT" | jq -r .repository.full_name)
+          REPO_URL=$(echo "$EVENT" | jq -r .repository.html_url)
+          if [[ "$SENDER" != "Footloose9" ]]; then
+            echo "::notice::Star from $SENDER, not Footloose9 — skipping"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
+          echo "starred_at=$STARRED_AT" >> "$GITHUB_OUTPUT"
+          echo "repo=$REPO" >> "$GITHUB_OUTPUT"
+          echo "repo_url=$REPO_URL" >> "$GITHUB_OUTPUT"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: "Handle star created → discover"
+        if: steps.input.outputs.action == 'created' && steps.input.outputs.skip == 'false'
+        run: |
+          set -euo pipefail
+          gh api -X POST -H "Accept: application/vnd.github+json" \
+            /repos/${{ github.repository }}/dispatches \
+            -f event_type=discover \
+            -f client_payload[repo_url]="${{ steps.input.outputs.repo_url }}" \
+            -f client_payload[intent]=star_discovery \
+            -f client_payload[starred_at]="${{ steps.input.outputs.starred_at }}"
+          echo "Star discovery dispatched for ${{ steps.input.outputs.repo }}"
+
+      - name: "Handle star deleted → release"
+        if: steps.input.outputs.action == 'deleted' && steps.input.outputs.skip == 'false'
+        run: |
+          set -euo pipefail
+          REPO="${{ steps.input.outputs.repo }}"
+          OWNER=$(echo "$REPO" | cut -d/ -f1)
+          REPO_NAME=$(echo "$REPO" | cut -d/ -f2)
+          POOL="engine_state/federation_candidates.json"
+          if [[ -f "$POOL" ]]; then
+            jq --arg o "$OWNER" --arg r "$REPO_NAME" \
+              '.[] |= if .owner==$o and .repo==$r then . + {status: "released", unstarred_at: now | todateiso8601} else . end' \
+              "$POOL" > "$POOL.tmp" && mv "$POOL.tmp" "$POOL"
+          fi
+          python3 .github/scripts/star_release.py
+        env:
+          REPO: ${{ steps.input.outputs.repo }}
+          STARRED_AT: ${{ steps.input.outputs.starred_at }}

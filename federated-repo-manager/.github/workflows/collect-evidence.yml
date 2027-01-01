@@ -1,0 +1,150 @@
+name: "Federated Collect — Evidence Receipt"
+on:
+  workflow_run:
+    workflows: ["*"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  checks: write
+
+jobs:
+  collect-evidence:
+    name: "Fetch run logs/artifacts → signed receipt"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event.workflow_run.conclusion != ''
+    steps:
+      - name: "Hardened runner"
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: "Extract workflow run metadata"
+        id: meta
+        run: |
+          set -euo pipefail
+          RUN="${{ toJson(github.event.workflow_run) }}"
+          echo "run_id=$(echo "$RUN" | jq -r .id)" >> "$GITHUB_OUTPUT"
+          echo "run_number=$(echo "$RUN" | jq -r .run_number)" >> "$GITHUB_OUTPUT"
+          echo "conclusion=$(echo "$RUN" | jq -r .conclusion)" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$(echo "$RUN" | jq -r .head_sha)" >> "$GITHUB_OUTPUT"
+          echo "head_branch=$(echo "$RUN" | jq -r .head_branch)" >> "$GITHUB_OUTPUT"
+          echo "workflow_name=$(echo "$RUN" | jq -r .name)" >> "$GITHUB_OUTPUT"
+          echo "repo=$(echo "$RUN" | jq -r .repository.full_name)" >> "$GITHUB_OUTPUT"
+          echo "started_at=$(echo "$RUN" | jq -r .created_at)" >> "$GITHUB_OUTPUT"
+          echo "completed_at=$(echo "$RUN" | jq -r .updated_at)" >> "$GITHUB_OUTPUT"
+          CORR="$(echo "$RUN" | jq -r '.head_commit.message // ""' | grep -oE 'corr[_-]?id[:=][a-f0-9-]{36}' | head -1 | cut -d: -f2 | cut -d= -f2)"
+          if [[ -z "$CORR" ]]; then
+            CORR="$(echo "$RUN" | jq -r '.head_commit.message // ""' | grep -oE '[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}' | head -1)"
+          fi
+          echo "correlation_id=${CORR:-none}" >> "$GITHUB_OUTPUT"
+
+      - name: "Download workflow run logs"
+        id: logs
+        if: steps.meta.outputs.run_id != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          RUN_ID="${{ steps.meta.outputs.run_id }}"
+          mkdir -p .federated/evidence/logs
+          gh api -H "Accept: application/vnd.github+json" \
+            "/repos/${{ steps.meta.outputs.repo }}/actions/runs/${RUN_ID}/logs" \
+            > ".federated/evidence/logs/${RUN_ID}.zip" 2>/dev/null || true
+          if [[ -f ".federated/evidence/logs/${RUN_ID}.zip" ]]; then
+            echo "logs_path=.federated/evidence/logs/${RUN_ID}.zip" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "Download workflow run artifacts"
+        id: artifacts
+        if: steps.meta.outputs.run_id != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          RUN_ID="${{ steps.meta.outputs.run_id }}"
+          mkdir -p .federated/evidence/artifacts
+          ARTIFACTS=$(gh api -H "Accept: application/vnd.github+json" \
+            "/repos/${{ steps.meta.outputs.repo }}/actions/runs/${RUN_ID}/artifacts" \
+            --jq '.artifacts[] | {name: .name, id: .id, size: .size_in_bytes}' 2>/dev/null || echo "")
+          if [[ -n "$ARTIFACTS" ]]; then
+            echo "$ARTIFACTS" | while read -r ART; do
+              NAME=$(echo "$ART" | jq -r .name)
+              ID=$(echo "$ART" | jq -r .id)
+              gh api -H "Accept: application/vnd.github+json" \
+                "/repos/${{ steps.meta.outputs.repo }}/actions/artifacts/${ID}/zip" \
+                > ".federated/evidence/artifacts/${NAME}.zip" 2>/dev/null || true
+            done
+            echo "artifacts_dir=.federated/evidence/artifacts" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "Generate signed evidence receipt"
+        id: receipt
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, hashlib, hmac, os, time, base64
+          receipt = {
+            "schema": "fu_federated_evidence_receipt_v1",
+            "correlation_id": "${{ steps.meta.outputs.correlation_id }}",
+            "workflow_run": {
+              "id": "${{ steps.meta.outputs.run_id }}",
+              "number": "${{ steps.meta.outputs.run_number }}",
+              "name": "${{ steps.meta.outputs.workflow_name }}",
+              "conclusion": "${{ steps.meta.outputs.conclusion }}",
+              "head_sha": "${{ steps.meta.outputs.head_sha }}",
+              "head_branch": "${{ steps.meta.outputs.head_branch }}",
+              "started_at": "${{ steps.meta.outputs.started_at }}",
+              "completed_at": "${{ steps.meta.outputs.completed_at }}"
+            },
+            "repository": "${{ steps.meta.outputs.repo }}",
+            "logs": "${{ steps.logs.outputs.logs_path }}",
+            "artifacts_dir": "${{ steps.artifacts.outputs.artifacts_dir }}",
+            "collected_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "collected_by": "federated-repo-manager"
+          }
+          # Sign with federation evidence key (HS256)
+          secret = os.environ.get("FEDERATION_EVIDENCE_SECRET", "").encode()
+          payload = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode()
+          sig = hmac.new(secret, payload, hashlib.sha256).digest()
+          receipt["signature"] = base64.urlsafe_b64encode(sig).decode().rstrip("=")
+          # Write
+          os.makedirs(".federated/evidence/receipts", exist_ok=True)
+          path = f".federated/evidence/receipts/{receipt['correlation_id']}_{receipt['workflow_run']['id']}.json"
+          with open(path, "w") as f:
+            json.dump(receipt, f, indent=1, sort_keys=True)
+          print(f"receipt_path={path}")
+          print(f"receipt_sha256={hashlib.sha256(payload).hexdigest()}")
+          PY
+        env:
+          FEDERATION_EVIDENCE_SECRET: ${{ secrets.FEDERATION_EVIDENCE_SECRET }}
+
+      - name: "Commit receipt to federated-evidence branch"
+        if: steps.receipt.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          RECEIPT_PATH="${{ steps.receipt.outputs.receipt_path }}"
+          CORR="${{ steps.meta.outputs.correlation_id }}"
+          BRANCH="federated-evidence/${CORR}"
+          git config user.name "federated-repo-manager[bot]"
+          git config user.email "federated-repo-manager@users.noreply.github.com"
+          git fetch origin "${BRANCH}" 2>/dev/null || true
+          git checkout -B "${BRANCH}" "origin/${BRANCH}" 2>/dev/null || git checkout --orphan "${BRANCH}"
+          mkdir -p "$(dirname "${RECEIPT_PATH}")"
+          cp "${RECEIPT_PATH}" .
+          git add .
+          git commit -m "Evidence receipt: ${CORR} (${{ steps.meta.outputs.workflow_name }} #${{ steps.meta.outputs.run_number }})" || true
+          git push origin "${BRANCH}" --force-with-lease 2>/dev/null || true
+
+      - name: "Upload evidence artifacts"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "evidence-${{ steps.meta.outputs.correlation_id }}-${{ steps.meta.outputs.run_id }}"
+          path: .federated/evidence/
+          retention-days: 90

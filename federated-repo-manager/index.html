@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Federated Repo Manager: deterministic coordination for a federated GitHub repository network. Event-driven, leakage-free, owner-gated.">
+<title>Federated Repo Manager</title>
+<style>
+:root{
+  --bg:#0b1020;
+  --panel:#121a2d;
+  --panel-hover:#18223a;
+  --text:#edf2ff;
+  --muted:#aab6d3;
+  --accent:#8bd3ff;
+  --accent-dim:#5ab3e0;
+  --line:#2a395d;
+  --success:#4ade80;
+  --warn:#fbbf24;
+  --danger:#f87171;
+  --font:system-ui,-apple-system,Segoe UI,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --radius:12px;
+  --shadow:0 4px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(145deg,#0b1020 0%,#111b32 100%);color:var(--text);font:16px/1.6 var(--font);min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-dim);text-decoration:underline}
+main{max-width:1040px;margin:0 auto;padding:80px 24px 120px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:72px;flex-wrap:wrap;gap:16px}
+header strong{font-size:1.4rem;letter-spacing:.02em}
+.badge{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(18,26,45,.6)}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-size:.78rem;font-weight:700;margin-bottom:16px;display:block}
+h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.02;max-width:800px;margin:12px 0 24px;font-weight:800}
+h2{font-size:1.7rem;margin-top:0;color:var(--text)}
+h3{font-size:1.15rem;margin:0 0 8px;color:var(--text)}
+p{color:var(--muted);max-width:760px;margin:0 0 16px}
+.hero{margin-bottom:80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0 72px}
+.card{background:rgba(18,26,45,.82);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+.card h3{font-size:1.05rem}
+.flow{border-left:3px solid var(--accent);padding-left:20px;margin:32px 0 72px}
+.flow p{margin:10px 0}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}
+.status-card{background:rgba(18,26,45,.82);border:1px solid var(--line);border-radius:10px;padding:16px}
+.status-card.ok{border-color:var(--success)}
+.status-card.running{border-color:var(--warn)}
+.status-card.pending{border-color:var(--line)}
+.status-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.status-value{font-family:var(--mono);font-size:1rem;color:var(--text)}
+.code{font-family:var(--mono);background:rgba(11,16,32,.9);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:.9em}
+.note{border-top:1px solid var(--line);padding-top:24px;font-size:.92rem;color:var(--muted)}
+.section{margin-bottom:80px}
+.architecture{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0}
+@media(max-width:880px){.architecture{grid-template-columns:1fr}}
+.arch-panel{background:rgba(18,26,45,.82);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.arch-panel h3{display:flex;align-items:center;gap:10px;margin-top:0}
+.arch-panel h3::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.arch-panel.yin h3::before{background:#8bd3ff}
+.arch-panel.yang h3::before{background:#fbbf24}
+.arch-panel ul{margin:0;padding-left:20px;color:var(--muted)}
+.arch-panel li{margin:8px 0}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.badge-tag{background:rgba(139,211,255,.12);border:1px solid var(--accent);color:var(--accent);padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#061220;padding:14px 28px;border-radius:var(--radius);font-weight:700;font-size:1rem;text-decoration:none;transition:background .2s,transform .2s}
+.cta:hover{background:var(--accent-dim);color:#061220;text-decoration:none;transform:translateY(-1px)}
+.cta.secondary{background:transparent;border:1px solid var(--line);color:var(--text)}
+.cta.secondary:hover{border-color:var(--accent);color:var(--accent)}
+.stats{display:flex;gap:32px;margin:32px 0;flex-wrap:wrap}
+.stat{flex:1;min-width:160px}
+.stat-value{font-size:2.5rem;font-weight:800;color:var(--accent);line-height:1}
+.stat-label{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<main>
+<header>
+<strong>Federated Repo Manager</strong>
+<span class="badge">GitHub App · Event-Driven · Deterministic</span>
+</header>
+
+<section class="hero">
+<p class="eyebrow">Central coordination, repository-native execution</p>
+<h1>Manage a federated repository network with durable evidence.</h1>
+<p>Federated Repo Manager is the GitHub App that coordinates revision-bound work across a defined repository federation. It connects upstream source events to downstream GitHub Actions, pull requests, evidence publication, reconciliation, and review-gated integration — without pretending that one repository or one workflow is the whole system.</p>
+<div class="stats">
+<div class="stat"><div class="stat-value">9</div><div class="stat-label">Coordination Actions</div></div>
+<div class="stat"><div class="stat-value">3</div><div class="stat-label">Event Dispatchers</div></div>
+<div class="stat"><div class="stat-value">1</div><div class="stat-label">Unified Pipeline</div></div>
+<div class="stat"><div class="stat-value">∞</div><div class="stat-label">Federation Growth</div></div>
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:24px">
+<a href="#architecture" class="cta">View Architecture</a>
+<a href="#actions" class="cta secondary">See Actions</a>
+<a href="https://github.com/Footloose9/federated-repo-manager" class="cta secondary" target="_blank">View on GitHub</a>
+</div>
+</section>
+
+<section id="what-it-does" class="section">
+<h2>What it does</h2>
+<div class="grid">
+<article class="card">
+<h3>Routes exact events</h3>
+<p>Commits, pull requests, workflow completions, and dispatches remain bound to their repository, revision, attempt, and stable identity.</p>
+</article>
+<article class="card">
+<h3>Coordinates native Actions</h3>
+<p>Execution stays in each destination repository. The App dispatches work and observes results; it does not replace repository-native checks.</p>
+</article>
+<article class="card">
+<h3>Preserves evidence</h3>
+<p>Receipts, artifacts, failures, and unresolved states remain durable so a partial run can be reconciled rather than silently lost.</p>
+</article>
+<article class="card">
+<h3>Quarantines ambiguity</h3>
+<p>Unknown delivery, interruption, conflict, or stale evidence is held for identity-bound reconciliation. Blind retries are not treated as success.</p>
+</article>
+<article class="card">
+<h3>Owner-gated mutations</h3>
+<p>No auto-merge, no credential rotation, no secret distribution. Every external mutation requires explicit owner approval recorded in the local ledger.</p>
+</article>
+<article class="card">
+<h3>Leakage-free by design</h3>
+<p>Denylist-enforced evaluation gates ensure private paths (ChatGPT, Root Brain, OpenClaw, keys, local configs) never reach public diffs.</p>
+</article>
+</div>
+</section>
+
+<section id="architecture" class="section">
+<h2>The Yin-Yang Architecture</h2>
+<p>Local and GitHub are two execution targets for the same Actions. The dispatcher runs locally; the Federated Repo Manager runs on GitHub. Evidence flows back; approvals flow out.</p>
+<div class="architecture">
+<article class="arch-panel yin">
+<h3 style="color:var(--accent)">Yin — Local (Private, Internal)</h3>
+<ul>
+<li>Local dispatcher issues admission tokens (HS256, 15 min TTL)</li>
+<li>Contribution Candidate Manifests track slice status</li>
+<li>Leakage denylist enforced before any public diff</li>
+<li>Private repos: ghost-of-guy-fawkes, project-brain-control-plane, soho-brain</li>
+<li>Raw-material catalogue (385,789 materials)</li>
+<li>Weave admission gate: only vetted patterns enter</li>
+<li>Local ledger: approvals.jsonl, federation_candidates.json</li>
+<li>Event dispatcher: federated_local_dispatcher.py</li>
+</ul>
+</article>
+<article class="arch-panel yang">
+<h3 style="color:var(--warn)">Yang — GitHub (Public, External)</h3>
+<ul>
+<li>Federated Repo Manager GitHub App (9 coordination Actions)</li>
+<li>Public forks: hermes-agent, openclaw, agent-conformance-lab</li>
+<li>Star-driven discovery: telescope + magnifying glass</li>
+<li>Event-driven: webhook → discover → evaluate → admit</li>
+<li>Evidence collection: signed receipts on workflow completion</li>
+<li>Hourly reconciliation: expected vs actual SHAs</li>
+<li>Candidate Pool: dynamic federation growth/shrink</li>
+<li>Copilot-assisted onboarding via copilot-instructions.md</li>
+</ul>
+</article>
+</div>
+<div class="flow">
+<p><strong>The morphism crosses the boundary:</strong> A capability has a private implementation (Yin) and a public contract (Yang). The <code>morphisms.json</code> edge <em>is</em> the boundary — it carries the transformation without leaking the source.</p>
+<p><strong>The seed within each seed:</strong> Every repo is a tree of capabilities; every capability is a tree of morphisms. The <code>one_root</code> declaration (<code>FABRICA_ULTIMA_M001</code>) contains both the private root brain work and the public forks as composite brains inside it.</p>
+<p><strong>The harmony mechanism:</strong> Develop privately → capability matures → contribution manifest extracts only the contract → public PR. Star a repo → evaluation extracts only the pattern → weave admission → private capability. Neither side ever sees the other's internals.</p>
+</div>
+</section>
+
+<section id="actions" class="section">
+<h2>Coordination Actions</h2>
+<div class="grid">
+<article class="card">
+<h3>dispatch-work.yml</h3>
+<p>Validates HS256 admission token → writes work order artifact → dispatches downstream <code>workflow_dispatch</code> with correlation ID.</p>
+</article>
+<article class="card">
+<h3>collect-evidence.yml</h3>
+<p>On <code>workflow_run</code> completion → fetches logs/artifacts → writes signed receipt to <code>federated-evidence/</code> branch.</p>
+</article>
+<article class="card">
+<h3>reconcile.yml</h3>
+<p>Hourly cron + push to evidence branches → compares expected vs actual SHAs → marks <code>RESOLVED/OPEN/UNRESOLVED</code> → auto-creates/closes issues.</p>
+</article>
+<article class="card">
+<h3>discover.yml</h3>
+<p>On <code>repository_dispatch</code> (discover) → shallow clone → metadata extraction → Discovery Receipt → Candidate Pool.</p>
+</article>
+<article class="card">
+<h3>evaluate.yml</h3>
+<p>On <code>repository_dispatch</code> (evaluate) → license/secret/path/test/morphism/activity gates → admit/reject.</p>
+</article>
+<article class="card">
+<h3>admit.yml</h3>
+<p>On <code>repository_dispatch</code> (admit) → fork/clone/merge → install App → register in mirror inventory.</p>
+</article>
+<article class="card">
+<h3>star-event.yml</h3>
+<p>On <code>star</code> webhook → created → discover with <code>star_discovery</code>; deleted → pool <code>released</code>.</p>
+</article>
+<article class="card">
+<h3>star-reevaluate.yml</h3>
+<p>Weekly cron → watched repos → new releases/CVEs → escalate to <code>evaluating</code>.</p>
+</article>
+<article class="card">
+<h3>star-search.yml</h3>
+<p>On <code>repository_dispatch</code> (star_search) → GitHub Search API → top 20 → you star → auto-discover.</p>
+</article>
+</div>
+<div class="badge-row" style="margin-top:24px">
+<span class="badge-tag">Event-Driven</span>
+<span class="badge-tag">HS256 Tokens</span>
+<span class="badge-tag">Signed Receipts</span>
+<span class="badge-tag">Hash-Chained</span>
+<span class="badge-tag">Owner-Gated</span>
+<span class="badge-tag">Leakage-Free</span>
+<span class="badge-tag">Yin-Yang</span>
+<span class="badge-tag">Deterministic</span>
+</div>
+</section>
+
+<section class="section">
+<h2>Live Canary Pipeline</h2>
+<div class="status-grid">
+<div class="status-card ok"><div class="status-label">FRM-001 (app.yaml)</div><div class="status-value">Dispatched</div></div>
+<div class="status-card running"><div class="status-label">Discover</div><div class="status-value">Running</div></div>
+<div class="status-card running"><div class="status-label">Evaluate</div><div class="status-value">Running</div></div>
+<div class="status-card running"><div class="status-label">Admit</div><div class="status-value">Running</div></div>
+<div class="status-card pending"><div class="status-label">Leakage Scan</div><div class="status-value">Pending</div></div>
+<div class="status-card pending"><div class="status-label">Human Approval</div><div class="status-value">Awaiting</div></div>
+</div>
+<p style="color:var(--muted);font-size:.9rem">Correlation ID: <code>362178fe-b5da-4fe0-8788-3ea702891c46</code> · Admission token issued · Approval logged to <code>engine_state/approvals.jsonl</code></p>
+</section>
+
+<section class="section">
+<h2>Federation Growth Model</h2>
+<div class="flow">
+<p><strong>Static list → Dynamic pool.</strong> The federation is not limited to 17 repos. Any external or internal repo can be discovered, evaluated, and onboarded on demand through the same leakage-free gates.</p>
+<p><strong>Your stars are the sensory organ.</strong> Every repo you star triggers <code>star-event.yml</code> → <code>discover.yml</code> → fast-path evaluation (<10 min) → three dispositions: <strong>WATCH</strong> (living reference, hourly fetch), <strong>CONSUME</strong> (patterns extracted, weave admission), <strong>RELEASE</strong> (bookmark only, zero cost).</p>
+<p><strong>Continuous re-evaluation.</strong> Weekly cron checks watched repos for new releases, security advisories, capability drift. Monthly <code>star-search.yml</code> suggests repos to star based on your local capability gaps (<code>morphisms.json</code> unmet targets).</p>
+</div>
+</section>
+
+<section class="section">
+<h2>Safety Invariants</h2>
+<div class="grid">
+<article class="card"><h3>No credential in any file</h3><p>Secrets only in GitHub Actions secrets (FEDERATION_ADMISSION_SECRET, FEDERATION_EVIDENCE_SECRET, WEBHOOK_SECRET).</p></article>
+<article class="card"><h3>No private path in public diff</h3><p>Denylist enforced by evaluation gate: <code>.env</code>, <code>engine_state/</code>, <code>ChatGPT/</code>, <code>Root Brain/</code>, <code>OpenClaw/</code>, keys, local IPs.</p></article>
+<article class="card"><h3>No auto-merge</h3><p>All PRs require explicit owner approval. Draft PRs only; human reviews diff.</p></article>
+<article class="card"><h3>No external mutation without approval</h3><p>Recorded in <code>engine_state/approvals.jsonl</code> with correlation ID and token.</p></article>
+<article class="card"><h3>All receipts hash-chained</h3><p>Each references previous <code>receipt_sha256</code>; tamper-evident ledger.</p></article>
+<article class="card"><h3>App never generates keys</h3><p>Only verifies owner-issued tokens. Branch protection respected; no force-push.</p></article>
+</div>
+</section>
+
+<section class="section">
+<div class="note">
+<p>This page describes the App's coordination role as implemented. It is not a replacement for repository documentation, a certification service, or a claim that every federated run is complete.</p>
+<p><a href="https://github.com/Footloose9/federated-repo-manager" target="_blank">View the implementation on GitHub →</a></p>
+</div>
+</section>
+</main>
+</body>
+</html>
