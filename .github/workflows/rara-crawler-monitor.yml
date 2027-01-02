@@ -88,4 +88,4 @@ jobs:
           # Use Join-Path to avoid variable expansion parsing issues
           $BODY_PATH = Join-Path $env:RUNNER_TEMP 'issue_body.md'
           $BODY | Out-File -FilePath $BODY_PATH -Encoding UTF8
-          gh issue create --repo ${{ github.repository }} --title "[Daily] RaRa Crawler Run ${{ github.run_id }}" --body-file $BODY_PATH --label "rara-crawler,daily-run"
+          gh issue create --repo ${{ github.repository }} --title "[Daily] RaRa Crawler Run ${{ github.run_id }}" --body-file $BODY_PATH --label rara-crawler --label daily-run --label clawmas
