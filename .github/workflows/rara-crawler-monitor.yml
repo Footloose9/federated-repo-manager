@@ -1,4 +1,4 @@
-name: "RaRa Crawler — Continuous Monitor"
+name: "RaRa Crawler - Continuous Monitor"
 on:
   schedule:
     - cron: "0 6 * * *"  # Daily at 6 AM UTC
@@ -12,7 +12,6 @@ on:
 permissions:
   contents: read
   issues: write
-  workflow: write
 
 jobs:
   monitor:
@@ -64,7 +63,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python -B -m Core.archaeology github-crawler admit `
-            --input engine_state/rara_crawler/candidates_latest.jsonl
+            --input engine_state/rara_crawler/candidates_latest.jsonl `
+            --output engine_state/rara_crawler/admit_dispatch_${{ github.run_id }}.json
 
       - name: "Upload crawler state"
         uses: actions/upload-artifact@v4
