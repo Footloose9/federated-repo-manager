@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: read
+  issues: write
+  workflow: write
 
 jobs:
   monitor:
@@ -79,9 +81,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $STATUS = python -B -m Core.archaeology github-crawler status
-          $BODY = "## RaRa Crawler Daily Run Summary\n\nRun: ${{ github.run_id }}\nTimestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')\n\n```json\n$STATUS\n```"
-          gh api -X POST -H "Accept: application/vnd.github+json" \
-            /repos/${{ github.repository }}/issues \
-            -f title="[Daily] RaRa Crawler Run ${{ github.run_id }}" \
-            -f body="$BODY" \
-            -f labels='["rara-crawler","daily-run"]'
+          $BODY = "## RaRa Crawler Daily Run Summary`n`nRun: ${{ github.run_id }}`nTimestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')`n`n```json`n$STATUS`n```"
+          gh issue create --repo ${{ github.repository }} --title "[Daily] RaRa Crawler Run ${{ github.run_id }}" --body "$BODY" --label "rara-crawler,daily-run"
