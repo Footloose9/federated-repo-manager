@@ -90,9 +90,9 @@ jobs:
           # Create issue payload
           $BODY = "## RaRa Crawler Daily Run Summary`n`nRun: ${{ github.run_id }}`nTimestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')`n`n```json`n$STATUS`n```"
           $PAYLOAD = @{
-            title = "[Daily] RaRa Crawler Run ${{ github.run_id }}"
+            title = '[Daily] RaRa Crawler Run ${{ github.run_id }}'
             body = $BODY
-            labels = @("rara-crawler", "daily-run", "clawmas")
+            labels = @('rara-crawler', 'daily-run', 'clawmas')
           } | ConvertTo-Json -Depth 5 -Compress
           $PAYLOAD_PATH = Join-Path $env:RUNNER_TEMP 'issue_payload.json'
           $PAYLOAD | Out-File -FilePath $PAYLOAD_PATH -Encoding utf8
