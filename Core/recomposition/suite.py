@@ -253,6 +253,12 @@ def _run_body(repo=None, pattern: str = "test_*.py", idle_timeout: int = 1200) -
         command.extend(["-o", f"python_files={pattern}"])
     rc, out = _invoke_pytest(command, repo, env, idle_timeout=idle_timeout)
     finished = time.time()
+    # keep the complete pytest output so every failing test is diagnosable after a
+    # long run; the stamp only carries a short tail.
+    try:
+        (repo / "engine_state" / "suite_last_full.log").write_text(out, encoding="utf-8", errors="replace")
+    except OSError:
+        pass
     tail = out[-4000:]
     matches = re.findall(r"(?<!\w)(\d+)\s+(passed|failed|errors?|skipped|xfailed|xpassed)\b", tail, re.IGNORECASE)
     tests = sum(int(count) for count, _status in matches)

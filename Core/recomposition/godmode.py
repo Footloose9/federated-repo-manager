@@ -146,6 +146,9 @@ LEVELS = [
     ("L8", "ADAPTIVE_CRITERIA",
      "The system can dynamically create, evaluate, and integrate new godmode criteria, adapting its deterministic and probabilistic layers via the Spartan Handshake and local reasoning inference surfaces",
      ["adaptive_criteria"]),
+    ("L9", "SELF_REGISTERED_CRITERIA",
+     "Probe-backed criteria the system registered itself (adaptive criteria ledger) are evaluated as first-class criteria on every run.",
+     []),
 
 ]
 
