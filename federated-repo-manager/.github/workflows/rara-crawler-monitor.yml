@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   monitor:
@@ -28,39 +29,42 @@ jobs:
             git clone --depth=1 --branch=main https://github.com/Footloose9/federated-repo-manager.git $REPO_DIR
           } else {
             Set-Location $REPO_DIR
+            git config core.longpaths true
             git fetch origin main --depth=1
             git reset --hard origin/main
             git clean -fd
           }
           git config --global --add safe.directory "C:/Users/iamhu/GitHubRunner/_work/federated-repo-manager/federated-repo-manager"
+          git config --global core.longpaths true
 
       - name: "Run RaRa crawler - Discover"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python -B -m Core.archaeology github-crawler discover \
-            --topics "rust,formal-verification,python,compiler,distributed-systems,cryptography,zero-knowledge,distributed-computing,consensus,actor-model,functional-programming,linear-types,dependent-types,proof-assistant,coq,lean,agda,fstar,dafny,why3,frama-c,cbmc,k-framework,time-series,forecasting,machine-learning,data-science,cli,sql,database,algorithms,decision-trees,distributed-computing" \
-            --max-results ${{ github.event.inputs.max_results || 200 }} \
+          python -B -m Core.archaeology github-crawler discover `
+            --topics "rust,formal-verification,python,compiler,distributed-systems,cryptography,zero-knowledge,distributed-computing,consensus,actor-model,functional-programming,linear-types,dependent-types,proof-assistant,coq,lean,agda,fstar,dafny,why3,frama-c,cbmc,k-framework,time-series,forecasting,machine-learning,data-science,cli,sql,database,algorithms,decision-trees,distributed-computing" `
+            --max-results ${{ github.event.inputs.max_results || 200 }} `
             --out engine_state/rara_crawler/candidates_latest.jsonl
 
       - name: "Run RaRa crawler - Evaluate"
         run: |
-          python -B -m Core.archaeology github-crawler evaluate \
-            --input engine_state/rara_crawler/candidates_latest.jsonl \
+          python -B -m Core.archaeology github-crawler evaluate `
+            --input engine_state/rara_crawler/candidates_latest.jsonl `
             --output engine_state/rara_crawler/candidates_latest.jsonl
 
       - name: "Run RaRa crawler - Monitor watched"
         run: |
-          python -B -m Core.archaeology github-crawler monitor \
-            --input engine_state/rara_crawler/candidates_latest.jsonl \
+          python -B -m Core.archaeology github-crawler monitor `
+            --input engine_state/rara_crawler/candidates_latest.jsonl `
             --output engine_state/rara_crawler/candidates_latest.jsonl
 
       - name: "Run RaRa crawler - Admit"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python -B -m Core.archaeology github-crawler admit \
-            --input engine_state/rara_crawler/candidates_latest.jsonl
+          python -B -m Core.archaeology github-crawler admit `
+            --input engine_state/rara_crawler/candidates_latest.jsonl `
+            --output engine_state/rara_crawler/admit_dispatch_${{ github.run_id }}.json
 
       - name: "Upload crawler state"
         uses: actions/upload-artifact@v4
@@ -77,9 +81,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $STATUS = python -B -m Core.archaeology github-crawler status
-          $BODY = "## RaRa Crawler Daily Run Summary\n\nRun: ${{ github.run_id }}\nTimestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')\n\n```json\n$STATUS\n```"
-          gh api -X POST -H "Accept: application/vnd.github+json" \
-            /repos/${{ github.repository }}/issues \
-            -f title="[Daily] RaRa Crawler Run ${{ github.run_id }}" \
-            -f body="$BODY" \
-            -f labels='["rara-crawler","daily-run"]'
+          $BODY = "## RaRa Crawler Daily Run Summary`n`nRun: ${{ github.run_id }}`nTimestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')`n`n```json`n$STATUS`n```"
+          gh issue create --repo ${{ github.repository }} --title "[Daily] RaRa Crawler Run ${{ github.run_id }}" --body "$BODY" --label "rara-crawler,daily-run"

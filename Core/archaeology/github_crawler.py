@@ -384,13 +384,35 @@ def cmd_admit(args) -> int:
     in_path = Path(args.input)
     candidates = load_candidates(in_path)
     
+    admitted_repos = [c for c in candidates if c.status == "admitted"]
+    
+    # Build dispatch events for each admitted repo
+    dispatch_events = []
+    for c in admitted_repos:
+        dispatch_events.append({
+            "event_type": "admit-windows",
+            "client_payload": {
+                "owner": c.owner,
+                "repo": c.repo,
+                "action": "clone",
+                "correlation_id": f"rara-{c.owner}-{c.repo}",
+                "intent": "rara_crawler"
+            }
+        })
+    
+    # If output specified, write events to file (dry-run mode)
+    if args.output:
+        out_path = Path(args.output)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(out_path, "w") as f:
+            json.dump({"dispatch_events": dispatch_events}, f, indent=2)
+        print(f"Wrote {len(dispatch_events)} dispatch events to {out_path}")
+        _out({"admitted": len(admitted_repos), "repos": [c.full_name for c in admitted_repos], "dispatch_file": str(out_path)})
+        return 0
+    
+    # Otherwise execute dispatches
     admitted = []
-    for c in candidates:
-        if c.status != "admitted":
-            continue
-        
-        # Dispatch to Federated Repo Manager
-        corr_id = f"rara-{c.owner}-{c.repo}-{int(time.time())}"
+    for c in admitted_repos:
         try:
             # Discover
             subprocess.run([
@@ -594,6 +616,7 @@ def build_parser() -> argparse.ArgumentParser:
     
     s = sub.add_parser("admit", help="Admit evaluated candidates via Federated Repo Manager")
     s.add_argument("--input", required=True, help="input JSONL file")
+    s.add_argument("--output", default=None, help="output JSON file for dispatch events (dry-run)")
     s.set_defaults(func=cmd_admit)
     
     s = sub.add_parser("monitor", help="Monitor watched repositories")
