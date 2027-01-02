@@ -1,248 +1,575 @@
 {
- "schema": "FU_ARBITRARY_BOUNDS_REGISTRY_V1",
- "doctrine": "Knowledge/ARBITRARY_BOUNDS_RECONCILIATION_G6_5_20261220.md \u2014 every timeout, ceiling, fence, retry cap and sleep must have a causal justification. A literal timeout on subprocess/thread waits in first-party code must be registered here with a class+reason; Tests/test_arbitrary_bounds_guard.py fails the suite on any unregistered bound. Long-running work uses Core/stream_run.run_stream (idle bound, no total wall-clock cap).",
- "registered_at_utc": "2027-01-02T02:30:00Z",
+ "schema": "FU_ARBITRARY_BOUNDS_REGISTRY_V2",
+ "doctrine": "Knowledge/ARBITRARY_BOUNDS_RECONCILIATION_G6_5_20261220.md \u2014 every timeout, ceiling, fence, retry cap and sleep must have a causal justification. Literal total timeouts on waits are monsters; long work uses Core/stream_run.run_stream(..., idle_timeout=N). Core/arbitrary_bounds.py scans (call_timeout | timeout_default | timeout_constant); Tests/test_arbitrary_bounds_guard.py and godmode criterion arbitrary_bounds_slain fail on any unregistered bound.",
+ "registered_at_utc": "2027-01-02T02:45:00Z",
  "open_debt": 0,
  "sites": [
   {
+   "kind": "call_timeout",
    "file": ".github/scripts/reconcile.py",
-   "call": "subprocess.run",
-   "timeout": 10,
+   "name": "subprocess.run",
+   "value": 10,
    "class": "transport",
    "disposition": "RETAIN",
-   "reason": "gh api / git network call \u2014 bounded wait on an external service",
-   "count": 1,
-   "lines": [
-    18
-   ]
+   "reason": "gh api / git network call in CI helper"
   },
   {
+   "kind": "call_timeout",
    "file": ".github/scripts/reconcile.py",
-   "call": "subprocess.run",
-   "timeout": 15,
+   "name": "subprocess.run",
+   "value": 15,
    "class": "transport",
    "disposition": "RETAIN",
-   "reason": "gh api / git network call \u2014 bounded wait on an external service",
-   "count": 1,
-   "lines": [
-    45
-   ]
+   "reason": "gh api / git network call in CI helper"
   },
   {
+   "kind": "call_timeout",
    "file": ".github/scripts/reconcile_issues.py",
-   "call": "subprocess.run",
-   "timeout": 30,
+   "name": "subprocess.run",
+   "value": 30,
    "class": "transport",
    "disposition": "RETAIN",
-   "reason": "gh api / git network call \u2014 bounded wait on an external service",
-   "count": 2,
-   "lines": [
-    28,
-    59
-   ]
+   "reason": "gh api / git network call in CI helper"
   },
   {
+   "kind": "call_timeout",
    "file": "Core/archaeology/cli.py",
-   "call": "subprocess.run",
-   "timeout": 30,
+   "name": "subprocess.run",
+   "value": 30,
    "class": "transport",
    "disposition": "RETAIN",
-   "reason": "gh pr list \u2014 external GitHub API wait",
-   "count": 6,
-   "lines": [
-    260,
-    551,
-    560,
-    570,
-    600,
-    606
-   ]
+   "reason": "gh pr list \u2014 external GitHub API wait"
   },
   {
+   "kind": "call_timeout",
    "file": "Core/archaeology/github_crawler.py",
-   "call": "subprocess.run",
-   "timeout": 30,
+   "name": "subprocess.run",
+   "value": 30,
    "class": "transport",
    "disposition": "RETAIN",
-   "reason": "git/gh network call to GitHub \u2014 external wait",
-   "count": 5,
-   "lines": [
-    418,
-    428,
-    439,
-    471,
-    478
-   ]
+   "reason": "external network/service wait"
   },
   {
+   "kind": "call_timeout",
    "file": "Core/archaeology/github_crawler.py",
-   "call": "subprocess.run",
-   "timeout": 60,
+   "name": "subprocess.run",
+   "value": 60,
    "class": "transport",
    "disposition": "RETAIN",
-   "reason": "git/gh network call to GitHub \u2014 external wait",
-   "count": 1,
-   "lines": [
-    132
-   ]
+   "reason": "external network/service wait"
   },
   {
+   "kind": "call_timeout",
+   "file": "Core/archaeology/ledger.py",
+   "name": "sqlite3.connect",
+   "value": 10.0,
+   "class": "db_lock",
+   "disposition": "RETAIN",
+   "reason": "SQLite busy timeout \u2014 waits for the DB lock, not a work cap"
+  },
+  {
+   "kind": "call_timeout",
    "file": "Core/cloud_glory_augmenter.py",
-   "call": "subprocess.run",
-   "timeout": 30,
+   "name": "subprocess.run",
+   "value": 30,
    "class": "transport",
    "disposition": "RETAIN",
-   "reason": "web-search subprocess (RETAIN per G6.5)",
-   "count": 1,
-   "lines": [
-    51
-   ]
+   "reason": "external network/service wait"
   },
   {
+   "kind": "call_timeout",
    "file": "Core/continuation.py",
-   "call": "subprocess.run",
-   "timeout": 30,
+   "name": "sqlite3.connect",
+   "value": 5.0,
+   "class": "db_lock",
+   "disposition": "RETAIN",
+   "reason": "SQLite busy timeout \u2014 waits for the DB lock, not a work cap"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Core/continuation.py",
+   "name": "subprocess.run",
+   "value": 30,
    "class": "metadata",
    "disposition": "RETAIN",
-   "reason": "local git rev-parse metadata (milliseconds)",
-   "count": 1,
-   "lines": [
-    44
-   ]
+   "reason": "local git rev-parse metadata (milliseconds)"
   },
   {
+   "kind": "call_timeout",
+   "file": "Core/coordination/worker_presence_sidecar.py",
+   "name": "sqlite3.connect",
+   "value": 10,
+   "class": "db_lock",
+   "disposition": "RETAIN",
+   "reason": "SQLite busy timeout \u2014 waits for the DB lock, not a work cap"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Core/native_tools.py",
+   "name": "_sp.run",
+   "value": 20,
+   "class": "probe",
+   "disposition": "RETAIN",
+   "reason": "local tasklist/port/tool probe \u2014 quick local one-shot"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Core/native_tools.py",
+   "name": "_sp.run",
+   "value": 25,
+   "class": "probe",
+   "disposition": "RETAIN",
+   "reason": "local tasklist/port/tool probe \u2014 quick local one-shot"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Core/native_tools.py",
+   "name": "urllib.request.urlopen",
+   "value": 25,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "network socket/HTTP wait on an external service"
+  },
+  {
+   "kind": "call_timeout",
    "file": "Core/recomposition/github_estate.py",
-   "call": "subprocess.run",
-   "timeout": 15,
+   "name": "_gh",
+   "value": 30,
    "class": "transport",
    "disposition": "RETAIN",
-   "reason": "gh auth token lookup (network CLI)",
-   "count": 1,
-   "lines": [
-    62
-   ]
+   "reason": "external network/service wait"
   },
   {
+   "kind": "call_timeout",
+   "file": "Core/recomposition/github_estate.py",
+   "name": "subprocess.run",
+   "value": 15,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "gh auth token lookup (network CLI)"
+  },
+  {
+   "kind": "call_timeout",
    "file": "Core/recomposition/github_intake.py",
-   "call": ".join",
-   "timeout": 60,
+   "name": "t_in.join",
+   "value": 60,
    "class": "cleanup",
    "disposition": "RETAIN",
-   "reason": "thread join AFTER the child exited (reader drain cleanup, not a progress gate)",
-   "count": 2,
-   "lines": [
-    157,
-    158
-   ]
+   "reason": "thread join AFTER the child exited (reader drain cleanup)"
   },
   {
+   "kind": "call_timeout",
+   "file": "Core/recomposition/github_intake.py",
+   "name": "t_out.join",
+   "value": 60,
+   "class": "cleanup",
+   "disposition": "RETAIN",
+   "reason": "thread join AFTER the child exited (reader drain cleanup)"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Core/recomposition/godmode.py",
+   "name": "sqlite3.connect",
+   "value": 5.0,
+   "class": "db_lock",
+   "disposition": "RETAIN",
+   "reason": "SQLite busy timeout \u2014 waits for the DB lock, not a work cap"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Core/recomposition/local_bridge.py",
+   "name": "_get",
+   "value": 5,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "external network/service wait"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Core/recomposition/material.py",
+   "name": "sqlite3.connect",
+   "value": 30.0,
+   "class": "db_lock",
+   "disposition": "RETAIN",
+   "reason": "SQLite busy timeout \u2014 waits for the DB lock, not a work cap"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Core/recomposition/one_root.py",
+   "name": "sqlite3.connect",
+   "value": 10.0,
+   "class": "db_lock",
+   "disposition": "RETAIN",
+   "reason": "SQLite busy timeout \u2014 waits for the DB lock, not a work cap"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Core/recomposition/one_root.py",
+   "name": "sqlite3.connect",
+   "value": 30.0,
+   "class": "db_lock",
+   "disposition": "RETAIN",
+   "reason": "SQLite busy timeout \u2014 waits for the DB lock, not a work cap"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Core/recomposition/self_challenge.py",
+   "name": "local_bridge._get",
+   "value": 5,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "external network/service wait"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Core/recomposition/steward.py",
+   "name": "sqlite3.connect",
+   "value": 5.0,
+   "class": "db_lock",
+   "disposition": "RETAIN",
+   "reason": "SQLite busy timeout \u2014 waits for the DB lock, not a work cap"
+  },
+  {
+   "kind": "call_timeout",
    "file": "Core/recomposition/suite.py",
-   "call": ".join",
-   "timeout": 60,
+   "name": "t.join",
+   "value": 60,
    "class": "cleanup",
    "disposition": "RETAIN",
-   "reason": "thread join AFTER the child exited (reader drain cleanup, not a progress gate)",
-   "count": 1,
-   "lines": [
-    224
-   ]
+   "reason": "thread join AFTER the child exited (reader drain cleanup)"
   },
   {
+   "kind": "call_timeout",
+   "file": "Core/recomposition/witness.py",
+   "name": "sqlite3.connect",
+   "value": 10,
+   "class": "db_lock",
+   "disposition": "RETAIN",
+   "reason": "SQLite busy timeout \u2014 waits for the DB lock, not a work cap"
+  },
+  {
+   "kind": "call_timeout",
    "file": "Core/stream_run.py",
-   "call": ".join",
-   "timeout": 60,
+   "name": "t_err.join",
+   "value": 60,
    "class": "cleanup",
    "disposition": "RETAIN",
-   "reason": "thread join AFTER the child exited (reader drain cleanup, not a progress gate)",
-   "count": 3,
-   "lines": [
-    86,
-    87,
-    89
-   ]
+   "reason": "thread join AFTER the child exited (reader drain cleanup)"
   },
   {
+   "kind": "call_timeout",
+   "file": "Core/stream_run.py",
+   "name": "t_in.join",
+   "value": 60,
+   "class": "cleanup",
+   "disposition": "RETAIN",
+   "reason": "thread join AFTER the child exited (reader drain cleanup)"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Core/stream_run.py",
+   "name": "t_out.join",
+   "value": 60,
+   "class": "cleanup",
+   "disposition": "RETAIN",
+   "reason": "thread join AFTER the child exited (reader drain cleanup)"
+  },
+  {
+   "kind": "call_timeout",
    "file": "Scripts/arm/boot_stack.py",
-   "call": "subprocess.run",
-   "timeout": 15,
-   "class": "probe",
+   "name": "socket.create_connection",
+   "value": 1.2,
+   "class": "transport",
    "disposition": "RETAIN",
-   "reason": "local tasklist/port probe \u2014 quick local one-shot",
-   "count": 2,
-   "lines": [
-    24,
-    49
-   ]
+   "reason": "network socket/HTTP wait on an external service"
   },
   {
+   "kind": "call_timeout",
+   "file": "Scripts/arm/boot_stack.py",
+   "name": "subprocess.run",
+   "value": 15,
+   "class": "probe",
+   "disposition": "RETAIN",
+   "reason": "local tasklist/port/tool probe \u2014 quick local one-shot"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Scripts/arm/cert_renew.py",
+   "name": "_wsl",
+   "value": 280,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "external network/service wait"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Scripts/arm/cert_renew.py",
+   "name": "urllib.request.urlopen",
+   "value": 20,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "network socket/HTTP wait on an external service"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Scripts/arm/fu_gate_client.py",
+   "name": "urllib.request.urlopen",
+   "value": 15,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "network socket/HTTP wait on an external service"
+  },
+  {
+   "kind": "call_timeout",
    "file": "Scripts/arm/git_spill_guard.py",
-   "call": "subprocess.run",
-   "timeout": 30,
+   "name": "subprocess.run",
+   "value": 30,
    "class": "probe",
    "disposition": "RETAIN",
-   "reason": "local tasklist/port probe \u2014 quick local one-shot",
-   "count": 2,
-   "lines": [
-    72,
-    75
-   ]
+   "reason": "local tasklist/port/tool probe \u2014 quick local one-shot"
   },
   {
+   "kind": "call_timeout",
+   "file": "Scripts/arm/tls_front.py",
+   "name": "socket.create_connection",
+   "value": 25,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "network socket/HTTP wait on an external service"
+  },
+  {
+   "kind": "call_timeout",
    "file": "Scripts/federated_local_dispatcher.py",
-   "call": "subprocess.run",
-   "timeout": 60,
+   "name": "subprocess.run",
+   "value": 60,
    "class": "transport",
    "disposition": "RETAIN",
-   "reason": "gh api repository_dispatch \u2014 external GitHub wait",
-   "count": 1,
-   "lines": [
-    122
-   ]
+   "reason": "external network/service wait"
   },
   {
+   "kind": "call_timeout",
+   "file": "Scripts/maze_learned.py",
+   "name": "urllib.request.urlopen",
+   "value": 8,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "network socket/HTTP wait on an external service"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Scripts/maze_learned.py",
+   "name": "urllib.request.urlopen",
+   "value": 15,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "network socket/HTTP wait on an external service"
+  },
+  {
+   "kind": "call_timeout",
+   "file": "Scripts/ollama_hive_adapter.py",
+   "name": "urllib.request.urlopen",
+   "value": 95,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "network socket/HTTP wait on an external service"
+  },
+  {
+   "kind": "call_timeout",
    "file": "Scripts/scm-sync.py",
-   "call": "subprocess.run",
-   "timeout": 30,
+   "name": "subprocess.run",
+   "value": 30,
    "class": "transport",
    "disposition": "RETAIN",
-   "reason": "git push/fetch over the remote \u2014 external network wait",
-   "count": 6,
-   "lines": [
-    189,
-    227,
-    231,
-    241,
-    349,
-    373
-   ]
+   "reason": "external network/service wait"
   },
   {
+   "kind": "call_timeout",
    "file": "control_panel.py",
-   "call": "subprocess.run",
-   "timeout": 5,
+   "name": "subprocess.run",
+   "value": 5,
    "class": "probe",
    "disposition": "RETAIN",
-   "reason": "local tasklist/port probe \u2014 quick local one-shot",
-   "count": 1,
-   "lines": [
-    201
-   ]
+   "reason": "local tasklist/port/tool probe \u2014 quick local one-shot"
   },
   {
+   "kind": "call_timeout",
    "file": "control_panel.py",
-   "call": "subprocess.run",
-   "timeout": 30,
+   "name": "subprocess.run",
+   "value": 30,
    "class": "probe",
    "disposition": "RETAIN",
-   "reason": "local tasklist/port probe \u2014 quick local one-shot",
-   "count": 5,
-   "lines": [
-    292,
-    405,
-    611,
-    624,
-    1048
-   ]
+   "reason": "local tasklist/port/tool probe \u2014 quick local one-shot"
+  },
+  {
+   "kind": "timeout_constant",
+   "file": "Core/coordination/configured_hive_provider.py",
+   "name": "MAX_TIMEOUT_SECONDS",
+   "value": 300.0,
+   "class": "policy",
+   "disposition": "RETAIN",
+   "reason": "provider execution policy ceiling (Project Brain provider contract)"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Core/archaeology/github_crawler.py",
+   "name": "_run_gh:timeout",
+   "value": 30,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Core/archaeology/move_reconciler.py",
+   "name": "reconcile_moves:timeout",
+   "value": 30.0,
+   "class": "probe",
+   "disposition": "RETAIN",
+   "reason": "local presence/bundle/move check \u2014 caller-overridable default"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Core/native_tools.py",
+   "name": "_t_execute_code:timeout",
+   "value": 30,
+   "class": "tool",
+   "disposition": "RETAIN",
+   "reason": "default bound of a Hermes native tool wrapper (caller-overridable)"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Core/native_tools.py",
+   "name": "_t_terminal:timeout",
+   "value": 120,
+   "class": "tool",
+   "disposition": "RETAIN",
+   "reason": "default bound of a Hermes native tool wrapper (caller-overridable)"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Core/recomposition/answer_check.py",
+   "name": "verify_bundle:timeout",
+   "value": 180.0,
+   "class": "probe",
+   "disposition": "RETAIN",
+   "reason": "local presence/bundle/move check \u2014 caller-overridable default"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Core/recomposition/deception_pull.py",
+   "name": "ssh_runner:timeout",
+   "value": 60,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Core/recomposition/github_estate.py",
+   "name": "_gh:timeout",
+   "value": 90,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Core/recomposition/local_bridge.py",
+   "name": "_get:timeout",
+   "value": 10.0,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Core/recomposition/local_bridge.py",
+   "name": "_post:timeout",
+   "value": 180.0,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Core/recomposition/local_bridge.py",
+   "name": "ask:timeout",
+   "value": 180.0,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Core/recomposition/local_bridge.py",
+   "name": "exchange:timeout",
+   "value": 180.0,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Scripts/arm/cert_renew.py",
+   "name": "_wsl:timeout",
+   "value": 240,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Scripts/arm/upnp_renew.py",
+   "name": "renew:timeout",
+   "value": 6,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Scripts/deception_cloak.py",
+   "name": "_forward:timeout",
+   "value": 20,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Scripts/ingress_probe.py",
+   "name": "_fetch:timeout",
+   "value": 10.0,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Scripts/maze_intel.py",
+   "name": "_dns_txt:timeout",
+   "value": 3.0,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "Scripts/maze_intel.py",
+   "name": "_ptr:timeout",
+   "value": 2.5,
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "default wait for an external network/service call"
+  },
+  {
+   "kind": "timeout_default",
+   "file": "hello_presence.py",
+   "name": "verify:timeout",
+   "value": 60.0,
+   "class": "probe",
+   "disposition": "RETAIN",
+   "reason": "local presence/bundle/move check \u2014 caller-overridable default"
   }
  ]
 }

@@ -88,6 +88,15 @@ def _probe_self_challenge_clean(repo: Path, params: dict) -> dict:
                                    "digest": st.get("digest")}}
 
 
+def _probe_arbitrary_bounds_clean(repo: Path, params: dict) -> dict:
+    """Monster class: arbitrary timeouts / ceilings.  Same scan as the guard test."""
+    from Core import arbitrary_bounds as ab
+    rep = ab.evaluate(repo)
+    return {"ok": bool(rep.get("ok")),
+            "evidence": {k: rep.get(k) for k in ("ok", "hits", "sites", "open_debt", "bad_reason")}
+            | {"unregistered": rep.get("unregistered", [])[:10], "stale": rep.get("stale", [])[:10]}}
+
+
 PROBES = {
     "witness_chain": _probe_witness_chain,
     "lexicon_ok": _probe_lexicon_ok,
@@ -95,6 +104,7 @@ PROBES = {
     "steward_converged": _probe_steward_converged,
     "now_present": _probe_now_present,
     "self_challenge_clean": _probe_self_challenge_clean,
+    "arbitrary_bounds_clean": _probe_arbitrary_bounds_clean,
 }
 
 

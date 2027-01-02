@@ -39,6 +39,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from Core.stream_run import run_stream
+
 REPO_DEFAULT = Path(__file__).resolve().parents[2]
 LOG_DEFAULT = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/cycle_check.jsonl")
 LOCK_DEFAULT = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/cycle.lock")
@@ -47,7 +49,7 @@ MAX_PENDING_PER_TICK = 30
 STEWARD_MAX_STEPS = 4
 STALE_NAG_S = 600
 QUIET_S = 300
-SUBPROCESS_TIMEOUT = 420
+SUBPROCESS_IDLE_S = 420
 
 
 def _now() -> str:
@@ -62,11 +64,11 @@ def _resolve_root(root: str | Path) -> Path:
     return resolved
 
 
-def _run_cli(root: Path, *args: str, timeout: int = SUBPROCESS_TIMEOUT):
-    proc = subprocess.run(
+def _run_cli(root: Path, *args: str, idle_timeout: float = SUBPROCESS_IDLE_S):
+    # progress-aware: a repair action may take as long as it keeps producing output
+    proc = run_stream(
         [sys.executable, "-B", "-m", "Core.recomposition", *args],
-        cwd=str(root), capture_output=True, text=True, timeout=timeout,
-        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        cwd=str(root), text=True, idle_timeout=idle_timeout,
     )
     return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
 
@@ -161,7 +163,7 @@ def _anchor_state(root: Path) -> dict:
 
 
 def _trace_gap(root: Path) -> dict:
-    rc, out = _run_cli(root, "trace-gap", "--action", "run", timeout=300)
+    rc, out = _run_cli(root, "trace-gap", "--action", "run", idle_timeout=300)
     start = out.find("{")
     if start < 0:
         return {"rc": rc, "parse_error": out[-400:]}
@@ -236,7 +238,7 @@ def _run_quick_actions(root: Path, actions: list, tick: dict) -> list:
         if argv is None:
             tick["repairs"].append(f"no direct CLI for need {action}")
             continue
-        rc, out = _run_cli(root, *argv, timeout=SUBPROCESS_TIMEOUT)
+        rc, out = _run_cli(root, *argv, idle_timeout=SUBPROCESS_IDLE_S)
         tick["repairs"].append(f"{action} rc={rc}" + ("" if rc == 0 else f" :: {_snippet(out)}"))
     st = _steward_state(root)
     tick["steward"].update({
@@ -438,9 +440,9 @@ def main() -> int:
     tick["pending"]["before"] = pending_before
 
     if pending_before > 0 and not args.dry_run:
-        rc, out = _run_cli(root, "run", "--max", str(args.max_pending), timeout=SUBPROCESS_TIMEOUT)
+        rc, out = _run_cli(root, "run", "--max", str(args.max_pending), idle_timeout=SUBPROCESS_IDLE_S)
         tick["repairs"].append(f"run --max {args.max_pending} rc={rc}" + ("" if rc == 0 else f" :: {_snippet(out)}"))
-        rc2, out2 = _run_cli(root, "consume", "--action", "run", timeout=SUBPROCESS_TIMEOUT)
+        rc2, out2 = _run_cli(root, "consume", "--action", "run", idle_timeout=SUBPROCESS_IDLE_S)
         tick["repairs"].append(f"consume rc={rc2}" + ("" if rc2 == 0 else f" :: {_snippet(out2)}"))
     pending_after = _ledger_pending(root)
     tick["pending"]["after"] = pending_after
@@ -488,7 +490,7 @@ def main() -> int:
             # and leave the suite to the owner's quiet window
             needs = _run_quick_actions(root, needs, tick)
         else:
-            rc, out = _run_cli(root, "steward", "--action", "run", "--max-steps", str(steward_steps), timeout=SUBPROCESS_TIMEOUT)
+            rc, out = _run_cli(root, "steward", "--action", "run", "--max-steps", str(steward_steps), idle_timeout=SUBPROCESS_IDLE_S)
             try:
                 data = json.loads(out[out.index("{"):])
                 tick["repairs"].append(f"steward rc={rc} converged={data.get('converged')}" + ("" if rc == 0 else f" :: {_snippet(out)}"))
@@ -509,7 +511,7 @@ def main() -> int:
         if "suite" in needs_after:
             needs_after = _run_quick_actions(root, needs_after, tick)
         else:
-            rc, out = _run_cli(root, "steward", "--action", "run", "--max-steps", str(steward_steps), timeout=SUBPROCESS_TIMEOUT)
+            rc, out = _run_cli(root, "steward", "--action", "run", "--max-steps", str(steward_steps), idle_timeout=SUBPROCESS_IDLE_S)
             tick["repairs"].append(f"steward2 rc={rc}" + ("" if rc == 0 else f" :: {_snippet(out)}"))
             steward_after = _steward_state(root)
             needs_after = [n.get("action") for n in (steward_after.get("needs") or [])]
@@ -526,7 +528,7 @@ def main() -> int:
     if anchor_before.get("anchored") != "CURRENT" and not args.dry_run:
         rc, out = _run_cli(root, "witness", "--action", "anchor",
                           "--key", WITNESS_KEY,
-                          "--note", f"cycle check repair {started}", timeout=120)
+                          "--note", f"cycle check repair {started}", idle_timeout=120)
         tick["repairs"].append(f"anchor rc={rc}" + ("" if rc == 0 else f" :: {_snippet(out)}"))
         tick["anchor"] = _anchor_state(root)
 
@@ -542,7 +544,7 @@ def main() -> int:
     if red and not args.dry_run and not suite_only_stale:
         # one bounded pass before reporting a red criterion that isn't the suite
         _run_quick_actions(root, [n.get("action") for n in (_steward_state(root).get("needs") or [])], tick)
-        _run_cli(root, "trace-gap", "--action", "run", timeout=300)
+        _run_cli(root, "trace-gap", "--action", "run", idle_timeout=300)
         tg2 = _trace_gap(root)
         tick["repairs"].append("trace-gap re-run")
         tg_ok = (not tg2.get("parse_error") and tg2.get("rc") == 0 and not tg2.get("nonpass")

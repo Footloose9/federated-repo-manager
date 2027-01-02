@@ -54,3 +54,30 @@ slip through?
 
 Registry after the pass: 18 registered sites, **open debt 0**; all classes in
 (transport | metadata | probe | cleanup); `Tests/test_arbitrary_bounds_guard.py` green.
+
+## Monster system wired in (2027-01-02)
+- **`Core/arbitrary_bounds.py`** — the class detector, widened to three bound shapes:
+  `call_timeout` (any call with literal `timeout=<n>` keyword, not only subprocess),
+  `timeout_default` (function parameter named *timeout*/*deadline* with a numeric default)
+  and `timeout_constant` (module constant named *TIMEOUT*/*DEADLINE*).
+  Sanctioned mechanisms: `Core.stream_run.run_stream(..., idle_timeout=N)`,
+  a parameter named `idle_timeout`, or `timeout=None`.
+- **`ARBITRARY_BOUNDS_REGISTRY.json` v2** — 63 registered sites, every one with class
+  (transport | db_lock | probe | metadata | cleanup | tool | bounded_work | policy) and a
+  causal reason; `open_debt 0` (`evaluate()` fails if open_debt != 0).
+- **Refactored to idle bounds in this pass**: `Core/recomposition/cycle_check.py`
+  (`SUBPROCESS_TIMEOUT` → `SUBPROCESS_IDLE_S=420`, `_run_cli` streams via `run_stream`);
+  `Scripts/arm/finalize.py::_run` (5400 total → idle 5400); `Core/recomposition/weave.py`
+  `_run`/`build_scene` (1200/600 total → idle); `Core/recomposition/suite.py` parameter
+  renamed `idle_timeout` (semantics were already idle).
+- **Wired where the system checks itself**:
+  1. `Tests/test_arbitrary_bounds_guard.py` (rewired to `Core.arbitrary_bounds.evaluate`) —
+     runs in every suite run (the closure gate steward/godmode read).
+  2. **Adaptive godmode criterion** `arbitrary_bounds_slain` (probe `arbitrary_bounds_clean`
+     in `Core/recomposition/adaptive.py`, registered rev 1 in
+     `engine_state/criteria_adaptive.jsonl`) — evaluated on every `godmode` run alongside the
+     owner's criteria; FAILs on any unregistered bound, stale registry entry, missing reason
+     or non-zero open debt.
+  (The `Faculties/bestiary.py` faculty remains the qualification/defect classifier; the
+  monster-class rules live in the G6.5 doctrine doc + this detector + registry + suite +
+  adaptive criterion.)

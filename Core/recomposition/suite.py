@@ -158,7 +158,7 @@ def _newest_source_mtime(repo: Path) -> float:
     return newest
 
 
-def run(repo=None, pattern: str = "test_*.py", timeout: int = 1200, wait_s: float = 0.0) -> dict:
+def run(repo=None, pattern: str = "test_*.py", idle_timeout: int = 1200, wait_s: float = 0.0) -> dict:
     """Run the suite under a single-flight lock; a busy lock skips instead of racing.
 
     ``timeout`` is now an IDLE timeout (seconds with no output from pytest), not a
@@ -176,7 +176,7 @@ def run(repo=None, pattern: str = "test_*.py", timeout: int = 1200, wait_s: floa
                 "tests": prev.get("tests"), "ts": prev.get("ts"),
                 "note": "another suite run is in progress; deferred to it"}
     try:
-        return _run_body(repo, pattern=pattern, timeout=timeout)
+        return _run_body(repo, pattern=pattern, idle_timeout=idle_timeout)
     finally:
         _release_lock(repo)
 
@@ -230,7 +230,7 @@ def _invoke_pytest(command, repo: Path, env: dict, idle_timeout: float = 1200.0)
     return rc, out
 
 
-def _run_body(repo=None, pattern: str = "test_*.py", timeout: int = 1200) -> dict:
+def _run_body(repo=None, pattern: str = "test_*.py", idle_timeout: int = 1200) -> dict:
     repo = Path(repo) if repo else REPO
     started = time.time()
     # Several tests print unicode glyphs (e.g. the check mark in
@@ -243,7 +243,7 @@ def _run_body(repo=None, pattern: str = "test_*.py", timeout: int = 1200) -> dic
     command = [sys.executable, "-B", "-m", "pytest", "Tests", "-q"]
     if pattern != "test_*.py":
         command.extend(["-o", f"python_files={pattern}"])
-    rc, out = _invoke_pytest(command, repo, env, idle_timeout=timeout)
+    rc, out = _invoke_pytest(command, repo, env, idle_timeout=idle_timeout)
     finished = time.time()
     tail = out[-4000:]
     matches = re.findall(r"(?<!\w)(\d+)\s+(passed|failed|errors?|skipped|xfailed|xpassed)\b", tail, re.IGNORECASE)

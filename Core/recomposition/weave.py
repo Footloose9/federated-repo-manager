@@ -138,12 +138,10 @@ def _append_jsonl(path: Path, row: dict) -> None:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def _run(cmd, cwd: Path, timeout: int, env=None):
-    kwargs = dict(cwd=str(cwd), capture_output=True, text=True, timeout=timeout,
-                  env=env, encoding="utf-8", errors="replace")
-    if os.name == "nt":
-        kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
-    return subprocess.run(cmd, **kwargs)
+def _run(cmd, cwd: Path, idle_timeout: float = 1200, env=None):
+    # progress-aware idle bound (Core.stream_run): long renders allowed while emitting output
+    from Core.stream_run import run_stream
+    return run_stream(cmd, cwd=str(cwd), env=env, text=True, idle_timeout=idle_timeout)
 
 
 def _py_env():
@@ -252,7 +250,7 @@ def blender_exe():
     return shutil.which("blender")
 
 
-def build_scene(base=None, render: bool = False, digest: str = "", timeout: int = 1200):
+def build_scene(base=None, render: bool = False, digest: str = "", idle_timeout: float = 1200):
     """Headless rebuild of engine_state/estate_weave.blend, written atomically."""
     base = Path(base) if base else REPO
     es = base / "engine_state"
@@ -276,9 +274,9 @@ def build_scene(base=None, render: bool = False, digest: str = "", timeout: int 
     if not render:
         cmd.append("--no-render")
     try:
-        r = _run(cmd, cwd=es, timeout=timeout)
+        r = _run(cmd, cwd=es, idle_timeout=idle_timeout)
     except subprocess.TimeoutExpired:
-        return {"ok": False, "stage": "blender", "error": f"timeout after {timeout}s"}
+        return {"ok": False, "stage": "blender", "error": f"stalled (no output for {idle_timeout}s)"}
     if r.returncode != 0 or not tmp.is_file():
         try:
             if tmp.exists():
@@ -626,7 +624,7 @@ def _refresh_body(base=None, *, render: bool = False, scene: bool = True, force:
 
     # 1. rebuild the weave from estate state (never touches estate stores)
     tb = time.time()
-    r = _run([sys.executable, *PY_FLAGS, str(builder)], cwd=es, timeout=600, env=_py_env())
+    r = _run([sys.executable, *PY_FLAGS, str(builder)], cwd=es, idle_timeout=600, env=_py_env())
     if r.returncode != 0:
         return _fail("weave_build", rc=r.returncode, error=(r.stderr or r.stdout or "")[-400:])
     builds = 1
@@ -636,7 +634,7 @@ def _refresh_body(base=None, *, render: bool = False, scene: bool = True, force:
     # move the digest faster than a pass reads it, and a longer loop cannot converge — the
     # next refresh catches residual drift.
     if prev.get("digest") != digest:
-        r = _run([sys.executable, *PY_FLAGS, str(builder)], cwd=es, timeout=600, env=_py_env())
+        r = _run([sys.executable, *PY_FLAGS, str(builder)], cwd=es, idle_timeout=600, env=_py_env())
         if r.returncode != 0:
             return _fail("weave_build", rc=r.returncode, error=(r.stderr or r.stdout or "")[-400:])
         builds += 1
@@ -679,7 +677,7 @@ def _refresh_body(base=None, *, render: bool = False, scene: bool = True, force:
 
     # 2. live layer (delta/cycle/status). FU_SKIP_BUNDLE keeps the bundle step ordered here.
     tl = time.time()
-    r = _run([sys.executable, *PY_FLAGS, str(live_py)], cwd=es, timeout=600, env=_py_env())
+    r = _run([sys.executable, *PY_FLAGS, str(live_py)], cwd=es, idle_timeout=600, env=_py_env())
     if r.returncode != 0:
         return _fail("weave_live", rc=r.returncode, error=(r.stderr or r.stdout or "")[-400:])
     live = _load(es / "weave_live_status.json")
@@ -691,7 +689,7 @@ def _refresh_body(base=None, *, render: bool = False, scene: bool = True, force:
     # 3. viewer bundle
     tbl = time.time()
     if bundle_py.is_file():
-        r = _run([sys.executable, *PY_FLAGS, str(bundle_py)], cwd=es, timeout=600, env=_py_env())
+        r = _run([sys.executable, *PY_FLAGS, str(bundle_py)], cwd=es, idle_timeout=600, env=_py_env())
         if r.returncode != 0:
             return _fail("bundle", rc=r.returncode, error=(r.stderr or r.stdout or "")[-400:])
     stage_s["bundle"] = round(time.time() - tbl, 2)

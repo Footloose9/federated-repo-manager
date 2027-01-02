@@ -32,10 +32,12 @@ def _log(step, rc, sec, tail=""):
     print(json.dumps(row), flush=True)
 
 
-def _run(step, cmd, timeout=5400):
+def _run(step, cmd, idle_timeout=5400):
+    # progress-aware: each step may run as long as it keeps emitting output
+    from Core.stream_run import run_stream
     t0 = time.time()
     try:
-        p = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, timeout=timeout)
+        p = run_stream(cmd, cwd=str(ROOT), text=True, idle_timeout=idle_timeout)
         out = (p.stdout or "") + (p.stderr or "")
         _log(step, p.returncode, time.time() - t0, out.strip())
         return p.returncode, out
