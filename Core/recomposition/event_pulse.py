@@ -31,6 +31,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from Core.stream_run import run_stream
+
 REPO_DEFAULT = Path(__file__).resolve().parents[2]
 LOG_DEFAULT = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/event_pulse.jsonl")
 PID_DEFAULT = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/event_pulse.pid")
@@ -154,10 +156,9 @@ CYCLE_LOG_DEFAULT = Path(r"C:/Users/iamhu/AppData/Local/FabricaUltima/cycle_chec
 
 def _run_cycle(root: Path) -> tuple[bool, str]:
     """Run the protocol cycle; return (ok, note). A lock skip is not clean."""
-    proc = subprocess.run(
+    proc = run_stream(
         [sys.executable, "-B", str(root / CYCLE_CHECK), "--root", str(root)],
-        cwd=str(root), capture_output=True, text=True, timeout=600,
-        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        cwd=str(root), text=True, idle_timeout=300.0,
     )
     out = (proc.stdout or "") + (proc.stderr or "")
     try:

@@ -1,8 +1,8 @@
 {
  "schema": "FU_ARBITRARY_BOUNDS_REGISTRY_V1",
- "doctrine": "Knowledge/ARBITRARY_BOUNDS_RECONCILIATION_G6_5_20261220.md \u2014 every timeout, ceiling, fence, retry cap and sleep must have a causal justification. A literal timeout on subprocess/thread waits in first-party code must be registered here with a class+reason; Tests/test_arbitrary_bounds_guard.py fails the suite on any unregistered bound (the monster cannot re-enter silently).",
- "registered_at_utc": "2027-01-02T02:05:00Z",
- "open_debt": 15,
+ "doctrine": "Knowledge/ARBITRARY_BOUNDS_RECONCILIATION_G6_5_20261220.md \u2014 every timeout, ceiling, fence, retry cap and sleep must have a causal justification. A literal timeout on subprocess/thread waits in first-party code must be registered here with a class+reason; Tests/test_arbitrary_bounds_guard.py fails the suite on any unregistered bound. Long-running work uses Core/stream_run.run_stream (idle bound, no total wall-clock cap).",
+ "registered_at_utc": "2027-01-02T02:30:00Z",
+ "open_debt": 0,
  "sites": [
   {
    "file": ".github/scripts/reconcile.py",
@@ -44,22 +44,10 @@
   {
    "file": "Core/archaeology/cli.py",
    "call": "subprocess.run",
-   "timeout": 10,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
-   "count": 1,
-   "lines": [
-    233
-   ]
-  },
-  {
-   "file": "Core/archaeology/cli.py",
-   "call": "subprocess.run",
    "timeout": 30,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "gh pr list \u2014 external GitHub API wait",
    "count": 6,
    "lines": [
     260,
@@ -76,7 +64,7 @@
    "timeout": 30,
    "class": "transport",
    "disposition": "RETAIN",
-   "reason": "git ls-remote/fetch over network await",
+   "reason": "git/gh network call to GitHub \u2014 external wait",
    "count": 5,
    "lines": [
     418,
@@ -92,23 +80,10 @@
    "timeout": 60,
    "class": "transport",
    "disposition": "RETAIN",
-   "reason": "git ls-remote/fetch over network await",
+   "reason": "git/gh network call to GitHub \u2014 external wait",
    "count": 1,
    "lines": [
     132
-   ]
-  },
-  {
-   "file": "Core/archaeology/ladder.py",
-   "call": "subprocess.run",
-   "timeout": 600,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
-   "count": 2,
-   "lines": [
-    145,
-    179
    ]
   },
   {
@@ -136,76 +111,15 @@
    ]
   },
   {
-   "file": "Core/custodian.py",
-   "call": "subprocess.run",
-   "timeout": 1800,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
-   "count": 1,
-   "lines": [
-    138
-   ]
-  },
-  {
-   "file": "Core/recomposition/event_pulse.py",
-   "call": "subprocess.run",
-   "timeout": 600,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
-   "count": 1,
-   "lines": [
-    157
-   ]
-  },
-  {
-   "file": "Core/recomposition/github_digest.py",
-   "call": "subprocess.run",
-   "timeout": 600,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
-   "count": 1,
-   "lines": [
-    97
-   ]
-  },
-  {
    "file": "Core/recomposition/github_estate.py",
    "call": "subprocess.run",
    "timeout": 15,
-   "class": "metadata",
+   "class": "transport",
    "disposition": "RETAIN",
-   "reason": "gh auth token / git rev-parse metadata",
+   "reason": "gh auth token lookup (network CLI)",
    "count": 1,
    "lines": [
-    60
-   ]
-  },
-  {
-   "file": "Core/recomposition/github_estate.py",
-   "call": "subprocess.run",
-   "timeout": 60,
-   "class": "metadata",
-   "disposition": "RETAIN",
-   "reason": "gh auth token / git rev-parse metadata",
-   "count": 1,
-   "lines": [
-    223
-   ]
-  },
-  {
-   "file": "Core/recomposition/github_estate.py",
-   "call": "subprocess.run",
-   "timeout": 600,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY arbitrary total timeout on git mirror update/clone \u2014 pending conversion to idle-streaming (monster debt)",
-   "count": 2,
-   "lines": [
-    216,
-    220
+    62
    ]
   },
   {
@@ -222,18 +136,6 @@
    ]
   },
   {
-   "file": "Core/recomposition/godmode.py",
-   "call": "subprocess.run",
-   "timeout": 30,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
-   "count": 1,
-   "lines": [
-    238
-   ]
-  },
-  {
    "file": "Core/recomposition/suite.py",
    "call": ".join",
    "timeout": 60,
@@ -243,6 +145,20 @@
    "count": 1,
    "lines": [
     224
+   ]
+  },
+  {
+   "file": "Core/stream_run.py",
+   "call": ".join",
+   "timeout": 60,
+   "class": "cleanup",
+   "disposition": "RETAIN",
+   "reason": "thread join AFTER the child exited (reader drain cleanup, not a progress gate)",
+   "count": 3,
+   "lines": [
+    86,
+    87,
+    89
    ]
   },
   {
@@ -259,18 +175,6 @@
    ]
   },
   {
-   "file": "Scripts/arm/breathe.py",
-   "call": "subprocess.run",
-   "timeout": 900,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
-   "count": 1,
-   "lines": [
-    79
-   ]
-  },
-  {
    "file": "Scripts/arm/git_spill_guard.py",
    "call": "subprocess.run",
    "timeout": 30,
@@ -284,72 +188,24 @@
    ]
   },
   {
-   "file": "Scripts/arm/organism.py",
-   "call": "subprocess.run",
-   "timeout": 2400,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
-   "count": 1,
-   "lines": [
-    113
-   ]
-  },
-  {
-   "file": "Scripts/arm/organism.py",
-   "call": "subprocess.run",
-   "timeout": 9000,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
-   "count": 1,
-   "lines": [
-    139
-   ]
-  },
-  {
-   "file": "Scripts/blueprint_genesis_launcher.py",
-   "call": "subprocess.run",
-   "timeout": 30,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
-   "count": 1,
-   "lines": [
-    93
-   ]
-  },
-  {
    "file": "Scripts/federated_local_dispatcher.py",
    "call": "subprocess.run",
    "timeout": 60,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
+   "class": "transport",
+   "disposition": "RETAIN",
+   "reason": "gh api repository_dispatch \u2014 external GitHub wait",
    "count": 1,
    "lines": [
-    121
-   ]
-  },
-  {
-   "file": "Scripts/federated_local_dispatcher.py",
-   "call": "subprocess.run",
-   "timeout": 300,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
-   "count": 1,
-   "lines": [
-    96
+    122
    ]
   },
   {
    "file": "Scripts/scm-sync.py",
    "call": "subprocess.run",
    "timeout": 30,
-   "class": "metadata",
+   "class": "transport",
    "disposition": "RETAIN",
-   "reason": "local git status/diff metadata",
+   "reason": "git push/fetch over the remote \u2014 external network wait",
    "count": 6,
    "lines": [
     189,
@@ -358,18 +214,6 @@
     241,
     349,
     373
-   ]
-  },
-  {
-   "file": "Scripts/witness_event_hook.py",
-   "call": "subprocess.run",
-   "timeout": 420,
-   "class": "grandfathered",
-   "disposition": "OPEN",
-   "reason": "LEGACY literal timeout recorded by the standing guard; pending review/conversion (monster debt)",
-   "count": 1,
-   "lines": [
-    42
    ]
   },
   {

@@ -138,7 +138,7 @@ def measure(path: str | os.PathLike) -> tuple[int, int]:
     out = subprocess.run(
         ["robocopy", p, "NULL", "/L", "/S", "/NJH", "/BYTES",
          "/NFL", "/NDL", "/XJ", "/NC", "/NS"],
-        capture_output=True, text=True, errors="replace", timeout=1800,
+        capture_output=True, text=True, errors="replace",
     ).stdout
     b = _BYTES_RE.search(out)
     f = _FILES_RE.search(out)

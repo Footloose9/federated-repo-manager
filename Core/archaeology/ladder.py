@@ -33,6 +33,7 @@ from typing import Iterable, Optional
 
 from Core.archaeology.ledger import Ledger
 from Core.archaeology.planner import is_policy_retired
+from Core.stream_run import run_stream
 
 TARGET_PREFIX = "_restoration_staging"
 
@@ -142,10 +143,10 @@ def run_ladder(ledger: Ledger, sha: str, *, repo: str | os.PathLike,
     # mkdtemp creates the directory; git clone wants a non-existent or empty target
     clone = clone_dir / "repo"
     try:
-        proc = subprocess.run(
+        proc = run_stream(
             ["git", "clone", "--quiet", "--shared", "--no-checkout",
              str(Path(repo).as_posix()), str(clone.as_posix())],
-            capture_output=True, text=True, timeout=600)
+            text=True, idle_timeout=600.0)
         if proc.returncode != 0:
             step("stage_in_disposable_clone", False, reason="clone_failed",
                  stderr=proc.stderr[-2000:])
@@ -176,8 +177,7 @@ def run_ladder(ledger: Ledger, sha: str, *, repo: str | os.PathLike,
             cmds.append(list(extra))
         all_ok = True
         for i, cmd in enumerate(cmds):
-            run = subprocess.run(cmd, cwd=str(clone), capture_output=True,
-                                 text=True, timeout=600)
+            run = run_stream(cmd, cwd=str(clone), text=True, idle_timeout=600.0)
             ok = run.returncode == 0
             all_ok = all_ok and ok
             step(f"verify_{i}", ok, cmd=cmd, returncode=run.returncode,

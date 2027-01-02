@@ -34,6 +34,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from Core.stream_run import run_stream
+
 REPO = Path(__file__).resolve().parents[2]
 STATE = REPO / "engine_state"
 MIRROR_ROOT = Path("R:/GitHub_Estate")
@@ -94,9 +96,8 @@ def _blob_chunks(gitdir: Path, entries, chunk_bytes: int = 8_000_000):
         chunks.append(chunk)
     for chunk in chunks:
         inp = ("\n".join(b for b, _ in chunk) + "\n").encode("ascii")
-        r = subprocess.run(["git", "--git-dir", str(gitdir), "cat-file", "--batch"],
-                           input=inp, capture_output=True, timeout=600,
-                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        r = run_stream(["git", "--git-dir", str(gitdir), "cat-file", "--batch"],
+                       stdin_bytes=inp, idle_timeout=300.0)
         if r.returncode != 0:
             raise RuntimeError("git cat-file failed: " + r.stderr.decode("utf-8", "replace")[:200])
         data, pos = r.stdout, 0

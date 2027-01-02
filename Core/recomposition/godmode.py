@@ -236,7 +236,7 @@ def _live_text_has(repo, needle):
     import subprocess
     try:
         r = subprocess.run(["git", "grep", "-il", needle, "--", "Core", "Faculties"],
-                           cwd=str(repo), capture_output=True, text=True, timeout=30,
+                           cwd=str(repo), capture_output=True, text=True,
                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         hits = [l for l in r.stdout.splitlines()
                 if "_retired_mirrors" not in l and not l.endswith("Core/recomposition/godmode.py")]

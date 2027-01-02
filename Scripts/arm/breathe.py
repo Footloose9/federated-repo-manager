@@ -76,8 +76,9 @@ def _decide(max_seconds: float, log):
 
 
 def _consume(log):
-    proc = subprocess.run([sys.executable, "-B", "-m", "Core.recomposition", "consume", "--action", "run"],
-                          cwd=str(ROOT), capture_output=True, text=True, timeout=900)
+    from Core.stream_run import run_stream
+    proc = run_stream([sys.executable, "-B", "-m", "Core.recomposition", "consume", "--action", "run"],
+                      cwd=str(ROOT), text=True, idle_timeout=900.0)
     processed = 0
     try:
         data = json.loads(proc.stdout[proc.stdout.index("{"):]) if "{" in proc.stdout else {}

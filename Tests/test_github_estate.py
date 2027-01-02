@@ -72,29 +72,30 @@ class TestMirror(unittest.TestCase):
             old = {"account": "u", "mirror_root": "old", "mirrors": {"keep": {"path": "x", "fetched_at": "t"}}}
             (tmp / "engine_state" / "github_mirrors.json").write_text(json.dumps(old))
 
-            def fake_run(cmd, **kw):
+            def fake_stream(cmd, **kw):
                 if cmd[:2] == ["git", "clone"]:
                     Path(cmd[-1]).mkdir(parents=True, exist_ok=True)
-                m = mock.Mock(returncode=0, stdout="abc123\n", stderr="")
                 if "rev-parse" in cmd:
-                    return m
-                return mock.Mock(returncode=0, stdout="", stderr="")
+                    return mock.Mock(returncode=0, stdout="abc123\n", stderr="", stalled=False)
+                return mock.Mock(returncode=0, stdout="", stderr="", stalled=False)
 
             with mock.patch.object(g, "MIRRORS", tmp / "engine_state" / "github_mirrors.json"), \
                  mock.patch.object(g, "_git_auth_env", return_value={}), \
-                 mock.patch.object(g.subprocess, "run", side_effect=fake_run) as run:
+                 mock.patch.object(g, "run_stream", side_effect=fake_stream) as run:
                 res = g.mirror(tmp, dest=root, only=["a"])
             self.assertTrue(res["ok"], res)
             now = json.loads((tmp / "engine_state" / "github_mirrors.json").read_text())
             self.assertEqual(now["mirrors"]["a"]["head"], "abc123")
             self.assertIn("keep", now["mirrors"])  # untouched when --only is used
 
-            def fake_run2(cmd, **kw):
-                return mock.Mock(returncode=0, stdout="def456\n", stderr="")
+            def fake_stream2(cmd, **kw):
+                if "rev-parse" in cmd:
+                    return mock.Mock(returncode=0, stdout="def456\n", stderr="", stalled=False)
+                return mock.Mock(returncode=0, stdout="", stderr="", stalled=False)
 
             with mock.patch.object(g, "MIRRORS", tmp / "engine_state" / "github_mirrors.json"), \
                  mock.patch.object(g, "_git_auth_env", return_value={}), \
-                 mock.patch.object(g.subprocess, "run", side_effect=fake_run2) as run2:
+                 mock.patch.object(g, "run_stream", side_effect=fake_stream2) as run2:
                 res = g.mirror(tmp, dest=root)
             self.assertTrue(res["ok"], res)
             self.assertEqual(json.loads((tmp / "engine_state" / "github_mirrors.json").read_text())

@@ -27,6 +27,8 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
+from Core.stream_run import run_stream
+
 REPO = Path(__file__).resolve().parents[2]
 INVENTORY = REPO / "engine_state" / "github_inventory.json"
 MIRRORS = REPO / "engine_state" / "github_mirrors.json"
@@ -213,16 +215,16 @@ def mirror(repo=None, dest=None, only=None):
         try:
             genv = _git_auth_env()
             if target.is_dir():
-                subprocess.run(["git", "--git-dir", str(target), "remote", "update", "--prune"],
-                               capture_output=True, text=True, timeout=600, check=True, env=genv,
-                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                # progress-aware: --progress streams to stderr, idle bound only
+                res = run_stream(["git", "--git-dir", str(target), "remote", "update", "--prune",
+                                  "--progress"], env=genv, idle_timeout=300.0, text=True)
             else:
-                subprocess.run(["git", "clone", "--mirror", r["clone_url"], str(target)],
-                               capture_output=True, text=True, timeout=600, check=True, env=genv,
-                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-            head = subprocess.run(["git", "--git-dir", str(target), "rev-parse", "HEAD"],
-                                  capture_output=True, text=True, timeout=60,
-                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.strip()
+                res = run_stream(["git", "clone", "--mirror", "--progress", r["clone_url"],
+                                  str(target)], env=genv, idle_timeout=300.0, text=True)
+            if res.returncode != 0:
+                raise RuntimeError((res.stderr or res.stdout or "").strip()[:200] or f"git rc {res.returncode}")
+            head = (run_stream(["git", "--git-dir", str(target), "rev-parse", "HEAD"],
+                               text=True, idle_timeout=60.0).stdout or "").strip()
             manifest[name] = {"path": str(target).replace("\\", "/"), "head": head,
                               "private": r["private"], "fetched_at": _now()}
         except Exception as exc:

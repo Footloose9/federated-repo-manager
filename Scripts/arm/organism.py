@@ -114,7 +114,7 @@ def main() -> int:
                                        "--cycles", "1", "--total-seconds", "1800", "--quiet",
                                        "--ingest-files", "6000", "--ingest-seconds", "600",
                                        "--decide-seconds", "600"],
-                                      cwd=str(ROOT), capture_output=True, text=True, timeout=2400)
+                                      cwd=str(ROOT), capture_output=True, text=True)
                 rc = proc.returncode
             except Exception as exc:
                 rc = -2
@@ -137,7 +137,7 @@ def main() -> int:
             if not docs_rem and not media_rem and not fin_marker.exists():
                 try:
                     subprocess.run([sys.executable, "-B", "Scripts/arm/finalize.py"],
-                                   cwd=str(ROOT), capture_output=True, text=True, timeout=9000)
+                                   cwd=str(ROOT), capture_output=True, text=True)
                 except Exception:
                     pass
             time.sleep(2)

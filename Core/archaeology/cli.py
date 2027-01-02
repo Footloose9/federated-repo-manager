@@ -232,7 +232,7 @@ def cmd_github_prs(args) -> int:
             # Get remote URL
             result = subprocess.run(
                 ["git", "-C", str(repo_path), "remote", "get-url", "origin"],
-                capture_output=True, text=True, timeout=10
+                capture_output=True, text=True
             )
             if result.returncode != 0:
                 repos_status[name] = {"synced": False, "error": "no_remote"}

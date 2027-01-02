@@ -39,7 +39,8 @@ def _fire():
     with lock:
         trig = sorted(dirty); dirty.clear()
     try:
-        r = subprocess.run([sys.executable, "-B", str(REFRESHER)], cwd=str(ROOT), capture_output=True, text=True, timeout=420)
+        from Core.stream_run import run_stream
+        r = run_stream([sys.executable, "-B", str(REFRESHER)], cwd=str(ROOT), text=True, idle_timeout=420.0)
         _log(",".join(t[:2] for t in trig) or "debounce", r.returncode == 0, (r.stdout or r.stderr or "")[-180:])
     except Exception as exc:
         _log(",".join(t[:2] for t in trig) or "debounce", False, type(exc).__name__ + ": " + str(exc)[:120])

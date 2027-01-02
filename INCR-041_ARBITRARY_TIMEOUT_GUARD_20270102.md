@@ -36,5 +36,21 @@ slip through?
    resume; `suite._invoke_pytest` streaming pytest with idle timeout; stall recorded as
    failed run.
 
-## Remaining debt (tracked in registry, OPEN)
-15 grandfathered literal bounds; the next audit pass (G6.6) converts or justifies each.
+## Resolution of the 15 legacy OPEN sites (same day, 2027-01-02)
+- **SLAYED (timeout removed — local/quick work)**: `Core/archaeology/cli.py` git get-url (10 s);
+  `Core/custodian.py` robocopy /L scan (1800 s); `Core/recomposition/godmode.py` git grep (30 s);
+  `Scripts/arm/organism.py` breathe child (2400 s) and finalize child (9000 s — the children bound
+  themselves via `--total-seconds` and their own step idle bounds);
+  `Scripts/blueprint_genesis_launcher.py` Windows Hello prompt (30 s — user-driven wait).
+- **RECONCILED to progress-aware idle stream** (`Core/stream_run.py::run_stream`, kills only after
+  N s with no stdout/stderr byte): `Core/recomposition/event_pulse.py` cycle (600→idle 300);
+  `Core/recomposition/github_digest.py` cat-file (600→idle 300);
+  `Core/recomposition/github_estate.py` mirror update/clone (600→idle 300, `--progress` streaming)
+  and rev-parse head (60→idle 60); `Core/archaeology/ladder.py` clone/verify (600→idle 600);
+  `Scripts/arm/breathe.py` consume (900→idle 900); `Scripts/federated_local_dispatcher.py` act
+  (300→idle 300); `Scripts/witness_event_hook.py` refresher (420→idle 420).
+- **RETAINED as transport (external network waits, doctrine-permitted)**: `Core/archaeology/cli.py`
+  `gh pr list` (30 s); `Scripts/federated_local_dispatcher.py` `gh api` dispatch (60 s).
+
+Registry after the pass: 18 registered sites, **open debt 0**; all classes in
+(transport | metadata | probe | cleanup); `Tests/test_arbitrary_bounds_guard.py` green.
