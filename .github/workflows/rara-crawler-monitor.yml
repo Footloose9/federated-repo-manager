@@ -96,6 +96,12 @@ jobs:
           } | ConvertTo-Json -Depth 5 -Compress
           $PAYLOAD_PATH = Join-Path $env:RUNNER_TEMP 'issue_payload.json'
           $PAYLOAD | Out-File -FilePath $PAYLOAD_PATH -Encoding utf8
-          gh api -X POST -H "Accept: application/vnd.github+json" `
-            "/repos/${{ github.repository }}/issues" `
-            --input $PAYLOAD_PATH
+          # Write gh api command to script file to avoid backtick parsing issues
+          $SCRIPT_PATH = Join-Path $env:RUNNER_TEMP 'create_issue.ps1'
+          $scriptContent = @"
+gh api -X POST -H "Accept: application/vnd.github+json" `
+  "/repos/${{ github.repository }}/issues" `
+  --input $PAYLOAD_PATH
+"@
+          $scriptContent | Out-File -FilePath $SCRIPT_PATH -Encoding utf8
+          & $SCRIPT_PATH
