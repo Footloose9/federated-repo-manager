@@ -30,6 +30,7 @@ import json
 import os
 import sqlite3
 import subprocess
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -91,13 +92,84 @@ def _git(gitdir: Path, *args: str, timeout: int = 300) -> subprocess.CompletedPr
                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
 
+def _git_stream(gitdir: Path, *args: str, stdin_bytes: bytes | None = None,
+                idle_timeout: float = 300.0):
+    """Run git streaming stdout/stderr; timeout is per-idle, never a total wall clock.
+
+    A repo is allowed to take as long as it takes while bytes keep flowing; only a
+    stall (no output for ``idle_timeout`` seconds) kills the child.  This replaces
+    fixed total-time caps that failed legitimate large repos (e.g. openclaw ls-tree)
+    and would equally have killed a half-done repack.
+    """
+    p = subprocess.Popen(
+        ["git", "--git-dir", str(gitdir), *args],
+        stdin=subprocess.PIPE if stdin_bytes is not None else subprocess.DEVNULL,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    out_chunks: list = []
+    err_chunks: list = []
+    last = [time.monotonic()]
+
+    def _drain(stream, sink):
+        try:
+            while True:
+                b = stream.read1(1 << 20)
+                if not b:
+                    break
+                sink.append(b)
+                last[0] = time.monotonic()
+        except Exception:
+            pass
+        finally:
+            try:
+                stream.close()
+            except Exception:
+                pass
+
+    def _write():
+        try:
+            if stdin_bytes:
+                p.stdin.write(stdin_bytes)
+        except Exception:
+            pass
+        finally:
+            try:
+                p.stdin.close()
+            except Exception:
+                pass
+
+    t_out = threading.Thread(target=_drain, args=(p.stdout, out_chunks), daemon=True)
+    t_err = threading.Thread(target=_drain, args=(p.stderr, err_chunks), daemon=True)
+    t_out.start()
+    t_err.start()
+    t_in = None
+    if stdin_bytes is not None:
+        t_in = threading.Thread(target=_write, daemon=True)
+        t_in.start()
+    try:
+        while p.poll() is None:
+            if time.monotonic() - last[0] > idle_timeout:
+                p.kill()
+                p.wait()
+                raise TimeoutError(
+                    f"git {args[0] if args else ''} stalled >{idle_timeout:.0f}s with no output")
+            time.sleep(0.25)
+        t_out.join(timeout=60)
+        t_in.join(timeout=60) if t_in else None
+    finally:
+        if p.poll() is None:
+            p.kill()
+    return p.returncode, b"".join(out_chunks), b"".join(err_chunks)
+
+
 def _ls_tree(gitdir: Path):
-    # large monorepos (openclaw) take minutes over USB/exFAT mirrors
-    r = _git(gitdir, "ls-tree", "-r", "-l", "--full-tree", "HEAD", timeout=1800)
-    if r.returncode != 0:
-        raise RuntimeError("git ls-tree failed: " + r.stderr.decode("utf-8", "replace")[:200])
+    # streaming ls-tree: long over slow mirrors is fine while output keeps flowing
+    rc, stdout, stderr = _git_stream(gitdir, "ls-tree", "-r", "-l", "--full-tree", "HEAD",
+                                     idle_timeout=300.0)
+    if rc != 0:
+        raise RuntimeError("git ls-tree failed: " + stderr.decode("utf-8", "replace")[:200])
     out = []
-    for line in r.stdout.decode("utf-8", "replace").splitlines():
+    for line in stdout.decode("utf-8", "replace").splitlines():
         meta, _, path = line.partition("\t")
         parts = meta.split()
         if len(parts) < 4 or parts[1] != "blob" or not parts[3].isdigit():
@@ -122,12 +194,11 @@ def _hash_blobs(gitdir: Path, entries, chunk_bytes: int = 8_000_000) -> dict:
     for chunk in chunks:
         shas = [b for b, _ in chunk]
         inp = ("\n".join(shas) + "\n").encode("ascii")
-        r = subprocess.run(["git", "--git-dir", str(gitdir), "cat-file", "--batch"],
-                           input=inp, capture_output=True, timeout=600,
-                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        if r.returncode != 0:
-            raise RuntimeError("git cat-file failed: " + r.stderr.decode("utf-8", "replace")[:200])
-        data, pos = r.stdout, 0
+        rc, stdout, stderr = _git_stream(gitdir, "cat-file", "--batch",
+                                         stdin_bytes=inp, idle_timeout=300.0)
+        if rc != 0:
+            raise RuntimeError("git cat-file failed: " + stderr.decode("utf-8", "replace")[:200])
+        data, pos = stdout, 0
         for blob, _size in chunk:
             nl = data.find(b"\n", pos)
             if nl < 0:
@@ -225,11 +296,16 @@ def run(mirror_root=None, only=None, *, ledger_path=None, summary_path=None, fil
         scanned.append(rec); changed = True
         new_rows.extend(rows)
         index["repos"][name] = head
-    if changed:
+        # incremental: each finished repo is durable at once (rows appended, index saved),
+        # so an interrupted run resumes at the next repo instead of starting over.
         files_p.parent.mkdir(parents=True, exist_ok=True)
         with open(files_p, "a", encoding="utf-8") as fh:
-            for r in new_rows:
+            for r in rows:
                 fh.write(json.dumps(r, sort_keys=True) + "\n")
+        idx_p.parent.mkdir(parents=True, exist_ok=True)
+        idx_p.write_text(json.dumps(index, indent=2, sort_keys=True), encoding="utf-8")
+        print(f"intake {name}: {len(entries)} files {rec['bytes']} bytes commit {head[:10]}", flush=True)
+    new_rows = []
     # cross-repo byte overlap from all rows for scanned repos
     names = {r["repo"] for r in scanned}
     holders = {}
