@@ -85,7 +85,7 @@ jobs:
         run: |
           $STATUS = python -B ${{ github.workspace }}/Core/archaeology/github_crawler.py status
           $BODY = "## RaRa Crawler Daily Run Summary`n`nRun: ${{ github.run_id }}`nTimestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')`n`n```json`n$STATUS`n```"
-          # Write body to temp file using Out-File with literal path
-          $BODY_PATH = "$env:RUNNER_TEMP\issue_body.md"
+          # Write body to temp file using forward slash to avoid backslash parsing issues
+          $BODY_PATH = "$env:RUNNER_TEMP/issue_body.md"
           $BODY | Out-File -FilePath $BODY_PATH -Encoding UTF8
           gh issue create --repo ${{ github.repository }} --title "[Daily] RaRa Crawler Run ${{ github.run_id }}" --body-file $BODY_PATH --label "rara-crawler,daily-run"
