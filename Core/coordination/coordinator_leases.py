@@ -94,10 +94,17 @@ def active_conflicts(state, lease_class: str, scope_id: str, exclude: str | None
     Same class/scope rule as the prototype, extended with the invariant
     STALE_LEASE != FREE_WORK_UNTIL_RECONCILED: a STALE lease keeps blocking its scope until
     an explicit RECOVER_STALE acquire supersedes it (never silently free work).
+    ``exclude`` is one lease id or a collection of ids to skip.
     """
+    if exclude is None:
+        excluded = ()
+    elif isinstance(exclude, str):
+        excluded = (exclude,)
+    else:
+        excluded = tuple(exclude)
     out = []
     for lease in state["leases"]:
-        if lease.get("state") not in BLOCKING or lease.get("lease_id") == exclude:
+        if lease.get("state") not in BLOCKING or lease.get("lease_id") in excluded:
             continue
         if lease_class == "MASTER_WRITER" and lease.get("lease_class") == "MASTER_WRITER":
             out.append(lease)
@@ -234,32 +241,44 @@ def release(state: dict, req: dict, head: str | None = None) -> dict:
     return _emit("RELEASED", state, lease)
 
 
-def recover(state: dict, req: dict, head: str | None = None, *, dead_holder: bool = False) -> dict:
+def recover(state: dict, req: dict, head: str | None = None, *, dead_holder: bool = False,
+            supersede=None) -> dict:
     """RECOVER_STALE: mark the predecessor STALE and acquire its successor in one step.
 
     The prototype requires the predecessor to be ACTIVE and expired.  The FU adaptation
     also accepts a predecessor already marked STALE (by ``lease_liveness``) and, with
     ``dead_holder=True``, an unexpired ACTIVE lease whose holder process is gone — the
     explicit, recorded reconciliation for a crashed driver (never a silent free).
+    ``supersede`` names further blocking leases on the same scope that this successor
+    also supersedes (several crashed holders can pile up); each must satisfy the same
+    rules.  ``exclude``-style skipping of all of them happens inside the acquire.
     """
     state = deepcopy(state)
     validate_state(state)
     require_baseline(req, state, head)
-    old = find_lease(state, req.get("predecessor_lease_id"))
+    ids = [req.get("predecessor_lease_id")]
+    for extra in (supersede or []):
+        if extra not in ids:
+            ids.append(extra)
     now = parse_time(req.get("acquired_at_utc"))
-    if old.get("state") not in (ACTIVE, "STALE"):
-        raise LeaseError("predecessor lease not active")
-    if old.get("state") == ACTIVE and now < parse_time(old["expires_at_utc"]) and not dead_holder:
-        raise LeaseError("predecessor lease not expired")
-    if old.get("state") == ACTIVE:
-        old["state"] = "STALE"
-        old["stale_at_utc"] = req.get("acquired_at_utc")
-        old["stale_reason"] = "HOLDER_DEAD" if dead_holder else "LEASE_EXPIRED"
+    olds = []
+    for lid in ids:
+        old = find_lease(state, lid)
+        if old.get("state") not in (ACTIVE, "STALE"):
+            raise LeaseError("predecessor lease not active")
+        if old.get("state") == ACTIVE and now < parse_time(old["expires_at_utc"]) and not dead_holder:
+            raise LeaseError("predecessor lease not expired")
+        olds.append(old)
+    for old in olds:
+        if old["state"] == ACTIVE:
+            old["state"] = "STALE"
+            old["stale_at_utc"] = req.get("acquired_at_utc")
+            old["stale_reason"] = "HOLDER_DEAD" if dead_holder else "LEASE_EXPIRED"
     req = deepcopy(req)
-    req["predecessor_lease_id"] = old["lease_id"]
+    req["predecessor_lease_id"] = olds[0]["lease_id"]
     state["state_version"] += 1
     req["expected_state_version"] = state["state_version"]
-    return acquire(state, req, head, exclude=old["lease_id"])
+    return acquire(state, req, head, exclude={o["lease_id"] for o in olds})
 
 
 # ---------------------------------------------------------------------------- query helpers
