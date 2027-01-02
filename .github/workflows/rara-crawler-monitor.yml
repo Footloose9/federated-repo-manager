@@ -84,17 +84,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $STATUS = python -B ${{ github.workspace }}/Core/archaeology/github_crawler.py status
-          # Write body to temp file using PowerShell here-string
-          $BODY = @"
-## RaRa Crawler Daily Run Summary
-
-Run: ${{ github.run_id }}
-Timestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')
-
-```json
-$STATUS
-```
-"@
+          # Write body using simple string with escaped newlines
+          $BODY = "## RaRa Crawler Daily Run Summary`n`nRun: ${{ github.run_id }}`nTimestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')`n`n```json`n$STATUS`n```"
           $BODY_PATH = Join-Path $env:RUNNER_TEMP 'issue_body.md'
           $BODY | Out-File -FilePath $BODY_PATH -Encoding UTF8
           $TITLE = '[Daily] RaRa Crawler Run ${{ github.run_id }}'
