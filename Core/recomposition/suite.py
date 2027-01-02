@@ -196,6 +196,12 @@ def _invoke_pytest(command, repo: Path, env: dict, idle_timeout: float = 1200.0)
     )
     chunks: list = []
     last = [time.monotonic()]
+    # live progress file: the last line names the test currently running, so a
+    # hang can be attributed after the fact even though the suite is a child.
+    try:
+        prog = (REPO / "engine_state" / "suite_progress.log").open("w", encoding="utf-8", errors="replace")
+    except OSError:
+        prog = None
 
     def _drain():
         try:
@@ -205,6 +211,12 @@ def _invoke_pytest(command, repo: Path, env: dict, idle_timeout: float = 1200.0)
                     break
                 chunks.append(b)
                 last[0] = time.monotonic()
+                if prog is not None:
+                    try:
+                        prog.write(b.decode("utf-8", "replace"))
+                        prog.flush()
+                    except OSError:
+                        pass
         except Exception:
             pass
         finally:
@@ -230,6 +242,11 @@ def _invoke_pytest(command, repo: Path, env: dict, idle_timeout: float = 1200.0)
             break
         time.sleep(0.5)
     t.join(timeout=60)
+    if prog is not None:
+        try:
+            prog.close()
+        except OSError:
+            pass
     rc = proc.wait()
     out = b"".join(chunks).decode("utf-8", "replace")
     if stalled:
@@ -248,7 +265,7 @@ def _run_body(repo=None, pattern: str = "test_*.py", idle_timeout: int = 1200) -
     env = dict(os.environ)
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
-    command = [sys.executable, "-B", "-m", "pytest", "Tests", "-q"]
+    command = [sys.executable, "-B", "-m", "pytest", "Tests", "-v"]
     if pattern != "test_*.py":
         command.extend(["-o", f"python_files={pattern}"])
     rc, out = _invoke_pytest(command, repo, env, idle_timeout=idle_timeout)
