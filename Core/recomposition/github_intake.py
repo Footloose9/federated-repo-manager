@@ -92,7 +92,8 @@ def _git(gitdir: Path, *args: str, timeout: int = 300) -> subprocess.CompletedPr
 
 
 def _ls_tree(gitdir: Path):
-    r = _git(gitdir, "ls-tree", "-r", "-l", "--full-tree", "HEAD")
+    # large monorepos (openclaw) take minutes over USB/exFAT mirrors
+    r = _git(gitdir, "ls-tree", "-r", "-l", "--full-tree", "HEAD", timeout=1800)
     if r.returncode != 0:
         raise RuntimeError("git ls-tree failed: " + r.stderr.decode("utf-8", "replace")[:200])
     out = []
