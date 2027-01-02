@@ -87,16 +87,16 @@ jobs:
           # Write status to temp file
           $STATUS_PATH = Join-Path $env:RUNNER_TEMP 'status.json'
           $STATUS | Out-File -FilePath $STATUS_PATH -Encoding UTF8
-          # Create issue payload
-          $BODY = "## RaRa Crawler Daily Run Summary`n`nRun: ${{ github.run_id }}`nTimestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')`n`n```json`n$STATUS`n```"
-          $PAYLOAD = @{
-            title = '[Daily] RaRa Crawler Run ${{ github.run_id }}'
-            body = $BODY
-            labels = @('rara-crawler', 'daily-run', 'clawmas')
-          } | ConvertTo-Json -Depth 5 -Compress
-          $PAYLOAD_PATH = Join-Path $env:RUNNER_TEMP 'issue_payload.json'
-          $PAYLOAD | Out-File -FilePath $PAYLOAD_PATH -Encoding utf8
-          # Write gh api command to script file directly
-          $SCRIPT_PATH = Join-Path $env:RUNNER_TEMP 'create_issue.ps1'
-          'gh api -X POST -H "Accept: application/vnd.github+json" "/repos/${{ github.repository }}/issues" --input ' + $PAYLOAD_PATH | Out-File -FilePath $SCRIPT_PATH -Encoding utf8
-          & $SCRIPT_PATH
+          # Create body file using Python
+          $BODY_PATH = Join-Path $env:RUNNER_TEMP 'issue_body.md'
+          python -c "
+import json
+with open('$STATUS_PATH', 'r') as f:
+    status = f.read().strip()
+body = f'## RaRa Crawler Daily Run Summary\n\nRun: ${{ github.run_id }}\nTimestamp: $(Get-Date -Format \"yyyy-MM-ddTHH:mm:ssZ\")\n\n```json\n{status}\n```'
+with open('$BODY_PATH', 'w', encoding='utf-8') as f:
+    f.write(body)
+"
+          # Use single quotes for title to avoid bracket parsing issues
+          $TITLE = '[Daily] RaRa Crawler Run ${{ github.run_id }}'
+          gh issue create --repo ${{ github.repository }} --title $TITLE --body-file $BODY_PATH --label rara-crawler --label daily-run --label clawmas
