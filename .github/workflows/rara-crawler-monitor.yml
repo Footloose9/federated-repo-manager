@@ -84,9 +84,25 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $STATUS = python -B ${{ github.workspace }}/Core/archaeology/github_crawler.py status
-          # Write body using simple string with escaped newlines
-          $BODY = "## RaRa Crawler Daily Run Summary`n`nRun: ${{ github.run_id }}`nTimestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')`n`n```json`n$STATUS`n```"
+          # Write status to temp file, then use Python to create body
+          $STATUS_PATH = Join-Path $env:RUNNER_TEMP 'status.json'
+          $STATUS | Out-File -FilePath $STATUS_PATH -Encoding UTF8
           $BODY_PATH = Join-Path $env:RUNNER_TEMP 'issue_body.md'
-          $BODY | Out-File -FilePath $BODY_PATH -Encoding UTF8
+          python -c "
+import json
+with open('$STATUS_PATH', 'r') as f:
+    status = f.read().strip()
+body = f'''## RaRa Crawler Daily Run Summary
+
+Run: ${{ github.run_id }}
+Timestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')
+
+```json
+{status}
+```
+'''
+with open('$BODY_PATH', 'w', encoding='utf-8') as f:
+    f.write(body)
+"
           $TITLE = '[Daily] RaRa Crawler Run ${{ github.run_id }}'
           gh issue create --repo ${{ github.repository }} --title $TITLE --body-file $BODY_PATH --label rara-crawler --label daily-run --label clawmas
