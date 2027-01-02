@@ -99,7 +99,7 @@ def main(argv=None) -> int:
     ge = sub.add_parser("github-estate")
     ge.add_argument("--action", choices=("status", "inventory", "mirror"), default="status")
     ge.add_argument("--only", default=None, help="comma-separated repository names for mirror")
-    ge.add_argument("--dest", default=None, help="mirror root (default F:/GitHub_Estate)")
+    ge.add_argument("--dest", default=None, help="mirror root (default R:/GitHub_Estate)")
     gi = sub.add_parser("github-intake")
     gi.add_argument("--action", choices=("status", "run"), default="status")
     gi.add_argument("--repo", default=None, help="comma-separated mirror names")
@@ -117,6 +117,8 @@ def main(argv=None) -> int:
     ec.add_argument("--store", default=None)
     ec.add_argument("--out", default=None)
     ec.add_argument("--md", default=None)
+    mt = sub.add_parser("material", help="raw-material catalogue and proposal-only organization manifest (read-only)")
+    mt.add_argument("--action", choices=("status", "run"), default="status")
     pe = sub.add_parser("proof-engine")
     pe.add_argument("--action", choices=("status", "run"), default="status")
     mb = sub.add_parser("math-bridge")
@@ -251,6 +253,11 @@ def main(argv=None) -> int:
             return 0 if doc.get("ok") else 1
         _print(estate_disposition.status())
         return 0
+    if args.cmd == "material":
+        from Core.recomposition import material as mt_mod
+        res = mt_mod.run(loop.REPO) if args.action == "run" else mt_mod.status(loop.REPO)
+        _print(res)
+        return 0 if res.get("ok") else 1
     if args.cmd == "deception":
         if args.action == "run":
             doc = deception.run()

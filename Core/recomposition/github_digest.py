@@ -36,7 +36,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 STATE = REPO / "engine_state"
-MIRROR_ROOT = Path("F:/GitHub_Estate")
+MIRROR_ROOT = Path("R:/GitHub_Estate")
 INTAKE_FILES = STATE / "github_intake_files.jsonl"
 LEXICON = STATE / "lexicon_scm_dictionary.json"
 ROWS = STATE / "github_digest.jsonl"

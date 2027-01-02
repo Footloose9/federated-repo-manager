@@ -42,7 +42,7 @@ SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv", "venv", "env",
 DEFAULT_ROOTS = [
     "C:/Users/iamhu/Documents",
     "F:/EstateArchive",
-    "F:/GitHub_Estate",
+    "R:/GitHub_Estate",
     "F:/Caches",
     "C:/Users/iamhu/FabricaUltima",
     "R:/FabricaUltima",

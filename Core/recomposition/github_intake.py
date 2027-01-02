@@ -2,7 +2,7 @@
 
 The owner asked that the private and public GitHub repositories be consumed and
 synergized with everything already local.  This module only *reads* the bare
-mirrors under ``F:/GitHub_Estate`` (created by ``github_estate.mirror``):
+mirrors under ``R:/GitHub_Estate`` (created by ``github_estate.mirror``):
 
   * for each mirror it walks the default-branch tree (``HEAD``) with git,
   * streams each blob through git and computes its SHA-256 (the ledger's
@@ -37,7 +37,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 STATE = REPO / "engine_state"
 LEDGER = Path(os.environ.get("FABRICA_ARCHAEOLOGY_LEDGER") or STATE / "archaeology_ledger.db")
-MIRROR_ROOT = Path("F:/GitHub_Estate")
+MIRROR_ROOT = Path("R:/GitHub_Estate")
 SUMMARY = STATE / "github_intake.json"
 FILES = STATE / "github_intake_files.jsonl"
 INDEX = STATE / "github_intake_index.json"

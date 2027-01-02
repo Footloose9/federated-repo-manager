@@ -77,7 +77,7 @@ LOCATION_FAMILIES = (
     ("estate_archive_f", "Estate archive (F:)", ("F:/EstateArchive",)),
     ("fabricaultima_archive_f", "FabricaUltima archive (F:)", ("F:/FabricaUltima",)),
     ("fabricaultima_archive_r", "FabricaUltima archive (R:)", ("R:/FabricaUltima",)),
-    ("github_estate", "GitHub estate mirror (F:)", ("F:/GitHub_Estate",)),
+    ("github_estate", "GitHub estate mirror (R:)", ("R:/GitHub_Estate",)),
     ("obsidian_vault", "Obsidian vault — Fabrica Ultima state store (C:)",
      ("C:/Users/iamhu/Obsidian", "C:/Users/iamhu/Documents/Obsidian Vault")),
     ("codex_work", "Codex work (C:/Users/iamhu/Documents/Codex)",
