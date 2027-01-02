@@ -300,6 +300,31 @@ class DriverLeaseTests(unittest.TestCase):
         self.assertEqual(rec.get("recovered_from"), "LEXP")
         self.assertEqual(rec.get("recovered_reason"), "LEASE_EXPIRED")
 
+    def test_two_blocking_leases_on_one_scope_are_reconciled_together(self):
+        # One crashed successor on top of a stale predecessor both block the scope;
+        # a new acquire must supersede them one after another instead of deadlocking.
+        state = cl.new_state(T0)
+        r1 = cl.acquire(state, cl.build_request(
+            lease_class="WORK_ITEM", scope_id="suite_run.lock", holder_role="suite_run",
+            holder_instance_id="pid:99999991", ttl_s=300, lease_id="LOLD1", now=T0,
+            expected_state_version=state["state_version"], head="FU_ESTATE"), "FU_ESTATE")
+        state = r1["state"]
+        r2 = cl.recover(state, cl.build_request(
+            lease_class="WORK_ITEM", scope_id="suite_run.lock", holder_role="suite_run",
+            holder_instance_id="pid:99999992", ttl_s=300, lease_id="LOLD2", now=T0,
+            expected_state_version=state["state_version"], head="FU_ESTATE",
+            predecessor_lease_id="LOLD1"), "FU_ESTATE", dead_holder=True)
+        self.assertEqual(r2["status"], "ACTIVE")
+        dl.save_state(self.es, r2["state"])
+        rec = dl.acquire(self.es, scope_id="suite_run.lock", holder_role="suite_run",
+                         ttl_s=60, now=_at(400))
+        self.assertEqual(rec["status"], "ACTIVE")
+        st = dl.load_state(self.es)
+        self.assertEqual(cl.find_lease(st, "LOLD1")["state"], "STALE")
+        self.assertEqual(cl.find_lease(st, "LOLD2")["state"], "STALE")
+        self.assertEqual([x["lease_id"] for x in cl.active_leases(st, scope_id="suite_run.lock")],
+                         [rec["lease_id"]])
+
     def test_heartbeat_extends_lease(self):
         res = dl.acquire(self.es, scope_id="s", holder_role="r", ttl_s=30, now=T0, lease_id="LH")
         hb = dl.heartbeat(self.es, lease_id="LH", holder_instance_id=f"pid:{os.getpid()}",

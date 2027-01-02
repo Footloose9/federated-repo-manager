@@ -181,26 +181,38 @@ def acquire(es_or_repo, *, scope_id: str, holder_role: str,
                         "lease": res["result"], "state_version": res["state_version"]}
             conflicts = list(res["result"].get("conflicting_lease_ids") or [])
             state_after = res["state"]
-            for cid in conflicts:
-                old = cl.find_lease(state_after, cid)
-                exp = cl.parse_time(old["expires_at_utc"])
-                expired = cl.parse_time(now_text) >= exp
-                dead = _holder_dead(old)
-                if not (expired or dead):
-                    continue
-                req2 = _request(state_after, lease_class=lease_class, scope_id=scope_id,
-                                holder_role=holder_role, holder_instance_id=holder,
-                                ttl_s=ttl_s, now_text=now_text,
-                                lease_id=lease_id, head=head, predecessor_lease_id=cid)
-                try:
-                    rec = cl.recover(state_after, req2, head, dead_holder=dead and not expired)
-                except cl.LeaseError:
-                    continue
-                if rec["status"] == cl.ACTIVE:
-                    save_state(es, rec["state"])
-                    return {"status": cl.ACTIVE, "lease_id": req2["lease_id"],
-                            "lease": rec["result"], "state_version": rec["state_version"],
-                            "recovered_from": cid, "recovered_reason": "HOLDER_DEAD" if dead and not expired else "LEASE_EXPIRED"}
+            # A scope can carry several crashed ACTIVE leases at once (more than one
+            # driver died before releasing). Reconcile them one after another, carrying
+            # the state forward, until the new lease is granted or no stale lease remains.
+            progress = True
+            while progress and conflicts:
+                progress = False
+                for cid in list(conflicts):
+                    old = cl.find_lease(state_after, cid)
+                    if old is None or old.get("state") not in (cl.ACTIVE, "STALE"):
+                        continue
+                    exp = cl.parse_time(old["expires_at_utc"])
+                    expired = cl.parse_time(now_text) >= exp
+                    dead = _holder_dead(old)
+                    if not (expired or dead):
+                        continue
+                    req2 = _request(state_after, lease_class=lease_class, scope_id=scope_id,
+                                    holder_role=holder_role, holder_instance_id=holder,
+                                    ttl_s=ttl_s, now_text=now_text,
+                                    lease_id=lease_id, head=head, predecessor_lease_id=cid)
+                    try:
+                        rec = cl.recover(state_after, req2, head, dead_holder=dead and not expired)
+                    except cl.LeaseError:
+                        continue
+                    state_after = rec["state"]
+                    progress = True
+                    if rec["status"] == cl.ACTIVE:
+                        save_state(es, rec["state"])
+                        return {"status": cl.ACTIVE, "lease_id": req2["lease_id"],
+                                "lease": rec["result"], "state_version": rec["state_version"],
+                                "recovered_from": cid, "recovered_reason": "HOLDER_DEAD" if dead and not expired else "LEASE_EXPIRED"}
+                    conflicts = list(rec["result"].get("conflicting_lease_ids") or [])
+                    break
             return {"status": res["status"], "conflicting_lease_ids": conflicts,
                     "state_version": state_after["state_version"], "lease_id": req["lease_id"]}
     except cl.LeaseError as exc:
