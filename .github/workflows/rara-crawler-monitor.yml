@@ -92,4 +92,11 @@ jobs:
           python -B federated-repo-manager/Scripts/create_daily_issue_body.py $STATUS_PATH $BODY_PATH "${{ github.run_id }}" "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')"
           # Use single quotes for title to avoid bracket parsing issues
           $TITLE = '[Daily] RaRa Crawler Run ${{ github.run_id }}'
+          # Create labels if they don't exist
+          $LABELS = @("rara-crawler", "daily-run", "clawmas")
+          foreach ($L in $LABELS) {
+            if (-not (gh label list --repo ${{ github.repository }} --json name | ConvertFrom-Json | Where-Object { $_.name -eq $L })) {
+              gh label create $L --repo ${{ github.repository }} --color "0052CC" --description "RaRa crawler daily run" 2>$null
+            }
+          }
           gh issue create --repo ${{ github.repository }} --title $TITLE --body-file $BODY_PATH --label rara-crawler --label daily-run --label clawmas
