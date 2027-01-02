@@ -89,7 +89,7 @@ jobs:
           $STATUS | Out-File -FilePath $STATUS_PATH -Encoding UTF8
           # Create body file using Python script
           $BODY_PATH = Join-Path $env:RUNNER_TEMP 'issue_body.md'
-          python -B ${{ github.workspace }}/Scripts/create_daily_issue_body.py $STATUS_PATH $BODY_PATH "${{ github.run_id }}" "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')"
+          python -B Scripts/create_daily_issue_body.py $STATUS_PATH $BODY_PATH "${{ github.run_id }}" "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')"
           # Use single quotes for title to avoid bracket parsing issues
           $TITLE = '[Daily] RaRa Crawler Run ${{ github.run_id }}'
           gh issue create --repo ${{ github.repository }} --title $TITLE --body-file $BODY_PATH --label rara-crawler --label daily-run --label clawmas
