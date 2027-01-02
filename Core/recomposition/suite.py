@@ -17,6 +17,8 @@ import threading
 import time
 from pathlib import Path
 
+from Core.stream_run import child_cpu_seconds
+
 REPO = Path(__file__).resolve().parents[2]
 STAMP_NAME = "test_run.json"
 LOCK_NAME = "suite_run.lock"
@@ -214,7 +216,13 @@ def _invoke_pytest(command, repo: Path, env: dict, idle_timeout: float = 1200.0)
     t = threading.Thread(target=_drain, daemon=True)
     t.start()
     stalled = False
+    last_cpu = [None]
     while proc.poll() is None:
+        # a quiet pytest that is computing (CPU advancing) is working, not stalled
+        cpu = child_cpu_seconds(proc.pid)
+        if cpu is not None and (last_cpu[0] is None or cpu > last_cpu[0] + 0.01):
+            last_cpu[0] = cpu
+            last[0] = time.monotonic()
         if time.monotonic() - last[0] > idle_timeout:
             stalled = True
             proc.kill()

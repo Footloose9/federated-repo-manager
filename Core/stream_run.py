@@ -12,9 +12,42 @@ at all (slay).
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import threading
 import time
+
+
+def child_cpu_seconds(pid):
+    """Best-effort CPU seconds consumed by a child process, or None if unavailable."""
+    try:
+        import psutil  # noqa: PLC0415
+        t = psutil.Process(int(pid)).cpu_times()
+        return float(t.user + t.system)
+    except Exception:
+        pass
+    if os.name == "nt":
+        try:
+            import ctypes
+            from ctypes import wintypes
+            k = ctypes.windll.kernel32
+            h = k.OpenProcess(0x1000, False, int(pid))
+            if not h:
+                return None
+            try:
+                c, e, kt, ut = (wintypes.FILETIME() for _ in range(4))
+                if not k.GetProcessTimes(h, ctypes.byref(c), ctypes.byref(e),
+                                         ctypes.byref(kt), ctypes.byref(ut)):
+                    return None
+
+                def _ft(f):
+                    return (f.dwHighDateTime << 32) + f.dwLowDateTime
+                return (_ft(kt) + _ft(ut)) / 1e7
+            finally:
+                k.CloseHandle(h)
+        except Exception:
+            return None
+    return None
 
 
 class StreamResult:
@@ -75,8 +108,14 @@ def run_stream(cmd, *, cwd=None, env=None, stdin_bytes=None, idle_timeout=300.0,
         t_in = threading.Thread(target=_write, daemon=True)
         t_in.start()
     stalled = False
+    last_cpu = [None]
     try:
         while p.poll() is None:
+            # CPU work counts as progress: a quiet test that is computing is not stalled
+            cpu = child_cpu_seconds(p.pid)
+            if cpu is not None and (last_cpu[0] is None or cpu > last_cpu[0] + 0.01):
+                last_cpu[0] = cpu
+                last[0] = time.monotonic()
             if idle_timeout is not None and time.monotonic() - last[0] > idle_timeout:
                 stalled = True
                 p.kill()
