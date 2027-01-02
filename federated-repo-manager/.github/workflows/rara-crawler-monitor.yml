@@ -84,8 +84,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $STATUS = python -B -m Core.archaeology github-crawler status
-          $BODY = "## RaRa Crawler Daily Run Summary`n`nRun: ${{ github.run_id }}`nTimestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')`n`n```json`n$STATUS`n```"
-          # Write body to temp file to avoid PowerShell quoting issues
-          $BODY_PATH = "$env:RUNNER_TEMP/issue_body.md"
-          $BODY | Out-File -FilePath $BODY_PATH -Encoding utf8
-          gh issue create --repo ${{ github.repository }} --title "[Daily] RaRa Crawler Run ${{ github.run_id }}" --body-file $BODY_PATH --label "rara-crawler,daily-run"
+          # Write status to temp file
+          $STATUS_PATH = Join-Path $env:RUNNER_TEMP 'status.json'
+          $STATUS | Out-File -FilePath $STATUS_PATH -Encoding UTF8
+          # Create body file using Python script
+          $BODY_PATH = Join-Path $env:RUNNER_TEMP 'issue_body.md'
+          python -B federated-repo-manager/Scripts/create_daily_issue_body.py $STATUS_PATH $BODY_PATH "${{ github.run_id }}" "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')"
+          # Use single quotes for title to avoid bracket parsing issues
+          $TITLE = '[Daily] RaRa Crawler Run ${{ github.run_id }}'
+          gh issue create --repo ${{ github.repository }} --title $TITLE --body-file $BODY_PATH --label rara-crawler --label daily-run --label clawmas
