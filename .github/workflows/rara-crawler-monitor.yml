@@ -88,6 +88,6 @@ jobs:
           # Use Join-Path to avoid variable expansion parsing issues
           $BODY_PATH = Join-Path $env:RUNNER_TEMP 'issue_body.md'
           $BODY | Out-File -FilePath $BODY_PATH -Encoding UTF8
-          # Escape brackets in title for PowerShell parsing
-          $TITLE = "`[Daily`] RaRa Crawler Run ${{ github.run_id }}"
+          # Use single quotes for title to avoid bracket parsing issues (run_id expanded by GitHub Actions)
+          $TITLE = '[Daily] RaRa Crawler Run ${{ github.run_id }}'
           gh issue create --repo ${{ github.repository }} --title $TITLE --body-file $BODY_PATH --label rara-crawler --label daily-run --label clawmas
