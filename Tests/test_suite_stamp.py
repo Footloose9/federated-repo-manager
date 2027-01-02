@@ -29,18 +29,23 @@ class TestSuiteStamp(unittest.TestCase):
 
     def test_run_uses_pytest_for_the_full_tests_tree(self):
         from unittest.mock import patch
-        proc = type("Completed", (), {
-            "returncode": 0,
-            "stdout": "1111 passed, 7 warnings, 41 subtests passed\n",
-            "stderr": "",
-        })()
-        with patch("Core.recomposition.suite.subprocess.run", return_value=proc) as run_proc:
+        with patch("Core.recomposition.suite._invoke_pytest",
+                   return_value=(0, "1111 passed, 7 warnings, 41 subtests passed\n")) as run_proc:
             result = suite.run(self.t)
         command = run_proc.call_args.args[0]
         self.assertEqual(command[2:4], ["-m", "pytest"])
         self.assertIn("Tests", command)
         self.assertTrue(result["ok"])
         self.assertEqual(result["tests"], 1111)
+
+    def test_stalled_runner_is_recorded_as_a_failed_run_not_hidden(self):
+        from unittest.mock import patch
+        with patch("Core.recomposition.suite._invoke_pytest",
+                   return_value=(-9999, "....\n[suite] stalled: no pytest output for 5s; runner killed\n")):
+            result = suite.run(self.t)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["returncode"], -9999)
+        self.assertIn("stalled", result["tail"])
 
     def test_absent_stamp_is_unknown(self):
         st = suite.status(self.t)
@@ -51,7 +56,7 @@ class TestSuiteStamp(unittest.TestCase):
         from unittest.mock import patch
         (self.t / "engine_state" / "suite_run.lock").write_text(str(os.getpid()), encoding="utf-8")
         try:
-            with patch("Core.recomposition.suite.subprocess.run",
+            with patch("Core.recomposition.suite._invoke_pytest",
                        side_effect=AssertionError("pytest ran")):
                 out = suite.run(self.t)
             self.assertTrue(out.get("skipped"))
@@ -68,8 +73,7 @@ class TestSuiteStamp(unittest.TestCase):
 
     def test_run_releases_its_lock(self):
         from unittest.mock import patch
-        proc = type("Completed", (), {"returncode": 0, "stdout": "3 passed\n", "stderr": ""})()
-        with patch("Core.recomposition.suite.subprocess.run", return_value=proc):
+        with patch("Core.recomposition.suite._invoke_pytest", return_value=(0, "3 passed\n")):
             suite.run(self.t)
         self.assertIsNone(suite.running(self.t))
         self.assertFalse((self.t / "engine_state" / "suite_run.lock").exists())

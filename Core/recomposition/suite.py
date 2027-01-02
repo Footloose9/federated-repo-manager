@@ -13,6 +13,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -158,7 +159,13 @@ def _newest_source_mtime(repo: Path) -> float:
 
 
 def run(repo=None, pattern: str = "test_*.py", timeout: int = 1200, wait_s: float = 0.0) -> dict:
-    """Run the suite under a single-flight lock; a busy lock skips instead of racing."""
+    """Run the suite under a single-flight lock; a busy lock skips instead of racing.
+
+    ``timeout`` is now an IDLE timeout (seconds with no output from pytest), not a
+    total wall-clock cap: a large suite under load may take as long as it needs while
+    tests keep completing, and only a stalled runner (no byte for ``timeout`` s) is
+    killed and recorded as a failed run.
+    """
     repo = Path(repo) if repo else REPO
     if not _acquire_lock(repo, wait_s=wait_s):
         try:
@@ -174,6 +181,55 @@ def run(repo=None, pattern: str = "test_*.py", timeout: int = 1200, wait_s: floa
         _release_lock(repo)
 
 
+def _invoke_pytest(command, repo: Path, env: dict, idle_timeout: float = 1200.0):
+    """Run pytest streaming; kill only when no output arrives for ``idle_timeout`` s.
+
+    Returns (returncode, combined_output). A stall returns returncode -9999 and the
+    output so far plus a marker line (recorded as a failed run, never hidden).
+    """
+    proc = subprocess.Popen(
+        command, cwd=str(repo), env=env,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+    chunks: list = []
+    last = [time.monotonic()]
+
+    def _drain():
+        try:
+            while True:
+                b = proc.stdout.read1(1 << 20)
+                if not b:
+                    break
+                chunks.append(b)
+                last[0] = time.monotonic()
+        except Exception:
+            pass
+        finally:
+            try:
+                proc.stdout.close()
+            except Exception:
+                pass
+
+    t = threading.Thread(target=_drain, daemon=True)
+    t.start()
+    stalled = False
+    while proc.poll() is None:
+        if time.monotonic() - last[0] > idle_timeout:
+            stalled = True
+            proc.kill()
+            proc.wait()
+            break
+        time.sleep(0.5)
+    t.join(timeout=60)
+    rc = proc.wait()
+    out = b"".join(chunks).decode("utf-8", "replace")
+    if stalled:
+        out += f"\n[suite] stalled: no pytest output for {idle_timeout:.0f}s; runner killed\n"
+        rc = -9999
+    return rc, out
+
+
 def _run_body(repo=None, pattern: str = "test_*.py", timeout: int = 1200) -> dict:
     repo = Path(repo) if repo else REPO
     started = time.time()
@@ -187,21 +243,16 @@ def _run_body(repo=None, pattern: str = "test_*.py", timeout: int = 1200) -> dic
     command = [sys.executable, "-B", "-m", "pytest", "Tests", "-q"]
     if pattern != "test_*.py":
         command.extend(["-o", f"python_files={pattern}"])
-    proc = subprocess.run(
-        command,
-        cwd=str(repo), capture_output=True, text=True, encoding="utf-8",
-        errors="replace", env=env, timeout=timeout,
-        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-    )
+    rc, out = _invoke_pytest(command, repo, env, idle_timeout=timeout)
     finished = time.time()
-    tail = ((proc.stdout or "") + "\n" + (proc.stderr or ""))[-4000:]
+    tail = out[-4000:]
     matches = re.findall(r"(?<!\w)(\d+)\s+(passed|failed|errors?|skipped|xfailed|xpassed)\b", tail, re.IGNORECASE)
     tests = sum(int(count) for count, _status in matches)
     lines = [x.strip() for x in tail.strip().splitlines() if x.strip()]
-    ok = proc.returncode == 0 and tests > 0
+    ok = rc == 0 and tests > 0
     stamp = {"kind": "test_run", "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(finished)),
              "epoch": round(finished, 3), "started_epoch": round(started, 3),
-             "returncode": proc.returncode, "tests": tests, "ok": bool(ok),
+             "returncode": rc, "tests": tests, "ok": bool(ok),
              "pattern": pattern, "tail": tail[-600:], "authority_effect": "NONE"}
     sp = _stamp_path(repo)
     sp.parent.mkdir(parents=True, exist_ok=True)
