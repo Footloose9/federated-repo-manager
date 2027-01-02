@@ -40,6 +40,7 @@ jobs:
       - name: "Run RaRa crawler - Discover"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PYTHONPATH: ${{ github.workspace }}
         run: |
           python -B -m Core.archaeology github-crawler discover `
             --topics "rust,formal-verification,python,compiler,distributed-systems,cryptography,zero-knowledge,distributed-computing,consensus,actor-model,functional-programming,linear-types,dependent-types,proof-assistant,coq,lean,agda,fstar,dafny,why3,frama-c,cbmc,k-framework,time-series,forecasting,machine-learning,data-science,cli,sql,database,algorithms,decision-trees,distributed-computing" `
@@ -47,12 +48,16 @@ jobs:
             --out engine_state/rara_crawler/candidates_latest.jsonl
 
       - name: "Run RaRa crawler - Evaluate"
+        env:
+          PYTHONPATH: ${{ github.workspace }}
         run: |
           python -B -m Core.archaeology github-crawler evaluate `
             --input engine_state/rara_crawler/candidates_latest.jsonl `
             --output engine_state/rara_crawler/candidates_latest.jsonl
 
       - name: "Run RaRa crawler - Monitor watched"
+        env:
+          PYTHONPATH: ${{ github.workspace }}
         run: |
           python -B -m Core.archaeology github-crawler monitor `
             --input engine_state/rara_crawler/candidates_latest.jsonl `
@@ -61,8 +66,9 @@ jobs:
       - name: "Run RaRa crawler - Admit"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PYTHONPATH: ${{ github.workspace }}
         run: |
-          # Force Python to reload modules (clear bytecode cache)
+          # Clear Python bytecode cache
           Get-ChildItem -Path . -Recurse -Filter "__pycache__" -Directory -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
           Get-ChildItem -Path . -Recurse -Filter "*.pyc" -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
           python -B -m Core.archaeology github-crawler admit `
@@ -85,7 +91,7 @@ jobs:
         run: |
           $STATUS = python -B -m Core.archaeology github-crawler status
           $BODY = "## RaRa Crawler Daily Run Summary`n`nRun: ${{ github.run_id }}`nTimestamp: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')`n`n```json`n$STATUS`n```"
-          # Write body to temp file using .NET to avoid PowerShell variable expansion issues
-          $BODY_PATH = [IO.Path]::Combine($env:RUNNER_TEMP, "issue_body.md")
-          [IO.File]::WriteAllText($BODY_PATH, $BODY, [System.Text.Encoding]::UTF8)
+          # Write body to temp file using simple redirection
+          $BODY_PATH = Join-Path $env:RUNNER_TEMP "issue_body.md"
+          Set-Content -Path $BODY_PATH -Value $BODY -Encoding UTF8
           gh issue create --repo ${{ github.repository }} --title "[Daily] RaRa Crawler Run ${{ github.run_id }}" --body-file $BODY_PATH --label "rara-crawler,daily-run"
